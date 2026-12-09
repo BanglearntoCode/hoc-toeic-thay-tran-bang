@@ -5,7 +5,7 @@ Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) 
 ## Chức năng
 - **Trang chủ** (`index.html`): giới thiệu thương hiệu, nút vào 25 chuyên đề, các khóa luyện đề TOEIC/IELTS hiển thị "Sắp ra mắt".
 - **Danh sách chuyên đề** (`grammar.html`): 25 chuyên đề với trạng thái Sắp mở / Đang mở / Đã hoàn thành.
-- **Làm bài** (`topic.html?id=grammar-01`):
+- **Làm bài** (`topic.html#grammar-01`):
   - Giới thiệu chuyên đề → nhập Họ tên + chọn Lớp (có kiểm tra, báo lỗi tiếng Việt).
   - 3 phần A (trắc nghiệm ≤50), B (tự điền ≤50), C (dịch Việt–Anh ≤20); chuyển phần không mất bài.
   - Tiến độ "Đã trả lời x/N câu", bảng số câu, đánh dấu "Chưa chắc", nút "Lưu và tiếp tục".

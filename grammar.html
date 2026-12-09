@@ -46,7 +46,7 @@
         ];
         grid.append(el("a", {
           class: "card topic-card",
-          href: "topic.html?id=" + encodeURIComponent(t.id),
+          href: "topic.html#" + encodeURIComponent(t.id),
           style: open ? null : "opacity:.8"
         }, inner));
       });

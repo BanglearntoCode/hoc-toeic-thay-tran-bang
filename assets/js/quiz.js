@@ -12,7 +12,8 @@
   ];
   const CAN_STORE = storageAvailable();
 
-  const topicId = new URLSearchParams(location.search).get("id") || "";
+  // Mã chuyên đề lấy từ topic.html#grammar-01 (hoặc topic.html?id=grammar-01)
+  const topicId = (location.hash.slice(1) || new URLSearchParams(location.search).get("id") || "").trim();
   const DRAFT_KEY = "tb-draft-v1-" + topicId;
 
   let topic = null;   // thông tin trong topics.js
@@ -467,6 +468,8 @@
 
   // Cảnh báo khi rời trang trong lúc đang làm (bài vẫn được lưu tạm)
   window.addEventListener("beforeunload", () => { if (draft) saveDraft(true); });
+
+  window.addEventListener("hashchange", () => location.reload());
 
   init();
 })();
