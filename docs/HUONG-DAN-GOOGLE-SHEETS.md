@@ -1,0 +1,72 @@
+# Hướng dẫn kết nối Google Spreadsheet (Google Apps Script)
+
+Website gửi bài nộp đến một **Google Apps Script Web App**. Web App chạy dưới tài khoản Google của giáo viên, chấm phần trắc nghiệm/tự điền theo sheet `DAP_AN` và ghi kết quả vào spreadsheet. Học sinh **không cần đăng nhập Google** và **không đọc được** dữ liệu trong spreadsheet.
+
+```
+Trình duyệt học sinh ──POST bài làm──▶ Apps Script Web App ──ghi──▶ Google Spreadsheet (riêng của giáo viên)
+                     ◀── "đã ghi nhận" ──
+```
+
+## Bước 1. Tạo Spreadsheet
+1. Vào https://sheets.google.com, tạo bảng tính mới, đặt tên ví dụ `Bài nộp – Học TOEIC cùng Thầy Trần Bằng`.
+2. **Không chia sẻ** bảng tính này cho học sinh. Giữ ở chế độ "Bị hạn chế".
+
+## Bước 2. Tạo Apps Script
+1. Trong bảng tính vừa tạo: **Tiện ích mở rộng → Apps Script**.
+2. Xóa nội dung mặc định trong `Code.gs`, dán toàn bộ nội dung file [`apps-script/Code.gs`](../apps-script/Code.gs).
+3. (Không bắt buộc) Bật **Project Settings → Show "appsscript.json"** và dán nội dung [`apps-script/appsscript.json`](../apps-script/appsscript.json).
+4. Bấm 💾 Lưu.
+
+> Vì script được tạo từ chính bảng tính nên **không cần** Spreadsheet ID.
+> Nếu bạn tạo script riêng (script.google.com), vào **Project Settings → Script Properties → Add property**: `SPREADSHEET_ID` = phần ID trong URL bảng tính (`https://docs.google.com/spreadsheets/d/<ID>/edit`). ID chỉ nằm trong Apps Script, **không** dán vào code website.
+
+## Bước 3. Tạo sheet và cấp quyền
+1. Ở thanh trên cùng, chọn hàm `setup` → bấm **Run**.
+2. Google hỏi quyền: chọn tài khoản của bạn → *Advanced* → *Go to … (unsafe)* → **Allow**. (Đây là script của chính bạn.)
+3. Bảng tính sẽ có 2 sheet: `TONG_HOP` (tổng hợp bài nộp) và `DAP_AN` (đáp án, đang có vài dòng **DỮ LIỆU MẪU – CẦN THAY THẾ** cho `grammar-01`).
+4. (Tùy chọn) Chạy hàm `testSubmit` để thử ghi một bài nộp giả. Kiểm tra `TONG_HOP` có thêm 1 dòng và có 1 sheet chi tiết mới. Xóa dòng/sheet thử sau đó.
+
+## Bước 4. Triển khai Web App
+1. Bấm **Deploy → New deployment** → biểu tượng ⚙ → chọn **Web app**.
+2. Cấu hình:
+   - *Execute as*: **Me** (tài khoản giáo viên)
+   - *Who has access*: **Anyone** (ai cũng gửi được bài, không cần đăng nhập)
+3. Bấm **Deploy**, copy **Web app URL** (dạng `https://script.google.com/macros/s/AKfy.../exec`).
+4. Mở URL đó trên trình duyệt: thấy `"ok":true ... "Chỉ nhận bài nộp qua POST"` là Web App đã chạy. URL này không trả về dữ liệu bài làm nào.
+
+## Bước 5. Gắn URL vào website
+Mở `assets/js/config.js`, dán URL vào:
+
+```js
+APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfy.../exec",
+```
+
+Lưu, đưa lại file lên hosting. Xong.
+
+> **Về bảo mật:** URL Web App bắt buộc phải nằm trong trình duyệt thì học sinh mới gửi được bài, nên nó không phải bí mật. Web App chỉ có chức năng *nhận* bài, không có chức năng đọc. Spreadsheet ID, quyền truy cập và đáp án đều nằm phía Google, không nằm trong website.
+
+## Khi sửa code Apps Script
+Sau khi sửa `Code.gs`, phải **Deploy → Manage deployments → ✏ Edit → Version: New version → Deploy** thì Web App mới dùng code mới. Làm cách này URL **giữ nguyên**, không cần sửa website. (Nếu chọn "New deployment" sẽ ra URL mới.)
+
+## Cấu trúc dữ liệu được ghi
+
+### Sheet `TONG_HOP`
+Mỗi dòng = một lần nộp: Mã bài nộp · Thời gian nộp · Họ và tên · Lớp · Mã chuyên đề · Tên chuyên đề · Tổng số câu đã trả lời · Điểm trắc nghiệm · Điểm phần tự điền · Trạng thái chấm phần dịch · Tên sheet chi tiết · Trạng thái ghi nhận · Mã kỹ thuật (dùng để chống nộp trùng, đừng sửa).
+
+- Điểm hiển thị dạng `số câu đúng / số câu có đáp án`. Câu chưa có đáp án trong `DAP_AN` hiện "Chưa có đáp án" và không tính điểm.
+- Phần dịch luôn là "Chờ chấm". Giáo viên chấm trong sheet chi tiết rồi tự cập nhật cột này.
+
+### Sheet chi tiết (mỗi bài nộp một sheet)
+Tên dạng `20261209_TOEIC_GEN1_NGUYEN_VAN_A_GR01_ID1A2B3C4D` (bỏ dấu, chỉ chữ/số/gạch dưới, tự thêm `_2`, `_3` nếu trùng). Gồm thông tin học sinh và bảng: Phần · Mã câu · Nội dung câu hỏi · Câu trả lời · Đáp án đúng · Kết quả chấm tự động · Ghi chú chấm bài.
+
+Học sinh nộp nhiều lần → mỗi lần là một mã bài nộp và một sheet mới, không ghi đè bài cũ.
+
+## Cơ chế an toàn đã có
+- Kiểm tra dữ liệu ở cả website và Apps Script (tên, lớp trong danh sách, mã chuyên đề, mã câu, độ dài câu trả lời).
+- Chống chèn công thức vào spreadsheet (giá trị bắt đầu bằng `=`, `+`, `-`, `@`).
+- Mỗi bài làm có mã duy nhất. Nếu mạng lỗi và học sinh bấm "Nộp lại", Apps Script nhận ra mã cũ và không ghi trùng.
+- Dùng khóa (LockService) để nhiều học sinh nộp cùng lúc không ghi đè nhau.
+- Website chỉ báo "Nộp bài thành công" khi Apps Script trả về xác nhận đã ghi.
+
+## Lưu ý dung lượng
+Google Sheets giới hạn 10 triệu ô mỗi bảng tính. Mỗi bài nộp tạo một sheet (~1.000 ô cho 120 câu), tức khoảng vài nghìn bài nộp mỗi bảng tính, nhưng bảng tính có nhiều sheet sẽ mở chậm dần. Nên tạo bảng tính mới theo từng khóa/học kỳ: tạo bảng tính mới, làm lại Bước 2–4 (hoặc chỉ đổi `SPREADSHEET_ID`).

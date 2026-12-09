@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25 chuyên đề ngữ pháp – HỌC TOEIC CÙNG THẦY TRẦN BẰNG</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html" aria-label="Trang chủ">
+        <span class="logo-mark">TB</span>
+        <span class="logo-text">HỌC TOEIC<br /><span>CÙNG THẦY TRẦN BẰNG</span></span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="grammar.html" class="active">25 chuyên đề</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>25 chuyên đề ngữ pháp</h1>
+    <p class="muted">Chọn một chuyên đề đang mở để làm bài. Các chuyên đề khác sẽ được mở dần.</p>
+    <div class="grid" id="topicGrid"></div>
+  </main>
+
+  <footer class="site-footer">© HỌC TOEIC CÙNG THẦY TRẦN BẰNG</footer>
+
+  <script src="data/topics.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      const { el, statusBadge, canStart } = window.App;
+      const grid = document.getElementById("topicGrid");
+      (window.GRAMMAR_TOPICS || []).forEach((t, i) => {
+        const open = canStart(t);
+        const inner = [
+          el("div", { style: "display:flex;justify-content:space-between;gap:8px;align-items:center" },
+            el("span", { class: "topic-code" }, "Chuyên đề " + String(i + 1).padStart(2, "0")),
+            statusBadge(t.status)
+          ),
+          el("h3", {}, t.title),
+          el("p", { class: "desc" }, t.description || (t.status === "coming" ? "Nội dung đang được cập nhật." : ""))
+        ];
+        grid.append(el("a", {
+          class: "card topic-card",
+          href: "topic.html?id=" + encodeURIComponent(t.id),
+          style: open ? null : "opacity:.8"
+        }, inner));
+      });
+    })();
+  </script>
+</body>
+</html>

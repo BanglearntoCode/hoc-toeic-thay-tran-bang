@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HỌC TOEIC CÙNG THẦY TRẦN BẰNG</title>
+  <meta name="description" content="Website học và làm bài tập tiếng Anh – HỌC TOEIC CÙNG THẦY TRẦN BẰNG." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html" aria-label="Trang chủ">
+        <span class="logo-mark">TB</span>
+        <span class="logo-text">HỌC TOEIC<br /><span>CÙNG THẦY TRẦN BẰNG</span></span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="active">Trang chủ</a>
+        <a href="grammar.html">25 chuyên đề</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <h1>HỌC TOEIC CÙNG THẦY TRẦN BẰNG</h1>
+        <p>Học chắc ngữ pháp, luyện bài tập mỗi ngày và nộp bài trực tuyến cho thầy chấm. Làm bài ngay trên điện thoại, không cần tạo tài khoản.</p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="grammar.html">📘 Vào 25 chuyên đề ngữ pháp</a>
+        </div>
+      </div>
+      <!-- Thay "TB" bằng ảnh giáo viên: <img src="assets/img/thay-tran-bang.jpg" alt="Thầy Trần Bằng" /> -->
+      <div class="hero-photo" aria-hidden="true">TB</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Khóa học</h2>
+    <p class="section-sub">Chọn khóa học để bắt đầu.</p>
+
+    <div class="grid" id="courses">
+      <div class="card course-card">
+        <span class="badge badge-open" style="align-self:flex-start">Đang mở</span>
+        <h3>Khóa 25 chuyên đề ngữ pháp</h3>
+        <p class="muted">Mỗi chuyên đề gồm trắc nghiệm, tự điền đáp án và dịch Việt – Anh. Các chuyên đề sẽ được mở dần.</p>
+        <a class="btn" href="grammar.html">Vào học</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">Khóa luyện đề</h2>
+    <p class="section-sub">Các khóa đang được chuẩn bị, sẽ sớm ra mắt.</p>
+    <div class="grid" id="otherCourses"></div>
+  </main>
+
+  <footer class="site-footer">© HỌC TOEIC CÙNG THẦY TRẦN BẰNG</footer>
+
+  <script src="data/topics.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      const { el } = window.App;
+      const box = document.getElementById("otherCourses");
+      (window.OTHER_COURSES || []).forEach((c) => {
+        box.append(el("div", { class: "card course-card disabled" },
+          el("span", { class: "badge badge-coming", style: "align-self:flex-start" }, c.status || "Sắp ra mắt"),
+          el("h3", {}, c.title),
+          el("p", { class: "muted" }, c.description || ""),
+          el("button", { class: "btn btn-ghost", disabled: true }, "Sắp ra mắt")
+        ));
+      });
+    })();
+  </script>
+</body>
+</html>
