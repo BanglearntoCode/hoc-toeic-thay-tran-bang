@@ -353,13 +353,14 @@
       const nav = el("div", { class: "quiz-actions" },
         el("div", { class: "btn-row" },
           prev ? el("button", { class: "btn btn-ghost", type: "button", onclick: () => { switchPart(prev); window.scrollTo(0, 0); } }, "← " + INFO[prev].part) : null),
+        // Phần A, B: chỉ có "Lưu và tiếp tục". Phần cuối: nút "Nộp bài".
         el("div", { class: "btn-row" },
-          el("button", { class: "btn btn-outline", type: "button", onclick: () => {
-            saveDraft(true);
-            if (next) { switchPart(next); window.scrollTo(0, 0); toast("Đã lưu. Chuyển sang " + INFO[next].part); }
-            else toast("Đã lưu bài làm tạm thời");
-          } }, next ? "Lưu và tiếp tục →" : "Lưu bài"),
-          el("button", { class: "btn", type: "button", onclick: confirmSubmit }, "Nộp bài")));
+          next
+            ? el("button", { class: "btn btn-outline", type: "button", onclick: () => {
+                saveDraft(true);
+                switchPart(next); window.scrollTo(0, 0); toast("Đã lưu. Chuyển sang " + INFO[next].part);
+              } }, "Lưu và tiếp tục →")
+            : el("button", { class: "btn", type: "button", onclick: confirmSubmit }, "Nộp bài")));
 
       const node = el("section", { class: "card hidden" },
         el("h2", { style: "font-size:1.2rem;margin-bottom:4px" }, `${INFO[t].part} – ${INFO[t].label}`),
