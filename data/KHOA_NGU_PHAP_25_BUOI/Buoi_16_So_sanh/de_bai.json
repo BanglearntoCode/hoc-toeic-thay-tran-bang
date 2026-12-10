@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B16",
+  "title": "So sánh (Comparisons)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn một đáp án đúng nhất."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Điền dạng so sánh đúng hoặc cụm từ theo gợi ý. Không lặp từ đã có ngoài ô trống."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch sang tiếng Anh theo cấu trúc gợi ý. Có thể có nhiều cách dịch đúng."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B16-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "This bag is much ___ than mine. (heavy)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "heavier"
+        },
+        {
+          "id": "B",
+          "text": "more heavier"
+        },
+        {
+          "id": "C",
+          "text": "heaviest"
+        },
+        {
+          "id": "D",
+          "text": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "The shoes in this shop are cheaper than ___ in that shop.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "it"
+        },
+        {
+          "id": "B",
+          "text": "that"
+        },
+        {
+          "id": "C",
+          "text": "this"
+        },
+        {
+          "id": "D",
+          "text": "those"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "Of all the students, Linh answers the ___. (quickly)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "most quick"
+        },
+        {
+          "id": "B",
+          "text": "more quickly"
+        },
+        {
+          "id": "C",
+          "text": "quickliest"
+        },
+        {
+          "id": "D",
+          "text": "most quickly"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "My new bag is ___ than my old one. (light)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "lighter"
+        },
+        {
+          "id": "B",
+          "text": "more lighter"
+        },
+        {
+          "id": "C",
+          "text": "lightest"
+        },
+        {
+          "id": "D",
+          "text": "light"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "My cold is ___ today than yesterday. (bad)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "badder"
+        },
+        {
+          "id": "B",
+          "text": "more worse"
+        },
+        {
+          "id": "C",
+          "text": "worse"
+        },
+        {
+          "id": "D",
+          "text": "worst"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "This street is ___ than that one. (wide)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "widest"
+        },
+        {
+          "id": "B",
+          "text": "wider"
+        },
+        {
+          "id": "C",
+          "text": "widder"
+        },
+        {
+          "id": "D",
+          "text": "more wider"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "It is one of the most popular ___ in the city.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "shop"
+        },
+        {
+          "id": "B",
+          "text": "shops"
+        },
+        {
+          "id": "C",
+          "text": "a shop"
+        },
+        {
+          "id": "D",
+          "text": "the shop"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "Of the four bags, this is the ___. (heavy)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "heaviest"
+        },
+        {
+          "id": "B",
+          "text": "most heaviest"
+        },
+        {
+          "id": "C",
+          "text": "heavyest"
+        },
+        {
+          "id": "D",
+          "text": "heavier"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "We need as ___ water as they do.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "more"
+        },
+        {
+          "id": "B",
+          "text": "many"
+        },
+        {
+          "id": "C",
+          "text": "much"
+        },
+        {
+          "id": "D",
+          "text": "most"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "This book is ___ than that book. (interesting)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "interestinger"
+        },
+        {
+          "id": "B",
+          "text": "more interesting"
+        },
+        {
+          "id": "C",
+          "text": "more interestinger"
+        },
+        {
+          "id": "D",
+          "text": "most interesting"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "July was the ___ month of that year. (hot)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "hottest"
+        },
+        {
+          "id": "B",
+          "text": "hotest"
+        },
+        {
+          "id": "C",
+          "text": "most hottest"
+        },
+        {
+          "id": "D",
+          "text": "hotter"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "The first question is ___ than the last one. (easy)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "easiest"
+        },
+        {
+          "id": "B",
+          "text": "more easier"
+        },
+        {
+          "id": "C",
+          "text": "easyer"
+        },
+        {
+          "id": "D",
+          "text": "easier"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "It is getting ___. (cold; ngày càng)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "colder and colder"
+        },
+        {
+          "id": "B",
+          "text": "more colder and colder"
+        },
+        {
+          "id": "C",
+          "text": "cold and cold"
+        },
+        {
+          "id": "D",
+          "text": "coldest and coldest"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "My bag is ___ yours.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so heavy than"
+        },
+        {
+          "id": "B",
+          "text": "as heavier as"
+        },
+        {
+          "id": "C",
+          "text": "heavy as"
+        },
+        {
+          "id": "D",
+          "text": "as heavy as"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "The town is becoming ___. (busy; ngày càng)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "busier and busier"
+        },
+        {
+          "id": "B",
+          "text": "busiest and busiest"
+        },
+        {
+          "id": "C",
+          "text": "more busier"
+        },
+        {
+          "id": "D",
+          "text": "busy and busier"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "This job is ___ than my old job. (difficult)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "most difficult"
+        },
+        {
+          "id": "B",
+          "text": "difficulter"
+        },
+        {
+          "id": "C",
+          "text": "more difficulter"
+        },
+        {
+          "id": "D",
+          "text": "more difficult"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "The harder you study, ___ you learn. (much)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "most"
+        },
+        {
+          "id": "B",
+          "text": "the most"
+        },
+        {
+          "id": "C",
+          "text": "the more"
+        },
+        {
+          "id": "D",
+          "text": "more"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "My sister is ___ than I am. (old)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "elder"
+        },
+        {
+          "id": "B",
+          "text": "oldest"
+        },
+        {
+          "id": "C",
+          "text": "older"
+        },
+        {
+          "id": "D",
+          "text": "eldest"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "The two tests have the same difficulty. Test A is ___ Test B.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "easier than"
+        },
+        {
+          "id": "B",
+          "text": "as easy as"
+        },
+        {
+          "id": "C",
+          "text": "the easiest"
+        },
+        {
+          "id": "D",
+          "text": "less easy than"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "The kitchen is ___ than the bathroom. (small)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "smallest"
+        },
+        {
+          "id": "B",
+          "text": "smaller"
+        },
+        {
+          "id": "C",
+          "text": "small"
+        },
+        {
+          "id": "D",
+          "text": "more smaller"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "This box is twice ___ heavy as that one.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "as"
+        },
+        {
+          "id": "B",
+          "text": "the"
+        },
+        {
+          "id": "C",
+          "text": "more"
+        },
+        {
+          "id": "D",
+          "text": "than"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "The bus is ___ than the taxi. (comfortable)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "comfortabler"
+        },
+        {
+          "id": "B",
+          "text": "most comfortable"
+        },
+        {
+          "id": "C",
+          "text": "more comfortabler"
+        },
+        {
+          "id": "D",
+          "text": "more comfortable"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "She drives ___ than I do. (carefully)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "carefullier"
+        },
+        {
+          "id": "B",
+          "text": "more carefully"
+        },
+        {
+          "id": "C",
+          "text": "most carefully"
+        },
+        {
+          "id": "D",
+          "text": "more careful"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "That was the ___ film of the three. (interesting)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "interestingest"
+        },
+        {
+          "id": "B",
+          "text": "most interesting"
+        },
+        {
+          "id": "C",
+          "text": "most interestinger"
+        },
+        {
+          "id": "D",
+          "text": "more interesting"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Tom works ___ than last month. (hard)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "more harder"
+        },
+        {
+          "id": "B",
+          "text": "hard"
+        },
+        {
+          "id": "C",
+          "text": "hardest"
+        },
+        {
+          "id": "D",
+          "text": "harder"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Your English is ___ than mine. (good)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "gooder"
+        },
+        {
+          "id": "B",
+          "text": "better"
+        },
+        {
+          "id": "C",
+          "text": "best"
+        },
+        {
+          "id": "D",
+          "text": "more better"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "The second task is ___ difficult than the first. (ít khó hơn)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the least"
+        },
+        {
+          "id": "B",
+          "text": "least"
+        },
+        {
+          "id": "C",
+          "text": "less"
+        },
+        {
+          "id": "D",
+          "text": "little"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "Of the five workers, she speaks the ___. (politely)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "more politely"
+        },
+        {
+          "id": "B",
+          "text": "most politely"
+        },
+        {
+          "id": "C",
+          "text": "most polite"
+        },
+        {
+          "id": "D",
+          "text": "politelier"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "The price of this bag is lower than ___ of that bag.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "these"
+        },
+        {
+          "id": "B",
+          "text": "they"
+        },
+        {
+          "id": "C",
+          "text": "those"
+        },
+        {
+          "id": "D",
+          "text": "that"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "The warmer it gets, ___ I feel. (happy)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the happier"
+        },
+        {
+          "id": "B",
+          "text": "happier"
+        },
+        {
+          "id": "C",
+          "text": "more happier"
+        },
+        {
+          "id": "D",
+          "text": "the happiest"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "The more you practice, ___ you become at English. (good)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the best"
+        },
+        {
+          "id": "B",
+          "text": "better"
+        },
+        {
+          "id": "C",
+          "text": "the better"
+        },
+        {
+          "id": "D",
+          "text": "the gooder"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "Today is ___ than yesterday. (hot)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "hottest"
+        },
+        {
+          "id": "B",
+          "text": "hotter"
+        },
+        {
+          "id": "C",
+          "text": "more hotter"
+        },
+        {
+          "id": "D",
+          "text": "hoter"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "He speaks English ___ his sister.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "as clear than"
+        },
+        {
+          "id": "B",
+          "text": "as clearer as"
+        },
+        {
+          "id": "C",
+          "text": "as clearly as"
+        },
+        {
+          "id": "D",
+          "text": "more clearly as"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "The course is becoming ___. (interesting; ngày càng)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "more interesting and most interesting"
+        },
+        {
+          "id": "B",
+          "text": "more and more interesting"
+        },
+        {
+          "id": "C",
+          "text": "interestinger and interestinger"
+        },
+        {
+          "id": "D",
+          "text": "most and most interesting"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "Lan runs ___ her brother.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "as faster as"
+        },
+        {
+          "id": "B",
+          "text": "fast than"
+        },
+        {
+          "id": "C",
+          "text": "as fast as"
+        },
+        {
+          "id": "D",
+          "text": "as fastest as"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "The longer we wait, ___ we become. (tired)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the more tired"
+        },
+        {
+          "id": "B",
+          "text": "the most tired"
+        },
+        {
+          "id": "C",
+          "text": "more tired"
+        },
+        {
+          "id": "D",
+          "text": "the tireder"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "This is the ___ room in the house. (large)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "larggest"
+        },
+        {
+          "id": "B",
+          "text": "larger"
+        },
+        {
+          "id": "C",
+          "text": "largest"
+        },
+        {
+          "id": "D",
+          "text": "most largest"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "This room is not ___ that one.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "as bright as"
+        },
+        {
+          "id": "B",
+          "text": "as brightest as"
+        },
+        {
+          "id": "C",
+          "text": "as brighter as"
+        },
+        {
+          "id": "D",
+          "text": "bright than"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "The room is getting ___. (comfortable; ngày càng kém)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "comfortabler and comfortabler"
+        },
+        {
+          "id": "B",
+          "text": "more and more comfortable"
+        },
+        {
+          "id": "C",
+          "text": "less and less comfortable"
+        },
+        {
+          "id": "D",
+          "text": "least and least comfortable"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "The earlier we leave, ___ we arrive. (early)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the earliest"
+        },
+        {
+          "id": "B",
+          "text": "the earlier"
+        },
+        {
+          "id": "C",
+          "text": "early"
+        },
+        {
+          "id": "D",
+          "text": "earlier"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "This is the ___ hotel in town. (expensive)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "more expensive"
+        },
+        {
+          "id": "B",
+          "text": "most expensiver"
+        },
+        {
+          "id": "C",
+          "text": "expensivest"
+        },
+        {
+          "id": "D",
+          "text": "most expensive"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "Ben is the ___ boy in the class. (tall)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "tall"
+        },
+        {
+          "id": "B",
+          "text": "taller"
+        },
+        {
+          "id": "C",
+          "text": "tallest"
+        },
+        {
+          "id": "D",
+          "text": "most tallest"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "Of the two rooms, this is the ___. (large)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "large"
+        },
+        {
+          "id": "B",
+          "text": "larger"
+        },
+        {
+          "id": "C",
+          "text": "largest"
+        },
+        {
+          "id": "D",
+          "text": "most large"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "This is the ___ question of all. (easy)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "easiest"
+        },
+        {
+          "id": "B",
+          "text": "easyest"
+        },
+        {
+          "id": "C",
+          "text": "easier"
+        },
+        {
+          "id": "D",
+          "text": "most easiest"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "English is becoming ___ for her. (easy; ngày càng)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "easy and easier"
+        },
+        {
+          "id": "B",
+          "text": "more easier and easier"
+        },
+        {
+          "id": "C",
+          "text": "easier and easier"
+        },
+        {
+          "id": "D",
+          "text": "easiest and easiest"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "There are ___ people here today than yesterday. (ít hơn; dạng chuẩn với danh từ đếm được)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "few"
+        },
+        {
+          "id": "B",
+          "text": "least"
+        },
+        {
+          "id": "C",
+          "text": "fewest"
+        },
+        {
+          "id": "D",
+          "text": "fewer"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "Our school is ___ from here than the bank. (far)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "farther"
+        },
+        {
+          "id": "B",
+          "text": "farthest"
+        },
+        {
+          "id": "C",
+          "text": "farer"
+        },
+        {
+          "id": "D",
+          "text": "more farther"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "I have ___ free time than you. (ít hơn)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "fewer"
+        },
+        {
+          "id": "B",
+          "text": "little"
+        },
+        {
+          "id": "C",
+          "text": "least"
+        },
+        {
+          "id": "D",
+          "text": "less"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "Of all the players, he plays the ___. (well)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "best"
+        },
+        {
+          "id": "B",
+          "text": "most better"
+        },
+        {
+          "id": "C",
+          "text": "goodest"
+        },
+        {
+          "id": "D",
+          "text": "better"
+        }
+      ]
+    },
+    {
+      "id": "B16-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "I have as ___ books as my sister.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "much"
+        },
+        {
+          "id": "B",
+          "text": "more"
+        },
+        {
+          "id": "C",
+          "text": "most"
+        },
+        {
+          "id": "D",
+          "text": "many"
+        }
+      ]
+    },
+    {
+      "id": "B16-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "Her voice is getting ___. (quiet; ngày càng, dùng -er)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "This is the ___ seat on the bus. (comfortable)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "This is one of the ___ books on the list. (useful)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "Of the two coats, the blue one is the ___. (warm)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "The hotel is ___ than the guest house. (expensive)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "The water is ___ today than yesterday. (cold)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "Please speak ___ than before. (slowly)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "This chair is ___ than that chair. (low)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "The days are getting ___. (long; ngày càng)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "The baby looks ___ today than yesterday. (happy)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "He drinks as ___ milk as I do. (much/many)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "This phone is a bit ___ than mine. (cheap)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "Today is the ___ day of the week so far. (cold)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "Our new office is ___ than the old one. (modern)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "___ the room is, the better I can study. (quiet; dùng -er)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "The baby is getting ___. (big; ngày càng)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "My bag is ___ as heavy as yours. (gấp ba lần)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "They have ___ chairs than we do. (nhiều hơn)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "My phone is ___ yours. (as ... as; new)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "She feels ___ now than she did this morning. (well)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "This box is ___ than that one. (big)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "The work is becoming ___. (difficult; ngày càng)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "That is the ___ dog in the park. (small)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "This is the ___ street in our town. (wide)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "Of all the drivers here, he drives the ___. (carefully)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "The less I sleep, ___ I feel. (bad)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "This is the ___ lesson in the book. (short)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "She has as ___ pens as I do. (much/many)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "The blue car is not ___ the red car. (as ... as; fast)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "It was the ___ part of the test. (difficult)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "Of the three routes, this one goes the ___ from town. (far)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "The cheaper the ticket is, ___ I am. (happy)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "The weather here is warmer than ___ in my hometown. (từ thay thế)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "My sister gets up ___ than I do. (early)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "The library is ___ from my home than the shop. (far)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "That is the ___ picture in the room. (beautiful)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "She is the ___ person in the room. (young)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "This is the ___ day of my holiday. (bad)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "This park is ___ than the one near my house. (beautiful)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "The more I read, ___ I understand. (much)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "The windows in this room are larger than ___ in the kitchen. (từ thay thế)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "Of all the teams, ours has the ___ players. (ít nhất; few)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "Of all the workers, he has the ___ ideas for this project. (good)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "These shoes are ___ those shoes. (as ... as; comfortable)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "The tickets are getting ___. (expensive; ngày càng)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "This chair is far ___ comfortable than that one. (nhiều hơn)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "The faster you walk, ___ you get home. (soon)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "I get up ___ my dad. (as ... as; early)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "She sings ___ Mai. (as ... as; well)",
+      "points": 1
+    },
+    {
+      "id": "B16-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "My coat is ___ than yours. (long)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Càng chờ lâu, chúng tôi càng mệt. (the ... the ...)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Đó là một trong những bộ phim thú vị nhất mà tôi từng xem. (one of)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Đây là kết quả tệ nhất trong ba kết quả. (bad)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Chiếc bàn này dài gấp đôi chiếc bàn kia. (twice as ... as)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Bài tập này khó hơn bài tập hôm qua. (difficult)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Hôm nay tôi cảm thấy khỏe hơn hôm qua. (well)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Trong hai chiếc túi, chiếc màu xanh nhẹ hơn. (of the two)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Chiếc xe này đắt hơn chiếc xe kia rất nhiều. (much)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Tôi có nhiều sách bằng em gái tôi. (as many ... as)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Anh trai tôi cao hơn tôi. (tall)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Nam là học sinh cao nhất lớp. (tall)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Chiếc váy này rẻ hơn chiếc váy kia. (cheap)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Bài học ngày càng thú vị. (interesting)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Cô ấy nói rõ ràng hơn tôi. (clearly)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Đây là chiếc hộp lớn nhất trong ba chiếc. (big)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Tôi không chạy nhanh bằng bạn. (not as ... as)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Bạn càng luyện tập nhiều, bạn càng nói tiếng Anh tốt. (the ... the ...)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Chiếc bàn này cao bằng chiếc bàn kia. (as ... as)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Đây là nhà hàng nổi tiếng nhất trong thị trấn. (famous)",
+      "points": 1
+    },
+    {
+      "id": "B16-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Trời ngày càng nóng. (hot)",
+      "points": 1
+    }
+  ]
+}

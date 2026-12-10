@@ -3,9 +3,11 @@
 Website gửi bài nộp đến một **Google Apps Script Web App**. Web App chạy dưới tài khoản Google của giáo viên, chấm phần trắc nghiệm/tự điền theo sheet `DAP_AN` và ghi kết quả vào spreadsheet. Học sinh **không cần đăng nhập Google** và **không đọc được** dữ liệu trong spreadsheet.
 
 ```
-Trình duyệt học sinh ──POST bài làm──▶ Apps Script Web App ──ghi──▶ Google Spreadsheet (riêng của giáo viên)
-                     ◀── "đã ghi nhận" ──
+Trình duyệt học sinh ──POST bài làm (mã câu + câu trả lời)──▶ Apps Script Web App ──đọc DAP_AN, chấm, ghi──▶ Google Spreadsheet (riêng của giáo viên)
+                     ◀── "đã ghi nhận" + kết quả chấm của CHÍNH bài vừa nộp ──
 ```
+
+Đáp án chỉ nằm trong sheet `DAP_AN`. Trình duyệt chỉ nhận đáp án/giải thích của bài vừa nộp, **sau khi** bài đã được ghi vào spreadsheet.
 
 ## Bước 1. Tạo Spreadsheet
 1. Vào https://sheets.google.com, tạo bảng tính mới, đặt tên ví dụ `Bài nộp – Học TOEIC cùng Thầy Trần Bằng`.
@@ -23,8 +25,11 @@ Trình duyệt học sinh ──POST bài làm──▶ Apps Script Web App ─�
 ## Bước 3. Tạo sheet và cấp quyền
 1. Ở thanh trên cùng, chọn hàm `setup` → bấm **Run**.
 2. Google hỏi quyền: chọn tài khoản của bạn → *Advanced* → *Go to … (unsafe)* → **Allow**. (Đây là script của chính bạn.)
-3. Bảng tính sẽ có 2 sheet: `TONG_HOP` (tổng hợp bài nộp) và `DAP_AN` (đáp án, đang có vài dòng **DỮ LIỆU MẪU – CẦN THAY THẾ** cho `grammar-01`).
-4. (Tùy chọn) Chạy hàm `testSubmit` để thử ghi một bài nộp giả. Kiểm tra `TONG_HOP` có thêm 1 dòng và có 1 sheet chi tiết mới. Xóa dòng/sheet thử sau đó.
+3. Bảng tính sẽ có 2 sheet: `TONG_HOP` (tổng hợp bài nộp) và `DAP_AN` (đáp án, đang trống).
+4. Nhập file CSV đáp án vào sheet `DAP_AN` theo [HUONG-DAN-GIAO-VIEN.md – mục 2](HUONG-DAN-GIAO-VIEN.md#2-nhập-đáp-án-vào-sheet-dap_an). Chạy hàm `kiemTraDapAn` để xem số câu theo từng buổi (B03–B25 mỗi buổi 120 câu).
+5. (Tùy chọn) Chạy hàm `testSubmitLesson` để thử ghi một bài nộp giả của Buổi 3. Kiểm tra `TONG_HOP` có thêm 1 dòng và có 1 sheet chi tiết mới. Xóa dòng/sheet thử sau đó.
+
+> Đã từng chạy bản cũ? Sheet `TONG_HOP` cũ được giữ nguyên, Apps Script tự thêm các cột mới vào cuối (Dạng đề, Mã đề, Điểm tạm tính, Số câu chờ giáo viên chấm, Số câu chưa trả lời) ở lần nộp đầu tiên.
 
 ## Bước 4. Triển khai Web App
 1. Bấm **Deploy → New deployment** → biểu tượng ⚙ → chọn **Web app**.
@@ -51,19 +56,19 @@ Sau khi sửa `Code.gs`, phải **Deploy → Manage deployments → ✏ Edit →
 ## Cấu trúc dữ liệu được ghi
 
 ### Sheet `TONG_HOP`
-Mỗi dòng = một lần nộp: Mã bài nộp · Thời gian nộp · Họ và tên · Lớp · Mã chuyên đề · Tên chuyên đề · Tổng số câu đã trả lời · Điểm trắc nghiệm · Điểm phần tự điền · Trạng thái chấm phần dịch · Tên sheet chi tiết · Trạng thái ghi nhận · Mã kỹ thuật (dùng để chống nộp trùng, đừng sửa).
+Mỗi dòng = một lần nộp (bài mới luôn thêm dòng mới, không ghi đè): Mã bài nộp · Thời gian nộp · Họ và tên · Lớp · Mã chuyên đề (mã buổi, ví dụ `B03`) · Tên chuyên đề (tên buổi) · Tổng số câu đã trả lời · Điểm trắc nghiệm · Điểm phần tự điền · Trạng thái chấm phần dịch · Tên sheet chi tiết · Trạng thái ghi nhận · Mã kỹ thuật (chống nộp trùng, đừng sửa) · Dạng đề · Mã đề · Điểm tạm tính (câu chấm tự động) · Số câu chờ giáo viên chấm · Số câu chưa trả lời.
 
-- Điểm hiển thị dạng `số câu đúng / số câu có đáp án`. Câu chưa có đáp án trong `DAP_AN` hiện "Chưa có đáp án" và không tính điểm.
-- Phần dịch luôn là "Chờ chấm". Giáo viên chấm trong sheet chi tiết rồi tự cập nhật cột này.
+- Điểm dạng `số câu đúng / số câu chấm tự động`. Câu chờ giáo viên chấm không tính vào điểm tạm tính.
+- Phần dịch luôn "Chờ chấm". Giáo viên chấm trong sheet chi tiết rồi tự cập nhật cột này.
 
 ### Sheet chi tiết (mỗi bài nộp một sheet)
-Tên dạng `20261209_TOEIC_GEN1_NGUYEN_VAN_A_GR01_ID1A2B3C4D` (bỏ dấu, chỉ chữ/số/gạch dưới, tự thêm `_2`, `_3` nếu trùng). Gồm thông tin học sinh và bảng: Phần · Mã câu · Nội dung câu hỏi · Câu trả lời · Đáp án đúng · Kết quả chấm tự động · Ghi chú chấm bài.
-
-Học sinh nộp nhiều lần → mỗi lần là một mã bài nộp và một sheet mới, không ghi đè bài cũ.
+Tên dạng `20261210_TOEIC_GEN1_NGUYEN_VAN_A_B03_D30_ID1A2B3C4D` (ngày · lớp · họ tên · buổi · dạng đề `D30`/`D50`/`FULL` · mã bài nộp). Phần đầu ghi thông tin bài nộp, **mã đề** và **danh sách câu đã bốc theo đúng thứ tự học sinh thấy**. Bảng bên dưới: STT · Phần · Mã câu · Nội dung câu hỏi · Câu trả lời của học sinh · Đáp án đúng / được chấp nhận · Kết quả chấm tự động (Đúng / Sai / Bỏ trống / Chờ giáo viên chấm) · Điểm (1/0, để trống với câu chờ chấm) · Giải thích · Ghi chú chấm bài.
 
 ## Cơ chế an toàn đã có
 - Kiểm tra dữ liệu ở cả website và Apps Script (tên, lớp trong danh sách, mã chuyên đề, mã câu, độ dài câu trả lời).
 - Chống chèn công thức vào spreadsheet (giá trị bắt đầu bằng `=`, `+`, `-`, `@`).
+- Apps Script kiểm tra đề nộp lên: đúng số câu theo dạng đề, không trùng câu, mọi mã câu thuộc buổi đã chọn và có trong `DAP_AN`.
+- Không có chức năng đọc bài: học sinh chỉ nhận kết quả của chính bài mình vừa nộp, không xem được danh sách hay bài làm của người khác.
 - Mỗi bài làm có mã duy nhất. Nếu mạng lỗi và học sinh bấm "Nộp lại", Apps Script nhận ra mã cũ và không ghi trùng.
 - Dùng khóa (LockService) để nhiều học sinh nộp cùng lúc không ghi đè nhau.
 - Website chỉ báo "Nộp bài thành công" khi Apps Script trả về xác nhận đã ghi.

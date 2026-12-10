@@ -21,34 +21,44 @@
   </header>
 
   <main class="container">
-    <h1>25 chuyên đề ngữ pháp</h1>
-    <p class="muted">Chọn một chuyên đề đang mở để làm bài. Các chuyên đề khác sẽ được mở dần.</p>
-    <div class="grid" id="topicGrid"></div>
+    <h1 id="courseTitle">25 chuyên đề ngữ pháp</h1>
+    <p class="muted">Chọn một buổi đang mở, sau đó chọn dạng đề (30 câu, 50 câu hoặc đề full) để làm bài. Các buổi khác sẽ được mở dần.</p>
+    <div class="grid" id="topicGrid"><div class="card muted">Đang tải danh sách buổi học...</div></div>
   </main>
 
   <footer class="site-footer">© HỌC TOEIC CÙNG THẦY TRẦN BẰNG</footer>
 
-  <script src="data/topics.js"></script>
+  <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/course.js"></script>
   <script>
     (function () {
-      const { el, statusBadge, canStart } = window.App;
+      const { el, statusBadge, Course } = window.App;
       const grid = document.getElementById("topicGrid");
-      (window.GRAMMAR_TOPICS || []).forEach((t, i) => {
-        const open = canStart(t);
-        const inner = [
-          el("div", { style: "display:flex;justify-content:space-between;gap:8px;align-items:center" },
-            el("span", { class: "topic-code" }, "Chuyên đề " + String(i + 1).padStart(2, "0")),
-            statusBadge(t.status)
-          ),
-          el("h3", {}, t.title),
-          el("p", { class: "desc" }, t.description || (t.status === "coming" ? "Nội dung đang được cập nhật." : ""))
-        ];
-        grid.append(el("a", {
-          class: "card topic-card",
-          href: "topic.html#" + encodeURIComponent(t.id),
-          style: open ? null : "opacity:.8"
-        }, inner));
+      Course.loadCourse().then(({ list }) => {
+        grid.innerHTML = "";
+        if (!list.length) { grid.append(el("div", { class: "card muted" }, "Chưa có buổi học nào.")); return; }
+        list.forEach((l) => {
+          const counts = l.report && l.report.counts;
+          const inner = [
+            el("div", { style: "display:flex;justify-content:space-between;gap:8px;align-items:center" },
+              el("span", { class: "topic-code" }, "Buổi " + String(l.number).padStart(2, "0")),
+              statusBadge(l.available ? "open" : "coming")),
+            el("h3", {}, l.title),
+            l.available
+              ? el("p", { class: "desc" }, counts
+                  ? `Ngân hàng: ${counts.multiple_choice} trắc nghiệm · ${counts.fill_blank} tự điền · ${counts.translation} dịch`
+                  : "Chọn đề 30 câu, 50 câu hoặc đề full.")
+              : el("p", { class: "desc lesson-reason" }, "Chưa mở: " + l.reasons[0])
+          ];
+          grid.append(l.available
+            ? el("a", { class: "card topic-card", href: Course.lessonUrl(l) }, inner)
+            : el("div", { class: "card topic-card is-locked", title: l.reasons.join("\n") }, inner));
+        });
+      }).catch((e) => {
+        console.error(e);
+        grid.innerHTML = "";
+        grid.append(el("div", { class: "card alert alert-error" }, "Không tải được danh sách buổi học. " + e.message));
       });
     })();
   </script>

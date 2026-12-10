@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B22",
+  "title": "Cấu tạo từ (Word Formation)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn dạng từ đúng để hoàn thành câu."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Điền dạng đúng của từ gốc trong ngoặc. Chú ý nghĩa, từ loại và chính tả."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch sang tiếng Anh, sử dụng dạng phù hợp của từ gợi ý."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B22-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "She finished the task ___. (một cách dễ dàng)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "easily"
+        },
+        {
+          "id": "B",
+          "text": "uneasy"
+        },
+        {
+          "id": "C",
+          "text": "ease"
+        },
+        {
+          "id": "D",
+          "text": "easy"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "Thank you for your ___ to the party.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "inviting"
+        },
+        {
+          "id": "B",
+          "text": "invitation"
+        },
+        {
+          "id": "C",
+          "text": "invite"
+        },
+        {
+          "id": "D",
+          "text": "invited"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "This tool can ___ small pictures on the screen.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "enlarge"
+        },
+        {
+          "id": "B",
+          "text": "large"
+        },
+        {
+          "id": "C",
+          "text": "largeness"
+        },
+        {
+          "id": "D",
+          "text": "largely"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "We need a ___ answer to this problem. (sáng tạo)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "creation"
+        },
+        {
+          "id": "B",
+          "text": "create"
+        },
+        {
+          "id": "C",
+          "text": "creative"
+        },
+        {
+          "id": "D",
+          "text": "creatively"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "This answer is ___; please check it again.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "correction"
+        },
+        {
+          "id": "B",
+          "text": "incorrect"
+        },
+        {
+          "id": "C",
+          "text": "correctly"
+        },
+        {
+          "id": "D",
+          "text": "correct"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "The school plans a major ___ to its heating system next year.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "improving"
+        },
+        {
+          "id": "B",
+          "text": "improvement"
+        },
+        {
+          "id": "C",
+          "text": "improve"
+        },
+        {
+          "id": "D",
+          "text": "improved"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "The famous ___ played the main role in the film.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "act"
+        },
+        {
+          "id": "B",
+          "text": "action"
+        },
+        {
+          "id": "C",
+          "text": "active"
+        },
+        {
+          "id": "D",
+          "text": "actor"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "The city needs better public ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "transporting"
+        },
+        {
+          "id": "B",
+          "text": "transportable"
+        },
+        {
+          "id": "C",
+          "text": "transportation"
+        },
+        {
+          "id": "D",
+          "text": "transported"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "The ___ of the room is two meters.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "wide"
+        },
+        {
+          "id": "B",
+          "text": "width"
+        },
+        {
+          "id": "C",
+          "text": "widen"
+        },
+        {
+          "id": "D",
+          "text": "widely"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "My sister is a math ___ at a school.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "teach"
+        },
+        {
+          "id": "B",
+          "text": "taught"
+        },
+        {
+          "id": "C",
+          "text": "teaching"
+        },
+        {
+          "id": "D",
+          "text": "teacher"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Please speak ___ so everyone can hear you.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "clarity"
+        },
+        {
+          "id": "B",
+          "text": "clearness"
+        },
+        {
+          "id": "C",
+          "text": "clearly"
+        },
+        {
+          "id": "D",
+          "text": "clear"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "The company has hired a new ___ to help the manager.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "assist"
+        },
+        {
+          "id": "B",
+          "text": "assistance"
+        },
+        {
+          "id": "C",
+          "text": "assisted"
+        },
+        {
+          "id": "D",
+          "text": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "It is ___ to finish this in one minute; we need an hour.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "impossible"
+        },
+        {
+          "id": "B",
+          "text": "possibly"
+        },
+        {
+          "id": "C",
+          "text": "possibility"
+        },
+        {
+          "id": "D",
+          "text": "possible"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "It is ___ to park here; the sign says NO PARKING.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "legal"
+        },
+        {
+          "id": "B",
+          "text": "illegal"
+        },
+        {
+          "id": "C",
+          "text": "legality"
+        },
+        {
+          "id": "D",
+          "text": "legally"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "The film was so ___ that I nearly fell asleep.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "bore"
+        },
+        {
+          "id": "B",
+          "text": "bored"
+        },
+        {
+          "id": "C",
+          "text": "boring"
+        },
+        {
+          "id": "D",
+          "text": "boredom"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "I could ___ hear the speaker because the room was so noisy. (hầu như không)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "hardly"
+        },
+        {
+          "id": "B",
+          "text": "harden"
+        },
+        {
+          "id": "C",
+          "text": "hardness"
+        },
+        {
+          "id": "D",
+          "text": "hard"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "He waited ___ for his turn.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "impatient"
+        },
+        {
+          "id": "B",
+          "text": "patiently"
+        },
+        {
+          "id": "C",
+          "text": "patient"
+        },
+        {
+          "id": "D",
+          "text": "patience"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "The ___ asked me to fill in a form before the interview.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "interview"
+        },
+        {
+          "id": "B",
+          "text": "interviewing"
+        },
+        {
+          "id": "C",
+          "text": "interviewer"
+        },
+        {
+          "id": "D",
+          "text": "interviewed"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "We all value her ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "kind"
+        },
+        {
+          "id": "B",
+          "text": "unkind"
+        },
+        {
+          "id": "C",
+          "text": "kindly"
+        },
+        {
+          "id": "D",
+          "text": "kindness"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "The bus moves too ___ on this road.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "fastness"
+        },
+        {
+          "id": "B",
+          "text": "fastly"
+        },
+        {
+          "id": "C",
+          "text": "fastest"
+        },
+        {
+          "id": "D",
+          "text": "fast"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "We need to ___ this long text.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "short"
+        },
+        {
+          "id": "B",
+          "text": "shortly"
+        },
+        {
+          "id": "C",
+          "text": "shortness"
+        },
+        {
+          "id": "D",
+          "text": "shorten"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Their ___ began at school.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "friendship"
+        },
+        {
+          "id": "B",
+          "text": "friendly"
+        },
+        {
+          "id": "C",
+          "text": "befriend"
+        },
+        {
+          "id": "D",
+          "text": "friendliest"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "She sings very ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "well"
+        },
+        {
+          "id": "B",
+          "text": "goodly"
+        },
+        {
+          "id": "C",
+          "text": "good"
+        },
+        {
+          "id": "D",
+          "text": "goodness"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "The long walk was ___, so we needed a rest.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "tire"
+        },
+        {
+          "id": "B",
+          "text": "tiring"
+        },
+        {
+          "id": "C",
+          "text": "tired"
+        },
+        {
+          "id": "D",
+          "text": "tiredly"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "He works ___ every day to support his family. (chăm chỉ)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "hardly"
+        },
+        {
+          "id": "B",
+          "text": "hardness"
+        },
+        {
+          "id": "C",
+          "text": "hard"
+        },
+        {
+          "id": "D",
+          "text": "harden"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "The park is a ___ place to walk.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "loved"
+        },
+        {
+          "id": "B",
+          "text": "lovingly"
+        },
+        {
+          "id": "C",
+          "text": "love"
+        },
+        {
+          "id": "D",
+          "text": "lovely"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "Good food is important for your ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "healthy"
+        },
+        {
+          "id": "B",
+          "text": "unhealthy"
+        },
+        {
+          "id": "C",
+          "text": "healthily"
+        },
+        {
+          "id": "D",
+          "text": "health"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "The old pen is ___ because it has no ink and cannot be fixed.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "use"
+        },
+        {
+          "id": "B",
+          "text": "useful"
+        },
+        {
+          "id": "C",
+          "text": "useless"
+        },
+        {
+          "id": "D",
+          "text": "usefully"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "I was ___ by the sudden noise.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "surprise"
+        },
+        {
+          "id": "B",
+          "text": "surprised"
+        },
+        {
+          "id": "C",
+          "text": "surprisingly"
+        },
+        {
+          "id": "D",
+          "text": "surprising"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "The children were ___ when they heard the good news.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "excited"
+        },
+        {
+          "id": "B",
+          "text": "exciting"
+        },
+        {
+          "id": "C",
+          "text": "excitement"
+        },
+        {
+          "id": "D",
+          "text": "excite"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Her advice was very ___; it helped me find a job.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "helpful"
+        },
+        {
+          "id": "B",
+          "text": "helpfully"
+        },
+        {
+          "id": "C",
+          "text": "help"
+        },
+        {
+          "id": "D",
+          "text": "helpless"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "The teacher tried to ___ the lesson for beginners.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "simplify"
+        },
+        {
+          "id": "B",
+          "text": "simple"
+        },
+        {
+          "id": "C",
+          "text": "simplicity"
+        },
+        {
+          "id": "D",
+          "text": "simply"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "The driver stopped the car ___. (đột ngột)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "sudden"
+        },
+        {
+          "id": "B",
+          "text": "suddenly"
+        },
+        {
+          "id": "C",
+          "text": "more sudden"
+        },
+        {
+          "id": "D",
+          "text": "suddenness"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "The bus ___ stopped at the station.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "drive"
+        },
+        {
+          "id": "B",
+          "text": "driver"
+        },
+        {
+          "id": "C",
+          "text": "driving"
+        },
+        {
+          "id": "D",
+          "text": "driven"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "The room was ___, so we cleaned it before the guests came.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "tidiness"
+        },
+        {
+          "id": "B",
+          "text": "tidily"
+        },
+        {
+          "id": "C",
+          "text": "tidy"
+        },
+        {
+          "id": "D",
+          "text": "untidy"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "It was a ___ morning, so we took an umbrella.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "rain"
+        },
+        {
+          "id": "B",
+          "text": "raining"
+        },
+        {
+          "id": "C",
+          "text": "rained"
+        },
+        {
+          "id": "D",
+          "text": "rainy"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "The school wants to ___ its library with new computers.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "modernly"
+        },
+        {
+          "id": "B",
+          "text": "modernity"
+        },
+        {
+          "id": "C",
+          "text": "modernize"
+        },
+        {
+          "id": "D",
+          "text": "modern"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "The soup tastes ___. (ngon)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "good"
+        },
+        {
+          "id": "B",
+          "text": "goodness"
+        },
+        {
+          "id": "C",
+          "text": "goodly"
+        },
+        {
+          "id": "D",
+          "text": "well"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "I ___ with your idea; I have a different opinion.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "agreement"
+        },
+        {
+          "id": "B",
+          "text": "agree"
+        },
+        {
+          "id": "C",
+          "text": "agreeable"
+        },
+        {
+          "id": "D",
+          "text": "disagree"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "It is ___ to drive too fast in the rain.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "endanger"
+        },
+        {
+          "id": "B",
+          "text": "dangerously"
+        },
+        {
+          "id": "C",
+          "text": "dangerous"
+        },
+        {
+          "id": "D",
+          "text": "danger"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "The room was ___ quiet during the test.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "completely"
+        },
+        {
+          "id": "B",
+          "text": "completion"
+        },
+        {
+          "id": "C",
+          "text": "completed"
+        },
+        {
+          "id": "D",
+          "text": "complete"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "The lesson was ___; everyone wanted to learn more.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "interested"
+        },
+        {
+          "id": "B",
+          "text": "interesting"
+        },
+        {
+          "id": "C",
+          "text": "interestingly"
+        },
+        {
+          "id": "D",
+          "text": "interest"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "Our school has a ___ sports day each year.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "tradition"
+        },
+        {
+          "id": "B",
+          "text": "traditionalism"
+        },
+        {
+          "id": "C",
+          "text": "traditionally"
+        },
+        {
+          "id": "D",
+          "text": "traditional"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "The workers will ___ the road next month.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "widely"
+        },
+        {
+          "id": "B",
+          "text": "widen"
+        },
+        {
+          "id": "C",
+          "text": "wide"
+        },
+        {
+          "id": "D",
+          "text": "width"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "The museum has many ___ objects from the past.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "historical"
+        },
+        {
+          "id": "B",
+          "text": "historian"
+        },
+        {
+          "id": "C",
+          "text": "historically"
+        },
+        {
+          "id": "D",
+          "text": "history"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "Money cannot buy ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "happily"
+        },
+        {
+          "id": "B",
+          "text": "unhappy"
+        },
+        {
+          "id": "C",
+          "text": "happiness"
+        },
+        {
+          "id": "D",
+          "text": "happy"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "This chair is very ___; I can sit in it for hours.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "comfortably"
+        },
+        {
+          "id": "B",
+          "text": "comfort"
+        },
+        {
+          "id": "C",
+          "text": "comfortable"
+        },
+        {
+          "id": "D",
+          "text": "discomfort"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "We made a ___ about the class time.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "decisively"
+        },
+        {
+          "id": "B",
+          "text": "decision"
+        },
+        {
+          "id": "C",
+          "text": "decide"
+        },
+        {
+          "id": "D",
+          "text": "decisive"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "Be ___ when you cross the road.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "care"
+        },
+        {
+          "id": "B",
+          "text": "carefully"
+        },
+        {
+          "id": "C",
+          "text": "careful"
+        },
+        {
+          "id": "D",
+          "text": "careless"
+        }
+      ]
+    },
+    {
+      "id": "B22-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "The ___ of the train is at 9 a.m.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "arrival"
+        },
+        {
+          "id": "B",
+          "text": "arrived"
+        },
+        {
+          "id": "C",
+          "text": "arrive"
+        },
+        {
+          "id": "D",
+          "text": "arriving"
+        }
+      ]
+    },
+    {
+      "id": "B22-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "He has been very busy ___. (gần đây) (LATE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "Every ___ receives a salary from the company. (nhân viên) (EMPLOY)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "She gave me some ___ advice about studying. (thiết thực) (PRACTICE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "The team worked ___ and finished on time. (hiệu quả) (EFFICIENT)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "This book is ___ for beginners because it has many examples. (hữu ích) (USE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "The ___ of the new shop starts today. (DEVELOP)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "She answered the questions with great ___. (tự tin) (CONFIDENT)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "The news made everyone feel ___. (SAD)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "The first copy was lost, so please ___ the file. (in lại) (PRINT)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "The ___ of the old bridge took six months. (CONSTRUCT)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "The instructions were ___, and nobody knew what to do. (CONFUSE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "The food smells ___. (thơm ngon) (DELICIOUS)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "Please ___ the rope by adding another piece. (LENGTH)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "The ___ is painting the kitchen walls. (PAINT)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "It was ___ of him to leave the lights on all night. (thiếu trách nhiệm) (RESPONSIBLE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "I spent my ___ in a small town. (tuổi thơ) (CHILD)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "The teacher gave a clear ___ of the rule. (EXPLAIN)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "The ___ of the test surprised us. (độ khó) (DIFFICULT)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "Please read the form ___ before signing it. (CAREFUL)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "The train was ___, so we missed the meeting. (đến muộn) (LATE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "The boy was ___ because his team lost the game. (HAPPY)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "Reading can ___ your vocabulary. (làm phong phú) (RICH)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "The little girl walked ___ into the room. (QUIET)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "The students will ___ the new words before the test. (MEMORY)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "The shop sells shoes at ___ prices. (hợp lý) (REASON)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "A ___ repairs machines at this factory. (người làm kỹ thuật) (TECHNICAL)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "We should ___ the files before the meeting. (sắp xếp) (ORGANIZATION)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "The ___ who took these photos is my uncle. (PHOTOGRAPH)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "The teacher asked me to ___ my name because it was hard to read. (viết lại) (WRITE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "I am ___ in learning Japanese. (INTEREST)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "We had a ___ meeting to discuss the new plan. (mang tính xây dựng) (CONSTRUCT)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "My brother is a ___ student who always finishes his work well. (thành công) (SUCCESS)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "The news was ___; nobody had expected it. (gây ngạc nhiên) (SURPRISE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "The ___ of the room made it hard to read. (DARK)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "She spoke ___ to the new student. (POLITE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "The little boy felt ___ when he lost his toy. (thất vọng) (DISAPPOINT)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "We need more ___ about the course. (INFORM)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "Our ___ gave us a room key at the hotel desk. (RECEPTION)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "He wrote the wrong address because he ___ the message. (đọc nhầm, quá khứ) (READ)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "The hotel staff were very ___ to us. (FRIEND)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "The children enjoyed the ___ of the fire. (WARM)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "It was ___ all day, so we went to the park. (SUN)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "I admire her ___ because she always tells the truth. (HONEST)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "Her ___ at the meeting was important. (ATTEND)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "The children played ___ in the garden. (HAPPY)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "We should eat ___ food to stay well. (HEALTH)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "A good meal can ___ the body. (làm khỏe hơn) (STRONG)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "After the race, all the runners felt ___. (TIRE)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "We had a ___ day at the beach. (vui vẻ, thú vị) (WONDER)",
+      "points": 1
+    },
+    {
+      "id": "B22-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "The puppy was ___ without its mother. (bất lực) (HELP)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Chúng tôi đã đưa ra một quyết định quan trọng. (DECIDE)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Tôi hầu như không có thời gian rảnh. (HARDLY)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Tôi cảm thấy chán trong buổi họp. (BORE)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Hôm nay là một ngày đầy nắng. (SUN)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Câu trả lời của bạn không chính xác. (CORRECT)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Tôi không đồng ý với bạn. (AGREE)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Tình bạn của chúng tôi rất quan trọng. (FRIEND)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Anh ấy làm việc chăm chỉ mỗi ngày. (HARD)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Nhân viên ở đây rất thân thiện. (FRIEND)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Chúng ta cần đơn giản hóa các hướng dẫn. (SIMPLE)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Hãy lái xe cẩn thận. (CAREFUL)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Cô ấy nói tiếng Anh một cách rõ ràng. (CLEAR)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Sự trung thực của cô ấy khiến tôi vui. (HONEST)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Người lái xe đang đợi chúng tôi. (DRIVE)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Mẹ tôi là một giáo viên. (TEACH)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Chiếc ghế này rất thoải mái. (COMFORT)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Cảm ơn bạn vì lời mời. (INVITE)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Đó là một con đường nguy hiểm. (DANGER)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Bộ phim này rất thú vị. (INTEREST)",
+      "points": 1
+    },
+    {
+      "id": "B22-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Họ sẽ mở rộng con đường này. (WIDE)",
+      "points": 1
+    }
+  ]
+}

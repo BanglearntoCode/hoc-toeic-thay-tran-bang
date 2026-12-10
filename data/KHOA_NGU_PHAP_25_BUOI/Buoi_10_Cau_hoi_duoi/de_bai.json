@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B10",
+  "title": "Câu hỏi đuôi (Tag Questions)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn câu hỏi đuôi xác nhận thông tin theo quy tắc đổi cực tính thông thường. Với mẫu đặc biệt, làm theo gợi ý trong ngoặc."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Điền toàn bộ phần đuôi (trợ động từ + đại từ). Dùng dạng rút gọn cho đuôi phủ định; theo gợi ý nếu có."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch cả câu sang tiếng Anh, gồm phần hỏi đuôi. Dùng cấu trúc gợi ý nếu có."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B10-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "It was raining at seven, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "wasn't it"
+        },
+        {
+          "id": "B",
+          "text": "didn't it"
+        },
+        {
+          "id": "C",
+          "text": "wasn't they"
+        },
+        {
+          "id": "D",
+          "text": "was it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "She thinks we are ready, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "is he"
+        },
+        {
+          "id": "B",
+          "text": "doesn't he"
+        },
+        {
+          "id": "C",
+          "text": "isn't he"
+        },
+        {
+          "id": "D",
+          "text": "doesn't she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "We ought to help them, ___? (dùng should ở phần đuôi)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "do he"
+        },
+        {
+          "id": "B",
+          "text": "shouldn't he"
+        },
+        {
+          "id": "C",
+          "text": "shouldn't we"
+        },
+        {
+          "id": "D",
+          "text": "don't he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "Something smells good, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "doesn't they"
+        },
+        {
+          "id": "B",
+          "text": "doesn't it"
+        },
+        {
+          "id": "C",
+          "text": "isn't it"
+        },
+        {
+          "id": "D",
+          "text": "does it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "Let's have lunch together, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "shall we"
+        },
+        {
+          "id": "B",
+          "text": "will he"
+        },
+        {
+          "id": "C",
+          "text": "shall he"
+        },
+        {
+          "id": "D",
+          "text": "won't he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "Neither you nor I have a ticket, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "haven't we"
+        },
+        {
+          "id": "B",
+          "text": "have he"
+        },
+        {
+          "id": "C",
+          "text": "have we"
+        },
+        {
+          "id": "D",
+          "text": "do we"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "He needs to pay the bill, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "doesn't she"
+        },
+        {
+          "id": "B",
+          "text": "isn't he"
+        },
+        {
+          "id": "C",
+          "text": "doesn't he"
+        },
+        {
+          "id": "D",
+          "text": "does he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "Let's not go out tonight, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will he"
+        },
+        {
+          "id": "B",
+          "text": "shall we"
+        },
+        {
+          "id": "C",
+          "text": "won't he"
+        },
+        {
+          "id": "D",
+          "text": "shall he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "I think my brother Nam is at home, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "isn't he"
+        },
+        {
+          "id": "B",
+          "text": "doesn't she"
+        },
+        {
+          "id": "C",
+          "text": "does she"
+        },
+        {
+          "id": "D",
+          "text": "isn't she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "They hardly ever eat out, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "don't they"
+        },
+        {
+          "id": "B",
+          "text": "do it"
+        },
+        {
+          "id": "C",
+          "text": "do they"
+        },
+        {
+          "id": "D",
+          "text": "are they"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "He never drinks coffee, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "does he"
+        },
+        {
+          "id": "B",
+          "text": "is he"
+        },
+        {
+          "id": "C",
+          "text": "doesn't he"
+        },
+        {
+          "id": "D",
+          "text": "does she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "I am not in your class, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "aren't I"
+        },
+        {
+          "id": "B",
+          "text": "do I"
+        },
+        {
+          "id": "C",
+          "text": "am he"
+        },
+        {
+          "id": "D",
+          "text": "am I"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "You can swim, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "don't you"
+        },
+        {
+          "id": "B",
+          "text": "can you"
+        },
+        {
+          "id": "C",
+          "text": "can't he"
+        },
+        {
+          "id": "D",
+          "text": "can't you"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "This is your new bag, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "isn't they"
+        },
+        {
+          "id": "B",
+          "text": "doesn't it"
+        },
+        {
+          "id": "C",
+          "text": "is it"
+        },
+        {
+          "id": "D",
+          "text": "isn't it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "You needn't bring any food, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "need you"
+        },
+        {
+          "id": "B",
+          "text": "do you"
+        },
+        {
+          "id": "C",
+          "text": "needn't you"
+        },
+        {
+          "id": "D",
+          "text": "need he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "She works at a hotel, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "does she"
+        },
+        {
+          "id": "B",
+          "text": "doesn't he"
+        },
+        {
+          "id": "C",
+          "text": "isn't she"
+        },
+        {
+          "id": "D",
+          "text": "doesn't she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "He must be tired, ___? (suy đoán hiện tại với be; theo quy tắc trong sách)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "does she"
+        },
+        {
+          "id": "B",
+          "text": "isn't he"
+        },
+        {
+          "id": "C",
+          "text": "isn't she"
+        },
+        {
+          "id": "D",
+          "text": "doesn't she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "The students should study harder, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "don't they"
+        },
+        {
+          "id": "B",
+          "text": "shouldn't they"
+        },
+        {
+          "id": "C",
+          "text": "should they"
+        },
+        {
+          "id": "D",
+          "text": "shouldn't it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "My sister Mai won't be at school tomorrow, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will she"
+        },
+        {
+          "id": "B",
+          "text": "will he"
+        },
+        {
+          "id": "C",
+          "text": "do she"
+        },
+        {
+          "id": "D",
+          "text": "won't she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "He had already paid the bill, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had he"
+        },
+        {
+          "id": "B",
+          "text": "hadn't she"
+        },
+        {
+          "id": "C",
+          "text": "hadn't he"
+        },
+        {
+          "id": "D",
+          "text": "wouldn't he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "I don't think she likes tea, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "is he"
+        },
+        {
+          "id": "B",
+          "text": "does he"
+        },
+        {
+          "id": "C",
+          "text": "does she"
+        },
+        {
+          "id": "D",
+          "text": "isn't he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "The children are playing outside, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "aren't it"
+        },
+        {
+          "id": "B",
+          "text": "are they"
+        },
+        {
+          "id": "C",
+          "text": "don't they"
+        },
+        {
+          "id": "D",
+          "text": "aren't they"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Don't open the window, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "do he"
+        },
+        {
+          "id": "B",
+          "text": "don't he"
+        },
+        {
+          "id": "C",
+          "text": "will you"
+        },
+        {
+          "id": "D",
+          "text": "will he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "They didn't buy the tickets, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did they"
+        },
+        {
+          "id": "B",
+          "text": "did it"
+        },
+        {
+          "id": "C",
+          "text": "was they"
+        },
+        {
+          "id": "D",
+          "text": "didn't they"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "You don't need to wait, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "do you"
+        },
+        {
+          "id": "B",
+          "text": "don't you"
+        },
+        {
+          "id": "C",
+          "text": "do he"
+        },
+        {
+          "id": "D",
+          "text": "are you"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Those are your shoes, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "are they"
+        },
+        {
+          "id": "B",
+          "text": "aren't they"
+        },
+        {
+          "id": "C",
+          "text": "don't they"
+        },
+        {
+          "id": "D",
+          "text": "aren't it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "Let me carry your bag, ___? (đề nghị giúp; dùng may)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "may I"
+        },
+        {
+          "id": "B",
+          "text": "may he"
+        },
+        {
+          "id": "C",
+          "text": "do he"
+        },
+        {
+          "id": "D",
+          "text": "don't he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "She seldom goes to the cinema, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "is she"
+        },
+        {
+          "id": "B",
+          "text": "does she"
+        },
+        {
+          "id": "C",
+          "text": "doesn't she"
+        },
+        {
+          "id": "D",
+          "text": "does he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "Your room is clean, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "is it"
+        },
+        {
+          "id": "B",
+          "text": "isn't it"
+        },
+        {
+          "id": "C",
+          "text": "isn't they"
+        },
+        {
+          "id": "D",
+          "text": "doesn't it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "What you said was true, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "was it"
+        },
+        {
+          "id": "B",
+          "text": "wasn't it"
+        },
+        {
+          "id": "C",
+          "text": "wasn't they"
+        },
+        {
+          "id": "D",
+          "text": "didn't it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "What a nice room, ___? (dùng is)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "doesn't they"
+        },
+        {
+          "id": "B",
+          "text": "isn't they"
+        },
+        {
+          "id": "C",
+          "text": "does they"
+        },
+        {
+          "id": "D",
+          "text": "isn't it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "You'd better take an umbrella, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had you"
+        },
+        {
+          "id": "B",
+          "text": "hadn't you"
+        },
+        {
+          "id": "C",
+          "text": "wouldn't you"
+        },
+        {
+          "id": "D",
+          "text": "hadn't he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "I am on the right bus, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "are I"
+        },
+        {
+          "id": "B",
+          "text": "aren't he"
+        },
+        {
+          "id": "C",
+          "text": "don't I"
+        },
+        {
+          "id": "D",
+          "text": "aren't I"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "She'd rather stay home, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "hadn't she"
+        },
+        {
+          "id": "B",
+          "text": "wouldn't she"
+        },
+        {
+          "id": "C",
+          "text": "wouldn't he"
+        },
+        {
+          "id": "D",
+          "text": "would she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "Nobody called you last night, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "was they"
+        },
+        {
+          "id": "B",
+          "text": "did they"
+        },
+        {
+          "id": "C",
+          "text": "did it"
+        },
+        {
+          "id": "D",
+          "text": "didn't they"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "You mustn't park here, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "don't he"
+        },
+        {
+          "id": "B",
+          "text": "do he"
+        },
+        {
+          "id": "C",
+          "text": "must you"
+        },
+        {
+          "id": "D",
+          "text": "must he"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "Nothing has changed, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "hasn't it"
+        },
+        {
+          "id": "B",
+          "text": "has they"
+        },
+        {
+          "id": "C",
+          "text": "has it"
+        },
+        {
+          "id": "D",
+          "text": "does it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "There wasn't any milk in the fridge, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "was there"
+        },
+        {
+          "id": "B",
+          "text": "was it"
+        },
+        {
+          "id": "C",
+          "text": "did there"
+        },
+        {
+          "id": "D",
+          "text": "wasn't there"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "One should keep one's promises, ___? (dùng one)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "should one"
+        },
+        {
+          "id": "B",
+          "text": "shouldn't one"
+        },
+        {
+          "id": "C",
+          "text": "don't one"
+        },
+        {
+          "id": "D",
+          "text": "shouldn't they"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "Please sit down, ___? (dùng will)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "don't he"
+        },
+        {
+          "id": "B",
+          "text": "will he"
+        },
+        {
+          "id": "C",
+          "text": "do he"
+        },
+        {
+          "id": "D",
+          "text": "will you"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "Ms. Hoa will call us, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "won't she"
+        },
+        {
+          "id": "B",
+          "text": "don't she"
+        },
+        {
+          "id": "C",
+          "text": "won't he"
+        },
+        {
+          "id": "D",
+          "text": "will she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "He has finished his report, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "hasn't he"
+        },
+        {
+          "id": "B",
+          "text": "has he"
+        },
+        {
+          "id": "C",
+          "text": "doesn't he"
+        },
+        {
+          "id": "D",
+          "text": "hasn't she"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "Everything is ready, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "is it"
+        },
+        {
+          "id": "B",
+          "text": "doesn't it"
+        },
+        {
+          "id": "C",
+          "text": "isn't they"
+        },
+        {
+          "id": "D",
+          "text": "isn't it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "Everyone knows the answer, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "aren't they"
+        },
+        {
+          "id": "B",
+          "text": "do they"
+        },
+        {
+          "id": "C",
+          "text": "don't they"
+        },
+        {
+          "id": "D",
+          "text": "don't it"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "There are two books on the desk, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "are there"
+        },
+        {
+          "id": "B",
+          "text": "aren't it"
+        },
+        {
+          "id": "C",
+          "text": "aren't there"
+        },
+        {
+          "id": "D",
+          "text": "don't there"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "We were not late, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "were we"
+        },
+        {
+          "id": "B",
+          "text": "did we"
+        },
+        {
+          "id": "C",
+          "text": "were he"
+        },
+        {
+          "id": "D",
+          "text": "weren't we"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "Your parents have not seen this film, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "have it"
+        },
+        {
+          "id": "B",
+          "text": "do they"
+        },
+        {
+          "id": "C",
+          "text": "have they"
+        },
+        {
+          "id": "D",
+          "text": "haven't they"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "The train arrived at six, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "wasn't it"
+        },
+        {
+          "id": "B",
+          "text": "didn't it"
+        },
+        {
+          "id": "C",
+          "text": "did it"
+        },
+        {
+          "id": "D",
+          "text": "didn't they"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "It seems that they are busy, ___? (hỏi xác nhận mệnh đề sau)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "aren't it"
+        },
+        {
+          "id": "B",
+          "text": "don't it"
+        },
+        {
+          "id": "C",
+          "text": "do it"
+        },
+        {
+          "id": "D",
+          "text": "aren't they"
+        }
+      ]
+    },
+    {
+      "id": "B10-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "Someone left a bag here, ___?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did they"
+        },
+        {
+          "id": "B",
+          "text": "wasn't they"
+        },
+        {
+          "id": "C",
+          "text": "didn't it"
+        },
+        {
+          "id": "D",
+          "text": "didn't they"
+        }
+      ]
+    },
+    {
+      "id": "B10-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "My friends live near the station, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "The food was cold, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "Few students came to the meeting, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "No one has answered the phone, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "You will help me with this box, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "Let's not tell anyone yet, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "Let us use your phone, ___? (xin phép; dùng will)",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "I am your new partner, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "I believe he can drive, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "That was your first English test, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "They haven't returned the books, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "The bus stopped here last night, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "She has bought a new dress, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "We have never visited that museum, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "One can learn from mistakes, ___? (dùng one)",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "Your brother did not come to class yesterday, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "She could read at the age of five, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "Please close the door, ___? (dùng will)",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "Nothing was broken, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "We mustn't touch this machine, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "They'd better leave now, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "He ought to say sorry, ___? (dùng should ở phần đuôi)",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "There is a cat under the table, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "Let's meet at the library, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "Her sisters were watching TV, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "The shop closes at nine, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "I don't suppose they have arrived yet, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "She needn't wash the dishes, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "Something is wrong, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "How quiet the room is, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "Neither my brother nor I can drive, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "She must be hungry, ___? (suy đoán hiện tại với be; theo quy tắc trong sách)",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "Few people know his name, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "Don't forget your keys, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "I am not too early, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "My mother thinks you are kind, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "We shouldn't be late, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "She rarely eats breakfast, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "Somebody is waiting outside, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "There weren't many people at the park, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "It seems that he is ill, ___? (hỏi xác nhận mệnh đề sau)",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "He doesn't need to work today, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "Everybody enjoyed the party, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "You are not hungry, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "I'd rather drink water, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "He had left before lunch, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "We are learning English now, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "These are your tickets, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "What he told us sounds strange, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "Everything looks fine, ___?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Không ai mở cửa, đúng không? (dùng Nobody, quá khứ đơn)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Bạn sống gần trường, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Đừng đến muộn nhé. (dùng will you)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Các bạn đã làm xong bài tập về nhà, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Hôm qua họ đã mua vé, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Mọi người đều thích âm nhạc, đúng không? (dùng Everyone)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Cô ấy có thể bơi, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Cô ấy không làm việc vào Chủ nhật, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Bạn nên đi ngủ sớm hơn, đúng không? (dùng had better)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Chúng ta cùng đi bộ nhé? (dùng Let's)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Mọi thứ đều ổn, đúng không? (dùng Everything)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Tôi đến đúng giờ, đúng không? (dùng I am)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Anh ấy không bao giờ uống trà, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Tôi nghĩ anh ấy đang ở trường, đúng không? (xác nhận mệnh đề sau)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Căn phòng này sạch, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Anh ấy đang đọc báo, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Bạn sẽ đến ngày mai, đúng không?",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Có ba cái ghế trong phòng, đúng không? (dùng There)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Bạn không cần mang sách, đúng không? (dùng needn't)",
+      "points": 1
+    },
+    {
+      "id": "B10-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Cô ấy thích ở nhà hơn, đúng không? (dùng would rather)",
+      "points": 1
+    }
+  ]
+}

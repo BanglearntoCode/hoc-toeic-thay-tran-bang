@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B25",
+  "title": "Một số cấu trúc câu thông dụng / viết lại câu (Common Structures & Sentence Transformation)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn đáp án đúng nhất để hoàn thành câu."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Hoàn thành câu viết lại sao cho nghĩa không đổi, dùng từ gợi ý. Chỉ nhập phần còn thiếu."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch sang tiếng Anh, sử dụng cấu trúc gợi ý."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B25-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "We would prefer ___ by train today.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "travel"
+        },
+        {
+          "id": "B",
+          "text": "traveled"
+        },
+        {
+          "id": "C",
+          "text": "traveling"
+        },
+        {
+          "id": "D",
+          "text": "to travel"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "You had better ___ now, or you will miss the bus.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "to leave"
+        },
+        {
+          "id": "B",
+          "text": "leaving"
+        },
+        {
+          "id": "C",
+          "text": "leave"
+        },
+        {
+          "id": "D",
+          "text": "left"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "He will be able ___ the work tomorrow.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "finish"
+        },
+        {
+          "id": "B",
+          "text": "finished"
+        },
+        {
+          "id": "C",
+          "text": "finishing"
+        },
+        {
+          "id": "D",
+          "text": "to finish"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "It takes my father twenty minutes ___ to work.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "drives"
+        },
+        {
+          "id": "B",
+          "text": "driving"
+        },
+        {
+          "id": "C",
+          "text": "drive"
+        },
+        {
+          "id": "D",
+          "text": "to drive"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "___ she was tired, she finished her work.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Despite"
+        },
+        {
+          "id": "B",
+          "text": "Because of"
+        },
+        {
+          "id": "C",
+          "text": "Although"
+        },
+        {
+          "id": "D",
+          "text": "In spite of"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "This room is not as big ___ that one.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so"
+        },
+        {
+          "id": "B",
+          "text": "to"
+        },
+        {
+          "id": "C",
+          "text": "as"
+        },
+        {
+          "id": "D",
+          "text": "than"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "It is too late ___ the last bus.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "caught"
+        },
+        {
+          "id": "B",
+          "text": "catching"
+        },
+        {
+          "id": "C",
+          "text": "to catch"
+        },
+        {
+          "id": "D",
+          "text": "catch"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "What about ___ the museum on Sunday?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "visited"
+        },
+        {
+          "id": "B",
+          "text": "to visit"
+        },
+        {
+          "id": "C",
+          "text": "visit"
+        },
+        {
+          "id": "D",
+          "text": "visiting"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "Let's ___ a movie tonight.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "watched"
+        },
+        {
+          "id": "B",
+          "text": "watch"
+        },
+        {
+          "id": "C",
+          "text": "to watch"
+        },
+        {
+          "id": "D",
+          "text": "watching"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "We stayed inside ___ the heavy rain.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "although"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "because"
+        },
+        {
+          "id": "D",
+          "text": "even though"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Did you ___ play football after school?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "use to playing"
+        },
+        {
+          "id": "B",
+          "text": "using to"
+        },
+        {
+          "id": "C",
+          "text": "used to"
+        },
+        {
+          "id": "D",
+          "text": "use to"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "She prefers reading ___ watching TV.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "to"
+        },
+        {
+          "id": "B",
+          "text": "of"
+        },
+        {
+          "id": "C",
+          "text": "than"
+        },
+        {
+          "id": "D",
+          "text": "for"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "The soup is too hot for the child ___ right now.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "to eat"
+        },
+        {
+          "id": "B",
+          "text": "eat"
+        },
+        {
+          "id": "C",
+          "text": "eating"
+        },
+        {
+          "id": "D",
+          "text": "ate"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "She is getting used to ___ the bus to work.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "taken"
+        },
+        {
+          "id": "B",
+          "text": "took"
+        },
+        {
+          "id": "C",
+          "text": "taking"
+        },
+        {
+          "id": "D",
+          "text": "take"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "She went to the shop ___ buy milk.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "for"
+        },
+        {
+          "id": "B",
+          "text": "that"
+        },
+        {
+          "id": "C",
+          "text": "so"
+        },
+        {
+          "id": "D",
+          "text": "to"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "He went to school ___ feeling sick.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "despite"
+        },
+        {
+          "id": "B",
+          "text": "although"
+        },
+        {
+          "id": "C",
+          "text": "even though"
+        },
+        {
+          "id": "D",
+          "text": "because"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "I prefer tea ___ coffee.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "to"
+        },
+        {
+          "id": "B",
+          "text": "with"
+        },
+        {
+          "id": "C",
+          "text": "than"
+        },
+        {
+          "id": "D",
+          "text": "from"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "The ticket ___ me ten dollars yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "to cost"
+        },
+        {
+          "id": "B",
+          "text": "cost"
+        },
+        {
+          "id": "C",
+          "text": "costing"
+        },
+        {
+          "id": "D",
+          "text": "costs"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "I'd rather ___ at home tonight.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "staying"
+        },
+        {
+          "id": "B",
+          "text": "stay"
+        },
+        {
+          "id": "C",
+          "text": "stayed"
+        },
+        {
+          "id": "D",
+          "text": "to stay"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "We had ___ many bags that we needed a taxi.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so"
+        },
+        {
+          "id": "B",
+          "text": "enough"
+        },
+        {
+          "id": "C",
+          "text": "too"
+        },
+        {
+          "id": "D",
+          "text": "such"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "You ___ park here. It is against the rules.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "must not"
+        },
+        {
+          "id": "B",
+          "text": "should"
+        },
+        {
+          "id": "C",
+          "text": "may"
+        },
+        {
+          "id": "D",
+          "text": "don't have to"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "How about ___ lunch together?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "having"
+        },
+        {
+          "id": "B",
+          "text": "to have"
+        },
+        {
+          "id": "C",
+          "text": "have"
+        },
+        {
+          "id": "D",
+          "text": "had"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "She spoke ___ quickly that I missed some words.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so"
+        },
+        {
+          "id": "B",
+          "text": "enough"
+        },
+        {
+          "id": "C",
+          "text": "too much"
+        },
+        {
+          "id": "D",
+          "text": "such"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "We have ___ chairs for all ten guests.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "such"
+        },
+        {
+          "id": "B",
+          "text": "so"
+        },
+        {
+          "id": "C",
+          "text": "too"
+        },
+        {
+          "id": "D",
+          "text": "enough"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "They were ___ friendly people that I felt at home.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "too much"
+        },
+        {
+          "id": "B",
+          "text": "so"
+        },
+        {
+          "id": "C",
+          "text": "such a"
+        },
+        {
+          "id": "D",
+          "text": "such"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "I speak slowly so that you ___ understand me.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "to"
+        },
+        {
+          "id": "B",
+          "text": "could to"
+        },
+        {
+          "id": "C",
+          "text": "can"
+        },
+        {
+          "id": "D",
+          "text": "are"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "This is the first time I ___ this dish.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "try"
+        },
+        {
+          "id": "B",
+          "text": "have tried"
+        },
+        {
+          "id": "C",
+          "text": "has tried"
+        },
+        {
+          "id": "D",
+          "text": "had tried"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "The meeting is online, so you ___ come to the office.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "don't have to"
+        },
+        {
+          "id": "B",
+          "text": "must"
+        },
+        {
+          "id": "C",
+          "text": "had to"
+        },
+        {
+          "id": "D",
+          "text": "have to"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "I last saw Ben in June. I haven't seen him ___ June.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "ago"
+        },
+        {
+          "id": "B",
+          "text": "since"
+        },
+        {
+          "id": "C",
+          "text": "for"
+        },
+        {
+          "id": "D",
+          "text": "during"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "Why don't we ___ a taxi?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "take"
+        },
+        {
+          "id": "B",
+          "text": "taking"
+        },
+        {
+          "id": "C",
+          "text": "to take"
+        },
+        {
+          "id": "D",
+          "text": "took"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "He didn't ___ like coffee, but now he drinks it every day.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "used to"
+        },
+        {
+          "id": "B",
+          "text": "using to"
+        },
+        {
+          "id": "C",
+          "text": "uses to"
+        },
+        {
+          "id": "D",
+          "text": "use to"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "My bag is heavier ___ yours.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "than"
+        },
+        {
+          "id": "B",
+          "text": "that"
+        },
+        {
+          "id": "C",
+          "text": "to"
+        },
+        {
+          "id": "D",
+          "text": "as"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "___ the cold weather, they went swimming.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Although"
+        },
+        {
+          "id": "B",
+          "text": "Because"
+        },
+        {
+          "id": "C",
+          "text": "Even though"
+        },
+        {
+          "id": "D",
+          "text": "In spite of"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "She has lived here ___ five years.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "for"
+        },
+        {
+          "id": "B",
+          "text": "at"
+        },
+        {
+          "id": "C",
+          "text": "ago"
+        },
+        {
+          "id": "D",
+          "text": "since"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "The music was ___ loud that I could not sleep.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "such"
+        },
+        {
+          "id": "B",
+          "text": "very a"
+        },
+        {
+          "id": "C",
+          "text": "so"
+        },
+        {
+          "id": "D",
+          "text": "enough"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "She spent $20 ___ a new bag.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "of"
+        },
+        {
+          "id": "B",
+          "text": "from"
+        },
+        {
+          "id": "C",
+          "text": "at"
+        },
+        {
+          "id": "D",
+          "text": "on"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "I missed the bus ___ I woke up late.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "in spite of"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "because"
+        },
+        {
+          "id": "D",
+          "text": "despite"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "The bag is not light enough for me ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "carry"
+        },
+        {
+          "id": "B",
+          "text": "to carry"
+        },
+        {
+          "id": "C",
+          "text": "carried"
+        },
+        {
+          "id": "D",
+          "text": "carrying"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "They haven't visited us ___ last summer.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "for"
+        },
+        {
+          "id": "B",
+          "text": "ago"
+        },
+        {
+          "id": "C",
+          "text": "since"
+        },
+        {
+          "id": "D",
+          "text": "while"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "He started working here three years ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "ago"
+        },
+        {
+          "id": "B",
+          "text": "since"
+        },
+        {
+          "id": "C",
+          "text": "for"
+        },
+        {
+          "id": "D",
+          "text": "during"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "He ___ wear a uniform at work. It is a company rule.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "to have"
+        },
+        {
+          "id": "B",
+          "text": "has to"
+        },
+        {
+          "id": "C",
+          "text": "having to"
+        },
+        {
+          "id": "D",
+          "text": "have to"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "I spend an hour ___ English every evening.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "study"
+        },
+        {
+          "id": "B",
+          "text": "studied"
+        },
+        {
+          "id": "C",
+          "text": "studying"
+        },
+        {
+          "id": "D",
+          "text": "to study"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "How long does it ___ you to get ready?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "takes"
+        },
+        {
+          "id": "B",
+          "text": "take"
+        },
+        {
+          "id": "C",
+          "text": "spend"
+        },
+        {
+          "id": "D",
+          "text": "costs"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "My grandfather used ___ in a small town.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "living"
+        },
+        {
+          "id": "B",
+          "text": "to live"
+        },
+        {
+          "id": "C",
+          "text": "live"
+        },
+        {
+          "id": "D",
+          "text": "to living"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "It was ___ a nice day that we went to the park.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "too"
+        },
+        {
+          "id": "B",
+          "text": "such"
+        },
+        {
+          "id": "C",
+          "text": "so"
+        },
+        {
+          "id": "D",
+          "text": "enough"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "I am used to ___ up early now.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "got"
+        },
+        {
+          "id": "B",
+          "text": "getting"
+        },
+        {
+          "id": "C",
+          "text": "get"
+        },
+        {
+          "id": "D",
+          "text": "gets"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "You look tired. You should ___ a rest.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "took"
+        },
+        {
+          "id": "B",
+          "text": "take"
+        },
+        {
+          "id": "C",
+          "text": "to take"
+        },
+        {
+          "id": "D",
+          "text": "taking"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "He would rather cook ___ order food tonight.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "from"
+        },
+        {
+          "id": "B",
+          "text": "as"
+        },
+        {
+          "id": "C",
+          "text": "than"
+        },
+        {
+          "id": "D",
+          "text": "to"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "Would you like ___ with us?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "coming"
+        },
+        {
+          "id": "B",
+          "text": "came"
+        },
+        {
+          "id": "C",
+          "text": "come"
+        },
+        {
+          "id": "D",
+          "text": "to come"
+        }
+      ]
+    },
+    {
+      "id": "B25-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "Linh is old ___ to travel alone.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so"
+        },
+        {
+          "id": "B",
+          "text": "too"
+        },
+        {
+          "id": "C",
+          "text": "enough"
+        },
+        {
+          "id": "D",
+          "text": "such"
+        }
+      ]
+    },
+    {
+      "id": "B25-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "The water is so cold that I cannot swim in it. → The water is too cold for me ___ in. (SWIM)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "Let's have coffee after class. → What about ___ coffee after class? (HAVE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "We moved here in 2020 and still live here. → We have lived here ___ 2020. (SINCE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "I like milk more than juice. → I prefer milk ___ juice. (TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "The film was so funny that we laughed a lot. → It was ___ film that we laughed a lot. (SUCH + A + FUNNY)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "There is enough food for everyone. → We have ___ for everyone. (ENOUGH + FOOD)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "It is a good idea to leave now, or you may be late. → You had better ___ now. (LEAVE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "This phone is cheaper than that phone. → That phone is ___ than this phone. (EXPENSIVE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "We cancelled the picnic because it rained heavily. → We cancelled the picnic ___ the heavy rain. (BECAUSE OF)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "It was such a difficult test that I could not finish it. → The test was ___ that I could not finish it. (SO + DIFFICULT)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "I advise you to talk to your teacher. → You should ___ to your teacher. (TALK)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "For this trip, he would rather travel by bus than fly. → He would prefer ___ by bus rather than fly. (TRAVEL)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "In the past, I walked to work, but now I drive. → I used ___ to work. (WALK)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "I can swim now. → I am able ___ now. (SWIM)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "Why don't we play chess? → Let's ___ chess. (PLAY)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "I spend thirty minutes cooking dinner. → It takes me thirty minutes ___ dinner. (COOK)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "Do you want to join us for dinner? → Would you like ___ us for dinner? (JOIN)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "She would prefer to walk rather than take a taxi. → She would rather ___ than take a taxi. (WALK)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "It is not necessary for you to bring lunch. → You ___ bring lunch. (NOT HAVE TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "Despite the high price, I bought the bag. → Although the price ___ high, I bought the bag. (BE, PAST)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "I went to the library because I wanted to study. → I went to the library ___ study. (IN ORDER TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "I last called her on Monday. → I haven't called her ___ Monday. (SINCE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "I spent $50 on the bike repair. → The bike repair ___ $50. (COST + ME)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "Wearing a helmet is required for him. → He ___ wear a helmet. (HAVE TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "He ran very fast, and nobody could catch him. → He ran ___ that nobody could catch him. (SO + FAST)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "The shirt cost Mai $15. → Mai spent $15 ___ the shirt. (ON)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "She can reach the shelf because she is tall enough. → She is tall enough ___ the shelf. (REACH)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "How about making a cake? → Why don't we ___ a cake? (MAKE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "He stayed home because of his illness. → He stayed home because he ___ ill. (BE, PAST)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "The last time I ate pizza was a month ago. → I haven't eaten pizza ___ a month. (FOR)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "The weather was so bad that we stayed inside. → It was ___ weather that we stayed inside. (SUCH + BAD)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "Although there was a strong wind, they played outside. → In spite of ___ wind, they played outside. (THE + STRONG)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "We want to eat at home rather than go out tonight. → We'd rather eat at home ___ go out tonight. (THAN)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "Although she was ill, she went to class. → Despite ___ ill, she went to class. (BE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "The room is so small that six people cannot sit in it. → The room is too small for six people ___ in. (SIT)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "Taking online classes is normal for me now. → I am used to ___ online classes. (TAKE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "It takes us an hour to walk home. → We ___ an hour walking home. (SPEND)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "My brother is taller than me. → I am not as tall ___ my brother. (AS)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "I like swimming more than running. → I prefer swimming to ___. (RUN)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "It took Nam two hours to clean his room. → Nam spent two hours ___ his room. (CLEAN)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "Don't touch this machine; it is forbidden. → You ___ touch this machine. (MUST NOT)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "There were a lot of cars, and we arrived late. → There were ___ cars that we arrived late. (SO + MANY)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "She spoke slowly to help us understand her. → She spoke slowly so that we ___ understand her. (COULD)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "Let's go to the beach. → How about ___ to the beach? (GO)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "He started learning English two years ago and still learns it. → He has been learning English ___ two years. (FOR)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "He is slowly becoming familiar with the cold weather. → He is getting ___ the cold weather. (USED TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "Working at night is normal for her now. → She is used to ___ at night. (WORK)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "He is too young to drive. → He is not old ___ to drive. (ENOUGH)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "We lived near the sea in the past, but we don't now. → We used ___ near the sea. (LIVE)",
+      "points": 1
+    },
+    {
+      "id": "B25-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "She has never visited this city before. → This is the first time she ___ this city. (VISIT)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Tôi đã không gặp anh ấy kể từ thứ Hai. (SINCE)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Bạn không cần phải trả tiền hôm nay. (NOT HAVE TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Cô ấy rất mệt đến nỗi ngủ ngay. (SO…THAT)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Tối nay tôi muốn ở nhà hơn là ra ngoài. (WOULD RATHER)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Tôi đến muộn vì trời mưa to. (BECAUSE OF)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Đó là một cuốn sách thú vị đến nỗi tôi đọc hết trong một ngày. (SUCH…THAT)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Tôi đang học tiếng Anh để tìm một công việc tốt hơn. (IN ORDER TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Bạn không được phép hút thuốc ở đây. (MUST NOT)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Xe của tôi không nhanh bằng xe của bạn. (NOT AS…AS)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Chúng ta đi dạo nhé? (LET'S)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Trước đây tôi thường chơi bóng đá sau giờ học. (USED TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Cô ấy dành hai giờ mỗi ngày để học tiếng Anh. (SPEND)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Chiếc hộp này quá nặng để tôi mang. (TOO)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Đây là lần đầu tiên tôi đi máy bay. (FIRST TIME)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Cô ấy đang dần quen với việc sống một mình. (GET USED TO)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Bạn có muốn ăn tối với chúng tôi không? (WOULD YOU LIKE)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Tôi mất mười phút để đi bộ đến trường. (IT TAKES)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Mặc dù mệt, cô ấy vẫn làm việc. (ALTHOUGH)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Tôi thích đọc sách hơn xem TV. (PREFER)",
+      "points": 1
+    },
+    {
+      "id": "B25-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Chúng tôi có đủ tiền để mua vé. (ENOUGH)",
+      "points": 1
+    }
+  ]
+}
