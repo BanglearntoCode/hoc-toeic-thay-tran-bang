@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B21",
+  "title": "Liên từ (Conjunctions)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn liên từ hoặc từ nối phù hợp nhất."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Điền từ/cụm từ phù hợp theo gợi ý trong ngoặc."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch sang tiếng Anh, sử dụng cấu trúc gợi ý trong ngoặc."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B21-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "I will call you as soon as I ___ home.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "getting"
+        },
+        {
+          "id": "B",
+          "text": "will get"
+        },
+        {
+          "id": "C",
+          "text": "get"
+        },
+        {
+          "id": "D",
+          "text": "got"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "They left early lest they ___ the train. (dùng V nguyên mẫu)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "missing"
+        },
+        {
+          "id": "B",
+          "text": "to miss"
+        },
+        {
+          "id": "C",
+          "text": "miss"
+        },
+        {
+          "id": "D",
+          "text": "missed"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "She read a book ___ her brother was watching TV at the same time.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "while"
+        },
+        {
+          "id": "B",
+          "text": "until"
+        },
+        {
+          "id": "C",
+          "text": "because of"
+        },
+        {
+          "id": "D",
+          "text": "unless"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "She does not sing, ___ does she dance.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "nor"
+        },
+        {
+          "id": "B",
+          "text": "but"
+        },
+        {
+          "id": "C",
+          "text": "and"
+        },
+        {
+          "id": "D",
+          "text": "so"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "You cannot enter ___ you have a ticket. (trừ khi)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "unless"
+        },
+        {
+          "id": "B",
+          "text": "because"
+        },
+        {
+          "id": "C",
+          "text": "although"
+        },
+        {
+          "id": "D",
+          "text": "so that"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "Although the test was difficult, ___ finished it.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "we"
+        },
+        {
+          "id": "B",
+          "text": "because we"
+        },
+        {
+          "id": "C",
+          "text": "so we"
+        },
+        {
+          "id": "D",
+          "text": "but we"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "The road was wet ___ it had rained all night.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "owing to"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "because"
+        },
+        {
+          "id": "D",
+          "text": "due to"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "We stayed inside ___ it was raining.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "because of"
+        },
+        {
+          "id": "B",
+          "text": "due to"
+        },
+        {
+          "id": "C",
+          "text": "because"
+        },
+        {
+          "id": "D",
+          "text": "owing to"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "___ you finish the form, you can hand it in immediately.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Unless"
+        },
+        {
+          "id": "B",
+          "text": "Once"
+        },
+        {
+          "id": "C",
+          "text": "Because of"
+        },
+        {
+          "id": "D",
+          "text": "Despite"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "He saved money ___ he could buy a bike.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "in order that"
+        },
+        {
+          "id": "B",
+          "text": "rather than"
+        },
+        {
+          "id": "C",
+          "text": "in spite of"
+        },
+        {
+          "id": "D",
+          "text": "because of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Please wash your hands ___ you eat, not after.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "unless"
+        },
+        {
+          "id": "B",
+          "text": "although"
+        },
+        {
+          "id": "C",
+          "text": "before"
+        },
+        {
+          "id": "D",
+          "text": "because"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "I did not buy a new bag. I fixed my old one ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "otherwise"
+        },
+        {
+          "id": "B",
+          "text": "instead"
+        },
+        {
+          "id": "C",
+          "text": "moreover"
+        },
+        {
+          "id": "D",
+          "text": "therefore"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "It was ___ bad weather that we stayed home.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so"
+        },
+        {
+          "id": "B",
+          "text": "such a"
+        },
+        {
+          "id": "C",
+          "text": "so a"
+        },
+        {
+          "id": "D",
+          "text": "such"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "There were ___ many people that we could not get in.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "very"
+        },
+        {
+          "id": "B",
+          "text": "such"
+        },
+        {
+          "id": "C",
+          "text": "so"
+        },
+        {
+          "id": "D",
+          "text": "too"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "___ you need help, just ask me. (nếu)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "In spite of"
+        },
+        {
+          "id": "B",
+          "text": "If"
+        },
+        {
+          "id": "C",
+          "text": "Despite"
+        },
+        {
+          "id": "D",
+          "text": "Because of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "The flight was late ___ bad weather.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "as"
+        },
+        {
+          "id": "B",
+          "text": "since"
+        },
+        {
+          "id": "C",
+          "text": "because"
+        },
+        {
+          "id": "D",
+          "text": "because of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Either my parents or my brother ___ at home now.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "am"
+        },
+        {
+          "id": "B",
+          "text": "is"
+        },
+        {
+          "id": "C",
+          "text": "are"
+        },
+        {
+          "id": "D",
+          "text": "be"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "I do not know ___ he will come or stay home.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "whether"
+        },
+        {
+          "id": "B",
+          "text": "because"
+        },
+        {
+          "id": "C",
+          "text": "until"
+        },
+        {
+          "id": "D",
+          "text": "although"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "It was ___ an easy test that everyone passed.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so"
+        },
+        {
+          "id": "B",
+          "text": "such"
+        },
+        {
+          "id": "C",
+          "text": "very"
+        },
+        {
+          "id": "D",
+          "text": "too"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "She is not only kind ___ also hard-working.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "nor"
+        },
+        {
+          "id": "B",
+          "text": "but"
+        },
+        {
+          "id": "C",
+          "text": "and"
+        },
+        {
+          "id": "D",
+          "text": "or"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "___ the shop was closed, we went home.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Because of"
+        },
+        {
+          "id": "B",
+          "text": "Owing to"
+        },
+        {
+          "id": "C",
+          "text": "Since"
+        },
+        {
+          "id": "D",
+          "text": "Due to"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Hurry up; ___, you will miss the bus.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "for example"
+        },
+        {
+          "id": "B",
+          "text": "moreover"
+        },
+        {
+          "id": "C",
+          "text": "otherwise"
+        },
+        {
+          "id": "D",
+          "text": "however"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "You may borrow my bike ___ you return it tonight. (miễn là)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "because of"
+        },
+        {
+          "id": "B",
+          "text": "as long as"
+        },
+        {
+          "id": "C",
+          "text": "although"
+        },
+        {
+          "id": "D",
+          "text": "until"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "I wrote down the number ___ I would forget it. (vì sợ)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so that"
+        },
+        {
+          "id": "B",
+          "text": "as long as"
+        },
+        {
+          "id": "C",
+          "text": "for fear that"
+        },
+        {
+          "id": "D",
+          "text": "even though"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "You can either stay here ___ come with us.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "but"
+        },
+        {
+          "id": "B",
+          "text": "nor"
+        },
+        {
+          "id": "C",
+          "text": "and"
+        },
+        {
+          "id": "D",
+          "text": "or"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "He looks ___ he is about to cry.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "as if"
+        },
+        {
+          "id": "B",
+          "text": "despite"
+        },
+        {
+          "id": "C",
+          "text": "in order to"
+        },
+        {
+          "id": "D",
+          "text": "because of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "___ the cold weather, they played football.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Because it"
+        },
+        {
+          "id": "B",
+          "text": "Even though"
+        },
+        {
+          "id": "C",
+          "text": "Despite"
+        },
+        {
+          "id": "D",
+          "text": "Although"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "He missed class ___ his illness.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "because"
+        },
+        {
+          "id": "B",
+          "text": "due to"
+        },
+        {
+          "id": "C",
+          "text": "as"
+        },
+        {
+          "id": "D",
+          "text": "since"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "I chose to walk ___ take a taxi.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so that"
+        },
+        {
+          "id": "B",
+          "text": "rather than"
+        },
+        {
+          "id": "C",
+          "text": "because of"
+        },
+        {
+          "id": "D",
+          "text": "as soon as"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "The water was ___ hot that I could not drink it.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "such"
+        },
+        {
+          "id": "B",
+          "text": "enough"
+        },
+        {
+          "id": "C",
+          "text": "too"
+        },
+        {
+          "id": "D",
+          "text": "so"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "My sister likes tea, ___ I prefer coffee. (đối chiếu)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "whereas"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "so that"
+        },
+        {
+          "id": "D",
+          "text": "unless"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "She smiled ___ she was very tired.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "because of"
+        },
+        {
+          "id": "B",
+          "text": "even though"
+        },
+        {
+          "id": "C",
+          "text": "despite of"
+        },
+        {
+          "id": "D",
+          "text": "in spite of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "The phone is cheap. ___, it is easy to use. (bổ sung)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Otherwise"
+        },
+        {
+          "id": "B",
+          "text": "However"
+        },
+        {
+          "id": "C",
+          "text": "Instead"
+        },
+        {
+          "id": "D",
+          "text": "Moreover"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "Would you like tea ___ coffee? Choose one.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so"
+        },
+        {
+          "id": "B",
+          "text": "or"
+        },
+        {
+          "id": "C",
+          "text": "yet"
+        },
+        {
+          "id": "D",
+          "text": "for"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "She spoke ___ quietly that I could not hear her.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so"
+        },
+        {
+          "id": "B",
+          "text": "too"
+        },
+        {
+          "id": "C",
+          "text": "such"
+        },
+        {
+          "id": "D",
+          "text": "enough"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "Take a jacket ___ it gets cold later. (đề phòng)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "in case"
+        },
+        {
+          "id": "B",
+          "text": "so that"
+        },
+        {
+          "id": "C",
+          "text": "despite"
+        },
+        {
+          "id": "D",
+          "text": "because of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "___ it was raining, we went out.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Although"
+        },
+        {
+          "id": "B",
+          "text": "Despite"
+        },
+        {
+          "id": "C",
+          "text": "In spite of"
+        },
+        {
+          "id": "D",
+          "text": "Because of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "Neither the teacher ___ the students were late.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "but also"
+        },
+        {
+          "id": "B",
+          "text": "or"
+        },
+        {
+          "id": "C",
+          "text": "and"
+        },
+        {
+          "id": "D",
+          "text": "nor"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "The bus was late, ___ I took a taxi.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "although"
+        },
+        {
+          "id": "B",
+          "text": "before"
+        },
+        {
+          "id": "C",
+          "text": "unless"
+        },
+        {
+          "id": "D",
+          "text": "so"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "___ being busy, Tom helped me.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Though he"
+        },
+        {
+          "id": "B",
+          "text": "Even though"
+        },
+        {
+          "id": "C",
+          "text": "In spite of"
+        },
+        {
+          "id": "D",
+          "text": "Although"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "The bag is small ___ very strong.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so that"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "until"
+        },
+        {
+          "id": "D",
+          "text": "but"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "The shop was closed. ___, we could not buy bread.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Meanwhile"
+        },
+        {
+          "id": "B",
+          "text": "Therefore"
+        },
+        {
+          "id": "C",
+          "text": "For instance"
+        },
+        {
+          "id": "D",
+          "text": "However"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "She spoke slowly ___ we could understand her.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "until"
+        },
+        {
+          "id": "B",
+          "text": "so that"
+        },
+        {
+          "id": "C",
+          "text": "despite"
+        },
+        {
+          "id": "D",
+          "text": "because of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "Both my brother ___ my sister like music.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "nor"
+        },
+        {
+          "id": "B",
+          "text": "or"
+        },
+        {
+          "id": "C",
+          "text": "and"
+        },
+        {
+          "id": "D",
+          "text": "but also"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "We turned off the music ___ the baby could sleep.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "unless"
+        },
+        {
+          "id": "B",
+          "text": "despite"
+        },
+        {
+          "id": "C",
+          "text": "although"
+        },
+        {
+          "id": "D",
+          "text": "so that"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "No sooner had we arrived ___ it began to rain.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "when"
+        },
+        {
+          "id": "B",
+          "text": "that"
+        },
+        {
+          "id": "C",
+          "text": "as"
+        },
+        {
+          "id": "D",
+          "text": "than"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "We waited ___ the store opened at nine.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "until"
+        },
+        {
+          "id": "B",
+          "text": "although"
+        },
+        {
+          "id": "C",
+          "text": "unless"
+        },
+        {
+          "id": "D",
+          "text": "because of"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "The room was small. ___, it was very comfortable.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "For example"
+        },
+        {
+          "id": "B",
+          "text": "Otherwise"
+        },
+        {
+          "id": "C",
+          "text": "Therefore"
+        },
+        {
+          "id": "D",
+          "text": "However"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "I bought a pen ___ a notebook.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "and"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "until"
+        },
+        {
+          "id": "D",
+          "text": "although"
+        }
+      ]
+    },
+    {
+      "id": "B21-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "I will go for a walk ___ it rains. (ngay cả nếu)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "so that"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "provided that"
+        },
+        {
+          "id": "D",
+          "text": "even if"
+        }
+      ]
+    },
+    {
+      "id": "B21-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "I had ___ much work that I could not sleep. (quá nhiều)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "We did not go out. We cooked at home ___. (thay vào đó)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "___ she was ill, she went to class. (mặc dù; trước mệnh đề)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "___ the fact that the room was small, we liked it. (mặc dù)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "I stayed home ___ I had a fever. (bởi vì; dùng because)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "___ I was cooking, Dad was setting the table. (trong khi)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "He acts ___ he knows everything. (như thể)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "Neither my friends nor my sister ___ busy right now. (be; hiện tại đơn)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "He spoke quietly ___ he might wake the baby. (vì sợ)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "She took notes ___ she could remember the lesson. (để; dùng in order that)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "He is ___ a kind man that everyone likes him. (đến mức)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "The room is not only clean ___ also bright. (mà còn)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "The bus was so full ___ we had to wait for another one. (đến nỗi)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "Do not leave ___ I come back. (cho đến khi)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "The film was ___ funny that we laughed a lot. (đến mức)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "I will help you ___ I am busy. (ngay cả nếu)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "We cleaned the room ___ the guests left. (sau khi)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "We went home, ___ it was getting dark. (vì; dùng liên từ đẳng lập)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "Hardly had I sat down ___ the phone rang. (vừa…thì)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "The hotel is cheap. ___, it is near the station. (hơn nữa; dùng moreover)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "You will miss the bus ___ you hurry. (trừ khi)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "I would rather stay home ___ go out. (hơn là; hoàn thành would rather…than)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "Check your bag ___ you leave home. (trước khi)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "They were ___ good friends that they shared everything. (đến mức)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "It was cold, ___ we wore warm coats. (vì vậy)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "The test was hard. ___, I passed. (tuy nhiên)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "___ the heavy rain, the match continued. (mặc dù; trước danh từ)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "___ he studied hard, he did not pass. (mặc dù)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "Turn off the light; ___, you will waste electricity. (nếu không)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "We will go out ___ the weather is good. (nếu)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "You can use my phone ___ you are careful. (với điều kiện là; dùng provided that)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "It was raining; ___, we stayed indoors. (do đó; dùng therefore)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "___ it was late, we decided to leave. (vì; dùng as)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "The train was delayed ___ a broken signal. (do; dùng due to)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "She likes summer, ___ her brother prefers winter. (trong khi; dùng whereas)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "___ you are here, let us start. (vì; dùng since)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "You may choose either the red bag ___ the blue one. (hoặc)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "The game was canceled ___ the rain. (bởi vì; dùng because of)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "He likes neither tea ___ coffee. (cũng không)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "I will text you ___ I arrive. (ngay khi)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "I wonder ___ the store is open or closed. (liệu)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "You can walk ___ take the bus. (hoặc)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "I opened the window ___ we could get some fresh air. (để; dùng so that)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "He opened the door ___ walked inside. (và)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "Both the shop ___ the bank are closed. (cả…và)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "We left a message ___ she would know where we were. (để; dùng so that)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "Keep the door closed lest the cat ___ out. (get; nguyên mẫu)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "I wanted to help, ___ I had no time. (nhưng)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "Bring some water ___ you get thirsty. (đề phòng)",
+      "points": 1
+    },
+    {
+      "id": "B21-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "He went to work ___ feeling tired. (mặc dù)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Đó là một ngày đẹp đến mức chúng tôi đi chơi. (such…that)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Tôi không đi làm vì tôi bị ốm. (because)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Mang ô theo phòng khi trời mưa. (in case)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Chúng tôi đến muộn vì giao thông đông đúc. (because of)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Cô ấy nói nhỏ để em bé có thể ngủ. (so that)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Trong khi tôi đang học, em trai tôi đang chơi. (while)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Tôi học chăm để có thể vượt qua kỳ thi. (so that)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Tôi không biết liệu cô ấy sẽ đến hay ở nhà. (whether…or)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Tôi sẽ gọi cho bạn ngay khi tôi về đến nhà. (as soon as)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Bạn có thể đi xe buýt hoặc đi tàu. (either…or)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Trời lạnh. Tuy nhiên, chúng tôi vẫn đi bơi. (however)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Cả mẹ và bố tôi đều thích nấu ăn. (both…and)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Tôi quên chìa khóa. Do đó, tôi không thể vào nhà. (therefore)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Mặc dù bị ốm, cô ấy vẫn đi học. (despite + V-ing)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Anh ấy nói như thể anh ấy biết mọi thứ. (as if)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Tôi mua một chiếc áo và một chiếc mũ. (and)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Trời đang mưa, vì vậy chúng tôi ở nhà. (so)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Cái túi nặng đến mức tôi không thể mang nó. (so…that)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Bạn có thể ở đây miễn là bạn giữ phòng sạch sẽ. (as long as)",
+      "points": 1
+    },
+    {
+      "id": "B21-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Mặc dù trời lạnh, chúng tôi vẫn đi bộ. (although)",
+      "points": 1
+    }
+  ]
+}

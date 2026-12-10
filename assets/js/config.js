@@ -33,5 +33,22 @@ window.SITE_CONFIG = {
   MAX_TRANSLATION_LENGTH: 1000,
 
   // Thời gian chờ phản hồi khi nộp bài (mili giây)
-  SUBMIT_TIMEOUT_MS: 45000
+  SUBMIT_TIMEOUT_MS: 45000,
+
+  // ===== KHÓA NGỮ PHÁP – bài tập theo buổi =====
+  // DATA_ROOT: thư mục học liệu CÔNG KHAI do tools/dong_bo_hoc_lieu.py tạo ra
+  // (chỉ có danh_sach_buoi.json, de_bai.json và kiem_tra_du_lieu.json – không có đáp án).
+  // Đổi sang khóa khác: chạy công cụ đồng bộ với thư mục khóa mới rồi sửa DATA_ROOT, ID, TITLE.
+  COURSE: {
+    ID: "KHOA_NGU_PHAP_25_BUOI",
+    TITLE: "Khóa 25 chuyên đề ngữ pháp",
+    DATA_ROOT: "data/KHOA_NGU_PHAP_25_BUOI"
+  },
+
+  // 3 dạng đề. Phải khớp với CONFIG.EXAM_FORMATS trong apps-script/Code.gs.
+  EXAM_FORMATS: [
+    { id: "de30", label: "Đề 30 câu", multiple_choice: 10, fill_blank: 10, translation: 10 },
+    { id: "de50", label: "Đề 50 câu", multiple_choice: 20, fill_blank: 20, translation: 10 },
+    { id: "full", label: "Đề full", multiple_choice: 50, fill_blank: 50, translation: 20 }
+  ]
 };

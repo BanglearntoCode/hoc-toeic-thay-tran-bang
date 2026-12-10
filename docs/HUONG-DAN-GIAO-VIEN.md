@@ -1,87 +1,69 @@
-# Hướng dẫn giáo viên: thêm chuyên đề và câu hỏi
+# Hướng dẫn giáo viên: học liệu, đáp án và chấm bài
 
-Mỗi chuyên đề cần sửa **3 chỗ**:
-
-| Việc | File / nơi sửa | Ai thấy |
+## Tổng quan
+| Việc | Ở đâu | Ai thấy |
 |---|---|---|
-| 1. Bật chuyên đề, đặt tên, mô tả | `data/topics.js` | Công khai |
-| 2. Nhập câu hỏi (KHÔNG có đáp án) | `data/topics/grammar-XX.js` | Công khai |
-| 3. Nhập đáp án | Sheet `DAP_AN` trong Google Spreadsheet | Chỉ giáo viên |
+| Học liệu gốc (đề + đáp án + Word/Markdown) | Thư mục khóa học trên máy/Drive của giáo viên, **ngoài repo** | Chỉ giáo viên |
+| Đề bài cho học sinh (`danh_sach_buoi.json`, `de_bai.json`) | `data/KHOA_NGU_PHAP_25_BUOI/` trong website (do công cụ đồng bộ tạo) | Công khai |
+| Đáp án, cách chấm, giải thích | Sheet `DAP_AN` trong Google Spreadsheet | Chỉ giáo viên |
+| Bài nộp và kết quả chấm | Sheet `TONG_HOP` + một sheet chi tiết cho mỗi bài | Chỉ giáo viên |
 
-Đáp án **không** để trong website, nên học sinh không thể mở mã nguồn trang để xem đáp án.
+Repo GitHub và website là **công khai**: không đưa `dap_an.json`, `Dap_an.md`, file Word hay file CSV đáp án vào repo. File `.gitignore` đã chặn sẵn các tên này.
 
----
+## 1. Cập nhật học liệu (khi thêm/sửa buổi)
+Thư mục học liệu giữ nguyên cấu trúc:
 
-## 1. Sửa `data/topics.js`
-Tìm dòng của chuyên đề, ví dụ `grammar-02`, và sửa:
-
-```js
-{
-  id: "grammar-02",                       // KHÔNG đổi mã này
-  title: "Chuyên đề 02: Tên chuyên đề",
-  description: "Mô tả ngắn cho học sinh.",
-  status: "open",                         // "coming" = Sắp mở, "open" = Đang mở, "done" = Đã hoàn thành
-  dataFile: "data/topics/grammar-02.js"   // để "" nếu chưa có câu hỏi
-},
+```
+KHOA_NGU_PHAP_25_BUOI/
+  README.md
+  danh_sach_buoi.json          danh sách, thứ tự, mã buổi, folder, status
+  Buoi_03_Tong_hop_12_thi/
+    de_bai.json                câu hỏi (không có đáp án)
+    dap_an.json                đáp án, cách chấm, giải thích
+    Bai_tap.md, Dap_an.md, Ly_thuyet.md, README.md ...
 ```
 
-- Chỉ chuyên đề `status: "open"` **và** có `dataFile` mới cho học sinh làm.
-- `"done"`: chuyên đề vẫn hiện trong danh sách nhưng không nhận bài nữa.
-- Chưa có nội dung: trang chuyên đề hiện "Nội dung đang được cập nhật".
+Chạy công cụ đồng bộ (cần Python 3, không cài thêm gì), từ thư mục website:
 
-## 2. Tạo file câu hỏi `data/topics/grammar-XX.js`
-Copy `data/topics/grammar-01.js` thành file mới (ví dụ `grammar-02.js`), rồi sửa:
-
-```js
-window.TOPIC_DATA = window.TOPIC_DATA || {};
-window.TOPIC_DATA["grammar-02"] = {        // phải trùng mã chuyên đề
-  id: "grammar-02",
-  isSample: false,                          // true sẽ hiện nhãn "DỮ LIỆU MẪU – CẦN THAY THẾ"
-  instructions: {
-    A: "Chọn một đáp án đúng nhất A, B, C hoặc D.",
-    B: "Điền đáp án vào ô trống.",
-    C: "Dịch các câu sau sang tiếng Anh."
-  },
-  partA: [   // tối đa 50 câu
-    { id: "A01", question: "Nội dung câu 1 ___ .", options: { A: "...", B: "...", C: "...", D: "..." } },
-    { id: "A02", question: "...", options: { A: "...", B: "...", C: "...", D: "..." } }
-  ],
-  partB: [   // tối đa 50 câu
-    { id: "B01", question: "Nội dung câu tự điền ___ ." }
-  ],
-  partC: [   // tối đa 20 câu
-    { id: "C01", question: "Câu tiếng Việt cần dịch." }
-  ]
-};
+```bash
+python3 tools/dong_bo_hoc_lieu.py \
+  --nguon "/duong/dan/KHOA_NGU_PHAP_25_BUOI" \
+  --dap-an-ra "/duong/dan/NGOAI_REPO/DAP_AN_KHOA_NGU_PHAP_25_BUOI.csv"
 ```
 
-Quy tắc:
-- Mã câu cố định: `A01`–`A50`, `B01`–`B50`, `C01`–`C20`. Không đổi mã câu sau khi đã có học sinh nộp bài.
-- Phần nào chưa có câu hỏi thì để mảng rỗng `[]`, phần đó sẽ tự ẩn.
-- Trong chuỗi, nếu có dấu ngoặc kép `"` thì viết `\"`. Dấu nháy đơn `'` (ví dụ `don't`) dùng bình thường.
-- **Không** ghi đáp án vào file này.
+Công cụ sẽ:
+1. Kiểm tra từng buổi: có `de_bai.json`/`dap_an.json`, JSON đúng cú pháp, `lesson_id` khớp, mỗi câu có `id`/`type`/`prompt`, câu trắc nghiệm có `options`, không trùng `id`, mọi câu trong đề đều có đáp án, `correct_option` nằm trong `options`, `de_bai.json` không chứa trường đáp án.
+2. Chép **nguyên văn** `danh_sach_buoi.json` và `de_bai.json` của các buổi hợp lệ vào `data/KHOA_NGU_PHAP_25_BUOI/`, và ghi `kiem_tra_du_lieu.json` (buổi nào mở được, lý do buổi nào chưa mở, ID câu lỗi).
+3. Xuất file CSV đáp án ra **ngoài** website (công cụ từ chối ghi vào trong repo).
+4. In ra màn hình các buổi `[CHƯA MỞ]` và `[CẢNH BÁO]`.
 
-Mẹo: nếu câu hỏi đang ở Word/Excel, có thể gửi cho Claude để chuyển sang đúng định dạng trên.
+Không sửa, đổi tên hay xóa file nào trong thư mục học liệu gốc. Sau đó commit thư mục `data/KHOA_NGU_PHAP_25_BUOI/` và nhập lại CSV vào `DAP_AN` (mục 2).
 
-## 3. Nhập đáp án vào sheet `DAP_AN`
-Mỗi dòng một câu:
+Một buổi chỉ mở cho học sinh khi: `status` là `"ready"` trong `danh_sach_buoi.json` **và** không có lỗi trong báo cáo kiểm tra. Buổi chưa mở vẫn hiện trong danh sách kèm lý do (bấm "Chi tiết cho giáo viên/quản trị viên" trên trang buổi).
 
-| Mã chuyên đề | Mã câu | Đáp án | Ghi chú |
-|---|---|---|---|
-| grammar-02 | A01 | B | |
-| grammar-02 | B01 | watches | |
-| grammar-02 | B02 | don't have \| do not have | nhiều đáp án được chấp nhận, ngăn bằng dấu \| |
-| grammar-02 | C01 | I go to school every day. | đáp án tham khảo, phần C không chấm tự động |
+Đổi sang khóa khác (ví dụ thư mục khóa 35 buổi): chạy công cụ với thư mục khóa mới, rồi sửa `SITE_CONFIG.COURSE` (`ID`, `TITLE`, `DATA_ROOT`) trong `assets/js/config.js`. Không cần sửa giao diện.
 
-- Phần A: chỉ ghi chữ cái `A`, `B`, `C` hoặc `D`.
-- Phần B: chấm không phân biệt chữ hoa/thường và bỏ qua khoảng trắng thừa. Nhiều đáp án đúng thì ngăn bằng `|`.
-- Phần C: không chấm tự động. Có thể ghi đáp án tham khảo để hiện trong sheet chi tiết khi chấm.
-- Câu chưa có đáp án: hệ thống ghi "Chưa có đáp án" và không tính vào điểm.
-- Đáp án mới có hiệu lực ngay với các bài nộp sau, không cần triển khai lại Apps Script.
-- Xóa các dòng `grammar-01` ghi "DỮ LIỆU MẪU – CẦN THAY THẾ" khi có đáp án thật.
+## 2. Nhập đáp án vào sheet `DAP_AN`
+1. Mở Google Spreadsheet → sheet `DAP_AN`.
+2. **Tệp → Nhập → Tải lên** → chọn file CSV vừa tạo.
+3. Vị trí nhập: **Thay thế trang tính hiện tại**. Loại dấu phân cách: **Dấu phẩy**.
+4. **BỎ CHỌN** "Chuyển đổi văn bản thành số, ngày và công thức" (để đáp án như `0`, `1990` không bị đổi).
+5. Bấm Nhập dữ liệu. (Tùy chọn) Trong Apps Script chạy hàm `kiemTraDapAn` để xem số câu theo từng buổi.
 
-## 4. Chấm phần dịch
-Mở sheet chi tiết của bài nộp (tên ở cột "Tên sheet chi tiết" trong `TONG_HOP`), xem cột "Câu trả lời của học sinh", ghi nhận xét vào cột "Ghi chú chấm bài", sau đó sửa cột "Trạng thái chấm phần dịch" trong `TONG_HOP` (ví dụ `Đã chấm – 8/10`).
+Các cột: `Mã chuyên đề` (mã buổi, ví dụ `B03`) · `Mã câu` (ví dụ `B03-FILL-01`) · `Đáp án` (trắc nghiệm: chữ cái; tự điền: các đáp án được chấp nhận ngăn bằng ` | `; dịch: đáp án tham khảo) · `Ghi chú` (chủ điểm ngữ pháp) · `Loại câu` · `Cách chấm` (`auto`, `normalized_match_with_review`, `teacher_review`) · `Giải thích` · `Đáp án (nội dung)` · `Nội dung câu hỏi`.
+
+Có thể sửa trực tiếp trong sheet (ví dụ thêm một đáp án được chấp nhận, hoặc đổi `Cách chấm` của một câu thành `teacher_review`); bài nộp sau đó dùng ngay giá trị mới, không cần triển khai lại Apps Script. Nhớ sửa cả trong `dap_an.json` gốc để lần nhập sau không bị mất.
+
+## 3. Quy tắc chấm
+- **Trắc nghiệm:** so lựa chọn với đáp án. Bỏ trống tính sai.
+- **Tự điền:** so với từng đáp án được chấp nhận sau khi bỏ khoảng trắng đầu/cuối, gộp khoảng trắng liên tiếp, không phân biệt hoa/thường, coi dấu nháy cong `’` như `'`. Không bỏ từ hay dấu câu. Câu `teacher_review` hoặc không có đáp án → "Chờ giáo viên chấm". Câu `normalized_match_with_review` không khớp → "Sai" kèm ghi chú để giáo viên xem lại.
+- **Dịch Việt–Anh:** luôn "Chờ giáo viên chấm", không bao giờ tự chấm sai. Học sinh thấy đáp án tham khảo sau khi nộp.
+- **Điểm tạm tính** = số câu đúng / số câu đã chấm tự động. Câu chờ giáo viên không tính vào điểm tạm thời và không bị tính 0.
+
+## 4. Chấm phần dịch và câu chờ giáo viên
+Mở sheet chi tiết của bài nộp (tên ở cột "Tên sheet chi tiết" trong `TONG_HOP`). Các câu có "Kết quả chấm tự động" là **Chờ giáo viên chấm** chưa được tính vào điểm tạm tính. Xem "Câu trả lời của học sinh" và "Đáp án đúng / được chấp nhận" (với câu dịch là đáp án tham khảo), ghi điểm vào cột "Điểm", nhận xét vào "Ghi chú chấm bài", rồi sửa cột "Trạng thái chấm phần dịch" trong `TONG_HOP` (ví dụ `Đã chấm – 8/10`).
+
+Câu tự điền chấm "Sai" nhưng có ghi chú "giáo viên có thể xem lại" là câu có thể có cách viết khác cũng đúng: nếu thấy hợp lý, sửa "Điểm" thành 1.
 
 ## 5. Đổi danh sách lớp
 Sửa ở **cả hai** nơi cho khớp nhau:
@@ -94,3 +76,6 @@ Sửa ở **cả hai** nơi cho khớp nhau:
   `<div class="hero-photo"><img src="assets/img/thay-tran-bang.jpg" alt="Thầy Trần Bằng" /></div>`.
 - Logo: thay `<span class="logo-mark">TB</span>` trong phần đầu mỗi trang bằng `<img class="logo-mark" src="assets/img/logo.png" alt="Logo" />`.
 - Màu chủ đạo: sửa `--red` và `--red-dark` ở đầu `assets/css/style.css`.
+
+## Trang cũ `topic.html#grammar-XX`
+Trang làm bài cũ (dữ liệu mẫu `data/topics/grammar-01.js`) vẫn còn trong repo và Apps Script vẫn nhận bài của nó, nhưng danh sách buổi học không còn trỏ tới. Có thể xóa `topic.html`, `assets/js/quiz.js`, `data/topics/` khi không cần nữa.

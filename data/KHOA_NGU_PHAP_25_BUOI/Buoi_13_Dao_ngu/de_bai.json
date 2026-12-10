@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B13",
+  "title": "Đảo ngữ (Inversion)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn đáp án đúng nhất để hoàn thành câu theo cấu trúc đảo ngữ hoặc ngoại lệ được yêu cầu."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Điền toàn bộ cụm từ còn thiếu; chia động từ và đảo trợ động từ nếu cần. Không lặp lại từ đã có ngoài ô trống."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch sang tiếng Anh theo cấu trúc gợi ý. Dùng đảo ngữ khi được yêu cầu."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B13-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "Seldom ___ TV on weekdays.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Tom watches"
+        },
+        {
+          "id": "B",
+          "text": "does Tom watch"
+        },
+        {
+          "id": "C",
+          "text": "Tom watch"
+        },
+        {
+          "id": "D",
+          "text": "does Tom watches"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "Not once ___ during the two-hour meeting yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "he speaks"
+        },
+        {
+          "id": "B",
+          "text": "did he spoke"
+        },
+        {
+          "id": "C",
+          "text": "he spoke"
+        },
+        {
+          "id": "D",
+          "text": "did he speak"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "Little ___ that the shop was closed yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did we know"
+        },
+        {
+          "id": "B",
+          "text": "we know"
+        },
+        {
+          "id": "C",
+          "text": "we knew"
+        },
+        {
+          "id": "D",
+          "text": "did we knew"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "There ___! (Chủ ngữ là đại từ he.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "goes he"
+        },
+        {
+          "id": "B",
+          "text": "does he goes"
+        },
+        {
+          "id": "C",
+          "text": "go he"
+        },
+        {
+          "id": "D",
+          "text": "he goes"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "Only then ___ why he was angry yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did I realized"
+        },
+        {
+          "id": "B",
+          "text": "did I realize"
+        },
+        {
+          "id": "C",
+          "text": "I realize"
+        },
+        {
+          "id": "D",
+          "text": "I realized"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "“I like tea.” “___.” (Tôi cũng vậy.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Neither do I"
+        },
+        {
+          "id": "B",
+          "text": "So am I"
+        },
+        {
+          "id": "C",
+          "text": "So do I"
+        },
+        {
+          "id": "D",
+          "text": "So I do"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "“We went to the park.” “___.” (Lan cũng vậy.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Neither did Lan"
+        },
+        {
+          "id": "B",
+          "text": "So Lan did"
+        },
+        {
+          "id": "C",
+          "text": "So does Lan"
+        },
+        {
+          "id": "D",
+          "text": "So did Lan"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "Not until the rain stopped ___ the house yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "they left"
+        },
+        {
+          "id": "B",
+          "text": "did they left"
+        },
+        {
+          "id": "C",
+          "text": "they leave"
+        },
+        {
+          "id": "D",
+          "text": "did they leave"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "Not until she read the letter ___ the news.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did she learn"
+        },
+        {
+          "id": "B",
+          "text": "she learned"
+        },
+        {
+          "id": "C",
+          "text": "did she learned"
+        },
+        {
+          "id": "D",
+          "text": "she learns"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "So hard ___ that she passed the test last week.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "she worked"
+        },
+        {
+          "id": "B",
+          "text": "she works"
+        },
+        {
+          "id": "C",
+          "text": "did she worked"
+        },
+        {
+          "id": "D",
+          "text": "did she work"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "On no account ___ your password to anyone. (Dùng should.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "should you gives"
+        },
+        {
+          "id": "B",
+          "text": "you giving"
+        },
+        {
+          "id": "C",
+          "text": "you should give"
+        },
+        {
+          "id": "D",
+          "text": "should you give"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Not only ___ late yesterday, but he also forgot his book.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did he was"
+        },
+        {
+          "id": "B",
+          "text": "was he"
+        },
+        {
+          "id": "C",
+          "text": "he were"
+        },
+        {
+          "id": "D",
+          "text": "he was"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "So cold ___ that we stayed inside yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "were it"
+        },
+        {
+          "id": "B",
+          "text": "was it"
+        },
+        {
+          "id": "C",
+          "text": "it was"
+        },
+        {
+          "id": "D",
+          "text": "did it was"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Not until midnight ___ home last night.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "he got"
+        },
+        {
+          "id": "B",
+          "text": "did he get"
+        },
+        {
+          "id": "C",
+          "text": "did he got"
+        },
+        {
+          "id": "D",
+          "text": "he get"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Never ___ such a good meal before.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "have I had"
+        },
+        {
+          "id": "B",
+          "text": "had I have"
+        },
+        {
+          "id": "C",
+          "text": "have I have"
+        },
+        {
+          "id": "D",
+          "text": "I have had"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Only when you show your ticket ___ the room. (Dùng can.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "can you enter"
+        },
+        {
+          "id": "B",
+          "text": "you enters"
+        },
+        {
+          "id": "C",
+          "text": "can you enters"
+        },
+        {
+          "id": "D",
+          "text": "you can enter"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Out of the box ___ a little cat yesterday. (Dùng đảo ngữ.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did jumped"
+        },
+        {
+          "id": "B",
+          "text": "jumped"
+        },
+        {
+          "id": "C",
+          "text": "jumping"
+        },
+        {
+          "id": "D",
+          "text": "jump"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "Hardly ___ dinner when the lights went out.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had we start"
+        },
+        {
+          "id": "B",
+          "text": "we start"
+        },
+        {
+          "id": "C",
+          "text": "had we started"
+        },
+        {
+          "id": "D",
+          "text": "we had started"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "“She isn't tired.” “___.” (Tom cũng không.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "So is Tom"
+        },
+        {
+          "id": "B",
+          "text": "Neither does Tom"
+        },
+        {
+          "id": "C",
+          "text": "Neither is Tom"
+        },
+        {
+          "id": "D",
+          "text": "Neither Tom is"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "Such ___ that nobody could hear the teacher yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "was the noise"
+        },
+        {
+          "id": "B",
+          "text": "did the noise was"
+        },
+        {
+          "id": "C",
+          "text": "were the noise"
+        },
+        {
+          "id": "D",
+          "text": "the noise was"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Not until the end of the lesson ___ the answer yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did I understand"
+        },
+        {
+          "id": "B",
+          "text": "I understand"
+        },
+        {
+          "id": "C",
+          "text": "did I understood"
+        },
+        {
+          "id": "D",
+          "text": "I understood"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Were she ___ the job, she would move to Hanoi.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "accept"
+        },
+        {
+          "id": "B",
+          "text": "accepting"
+        },
+        {
+          "id": "C",
+          "text": "accepted"
+        },
+        {
+          "id": "D",
+          "text": "to accept"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Only after the meeting ___ the report yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did she read"
+        },
+        {
+          "id": "B",
+          "text": "she read"
+        },
+        {
+          "id": "C",
+          "text": "she reads"
+        },
+        {
+          "id": "D",
+          "text": "did she reads"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "No sooner ___ the door than the dog ran out.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had he open"
+        },
+        {
+          "id": "B",
+          "text": "had he opened"
+        },
+        {
+          "id": "C",
+          "text": "he had opened"
+        },
+        {
+          "id": "D",
+          "text": "did he opened"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "So quickly ___ that nobody could catch him yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did he run"
+        },
+        {
+          "id": "B",
+          "text": "he ran"
+        },
+        {
+          "id": "C",
+          "text": "did he ran"
+        },
+        {
+          "id": "D",
+          "text": "he runs"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Not until next Monday ___ the results. (Dùng will.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "we know"
+        },
+        {
+          "id": "B",
+          "text": "we will know"
+        },
+        {
+          "id": "C",
+          "text": "will we know"
+        },
+        {
+          "id": "D",
+          "text": "will we knows"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "___ I you, I would take a break.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Were"
+        },
+        {
+          "id": "B",
+          "text": "Should"
+        },
+        {
+          "id": "C",
+          "text": "Am"
+        },
+        {
+          "id": "D",
+          "text": "Had"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "Only my sister ___ the answer right now.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "know"
+        },
+        {
+          "id": "B",
+          "text": "knowing"
+        },
+        {
+          "id": "C",
+          "text": "knows"
+        },
+        {
+          "id": "D",
+          "text": "does knows"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "Only by working together ___ this problem. (Dùng can.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "can we solves"
+        },
+        {
+          "id": "B",
+          "text": "can we solve"
+        },
+        {
+          "id": "C",
+          "text": "we solves"
+        },
+        {
+          "id": "D",
+          "text": "we can solve"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "“He has finished.” “___.” (Họ cũng vậy.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "So has they"
+        },
+        {
+          "id": "B",
+          "text": "Neither have they"
+        },
+        {
+          "id": "C",
+          "text": "So have they"
+        },
+        {
+          "id": "D",
+          "text": "So do they"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Under no circumstances ___ this door without permission. (Dùng must.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "must you open"
+        },
+        {
+          "id": "B",
+          "text": "you opens"
+        },
+        {
+          "id": "C",
+          "text": "you must open"
+        },
+        {
+          "id": "D",
+          "text": "must you opens"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "In no way ___ responsible for the error. (Dùng be ở hiện tại.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "I am"
+        },
+        {
+          "id": "B",
+          "text": "I be"
+        },
+        {
+          "id": "C",
+          "text": "am I"
+        },
+        {
+          "id": "D",
+          "text": "do I am"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "Hardly had I closed my eyes when the alarm ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "ringing"
+        },
+        {
+          "id": "B",
+          "text": "ring"
+        },
+        {
+          "id": "C",
+          "text": "rung"
+        },
+        {
+          "id": "D",
+          "text": "rang"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "At the end of the street ___ a small shop. (Dùng đảo ngữ.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "stands"
+        },
+        {
+          "id": "B",
+          "text": "standing"
+        },
+        {
+          "id": "C",
+          "text": "stand"
+        },
+        {
+          "id": "D",
+          "text": "does stands"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "Scarcely had the bus left ___ it began to rain.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "when"
+        },
+        {
+          "id": "B",
+          "text": "then"
+        },
+        {
+          "id": "C",
+          "text": "that"
+        },
+        {
+          "id": "D",
+          "text": "than"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "“I can't drive.” “___.” (Tôi cũng không.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Neither do I"
+        },
+        {
+          "id": "B",
+          "text": "Neither I can"
+        },
+        {
+          "id": "C",
+          "text": "Neither can I"
+        },
+        {
+          "id": "D",
+          "text": "So can I"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "___ we left earlier, we would have caught the bus.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Did"
+        },
+        {
+          "id": "B",
+          "text": "Should"
+        },
+        {
+          "id": "C",
+          "text": "Had"
+        },
+        {
+          "id": "D",
+          "text": "Were"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "___ you need help, please call me. (Đảo loại 1.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Should"
+        },
+        {
+          "id": "B",
+          "text": "Were"
+        },
+        {
+          "id": "C",
+          "text": "Had"
+        },
+        {
+          "id": "D",
+          "text": "Did"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "No sooner had she sat down ___ the phone rang.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "then"
+        },
+        {
+          "id": "B",
+          "text": "than"
+        },
+        {
+          "id": "C",
+          "text": "when"
+        },
+        {
+          "id": "D",
+          "text": "that"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "Here ___! (Dùng đảo ngữ với danh từ.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "does the bus comes"
+        },
+        {
+          "id": "B",
+          "text": "is come the bus"
+        },
+        {
+          "id": "C",
+          "text": "come the bus"
+        },
+        {
+          "id": "D",
+          "text": "comes the bus"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "Not only Tom but also his friends ___ ready now.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "being"
+        },
+        {
+          "id": "B",
+          "text": "is"
+        },
+        {
+          "id": "C",
+          "text": "are"
+        },
+        {
+          "id": "D",
+          "text": "does"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "Not only ___ English, but she also speaks French.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "does she speaks"
+        },
+        {
+          "id": "B",
+          "text": "she speak"
+        },
+        {
+          "id": "C",
+          "text": "does she speak"
+        },
+        {
+          "id": "D",
+          "text": "she speaks"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "Not only ___ swim, but he can also dance.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "he can"
+        },
+        {
+          "id": "B",
+          "text": "can he"
+        },
+        {
+          "id": "C",
+          "text": "he cans"
+        },
+        {
+          "id": "D",
+          "text": "does he can"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "Rarely ___ late for class these days.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "she is"
+        },
+        {
+          "id": "B",
+          "text": "is she"
+        },
+        {
+          "id": "C",
+          "text": "she does be"
+        },
+        {
+          "id": "D",
+          "text": "does she is"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "Never ___ so tired before that long trip last year.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had he feel"
+        },
+        {
+          "id": "B",
+          "text": "had he felt"
+        },
+        {
+          "id": "C",
+          "text": "he had felt"
+        },
+        {
+          "id": "D",
+          "text": "did he felt"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "So heavy ___ that I cannot lift it. (Hiện tại.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the box is"
+        },
+        {
+          "id": "B",
+          "text": "does the box is"
+        },
+        {
+          "id": "C",
+          "text": "are the box"
+        },
+        {
+          "id": "D",
+          "text": "is the box"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "On the wall ___ two pictures. (Dùng đảo ngữ, hiện tại đơn.)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "is hang"
+        },
+        {
+          "id": "B",
+          "text": "hangs"
+        },
+        {
+          "id": "C",
+          "text": "does hang"
+        },
+        {
+          "id": "D",
+          "text": "hang"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "At no time ___ alone during the trip yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "did the child was"
+        },
+        {
+          "id": "B",
+          "text": "was the child"
+        },
+        {
+          "id": "C",
+          "text": "the child were"
+        },
+        {
+          "id": "D",
+          "text": "the child was"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "Not only ___ the room yesterday, but they also washed the dishes.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "they cleans"
+        },
+        {
+          "id": "B",
+          "text": "they cleaned"
+        },
+        {
+          "id": "C",
+          "text": "did they clean"
+        },
+        {
+          "id": "D",
+          "text": "did they cleaned"
+        }
+      ]
+    },
+    {
+      "id": "B13-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "Had he ___ the map, he would not have got lost.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "reading"
+        },
+        {
+          "id": "B",
+          "text": "reads"
+        },
+        {
+          "id": "C",
+          "text": "to read"
+        },
+        {
+          "id": "D",
+          "text": "read"
+        }
+      ]
+    },
+    {
+      "id": "B13-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "If he were to lose his job, he would move home. → Were ___, he would move home.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "Hardly ___ (I / finish) my lunch when my boss called.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "Into the room ___ (walk / the teacher) yesterday. (Dùng đảo ngữ.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "Not only ___ (he / can / read) English, but he can also write it.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "“I am hungry.” “So ___ (I).”",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "In no way ___ (this rule / change) our plan. (Dùng hiện tại đơn.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "Not only the students but also their teacher ___ (be) here now.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "“He will come tomorrow.” “So ___ (we).”",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "Only if you book early ___ (you / get) a seat tomorrow. (Dùng will.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "Hardly ___ (he / leave) the office when it started to snow.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "“They didn't see the film.” “Nor ___ (I).”",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "Only after lunch ___ (we / start) work yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "Not until he got home ___ (he / find) his keys last night.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "On no account ___ (you / should / touch) that machine.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "Not only ___ (my dad / cook) every day, but he also cleans the kitchen.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "Seldom ___ (they / be) at home on Sunday mornings.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "Here ___ (come / the children)! (Dùng đảo ngữ.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "If I were rich, I would travel. → Were ___, I would travel.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "Not once ___ (she / complain) during her long shift yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "Only by saving money ___ (you / can / buy) a new bike.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "Not until last week ___ (I / meet) my new boss.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "No sooner had we bought the tickets ___ the show was cancelled.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "Only these two students ___ (have) the correct answer right now. (Không đảo nếu only bổ nghĩa chủ ngữ.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "At no time ___ (we / be) in danger during yesterday's trip.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "If you have any questions, ask me. → Should ___, ask me.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "Only then ___ (he / see) the mistake yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "Near the lake ___ (stand / two tall trees). (Dùng đảo ngữ, hiện tại đơn.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "So slowly ___ (he / walk) that he missed the bus yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "Never ___ (I / see) this film before. (Dùng hiện tại hoàn thành.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "Scarcely had she put on her coat ___ the taxi arrived.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "“Mai doesn't like fish.” “Neither ___ (her sister).”",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "Not until the teacher explained it ___ (we / understand) the rule yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "Little ___ (she / know) about the surprise party yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "Not until tomorrow ___ (she / return) the book. (Dùng will.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "Such ___ (be / the heat) that we could not sleep last night.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "If she had not helped me, I would have failed. → Had ___, I would have failed.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "Not only ___ (we / buy) food yesterday, but we also bought drinks.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "So clear ___ (the water / be) that we can see the fish now.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "Under no circumstances ___ (visitors / may / enter) this room.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "So hot ___ (the room / be) that we opened the windows yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "On the desk ___ (lie / a notebook). (Dùng đảo ngữ, hiện tại đơn.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "So fast ___ (the train / travel) that we could hardly see the trees yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "Not until 9 p.m. ___ (the shop / close) yesterday.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "Not only ___ (she / be) tired yesterday, but she was also hungry.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "Never ___ (we / have) such a busy day before that day in May. (Dùng quá khứ hoàn thành.)",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "If they had studied harder, they would have passed. → Had ___, they would have passed.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "“She has never visited Hue.” “Neither ___ (I).”",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "No sooner ___ (they / arrive) than the meeting began.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "Rarely ___ (my brother / eat) out on weekdays.",
+      "points": 1
+    },
+    {
+      "id": "B13-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "There ___ (she / be)! (Giữ trật tự với đại từ.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Chỉ bằng cách luyện tập mỗi ngày bạn mới có thể cải thiện tiếng Anh. (Only by.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Hôm qua trời lạnh đến mức chúng tôi ở nhà. (So cold.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Tôi vừa mở cửa thì chuông điện thoại reo. (No sooner.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Tôi thích đọc sách, và em gái tôi cũng vậy. (Dùng so + trợ động từ.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Trong suốt buổi học hôm qua, anh ấy không hề nói một lần nào. (Not once.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Trên bàn có một cuốn sách đang nằm đó. (On the table; dùng lie và đảo ngữ.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Trong bất cứ hoàn cảnh nào bạn cũng không được mở cửa này. (Under no circumstances; must.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Họ vừa về đến nhà thì trời bắt đầu mưa. (Hardly.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Nam không thể bơi, và tôi cũng không. (Dùng neither.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Mãi đến khi mẹ về nhà hôm qua, chúng tôi mới ăn tối. (Not until.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Cô ấy không chỉ hát hay mà còn nhảy đẹp. (Not only.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Cậu ấy đã chạy nhanh đến mức không ai có thể bắt kịp. (So fast.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Cô ấy chưa bao giờ đến nơi này trước đây. (Bắt đầu bằng Never; hiện tại hoàn thành.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Mãi đến 10 giờ tối hôm qua tôi mới đi ngủ. (Not until.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Xe buýt đến rồi kìa! (Here; dùng đảo ngữ.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Tôi hiếm khi uống cà phê vào buổi tối. (Bắt đầu bằng Rarely.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Hôm qua họ không chỉ đến muộn mà còn quên vé. (Not only.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Nếu tôi đã dậy sớm hơn, tôi đã không lỡ xe buýt. (Had.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Nếu bạn cần thêm thời gian, hãy nói với tôi. (Should.)",
+      "points": 1
+    },
+    {
+      "id": "B13-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Chỉ sau giờ học hôm qua tôi mới gọi cho bạn. (Only after.)",
+      "points": 1
+    }
+  ]
+}

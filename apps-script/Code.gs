@@ -1,8 +1,13 @@
 /**
  * BACKEND NHẬN BÀI NỘP – HỌC TOEIC CÙNG THẦY TRẦN BẰNG
  * =====================================================
- * Google Apps Script Web App. Chỉ NHẬN bài nộp và ghi vào Google Spreadsheet.
- * Không có chức năng đọc/trả dữ liệu spreadsheet cho học sinh.
+ * Google Apps Script Web App. NHẬN bài nộp, chấm theo sheet DAP_AN và ghi vào Google Spreadsheet.
+ * Không có chức năng đọc/trả danh sách hay bài làm của học sinh khác.
+ *
+ * Hai loại bài nộp:
+ *  - action "submit_lesson": bài tập theo buổi của khóa ngữ pháp (đề bốc ngẫu nhiên 30/50/full câu).
+ *    Trả về kết quả chấm của CHÍNH bài vừa nộp (đáp án + giải thích) sau khi đã ghi thành công.
+ *  - action "submit": trang làm bài cũ (topic.html#grammar-XX), giữ nguyên như trước.
  *
  * Cấu hình (Project Settings → Script Properties):
  *   SPREADSHEET_ID   ID của Google Spreadsheet của giáo viên.
@@ -24,18 +29,39 @@ var CONFIG = {
   MAX_TITLE_LENGTH: 200,
   MAX_QUESTION_TEXT: 1000,
   TOPIC_ID_PATTERN: /^grammar-(0[1-9]|1[0-9]|2[0-5])$/,
-  // true: trả điểm tự động về cho học sinh xem sau khi nộp. Mặc định không trả.
-  RETURN_SCORE_TO_STUDENT: false
+  // Trang cũ: true thì trả điểm tự động về cho học sinh. Bài tập theo buổi luôn trả kết quả chi tiết.
+  RETURN_SCORE_TO_STUDENT: false,
+
+  // ---- Bài tập theo buổi ----
+  LESSON_ID_PATTERN: /^[A-Za-z0-9_]{1,20}$/,
+  // Phải khớp với SITE_CONFIG.EXAM_FORMATS trong assets/js/config.js
+  EXAM_FORMATS: {
+    de30: { label: 'Đề 30 câu', multiple_choice: 10, fill_blank: 10, translation: 10 },
+    de50: { label: 'Đề 50 câu', multiple_choice: 20, fill_blank: 20, translation: 10 },
+    full: { label: 'Đề full', multiple_choice: 50, fill_blank: 50, translation: 20 }
+  },
+  LESSON_MAX_LENGTH: { multiple_choice: 1, fill_blank: 200, translation: 1000 }
 };
 
+var TECH_ID_HEADER = 'Mã kỹ thuật (không sửa)';
 var SUMMARY_HEADERS = [
   'Mã bài nộp', 'Thời gian nộp', 'Họ và tên học sinh', 'Lớp', 'Mã chuyên đề', 'Tên chuyên đề',
   'Tổng số câu đã trả lời', 'Điểm trắc nghiệm', 'Điểm phần tự điền', 'Trạng thái chấm phần dịch',
-  'Tên sheet chi tiết', 'Trạng thái ghi nhận bài nộp', 'Mã kỹ thuật (không sửa)'
+  'Tên sheet chi tiết', 'Trạng thái ghi nhận bài nộp', TECH_ID_HEADER,
+  // Thêm cho bài tập theo buổi (tự thêm vào sheet TONG_HOP cũ nếu chưa có)
+  'Dạng đề', 'Mã đề', 'Điểm tạm tính (câu chấm tự động)', 'Số câu chờ giáo viên chấm', 'Số câu chưa trả lời'
 ];
-var ANSWER_HEADERS = ['Mã chuyên đề', 'Mã câu', 'Đáp án', 'Ghi chú'];
+var ANSWER_HEADERS = ['Mã chuyên đề', 'Mã câu', 'Đáp án', 'Ghi chú', 'Loại câu', 'Cách chấm', 'Giải thích', 'Đáp án (nội dung)', 'Nội dung câu hỏi'];
 var DETAIL_HEADERS = ['Phần', 'Mã câu', 'Nội dung câu hỏi', 'Câu trả lời của học sinh', 'Đáp án đúng', 'Kết quả chấm tự động', 'Ghi chú chấm bài'];
+var LESSON_DETAIL_HEADERS = ['STT', 'Phần', 'Mã câu', 'Nội dung câu hỏi', 'Câu trả lời của học sinh',
+  'Đáp án đúng / được chấp nhận', 'Kết quả chấm tự động', 'Điểm', 'Giải thích', 'Ghi chú chấm bài'];
 var PART_NAMES = { A: 'A – Trắc nghiệm', B: 'B – Tự điền', C: 'C – Dịch Việt-Anh' };
+var LESSON_PART_NAMES = { multiple_choice: 'Trắc nghiệm', fill_blank: 'Tự điền', translation: 'Dịch Việt–Anh' };
+var LESSON_TYPES = ['multiple_choice', 'fill_blank', 'translation'];
+var STATUS_TEXT = {
+  correct: 'Đúng', incorrect: 'Sai', blank: 'Bỏ trống (tính sai)',
+  pending: 'Chờ giáo viên chấm', skipped: 'Bỏ trống (chờ giáo viên)'
+};
 
 // ------------------------- ENDPOINTS -------------------------
 
@@ -51,6 +77,7 @@ function doPost(e) {
   } catch (err) {
     return fail_('BAD_JSON', 'Dữ liệu gửi lên không hợp lệ.');
   }
+  if (payload && payload.action === 'submit_lesson') return handleLessonSubmit_(payload);
 
   var input;
   try {
@@ -84,21 +111,21 @@ function doPost(e) {
     detailSheet = ss.insertSheet(uniqueSheetName_(ss, buildSheetName_(now, input, code)));
     writeDetail_(detailSheet, now, code, input, grading);
 
-    summary.appendRow([
-      code,
-      now,
-      safe_(input.name),
-      safe_(input.className),
-      input.topicId,
-      safe_(input.topicTitle),
-      grading.answeredCount + '/' + grading.totalCount,
-      grading.scoreA,
-      grading.scoreB,
-      grading.statusC,
-      detailSheet.getName(),
-      'Đã ghi nhận',
-      input.submissionId
-    ]);
+    var row = {};
+    row['Mã bài nộp'] = code;
+    row['Thời gian nộp'] = now;
+    row['Họ và tên học sinh'] = safe_(input.name);
+    row['Lớp'] = safe_(input.className);
+    row['Mã chuyên đề'] = input.topicId;
+    row['Tên chuyên đề'] = safe_(input.topicTitle);
+    row['Tổng số câu đã trả lời'] = grading.answeredCount + '/' + grading.totalCount;
+    row['Điểm trắc nghiệm'] = grading.scoreA;
+    row['Điểm phần tự điền'] = grading.scoreB;
+    row['Trạng thái chấm phần dịch'] = grading.statusC;
+    row['Tên sheet chi tiết'] = detailSheet.getName();
+    row['Trạng thái ghi nhận bài nộp'] = 'Đã ghi nhận';
+    row[TECH_ID_HEADER] = input.submissionId;
+    appendByHeaders_(summary, row);
     SpreadsheetApp.flush();
 
     var res = { ok: true, submissionId: input.submissionId, submissionCode: code, receivedAt: now.toISOString() };
@@ -114,7 +141,339 @@ function doPost(e) {
   }
 }
 
-// ------------------------- KIỂM TRA DỮ LIỆU -------------------------
+// ======================================================================
+//                    BÀI TẬP THEO BUỔI (submit_lesson)
+// ======================================================================
+
+function handleLessonSubmit_(payload) {
+  var input;
+  try {
+    input = validateLesson_(payload);
+  } catch (err) {
+    return fail_('INVALID', err.message);
+  }
+
+  var ss, key, graded;
+  try {
+    ss = getSpreadsheet_();
+    key = loadLessonKey_(ss, input.lessonId);
+    checkItemsAgainstKey_(input, key); // ném lỗi nếu đề không khớp ngân hàng câu hỏi
+    graded = gradeLesson_(input, key);
+  } catch (err) {
+    if (err && err.userMessage) return fail_('INVALID', err.userMessage);
+    console.error('Lỗi chấm bài: ' + (err && err.stack || err));
+    return fail_('WRITE_FAILED', 'Hệ thống chưa chấm được bài. Em vui lòng bấm "Nộp lại" hoặc báo giáo viên.');
+  }
+
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(25000);
+  } catch (err) {
+    return fail_('BUSY', 'Hệ thống đang bận, em vui lòng bấm "Nộp lại" sau vài giây.');
+  }
+
+  var detailSheet = null;
+  try {
+    var summary = ensureSheet_(ss, CONFIG.SUMMARY_SHEET, SUMMARY_HEADERS);
+    var existing = findSubmission_(summary, input.submissionId);
+    if (existing) {
+      // Nộp lại cùng một lượt (ví dụ mạng lỗi): không ghi thêm, trả lại kết quả.
+      return json_({ ok: true, duplicate: true, submissionId: input.submissionId, submissionCode: existing.code,
+        receivedAt: existing.time, result: publicResult_(graded) });
+    }
+
+    var now = new Date();
+    var code = input.submissionId.replace(/-/g, '').slice(0, 8).toUpperCase();
+    var fmt = CONFIG.EXAM_FORMATS[input.format];
+    var s = graded.scores;
+
+    detailSheet = ss.insertSheet(uniqueSheetName_(ss, buildLessonSheetName_(now, input, code)));
+    writeLessonDetail_(detailSheet, now, code, input, graded);
+
+    var row = {};
+    row['Mã bài nộp'] = code;
+    row['Thời gian nộp'] = now;
+    row['Họ và tên học sinh'] = safe_(input.name);
+    row['Lớp'] = safe_(input.className);
+    row['Mã chuyên đề'] = input.lessonId;
+    row['Tên chuyên đề'] = safe_(input.lessonTitle);
+    row['Tổng số câu đã trả lời'] = s.answered + '/' + s.total;
+    row['Điểm trắc nghiệm'] = scoreText_(s.multiple_choice);
+    row['Điểm phần tự điền'] = scoreText_(s.fill_blank) + (s.fill_blank.pending ? ' (+' + s.fill_blank.pending + ' câu chờ GV)' : '');
+    row['Trạng thái chấm phần dịch'] = s.translation.count ? 'Chờ chấm (' + s.translation.pending + '/' + s.translation.count + ' câu có trả lời)' : 'Không có';
+    row['Tên sheet chi tiết'] = detailSheet.getName();
+    row['Trạng thái ghi nhận bài nộp'] = 'Đã ghi nhận';
+    row[TECH_ID_HEADER] = input.submissionId;
+    row['Dạng đề'] = fmt.label;
+    row['Mã đề'] = safe_(input.attemptCode);
+    row['Điểm tạm tính (câu chấm tự động)'] = s.provisional.total ? s.provisional.correct + '/' + s.provisional.total : 'Chưa có';
+    row['Số câu chờ giáo viên chấm'] = s.pending;
+    row['Số câu chưa trả lời'] = s.unanswered;
+    appendByHeaders_(summary, row);
+    SpreadsheetApp.flush();
+
+    return json_({ ok: true, submissionId: input.submissionId, submissionCode: code, receivedAt: now.toISOString(),
+      result: publicResult_(graded) });
+  } catch (err) {
+    console.error('Lỗi ghi bài nộp theo buổi: ' + (err && err.stack || err));
+    try { if (detailSheet) detailSheet.getParent().deleteSheet(detailSheet); } catch (e2) {}
+    return fail_('WRITE_FAILED', 'Hệ thống chưa ghi được bài nộp. Em vui lòng bấm "Nộp lại" hoặc báo giáo viên.');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function userError_(msg) { var e = new Error(msg); e.userMessage = msg; return e; }
+
+function validateLesson_(p) {
+  if (!p || typeof p !== 'object') throw new Error('Yêu cầu không hợp lệ.');
+  var submissionId = String(p.submissionId || '');
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(submissionId)) throw new Error('Mã bài nộp không hợp lệ.');
+
+  var lessonId = String(p.lessonId || '');
+  if (!CONFIG.LESSON_ID_PATTERN.test(lessonId)) throw new Error('Mã buổi học không hợp lệ.');
+
+  var format = String(p.format || '');
+  var fmt = CONFIG.EXAM_FORMATS.hasOwnProperty(format) ? CONFIG.EXAM_FORMATS[format] : null;
+  if (!fmt) throw new Error('Dạng đề không hợp lệ.');
+
+  var student = p.student || {};
+  var name = clean_(student.name, CONFIG.MAX_NAME_LENGTH);
+  if (name.length < 2) throw new Error('Thiếu họ và tên học sinh.');
+  if (/[<>{}\[\]\\=]/.test(name)) throw new Error('Họ và tên chứa ký tự không hợp lệ.');
+  var className = String(student.className || '');
+  if (CONFIG.ALLOWED_CLASSES.indexOf(className) === -1) throw new Error('Lớp không hợp lệ.');
+
+  if (!Array.isArray(p.items)) throw new Error('Bài nộp không có câu hỏi.');
+  var idPattern = new RegExp('^' + lessonId + '-[A-Za-z0-9_-]{1,30}$');
+  var seen = {};
+  var counts = { multiple_choice: 0, fill_blank: 0, translation: 0 };
+  var items = p.items.map(function (it) {
+    it = it || {};
+    var id = String(it.id || '');
+    var type = String(it.type || '');
+    if (!idPattern.test(id)) throw new Error('Mã câu không thuộc buổi đã chọn: ' + id.slice(0, 40));
+    if (seen[id]) throw new Error('Đề bị trùng câu: ' + id);
+    seen[id] = true;
+    if (LESSON_TYPES.indexOf(type) === -1) throw new Error('Dạng câu không hợp lệ: ' + id);
+    counts[type]++;
+    var ans = clean_(it.answer, CONFIG.LESSON_MAX_LENGTH[type]);
+    if (type === 'multiple_choice' && ans && !/^[A-H]$/.test(ans)) throw new Error('Đáp án trắc nghiệm không hợp lệ: ' + id);
+    return { id: id, type: type, answer: ans, prompt: clean_(it.prompt, CONFIG.MAX_QUESTION_TEXT) };
+  });
+  LESSON_TYPES.forEach(function (t) {
+    if (counts[t] !== fmt[t]) throw new Error(fmt.label + ' cần ' + fmt[t] + ' câu ' + LESSON_PART_NAMES[t].toLowerCase() + ', bài nộp có ' + counts[t] + ' câu.');
+  });
+
+  var flagged = Array.isArray(p.flagged) ? p.flagged.filter(function (x) { return seen[String(x)]; }).map(String) : [];
+  return {
+    submissionId: submissionId.toLowerCase(),
+    attemptCode: clean_(p.attemptCode, 20).replace(/[^A-Za-z0-9-]/g, ''),
+    courseId: clean_(p.courseId, 60),
+    lessonId: lessonId,
+    lessonTitle: clean_(p.lessonTitle, CONFIG.MAX_TITLE_LENGTH) || lessonId,
+    format: format,
+    name: name,
+    className: className,
+    items: items,
+    flagged: flagged,
+    startedAt: clean_(p.startedAt, 40)
+  };
+}
+
+/** Đọc sheet DAP_AN theo tên cột. Trả về { id: {...} } của một buổi. */
+function loadLessonKey_(ss, lessonId) {
+  var sheet = ss.getSheetByName(CONFIG.ANSWER_SHEET);
+  var key = {};
+  if (!sheet || sheet.getLastRow() < 2) return key;
+  var values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getDisplayValues();
+  var head = values[0].map(function (h) { return String(h).trim(); });
+  function col(name) { return head.indexOf(name); }
+  var c = {
+    lesson: col('Mã chuyên đề'), id: col('Mã câu'), answer: col('Đáp án'), note: col('Ghi chú'),
+    type: col('Loại câu'), mode: col('Cách chấm'), expl: col('Giải thích'), text: col('Đáp án (nội dung)'), prompt: col('Nội dung câu hỏi')
+  };
+  if (c.lesson < 0 || c.id < 0 || c.answer < 0) return key;
+  function get(r, i) { return i < 0 ? '' : String(r[i] || '').trim(); }
+  for (var i = 1; i < values.length; i++) {
+    var r = values[i];
+    if (get(r, c.lesson) !== lessonId) continue;
+    var id = get(r, c.id);
+    if (!id) continue;
+    var type = get(r, c.type) || guessType_(id);
+    var list = get(r, c.answer).split('|').map(function (x) { return x.trim(); }).filter(String);
+    key[id] = {
+      type: type,
+      mode: get(r, c.mode),
+      accepted: list,
+      note: get(r, c.note),
+      explanation: get(r, c.expl),
+      correctText: get(r, c.text),
+      prompt: get(r, c.prompt)
+    };
+  }
+  return key;
+}
+
+function guessType_(id) {
+  if (/-MCQ-/i.test(id)) return 'multiple_choice';
+  if (/-FILL-/i.test(id)) return 'fill_blank';
+  if (/-TRANS-/i.test(id)) return 'translation';
+  return '';
+}
+
+/** Nếu buổi đã có đáp án trong DAP_AN thì mọi câu nộp lên phải có trong ngân hàng và đúng dạng. */
+function checkItemsAgainstKey_(input, key) {
+  if (!Object.keys(key).length) return; // chưa nhập đáp án: vẫn lưu bài, các câu chờ giáo viên
+  var bad = input.items.filter(function (it) { return !key[it.id] || key[it.id].type !== it.type; })
+    .map(function (it) { return it.id; });
+  if (bad.length) {
+    throw userError_('Đề không khớp với ngân hàng câu hỏi hiện tại (' + bad.slice(0, 5).join(', ') +
+      (bad.length > 5 ? '...' : '') + '). Em tải lại trang và làm đề mới, hoặc báo giáo viên.');
+  }
+}
+
+/** Chuẩn hóa để so khớp câu tự điền: khoảng trắng, chữ hoa/thường, dấu nháy cong. Không bỏ từ hay dấu câu. */
+function normalizeFill_(s) {
+  var t = String(s || '');
+  if (t.normalize) t = t.normalize('NFC');
+  return t.replace(/[‘’ʼ`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+/** Chấm (hàm thuần, không đụng spreadsheet – dễ kiểm thử). */
+function gradeLesson_(input, key) {
+  var items = [];
+  var s = {
+    total: input.items.length, answered: 0, unanswered: 0, pending: 0,
+    multiple_choice: { count: 0, correct: 0, graded: 0, pending: 0 },
+    fill_blank: { count: 0, correct: 0, graded: 0, pending: 0 },
+    translation: { count: 0, answered: 0, pending: 0 },
+    provisional: { correct: 0, total: 0, percent: null }
+  };
+  input.items.forEach(function (it) {
+    var k = key[it.id] || null;
+    var ans = it.answer;
+    var has = ans !== '';
+    var g = { id: it.id, type: it.type, answer: ans, status: '', correctOption: '', correctText: '',
+      accepted: [], samples: [], explanation: k ? k.explanation : '', reviewNote: '', prompt: (k && k.prompt) || it.prompt, note: k ? k.note : '' };
+    if (has) s.answered++; else s.unanswered++;
+    var st = s[it.type];
+    st.count++;
+
+    if (it.type === 'multiple_choice') {
+      var co = k && k.accepted.length ? k.accepted[0].toUpperCase() : '';
+      if (!co) { g.status = has ? 'pending' : 'skipped'; g.reviewNote = 'Chưa có đáp án trong hệ thống.'; }
+      else {
+        g.correctOption = co; g.correctText = k.correctText;
+        g.status = !has ? 'blank' : (ans === co ? 'correct' : 'incorrect');
+      }
+    } else if (it.type === 'fill_blank') {
+      var auto = k && k.accepted.length && k.mode !== 'teacher_review';
+      if (!auto) {
+        g.status = has ? 'pending' : 'skipped';
+        g.samples = k ? k.accepted : [];
+        if (!k || !k.accepted.length) g.reviewNote = 'Chưa có đáp án đủ tin cậy để chấm tự động.';
+      } else {
+        g.accepted = k.accepted;
+        var n = normalizeFill_(ans);
+        var ok = has && k.accepted.some(function (a) { return normalizeFill_(a) === n; });
+        g.status = !has ? 'blank' : (ok ? 'correct' : 'incorrect');
+        if (g.status === 'incorrect' && /review/.test(k.mode)) {
+          g.reviewNote = 'Nếu cách viết của em cũng đúng ngữ pháp, giáo viên có thể xem lại câu này.';
+        }
+      }
+    } else { // translation: không bao giờ tự chấm sai
+      g.status = has ? 'pending' : 'skipped';
+      g.samples = k ? k.accepted : [];
+      if (has) st.answered++;
+    }
+
+    if (g.status === 'correct' || g.status === 'incorrect' || g.status === 'blank') {
+      st.graded++;
+      s.provisional.total++;
+      if (g.status === 'correct') { st.correct++; s.provisional.correct++; }
+    } else if (g.status === 'pending') {
+      st.pending++; s.pending++;
+    }
+    items.push(g);
+  });
+  if (s.provisional.total) s.provisional.percent = Math.round((s.provisional.correct / s.provisional.total) * 1000) / 10;
+  return { items: items, scores: s };
+}
+
+/** Kết quả trả cho học sinh: chỉ của bài vừa nộp, không có thông tin của người khác. */
+function publicResult_(graded) {
+  return {
+    scores: graded.scores,
+    items: graded.items.map(function (g) {
+      return { id: g.id, status: g.status, correctOption: g.correctOption, correctText: g.correctText,
+        accepted: g.accepted, samples: g.samples, explanation: g.explanation, reviewNote: g.reviewNote };
+    })
+  };
+}
+
+function scoreText_(st) {
+  if (!st.count) return 'Không có';
+  if (!st.graded) return 'Chưa có đáp án';
+  return st.correct + '/' + st.graded;
+}
+
+function buildLessonSheetName_(date, input, code) {
+  var day = Utilities.formatDate(date, Session.getScriptTimeZone() || 'Asia/Ho_Chi_Minh', 'yyyyMMdd');
+  var cls = slug_(input.className).replace(/_(\d+)$/, '$1');
+  var name = slug_(input.name).slice(0, 36);
+  var fmt = { de30: 'D30', de50: 'D50', full: 'FULL' }[input.format] || '';
+  return [day, cls, name, slug_(input.lessonId), fmt, 'ID' + code].filter(String).join('_').slice(0, 95);
+}
+
+function writeLessonDetail_(sheet, now, code, input, graded) {
+  var s = graded.scores;
+  var info = [
+    ['THÔNG TIN BÀI NỘP', ''],
+    ['Mã bài nộp', code],
+    ['Mã đề (lượt làm)', safe_(input.attemptCode)],
+    ['Thời gian nộp', now],
+    ['Họ và tên', safe_(input.name)],
+    ['Lớp', safe_(input.className)],
+    ['Khóa học', safe_(input.courseId)],
+    ['Mã buổi', input.lessonId],
+    ['Tên buổi', safe_(input.lessonTitle)],
+    ['Dạng đề', CONFIG.EXAM_FORMATS[input.format].label],
+    ['Số câu đã trả lời', s.answered + '/' + s.total],
+    ['Điểm trắc nghiệm', scoreText_(s.multiple_choice)],
+    ['Điểm tự điền (chấm tự động)', scoreText_(s.fill_blank)],
+    ['Câu tự điền chờ giáo viên', s.fill_blank.pending],
+    ['Câu dịch chờ giáo viên', s.translation.pending],
+    ['Điểm tạm tính', s.provisional.total ? s.provisional.correct + '/' + s.provisional.total + ' (' + s.provisional.percent + '%) – chưa gồm câu chờ chấm' : 'Chưa có'],
+    ['Danh sách câu đã bốc (theo thứ tự hiển thị)', input.items.map(function (it) { return it.id; }).join(', ')]
+  ];
+  sheet.getRange(1, 1, info.length, 2).setValues(info);
+  sheet.getRange(1, 1).setFontWeight('bold').setFontColor('#d32f2f');
+  sheet.getRange(2, 1, info.length - 1, 1).setFontWeight('bold');
+
+  var start = info.length + 2;
+  sheet.getRange(start, 1, 1, LESSON_DETAIL_HEADERS.length).setValues([LESSON_DETAIL_HEADERS])
+    .setFontWeight('bold').setBackground('#d32f2f').setFontColor('#ffffff');
+  var rows = graded.items.map(function (g, i) {
+    var key = g.type === 'multiple_choice'
+      ? (g.correctOption ? g.correctOption + (g.correctText ? '. ' + g.correctText : '') : '')
+      : (g.accepted.length ? g.accepted.join(' | ') : (g.samples.length ? 'Tham khảo: ' + g.samples.join(' | ') : ''));
+    var point = g.status === 'correct' ? 1 : (g.status === 'incorrect' || g.status === 'blank') ? 0 : '';
+    var notes = [];
+    if (g.reviewNote) notes.push(g.reviewNote);
+    if (input.flagged.indexOf(g.id) !== -1) notes.push('HS đánh dấu "Chưa chắc"');
+    return [i + 1, LESSON_PART_NAMES[g.type], g.id, g.prompt, g.answer, key, STATUS_TEXT[g.status] || g.status, point, g.explanation, notes.join(' · ')];
+  });
+  if (rows.length) {
+    var safeRows = rows.map(function (r) { return r.map(function (v) { return typeof v === 'number' ? v : safe_(v); }); });
+    sheet.getRange(start + 1, 1, safeRows.length, LESSON_DETAIL_HEADERS.length).setValues(safeRows).setWrap(true).setVerticalAlignment('top');
+  }
+  var widths = [50, 110, 130, 380, 280, 220, 150, 60, 320, 220];
+  widths.forEach(function (w, i) { sheet.setColumnWidth(i + 1, w); });
+  sheet.setFrozenRows(start);
+}
+
+// ------------------------- KIỂM TRA DỮ LIỆU (trang cũ) -------------------------
 
 function validate_(p) {
   if (!p || typeof p !== 'object' || p.action !== 'submit') throw new Error('Yêu cầu không hợp lệ.');
@@ -177,7 +536,7 @@ function safe_(v) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
-// ------------------------- CHẤM ĐIỂM -------------------------
+// ------------------------- CHẤM ĐIỂM (trang cũ) -------------------------
 
 /** So sánh đáp án: không phân biệt hoa/thường, bỏ khoảng trắng thừa. */
 function normalizeAnswer_(s) {
@@ -257,20 +616,47 @@ function getSpreadsheet_() {
   return active;
 }
 
+/** Tạo sheet nếu chưa có; nếu đã có thì bổ sung các cột tiêu đề còn thiếu vào cuối (không xóa/đổi cột cũ). */
 function ensureSheet_(ss, name, headers) {
   var sheet = ss.getSheetByName(name);
   if (!sheet) {
     sheet = ss.insertSheet(name, 0);
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold').setBackground('#d32f2f').setFontColor('#ffffff');
     sheet.setFrozenRows(1);
+    return sheet;
+  }
+  var lastCol = Math.max(sheet.getLastColumn(), 1);
+  var current = sheet.getRange(1, 1, 1, lastCol).getDisplayValues()[0].map(function (h) { return String(h).trim(); });
+  var missing = headers.filter(function (h) { return current.indexOf(h) === -1; });
+  if (missing.length && current.join('') !== '') {
+    sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing])
+      .setFontWeight('bold').setBackground('#d32f2f').setFontColor('#ffffff');
   }
   return sheet;
+}
+
+function headerIndex_(sheet) {
+  var lastCol = Math.max(sheet.getLastColumn(), 1);
+  var head = sheet.getRange(1, 1, 1, lastCol).getDisplayValues()[0];
+  var map = {};
+  head.forEach(function (h, i) { map[String(h).trim()] = i; });
+  return { map: map, width: lastCol };
+}
+
+/** Thêm một dòng mới (không ghi đè dòng cũ), đặt giá trị theo tên cột. */
+function appendByHeaders_(sheet, obj) {
+  var h = headerIndex_(sheet);
+  var row = [];
+  for (var i = 0; i < h.width; i++) row.push('');
+  Object.keys(obj).forEach(function (k) { if (h.map.hasOwnProperty(k)) row[h.map[k]] = obj[k]; });
+  sheet.appendRow(row);
 }
 
 function findSubmission_(summary, submissionId) {
   var last = summary.getLastRow();
   if (last < 2) return null;
-  var col = SUMMARY_HEADERS.length;
+  var h = headerIndex_(summary);
+  var col = h.map.hasOwnProperty(TECH_ID_HEADER) ? h.map[TECH_ID_HEADER] + 1 : 13;
   var found = summary.getRange(2, col, last - 1, 1).createTextFinder(submissionId).matchEntireCell(true).findNext();
   if (!found) return null;
   var row = summary.getRange(found.getRow(), 1, 1, 2).getValues()[0];
@@ -342,8 +728,9 @@ function fail_(code, message) {
 }
 
 /**
- * CHẠY MỘT LẦN sau khi dán code: tạo sheet TONG_HOP và DAP_AN.
- * Thêm vài dòng đáp án DỮ LIỆU MẪU cho grammar-01 (xóa khi có đáp án thật).
+ * CHẠY MỘT LẦN sau khi dán code: tạo sheet TONG_HOP và DAP_AN (nếu chưa có).
+ * Đáp án khóa ngữ pháp: nhập file CSV do tools/dong_bo_hoc_lieu.py tạo vào sheet DAP_AN
+ * (xem docs/HUONG-DAN-GOOGLE-SHEETS.md).
  */
 function setup() {
   var ss = getSpreadsheet_();
@@ -352,20 +739,53 @@ function setup() {
   if (!ans) {
     ans = ensureSheet_(ss, CONFIG.ANSWER_SHEET, ANSWER_HEADERS);
     // Định dạng văn bản để Google Sheets không tự đổi đáp án thành số/ngày
-    ans.getRange('A:D').setNumberFormat('@');
-    var note = 'DỮ LIỆU MẪU – CẦN THAY THẾ';
-    var sample = [
-      ['grammar-01', 'A01', 'B', note], ['grammar-01', 'A02', 'C', note], ['grammar-01', 'A03', 'B', note],
-      ['grammar-01', 'A04', 'C', note], ['grammar-01', 'A05', 'B', note],
-      ['grammar-01', 'B01', 'watches', note], ['grammar-01', 'B02', "don't have | do not have", note],
-      ['grammar-01', 'B03', 'Does', note], ['grammar-01', 'B04', 'boils', note], ['grammar-01', 'B05', 'get', note]
-    ];
-    ans.getRange(2, 1, sample.length, 4).setValues(sample);
+    ans.getRange('A:I').setNumberFormat('@');
   }
   console.log('Đã tạo xong sheet ' + CONFIG.SUMMARY_SHEET + ' và ' + CONFIG.ANSWER_SHEET + ' trong: ' + ss.getUrl());
 }
 
-/** Chạy thử ghi một bài nộp giả từ trình soạn thảo Apps Script (không qua website). */
+/** Chạy từ trình soạn thảo: thống kê số câu đáp án theo từng buổi trong DAP_AN để kiểm tra sau khi nhập CSV. */
+function kiemTraDapAn() {
+  var ss = getSpreadsheet_();
+  var sheet = ss.getSheetByName(CONFIG.ANSWER_SHEET);
+  if (!sheet || sheet.getLastRow() < 2) { console.log('Sheet DAP_AN chưa có dữ liệu.'); return; }
+  var values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getDisplayValues();
+  var head = values[0].map(function (h) { return String(h).trim(); });
+  var cL = head.indexOf('Mã chuyên đề'), cT = head.indexOf('Loại câu'), cM = head.indexOf('Cách chấm');
+  var stat = {};
+  values.slice(1).forEach(function (r) {
+    var l = r[cL]; if (!l) return;
+    var t = cT >= 0 ? r[cT] : '?';
+    stat[l] = stat[l] || {};
+    stat[l][t] = (stat[l][t] || 0) + 1;
+    if (cM >= 0 && r[cM] === 'teacher_review') stat[l].teacher_review = (stat[l].teacher_review || 0) + 1;
+  });
+  Object.keys(stat).sort().forEach(function (l) { console.log(l + ': ' + JSON.stringify(stat[l])); });
+}
+
+/** Chạy thử ghi một bài nộp theo buổi (lấy 30 câu đầu tiên của buổi trong DAP_AN). */
+function testSubmitLesson() {
+  var ss = getSpreadsheet_();
+  var lessonId = 'B03';
+  var key = loadLessonKey_(ss, lessonId);
+  var ids = { multiple_choice: [], fill_blank: [], translation: [] };
+  Object.keys(key).forEach(function (id) { if (ids[key[id].type]) ids[key[id].type].push(id); });
+  var fmt = CONFIG.EXAM_FORMATS.de30;
+  var items = [];
+  LESSON_TYPES.forEach(function (t) {
+    ids[t].slice(0, fmt[t]).forEach(function (id, i) {
+      items.push({ id: id, type: t, answer: t === 'multiple_choice' ? (i % 2 ? 'A' : key[id].accepted[0]) : (i % 3 ? 'test' : '') });
+    });
+  });
+  var fake = {
+    action: 'submit_lesson', submissionId: Utilities.getUuid(), attemptCode: 'TEST-0001', courseId: 'KHOA_NGU_PHAP_25_BUOI',
+    lessonId: lessonId, lessonTitle: 'Buổi thử', format: 'de30',
+    student: { name: 'Học Sinh Thử', className: 'FOUNDATION' }, items: items, flagged: []
+  };
+  console.log(doPost({ postData: { contents: JSON.stringify(fake) } }).getContent());
+}
+
+/** Chạy thử ghi một bài nộp giả của trang cũ (không qua website). */
 function testSubmit() {
   var fake = {
     action: 'submit',

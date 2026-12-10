@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B17",
+  "title": "Trật tự của tính từ (OSASCOMP)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn cụm danh từ có trật tự tính từ trung tính theo OSASCOMP. Không xét cách đảo thứ tự để nhấn mạnh."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Sắp xếp các từ trong ngoặc theo OSASCOMP, chỉ nhập phần tính từ/từ bổ nghĩa, không nhập lại danh từ chính đã cho."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch sang tiếng Anh, dùng các từ gợi ý và trật tự OSASCOMP. Giáo viên duyệt các biến thể đúng."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B17-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (metal / yellow / triangular) + sign.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "yellow triangular metal sign"
+        },
+        {
+          "id": "B",
+          "text": "triangular yellow metal sign"
+        },
+        {
+          "id": "C",
+          "text": "metal triangular yellow sign"
+        },
+        {
+          "id": "D",
+          "text": "triangular metal yellow sign"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (wooden / small / round) + stool.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "wooden round small stool"
+        },
+        {
+          "id": "B",
+          "text": "small wooden round stool"
+        },
+        {
+          "id": "C",
+          "text": "wooden small round stool"
+        },
+        {
+          "id": "D",
+          "text": "small round wooden stool"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (little / black / young) + cat.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "young black little cat"
+        },
+        {
+          "id": "B",
+          "text": "young little black cat"
+        },
+        {
+          "id": "C",
+          "text": "little young black cat"
+        },
+        {
+          "id": "D",
+          "text": "little black young cat"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (leather / Italian / red) + bag.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "red Italian leather bag"
+        },
+        {
+          "id": "B",
+          "text": "Italian red leather bag"
+        },
+        {
+          "id": "C",
+          "text": "Italian leather red bag"
+        },
+        {
+          "id": "D",
+          "text": "red leather Italian bag"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (large / wool / Turkish) + rug.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "large wool Turkish rug"
+        },
+        {
+          "id": "B",
+          "text": "large Turkish wool rug"
+        },
+        {
+          "id": "C",
+          "text": "Turkish large wool rug"
+        },
+        {
+          "id": "D",
+          "text": "Turkish wool large rug"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (round / wooden / old) + table.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "round old wooden table"
+        },
+        {
+          "id": "B",
+          "text": "wooden round old table"
+        },
+        {
+          "id": "C",
+          "text": "old wooden round table"
+        },
+        {
+          "id": "D",
+          "text": "old round wooden table"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (large / comfortable / wooden) + chair.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "wooden comfortable large chair"
+        },
+        {
+          "id": "B",
+          "text": "comfortable wooden large chair"
+        },
+        {
+          "id": "C",
+          "text": "comfortable large wooden chair"
+        },
+        {
+          "id": "D",
+          "text": "large comfortable wooden chair"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (square / red / wooden) + box.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "red square wooden box"
+        },
+        {
+          "id": "B",
+          "text": "red wooden square box"
+        },
+        {
+          "id": "C",
+          "text": "square red wooden box"
+        },
+        {
+          "id": "D",
+          "text": "wooden red square box"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (old / French / lovely) + clock.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "lovely French old clock"
+        },
+        {
+          "id": "B",
+          "text": "lovely old French clock"
+        },
+        {
+          "id": "C",
+          "text": "old French lovely clock"
+        },
+        {
+          "id": "D",
+          "text": "French lovely old clock"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (square / beautiful / glass) + table.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "beautiful square glass table"
+        },
+        {
+          "id": "B",
+          "text": "square beautiful glass table"
+        },
+        {
+          "id": "C",
+          "text": "glass beautiful square table"
+        },
+        {
+          "id": "D",
+          "text": "beautiful glass square table"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (useful / black / metal) + shelf.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "useful black metal shelf"
+        },
+        {
+          "id": "B",
+          "text": "metal black useful shelf"
+        },
+        {
+          "id": "C",
+          "text": "black useful metal shelf"
+        },
+        {
+          "id": "D",
+          "text": "useful metal black shelf"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (big / ugly / green) + hat.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "green ugly big hat"
+        },
+        {
+          "id": "B",
+          "text": "ugly green big hat"
+        },
+        {
+          "id": "C",
+          "text": "ugly big green hat"
+        },
+        {
+          "id": "D",
+          "text": "big green ugly hat"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (silver / oval / old) + mirror.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "oval silver old mirror"
+        },
+        {
+          "id": "B",
+          "text": "oval old silver mirror"
+        },
+        {
+          "id": "C",
+          "text": "silver old oval mirror"
+        },
+        {
+          "id": "D",
+          "text": "old oval silver mirror"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (large / old / beautiful) + house.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "old large beautiful house"
+        },
+        {
+          "id": "B",
+          "text": "large beautiful old house"
+        },
+        {
+          "id": "C",
+          "text": "beautiful large old house"
+        },
+        {
+          "id": "D",
+          "text": "large old beautiful house"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (ceramic / Japanese / small) + cup.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "small ceramic Japanese cup"
+        },
+        {
+          "id": "B",
+          "text": "Japanese small ceramic cup"
+        },
+        {
+          "id": "C",
+          "text": "Japanese ceramic small cup"
+        },
+        {
+          "id": "D",
+          "text": "small Japanese ceramic cup"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (white / new / large) + fridge.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "new large white fridge"
+        },
+        {
+          "id": "B",
+          "text": "large new white fridge"
+        },
+        {
+          "id": "C",
+          "text": "white large new fridge"
+        },
+        {
+          "id": "D",
+          "text": "new white large fridge"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (beautiful / wooden / old / small) + box.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "old small wooden beautiful box"
+        },
+        {
+          "id": "B",
+          "text": "wooden old small beautiful box"
+        },
+        {
+          "id": "C",
+          "text": "beautiful small old wooden box"
+        },
+        {
+          "id": "D",
+          "text": "small old beautiful wooden box"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (red / large / Italian) + car.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "large red Italian car"
+        },
+        {
+          "id": "B",
+          "text": "large Italian red car"
+        },
+        {
+          "id": "C",
+          "text": "red large Italian car"
+        },
+        {
+          "id": "D",
+          "text": "red Italian large car"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (white / glass / oval) + dish.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "white oval glass dish"
+        },
+        {
+          "id": "B",
+          "text": "white glass oval dish"
+        },
+        {
+          "id": "C",
+          "text": "glass oval white dish"
+        },
+        {
+          "id": "D",
+          "text": "oval white glass dish"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (small / brown / old) + car.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "small brown old car"
+        },
+        {
+          "id": "B",
+          "text": "small old brown car"
+        },
+        {
+          "id": "C",
+          "text": "old small brown car"
+        },
+        {
+          "id": "D",
+          "text": "brown small old car"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (ceramic / Japanese / blue) + bowl.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "blue ceramic Japanese bowl"
+        },
+        {
+          "id": "B",
+          "text": "ceramic blue Japanese bowl"
+        },
+        {
+          "id": "C",
+          "text": "Japanese blue ceramic bowl"
+        },
+        {
+          "id": "D",
+          "text": "blue Japanese ceramic bowl"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (cotton / white / lovely) + blouse.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "cotton white lovely blouse"
+        },
+        {
+          "id": "B",
+          "text": "white cotton lovely blouse"
+        },
+        {
+          "id": "C",
+          "text": "lovely cotton white blouse"
+        },
+        {
+          "id": "D",
+          "text": "lovely white cotton blouse"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (old / Chinese / wooden) + chair.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "old Chinese wooden chair"
+        },
+        {
+          "id": "B",
+          "text": "Chinese old wooden chair"
+        },
+        {
+          "id": "C",
+          "text": "wooden old Chinese chair"
+        },
+        {
+          "id": "D",
+          "text": "Chinese wooden old chair"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (leather / black / new) + jacket.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "leather new black jacket"
+        },
+        {
+          "id": "B",
+          "text": "black leather new jacket"
+        },
+        {
+          "id": "C",
+          "text": "new black leather jacket"
+        },
+        {
+          "id": "D",
+          "text": "leather black new jacket"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (dining / wooden / new) + table.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "wooden dining new table"
+        },
+        {
+          "id": "B",
+          "text": "new wooden dining table"
+        },
+        {
+          "id": "C",
+          "text": "dining new wooden table"
+        },
+        {
+          "id": "D",
+          "text": "dining wooden new table"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (French / new / silk) + dress.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "new French silk dress"
+        },
+        {
+          "id": "B",
+          "text": "French silk new dress"
+        },
+        {
+          "id": "C",
+          "text": "French new silk dress"
+        },
+        {
+          "id": "D",
+          "text": "silk French new dress"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (blue / plastic / round) + bowl.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "round blue plastic bowl"
+        },
+        {
+          "id": "B",
+          "text": "plastic blue round bowl"
+        },
+        {
+          "id": "C",
+          "text": "round plastic blue bowl"
+        },
+        {
+          "id": "D",
+          "text": "plastic round blue bowl"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (blue / cotton / shopping) + bag.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "shopping cotton blue bag"
+        },
+        {
+          "id": "B",
+          "text": "shopping blue cotton bag"
+        },
+        {
+          "id": "C",
+          "text": "blue cotton shopping bag"
+        },
+        {
+          "id": "D",
+          "text": "cotton blue shopping bag"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (red / lovely / small) + bag.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "lovely small red bag"
+        },
+        {
+          "id": "B",
+          "text": "red lovely small bag"
+        },
+        {
+          "id": "C",
+          "text": "lovely red small bag"
+        },
+        {
+          "id": "D",
+          "text": "small red lovely bag"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (round / nice / white / large) + table.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "large nice white round table"
+        },
+        {
+          "id": "B",
+          "text": "white round large nice table"
+        },
+        {
+          "id": "C",
+          "text": "nice large round white table"
+        },
+        {
+          "id": "D",
+          "text": "round nice white large table"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (silk / Vietnamese / green) + scarf.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Vietnamese green silk scarf"
+        },
+        {
+          "id": "B",
+          "text": "green Vietnamese silk scarf"
+        },
+        {
+          "id": "C",
+          "text": "green silk Vietnamese scarf"
+        },
+        {
+          "id": "D",
+          "text": "silk Vietnamese green scarf"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (small / plastic / lunch) + box.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "lunch plastic small box"
+        },
+        {
+          "id": "B",
+          "text": "plastic small lunch box"
+        },
+        {
+          "id": "C",
+          "text": "small lunch plastic box"
+        },
+        {
+          "id": "D",
+          "text": "small plastic lunch box"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (white / cotton / Korean) + shirt.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "cotton Korean white shirt"
+        },
+        {
+          "id": "B",
+          "text": "white Korean cotton shirt"
+        },
+        {
+          "id": "C",
+          "text": "Korean white cotton shirt"
+        },
+        {
+          "id": "D",
+          "text": "Korean cotton white shirt"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (ceramic / Chinese / beautiful / old / round) + plate.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "beautiful old round Chinese ceramic plate"
+        },
+        {
+          "id": "B",
+          "text": "ceramic Chinese old beautiful round plate"
+        },
+        {
+          "id": "C",
+          "text": "ceramic old beautiful round Chinese plate"
+        },
+        {
+          "id": "D",
+          "text": "old ceramic Chinese beautiful round plate"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (German / metal / black) + clock.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "metal German black clock"
+        },
+        {
+          "id": "B",
+          "text": "black German metal clock"
+        },
+        {
+          "id": "C",
+          "text": "black metal German clock"
+        },
+        {
+          "id": "D",
+          "text": "metal black German clock"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (brown / leather / nice) + belt.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "leather brown nice belt"
+        },
+        {
+          "id": "B",
+          "text": "brown nice leather belt"
+        },
+        {
+          "id": "C",
+          "text": "nice brown leather belt"
+        },
+        {
+          "id": "D",
+          "text": "leather nice brown belt"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (lovely / cotton / Indian) + shirt.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "lovely Indian cotton shirt"
+        },
+        {
+          "id": "B",
+          "text": "Indian cotton lovely shirt"
+        },
+        {
+          "id": "C",
+          "text": "Indian lovely cotton shirt"
+        },
+        {
+          "id": "D",
+          "text": "cotton lovely Indian shirt"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (silk / blue / beautiful) + dress.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "blue beautiful silk dress"
+        },
+        {
+          "id": "B",
+          "text": "beautiful blue silk dress"
+        },
+        {
+          "id": "C",
+          "text": "beautiful silk blue dress"
+        },
+        {
+          "id": "D",
+          "text": "silk beautiful blue dress"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (plastic / green / rectangular) + tray.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "plastic green rectangular tray"
+        },
+        {
+          "id": "B",
+          "text": "rectangular plastic green tray"
+        },
+        {
+          "id": "C",
+          "text": "green rectangular plastic tray"
+        },
+        {
+          "id": "D",
+          "text": "rectangular green plastic tray"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (large / metal / cooking) + pot.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "metal cooking large pot"
+        },
+        {
+          "id": "B",
+          "text": "cooking metal large pot"
+        },
+        {
+          "id": "C",
+          "text": "metal large cooking pot"
+        },
+        {
+          "id": "D",
+          "text": "large metal cooking pot"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (wooden / old / tall) + gate.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "tall wooden old gate"
+        },
+        {
+          "id": "B",
+          "text": "tall old wooden gate"
+        },
+        {
+          "id": "C",
+          "text": "old tall wooden gate"
+        },
+        {
+          "id": "D",
+          "text": "old wooden tall gate"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (green / plastic / ugly) + chair.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "plastic ugly green chair"
+        },
+        {
+          "id": "B",
+          "text": "green ugly plastic chair"
+        },
+        {
+          "id": "C",
+          "text": "green plastic ugly chair"
+        },
+        {
+          "id": "D",
+          "text": "ugly green plastic chair"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (new / small / lovely / red) + bike.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "small lovely red new bike"
+        },
+        {
+          "id": "B",
+          "text": "lovely new small red bike"
+        },
+        {
+          "id": "C",
+          "text": "lovely small new red bike"
+        },
+        {
+          "id": "D",
+          "text": "small red lovely new bike"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (school / leather / black) + bag.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "leather school black bag"
+        },
+        {
+          "id": "B",
+          "text": "school black leather bag"
+        },
+        {
+          "id": "C",
+          "text": "school leather black bag"
+        },
+        {
+          "id": "D",
+          "text": "black leather school bag"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (blue / nice / little) + box.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "nice little blue box"
+        },
+        {
+          "id": "B",
+          "text": "blue little nice box"
+        },
+        {
+          "id": "C",
+          "text": "little blue nice box"
+        },
+        {
+          "id": "D",
+          "text": "blue nice little box"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (old / big / stone) + bridge.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "stone big old bridge"
+        },
+        {
+          "id": "B",
+          "text": "old stone big bridge"
+        },
+        {
+          "id": "C",
+          "text": "big old stone bridge"
+        },
+        {
+          "id": "D",
+          "text": "old big stone bridge"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (black / new / rectangular) + frame.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "new black rectangular frame"
+        },
+        {
+          "id": "B",
+          "text": "new rectangular black frame"
+        },
+        {
+          "id": "C",
+          "text": "rectangular black new frame"
+        },
+        {
+          "id": "D",
+          "text": "rectangular new black frame"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (round / old / glass) + bottle.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "old round glass bottle"
+        },
+        {
+          "id": "B",
+          "text": "round old glass bottle"
+        },
+        {
+          "id": "C",
+          "text": "round glass old bottle"
+        },
+        {
+          "id": "D",
+          "text": "old glass round bottle"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (new / white / square) + plate.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "new square white plate"
+        },
+        {
+          "id": "B",
+          "text": "white new square plate"
+        },
+        {
+          "id": "C",
+          "text": "white square new plate"
+        },
+        {
+          "id": "D",
+          "text": "square new white plate"
+        }
+      ]
+    },
+    {
+      "id": "B17-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "Chọn cụm danh từ đúng trật tự trung tính: (small / black / leather / nice / school) + bag.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "leather nice school black small bag"
+        },
+        {
+          "id": "B",
+          "text": "nice small black leather school bag"
+        },
+        {
+          "id": "C",
+          "text": "leather nice black school small bag"
+        },
+        {
+          "id": "D",
+          "text": "school nice small leather black bag"
+        }
+      ]
+    },
+    {
+      "id": "B17-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "___ bird (tiny / lovely)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "___ wallet (leather / small / old / brown)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "___ school (old / large)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "___ cup (plastic / ugly)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "___ lantern (Chinese / red)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "___ jacket (Korean / blue)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "___ bag (French / brown)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "___ shoes (Italian / black)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "___ garden (small / pretty)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "___ coat (red / pretty)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "___ rug (oval / new)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "___ vase (glass / beautiful)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "___ boots (riding / leather)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "___ chest (large / square / wooden / old)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "___ lantern (lovely / Chinese / red)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "___ cushion (brown / square)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "___ clock (round / new)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "___ flag (red / triangular)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "___ ring (round / silver / pretty)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "___ toy (new / plastic / small)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "___ hat (cotton / Korean)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "___ dress (silk / Vietnamese)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "___ shelf (nice / wooden / small)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "___ mirror (pink / oval)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "___ bottle (water / plastic)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "___ machine (sewing / metal)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "___ box (metal / German)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "___ wallet (leather / Italian)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "___ table (large / dining / beautiful / round / wooden / new)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "___ car (Japanese / white)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "___ phone (new / small)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "___ hat (pink / lovely)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "___ man (young / tall)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "___ clock (black / round)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "___ bag (sleeping / cotton)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "___ sign (triangular / new)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "___ sweater (wool / nice)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "___ room (large / nice)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "___ shirt (cotton / blue / old)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "___ bench (garden / wooden)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "___ tree (tall / beautiful)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "___ dress (silk / lovely / Italian / new / white)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "___ shop (new / big)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "___ bag (blue / rectangular)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "___ box (square / old)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "___ house (old / little)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "___ window (rectangular / old)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "___ desk (big / useful)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "___ bowl (little / round / pretty / blue / glass)",
+      "points": 1
+    },
+    {
+      "id": "B17-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "___ vase (glass / Chinese)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Đó là một chiếc áo khoác da màu đen mới. (new, black, leather, jacket)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Họ mua một chiếc bàn ăn gỗ tròn lớn mới. (large, new, round, wooden, dining, table)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Tôi nhìn thấy một chiếc nhẫn bạc tròn đẹp. (pretty, round, silver, ring)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Tôi có một chiếc thắt lưng da nâu đẹp. (nice, brown, leather, belt)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Đây là một căn phòng lớn đẹp. (beautiful, large, room)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Mẹ tôi mua một chiếc hộp đựng thức ăn trưa bằng nhựa. (plastic, lunch, box)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Họ cần một chiếc bàn ăn bằng gỗ. (wooden, dining, table)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Tôi đã mua một chiếc bàn lớn mới. (large, new, table)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Cô ấy mua một chiếc hộp vuông màu xanh. (square, blue, box)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Cô ấy tìm thấy một chiếc đĩa tròn cũ. (old, round, plate)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Anh ấy lái một chiếc xe Nhật màu trắng. (white, Japanese, car)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Cô ấy có một chiếc bát thủy tinh tròn nhỏ màu xanh đẹp. (pretty, small, round, blue, glass, bowl)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Chúng tôi có một chiếc gương hình bầu dục mới. (new, oval, mirror)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Cô ấy có một chiếc túi nhỏ xinh. (lovely, small, bag)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Tôi thích chiếc khăn Việt Nam màu đỏ này. (red, Vietnamese, scarf)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Đây là một chiếc đĩa tròn màu trắng. (round, white, plate)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Cô ấy có một chiếc ví da của Ý. (Italian, leather, wallet)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Họ sống trong một căn nhà nhỏ cũ. (small, old, house)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Tôi mua một chiếc cốc gốm Nhật Bản. (Japanese, ceramic, cup)",
+      "points": 1
+    },
+    {
+      "id": "B17-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Cô ấy mặc một chiếc váy lụa xanh đẹp. (beautiful, blue, silk, dress)",
+      "points": 1
+    }
+  ]
+}

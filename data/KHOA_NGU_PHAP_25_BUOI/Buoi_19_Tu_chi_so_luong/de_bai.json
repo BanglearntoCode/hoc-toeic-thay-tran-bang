@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B19",
+  "title": "Từ chỉ số lượng (Expressions of Quantity)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn phương án đúng nhất để hoàn thành câu."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Điền từ/cụm từ thích hợp theo gợi ý trong ngoặc. Nếu có động từ, chia đúng dạng."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch sang tiếng Anh, sử dụng từ/cụm từ gợi ý trong ngoặc."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B19-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "We need ___ three chairs for the meeting.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "another"
+        },
+        {
+          "id": "B",
+          "text": "others"
+        },
+        {
+          "id": "C",
+          "text": "the others"
+        },
+        {
+          "id": "D",
+          "text": "each of"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "How ___ chairs do we need for the meeting?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "a large amount of"
+        },
+        {
+          "id": "B",
+          "text": "a little"
+        },
+        {
+          "id": "C",
+          "text": "many"
+        },
+        {
+          "id": "D",
+          "text": "much"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "Five people applied, but ___ of them got the job.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "much"
+        },
+        {
+          "id": "B",
+          "text": "both"
+        },
+        {
+          "id": "C",
+          "text": "every"
+        },
+        {
+          "id": "D",
+          "text": "none"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "Do you have any ___ questions?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "other"
+        },
+        {
+          "id": "B",
+          "text": "others"
+        },
+        {
+          "id": "C",
+          "text": "the others"
+        },
+        {
+          "id": "D",
+          "text": "another"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "There is very ___ water left; we need to buy more.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "a little"
+        },
+        {
+          "id": "B",
+          "text": "little"
+        },
+        {
+          "id": "C",
+          "text": "few"
+        },
+        {
+          "id": "D",
+          "text": "many"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "We invited six people, and ___ of them came. Not one was absent.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "little"
+        },
+        {
+          "id": "B",
+          "text": "both"
+        },
+        {
+          "id": "C",
+          "text": "neither"
+        },
+        {
+          "id": "D",
+          "text": "all"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "The lesson will take ___ ten minutes.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "many of"
+        },
+        {
+          "id": "B",
+          "text": "another"
+        },
+        {
+          "id": "C",
+          "text": "each of"
+        },
+        {
+          "id": "D",
+          "text": "others"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "I have ___ free time today, so I can help you.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "many"
+        },
+        {
+          "id": "B",
+          "text": "a little"
+        },
+        {
+          "id": "C",
+          "text": "a few"
+        },
+        {
+          "id": "D",
+          "text": "few"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "You can get advice from ___ sources as well.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "others"
+        },
+        {
+          "id": "B",
+          "text": "other"
+        },
+        {
+          "id": "C",
+          "text": "another"
+        },
+        {
+          "id": "D",
+          "text": "every"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "We have ___ eggs, enough to make breakfast.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "little"
+        },
+        {
+          "id": "B",
+          "text": "a few"
+        },
+        {
+          "id": "C",
+          "text": "much"
+        },
+        {
+          "id": "D",
+          "text": "a little"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "I have two bags. One is red and ___ is blue.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "other"
+        },
+        {
+          "id": "B",
+          "text": "the others"
+        },
+        {
+          "id": "C",
+          "text": "others"
+        },
+        {
+          "id": "D",
+          "text": "the other"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "The guests are ___ teachers, with a few doctors.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "most of"
+        },
+        {
+          "id": "B",
+          "text": "almost of"
+        },
+        {
+          "id": "C",
+          "text": "most many"
+        },
+        {
+          "id": "D",
+          "text": "mostly"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "There are two buses. ___ bus will take you to the station; you can choose one.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Either"
+        },
+        {
+          "id": "B",
+          "text": "Every of"
+        },
+        {
+          "id": "C",
+          "text": "Neither"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Each child ___ a small bag.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "has"
+        },
+        {
+          "id": "B",
+          "text": "having"
+        },
+        {
+          "id": "C",
+          "text": "have"
+        },
+        {
+          "id": "D",
+          "text": "to have"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "A large ___ of students joined the club.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "amount"
+        },
+        {
+          "id": "B",
+          "text": "much"
+        },
+        {
+          "id": "C",
+          "text": "little"
+        },
+        {
+          "id": "D",
+          "text": "number"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "There were too ___ seats for all the guests.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "much"
+        },
+        {
+          "id": "B",
+          "text": "a little"
+        },
+        {
+          "id": "C",
+          "text": "little"
+        },
+        {
+          "id": "D",
+          "text": "few"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "___ the water in the bottle is dirty.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Many"
+        },
+        {
+          "id": "B",
+          "text": "All"
+        },
+        {
+          "id": "C",
+          "text": "Every"
+        },
+        {
+          "id": "D",
+          "text": "Both"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "___ of the two doors has a lock.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Every"
+        },
+        {
+          "id": "B",
+          "text": "Both"
+        },
+        {
+          "id": "C",
+          "text": "Each"
+        },
+        {
+          "id": "D",
+          "text": "All"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "This pen is broken. Please give me ___ pen.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "others"
+        },
+        {
+          "id": "B",
+          "text": "another"
+        },
+        {
+          "id": "C",
+          "text": "the others"
+        },
+        {
+          "id": "D",
+          "text": "other"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "We sell tea and ___ drinks.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "another"
+        },
+        {
+          "id": "B",
+          "text": "the others"
+        },
+        {
+          "id": "C",
+          "text": "others"
+        },
+        {
+          "id": "D",
+          "text": "other"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "You may choose ___ seat you like.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "much"
+        },
+        {
+          "id": "B",
+          "text": "any"
+        },
+        {
+          "id": "C",
+          "text": "every of"
+        },
+        {
+          "id": "D",
+          "text": "a few"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Every one ___ these books is useful.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "on"
+        },
+        {
+          "id": "B",
+          "text": "at"
+        },
+        {
+          "id": "C",
+          "text": "of"
+        },
+        {
+          "id": "D",
+          "text": "in"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "She spent a great ___ of money on books.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "number"
+        },
+        {
+          "id": "B",
+          "text": "few"
+        },
+        {
+          "id": "C",
+          "text": "deal"
+        },
+        {
+          "id": "D",
+          "text": "many"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "___ children in this town go to school by bus.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Almost of"
+        },
+        {
+          "id": "B",
+          "text": "Mostly"
+        },
+        {
+          "id": "C",
+          "text": "Most of"
+        },
+        {
+          "id": "D",
+          "text": "Most"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "It is ___ midnight; it is 11:58 p.m.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "many"
+        },
+        {
+          "id": "B",
+          "text": "most of"
+        },
+        {
+          "id": "C",
+          "text": "almost"
+        },
+        {
+          "id": "D",
+          "text": "most"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Three of the eight boxes are open. ___ boxes are closed.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Every of"
+        },
+        {
+          "id": "B",
+          "text": "The other"
+        },
+        {
+          "id": "C",
+          "text": "The others"
+        },
+        {
+          "id": "D",
+          "text": "Another"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "This cup is dirty. Can I have ___ one?",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "another"
+        },
+        {
+          "id": "B",
+          "text": "the others"
+        },
+        {
+          "id": "C",
+          "text": "others"
+        },
+        {
+          "id": "D",
+          "text": "many of"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "I tried two shirts, but ___ of them fit me. Both were too small.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "neither"
+        },
+        {
+          "id": "B",
+          "text": "each"
+        },
+        {
+          "id": "C",
+          "text": "both"
+        },
+        {
+          "id": "D",
+          "text": "all"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "We have a test every ___ weeks.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "each"
+        },
+        {
+          "id": "B",
+          "text": "much"
+        },
+        {
+          "id": "C",
+          "text": "two"
+        },
+        {
+          "id": "D",
+          "text": "little"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "There are ten boxes. ___ ten are empty.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Both"
+        },
+        {
+          "id": "B",
+          "text": "Each"
+        },
+        {
+          "id": "C",
+          "text": "All"
+        },
+        {
+          "id": "D",
+          "text": "Much"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "___ the students in my class passed the test.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Most of"
+        },
+        {
+          "id": "B",
+          "text": "Almost"
+        },
+        {
+          "id": "C",
+          "text": "Most of of"
+        },
+        {
+          "id": "D",
+          "text": "Mostly"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "Some students like math; ___ prefer English.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "each of"
+        },
+        {
+          "id": "B",
+          "text": "another"
+        },
+        {
+          "id": "C",
+          "text": "other"
+        },
+        {
+          "id": "D",
+          "text": "others"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "She has two hands. One is wet, and ___ is dry.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "the other"
+        },
+        {
+          "id": "B",
+          "text": "the others"
+        },
+        {
+          "id": "C",
+          "text": "other"
+        },
+        {
+          "id": "D",
+          "text": "others"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "Tom has two bikes. He sold ___ bikes yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "every"
+        },
+        {
+          "id": "B",
+          "text": "both"
+        },
+        {
+          "id": "C",
+          "text": "either of"
+        },
+        {
+          "id": "D",
+          "text": "much"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "Two of the six students are here. ___ four are on the bus.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Another of"
+        },
+        {
+          "id": "B",
+          "text": "The other"
+        },
+        {
+          "id": "C",
+          "text": "Each"
+        },
+        {
+          "id": "D",
+          "text": "The others"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "There is too ___ noise in this room.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "much"
+        },
+        {
+          "id": "B",
+          "text": "many"
+        },
+        {
+          "id": "C",
+          "text": "a few"
+        },
+        {
+          "id": "D",
+          "text": "several"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "There are five chairs. One is broken; ___ are fine.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "another"
+        },
+        {
+          "id": "B",
+          "text": "other"
+        },
+        {
+          "id": "C",
+          "text": "the others"
+        },
+        {
+          "id": "D",
+          "text": "the other"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "There aren't ___ clean cups in the kitchen.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "no"
+        },
+        {
+          "id": "B",
+          "text": "any"
+        },
+        {
+          "id": "C",
+          "text": "every"
+        },
+        {
+          "id": "D",
+          "text": "much"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "___ everyone in the room knows her.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Mostly of"
+        },
+        {
+          "id": "B",
+          "text": "Most of"
+        },
+        {
+          "id": "C",
+          "text": "Much"
+        },
+        {
+          "id": "D",
+          "text": "Almost"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "I have finished my sandwich. I would like ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "every"
+        },
+        {
+          "id": "B",
+          "text": "other"
+        },
+        {
+          "id": "C",
+          "text": "another"
+        },
+        {
+          "id": "D",
+          "text": "many of"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "This bag contains ___ sugar than that one.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "a few"
+        },
+        {
+          "id": "B",
+          "text": "fewer"
+        },
+        {
+          "id": "C",
+          "text": "less"
+        },
+        {
+          "id": "D",
+          "text": "many"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "___ student has a name card.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Every"
+        },
+        {
+          "id": "B",
+          "text": "Both"
+        },
+        {
+          "id": "C",
+          "text": "Many"
+        },
+        {
+          "id": "D",
+          "text": "All"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "I bought ___ apples at the market.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "some"
+        },
+        {
+          "id": "B",
+          "text": "every"
+        },
+        {
+          "id": "C",
+          "text": "much"
+        },
+        {
+          "id": "D",
+          "text": "a little"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "We have ___ of time before the train leaves.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "plenty"
+        },
+        {
+          "id": "B",
+          "text": "few"
+        },
+        {
+          "id": "C",
+          "text": "much"
+        },
+        {
+          "id": "D",
+          "text": "many"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "Some people work at home, but ___ work in an office.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "every"
+        },
+        {
+          "id": "B",
+          "text": "another"
+        },
+        {
+          "id": "C",
+          "text": "others"
+        },
+        {
+          "id": "D",
+          "text": "other"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "___ of the money was left after we paid the bill.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Neither"
+        },
+        {
+          "id": "B",
+          "text": "Many"
+        },
+        {
+          "id": "C",
+          "text": "None"
+        },
+        {
+          "id": "D",
+          "text": "Both"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "Would you like ___ tea? (Lời mời)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "few"
+        },
+        {
+          "id": "B",
+          "text": "many"
+        },
+        {
+          "id": "C",
+          "text": "no"
+        },
+        {
+          "id": "D",
+          "text": "some"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "I don't like ___ of these two colors.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "no"
+        },
+        {
+          "id": "B",
+          "text": "every"
+        },
+        {
+          "id": "C",
+          "text": "neither"
+        },
+        {
+          "id": "D",
+          "text": "either"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "I have two sisters. ___ of them are teachers.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "Both"
+        },
+        {
+          "id": "B",
+          "text": "Each of"
+        },
+        {
+          "id": "C",
+          "text": "Much"
+        },
+        {
+          "id": "D",
+          "text": "Every"
+        }
+      ]
+    },
+    {
+      "id": "B19-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "We have ___ bread at all, so we need to buy some.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "many"
+        },
+        {
+          "id": "B",
+          "text": "no"
+        },
+        {
+          "id": "C",
+          "text": "any"
+        },
+        {
+          "id": "D",
+          "text": "a few"
+        }
+      ]
+    },
+    {
+      "id": "B19-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "We don't need ___ help. (any/no)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "If you have ___ problems, please call me. (any/much)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "Some children are reading; ___ are drawing. (other/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "They stayed for ___ two days. (another/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "One of my four books is new; ___ three are old. (the other/the others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "___ of the two teams has a coach. (each/every)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "___ all the tickets have been sold; only two remain. (almost/most of)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "We need some ___ information before we decide. (other/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "We asked eight students, but ___ knew the answer. (none/both)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "There is ___ milk left, not even one drop. (no/many)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "We have too ___ money to buy the ticket. (few/little)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "___ of my friends live near me. (most/mostly)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "Are there any ___ colors? (other/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "Only ___ students stayed after class. (a few/a little)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "She has ___ plans for the weekend. (other/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "The class is ___ made up of new students. (mostly/most of)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "She ate one apple and then took ___. (another/other)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "We need ___ five bottles of water. (another/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "Please add ___ salt to the soup. (a few/a little)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "We have two free rooms. You can take ___ one. (either/neither)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "Every student ___ a pencil. (need; chia động từ)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "How much cake is left? ___ at all. (none/every)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "Some shops close early, but ___ stay open late. (other/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "There are two answers, but ___ is correct. Both are wrong. (either/neither)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "Of the six guests, two left and ___ stayed. (the other/the others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "___ people need eight hours of sleep. (most/mostly)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "Every ___ of the five boxes is full. (one/ones)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "There are ___ people at the bus stop. (many/much)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "There are two windows. Open this one, not ___. (the other/the others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "I have two keys. One is here; ___ is at home. (the other/the others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "She drank ___ the juice in her glass. (all/both)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "I ___ finished the report, but one page is still missing. (almost/most)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "Do you have ___ questions? (any/much)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "There are only two doors, and neither is open. ___ of them are closed. (both/none)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "Five of the ten cups are clean; ___ are dirty. (the other/the others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "Can I have ___ water, please? (some/many)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "This book is too hard. I want ___ one. (another/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "Each of these rooms ___ a window. (have; chia động từ)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "How ___ milk is left in the fridge? (many/much)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "I need ___ ticket for my sister. (another/others)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "The bus comes ___ ten minutes. (each/every)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "There are ___ mistakes in this report than in the last one. (fewer/less)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "I didn't buy ___ of the two jackets. (either/neither)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "The two students ___ passed the test. (both/each of)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "___ the rooms in this ten-room hotel are clean. (all/both)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "The school bought a large ___ of computers. (number/amount)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "My parents are ___ at home. (both/every)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "We have a ___ of food for everyone. (lot/many)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "The work took a large ___ of time. (number/amount)",
+      "points": 1
+    },
+    {
+      "id": "B19-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "Very ___ buses run here at night. (few/little)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Tôi gần như đã hoàn thành bài tập về nhà. (almost)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Tất cả học sinh trong lớp đều có mặt hôm nay. (all)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Bạn có muốn một ít cà phê không? (some)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Chúng tôi cần thêm hai ngày để hoàn thành báo cáo. (another)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Chúng tôi có quá ít thời gian để hoàn thành công việc. (too little)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Tôi gọi cho mẹ mỗi ngày. (every)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Hầu hết bạn bè của tôi thích âm nhạc. (most of)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Không ai trong số năm người bạn của tôi đến bữa tiệc. (none)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Cả hai anh trai của tôi đều là sinh viên. (both)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Tôi không có chiếc bút nào. (any)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Bạn có câu hỏi nào khác không? (other)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Tôi có một vài người bạn ở đây. (a few)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Chúng tôi không có nhiều thời gian. (much)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Một số người thích trà; những người khác thích cà phê. (others)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Có nhiều khách hàng trong cửa hàng. (many)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Cả hai chiếc điện thoại đều không hoạt động. (neither)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Có sáu học sinh. Hai em đang đọc, những em còn lại đang viết. (the others)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Mỗi học sinh có một quyển sách. (each)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Tôi muốn một tách trà nữa. (another)",
+      "points": 1
+    },
+    {
+      "id": "B19-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Tôi có hai chiếc bút. Một chiếc màu đen, chiếc còn lại màu xanh. (the other)",
+      "points": 1
+    }
+  ]
+}

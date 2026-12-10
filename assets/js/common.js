@@ -91,5 +91,5 @@
     catch (e) { return false; }
   }
 
-  window.App = { el, statusBadge, findTopic, canStart, loadScript, toast, modal, uid, storageAvailable, STATUS };
+  window.App = Object.assign(window.App || {}, { el, statusBadge, findTopic, canStart, loadScript, toast, modal, uid, storageAvailable, STATUS });
 })();

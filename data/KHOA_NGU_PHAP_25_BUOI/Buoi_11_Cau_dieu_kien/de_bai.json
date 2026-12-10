@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "lesson_id": "B11",
+  "title": "Câu điều kiện (Conditional Sentences)",
+  "question_count": 120,
+  "sections": [
+    {
+      "type": "multiple_choice",
+      "count": 50,
+      "instruction": "Chọn đáp án đúng nhất theo ngữ cảnh và gợi ý trong ngoặc."
+    },
+    {
+      "type": "fill_blank",
+      "count": 50,
+      "instruction": "Chia động từ trong ngoặc, điền toàn bộ cụm động từ vào chỗ trống. Dùng cấu trúc được gợi ý nếu có."
+    },
+    {
+      "type": "translation",
+      "count": 20,
+      "instruction": "Dịch sang tiếng Anh, chú ý loại câu điều kiện và mốc thời gian. Dùng cấu trúc gợi ý nếu có."
+    }
+  ],
+  "questions": [
+    {
+      "id": "B11-MCQ-01",
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "I left my umbrella at home. If I ___ it yesterday, I would not have got wet.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had taken"
+        },
+        {
+          "id": "B",
+          "text": "would take"
+        },
+        {
+          "id": "C",
+          "text": "have taken"
+        },
+        {
+          "id": "D",
+          "text": "take"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-02",
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "She lost her key yesterday. If she had not lost it, she ___ outside now. (dùng would not)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "would not have been"
+        },
+        {
+          "id": "B",
+          "text": "is not"
+        },
+        {
+          "id": "C",
+          "text": "would not be"
+        },
+        {
+          "id": "D",
+          "text": "will not be"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-03",
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "Unless she ___ a ticket, she cannot enter the room.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "have"
+        },
+        {
+          "id": "B",
+          "text": "will has"
+        },
+        {
+          "id": "C",
+          "text": "had had"
+        },
+        {
+          "id": "D",
+          "text": "has"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-04",
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "She missed the bus yesterday. If she ___ earlier, she would have caught it.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "would leave"
+        },
+        {
+          "id": "B",
+          "text": "had left"
+        },
+        {
+          "id": "C",
+          "text": "leaves"
+        },
+        {
+          "id": "D",
+          "text": "has left"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-05",
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "If the price ___ tomorrow, I will buy the phone.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "fell"
+        },
+        {
+          "id": "B",
+          "text": "fall"
+        },
+        {
+          "id": "C",
+          "text": "had fallen"
+        },
+        {
+          "id": "D",
+          "text": "falls"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-06",
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "If they had taken a map yesterday, they ___ lost. (dùng would not)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will not get"
+        },
+        {
+          "id": "B",
+          "text": "would not have got"
+        },
+        {
+          "id": "C",
+          "text": "would not get"
+        },
+        {
+          "id": "D",
+          "text": "do not get"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-07",
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "If my phone has no power, it ___ work.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "do not"
+        },
+        {
+          "id": "B",
+          "text": "did not"
+        },
+        {
+          "id": "C",
+          "text": "does not"
+        },
+        {
+          "id": "D",
+          "text": "would have"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-08",
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "If she does not hurry, she ___ the bus. (dùng will)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "missed"
+        },
+        {
+          "id": "B",
+          "text": "would have missed"
+        },
+        {
+          "id": "C",
+          "text": "misses"
+        },
+        {
+          "id": "D",
+          "text": "will miss"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-09",
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "We forgot the tickets last night. If we had brought them, we ___ the film. (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "would have seen"
+        },
+        {
+          "id": "B",
+          "text": "would see"
+        },
+        {
+          "id": "C",
+          "text": "will see"
+        },
+        {
+          "id": "D",
+          "text": "saw"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-10",
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "You will miss the meeting unless you ___ now.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "leave"
+        },
+        {
+          "id": "B",
+          "text": "had left"
+        },
+        {
+          "id": "C",
+          "text": "leaves"
+        },
+        {
+          "id": "D",
+          "text": "will leaves"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-11",
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "He cannot swim, so he did not join us yesterday. If he could swim, he ___ us yesterday. (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will join"
+        },
+        {
+          "id": "B",
+          "text": "joins"
+        },
+        {
+          "id": "C",
+          "text": "would have joined"
+        },
+        {
+          "id": "D",
+          "text": "would join"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-12",
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "If you could live anywhere, where ___ you live? (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had"
+        },
+        {
+          "id": "B",
+          "text": "would"
+        },
+        {
+          "id": "C",
+          "text": "are"
+        },
+        {
+          "id": "D",
+          "text": "did"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-13",
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "If people do not drink enough water, they often ___ thirsty.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "feels"
+        },
+        {
+          "id": "B",
+          "text": "feel"
+        },
+        {
+          "id": "C",
+          "text": "felt"
+        },
+        {
+          "id": "D",
+          "text": "would have felt"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-14",
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "If the shop is open tonight, I ___ some milk. (dùng will)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "would have bought"
+        },
+        {
+          "id": "B",
+          "text": "bought"
+        },
+        {
+          "id": "C",
+          "text": "will buy"
+        },
+        {
+          "id": "D",
+          "text": "buys"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-15",
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "If the room ___ bigger, we could put another table in it. (dùng were)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had been"
+        },
+        {
+          "id": "B",
+          "text": "be"
+        },
+        {
+          "id": "C",
+          "text": "were"
+        },
+        {
+          "id": "D",
+          "text": "are"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-16",
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "If they knew his number, they ___ him now. (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "called"
+        },
+        {
+          "id": "B",
+          "text": "would call"
+        },
+        {
+          "id": "C",
+          "text": "will call"
+        },
+        {
+          "id": "D",
+          "text": "had called"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-17",
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "I did not know you were ill. If I ___, I would have visited you yesterday.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "know"
+        },
+        {
+          "id": "B",
+          "text": "have known"
+        },
+        {
+          "id": "C",
+          "text": "would know"
+        },
+        {
+          "id": "D",
+          "text": "had known"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-18",
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "I am not rich. If I ___ rich, I would travel more. (dùng were)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "were"
+        },
+        {
+          "id": "B",
+          "text": "will be"
+        },
+        {
+          "id": "C",
+          "text": "had been"
+        },
+        {
+          "id": "D",
+          "text": "am"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-19",
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "If you ___ red and white paint, you get pink.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "mix"
+        },
+        {
+          "id": "B",
+          "text": "mixed"
+        },
+        {
+          "id": "C",
+          "text": "had mixed"
+        },
+        {
+          "id": "D",
+          "text": "mixes"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-20",
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "You cannot borrow the book unless you ___ your card.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will shows"
+        },
+        {
+          "id": "B",
+          "text": "had shown"
+        },
+        {
+          "id": "C",
+          "text": "shows"
+        },
+        {
+          "id": "D",
+          "text": "show"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-21",
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "I missed breakfast this morning, so I am hungry now. If I had eaten breakfast, I ___ hungry now. (dùng would not)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "was not"
+        },
+        {
+          "id": "B",
+          "text": "would not have been"
+        },
+        {
+          "id": "C",
+          "text": "will not be"
+        },
+        {
+          "id": "D",
+          "text": "would not be"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-22",
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "We will start the trip ___ everyone is ready. (với điều kiện)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "provided that"
+        },
+        {
+          "id": "B",
+          "text": "because of"
+        },
+        {
+          "id": "C",
+          "text": "although"
+        },
+        {
+          "id": "D",
+          "text": "despite"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-23",
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "I do not have a car. If I ___ a car, I would drive to work.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had had"
+        },
+        {
+          "id": "B",
+          "text": "had"
+        },
+        {
+          "id": "C",
+          "text": "will have"
+        },
+        {
+          "id": "D",
+          "text": "have"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-24",
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "If I were you, I ___ more water. (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "have drunk"
+        },
+        {
+          "id": "B",
+          "text": "drank"
+        },
+        {
+          "id": "C",
+          "text": "will drink"
+        },
+        {
+          "id": "D",
+          "text": "would drink"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-25",
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "If you ___ now, you will catch the train.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will leaves"
+        },
+        {
+          "id": "B",
+          "text": "leave"
+        },
+        {
+          "id": "C",
+          "text": "leaves"
+        },
+        {
+          "id": "D",
+          "text": "had left"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-26",
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Unless you study, you will not pass. Unless here means ___.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "if you"
+        },
+        {
+          "id": "B",
+          "text": "if you do not"
+        },
+        {
+          "id": "C",
+          "text": "because you"
+        },
+        {
+          "id": "D",
+          "text": "although you"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-27",
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "The team lost on Sunday. If it ___ better, it would have won.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "has played"
+        },
+        {
+          "id": "B",
+          "text": "had played"
+        },
+        {
+          "id": "C",
+          "text": "will play"
+        },
+        {
+          "id": "D",
+          "text": "plays"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-28",
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "I will call you if I ___ any news later today.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "get"
+        },
+        {
+          "id": "B",
+          "text": "will gets"
+        },
+        {
+          "id": "C",
+          "text": "gotten"
+        },
+        {
+          "id": "D",
+          "text": "gets"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-29",
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "If you heat ice above 0°C, it ___. (quy luật)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "melted"
+        },
+        {
+          "id": "B",
+          "text": "would melt"
+        },
+        {
+          "id": "C",
+          "text": "melts"
+        },
+        {
+          "id": "D",
+          "text": "melt"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-30",
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "You can use my bike ___ you bring it back by six. (với điều kiện)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "even though"
+        },
+        {
+          "id": "B",
+          "text": "as long as"
+        },
+        {
+          "id": "C",
+          "text": "so that"
+        },
+        {
+          "id": "D",
+          "text": "because"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-31",
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "If the lights are off, the room usually ___ dark.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "is"
+        },
+        {
+          "id": "B",
+          "text": "are"
+        },
+        {
+          "id": "C",
+          "text": "will have been"
+        },
+        {
+          "id": "D",
+          "text": "were"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-32",
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "If he had studied harder last week, he ___ the test yesterday. (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will pass"
+        },
+        {
+          "id": "B",
+          "text": "would pass"
+        },
+        {
+          "id": "C",
+          "text": "would have passed"
+        },
+        {
+          "id": "D",
+          "text": "passes"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-33",
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "If you finish early, you ___ go home. (được phép)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had"
+        },
+        {
+          "id": "B",
+          "text": "did"
+        },
+        {
+          "id": "C",
+          "text": "are"
+        },
+        {
+          "id": "D",
+          "text": "can"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-34",
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "If Lan ___ the test tomorrow, she will be happy.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "pass"
+        },
+        {
+          "id": "B",
+          "text": "had passed"
+        },
+        {
+          "id": "C",
+          "text": "passes"
+        },
+        {
+          "id": "D",
+          "text": "will passes"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-35",
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "If we ___ a garden now, we could grow vegetables.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will have"
+        },
+        {
+          "id": "B",
+          "text": "had had"
+        },
+        {
+          "id": "C",
+          "text": "had"
+        },
+        {
+          "id": "D",
+          "text": "have"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-36",
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "If you do not pay today, we will cancel your order. = We will cancel your order ___ you pay today.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "unless"
+        },
+        {
+          "id": "B",
+          "text": "so"
+        },
+        {
+          "id": "C",
+          "text": "because"
+        },
+        {
+          "id": "D",
+          "text": "although"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-37",
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "If a shop ___ at night, customers cannot enter during that time. (quy luật)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had closed"
+        },
+        {
+          "id": "B",
+          "text": "closed"
+        },
+        {
+          "id": "C",
+          "text": "close"
+        },
+        {
+          "id": "D",
+          "text": "closes"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-38",
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "If the bus is late, we ___ a taxi. (dùng will)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "takes"
+        },
+        {
+          "id": "B",
+          "text": "will take"
+        },
+        {
+          "id": "C",
+          "text": "took"
+        },
+        {
+          "id": "D",
+          "text": "would have taken"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-39",
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "If it rains tomorrow, we ___ at home. (dùng will)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "stayed"
+        },
+        {
+          "id": "B",
+          "text": "will stay"
+        },
+        {
+          "id": "C",
+          "text": "would have stayed"
+        },
+        {
+          "id": "D",
+          "text": "stays"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-40",
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "If you had called me last night, I ___ the door for you. (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "would have opened"
+        },
+        {
+          "id": "B",
+          "text": "would open"
+        },
+        {
+          "id": "C",
+          "text": "open"
+        },
+        {
+          "id": "D",
+          "text": "will open"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-41",
+      "number": 41,
+      "type": "multiple_choice",
+      "prompt": "I have no free time now. If I ___ more time, I would read this book.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will have"
+        },
+        {
+          "id": "B",
+          "text": "had had"
+        },
+        {
+          "id": "C",
+          "text": "have"
+        },
+        {
+          "id": "D",
+          "text": "had"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-42",
+      "number": 42,
+      "type": "multiple_choice",
+      "prompt": "We will go for a walk unless it ___ tomorrow.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will rains"
+        },
+        {
+          "id": "B",
+          "text": "had rained"
+        },
+        {
+          "id": "C",
+          "text": "rains"
+        },
+        {
+          "id": "D",
+          "text": "rain"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-43",
+      "number": 43,
+      "type": "multiple_choice",
+      "prompt": "He lives far away. If he ___ near us, we would meet more often.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "lived"
+        },
+        {
+          "id": "B",
+          "text": "had lived"
+        },
+        {
+          "id": "C",
+          "text": "will live"
+        },
+        {
+          "id": "D",
+          "text": "lives"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-44",
+      "number": 44,
+      "type": "multiple_choice",
+      "prompt": "If we had saved more money last year, we ___ a new fridge then. (dùng could)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "will buy"
+        },
+        {
+          "id": "B",
+          "text": "can buy"
+        },
+        {
+          "id": "C",
+          "text": "could have bought"
+        },
+        {
+          "id": "D",
+          "text": "could buy"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-45",
+      "number": 45,
+      "type": "multiple_choice",
+      "prompt": "I am not good at English, so I did not get the job last week. If I were good at English, I ___ the job last week. (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "would get"
+        },
+        {
+          "id": "B",
+          "text": "get"
+        },
+        {
+          "id": "C",
+          "text": "will get"
+        },
+        {
+          "id": "D",
+          "text": "would have got"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-46",
+      "number": 46,
+      "type": "multiple_choice",
+      "prompt": "If you do not understand this word, ___ the teacher. (mệnh lệnh)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "ask"
+        },
+        {
+          "id": "B",
+          "text": "asked"
+        },
+        {
+          "id": "C",
+          "text": "asks"
+        },
+        {
+          "id": "D",
+          "text": "asking"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-47",
+      "number": 47,
+      "type": "multiple_choice",
+      "prompt": "Plants ___ if they do not get enough water. (quy luật)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had died"
+        },
+        {
+          "id": "B",
+          "text": "died"
+        },
+        {
+          "id": "C",
+          "text": "dies"
+        },
+        {
+          "id": "D",
+          "text": "die"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-48",
+      "number": 48,
+      "type": "multiple_choice",
+      "prompt": "If the driver ___ the red light yesterday, he would have stopped.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "sees"
+        },
+        {
+          "id": "B",
+          "text": "has seen"
+        },
+        {
+          "id": "C",
+          "text": "had seen"
+        },
+        {
+          "id": "D",
+          "text": "would see"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-49",
+      "number": 49,
+      "type": "multiple_choice",
+      "prompt": "When I am tired, I usually ___ to bed early.",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "go"
+        },
+        {
+          "id": "B",
+          "text": "went"
+        },
+        {
+          "id": "C",
+          "text": "goes"
+        },
+        {
+          "id": "D",
+          "text": "would go"
+        }
+      ]
+    },
+    {
+      "id": "B11-MCQ-50",
+      "number": 50,
+      "type": "multiple_choice",
+      "prompt": "She cannot speak French. If she could, she ___ for that job. (dùng would)",
+      "points": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": "had applied"
+        },
+        {
+          "id": "B",
+          "text": "would apply"
+        },
+        {
+          "id": "C",
+          "text": "will apply"
+        },
+        {
+          "id": "D",
+          "text": "applied"
+        }
+      ]
+    },
+    {
+      "id": "B11-FILL-01",
+      "number": 51,
+      "type": "fill_blank",
+      "prompt": "You cannot enter unless you ___ (have) a ticket.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-02",
+      "number": 52,
+      "type": "fill_blank",
+      "prompt": "Unless you ___ (hurry), you will miss the bus.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-03",
+      "number": 53,
+      "type": "fill_blank",
+      "prompt": "If the hotel is full tomorrow, we ___ (not / stay) there. (dùng will)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-04",
+      "number": 54,
+      "type": "fill_blank",
+      "prompt": "If we lived near the beach, we ___ (swim) every day. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-05",
+      "number": 55,
+      "type": "fill_blank",
+      "prompt": "If she ___ (bring) her book yesterday, she would have finished the work.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-06",
+      "number": 56,
+      "type": "fill_blank",
+      "prompt": "If I ___ (be) more careful by nature, I would not have lost my bag yesterday. (dùng were)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-07",
+      "number": 57,
+      "type": "fill_blank",
+      "prompt": "You may stay here as long as you ___ (keep) the room clean.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-08",
+      "number": 58,
+      "type": "fill_blank",
+      "prompt": "If babies are hungry, they often ___ (cry).",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-09",
+      "number": 59,
+      "type": "fill_blank",
+      "prompt": "If Dan had worn a coat yesterday, he ___ (not / feel) so cold then. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-10",
+      "number": 60,
+      "type": "fill_blank",
+      "prompt": "If they had paid the bill yesterday, they ___ (not / have) a problem now. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-11",
+      "number": 61,
+      "type": "fill_blank",
+      "prompt": "If you ___ (press) this button, the light comes on. (cách máy hoạt động)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-12",
+      "number": 62,
+      "type": "fill_blank",
+      "prompt": "If Mai ___ (come) tomorrow, I will show her my new room.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-13",
+      "number": 63,
+      "type": "fill_blank",
+      "prompt": "If you ___ (find) my bag later, please call me.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-14",
+      "number": 64,
+      "type": "fill_blank",
+      "prompt": "Unless he ___ (call) tonight, I will send him a message.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-15",
+      "number": 65,
+      "type": "fill_blank",
+      "prompt": "If they ___ (check) the address yesterday, they would not have gone to the wrong shop.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-16",
+      "number": 66,
+      "type": "fill_blank",
+      "prompt": "If I had not dropped my phone yesterday, I ___ (not / break) it. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-17",
+      "number": 67,
+      "type": "fill_blank",
+      "prompt": "If my room ___ (be) larger, I could have a desk. (dùng were)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-18",
+      "number": 68,
+      "type": "fill_blank",
+      "prompt": "If my parents ___ (be) here now, they could help. (dùng were)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-19",
+      "number": 69,
+      "type": "fill_blank",
+      "prompt": "If I had his phone number, I ___ (call) him right now. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-20",
+      "number": 70,
+      "type": "fill_blank",
+      "prompt": "If the weather is fine on Sunday, we ___ (play) football. (dùng will)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-21",
+      "number": 71,
+      "type": "fill_blank",
+      "prompt": "If they ___ (speak) English well, they could help us now. (thực tế họ không nói tốt)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-22",
+      "number": 72,
+      "type": "fill_blank",
+      "prompt": "If he had more money now, he ___ (buy) a new laptop. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-23",
+      "number": 73,
+      "type": "fill_blank",
+      "prompt": "If you had taken the medicine last night, you ___ (sleep) better then. (dùng might)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-24",
+      "number": 74,
+      "type": "fill_blank",
+      "prompt": "If you ___ (put) sugar in hot tea, it dissolves. (quy luật)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-25",
+      "number": 75,
+      "type": "fill_blank",
+      "prompt": "If we ___ (buy) tickets last week, we could have seen the concert.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-26",
+      "number": 76,
+      "type": "fill_blank",
+      "prompt": "I ___ (send) you the report tonight if I finish it. (dùng will)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-27",
+      "number": 77,
+      "type": "fill_blank",
+      "prompt": "If my brother ___ (not / sleep) well, he usually feels tired.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-28",
+      "number": 78,
+      "type": "fill_blank",
+      "prompt": "If she ___ (not / work) on Sundays, she could join us. (hiện tại trái thực tế)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-29",
+      "number": 79,
+      "type": "fill_blank",
+      "prompt": "If he ___ (not / forget) his keys yesterday, he would have opened the door.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-30",
+      "number": 80,
+      "type": "fill_blank",
+      "prompt": "Unless she ___ (be) busy tomorrow, she will come to the party.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-31",
+      "number": 81,
+      "type": "fill_blank",
+      "prompt": "If I had charged my phone last night, I ___ (be) able to call you now. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-32",
+      "number": 82,
+      "type": "fill_blank",
+      "prompt": "If I had heard the phone last night, I ___ (answer) it. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-33",
+      "number": 83,
+      "type": "fill_blank",
+      "prompt": "If the teacher ___ (explain) the rule yesterday, we would have understood it.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-34",
+      "number": 84,
+      "type": "fill_blank",
+      "prompt": "If you see Anna tomorrow, ___ (give) her this note. (mệnh lệnh)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-35",
+      "number": 85,
+      "type": "fill_blank",
+      "prompt": "If I ___ (know) her address, I would visit her now. (thực tế tôi không biết)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-36",
+      "number": 86,
+      "type": "fill_blank",
+      "prompt": "If I were you, I ___ (not / spend) all my money. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-37",
+      "number": 87,
+      "type": "fill_blank",
+      "prompt": "Water ___ (freeze) when its temperature reaches 0°C under normal conditions.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-38",
+      "number": 88,
+      "type": "fill_blank",
+      "prompt": "If she ___ (know) how to drive, she would have taken us home yesterday. (hiện tại cô ấy vẫn không biết lái)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-39",
+      "number": 89,
+      "type": "fill_blank",
+      "prompt": "We will lend you the book provided that you ___ (return) it on Friday.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-40",
+      "number": 90,
+      "type": "fill_blank",
+      "prompt": "If we had arrived before eight last night, we ___ (see) the start of the show. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-41",
+      "number": 91,
+      "type": "fill_blank",
+      "prompt": "We will not start unless everyone ___ (be) ready.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-42",
+      "number": 92,
+      "type": "fill_blank",
+      "prompt": "If the weather is cold, I usually ___ (wear) a coat.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-43",
+      "number": 93,
+      "type": "fill_blank",
+      "prompt": "If Tom ___ (need) help later, he will call us.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-44",
+      "number": 94,
+      "type": "fill_blank",
+      "prompt": "Unless the rain stops, we ___ (not / go) out this afternoon. (dùng will)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-45",
+      "number": 95,
+      "type": "fill_blank",
+      "prompt": "If the bus stopped near my house, I ___ (not / need) a car. (dùng would)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-46",
+      "number": 96,
+      "type": "fill_blank",
+      "prompt": "If a person ___ (be) hungry, food often helps. (quy luật)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-47",
+      "number": 97,
+      "type": "fill_blank",
+      "prompt": "If you book today, you ___ (get) a discount tomorrow. (dùng will)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-48",
+      "number": 98,
+      "type": "fill_blank",
+      "prompt": "If we ___ (not / leave) soon, we will be late.",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-49",
+      "number": 99,
+      "type": "fill_blank",
+      "prompt": "If the door ___ (be) locked, this key opens it. (quy luật của ổ khóa)",
+      "points": 1
+    },
+    {
+      "id": "B11-FILL-50",
+      "number": 100,
+      "type": "fill_blank",
+      "prompt": "If the children ___ (be) tired after the trip, let them rest.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-01",
+      "number": 101,
+      "type": "translation",
+      "prompt": "Nếu họ mang theo bản đồ hôm qua, họ đã không bị lạc.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-02",
+      "number": 102,
+      "type": "translation",
+      "prompt": "Nếu bạn không có vé, bạn không thể vào. (dùng unless)",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-03",
+      "number": 103,
+      "type": "translation",
+      "prompt": "Nếu tôi biết câu trả lời, tôi sẽ nói cho bạn ngay bây giờ. (trái thực tế)",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-04",
+      "number": 104,
+      "type": "translation",
+      "prompt": "Nếu hôm qua tôi dậy sớm hơn, tôi đã không lỡ xe buýt.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-05",
+      "number": 105,
+      "type": "translation",
+      "prompt": "Bạn có thể dùng máy tính của tôi miễn là bạn cẩn thận. (dùng as long as)",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-06",
+      "number": 106,
+      "type": "translation",
+      "prompt": "Nếu tôi biết lái xe (hiện tại), hôm qua tôi đã có thể đưa bạn về nhà.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-07",
+      "number": 107,
+      "type": "translation",
+      "prompt": "Nếu tôi là bạn, tôi sẽ nói chuyện với giáo viên.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-08",
+      "number": 108,
+      "type": "translation",
+      "prompt": "Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-09",
+      "number": 109,
+      "type": "translation",
+      "prompt": "Nếu bạn gặp Nam ngày mai, hãy đưa cho cậu ấy quyển sách này.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-10",
+      "number": 110,
+      "type": "translation",
+      "prompt": "Nếu cô ấy sống gần trường, cô ấy có thể đi bộ đến trường mỗi ngày. (trái thực tế)",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-11",
+      "number": 111,
+      "type": "translation",
+      "prompt": "Nếu bạn gọi tôi tối qua, tôi đã có thể giúp bạn.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-12",
+      "number": 112,
+      "type": "translation",
+      "prompt": "Nếu tôi đói, tôi thường ăn một quả táo.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-13",
+      "number": 113,
+      "type": "translation",
+      "prompt": "Nếu bạn trộn sơn xanh dương và sơn vàng, bạn sẽ có màu xanh lá. (quy luật)",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-14",
+      "number": 114,
+      "type": "translation",
+      "prompt": "Nếu tôi đã ngủ đủ tối qua, bây giờ tôi sẽ không mệt.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-15",
+      "number": 115,
+      "type": "translation",
+      "prompt": "Nếu cô ấy không nhanh lên, cô ấy sẽ muộn học. (dùng unless)",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-16",
+      "number": 116,
+      "type": "translation",
+      "prompt": "Nếu trời lạnh, tôi thường uống trà nóng.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-17",
+      "number": 117,
+      "type": "translation",
+      "prompt": "Nếu bạn học chăm chỉ, bạn sẽ vượt qua bài kiểm tra tuần sau.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-18",
+      "number": 118,
+      "type": "translation",
+      "prompt": "Nếu cô ấy đến sớm tối nay, tôi sẽ nấu bữa tối cho cô ấy.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-19",
+      "number": 119,
+      "type": "translation",
+      "prompt": "Nếu anh ấy học chăm chỉ hơn tuần trước, anh ấy đã vượt qua bài kiểm tra hôm qua.",
+      "points": 1
+    },
+    {
+      "id": "B11-TRANS-20",
+      "number": 120,
+      "type": "translation",
+      "prompt": "Nếu tôi có nhiều tiền bây giờ, tôi sẽ mua một chiếc xe mới. (trái thực tế)",
+      "points": 1
+    }
+  ]
+}
