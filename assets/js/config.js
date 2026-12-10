@@ -14,7 +14,7 @@
  * "hệ thống nộp bài chưa được cấu hình".
  */
 window.SITE_CONFIG = {
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyniTX7TAKR6Xleu8UKes846RzeywFzag-KTEDPBBacAvF4-QDNSiCrx4AwvP9lYG0V/exec",
 
   // Danh sách lớp hiển thị trong ô chọn lớp. Phải khớp với ALLOWED_CLASSES trong apps-script/Code.gs.
   CLASSES: [
