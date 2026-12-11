@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:28:23+00:00",
+  "generated_at": "2026-12-11T02:48:38+00:00",
   "course_folder": "KHOA_NGU_PHAP_25_BUOI",
   "note": "File sinh tự động bởi tools/dong_bo_hoc_lieu.py. Không chứa đáp án.",
   "lessons": [
@@ -8,22 +8,18 @@
       "number": 1,
       "title": "Từ loại, To be, Hiện tại đơn và Hiện tại tiếp diễn",
       "folder": "Buoi_01_Tu_loai_To_be_HTD_HTTD",
-      "status": "source_only",
-      "available": false,
-      "reasons": [
-        "Trạng thái trong danh_sach_buoi.json là \"source_only\" (chỉ mở buổi \"ready\").",
-        "Thiếu de_bai.json",
-        "Thiếu dap_an.json"
-      ],
+      "status": "ready",
+      "available": true,
+      "reasons": [],
       "warnings": [],
       "counts": {
-        "multiple_choice": 0,
-        "fill_blank": 0,
-        "translation": 0
+        "multiple_choice": 50,
+        "fill_blank": 50,
+        "translation": 20
       },
       "teacher_review": {
         "fill_blank": 0,
-        "translation": 0
+        "translation": 20
       }
     },
     {
@@ -31,22 +27,18 @@
       "number": 2,
       "title": "Ôn HTĐ, HTTD; học Quá khứ đơn và Hiện tại hoàn thành",
       "folder": "Buoi_02_On_HTD_HTTD_QKD_HTHT",
-      "status": "source_only",
-      "available": false,
-      "reasons": [
-        "Trạng thái trong danh_sach_buoi.json là \"source_only\" (chỉ mở buổi \"ready\").",
-        "Thiếu de_bai.json",
-        "Thiếu dap_an.json"
-      ],
+      "status": "ready",
+      "available": true,
+      "reasons": [],
       "warnings": [],
       "counts": {
-        "multiple_choice": 0,
-        "fill_blank": 0,
-        "translation": 0
+        "multiple_choice": 50,
+        "fill_blank": 50,
+        "translation": 20
       },
       "teacher_review": {
         "fill_blank": 0,
-        "translation": 0
+        "translation": 20
       }
     },
     {

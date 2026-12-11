@@ -15,7 +15,7 @@ Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) 
 - **Công cụ đồng bộ học liệu** (`tools/dong_bo_hoc_lieu.py`): kiểm tra JSON, chép đề công khai vào `data/`, xuất CSV đáp án ra ngoài repo để nhập vào `DAP_AN`.
 
 > Repo và website là **công khai**: đáp án **không** có trong website/repo. Đáp án nằm trong sheet `DAP_AN` (chỉ giáo viên xem được).
-> Hiện có học liệu Buổi 3–25 (mỗi buổi 120 câu). Buổi 1–2 mới có tài liệu gốc (Word), chưa có JSON nên chưa mở.
+> Hiện có học liệu đủ 25 buổi (mỗi buổi 120 câu).
 
 ## Cấu trúc thư mục
 ```
