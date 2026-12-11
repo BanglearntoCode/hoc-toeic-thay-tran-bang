@@ -6,7 +6,8 @@
  *
  * Hai loại bài nộp:
  *  - action "submit_lesson": bài tập theo buổi của khóa ngữ pháp (đề bốc ngẫu nhiên 30/50/full câu).
- *    Trả về kết quả chấm của CHÍNH bài vừa nộp (đáp án + giải thích) sau khi đã ghi thành công.
+ *    Ghi MỘT dòng vào TONG_HOP (không tạo sheet riêng cho từng bài), gồm mã câu sai, bài dịch chờ chấm
+ *    và danh sách câu đã bốc. Trả về kết quả chấm của CHÍNH bài vừa nộp sau khi đã ghi thành công.
  *  - action "submit": trang làm bài cũ (topic.html#grammar-XX), giữ nguyên như trước.
  *
  * Cấu hình (Project Settings → Script Properties):
@@ -49,20 +50,14 @@ var SUMMARY_HEADERS = [
   'Tổng số câu đã trả lời', 'Điểm trắc nghiệm', 'Điểm phần tự điền', 'Trạng thái chấm phần dịch',
   'Tên sheet chi tiết', 'Trạng thái ghi nhận bài nộp', TECH_ID_HEADER,
   // Thêm cho bài tập theo buổi (tự thêm vào sheet TONG_HOP cũ nếu chưa có)
-  'Dạng đề', 'Mã đề', 'Điểm tạm tính (câu chấm tự động)', 'Số câu chờ giáo viên chấm', 'Số câu chưa trả lời'
+  'Dạng đề', 'Mã đề', 'Điểm tạm tính (câu chấm tự động)', 'Số câu chờ giáo viên chấm', 'Số câu chưa trả lời',
+  'Mã câu sai', 'Bài dịch / câu chờ giáo viên chấm', 'Danh sách câu đã bốc'
 ];
 var ANSWER_HEADERS = ['Mã chuyên đề', 'Mã câu', 'Đáp án', 'Ghi chú', 'Loại câu', 'Cách chấm', 'Giải thích', 'Đáp án (nội dung)', 'Nội dung câu hỏi'];
 var DETAIL_HEADERS = ['Phần', 'Mã câu', 'Nội dung câu hỏi', 'Câu trả lời của học sinh', 'Đáp án đúng', 'Kết quả chấm tự động', 'Ghi chú chấm bài'];
-var LESSON_DETAIL_HEADERS = ['STT', 'Phần', 'Mã câu', 'Nội dung câu hỏi', 'Câu trả lời của học sinh',
-  'Đáp án đúng / được chấp nhận', 'Kết quả chấm tự động', 'Điểm', 'Giải thích', 'Ghi chú chấm bài'];
 var PART_NAMES = { A: 'A – Trắc nghiệm', B: 'B – Tự điền', C: 'C – Dịch Việt-Anh' };
 var LESSON_PART_NAMES = { multiple_choice: 'Trắc nghiệm', fill_blank: 'Tự điền', translation: 'Dịch Việt–Anh' };
 var LESSON_TYPES = ['multiple_choice', 'fill_blank', 'translation'];
-var STATUS_TEXT = {
-  correct: 'Đúng', incorrect: 'Sai', blank: 'Bỏ trống (tính sai)',
-  pending: 'Chờ giáo viên chấm', skipped: 'Bỏ trống (chờ giáo viên)'
-};
-
 // ------------------------- ENDPOINTS -------------------------
 
 /** Kiểm tra Web App đang chạy. Không trả bất kỳ dữ liệu nào. */
@@ -172,7 +167,6 @@ function handleLessonSubmit_(payload) {
     return fail_('BUSY', 'Hệ thống đang bận, em vui lòng bấm "Nộp lại" sau vài giây.');
   }
 
-  var detailSheet = null;
   try {
     var summary = ensureSheet_(ss, CONFIG.SUMMARY_SHEET, SUMMARY_HEADERS);
     var existing = findSubmission_(summary, input.submissionId);
@@ -187,9 +181,6 @@ function handleLessonSubmit_(payload) {
     var fmt = CONFIG.EXAM_FORMATS[input.format];
     var s = graded.scores;
 
-    detailSheet = ss.insertSheet(uniqueSheetName_(ss, buildLessonSheetName_(now, input, code)));
-    writeLessonDetail_(detailSheet, now, code, input, graded);
-
     var row = {};
     row['Mã bài nộp'] = code;
     row['Thời gian nộp'] = now;
@@ -201,7 +192,6 @@ function handleLessonSubmit_(payload) {
     row['Điểm trắc nghiệm'] = scoreText_(s.multiple_choice);
     row['Điểm phần tự điền'] = scoreText_(s.fill_blank) + (s.fill_blank.pending ? ' (+' + s.fill_blank.pending + ' câu chờ GV)' : '');
     row['Trạng thái chấm phần dịch'] = s.translation.count ? 'Chờ chấm (' + s.translation.pending + '/' + s.translation.count + ' câu có trả lời)' : 'Không có';
-    row['Tên sheet chi tiết'] = detailSheet.getName();
     row['Trạng thái ghi nhận bài nộp'] = 'Đã ghi nhận';
     row[TECH_ID_HEADER] = input.submissionId;
     row['Dạng đề'] = fmt.label;
@@ -209,6 +199,12 @@ function handleLessonSubmit_(payload) {
     row['Điểm tạm tính (câu chấm tự động)'] = s.provisional.total ? s.provisional.correct + '/' + s.provisional.total : 'Chưa có';
     row['Số câu chờ giáo viên chấm'] = s.pending;
     row['Số câu chưa trả lời'] = s.unanswered;
+    // Không tạo sheet riêng cho từng bài: mọi thông tin cần thiết nằm trên một dòng TONG_HOP.
+    row['Mã câu sai'] = graded.items.filter(function (g) { return g.status === 'incorrect' || g.status === 'blank'; })
+      .map(function (g) { return g.id; }).join(', ');
+    row['Bài dịch / câu chờ giáo viên chấm'] = safe_(graded.items.filter(function (g) { return g.status === 'pending'; })
+      .map(function (g) { return g.id + ': ' + g.answer; }).join('\n').slice(0, 45000));
+    row['Danh sách câu đã bốc'] = input.items.map(function (it) { return it.id; }).join(', ');
     appendByHeaders_(summary, row);
     SpreadsheetApp.flush();
 
@@ -216,7 +212,6 @@ function handleLessonSubmit_(payload) {
       result: publicResult_(graded) });
   } catch (err) {
     console.error('Lỗi ghi bài nộp theo buổi: ' + (err && err.stack || err));
-    try { if (detailSheet) detailSheet.getParent().deleteSheet(detailSheet); } catch (e2) {}
     return fail_('WRITE_FAILED', 'Hệ thống chưa ghi được bài nộp. Em vui lòng bấm "Nộp lại" hoặc báo giáo viên.');
   } finally {
     lock.releaseLock();
@@ -416,61 +411,6 @@ function scoreText_(st) {
   if (!st.count) return 'Không có';
   if (!st.graded) return 'Chưa có đáp án';
   return st.correct + '/' + st.graded;
-}
-
-function buildLessonSheetName_(date, input, code) {
-  var day = Utilities.formatDate(date, Session.getScriptTimeZone() || 'Asia/Ho_Chi_Minh', 'yyyyMMdd');
-  var cls = slug_(input.className).replace(/_(\d+)$/, '$1');
-  var name = slug_(input.name).slice(0, 36);
-  var fmt = { de30: 'D30', de50: 'D50', full: 'FULL' }[input.format] || '';
-  return [day, cls, name, slug_(input.lessonId), fmt, 'ID' + code].filter(String).join('_').slice(0, 95);
-}
-
-function writeLessonDetail_(sheet, now, code, input, graded) {
-  var s = graded.scores;
-  var info = [
-    ['THÔNG TIN BÀI NỘP', ''],
-    ['Mã bài nộp', code],
-    ['Mã đề (lượt làm)', safe_(input.attemptCode)],
-    ['Thời gian nộp', now],
-    ['Họ và tên', safe_(input.name)],
-    ['Lớp', safe_(input.className)],
-    ['Khóa học', safe_(input.courseId)],
-    ['Mã buổi', input.lessonId],
-    ['Tên buổi', safe_(input.lessonTitle)],
-    ['Dạng đề', CONFIG.EXAM_FORMATS[input.format].label],
-    ['Số câu đã trả lời', s.answered + '/' + s.total],
-    ['Điểm trắc nghiệm', scoreText_(s.multiple_choice)],
-    ['Điểm tự điền (chấm tự động)', scoreText_(s.fill_blank)],
-    ['Câu tự điền chờ giáo viên', s.fill_blank.pending],
-    ['Câu dịch chờ giáo viên', s.translation.pending],
-    ['Điểm tạm tính', s.provisional.total ? s.provisional.correct + '/' + s.provisional.total + ' (' + s.provisional.percent + '%) – chưa gồm câu chờ chấm' : 'Chưa có'],
-    ['Danh sách câu đã bốc (theo thứ tự hiển thị)', input.items.map(function (it) { return it.id; }).join(', ')]
-  ];
-  sheet.getRange(1, 1, info.length, 2).setValues(info);
-  sheet.getRange(1, 1).setFontWeight('bold').setFontColor('#d32f2f');
-  sheet.getRange(2, 1, info.length - 1, 1).setFontWeight('bold');
-
-  var start = info.length + 2;
-  sheet.getRange(start, 1, 1, LESSON_DETAIL_HEADERS.length).setValues([LESSON_DETAIL_HEADERS])
-    .setFontWeight('bold').setBackground('#d32f2f').setFontColor('#ffffff');
-  var rows = graded.items.map(function (g, i) {
-    var key = g.type === 'multiple_choice'
-      ? (g.correctOption ? g.correctOption + (g.correctText ? '. ' + g.correctText : '') : '')
-      : (g.accepted.length ? g.accepted.join(' | ') : (g.samples.length ? 'Tham khảo: ' + g.samples.join(' | ') : ''));
-    var point = g.status === 'correct' ? 1 : (g.status === 'incorrect' || g.status === 'blank') ? 0 : '';
-    var notes = [];
-    if (g.reviewNote) notes.push(g.reviewNote);
-    if (input.flagged.indexOf(g.id) !== -1) notes.push('HS đánh dấu "Chưa chắc"');
-    return [i + 1, LESSON_PART_NAMES[g.type], g.id, g.prompt, g.answer, key, STATUS_TEXT[g.status] || g.status, point, g.explanation, notes.join(' · ')];
-  });
-  if (rows.length) {
-    var safeRows = rows.map(function (r) { return r.map(function (v) { return typeof v === 'number' ? v : safe_(v); }); });
-    sheet.getRange(start + 1, 1, safeRows.length, LESSON_DETAIL_HEADERS.length).setValues(safeRows).setWrap(true).setVerticalAlignment('top');
-  }
-  var widths = [50, 110, 130, 380, 280, 220, 150, 60, 320, 220];
-  widths.forEach(function (w, i) { sheet.setColumnWidth(i + 1, w); });
-  sheet.setFrozenRows(start);
 }
 
 // ------------------------- KIỂM TRA DỮ LIỆU (trang cũ) -------------------------

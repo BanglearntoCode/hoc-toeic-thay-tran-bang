@@ -11,7 +11,7 @@ Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) 
   - Tiến độ "Đã trả lời x/N câu", bảng số câu, đánh dấu "Chưa chắc", tự lưu tạm (tải lại trang vẫn giữ đúng đề đã bốc).
   - Xác nhận trước khi nộp, báo số câu bỏ trống. Chỉ báo thành công khi Apps Script đã ghi; lỗi mạng → "Nộp lại" không bị trùng.
   - **Trang kết quả**: học sinh, lớp, buổi, dạng đề, thời gian nộp, điểm tạm tính, số câu chờ chấm; từng câu có trạng thái Đúng/Sai/Chờ giáo viên chấm, đáp án đúng/được chấp nhận hoặc đáp án tham khảo, và giải thích.
-- **Backend** (`apps-script/Code.gs`): kiểm tra đề nộp lên, chấm theo sheet `DAP_AN`, ghi sheet `TONG_HOP` + một sheet chi tiết cho mỗi bài nộp, trả kết quả của chính bài vừa nộp.
+- **Backend** (`apps-script/Code.gs`): kiểm tra đề nộp lên, chấm theo sheet `DAP_AN`, ghi mỗi bài nộp thành một dòng trong sheet `TONG_HOP` (có mã câu sai, bài dịch chờ chấm), trả kết quả của chính bài vừa nộp.
 - **Công cụ đồng bộ học liệu** (`tools/dong_bo_hoc_lieu.py`): kiểm tra JSON, chép đề công khai vào `data/`, xuất CSV đáp án ra ngoài repo để nhập vào `DAP_AN`.
 
 > Repo và website là **công khai**: đáp án **không** có trong website/repo. Đáp án nằm trong sheet `DAP_AN` (chỉ giáo viên xem được).
