@@ -27,7 +27,7 @@ Trình duyệt học sinh ──POST bài làm (mã câu + câu trả lời)─�
 2. Google hỏi quyền: chọn tài khoản của bạn → *Advanced* → *Go to … (unsafe)* → **Allow**. (Đây là script của chính bạn.)
 3. Bảng tính sẽ có 2 sheet: `TONG_HOP` (tổng hợp bài nộp) và `DAP_AN` (đáp án, đang trống).
 4. Nhập file CSV đáp án vào sheet `DAP_AN` theo [HUONG-DAN-GIAO-VIEN.md – mục 2](HUONG-DAN-GIAO-VIEN.md#2-nhập-đáp-án-vào-sheet-dap_an). Chạy hàm `kiemTraDapAn` để xem số câu theo từng buổi (B03–B25 mỗi buổi 120 câu).
-5. (Tùy chọn) Chạy hàm `testSubmitLesson` để thử ghi một bài nộp giả của Buổi 3. Kiểm tra `TONG_HOP` có thêm 1 dòng và có 1 sheet chi tiết mới. Xóa dòng/sheet thử sau đó.
+5. (Tùy chọn) Chạy hàm `testSubmitLesson` để thử ghi một bài nộp giả của Buổi 3. Kiểm tra `TONG_HOP` có thêm 1 dòng. Xóa dòng thử sau đó.
 
 > Đã từng chạy bản cũ? Sheet `TONG_HOP` cũ được giữ nguyên, Apps Script tự thêm các cột mới vào cuối (Dạng đề, Mã đề, Điểm tạm tính, Số câu chờ giáo viên chấm, Số câu chưa trả lời) ở lần nộp đầu tiên.
 
@@ -56,13 +56,10 @@ Sau khi sửa `Code.gs`, phải **Deploy → Manage deployments → ✏ Edit →
 ## Cấu trúc dữ liệu được ghi
 
 ### Sheet `TONG_HOP`
-Mỗi dòng = một lần nộp (bài mới luôn thêm dòng mới, không ghi đè): Mã bài nộp · Thời gian nộp · Họ và tên · Lớp · Mã chuyên đề (mã buổi, ví dụ `B03`) · Tên chuyên đề (tên buổi) · Tổng số câu đã trả lời · Điểm trắc nghiệm · Điểm phần tự điền · Trạng thái chấm phần dịch · Tên sheet chi tiết · Trạng thái ghi nhận · Mã kỹ thuật (chống nộp trùng, đừng sửa) · Dạng đề · Mã đề · Điểm tạm tính (câu chấm tự động) · Số câu chờ giáo viên chấm · Số câu chưa trả lời.
+Mỗi bài nộp = **một dòng** (bài mới luôn thêm dòng mới, không ghi đè; không tạo sheet riêng cho từng bài): Mã bài nộp · Thời gian nộp · Họ và tên · Lớp · Mã chuyên đề (mã buổi, ví dụ `B03`) · Tên chuyên đề (tên buổi) · Tổng số câu đã trả lời · Điểm trắc nghiệm · Điểm phần tự điền · Trạng thái chấm phần dịch · Tên sheet chi tiết (để trống, chỉ dùng cho trang cũ) · Trạng thái ghi nhận · Mã kỹ thuật (chống nộp trùng, đừng sửa) · Dạng đề · Mã đề · Điểm tạm tính (câu chấm tự động) · Số câu chờ giáo viên chấm · Số câu chưa trả lời · **Mã câu sai** (gồm câu bỏ trống bị tính sai) · **Bài dịch / câu chờ giáo viên chấm** (mỗi dòng `mã câu: câu trả lời`) · **Danh sách câu đã bốc** (theo thứ tự học sinh thấy).
 
 - Điểm dạng `số câu đúng / số câu chấm tự động`. Câu chờ giáo viên chấm không tính vào điểm tạm tính.
-- Phần dịch luôn "Chờ chấm". Giáo viên chấm trong sheet chi tiết rồi tự cập nhật cột này.
-
-### Sheet chi tiết (mỗi bài nộp một sheet)
-Tên dạng `20261210_TOEIC_GEN1_NGUYEN_VAN_A_B03_D30_ID1A2B3C4D` (ngày · lớp · họ tên · buổi · dạng đề `D30`/`D50`/`FULL` · mã bài nộp). Phần đầu ghi thông tin bài nộp, **mã đề** và **danh sách câu đã bốc theo đúng thứ tự học sinh thấy**. Bảng bên dưới: STT · Phần · Mã câu · Nội dung câu hỏi · Câu trả lời của học sinh · Đáp án đúng / được chấp nhận · Kết quả chấm tự động (Đúng / Sai / Bỏ trống / Chờ giáo viên chấm) · Điểm (1/0, để trống với câu chờ chấm) · Giải thích · Ghi chú chấm bài.
+- Xem nội dung câu hỏi và đáp án của một mã câu: tìm mã đó trong sheet `DAP_AN`.
 
 ## Cơ chế an toàn đã có
 - Kiểm tra dữ liệu ở cả website và Apps Script (tên, lớp trong danh sách, mã chuyên đề, mã câu, độ dài câu trả lời).

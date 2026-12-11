@@ -6,7 +6,7 @@
 | Học liệu gốc (đề + đáp án + Word/Markdown) | Thư mục khóa học trên máy/Drive của giáo viên, **ngoài repo** | Chỉ giáo viên |
 | Đề bài cho học sinh (`danh_sach_buoi.json`, `de_bai.json`) | `data/KHOA_NGU_PHAP_25_BUOI/` trong website (do công cụ đồng bộ tạo) | Công khai |
 | Đáp án, cách chấm, giải thích | Sheet `DAP_AN` trong Google Spreadsheet | Chỉ giáo viên |
-| Bài nộp và kết quả chấm | Sheet `TONG_HOP` + một sheet chi tiết cho mỗi bài | Chỉ giáo viên |
+| Bài nộp và kết quả chấm | Sheet `TONG_HOP` (mỗi bài một dòng) | Chỉ giáo viên |
 
 Repo GitHub và website là **công khai**: không đưa `dap_an.json`, `Dap_an.md`, file Word hay file CSV đáp án vào repo. File `.gitignore` đã chặn sẵn các tên này.
 
@@ -61,9 +61,9 @@ Có thể sửa trực tiếp trong sheet (ví dụ thêm một đáp án đư�
 - **Điểm tạm tính** = số câu đúng / số câu đã chấm tự động. Câu chờ giáo viên không tính vào điểm tạm thời và không bị tính 0.
 
 ## 4. Chấm phần dịch và câu chờ giáo viên
-Mở sheet chi tiết của bài nộp (tên ở cột "Tên sheet chi tiết" trong `TONG_HOP`). Các câu có "Kết quả chấm tự động" là **Chờ giáo viên chấm** chưa được tính vào điểm tạm tính. Xem "Câu trả lời của học sinh" và "Đáp án đúng / được chấp nhận" (với câu dịch là đáp án tham khảo), ghi điểm vào cột "Điểm", nhận xét vào "Ghi chú chấm bài", rồi sửa cột "Trạng thái chấm phần dịch" trong `TONG_HOP` (ví dụ `Đã chấm – 8/10`).
+Mỗi bài nộp là một dòng trong `TONG_HOP`. Cột "Bài dịch / câu chờ giáo viên chấm" ghi từng câu `mã câu: câu trả lời của học sinh`; đáp án tham khảo của mã câu đó nằm trong sheet `DAP_AN`. Các câu này chưa được tính vào điểm tạm tính. Chấm xong, sửa cột "Trạng thái chấm phần dịch" (ví dụ `Đã chấm – 8/10`).
 
-Câu tự điền chấm "Sai" nhưng có ghi chú "giáo viên có thể xem lại" là câu có thể có cách viết khác cũng đúng: nếu thấy hợp lý, sửa "Điểm" thành 1.
+Cột "Mã câu sai" liệt kê các câu trắc nghiệm/tự điền bị chấm sai hoặc bỏ trống. Câu tự điền có thể có cách viết khác cũng đúng: nếu thấy hợp lý, thầy tự điều chỉnh điểm.
 
 ## 5. Đổi danh sách lớp
 Sửa ở **cả hai** nơi cho khớp nhau:
