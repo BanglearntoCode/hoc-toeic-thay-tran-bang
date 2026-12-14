@@ -97,7 +97,7 @@
     catch (e) { return renderMessage("Không tải được khóa học", e.message); }
     entry = course.list.find((l) => l.lesson_id === lessonId) || null;
     if (!entry) return renderMessage("Không tìm thấy buổi học", "Đường dẫn không đúng hoặc buổi học không tồn tại.");
-    document.title = lessonName() + " – HỌC TOEIC CÙNG THẦY TRẦN BẰNG";
+    document.title = lessonName() + " – Học TIẾNG ANH cùng thầy Trần Bằng";
 
     const saved = readResult();
     if (saved) return renderResult(saved);

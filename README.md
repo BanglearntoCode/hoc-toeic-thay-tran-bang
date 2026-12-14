@@ -1,4 +1,4 @@
-# HỌC TOEIC CÙNG THẦY TRẦN BẰNG – Website bài tập tiếng Anh
+# Học TIẾNG ANH cùng thầy Trần Bằng – Website bài tập tiếng Anh
 
 Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) để học sinh làm bài tập và nộp bài. Hiện có hai khóa độc lập dùng chung một hệ thống làm bài:
 
@@ -75,4 +75,4 @@ Chưa có URL thì website vẫn chạy và học sinh làm bài được, nhưn
 - **Thêm khóa thứ ba**: xem [docs/HUONG-DAN-GIAO-VIEN.md – mục 8](docs/HUONG-DAN-GIAO-VIEN.md#8-bổ-sung-khóa-học-thứ-ba-trong-tương-lai).
 
 ## Khi sửa file JS/CSS: đổi số phiên bản
-Các trang HTML gắn số phiên bản vào file JS/CSS (ví dụ `assets/js/lesson.js?v=20261214b`) để trình duyệt của học sinh tải bản mới ngay, không dùng bản cũ trong bộ nhớ đệm (GitHub Pages cho phép giữ bản cũ tới 10 phút). Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`, hãy đổi số `?v=...` trong **cả bốn** file `index.html`, `grammar.html`, `tenses.html`, `bai-tap.html` thành cùng một giá trị mới (ví dụ ngày sửa).
+Các trang HTML gắn số phiên bản vào file JS/CSS (ví dụ `assets/js/lesson.js?v=20261214b`) để trình duyệt của học sinh tải bản mới ngay, không dùng bản cũ trong bộ nhớ đệm (GitHub Pages cho phép giữ bản cũ tới 10 phút). Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`, hãy đổi số `?v=...` trong **tất cả** các file `index.html`, `grammar.html`, `tenses.html`, `bai-tap.html`, `topic.html` thành cùng một giá trị mới (ví dụ ngày sửa). Trang chủ còn có `assets/css/home.css` và `assets/js/home.js`; mọi trang dùng chung `assets/js/header.js` (menu điện thoại).

@@ -47,7 +47,9 @@ window.SITE_CONFIG = {
   //               (chỉ có danh_sach_buoi.json, de_bai.json và kiem_tra_du_lieu.json – không có đáp án).
   //   PAGE        Trang danh sách buổi của khóa.
   //   CODE_PREFIX Tiền tố mã đề (để trống = giữ mã đề cũ, ví dụ B01-D30-XXXXXX).
-  //   HOME        Thẻ khóa học ở trang chủ (mô tả, biểu tượng, các điểm nổi bật).
+  //   HOME        Thẻ khóa học ở trang chủ: TITLE (tên trên thẻ), DESCRIPTION, FEATURES (2–3 điểm nổi bật),
+  //               IMAGE (hình minh họa trong assets/images/), THEME ("red" | "blue" – màu nền minh họa).
+  //               Trạng thái "Đang mở"/"Đang cập nhật" trên thẻ đọc từ danh_sach_buoi.json, không khai báo ở đây.
   //   LESSON_DISPLAY  (tùy chọn) Thông tin hiển thị bổ sung theo mã buổi, dùng khi danh_sach_buoi.json
   //               chưa có: title_en (tên tiếng Anh), label (nhãn nhỏ), kind ("test" = buổi kiểm tra).
   // Thêm khóa mới: thêm một mục ở đây + thư mục data/<ID>/ + một trang danh sách (sao chép tenses.html)
@@ -57,27 +59,31 @@ window.SITE_CONFIG = {
     grammar: {
       ID: "KHOA_NGU_PHAP_25_BUOI",
       TITLE: "Khóa 25 chuyên đề ngữ pháp",
-      NAV_LABEL: "25 chuyên đề",
+      NAV_LABEL: "25 chuyên đề ngữ pháp",
       DATA_ROOT: "data/KHOA_NGU_PHAP_25_BUOI",
       PAGE: "grammar.html",
       CODE_PREFIX: "",
       HOME: {
-        ICON: "📘",
-        DESCRIPTION: "Mỗi chuyên đề gồm trắc nghiệm, tự điền đáp án và dịch Việt – Anh. Các chuyên đề sẽ được mở dần.",
-        FEATURES: ["25 buổi học", "Trắc nghiệm", "Tự điền", "Dịch Việt – Anh"]
+        TITLE: "25 chuyên đề ngữ pháp",
+        DESCRIPTION: "Hệ thống kiến thức ngữ pháp từ cơ bản đến nâng cao thông qua các bài tập trắc nghiệm, tự điền và dịch câu.",
+        FEATURES: ["25 buổi học", "3.000 câu hỏi", "3 dạng bài tập"],
+        IMAGE: "assets/images/course-grammar.svg",
+        THEME: "red"
       }
     },
     tenses: {
       ID: "KHOA_LUYEN_12_THI",
       TITLE: "Luyện tập 12 thì trong tiếng Anh",
-      NAV_LABEL: "12 thì",
+      NAV_LABEL: "Luyện tập 12 thì",
       DATA_ROOT: "data/KHOA_LUYEN_12_THI",
       PAGE: "tenses.html",
       CODE_PREFIX: "T12",
       HOME: {
-        ICON: "🕒",
-        DESCRIPTION: "Nắm vững cấu trúc, cách sử dụng và dấu hiệu nhận biết của 12 thì trong tiếng Anh thông qua hệ thống bài tập từ cơ bản đến nâng cao.",
-        FEATURES: ["12 buổi học", "Trắc nghiệm", "Tự điền", "Dịch câu", "Kiểm tra tổng hợp"]
+        TITLE: "Luyện tập 12 thì trong tiếng Anh",
+        DESCRIPTION: "Nắm vững cấu trúc, cách sử dụng và dấu hiệu nhận biết các thì thông qua bài tập thực hành và kiểm tra tổng hợp.",
+        FEATURES: ["12 buổi học", "12 thì tiếng Anh", "Kiểm tra tổng hợp"],
+        IMAGE: "assets/images/course-tenses.svg",
+        THEME: "blue"
       },
       LESSON_DISPLAY: {
         B01: { title_en: "Present Continuous" },
