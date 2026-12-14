@@ -15,9 +15,10 @@
         <span class="logo-mark">TB</span>
         <span class="logo-text">HỌC TOEIC<br /><span>CÙNG THẦY TRẦN BẰNG</span></span>
       </a>
-      <nav class="nav">
+      <nav class="nav" data-auto-nav data-home-active aria-label="Điều hướng chính">
         <a href="index.html" class="active">Trang chủ</a>
         <a href="grammar.html">25 chuyên đề</a>
+        <a href="tenses.html">12 thì</a>
       </nav>
     </div>
   </header>
@@ -29,6 +30,7 @@
         <p>Học chắc ngữ pháp, luyện bài tập mỗi ngày và nộp bài trực tuyến cho thầy chấm. Làm bài ngay trên điện thoại, không cần tạo tài khoản.</p>
         <div class="btn-row">
           <a class="btn btn-light" href="grammar.html">📘 Vào 25 chuyên đề ngữ pháp</a>
+          <a class="btn btn-light" href="tenses.html">🕒 Luyện tập 12 thì</a>
         </div>
       </div>
       <!-- Thay "TB" bằng ảnh giáo viên: <img src="assets/img/thay-tran-bang.jpg" alt="Thầy Trần Bằng" /> -->
@@ -40,6 +42,7 @@
     <h2 class="section-title">Khóa học</h2>
     <p class="section-sub">Chọn khóa học để bắt đầu.</p>
 
+    <!-- Thẻ khóa học được tạo từ SITE_CONFIG.COURSES (assets/js/config.js), theo đúng thứ tự khai báo. -->
     <div class="grid" id="courses">
       <div class="card course-card">
         <span class="badge badge-open" style="align-self:flex-start">Đang mở</span>
@@ -57,10 +60,33 @@
   <footer class="site-footer">© HỌC TOEIC CÙNG THẦY TRẦN BẰNG</footer>
 
   <script src="data/topics.js"></script>
+  <script src="assets/js/config.js"></script>
   <script src="assets/js/common.js"></script>
   <script>
     (function () {
-      const { el } = window.App;
+      const { el, Courses } = window.App;
+      Courses.renderNav("");
+
+      // Các khóa đang mở: lấy từ cấu hình (thêm khóa mới chỉ cần khai báo trong config.js)
+      const courseBox = document.getElementById("courses");
+      const courses = Courses.list().filter((c) => c.PAGE && c.HOME);
+      if (courses.length) {
+        courseBox.innerHTML = "";
+        courses.forEach((c) => {
+          courseBox.append(el("div", { class: "card course-card" },
+            el("div", { class: "course-card-top" },
+              el("span", { class: "course-icon", "aria-hidden": "true" }, c.HOME.ICON || "📘"),
+              el("span", { class: "badge badge-open" }, "Đang mở")),
+            el("h3", {}, c.TITLE),
+            el("p", { class: "muted" }, c.HOME.DESCRIPTION || ""),
+            (c.HOME.FEATURES || []).length
+              ? el("ul", { class: "course-features" }, c.HOME.FEATURES.map((f) => el("li", {}, f)))
+              : null,
+            el("a", { class: "btn", href: c.PAGE }, "Vào học")
+          ));
+        });
+      }
+
       const box = document.getElementById("otherCourses");
       (window.OTHER_COURSES || []).forEach((c) => {
         box.append(el("div", { class: "card course-card disabled" },

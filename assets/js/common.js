@@ -5,7 +5,8 @@
   const STATUS = {
     open: { label: "Đang mở", cls: "badge-open" },
     coming: { label: "Sắp mở", cls: "badge-coming" },
-    done: { label: "Đã hoàn thành", cls: "badge-done" }
+    done: { label: "Đã hoàn thành", cls: "badge-done" },
+    updating: { label: "Đang cập nhật", cls: "badge-coming" }
   };
 
   function el(tag, attrs, ...children) {
@@ -91,5 +92,75 @@
     catch (e) { return false; }
   }
 
-  window.App = Object.assign(window.App || {}, { el, statusBadge, findTopic, canStart, loadScript, toast, modal, uid, storageAvailable, STATUS });
+  // ================= QUẢN LÝ NHIỀU KHÓA HỌC =================
+  // Đọc từ SITE_CONFIG.COURSES (assets/js/config.js). Không viết cứng tên khóa, số buổi hay đường dẫn dữ liệu.
+  const Courses = (function () {
+    const CFG = window.SITE_CONFIG || {};
+    const MAP = CFG.COURSES || {};
+    const KEY_RE = /^[a-z0-9_-]{1,40}$/i;
+
+    /** Cấu hình một khóa theo mã (grammar, tenses...). Chỉ nhận khóa đã khai báo. */
+    function get(key) {
+      key = String(key || "");
+      if (!KEY_RE.test(key) || !Object.prototype.hasOwnProperty.call(MAP, key)) return null;
+      return Object.assign({ KEY: key }, MAP[key]);
+    }
+    /** Tìm khóa theo mã khóa phía máy chủ (KHOA_...). */
+    function byId(id) {
+      return Object.keys(MAP).map(get).find((c) => c && c.ID === id) || null;
+    }
+    /** Danh sách khóa theo đúng thứ tự khai báo. */
+    function list() { return Object.keys(MAP).map(get).filter(Boolean); }
+    function defaultKey() { return get(CFG.DEFAULT_COURSE) ? CFG.DEFAULT_COURSE : (Object.keys(MAP)[0] || ""); }
+
+    /**
+     * Xác định khóa học hiện tại:
+     *  1. ?course=<mã> trên URL (bai-tap.html?course=tenses#B01)
+     *  2. <body data-course="..."> của trang danh sách buổi (grammar.html, tenses.html)
+     *  3. Khóa mặc định (đường dẫn cũ bai-tap.html#B01, bai-tap.html?buoi=B01)
+     * Mã khóa có trên URL nhưng không hợp lệ → { ok:false }, KHÔNG tự chuyển sang khóa khác.
+     */
+    function resolve() {
+      const params = new URLSearchParams(location.search);
+      if (params.has("course")) {
+        const requested = (params.get("course") || "").trim();
+        const c = get(requested);
+        return c ? { ok: true, key: c.KEY, course: c, source: "url" } : { ok: false, requested };
+      }
+      const pageKey = document.body && document.body.getAttribute("data-course");
+      if (pageKey) {
+        const c = get(pageKey);
+        return c ? { ok: true, key: c.KEY, course: c, source: "page" } : { ok: false, requested: pageKey };
+      }
+      const c = get(defaultKey());
+      return c ? { ok: true, key: c.KEY, course: c, source: "default" } : { ok: false, requested: "" };
+    }
+
+    /** Đường dẫn làm bài của một buổi: bai-tap.html?course=tenses#B01 */
+    function lessonUrl(courseKey, lessonId) {
+      return "bai-tap.html?course=" + encodeURIComponent(courseKey) + "#" + encodeURIComponent(lessonId);
+    }
+    /** Đường dẫn về trang danh sách buổi của khóa. */
+    function listUrl(courseKey) {
+      const c = get(courseKey);
+      return (c && c.PAGE) || "index.html";
+    }
+
+    /** Dựng lại thanh điều hướng từ cấu hình: Trang chủ + một mục cho mỗi khóa. */
+    function renderNav(activeKey) {
+      document.querySelectorAll("nav.nav[data-auto-nav]").forEach((nav) => {
+        const home = nav.getAttribute("data-home-active") != null;
+        nav.innerHTML = "";
+        nav.append(el("a", { href: "index.html", class: home ? "active" : null }, "Trang chủ"));
+        list().forEach((c) => {
+          if (!c.PAGE) return;
+          nav.append(el("a", { href: c.PAGE, class: c.KEY === activeKey ? "active" : null, "data-course": c.KEY }, c.NAV_LABEL || c.TITLE));
+        });
+      });
+    }
+
+    return { get, byId, list, defaultKey, resolve, lessonUrl, listUrl, renderNav };
+  })();
+
+  window.App = Object.assign(window.App || {}, { el, statusBadge, findTopic, canStart, loadScript, toast, modal, uid, storageAvailable, STATUS, Courses });
 })();

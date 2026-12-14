@@ -112,6 +112,7 @@ h1, h2, h3 { line-height: 1.3; margin-top: 0; }
 
 /* ---------- Grids ---------- */
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grid > .card + .card { margin-top: 0; } /* thẻ trong lưới thẳng hàng, khoảng cách do gap */
 .course-card { display: flex; flex-direction: column; gap: 8px; }
 .course-card h3 { margin: 4px 0 0; }
 .course-card .btn { margin-top: auto; align-self: flex-start; }
@@ -282,6 +283,32 @@ textarea.input { min-height: 84px; resize: vertical; }
   .q-head { flex-wrap: wrap; }
 }
 
+/* ---------- Nhiều khóa học: thẻ khóa ở trang chủ ---------- */
+.course-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.course-icon {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--red-soft);
+  display: grid; place-items: center; font-size: 1.5rem; flex-shrink: 0;
+}
+.course-card p { margin: 0; }
+.course-features { list-style: none; padding: 0; margin: 2px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.course-features li {
+  font-size: .82rem; font-weight: 600; color: var(--red-dark); background: var(--red-soft);
+  padding: 2px 10px; border-radius: 999px;
+}
+
+/* ---------- Thẻ buổi học (dùng chung mọi khóa) ---------- */
+.lesson-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.lesson-head .topic-code { white-space: nowrap; }
+.lesson-badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.badge-label { background: #f0f2f5; color: #475467; }
+.badge-test { background: var(--red-soft); color: var(--red-dark); }
+.topic-card h3, .topic-card .title-en { overflow-wrap: anywhere; }
+.title-en { margin: -2px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.45; font-style: italic; }
+.lesson-foot { margin-top: auto; padding-top: 6px; }
+.lesson-foot .btn { min-height: 40px; }
+.topic-card.is-test { border-color: #f1b5b5; background: linear-gradient(180deg, #fff 0%, #fff7f7 100%); }
+a.topic-card:hover .lesson-foot .btn { background: var(--red-dark); }
+
 /* ---------- Footer ---------- */
 .site-footer { text-align: center; color: var(--muted); padding: 28px 16px; font-size: .9rem; }
 
@@ -300,4 +327,13 @@ textarea.input { min-height: 84px; resize: vertical; }
   .tab small { font-size: .75rem; }
   .quiz-top { top: 0; }
   .card { padding: 16px; }
+}
+
+/* Màn hình hẹp: thanh điều hướng xuống dòng dưới logo để không tràn/chồng chữ */
+@media (max-width: 560px) {
+  .site-header .inner { flex-wrap: wrap; row-gap: 4px; }
+  .nav { width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: 1 1 auto; text-align: center; font-size: 14px; padding: 6px 8px; }
+  .hero .btn-row .btn { width: 100%; }
 }
