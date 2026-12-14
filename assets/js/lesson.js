@@ -1,5 +1,8 @@
 /*
- * BÀI TẬP THEO BUỔI – bai-tap.html#<lesson_id>
+ * BÀI TẬP THEO BUỔI – dùng chung cho mọi khóa học
+ *   bai-tap.html?course=<mã khóa>#<lesson_id>   (ví dụ bai-tap.html?course=tenses#B01)
+ *   bai-tap.html#B01, bai-tap.html?buoi=B01      (đường dẫn cũ → khóa mặc định 25 chuyên đề)
+ * Khóa học, đường dẫn dữ liệu, trang quay lại, khóa lưu tạm đều lấy từ cấu hình của khóa (config.js).
  * Luồng: chọn buổi → chọn dạng đề → nhập họ tên/lớp → bốc đề ngẫu nhiên → làm bài → nộp → kết quả chi tiết.
  * Trình duyệt chỉ có dữ liệu đề (de_bai.json). Đáp án và chấm điểm nằm ở Apps Script (sheet DAP_AN);
  * kết quả từng câu chỉ được trả về sau khi bài đã được ghi vào Google Spreadsheet.
@@ -7,9 +10,12 @@
 (function () {
   "use strict";
 
-  const { el, toast, modal, uid, storageAvailable, Course } = window.App;
+  const { el, toast, modal, uid, storageAvailable, Course, Courses } = window.App;
   const CFG = window.SITE_CONFIG || {};
-  const COURSE = CFG.COURSE || {};
+  const RESOLVED = Courses.resolve();          // khóa học hiện tại (?course=... hoặc mặc định)
+  const COURSE = RESOLVED.ok ? RESOLVED.course : {};
+  const LIST_PAGE = RESOLVED.ok ? Courses.listUrl(RESOLVED.key) : "index.html";
+  Courses.renderNav(RESOLVED.ok ? RESOLVED.key : "");
   const TYPES = Course.TYPES;
   const INFO = Course.TYPE_INFO;
   const MAXLEN = { multiple_choice: 1, fill_blank: CFG.MAX_FILL_LENGTH || 200, translation: CFG.MAX_TRANSLATION_LENGTH || 1000 };
@@ -17,6 +23,8 @@
   const root = document.getElementById("root");
 
   const lessonId = decodeURIComponent((location.hash.slice(1) || new URLSearchParams(location.search).get("buoi") || "").trim());
+  // Khóa lưu tạm gồm mã khóa học + mã buổi: B01 của hai khóa khác nhau không bao giờ dùng chung.
+  // Khóa 25 chuyên đề giữ nguyên dạng cũ (tb-lesson-draft-v1-KHOA_NGU_PHAP_25_BUOI-B01).
   const DRAFT_KEY = "tb-lesson-draft-v1-" + (COURSE.ID || "") + "-" + lessonId;
   const RESULT_KEY = "tb-lesson-result-v1-" + (COURSE.ID || "") + "-" + lessonId;
 
@@ -24,7 +32,7 @@
   let lesson = null;  // ngân hàng câu hỏi đã kiểm tra
   let draft = null;   // lượt làm hiện tại
 
-  const backLink = () => el("a", { class: "btn btn-outline", href: "grammar.html" }, "← Về danh sách buổi học");
+  const backLink = () => el("a", { class: "btn btn-outline", href: LIST_PAGE }, "← Về danh sách buổi học");
   const fmtById = (id) => (CFG.EXAM_FORMATS || []).find((f) => f.id === id) || null;
   const lessonName = () => "Buổi " + String(entry.number).padStart(2, "0") + " – " + entry.title;
 
@@ -34,6 +42,7 @@
     try {
       const d = JSON.parse(localStorage.getItem(DRAFT_KEY));
       if (!d || d.lessonId !== lessonId || !d.student || !d.drawn || !fmtById(d.format)) return null;
+      if (d.courseId && d.courseId !== COURSE.ID) return null; // không bao giờ dùng bài của khóa khác
       // Đề đã bốc phải còn nguyên trong ngân hàng hiện tại, nếu không thì bỏ (tránh nộp đề lệch)
       const ok = TYPES.every((t) => Array.isArray(d.drawn[t]) && d.drawn[t].every((id) => lesson.byId[id] && lesson.byId[id].type === t));
       if (!ok) { localStorage.removeItem(DRAFT_KEY); return null; }
@@ -58,7 +67,10 @@
 
   // Kết quả chỉ giữ trong tab hiện tại (sessionStorage) để tải lại trang vẫn xem được, đóng tab là mất.
   function readResult() {
-    try { const r = JSON.parse(sessionStorage.getItem(RESULT_KEY)); return r && r.lessonId === lessonId ? r : null; }
+    try {
+      const r = JSON.parse(sessionStorage.getItem(RESULT_KEY));
+      return r && r.lessonId === lessonId && (!r.courseId || r.courseId === COURSE.ID) ? r : null;
+    }
     catch (e) { return null; }
   }
   function saveResult(r) { try { sessionStorage.setItem(RESULT_KEY, JSON.stringify(r)); } catch (e) { /* bỏ qua */ } }
@@ -66,9 +78,12 @@
 
   // ================= Khởi động =================
   async function init() {
+    if (!RESOLVED.ok) {
+      return renderMessage("Không tìm thấy khóa học", "Đường dẫn có mã khóa học không đúng. Em quay về trang chủ và chọn lại khóa học nhé.", "index.html", "← Về trang chủ");
+    }
     if (!lessonId) return renderMessage("Chưa chọn buổi học", "Em quay lại danh sách và chọn một buổi nhé.");
     let course;
-    try { course = await Course.loadCourse(); }
+    try { course = await Course.loadCourse(COURSE); }
     catch (e) { return renderMessage("Không tải được khóa học", e.message); }
     entry = course.list.find((l) => l.lesson_id === lessonId) || null;
     if (!entry) return renderMessage("Không tìm thấy buổi học", "Đường dẫn không đúng hoặc buổi học không tồn tại.");
@@ -78,16 +93,17 @@
     if (saved) return renderResult(saved);
 
     if (!entry.available) return renderUnavailable(entry.reasons);
-    const res = await Course.loadLesson(entry);
+    const res = await Course.loadLesson(entry, COURSE);
     if (!res.ok) return renderUnavailable(res.reasons);
     lesson = res.lesson;
     renderIntro();
   }
 
-  function renderMessage(title, msg) {
+  function renderMessage(title, msg, href, linkText) {
     root.innerHTML = "";
     root.append(el("div", { class: "card center" },
-      el("h1", { style: "font-size:1.4rem" }, title), el("p", { class: "muted" }, msg), backLink()));
+      el("h1", { style: "font-size:1.4rem" }, title), el("p", { class: "muted" }, msg),
+      href ? el("a", { class: "btn btn-outline", href }, linkText) : backLink()));
   }
 
   function renderUnavailable(reasons) {
@@ -95,7 +111,7 @@
     root.append(el("div", { class: "card" },
       el("span", { class: "badge badge-coming" }, "Chưa khả dụng"),
       el("h1", { style: "font-size:1.4rem;margin-top:10px" }, lessonName()),
-      el("p", {}, "Buổi này chưa mở để làm bài. Em quay lại sau nhé!"),
+      el("p", {}, entry.status === "ready" ? "Buổi này chưa mở để làm bài. Em quay lại sau nhé!" : "Nội dung buổi học đang được cập nhật. Em quay lại sau nhé!"),
       el("details", { class: "admin-details" },
         el("summary", {}, "Chi tiết cho giáo viên/quản trị viên"),
         el("ul", {}, reasons.map((r) => el("li", {}, r)))),
@@ -104,8 +120,10 @@
 
   function lessonHeader(extra) {
     return el("div", { class: "card" },
-      el("div", { class: "topic-code" }, (COURSE.TITLE || "") + " · Buổi " + String(entry.number).padStart(2, "0")),
+      el("div", { class: "topic-code" }, (COURSE.TITLE || "") + " · Buổi " + String(entry.number).padStart(2, "0"),
+        entry.label ? el("span", { class: "badge badge-label" + (entry.kind === "test" ? " badge-test" : ""), style: "margin-left:8px" }, entry.label) : null),
       el("h1", { style: "margin:4px 0 6px;font-size:1.45rem" }, entry.title),
+      entry.title_en ? el("p", { class: "title-en", style: "margin:-2px 0 8px" }, entry.title_en) : null,
       extra);
   }
 
@@ -159,7 +177,7 @@
           TYPES.map((t) => `${lesson.counts[t]} ${INFO[t].short}`).join(", ") + ".") : null,
         existing ? el("p", { class: "muted", style: "font-size:.9rem" }, "Em cần nộp hoặc bỏ bài đang làm trước khi tạo đề mới.") : null,
         cards),
-      el("div", {}, el("a", { href: "grammar.html" }, "← Về danh sách buổi học"))
+      el("div", {}, el("a", { href: LIST_PAGE }, "← Về danh sách buổi học"))
     );
   }
 
@@ -208,7 +226,9 @@
     const short = { de30: "D30", de50: "D50", full: "FULL" }[format.id] || format.id.toUpperCase();
     draft = {
       version: 1, courseId: COURSE.ID || "", lessonId, format: format.id,
-      attemptId, attemptCode: lessonId + "-" + short + "-" + attemptId.replace(/-/g, "").slice(0, 6).toUpperCase(),
+      attemptId,
+      // Mã đề: [tiền tố khóa-]B01-D30-XXXXXX. Khóa 25 chuyên đề không có tiền tố (giữ như cũ).
+      attemptCode: (COURSE.CODE_PREFIX ? COURSE.CODE_PREFIX + "-" : "") + lessonId + "-" + short + "-" + attemptId.replace(/-/g, "").slice(0, 6).toUpperCase(),
       student, drawn, answers: {}, flags: {}, currentPart: TYPES.find((t) => drawn[t].length),
       startedAt: new Date().toISOString(), savedAt: null
     };
@@ -245,7 +265,7 @@
 
     root.append(
       el("div", { class: "card" },
-        el("div", { class: "topic-code" }, "Buổi " + String(entry.number).padStart(2, "0") + " · " + format.label),
+        el("div", { class: "topic-code" }, (COURSE.TITLE ? COURSE.TITLE + " · " : "") + "Buổi " + String(entry.number).padStart(2, "0") + " · " + format.label),
         el("h1", { style: "font-size:1.25rem;margin:2px 0 6px" }, entry.title),
         el("div", { class: "muted", style: "font-size:.9rem" },
           "Học sinh: ", el("strong", {}, draft.student.name), " · Lớp: ", el("strong", {}, draft.student.className),
@@ -465,6 +485,8 @@
     if (result && result.ok === true && result.submissionId === draft.attemptId && result.result && Array.isArray(result.result.items)) {
       const format = fmtById(draft.format);
       const view = {
+        courseId: COURSE.ID || "",
+        courseTitle: COURSE.TITLE || "",
         lessonId,
         lessonTitle: lessonName(),
         formatLabel: format.label,
@@ -523,6 +545,7 @@
       el("dl", { class: "info-list" },
         el("dt", {}, "Học sinh"), el("dd", {}, v.student.name),
         el("dt", {}, "Lớp"), el("dd", {}, v.student.className),
+        v.courseTitle ? el("dt", {}, "Khóa học") : null, v.courseTitle ? el("dd", {}, v.courseTitle) : null,
         el("dt", {}, "Buổi học"), el("dd", {}, v.lessonTitle),
         el("dt", {}, "Dạng đề"), el("dd", {}, v.formatLabel),
         el("dt", {}, "Mã đề"), el("dd", {}, v.attemptCode),
@@ -538,7 +561,7 @@
         "Điểm tạm tính chỉ gồm các câu được chấm tự động. Các câu chờ giáo viên chấm (phần dịch và câu chưa thể chấm tự động) chưa được tính vào điểm tạm thời và không bị tính 0 điểm."),
       el("div", { class: "btn-row", style: "justify-content:center" },
         el("button", { class: "btn", type: "button", onclick: () => { clearResult(); location.reload(); } }, "Làm đề mới"),
-        el("a", { class: "btn btn-ghost", href: "grammar.html" }, "Về danh sách buổi học")));
+        el("a", { class: "btn btn-ghost", href: LIST_PAGE }, "Về danh sách buổi học")));
 
     const sections = TYPES.map((t) => {
       const items = v.items.filter((it) => it.type === t);

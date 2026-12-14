@@ -1,7 +1,8 @@
 /*
  * ĐỌC NGÂN HÀNG CÂU HỎI CỦA KHÓA HỌC (chỉ dữ liệu đề, KHÔNG có đáp án)
  * ====================================================================
- * Nguồn: SITE_CONFIG.COURSE.DATA_ROOT
+ * Dùng chung cho mọi khóa học. Nguồn: DATA_ROOT của khóa (SITE_CONFIG.COURSES[...]),
+ * không bao giờ lấy đường dẫn từ URL. Khóa mặc định: khóa hiện tại (App.Courses.resolve()).
  *   danh_sach_buoi.json        danh sách, thứ tự, mã buổi, trạng thái, thư mục từng buổi
  *   kiem_tra_du_lieu.json      báo cáo do tools/dong_bo_hoc_lieu.py tạo (buổi nào khả dụng, lỗi gì)
  *   <folder>/de_bai.json       câu hỏi của buổi
@@ -11,8 +12,16 @@
   "use strict";
 
   const CFG = window.SITE_CONFIG || {};
-  const COURSE = CFG.COURSE || {};
-  const ROOT = String(COURSE.DATA_ROOT || "").replace(/\/+$/, "");
+  const Courses = window.App.Courses;
+
+  /** Khóa cần đọc: tham số truyền vào, hoặc khóa hiện tại của trang. */
+  function pickCourse(course) {
+    if (course && course.DATA_ROOT) return course;
+    const r = Courses.resolve();
+    if (!r.ok) throw new Error("Khóa học không hợp lệ.");
+    return r.course;
+  }
+  function rootOf(course) { return String(course.DATA_ROOT || "").replace(/\/+$/, ""); }
   const TYPES = ["multiple_choice", "fill_blank", "translation"];
   const TYPE_INFO = {
     multiple_choice: { part: "Phần A", label: "Trắc nghiệm", short: "trắc nghiệm" },
@@ -66,16 +75,23 @@
     catch (e) { throw new Error(path + " sai cú pháp JSON."); }
   }
 
-  /** Tải danh sách buổi + báo cáo kiểm tra. */
-  async function loadCourse() {
-    if (!ROOT) throw new Error("Chưa cấu hình SITE_CONFIG.COURSE.DATA_ROOT.");
+  /** Tải danh sách buổi + báo cáo kiểm tra của một khóa. */
+  async function loadCourse(courseArg) {
+    const course = pickCourse(courseArg);
+    const ROOT = rootOf(course);
+    if (!ROOT) throw new Error("Chưa cấu hình DATA_ROOT cho khóa " + (course.KEY || "") + ".");
     let list = await fetchJson(ROOT + "/danh_sach_buoi.json");
     if (list && !Array.isArray(list)) list = list.lessons || list.buoi || null;
     if (!Array.isArray(list)) throw new Error("danh_sach_buoi.json phải là một mảng các buổi.");
 
+    // Báo cáo kiểm tra chỉ có sau khi đồng bộ học liệu. Khóa chưa có buổi "ready" nào (đang cập nhật)
+    // thì không cần tải, tránh request thừa tới file chưa tồn tại.
     let report = null;
-    try { report = await fetchJson(ROOT + "/kiem_tra_du_lieu.json"); }
-    catch (e) { console.warn("[Khóa học] Không có báo cáo kiem_tra_du_lieu.json:", e.message); }
+    if (list.some((x) => x && x.status === "ready")) {
+      try { report = await fetchJson(ROOT + "/kiem_tra_du_lieu.json"); }
+      catch (e) { console.warn("[Khóa học] Không có báo cáo kiem_tra_du_lieu.json:", e.message); }
+    }
+    const display = course.LESSON_DISPLAY || {};
     const repMap = {};
     if (report && Array.isArray(report.lessons)) report.lessons.forEach((r) => { repMap[r.lesson_id] = r; });
 
@@ -88,30 +104,39 @@
       if (!folder || /[\/\\]|^\.\.?$/.test(folder)) reasons.push("Thư mục buổi không hợp lệ.");
       if (x.status !== "ready") reasons.push(x.status === "source_only"
         ? "Buổi mới có tài liệu gốc, chưa có dữ liệu bài tập (JSON)."
-        : "Trạng thái buổi: " + (x.status || "chưa đặt") + ".");
+        : (x.status === "updating" ? "Buổi đang cập nhật học liệu." : "Trạng thái buổi: " + (x.status || "chưa đặt") + "."));
       if (rep && !rep.available) (rep.reasons || []).forEach((r) => { if (!reasons.includes(r)) reasons.push(r); });
+      // Thông tin hiển thị: ưu tiên danh_sach_buoi.json, thiếu thì lấy LESSON_DISPLAY trong config.js
+      const extra = (id && Object.prototype.hasOwnProperty.call(display, id)) ? display[id] : {};
+      const pick = (f) => { const v = x[f] != null && x[f] !== "" ? x[f] : extra[f]; return v != null && v !== "" ? String(v) : ""; };
       return {
         lesson_id: id,
         number: x.number != null ? x.number : i + 1,
         title: String(x.title || id),
+        title_en: pick("title_en"),
+        label: pick("label"),
+        kind: pick("kind"),
         folder,
         status: x.status,
         question_count: x.question_count,
         available: reasons.length === 0,
         reasons,
-        report: rep
+        report: rep,
+        courseKey: course.KEY
       };
     }).sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0));
 
     lessons.forEach((l) => { if (!l.available) console.info("[Khóa học] Buổi " + l.lesson_id + " chưa khả dụng:", l.reasons.join(" | ")); });
-    return { list: lessons, report };
+    return { list: lessons, report, course };
   }
 
   /** Tải và kiểm tra de_bai.json của một buổi. Không bao giờ tự thêm/bịa câu hỏi. */
-  async function loadLesson(entry) {
+  async function loadLesson(entry, courseArg) {
+    const course = pickCourse(courseArg || (entry.courseKey && Courses.get(entry.courseKey)));
     const reasons = [];
+    if (!entry.available) return { ok: false, reasons: entry.reasons.slice() }; // không tải file chưa tồn tại
     let de;
-    try { de = await fetchJson(ROOT + "/" + entry.folder + "/de_bai.json"); }
+    try { de = await fetchJson(rootOf(course) + "/" + entry.folder + "/de_bai.json"); }
     catch (e) { return { ok: false, reasons: [e.notFound ? "Thiếu file de_bai.json." : e.message] }; }
 
     if (!de || typeof de !== "object" || !Array.isArray(de.questions)) return { ok: false, reasons: ["de_bai.json thiếu mảng questions."] };
@@ -196,7 +221,9 @@
     return out;
   }
 
-  function lessonUrl(entry) { return "bai-tap.html#" + encodeURIComponent(entry.lesson_id); }
+  function lessonUrl(entry) {
+    return Courses.lessonUrl(entry.courseKey || Courses.defaultKey(), entry.lesson_id);
+  }
 
   window.App = window.App || {};
   window.App.Course = { TYPES, TYPE_INFO, loadCourse, loadLesson, formatStatus, drawExam, lessonUrl, normOptions, normType };

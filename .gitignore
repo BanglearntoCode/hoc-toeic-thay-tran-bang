@@ -12,3 +12,16 @@ dap_an.json
 Dap_an.md
 *.docx
 DAP_AN*.csv
+
+# Mọi file CSV/bảng tính (thường là đáp án) và tài liệu Word không bao giờ đưa vào repo
+*.csv
+*.xlsx
+*.xls
+*.doc
+dap_an*.json
+Dap_an*.md
+# Thư mục tạm của công cụ đồng bộ và dữ liệu thử nghiệm cục bộ
+*.tmp_dong_bo/
+_test_data/
+_thu_nghiem/
+__pycache__/

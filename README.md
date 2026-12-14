@@ -1,34 +1,45 @@
 # HỌC TOEIC CÙNG THẦY TRẦN BẰNG – Website bài tập tiếng Anh
 
-Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) để học sinh làm bài tập **Khóa 25 chuyên đề ngữ pháp** và nộp bài. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
+Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) để học sinh làm bài tập và nộp bài. Hiện có hai khóa độc lập dùng chung một hệ thống làm bài:
+
+| Khóa | Mã URL | Mã khóa (`courseId`) | Trang danh sách | Dữ liệu công khai | Sheet đáp án |
+|---|---|---|---|---|---|
+| Khóa 25 chuyên đề ngữ pháp | `grammar` | `KHOA_NGU_PHAP_25_BUOI` | `grammar.html` | `data/KHOA_NGU_PHAP_25_BUOI/` | `DAP_AN` |
+| Luyện tập 12 thì trong tiếng Anh | `tenses` | `KHOA_LUYEN_12_THI` | `tenses.html` | `data/KHOA_LUYEN_12_THI/` | `DAP_AN_12_THI` |
+
+Cả hai khóa dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
 
 ## Chức năng
-- **Trang chủ** (`index.html`): giới thiệu thương hiệu, nút vào khóa ngữ pháp, các khóa luyện đề TOEIC/IELTS hiển thị "Sắp ra mắt".
-- **Danh sách buổi** (`grammar.html`): đọc `danh_sach_buoi.json`, hiện 25 buổi theo thứ tự; buổi chưa khả dụng hiện lý do.
-- **Bài tập theo buổi** (`bai-tap.html#B03`):
+- **Trang chủ** (`index.html`): giới thiệu thương hiệu, thẻ các khóa học (tạo từ `SITE_CONFIG.COURSES`), các khóa luyện đề TOEIC/IELTS hiển thị "Sắp ra mắt".
+- **Danh sách buổi** (`grammar.html`, `tenses.html`): đọc `danh_sach_buoi.json` của khóa, hiện các buổi theo thứ tự trong file; buổi chưa có dữ liệu hiện "Đang cập nhật" và không bấm vào làm bài được.
+- **Bài tập theo buổi** (`bai-tap.html?course=grammar#B03`, `bai-tap.html?course=tenses#B01`; đường dẫn cũ `bai-tap.html#B03`, `bai-tap.html?buoi=B03` vẫn mở khóa 25 chuyên đề):
   - Thông tin buổi + số câu trong ngân hàng, 3 lựa chọn đề: **Đề 30 câu** (10 trắc nghiệm, 10 tự điền, 10 dịch), **Đề 50 câu** (20/20/10), **Đề full** (50/50/20). Lựa chọn không đủ câu bị khóa và ghi rõ số câu hiện có.
   - Nhập Họ tên + chọn Lớp (danh sách lớp có sẵn) → bốc ngẫu nhiên, không lặp, đúng số lượng, xáo trộn thứ tự trong từng phần, có **mã đề** riêng.
   - Tiến độ "Đã trả lời x/N câu", bảng số câu, đánh dấu "Chưa chắc", tự lưu tạm (tải lại trang vẫn giữ đúng đề đã bốc).
   - Xác nhận trước khi nộp, báo số câu bỏ trống. Chỉ báo thành công khi Apps Script đã ghi; lỗi mạng → "Nộp lại" không bị trùng.
   - **Trang kết quả**: học sinh, lớp, buổi, dạng đề, thời gian nộp, điểm tạm tính, số câu chờ chấm; từng câu có trạng thái Đúng/Sai/Chờ giáo viên chấm, đáp án đúng/được chấp nhận hoặc đáp án tham khảo, và giải thích.
-- **Backend** (`apps-script/Code.gs`): kiểm tra đề nộp lên, chấm theo sheet `DAP_AN`, ghi mỗi bài nộp thành một dòng trong sheet `TONG_HOP` (có mã câu sai, bài dịch chờ chấm), trả kết quả của chính bài vừa nộp.
-- **Công cụ đồng bộ học liệu** (`tools/dong_bo_hoc_lieu.py`): kiểm tra JSON, chép đề công khai vào `data/`, xuất CSV đáp án ra ngoài repo để nhập vào `DAP_AN`.
+- **Backend** (`apps-script/Code.gs`): kiểm tra mã khóa và đề nộp lên, chấm theo sheet đáp án của đúng khóa (`DAP_AN` hoặc `DAP_AN_12_THI`), ghi mỗi bài nộp thành một dòng trong sheet `TONG_HOP` (có Mã khóa học, Tên khóa học, mã câu sai, bài dịch chờ chấm), trả kết quả của chính bài vừa nộp.
+- **Công cụ đồng bộ học liệu** (`tools/dong_bo_hoc_lieu.py`): chọn khóa (`--khoa grammar|tenses`), kiểm tra JSON, chép đề công khai vào `data/<MÃ KHÓA>/`, xuất CSV đáp án ra ngoài repo; hỗ trợ cập nhật từng buổi (`--chi-buoi`).
 
 > Repo và website là **công khai**: đáp án **không** có trong website/repo. Đáp án nằm trong sheet `DAP_AN` (chỉ giáo viên xem được).
-> Hiện có học liệu đủ 25 buổi (mỗi buổi 120 câu).
+> Khóa 25 chuyên đề: đủ 25 buổi (mỗi buổi 120 câu). Khóa 12 thì: đã có danh sách 12 buổi, tất cả đang ở trạng thái "Đang cập nhật" chờ database.
 
 ## Cấu trúc thư mục
 ```
 index.html                 Trang chủ
-grammar.html               Danh sách buổi học (đọc từ danh_sach_buoi.json)
-bai-tap.html               Trang bài tập theo buổi: chọn đề, làm bài, kết quả
+grammar.html               Danh sách buổi khóa 25 chuyên đề (<body data-course="grammar">)
+tenses.html                Danh sách buổi khóa 12 thì (<body data-course="tenses">)
+bai-tap.html               Trang bài tập dùng chung mọi khóa: ?course=<mã>#<buổi>
 assets/css/style.css       Giao diện (tông đỏ – trắng, responsive)
-assets/js/config.js        Cấu hình: URL Apps Script, danh sách lớp, khóa học, 3 dạng đề
-assets/js/common.js        Hàm dùng chung
+assets/js/config.js        Cấu hình: URL Apps Script, danh sách lớp, CÁC KHÓA HỌC (COURSES), 3 dạng đề
+assets/js/common.js        Hàm dùng chung + App.Courses (xác định khóa hiện tại, đường dẫn, thanh điều hướng)
+assets/js/course-list.js   Vẽ danh sách buổi cho mọi trang danh sách khóa
 assets/js/course.js        Đọc/kiểm tra ngân hàng câu hỏi, bốc đề ngẫu nhiên
 assets/js/lesson.js        Luồng làm bài, nộp bài, trang kết quả
 data/KHOA_NGU_PHAP_25_BUOI/  Bản công khai do công cụ đồng bộ tạo (KHÔNG sửa tay):
     danh_sach_buoi.json, kiem_tra_du_lieu.json, Buoi_XX_.../de_bai.json
+data/KHOA_LUYEN_12_THI/      Khóa 12 thì: hiện chỉ có danh_sach_buoi.json (12 buổi "updating");
+    sau khi đồng bộ sẽ có thêm kiem_tra_du_lieu.json và Buoi_XX_.../de_bai.json
 data/topics.js             Các khóa "Sắp ra mắt" ở trang chủ (+ dữ liệu trang cũ)
 tools/dong_bo_hoc_lieu.py  Đồng bộ học liệu + xuất CSV đáp án
 apps-script/Code.gs        Backend Google Apps Script
@@ -53,6 +64,12 @@ Website chỉ gồm file tĩnh, upload **toàn bộ thư mục** (trừ `apps-sc
 ## Cấu hình cần cung cấp để ghi bài thật
 1. Tạo Google Spreadsheet và Apps Script theo [docs/HUONG-DAN-GOOGLE-SHEETS.md](docs/HUONG-DAN-GOOGLE-SHEETS.md) (dán bản `Code.gs` mới, Deploy).
 2. Dán **Web App URL** vào `assets/js/config.js` → `APPS_SCRIPT_URL`.
-3. Chạy `tools/dong_bo_hoc_lieu.py` và nhập file CSV đáp án vào sheet `DAP_AN` ([hướng dẫn](docs/HUONG-DAN-GIAO-VIEN.md)).
+3. Chạy `tools/dong_bo_hoc_lieu.py` cho từng khóa và nhập file CSV đáp án vào sheet đáp án của khóa đó (`DAP_AN`, `DAP_AN_12_THI`) ([hướng dẫn](docs/HUONG-DAN-GIAO-VIEN.md)).
 
 Chưa có URL thì website vẫn chạy và học sinh làm bài được, nhưng khi nộp sẽ báo "Hệ thống nộp bài chưa được cấu hình" và bài **không** được lưu (vẫn giữ tạm trên máy học sinh).
+
+## Kiến trúc nhiều khóa học
+- **Một nơi cấu hình**: `SITE_CONFIG.COURSES` trong `assets/js/config.js` (mã URL → `ID`, `TITLE`, `DATA_ROOT`, `PAGE`, thẻ trang chủ...). `SITE_CONFIG.COURSE` vẫn còn (trỏ tới khóa mặc định) để tương thích.
+- **Xác định khóa**: `App.Courses.resolve()` đọc `?course=` trên URL, nếu không có thì dùng `data-course` của trang, cuối cùng là khóa mặc định `grammar`. Mã khóa trên URL chỉ dùng để **tra** trong cấu hình, không bao giờ ghép thành đường dẫn. Mã không khai báo → báo "Không tìm thấy khóa học", không tự chuyển khóa.
+- **Tách dữ liệu theo mã khóa + mã buổi + mã câu**: thư mục dữ liệu riêng; bài làm lưu tạm theo khóa `tb-lesson-draft-v1-<ID khóa>-<buổi>` (khóa 25 chuyên đề giữ nguyên khóa cũ); bài nộp gửi `courseId`; Apps Script chấm theo sheet đáp án riêng của khóa; `TONG_HOP` có cột Mã khóa học / Tên khóa học. Mã đề khóa 12 thì có tiền tố `T12-`.
+- **Thêm khóa thứ ba**: xem [docs/HUONG-DAN-GIAO-VIEN.md – mục 8](docs/HUONG-DAN-GIAO-VIEN.md#8-bổ-sung-khóa-học-thứ-ba-trong-tương-lai).

@@ -35,14 +35,65 @@ window.SITE_CONFIG = {
   // Thời gian chờ phản hồi khi nộp bài (mili giây)
   SUBMIT_TIMEOUT_MS: 45000,
 
-  // ===== KHÓA NGỮ PHÁP – bài tập theo buổi =====
-  // DATA_ROOT: thư mục học liệu CÔNG KHAI do tools/dong_bo_hoc_lieu.py tạo ra
-  // (chỉ có danh_sach_buoi.json, de_bai.json và kiem_tra_du_lieu.json – không có đáp án).
-  // Đổi sang khóa khác: chạy công cụ đồng bộ với thư mục khóa mới rồi sửa DATA_ROOT, ID, TITLE.
-  COURSE: {
-    ID: "KHOA_NGU_PHAP_25_BUOI",
-    TITLE: "Khóa 25 chuyên đề ngữ pháp",
-    DATA_ROOT: "data/KHOA_NGU_PHAP_25_BUOI"
+  // ===== CÁC KHÓA HỌC (bài tập theo buổi) =====
+  // Mỗi khóa = một mục trong COURSES. Khóa của mục (grammar, tenses) là mã dùng trên URL:
+  //   bai-tap.html?course=tenses#B01
+  // Chỉ những khóa khai báo ở đây mới được dùng; giá trị trên URL KHÔNG bao giờ được dùng làm đường dẫn.
+  //   ID          Mã khóa gửi lên Apps Script. PHẢI khớp với CONFIG.COURSES trong apps-script/Code.gs.
+  //               KHÔNG đổi ID của khóa đang chạy (bài làm lưu tạm của học sinh gắn với ID này).
+  //   TITLE       Tên khóa hiển thị.
+  //   NAV_LABEL   Chữ trên thanh điều hướng (ngắn).
+  //   DATA_ROOT   Thư mục học liệu CÔNG KHAI do tools/dong_bo_hoc_lieu.py tạo
+  //               (chỉ có danh_sach_buoi.json, de_bai.json và kiem_tra_du_lieu.json – không có đáp án).
+  //   PAGE        Trang danh sách buổi của khóa.
+  //   CODE_PREFIX Tiền tố mã đề (để trống = giữ mã đề cũ, ví dụ B01-D30-XXXXXX).
+  //   HOME        Thẻ khóa học ở trang chủ (mô tả, biểu tượng, các điểm nổi bật).
+  //   LESSON_DISPLAY  (tùy chọn) Thông tin hiển thị bổ sung theo mã buổi, dùng khi danh_sach_buoi.json
+  //               chưa có: title_en (tên tiếng Anh), label (nhãn nhỏ), kind ("test" = buổi kiểm tra).
+  // Thêm khóa mới: thêm một mục ở đây + thư mục data/<ID>/ + một trang danh sách (sao chép tenses.html)
+  // + một dòng trong CONFIG.COURSES của Code.gs. Không cần sửa hệ thống làm bài.
+  DEFAULT_COURSE: "grammar", // khóa dùng khi URL không có ?course= (đường dẫn cũ bai-tap.html#B01)
+  COURSES: {
+    grammar: {
+      ID: "KHOA_NGU_PHAP_25_BUOI",
+      TITLE: "Khóa 25 chuyên đề ngữ pháp",
+      NAV_LABEL: "25 chuyên đề",
+      DATA_ROOT: "data/KHOA_NGU_PHAP_25_BUOI",
+      PAGE: "grammar.html",
+      CODE_PREFIX: "",
+      HOME: {
+        ICON: "📘",
+        DESCRIPTION: "Mỗi chuyên đề gồm trắc nghiệm, tự điền đáp án và dịch Việt – Anh. Các chuyên đề sẽ được mở dần.",
+        FEATURES: ["25 buổi học", "Trắc nghiệm", "Tự điền", "Dịch Việt – Anh"]
+      }
+    },
+    tenses: {
+      ID: "KHOA_LUYEN_12_THI",
+      TITLE: "Luyện tập 12 thì trong tiếng Anh",
+      NAV_LABEL: "12 thì",
+      DATA_ROOT: "data/KHOA_LUYEN_12_THI",
+      PAGE: "tenses.html",
+      CODE_PREFIX: "T12",
+      HOME: {
+        ICON: "🕒",
+        DESCRIPTION: "Nắm vững cấu trúc, cách sử dụng và dấu hiệu nhận biết của 12 thì trong tiếng Anh thông qua hệ thống bài tập từ cơ bản đến nâng cao.",
+        FEATURES: ["12 buổi học", "Trắc nghiệm", "Tự điền", "Dịch câu", "Kiểm tra tổng hợp"]
+      },
+      LESSON_DISPLAY: {
+        B01: { title_en: "Present Continuous" },
+        B02: { title_en: "Present Simple" },
+        B03: { title_en: "Past Simple" },
+        B04: { title_en: "Present Perfect" },
+        B05: { title_en: "Past Simple vs. Present Perfect", label: "Phân biệt" },
+        B06: { title_en: "Future Simple" },
+        B07: { title_en: "Past Continuous" },
+        B08: { title_en: "Past Perfect" },
+        B09: { title_en: "Future Continuous" },
+        B10: { title_en: "Future Perfect" },
+        B11: { title_en: "Present Perfect Continuous – Past Perfect Continuous – Future Perfect Continuous" },
+        B12: { title_en: "Comprehensive Test on the 12 English Tenses", label: "Kiểm tra tổng hợp", kind: "test" }
+      }
+    }
   },
 
   // 3 dạng đề. Phải khớp với CONFIG.EXAM_FORMATS trong apps-script/Code.gs.
@@ -52,3 +103,6 @@ window.SITE_CONFIG = {
     { id: "full", label: "Đề full", multiple_choice: 50, fill_blank: 50, translation: 20 }
   ]
 };
+
+// Tương thích ngược: các thành phần cũ vẫn đọc SITE_CONFIG.COURSE = khóa mặc định (25 chuyên đề).
+window.SITE_CONFIG.COURSE = window.SITE_CONFIG.COURSES[window.SITE_CONFIG.DEFAULT_COURSE];
