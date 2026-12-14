@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-labelledby="t">
+  <title id="t">Minh họa học tiếng Anh: máy tính, sách, thẻ từ vựng và bút chì</title>
+  <!-- Nền trang trí -->
+  <circle cx="300" cy="150" r="128" fill="#FFF1F2"/>
+  <circle cx="420" cy="60" r="26" fill="#FFE4E6"/>
+  <circle cx="92" cy="232" r="18" fill="#E0F2FE"/>
+  <circle cx="440" cy="236" r="6" fill="#CC0010" opacity=".35"/>
+  <circle cx="150" cy="54" r="5" fill="#CC0010" opacity=".3"/>
+  <path d="M62 120c14-10 28-10 42 0s28 10 42 0" fill="none" stroke="#FCA5A5" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Laptop -->
+  <rect x="196" y="70" width="200" height="132" rx="12" fill="#182230"/>
+  <rect x="206" y="80" width="180" height="112" rx="6" fill="#FFFFFF"/>
+  <rect x="216" y="90" width="72" height="8" rx="4" fill="#CC0010"/>
+  <!-- Câu hỏi trắc nghiệm trên màn hình -->
+  <rect x="216" y="108" width="12" height="12" rx="3" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+  <path d="M219 114l2.5 2.5 4.5-5" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="111" width="96" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="216" y="128" width="12" height="12" rx="3" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="236" y="131" width="76" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="216" y="148" width="12" height="12" rx="3" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="236" y="151" width="86" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="216" y="170" width="52" height="14" rx="7" fill="#CC0010"/>
+  <rect x="226" y="175" width="32" height="4" rx="2" fill="#fff"/>
+  <!-- Thanh tiến độ -->
+  <rect x="340" y="92" width="36" height="36" rx="18" fill="#FFF1F2"/>
+  <path d="M358 96a14 14 0 1 1-13.3 9.6" fill="none" stroke="#CC0010" stroke-width="4" stroke-linecap="round"/>
+  <path d="M172 202h248a6 6 0 0 1-6 8H178a6 6 0 0 1-6-8z" fill="#475467"/>
+  <rect x="270" y="202" width="52" height="4" rx="2" fill="#98A2B3"/>
+
+  <!-- Sách mở -->
+  <g transform="translate(96 168)">
+    <path d="M0 14c30-12 58-12 84 0v74c-26-12-54-12-84 0z" fill="#FFFFFF" stroke="#182230" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M84 14c26-12 54-12 84 0v74c-30-12-58-12-84 0z" fill="#FFFFFF" stroke="#182230" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M0 88c30-12 58-12 84 0 26-12 54-12 84 0v8c-30-10-58-10-84 2-26-12-54-12-84-2z" fill="#CC0010"/>
+    <path d="M16 34c18-6 36-6 54 0M16 48c18-6 36-6 54 0M16 62c18-6 36-6 54 0" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+    <text x="126" y="58" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="24" font-weight="800" fill="#CC0010">Aa</text>
+  </g>
+
+  <!-- Thẻ từ vựng ABC -->
+  <g transform="rotate(-10 96 92)">
+    <rect x="54" y="58" width="92" height="64" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <text x="100" y="98" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="26" font-weight="800" fill="#182230">ABC</text>
+    <rect x="76" y="106" width="48" height="5" rx="2.5" fill="#FECDD3"/>
+  </g>
+
+  <!-- Bong bóng hội thoại -->
+  <g transform="translate(372 18)">
+    <path d="M10 0h76a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H34l-14 12 2-12H10A10 10 0 0 1 0 40V10A10 10 0 0 1 10 0z" fill="#CC0010"/>
+    <text x="48" y="32" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Hello!</text>
+  </g>
+
+  <!-- Bút chì -->
+  <g transform="rotate(38 420 190)">
+    <rect x="404" y="128" width="16" height="96" rx="3" fill="#FBBF24"/>
+    <rect x="404" y="128" width="16" height="14" rx="3" fill="#FDA4AF"/>
+    <rect x="404" y="140" width="16" height="5" fill="#94A3B8"/>
+    <path d="M404 224h16l-8 18z" fill="#FDE68A"/>
+    <path d="M409 235l3 7 3-7z" fill="#182230"/>
+  </g>
+
+  <!-- Dấu tích hoàn thành -->
+  <circle cx="190" cy="74" r="20" fill="#15803D"/>
+  <path d="M181 74l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

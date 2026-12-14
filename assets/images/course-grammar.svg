@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="t">
+  <title id="t">Minh họa khóa ngữ pháp: sách mở, thẻ ABC và bút chì</title>
+  <circle cx="124" cy="104" r="78" fill="#FFE4E6"/>
+  <circle cx="204" cy="40" r="10" fill="#FECDD3"/>
+  <circle cx="30" cy="160" r="7" fill="#FECDD3"/>
+
+  <!-- Sách mở -->
+  <g transform="translate(40 88)">
+    <path d="M0 12c28-11 54-11 78 0v70c-24-11-50-11-78 0z" fill="#FFFFFF" stroke="#182230" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M78 12c24-11 50-11 78 0v70c-28-11-54-11-78 0z" fill="#FFFFFF" stroke="#182230" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M0 82c28-11 54-11 78 0 24-11 50-11 78 0v8c-28-9-54-9-78 2-24-11-50-11-78-2z" fill="#CC0010"/>
+    <text x="39" y="48" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="13" font-weight="700" fill="#182230">S + V + O</text>
+    <path d="M14 60c16-5 34-5 50 0" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+    <path d="M92 34c16-5 34-5 50 0M92 48c16-5 34-5 50 0M92 62c16-5 34-5 40 0" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Thẻ ABC -->
+  <g transform="rotate(-8 92 48)">
+    <rect x="52" y="22" width="80" height="54" rx="10" fill="#CC0010"/>
+    <text x="92" y="57" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">ABC</text>
+  </g>
+
+  <!-- Bong bóng a / an / the -->
+  <g transform="translate(146 22)">
+    <rect width="72" height="36" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+    <path d="M18 36l-4 12 14-12z" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M17 34.5h12" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="36" y="24" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="13" font-weight="700" fill="#CC0010">a · an · the</text>
+  </g>
+
+  <!-- Bút chì -->
+  <g transform="rotate(32 206 128)">
+    <rect x="198" y="80" width="14" height="78" rx="3" fill="#FBBF24"/>
+    <rect x="198" y="80" width="14" height="12" rx="3" fill="#FDA4AF"/>
+    <rect x="198" y="90" width="14" height="4" fill="#94A3B8"/>
+    <path d="M198 158h14l-7 16z" fill="#FDE68A"/>
+    <path d="M202.5 168l2.5 6 2.5-6z" fill="#182230"/>
+  </g>
+</svg>

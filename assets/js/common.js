@@ -151,10 +151,11 @@
       document.querySelectorAll("nav.nav[data-auto-nav]").forEach((nav) => {
         const home = nav.getAttribute("data-home-active") != null;
         nav.innerHTML = "";
-        nav.append(el("a", { href: "index.html", class: home ? "active" : null }, "Trang chủ"));
+        nav.append(el("a", { href: "index.html", class: home ? "active" : null, "aria-current": home ? "page" : null }, "Trang chủ"));
         list().forEach((c) => {
           if (!c.PAGE) return;
-          nav.append(el("a", { href: c.PAGE, class: c.KEY === activeKey ? "active" : null, "data-course": c.KEY }, c.NAV_LABEL || c.TITLE));
+          const on = c.KEY === activeKey;
+          nav.append(el("a", { href: c.PAGE, class: on ? "active" : null, "aria-current": on ? "page" : null, "data-course": c.KEY }, c.NAV_LABEL || c.TITLE));
         });
       });
     }
