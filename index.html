@@ -6,7 +6,7 @@
   <title>HỌC TOEIC CÙNG THẦY TRẦN BẰNG</title>
   <meta name="claude:search" content="Website bài tập tiếng Anh cho học sinh, tông đỏ trắng. Học sinh chọn một trong 25 chuyên đề ngữ pháp, nhập họ tên và lớp, làm trắc nghiệm, tự điền và dịch Việt – Anh rồi nộp bài. Giống một trang luyện thi trực tuyến." />
   <meta name="description" content="Website học và làm bài tập tiếng Anh – HỌC TOEIC CÙNG THẦY TRẦN BẰNG." />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214b" />
 </head>
 <body>
   <header class="site-header">
@@ -59,17 +59,18 @@
 
   <footer class="site-footer">© HỌC TOEIC CÙNG THẦY TRẦN BẰNG</footer>
 
-  <script src="data/topics.js"></script>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/common.js"></script>
+  <script src="data/topics.js?v=20261214b"></script>
+  <script src="assets/js/config.js?v=20261214b"></script>
+  <script src="assets/js/common.js?v=20261214b"></script>
   <script>
     (function () {
       const { el, Courses } = window.App;
-      Courses.renderNav("");
+      // Bản common.js cũ còn trong bộ nhớ đệm (chưa có Courses): giữ nội dung tĩnh, không báo lỗi
+      if (Courses) Courses.renderNav("");
 
       // Các khóa đang mở: lấy từ cấu hình (thêm khóa mới chỉ cần khai báo trong config.js)
       const courseBox = document.getElementById("courses");
-      const courses = Courses.list().filter((c) => c.PAGE && c.HOME);
+      const courses = Courses ? Courses.list().filter((c) => c.PAGE && c.HOME) : [];
       if (courses.length) {
         courseBox.innerHTML = "";
         courses.forEach((c) => {

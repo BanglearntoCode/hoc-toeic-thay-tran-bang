@@ -12,7 +12,7 @@
   "use strict";
 
   const CFG = window.SITE_CONFIG || {};
-  const Courses = window.App.Courses;
+  const Courses = (window.App || {}).Courses; // thiếu khi trình duyệt còn bản common.js cũ: lesson.js/course-list.js sẽ báo tải lại
 
   /** Khóa cần đọc: tham số truyền vào, hoặc khóa hiện tại của trang. */
   function pickCourse(course) {

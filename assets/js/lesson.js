@@ -10,6 +10,16 @@
 (function () {
   "use strict";
 
+  // Trình duyệt có thể còn giữ bản cũ của common.js/config.js (bộ nhớ đệm) sau khi website cập nhật.
+  // Khi đó báo học sinh tải lại trang thay vì đứng ở "Đang tải...".
+  if (!window.App || !window.App.Courses || !window.SITE_CONFIG || !window.SITE_CONFIG.COURSES) {
+    const box = document.getElementById("root");
+    if (box) box.innerHTML = '<div class="card center"><h1 style="font-size:1.3rem">Website vừa được cập nhật</h1>' +
+      '<p class="muted">Em vui lòng tải lại trang (nhấn Ctrl + F5, hoặc kéo xuống để tải lại trên điện thoại).</p>' +
+      '<button class="btn" type="button" onclick="location.reload()">Tải lại trang</button></div>';
+    return;
+  }
+
   const { el, toast, modal, uid, storageAvailable, Course, Courses } = window.App;
   const CFG = window.SITE_CONFIG || {};
   const RESOLVED = Courses.resolve();          // khóa học hiện tại (?course=... hoặc mặc định)

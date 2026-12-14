@@ -73,3 +73,6 @@ Chưa có URL thì website vẫn chạy và học sinh làm bài được, nhưn
 - **Xác định khóa**: `App.Courses.resolve()` đọc `?course=` trên URL, nếu không có thì dùng `data-course` của trang, cuối cùng là khóa mặc định `grammar`. Mã khóa trên URL chỉ dùng để **tra** trong cấu hình, không bao giờ ghép thành đường dẫn. Mã không khai báo → báo "Không tìm thấy khóa học", không tự chuyển khóa.
 - **Tách dữ liệu theo mã khóa + mã buổi + mã câu**: thư mục dữ liệu riêng; bài làm lưu tạm theo khóa `tb-lesson-draft-v1-<ID khóa>-<buổi>` (khóa 25 chuyên đề giữ nguyên khóa cũ); bài nộp gửi `courseId`; Apps Script chấm theo sheet đáp án riêng của khóa; `TONG_HOP` có cột Mã khóa học / Tên khóa học. Mã đề khóa 12 thì có tiền tố `T12-`.
 - **Thêm khóa thứ ba**: xem [docs/HUONG-DAN-GIAO-VIEN.md – mục 8](docs/HUONG-DAN-GIAO-VIEN.md#8-bổ-sung-khóa-học-thứ-ba-trong-tương-lai).
+
+## Khi sửa file JS/CSS: đổi số phiên bản
+Các trang HTML gắn số phiên bản vào file JS/CSS (ví dụ `assets/js/lesson.js?v=20261214b`) để trình duyệt của học sinh tải bản mới ngay, không dùng bản cũ trong bộ nhớ đệm (GitHub Pages cho phép giữ bản cũ tới 10 phút). Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`, hãy đổi số `?v=...` trong **cả bốn** file `index.html`, `grammar.html`, `tenses.html`, `bai-tap.html` thành cùng một giá trị mới (ví dụ ngày sửa).
