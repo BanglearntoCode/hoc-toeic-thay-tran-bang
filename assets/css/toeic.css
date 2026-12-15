@@ -443,12 +443,38 @@
 .toeic-page .p2-flag-tag { font-size: .78rem; font-weight: 700; color: var(--warn); background: var(--warn-soft); padding: 2px 8px; border-radius: 999px; }
 .toeic-page .p2-details { margin-top: 6px; font-size: .92rem; }
 .toeic-page .p2-details summary { cursor: pointer; font-weight: 600; color: var(--red); }
-.toeic-page .p2-extra { margin-top: 6px; }
-.toeic-page .p2-extra ul { margin: 4px 0 0; padding-left: 18px; }
+/* Chữa bài Part 2 (chỉ dựng sau khi nộp) */
+.toeic-page .p2-practice-note { margin: 0 0 10px; background: #eef4ff; color: #1d3f8a; border: 1px solid #c7d7fb; }
+.toeic-page .p2-score-label { margin: 0 0 4px; width: 100%; font-weight: 700; color: #1d3f8a; }
+.toeic-page .p1-score-chips .is-unscored, .toeic-page .p1-badge.is-unscored { background: #eef4ff; color: #1d3f8a; }
+.toeic-page .p2-whole-row { margin-top: 8px; }
+.toeic-page .p2-review { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.toeic-page .p2-rrow.is-blank { border-color: #d0d5dd; }
+.toeic-page .p2-rrow.is-unscored { border-color: #c7d7fb; background: #f7faff; }
+.toeic-page .p2-rchoice.is-hint { border-color: #1d3f8a; color: #1d3f8a; border-style: dashed; }
+.toeic-page .p2-clip { margin-left: auto; min-height: 36px; }
+.toeic-page .p2-clip.is-playing { background: var(--toeic-l); border-color: var(--toeic-l); color: #fff; }
+.toeic-page .p2-clip:focus-visible { outline: 3px solid rgba(204, 0, 16, .45); outline-offset: 2px; }
+.toeic-page .p2-noclip { margin-left: auto; font-size: .8rem; }
+.toeic-page .p2-sol { margin-top: 8px; display: grid; gap: 8px; }
+.toeic-page .p2-sol p { margin: 0; }
+.toeic-page .p2-sol-prompt { padding: 8px 10px; border-radius: 10px; background: #f8f9fb; }
+.toeic-page .p2-sol-en { font-weight: 600; }
+.toeic-page .p2-sol-vi { color: var(--muted); }
+.toeic-page .p2-sol-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.toeic-page .p2-sol-opt { display: flex; align-items: flex-start; gap: 8px; padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 10px; }
+.toeic-page .p2-sol-opt > div { flex: 1; min-width: 0; }
+.toeic-page .p2-sol-opt.is-mine { border-color: var(--text); }
+.toeic-page .p2-sol-opt.is-key { border-color: var(--ok); background: #f6fcf8; }
+.toeic-page .p2-sol-letter { min-width: 22px; }
+.toeic-page .p2-sol-tag { font-size: .78rem; font-weight: 700; color: var(--ok); white-space: nowrap; }
+.toeic-page .p2-sol-opt.is-mine:not(.is-key) .p2-sol-tag { color: var(--text); }
+.toeic-page .p2-sol-vocab ul { margin: 4px 0 0; padding-left: 18px; }
 .toeic-page .p2-ex { font-style: italic; }
 .toeic-page .p2-ex-vi { color: var(--muted); }
 
 @media (max-width: 900px) {
   .toeic-page .p2-sheet { grid-template-columns: 1fr; }
   .toeic-page .p2-col-head { margin-top: 6px; }
+  .toeic-page .p2-sol-opt { flex-wrap: wrap; }
 }

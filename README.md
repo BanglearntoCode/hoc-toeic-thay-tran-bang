@@ -8,7 +8,7 @@ Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) 
 | Luyện tập 12 thì trong tiếng Anh | `tenses` | `KHOA_LUYEN_12_THI` | `tenses.html` | `data/KHOA_LUYEN_12_THI/` | `DAP_AN_12_THI` |
 | Luyện đề TOEIC (theo Part) | `toeic` | `KHOA_LUYEN_DE_TOEIC` | `toeic.html` | `data/KHOA_LUYEN_DE_TOEIC/` | (chưa có – giai đoạn sau) |
 
-Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có trang riêng `toeic.html` và `toeic-part.html?part=1..7`. Listening Part 1 đã mở: 10 đề, làm bài với audio chung, chấm và chữa ngay trên trình duyệt (lưu trên máy học sinh, không gửi Google Sheets). Listening Part 2 (Hỏi – Đáp) đã mở: 10 đề × 30 câu (số 11–40), phiếu trả lời A/B/C với audio chung; vì gói hiện tại chưa có đáp án đã xác minh nên chỉ lưu bài để xem lại, chưa chấm điểm. Part 3–7 đang "Đang cập nhật". Chi tiết: [docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md](docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md).
+Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có trang riêng `toeic.html` và `toeic-part.html?part=1..7`. Listening Part 1 đã mở: 10 đề, làm bài với audio chung, chấm và chữa ngay trên trình duyệt (lưu trên máy học sinh, không gửi Google Sheets). Listening Part 2 (Hỏi – Đáp) đã mở: 10 đề × 30 câu (số 11–40), phiếu trả lời A/B/C với audio chung, chấm điểm luyện tập theo đáp án tham khảo từ audio (Test 03, 08, 09 tính trên 29 câu), chữa bài song ngữ và nghe lại từng câu. Part 3–7 đang "Đang cập nhật". Chi tiết: [docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md](docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md).
 
 Hai khóa ngữ pháp dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
 

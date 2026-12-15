@@ -156,6 +156,15 @@ Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript,
 - Phiếu trả lời: 3 cột 11–20, 21–30, 31–40 (≤900px thành 1 cột), thứ tự Tab 11→40. Hiển thị `q.number`; `q.position` chỉ để tính tiến độ; khóa lưu là `q.id`. Mỗi câu có nhóm radio A/B/C và nút ⚑ "đánh dấu nghe lại"; có bộ đếm và nút "Tới câu chưa làm" (phím N).
 - Audio: một trình phát cho cả đề, tốc độ 0.75–1.25×, tiếp tục từ vị trí đã lưu sau khi học sinh bấm; đổi câu/chọn đáp án không đụng tới audio; rời đề → dừng và gỡ.
 - Lưu cục bộ: nháp `tb-toeic-draft-v1-TOEIC_L_P2-<ID đề>[-retry]` (lựa chọn, đánh dấu, vị trí audio, `DATA_VERSION`); lịch sử `tb-toeic-history-v1-TOEIC_L_P2` (mỗi lượt có `attemptId` chống nộp đúp). Website không có tài khoản nên dữ liệu gắn với trình duyệt.
-- **Điều kiện chấm**: chỉ chấm khi `data.answerStatus === "verified"` **và** đủ đúng 30 câu có `correctAnswer` ∈ A/B/C. Nếu không, hiện "Chưa có đáp án đã xác minh. Bài làm sẽ được lưu để xem lại.", sau khi nộp chỉ báo số đã chọn / bỏ trống / đánh dấu, lưu `score: null` (không tính 0, không gắn đúng/sai). Gói hiện tại là `unverified`.
-- Khi có đáp án đã duyệt: giáo viên cập nhật bằng công cụ trong gói giáo viên **ngoài repo**, rồi sao chép lại `PART_2` (so sánh trước khi ghi đè). Website sẽ tự tách Đúng/Sai/Trống, tính số đúng/30 và %, cho luyện lại câu sai và bỏ trống (giữ số gốc, audio chung). Transcript, bản dịch, giải thích, từ vựng chỉ hiện sau khi nộp và khi có dữ liệu. Lưu ý: JSON công khai nên ai cũng đọc được đáp án.
-- Không dùng `suggested_answers.csv`, không tự suy đáp án.
+- **Điều kiện chấm** (đọc `answerStatus` ở cấp đề và cấp câu):
+  - Đề `practice` hoặc `verified` mới chấm. `unverified`/thiếu khóa → chỉ lưu lựa chọn, hiện "Chưa có đáp án đã xác minh. Bài làm sẽ được lưu để xem lại.", điểm `null`.
+  - Chỉ chấm câu có `scorable === true`, `answerStatus` cấp câu `practice`/`verified` và `correctAnswer` thuộc `options`. Câu `review` (scorable false) không vào tử số, mẫu số, sai hay bỏ trống; sau nộp chỉ hiện "Gợi ý".
+  - Mẫu số 0 → điểm `null` (không tính 0). Đề `practice` ghi "Điểm luyện tập theo đáp án tham khảo từ audio"; `verified` ghi "Điểm theo đáp án đã xác minh".
+  - Kết quả: số đúng / số câu được chấm, %, sai, trống, số câu không chấm. Không quy đổi 990.
+- Chữa bài (chỉ dựng vào DOM sau khi nộp, dùng textContent): `transcript.prompt` + `translation.prompt`, rồi A/B/C kèm dịch, đánh dấu "em chọn" và "đáp án tham khảo"/"gợi ý", `explanation.summary`, `vocabulary[]` (word, meaning, example, exampleTranslation). Mục không có dữ liệu thì không hiện.
+- Nghe lại từng câu: dùng chung audio của đề, tua tới `startSec`, dừng ở `endSec`; bấm câu khác, "Nghe tiếp cả bài", tự tua ra ngoài đoạn hoặc rời trang đều hủy listener. Thiếu mốc → ghi "tua thủ công".
+- Luyện lại: chỉ câu được chấm mà sai hoặc bỏ trống, giữ số gốc, audio chung, lưu `mode: "retry"`.
+- Lịch sử cũ giữ nguyên (cùng `DATA_VERSION` vì ID câu không đổi); lượt nộp khi đề còn `unverified` vẫn có `score: null`, không tính lại.
+- Dữ liệu hiện tại: `practice` (đáp án suy từ audio, chưa có khóa chính thức). Test 03 câu 20, Test 08 câu 15, Test 09 câu 37 là `review`. Tổng 297 câu được chấm.
+- Cập nhật đáp án: sao chép lại `PART_2` từ gói mới (so sánh trước, không ghi đè khóa đã `verified` bằng bản kém hơn). JSON công khai nên ai cũng đọc được đáp án qua DevTools; chỉ dùng để luyện tập.
+- Không dùng `answer_key.csv`, Word hay `teacher/` trong website; không tự suy đáp án.

@@ -6,14 +6,14 @@
 - Module: `assets/js/toeic/parts/part-2.js`
 
 ## Nội dung
-- `index.json`: danh sách 10 đề (đường dẫn `data`, số câu, thời lượng).
-- `test_01..test_10/data.json`: 30 câu (số 11–40), phương án A/B/C, hướng dẫn tiếng Việt, trạng thái đáp án.
+- `index.json`: 10 đề (đường dẫn `data`, số câu, thời lượng, `scorableCount`).
+- `test_01..test_10/data.json`: 30 câu (số 11–40), phương án A/B/C, hướng dẫn tiếng Việt, `answerStatus` cấp đề và cấp câu, `scorable`, lời thoại, bản dịch, giải thích, từ vựng, `startSec`/`endSec`.
 - `test_XX/audio/Test_XX.mp3`: một file audio cho cả đề.
 
-Sao chép nguyên từ thư mục `TOEIC_LISTENING/PART_2` của gói dữ liệu. Không đặt thư mục `teacher/`, ZIP, file Word hay prompt vào đây.
+Sao chép nguyên từ thư mục `TOEIC_LISTENING/PART_2` của gói dữ liệu. Không đặt `teacher/`, ZIP, file Word, CSV hay prompt vào đây.
 
 ## Đáp án
-Hiện `answerStatus` là `unverified` và `correctAnswer` là `null`, nên website chỉ lưu bài để xem lại, không chấm điểm.
-Khi giáo viên đã duyệt đáp án (bằng công cụ của gói giáo viên, ngoài repo), sao chép lại thư mục này. Website chỉ chấm khi `answerStatus === "verified"` và cả 30 câu có `correctAnswer` thuộc A/B/C.
+Bản hiện tại là `practice`: đáp án suy luận từ audio, chưa có khóa chính thức, chỉ dùng luyện tập.
+Test 03 câu 20, Test 08 câu 15, Test 09 câu 37 có `scorable: false` (`review`): chỉ hiện gợi ý sau nộp, không tính điểm. Tổng 297 câu được chấm.
 
 Lưu ý: repo và website là **công khai**, ai cũng đọc được đáp án trong JSON. Xem `docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md` mục 13.

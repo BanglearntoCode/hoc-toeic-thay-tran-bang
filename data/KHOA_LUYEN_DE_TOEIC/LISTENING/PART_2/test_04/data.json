@@ -6,7 +6,7 @@
   "instructions": "Nghe câu hỏi hoặc lời nói và ba phương án trả lời. Khoanh A, B hoặc C cho câu đáp phù hợp nhất.",
   "totalQuestions": 30,
   "audio": "audio/Test_04.mp3",
-  "answerStatus": "unverified",
+  "answerStatus": "practice",
   "questions": [
     {
       "id": "P2_T04_Q11",
@@ -22,11 +22,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "Who's going to give a speech this morning?",
+        "A": "No, I can give you a ride.",
+        "B": "The manager will.",
+        "C": "The speech was very informative."
+      },
+      "translation": {
+        "prompt": "Sáng nay ai phát biểu?",
+        "A": "Không, tôi có thể chở bạn.",
+        "B": "Quản lý sẽ phát biểu.",
+        "C": "Bài phát biểu rất bổ ích."
+      },
+      "explanation": {
+        "summary": "Chọn B. Manager là người sẽ nói."
+      },
+      "vocabulary": [
+        {
+          "word": "give a speech",
+          "meaning": "phát biểu",
+          "example": "Who's going to give a speech this morning?",
+          "exampleTranslation": "Sáng nay ai phát biểu?"
+        }
+      ],
+      "startSec": 0,
+      "endSec": 18.64,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q12",
@@ -42,11 +65,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "Did you work overtime yesterday?",
+        "A": "I always work on Fridays.",
+        "B": "No, I left at two o'clock.",
+        "C": "Okay, I'll be right there."
+      },
+      "translation": {
+        "prompt": "Hôm qua bạn tăng ca à?",
+        "A": "Thứ Sáu nào tôi cũng làm.",
+        "B": "Không, tôi về lúc hai giờ.",
+        "C": "Được, tôi tới ngay."
+      },
+      "explanation": {
+        "summary": "Chọn B. Phủ nhận và nêu giờ về."
+      },
+      "vocabulary": [
+        {
+          "word": "overtime",
+          "meaning": "ngoài giờ",
+          "example": "Did you work overtime yesterday?",
+          "exampleTranslation": "Hôm qua bạn tăng ca à?"
+        }
+      ],
+      "startSec": 18.64,
+      "endSec": 36.178,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q13",
@@ -62,11 +108,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "C",
+      "transcript": {
+        "prompt": "What do you do for a living?",
+        "A": "Fine, how about you?",
+        "B": "No, I was just leaving.",
+        "C": "I'm a personnel manager."
+      },
+      "translation": {
+        "prompt": "Bạn làm nghề gì?",
+        "A": "Khỏe, còn bạn?",
+        "B": "Không, tôi vừa định đi.",
+        "C": "Tôi là trưởng phòng nhân sự."
+      },
+      "explanation": {
+        "summary": "Chọn C. Hỏi nghề nghiệp nên cần chức danh."
+      },
+      "vocabulary": [
+        {
+          "word": "personnel manager",
+          "meaning": "trưởng phòng nhân sự",
+          "example": "I'm a personnel manager.",
+          "exampleTranslation": "Tôi là trưởng phòng nhân sự."
+        }
+      ],
+      "startSec": 36.178,
+      "endSec": 52.996,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q14",
@@ -82,11 +151,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "C",
+      "transcript": {
+        "prompt": "When are you going shopping?",
+        "A": "In Rome.",
+        "B": "I'm just browsing.",
+        "C": "Right after lunch."
+      },
+      "translation": {
+        "prompt": "Khi nào bạn đi mua sắm?",
+        "A": "Ở Rome.",
+        "B": "Tôi chỉ xem thôi.",
+        "C": "Ngay sau bữa trưa."
+      },
+      "explanation": {
+        "summary": "Chọn C. Nêu mốc thời gian sau bữa ăn."
+      },
+      "vocabulary": [
+        {
+          "word": "browsing",
+          "meaning": "xem qua",
+          "example": "I'm just browsing.",
+          "exampleTranslation": "Tôi chỉ xem thôi."
+        }
+      ],
+      "startSec": 52.996,
+      "endSec": 68.628,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q15",
@@ -102,11 +194,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "How often do you visit the manufacturing plant?",
+        "A": "Every two weeks.",
+        "B": "For an hour.",
+        "C": "He's staying with a friend."
+      },
+      "translation": {
+        "prompt": "Bạn đến nhà máy sản xuất bao lâu một lần?",
+        "A": "Hai tuần một lần.",
+        "B": "Trong một giờ.",
+        "C": "Anh ấy đang ở cùng bạn."
+      },
+      "explanation": {
+        "summary": "Chọn A. Every chỉ tần suất."
+      },
+      "vocabulary": [
+        {
+          "word": "manufacturing plant",
+          "meaning": "nhà máy sản xuất",
+          "example": "How often do you visit the manufacturing plant?",
+          "exampleTranslation": "Bạn đến nhà máy sản xuất bao lâu một lần?"
+        }
+      ],
+      "startSec": 68.628,
+      "endSec": 85.741,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q16",
@@ -122,11 +237,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "C",
+      "transcript": {
+        "prompt": "Would you prefer to sit in the corner or near the window?",
+        "A": "I highly recommend it.",
+        "B": "No, I haven't sent him a bill yet.",
+        "C": "Either would be fine."
+      },
+      "translation": {
+        "prompt": "Bạn thích ngồi góc phòng hay gần cửa sổ?",
+        "A": "Tôi rất khuyến nghị.",
+        "B": "Chưa, tôi chưa gửi hóa đơn cho anh ấy.",
+        "C": "Chỗ nào cũng được."
+      },
+      "explanation": {
+        "summary": "Chọn C. Either chấp nhận cả hai vị trí."
+      },
+      "vocabulary": [
+        {
+          "word": "either",
+          "meaning": "một trong hai",
+          "example": "Either would be fine.",
+          "exampleTranslation": "Chỗ nào cũng được."
+        }
+      ],
+      "startSec": 85.741,
+      "endSec": 104.181,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q17",
@@ -142,11 +280,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "C",
+      "transcript": {
+        "prompt": "Do you feel any better after the treatment?",
+        "A": "We treat every employee equally.",
+        "B": "The sooner the better.",
+        "C": "Yes, I'm getting better."
+      },
+      "translation": {
+        "prompt": "Bạn đỡ hơn sau điều trị chưa?",
+        "A": "Ta đối xử bình đẳng với mọi nhân viên.",
+        "B": "Càng sớm càng tốt.",
+        "C": "Có, tôi đang khá lên."
+      },
+      "explanation": {
+        "summary": "Chọn C. Xác nhận sức khỏe cải thiện."
+      },
+      "vocabulary": [
+        {
+          "word": "treatment",
+          "meaning": "điều trị",
+          "example": "Do you feel any better after the treatment?",
+          "exampleTranslation": "Bạn đỡ hơn sau điều trị chưa?"
+        }
+      ],
+      "startSec": 104.181,
+      "endSec": 121.538,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q18",
@@ -162,11 +323,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "The central library closes early today, doesn't it?",
+        "A": "No, I canceled it yesterday.",
+        "B": "Yes, that's what the staff said.",
+        "C": "Yes, I'll call him later."
+      },
+      "translation": {
+        "prompt": "Hôm nay thư viện trung tâm đóng sớm nhỉ?",
+        "A": "Không, hôm qua tôi hủy rồi.",
+        "B": "Đúng, nhân viên nói vậy.",
+        "C": "Vâng, tôi gọi anh ấy sau."
+      },
+      "explanation": {
+        "summary": "Chọn B. Xác nhận theo thông báo của nhân viên."
+      },
+      "vocabulary": [
+        {
+          "word": "staff",
+          "meaning": "nhân viên",
+          "example": "Yes, that's what the staff said.",
+          "exampleTranslation": "Đúng, nhân viên nói vậy."
+        }
+      ],
+      "startSec": 121.538,
+      "endSec": 140.617,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q19",
@@ -182,11 +366,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "When can you finish drawing up the schedule?",
+        "A": "Yes, they've been sent.",
+        "B": "This afternoon.",
+        "C": "It's for my colleague."
+      },
+      "translation": {
+        "prompt": "Khi nào bạn lập lịch xong?",
+        "A": "Vâng, đã gửi rồi.",
+        "B": "Chiều nay.",
+        "C": "Dành cho đồng nghiệp tôi."
+      },
+      "explanation": {
+        "summary": "Chọn B. Xác định thời điểm hoàn thành."
+      },
+      "vocabulary": [
+        {
+          "word": "drawing up",
+          "meaning": "soạn thảo",
+          "example": "When can you finish drawing up the schedule?",
+          "exampleTranslation": "Khi nào bạn lập lịch xong?"
+        }
+      ],
+      "startSec": 140.617,
+      "endSec": 157.563,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q20",
@@ -202,11 +409,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "What's the fastest way to get to the station?",
+        "A": "I'd take a taxi.",
+        "B": "It's about an hour by train.",
+        "C": "You'll need to check the departure time."
+      },
+      "translation": {
+        "prompt": "Đến ga cách nào nhanh nhất?",
+        "A": "Tôi sẽ đi taxi.",
+        "B": "Đi tàu mất khoảng một giờ.",
+        "C": "Bạn cần xem giờ khởi hành."
+      },
+      "explanation": {
+        "summary": "Chọn A. Đề xuất phương tiện tới ga."
+      },
+      "vocabulary": [
+        {
+          "word": "departure time",
+          "meaning": "giờ khởi hành",
+          "example": "You'll need to check the departure time.",
+          "exampleTranslation": "Bạn cần xem giờ khởi hành."
+        }
+      ],
+      "startSec": 157.563,
+      "endSec": 175.38,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q21",
@@ -222,11 +452,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "What time are we supposed to be at the conference?",
+        "A": "He went to Paris for a conference.",
+        "B": "Three o'clock, I think.",
+        "C": "At the meeting room."
+      },
+      "translation": {
+        "prompt": "Ta phải có mặt tại hội nghị lúc nào?",
+        "A": "Anh ấy đi Paris dự hội nghị.",
+        "B": "Tôi nghĩ ba giờ.",
+        "C": "Ở phòng họp."
+      },
+      "explanation": {
+        "summary": "Chọn B. Cho biết giờ có mặt."
+      },
+      "vocabulary": [
+        {
+          "word": "conference",
+          "meaning": "hội nghị",
+          "example": "What time are we supposed to be at the conference?",
+          "exampleTranslation": "Ta phải có mặt tại hội nghị lúc nào?"
+        }
+      ],
+      "startSec": 175.38,
+      "endSec": 192.845,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q22",
@@ -242,11 +495,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "Mr. Choi gave an informative presentation yesterday, didn't he?",
+        "A": "Yes, I enjoyed it very much.",
+        "B": "No, I like tea more than coffee.",
+        "C": "He didn't give a reason."
+      },
+      "translation": {
+        "prompt": "Bài thuyết trình hôm qua của ông Choi bổ ích nhỉ?",
+        "A": "Đúng, tôi rất thích.",
+        "B": "Không, tôi thích trà hơn cà phê.",
+        "C": "Ông ấy không nêu lý do."
+      },
+      "explanation": {
+        "summary": "Chọn A. Đồng tình và bày tỏ thích thú."
+      },
+      "vocabulary": [
+        {
+          "word": "informative",
+          "meaning": "bổ ích",
+          "example": "Mr. Choi gave an informative presentation yesterday, didn't he?",
+          "exampleTranslation": "Bài thuyết trình hôm qua của ông Choi bổ ích nhỉ?"
+        }
+      ],
+      "startSec": 192.845,
+      "endSec": 211.841,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q23",
@@ -262,11 +538,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "That financial company is hiring more consultants, isn't it?",
+        "A": "Because of the high interest rate.",
+        "B": "Yes, they're trying to find the right person.",
+        "C": "Please send this check to Mr. Chang."
+      },
+      "translation": {
+        "prompt": "Công ty tài chính đó đang tuyển thêm tư vấn viên nhỉ?",
+        "A": "Vì lãi suất cao.",
+        "B": "Đúng, họ đang tìm người phù hợp.",
+        "C": "Hãy gửi séc này cho ông Chang."
+      },
+      "explanation": {
+        "summary": "Chọn B. Xác nhận việc tuyển người."
+      },
+      "vocabulary": [
+        {
+          "word": "consultants",
+          "meaning": "chuyên viên tư vấn",
+          "example": "That financial company is hiring more consultants, isn't it?",
+          "exampleTranslation": "Công ty tài chính đó đang tuyển thêm tư vấn viên nhỉ?"
+        }
+      ],
+      "startSec": 211.841,
+      "endSec": 231.785,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q24",
@@ -282,11 +581,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "C",
+      "transcript": {
+        "prompt": "Where will you stay in Brussels?",
+        "A": "Yes, I was just leaving.",
+        "B": "In half an hour.",
+        "C": "At the Clearview Hotel."
+      },
+      "translation": {
+        "prompt": "Bạn sẽ ở đâu tại Brussels?",
+        "A": "Vâng, tôi vừa định đi.",
+        "B": "Nửa giờ nữa.",
+        "C": "Tại khách sạn Clearview."
+      },
+      "explanation": {
+        "summary": "Chọn C. Tên khách sạn chỉ nơi lưu trú."
+      },
+      "vocabulary": [
+        {
+          "word": "stay",
+          "meaning": "lưu trú",
+          "example": "Where will you stay in Brussels?",
+          "exampleTranslation": "Bạn sẽ ở đâu tại Brussels?"
+        }
+      ],
+      "startSec": 231.785,
+      "endSec": 248.6,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q25",
@@ -302,11 +624,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "He plans to improve the product quality, right?",
+        "A": "Yes, that's his idea.",
+        "B": "No, to the marketing department.",
+        "C": "On the right side."
+      },
+      "translation": {
+        "prompt": "Anh ấy định nâng chất lượng sản phẩm đúng không?",
+        "A": "Đúng, đó là ý anh ấy.",
+        "B": "Không, tới phòng tiếp thị.",
+        "C": "Bên phải."
+      },
+      "explanation": {
+        "summary": "Chọn A. Xác nhận kế hoạch, right dùng để hỏi lại."
+      },
+      "vocabulary": [
+        {
+          "word": "improve",
+          "meaning": "cải thiện",
+          "example": "He plans to improve the product quality, right?",
+          "exampleTranslation": "Anh ấy định nâng chất lượng sản phẩm đúng không?"
+        }
+      ],
+      "startSec": 248.6,
+      "endSec": 266.689,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q26",
@@ -322,11 +667,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "C",
+      "transcript": {
+        "prompt": "You're taking the summer business course, aren't you?",
+        "A": "No, I usually take a bus.",
+        "B": "Last summer in Hong Kong.",
+        "C": "Yes, I'm planning to."
+      },
+      "translation": {
+        "prompt": "Bạn sẽ học khóa kinh doanh mùa hè nhỉ?",
+        "A": "Không, tôi thường đi xe buýt.",
+        "B": "Hè trước ở Hồng Kông.",
+        "C": "Vâng, tôi định thế."
+      },
+      "explanation": {
+        "summary": "Chọn C. Xác nhận dự định tham gia khóa học."
+      },
+      "vocabulary": [
+        {
+          "word": "course",
+          "meaning": "khóa học",
+          "example": "You're taking the summer business course, aren't you?",
+          "exampleTranslation": "Bạn sẽ học khóa kinh doanh mùa hè nhỉ?"
+        }
+      ],
+      "startSec": 266.689,
+      "endSec": 284.468,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q27",
@@ -342,11 +710,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "Would you like a ride back to the airport?",
+        "A": "Thanks, I'd appreciate it.",
+        "B": "You're right, it's on the sixth.",
+        "C": "Yes, it's near the airport."
+      },
+      "translation": {
+        "prompt": "Bạn muốn tôi chở lại sân bay không?",
+        "A": "Cảm ơn, được vậy thì tốt.",
+        "B": "Đúng rồi, vào ngày sáu.",
+        "C": "Vâng, gần sân bay."
+      },
+      "explanation": {
+        "summary": "Chọn A. Cảm ơn để nhận lời đi nhờ."
+      },
+      "vocabulary": [
+        {
+          "word": "a ride",
+          "meaning": "chuyến đi nhờ",
+          "example": "Would you like a ride back to the airport?",
+          "exampleTranslation": "Bạn muốn tôi chở lại sân bay không?"
+        }
+      ],
+      "startSec": 284.468,
+      "endSec": 301.536,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q28",
@@ -362,11 +753,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "Should we review this translation today or put it off until tomorrow?",
+        "A": "We need to make the revisions today.",
+        "B": "Yes, just put them in the recycling box.",
+        "C": "The view is fantastic."
+      },
+      "translation": {
+        "prompt": "Ta rà bản dịch hôm nay hay hoãn đến mai?",
+        "A": "Ta cần sửa hôm nay.",
+        "B": "Vâng, cứ cho chúng vào thùng tái chế.",
+        "C": "Cảnh tuyệt đẹp."
+      },
+      "explanation": {
+        "summary": "Chọn A. Chọn sửa trong hôm nay."
+      },
+      "vocabulary": [
+        {
+          "word": "put it off",
+          "meaning": "trì hoãn",
+          "example": "Should we review this translation today or put it off until tomorrow?",
+          "exampleTranslation": "Ta rà bản dịch hôm nay hay hoãn đến mai?"
+        }
+      ],
+      "startSec": 301.536,
+      "endSec": 321.945,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q29",
@@ -382,11 +796,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "C",
+      "transcript": {
+        "prompt": "Is it going to cost a lot to repair your computer?",
+        "A": "I'm going to rent a beach house for the weekend.",
+        "B": "Yes, many times.",
+        "C": "The maintenance man didn't think so."
+      },
+      "translation": {
+        "prompt": "Sửa máy tính của bạn có tốn nhiều không?",
+        "A": "Tôi sẽ thuê nhà ven biển cuối tuần.",
+        "B": "Có, nhiều lần.",
+        "C": "Thợ bảo trì không nghĩ vậy."
+      },
+      "explanation": {
+        "summary": "Chọn C. Theo người thợ thì chi phí không cao."
+      },
+      "vocabulary": [
+        {
+          "word": "repair",
+          "meaning": "sửa chữa",
+          "example": "Is it going to cost a lot to repair your computer?",
+          "exampleTranslation": "Sửa máy tính của bạn có tốn nhiều không?"
+        }
+      ],
+      "startSec": 321.945,
+      "endSec": 340.797,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q30",
@@ -402,11 +839,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "Why don't you take a day off to prepare for your trip?",
+        "A": "Yes, I suppose I'd better.",
+        "B": "Yes, I work at a manufacturing plant.",
+        "C": "He's just taking off his coat."
+      },
+      "translation": {
+        "prompt": "Sao bạn không nghỉ một ngày chuẩn bị chuyến đi?",
+        "A": "Ừ, chắc tôi nên thế.",
+        "B": "Vâng, tôi làm ở nhà máy.",
+        "C": "Anh ấy đang cởi áo khoác."
+      },
+      "explanation": {
+        "summary": "Chọn A. Đồng ý với gợi ý nghỉ phép."
+      },
+      "vocabulary": [
+        {
+          "word": "take a day off",
+          "meaning": "nghỉ một ngày",
+          "example": "Why don't you take a day off to prepare for your trip?",
+          "exampleTranslation": "Sao bạn không nghỉ một ngày chuẩn bị chuyến đi?"
+        }
+      ],
+      "startSec": 340.797,
+      "endSec": 359.231,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q31",
@@ -422,11 +882,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "Will you be able to take some calls or should I ask Mr. Chan?",
+        "A": "He didn't make it on time.",
+        "B": "If the phone rings, I'll answer it.",
+        "C": "Okay, I'll call you soon."
+      },
+      "translation": {
+        "prompt": "Bạn nghe điện thoại giúp được không hay tôi nhờ ông Chan?",
+        "A": "Ông ấy không đến kịp.",
+        "B": "Nếu điện thoại reo tôi sẽ nghe.",
+        "C": "Được, tôi sẽ sớm gọi bạn."
+      },
+      "explanation": {
+        "summary": "Chọn B. Nhận nghe điện thoại đến."
+      },
+      "vocabulary": [
+        {
+          "word": "take some calls",
+          "meaning": "nhận vài cuộc gọi",
+          "example": "Will you be able to take some calls or should I ask Mr. Chan?",
+          "exampleTranslation": "Bạn nghe điện thoại giúp được không hay tôi nhờ ông Chan?"
+        }
+      ],
+      "startSec": 359.231,
+      "endSec": 378.893,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q32",
@@ -442,11 +925,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "Why isn't the seafood restaurant open?",
+        "A": "It closes every Friday.",
+        "B": "I can't see the sign.",
+        "C": "The soup is very tasty."
+      },
+      "translation": {
+        "prompt": "Sao nhà hàng hải sản không mở?",
+        "A": "Thứ Sáu nào cũng đóng.",
+        "B": "Tôi không thấy biển.",
+        "C": "Súp rất ngon."
+      },
+      "explanation": {
+        "summary": "Chọn A. Giải thích bằng lịch nghỉ định kỳ."
+      },
+      "vocabulary": [
+        {
+          "word": "seafood",
+          "meaning": "hải sản",
+          "example": "Why isn't the seafood restaurant open?",
+          "exampleTranslation": "Sao nhà hàng hải sản không mở?"
+        }
+      ],
+      "startSec": 378.893,
+      "endSec": 396.42,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q33",
@@ -462,11 +968,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "Don't you want to contact someone downstairs and let them know the machine is broken?",
+        "A": "Yes, we check regularly.",
+        "B": "No, I can fix it.",
+        "C": "Thanks, but I had a late breakfast."
+      },
+      "translation": {
+        "prompt": "Bạn không muốn báo người dưới lầu là máy hỏng sao?",
+        "A": "Vâng, chúng tôi kiểm tra thường xuyên.",
+        "B": "Không, tôi tự sửa được.",
+        "C": "Cảm ơn, nhưng tôi ăn sáng muộn."
+      },
+      "explanation": {
+        "summary": "Chọn B. Tự sửa được nên không cần gọi."
+      },
+      "vocabulary": [
+        {
+          "word": "downstairs",
+          "meaning": "ở tầng dưới",
+          "example": "Don't you want to contact someone downstairs and let them know the machine is broken?",
+          "exampleTranslation": "Bạn không muốn báo người dưới lầu là máy hỏng sao?"
+        }
+      ],
+      "startSec": 396.42,
+      "endSec": 415.989,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q34",
@@ -482,11 +1011,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "Have they hired a professional advertising company or are they waiting?",
+        "A": "They've just offered some company the work.",
+        "B": "There is an excellent restaurant near here.",
+        "C": "It can wait until the morning."
+      },
+      "translation": {
+        "prompt": "Họ thuê công ty quảng cáo chuyên nghiệp rồi hay vẫn chờ?",
+        "A": "Họ vừa đề nghị giao việc cho một công ty.",
+        "B": "Gần đây có nhà hàng rất ngon.",
+        "C": "Để đến sáng cũng được."
+      },
+      "explanation": {
+        "summary": "Chọn A. Đã liên hệ giao việc cho một đơn vị."
+      },
+      "vocabulary": [
+        {
+          "word": "advertising",
+          "meaning": "quảng cáo",
+          "example": "Have they hired a professional advertising company or are they waiting?",
+          "exampleTranslation": "Họ thuê công ty quảng cáo chuyên nghiệp rồi hay vẫn chờ?"
+        }
+      ],
+      "startSec": 415.989,
+      "endSec": 436.143,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q35",
@@ -502,11 +1054,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "Who is making the hotel reservation?",
+        "A": "The hotel was already booked.",
+        "B": "Perhaps Mr. Chung.",
+        "C": "Submit it by email."
+      },
+      "translation": {
+        "prompt": "Ai đang đặt phòng khách sạn?",
+        "A": "Khách sạn đã được đặt.",
+        "B": "Có lẽ là ông Chung.",
+        "C": "Nộp qua email."
+      },
+      "explanation": {
+        "summary": "Chọn B. Nêu người có thể phụ trách."
+      },
+      "vocabulary": [
+        {
+          "word": "perhaps",
+          "meaning": "có lẽ",
+          "example": "Perhaps Mr. Chung.",
+          "exampleTranslation": "Có lẽ là ông Chung."
+        }
+      ],
+      "startSec": 436.143,
+      "endSec": 453.739,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q36",
@@ -522,11 +1097,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "Shouldn't we buy the theater tickets in advance?",
+        "A": "Let's go to a movie tonight.",
+        "B": "That's a great idea.",
+        "C": "About advances in construction technology."
+      },
+      "translation": {
+        "prompt": "Ta nên mua vé xem kịch trước nhỉ?",
+        "A": "Tối nay đi xem phim nhé.",
+        "B": "Ý hay đấy.",
+        "C": "Về tiến bộ trong công nghệ xây dựng."
+      },
+      "explanation": {
+        "summary": "Chọn B. Đồng ý mua vé trước."
+      },
+      "vocabulary": [
+        {
+          "word": "in advance",
+          "meaning": "trước",
+          "example": "Shouldn't we buy the theater tickets in advance?",
+          "exampleTranslation": "Ta nên mua vé xem kịch trước nhỉ?"
+        }
+      ],
+      "startSec": 453.739,
+      "endSec": 472.6,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q37",
@@ -542,11 +1140,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "Why did Mr. Ladd leave without the required document?",
+        "A": "He's returning for it after the meeting.",
+        "B": "He has already typed the document.",
+        "C": "There is none left."
+      },
+      "translation": {
+        "prompt": "Sao ông Ladd đi mà không mang tài liệu bắt buộc?",
+        "A": "Ông ấy sẽ quay lại lấy sau cuộc họp.",
+        "B": "Ông ấy đánh máy xong rồi.",
+        "C": "Không còn gì."
+      },
+      "explanation": {
+        "summary": "Chọn A. Kế hoạch quay lại lấy giải thích việc để tài liệu lại."
+      },
+      "vocabulary": [
+        {
+          "word": "required",
+          "meaning": "bắt buộc",
+          "example": "Why did Mr. Ladd leave without the required document?",
+          "exampleTranslation": "Sao ông Ladd đi mà không mang tài liệu bắt buộc?"
+        }
+      ],
+      "startSec": 472.6,
+      "endSec": 491.415,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q38",
@@ -562,11 +1183,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "B",
+      "transcript": {
+        "prompt": "How many customers do you visit in a week on average?",
+        "A": "I usually take a taxi.",
+        "B": "Between seven and ten.",
+        "C": "Two weeks ago."
+      },
+      "translation": {
+        "prompt": "Trung bình mỗi tuần bạn gặp bao nhiêu khách?",
+        "A": "Tôi thường đi taxi.",
+        "B": "Từ bảy đến mười.",
+        "C": "Hai tuần trước."
+      },
+      "explanation": {
+        "summary": "Chọn B. Cho biết khoảng số khách."
+      },
+      "vocabulary": [
+        {
+          "word": "on average",
+          "meaning": "trung bình",
+          "example": "How many customers do you visit in a week on average?",
+          "exampleTranslation": "Trung bình mỗi tuần bạn gặp bao nhiêu khách?"
+        }
+      ],
+      "startSec": 491.415,
+      "endSec": 509.037,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q39",
@@ -582,11 +1226,34 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "A",
+      "transcript": {
+        "prompt": "Who can help me install this program?",
+        "A": "I have some time after the morning meeting.",
+        "B": "Yes, they were installed this morning.",
+        "C": "He's in front of the building."
+      },
+      "translation": {
+        "prompt": "Ai giúp tôi cài chương trình này được?",
+        "A": "Tôi rảnh sau cuộc họp sáng.",
+        "B": "Vâng, chúng được cài sáng nay.",
+        "C": "Anh ấy ở trước tòa nhà."
+      },
+      "explanation": {
+        "summary": "Chọn A. Ngầm đề nghị giúp sau cuộc họp."
+      },
+      "vocabulary": [
+        {
+          "word": "install",
+          "meaning": "cài đặt",
+          "example": "Who can help me install this program?",
+          "exampleTranslation": "Ai giúp tôi cài chương trình này được?"
+        }
+      ],
+      "startSec": 509.037,
+      "endSec": 527.531,
+      "answerStatus": "practice",
+      "scorable": true
     },
     {
       "id": "P2_T04_Q40",
@@ -602,11 +1269,37 @@
         "B",
         "C"
       ],
-      "correctAnswer": null,
-      "transcript": null,
-      "translation": null,
-      "explanation": null,
-      "vocabulary": []
+      "correctAnswer": "C",
+      "transcript": {
+        "prompt": "Do you know the password to access the network?",
+        "A": "They passed the test.",
+        "B": "It was blocked by a password.",
+        "C": "I'm sorry, I have no idea."
+      },
+      "translation": {
+        "prompt": "Bạn biết mật khẩu truy cập mạng không?",
+        "A": "Họ thi đỗ.",
+        "B": "Nó bị khóa bằng mật khẩu.",
+        "C": "Xin lỗi, tôi không biết."
+      },
+      "explanation": {
+        "summary": "Chọn C. Thừa nhận không biết mật khẩu."
+      },
+      "vocabulary": [
+        {
+          "word": "access",
+          "meaning": "truy cập",
+          "example": "Do you know the password to access the network?",
+          "exampleTranslation": "Bạn biết mật khẩu truy cập mạng không?"
+        }
+      ],
+      "startSec": 527.531,
+      "endSec": 545.54,
+      "answerStatus": "practice",
+      "scorable": true
     }
-  ]
+  ],
+  "answerSource": "audio_inference",
+  "transcriptSource": "audio_transcription",
+  "scorableCount": 30
 }
