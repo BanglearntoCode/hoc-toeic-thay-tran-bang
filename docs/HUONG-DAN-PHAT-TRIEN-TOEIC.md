@@ -2,7 +2,7 @@
 
 Tài liệu ngữ cảnh cho các lần phát triển tiếp theo (kể cả bằng Claude Code). Đọc kỹ trước khi sửa khóa TOEIC.
 
-**Trạng thái hiện tại: giai đoạn 1 – chỉ có khung khóa học.** Cả 7 Part ở trạng thái `updating`. Chưa có câu hỏi, audio, hình ảnh, đáp án, làm bài, chấm điểm hay nộp bài.
+**Trạng thái hiện tại:** Listening Part 1 đã mở (`available`, 10 đề × 10 câu, làm bài và chấm ngay trên trình duyệt – xem mục 12). Part 2–7 vẫn `updating`.
 
 ## 1. Kiến trúc
 
@@ -135,3 +135,14 @@ Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript,
 - CSS TOEIC chỉ trong `assets/css/toeic.css` dưới `.toeic-page`. Sửa `style.css` dùng chung phải tối thiểu (giai đoạn 1 chỉ thêm thu gọn menu ở 761–900px vì menu có thêm mục thứ tư).
 - Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`: đổi `?v=` trong mọi trang HTML (`index.html`, `grammar.html`, `tenses.html`, `bai-tap.html`, `topic.html`, `toeic.html`, `toeic-part.html`) cùng một giá trị.
 - Kiểm thử bằng `python3 -m http.server 8000`; khi thử nộp bài phải giả lập Apps Script, không gửi vào Google Sheets thật.
+
+## 12. Listening Part 1 (đã tích hợp)
+
+- Dữ liệu: `data/KHOA_LUYEN_DE_TOEIC/LISTENING/PART_1/` (`index.json`, `test_01..10/{data.json, audio/, questions/, preview/}`), xem README trong thư mục.
+- Module: `assets/js/toeic/parts/part-1.js` (đăng ký `TOEIC_L_P1`); giao diện trong `assets/css/toeic.css` (tiền tố `p1-`). `toeic-part.js` truyền thêm `ctx.section`, `ctx.setFocus(bool)` (body `.toeic-focus` ẩn phần giới thiệu khi làm bài).
+- URL tài nguyên: `indexURL` = URL tuyệt đối của `index.json` (tính từ `document.baseURI`); `dataURL = new URL(test.data, indexURL)`; `audio = new URL(data.audio, dataURL)`; PDF `new URL(q.image, dataURL)`; ảnh WebP = `q.image` đổi `questions/` → `preview/`, `.pdf` → `.webp`. Mọi URL phải nằm trong thư mục Part 1.
+- Màn hình theo hash: danh sách (trống), `#test-01`, `#test-01-ket-qua`, `#test-01-luyen-lai`, `#test-01-luyen-lai-ket-qua`.
+- Audio: một `<audio controls preload="none">` cho cả đề, không tự phát; tốc độ 0.75–1.25×. Chuyển câu/chọn đáp án/phóng to không đụng tới audio; rời đề → dừng và gỡ audio.
+- Lưu cục bộ (website không có tài khoản): bài dở `tb-toeic-draft-v1-TOEIC_L_P1-<ID đề>[-retry]` (kèm `DATA_VERSION`, danh sách ID câu, vị trí audio); lịch sử `tb-toeic-history-v1-TOEIC_L_P1` (tối đa 20 lần/đề, mỗi lần có `attemptId` để không ghi trùng). Không gửi Google Sheets.
+- Chấm: so đáp án đã chọn với `correctAnswer`; điểm = số đúng / tổng câu và %, tách Sai và Bỏ trống. Không quy đổi thang 990.
+- Luyện lại câu sai và bỏ trống: giữ số câu gốc, audio đầy đủ (học sinh tự tua); lưu `mode: "retry"`, không thay điểm bài gốc trên danh sách.

@@ -6,6 +6,7 @@
  *  - status "updating": hiện thông báo đang cập nhật, không có nút làm bài.
  *  - status "available" (giai đoạn sau): gọi module làm bài của Part đã đăng ký qua
  *    App.Toeic.registerPartModule(); module lỗi chỉ ảnh hưởng Part đó.
+ *    ctx gửi cho module: { course, dataRoot, section (thẻ "Danh sách đề luyện tập"), setFocus(bool) }.
  */
 (function () {
   "use strict";
@@ -63,7 +64,13 @@
       const mod = Toeic.getPartModule(part.id);
       if (!mod) { container.append(updatingNotice()); return; }
       try {
-        mod.mount(container, part, { course, dataRoot: String(course.DATA_ROOT || "").replace(/\/+$/, "") + "/" + part.dataRoot });
+        mod.mount(container, part, {
+          course,
+          dataRoot: String(course.DATA_ROOT || "").replace(/\/+$/, "") + "/" + part.dataRoot,
+          section: container.closest(".toeic-practice"),
+          // Chế độ làm bài: ẩn phần giới thiệu Part, nút và thanh chuyển Part để dành chỗ cho bài làm.
+          setFocus: (on) => document.body.classList.toggle("toeic-focus", !!on)
+        });
       } catch (e) {
         console.error("[TOEIC] Module " + part.id + " lỗi:", e);
         container.innerHTML = "";

@@ -24,8 +24,9 @@
       "titleVi": "Mô tả tranh",
       "description": "Nghe các câu mô tả và lựa chọn câu phù hợp nhất với hình ảnh.",
       "icon": "photo",
-      "status": "updating",
-      "dataRoot": "LISTENING/PART_1/"
+      "status": "available",
+      "dataRoot": "LISTENING/PART_1/",
+      "module": "assets/js/toeic/parts/part-1.js"
     },
     {
       "id": "TOEIC_L_P2",

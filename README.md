@@ -8,7 +8,7 @@ Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) 
 | Luyện tập 12 thì trong tiếng Anh | `tenses` | `KHOA_LUYEN_12_THI` | `tenses.html` | `data/KHOA_LUYEN_12_THI/` | `DAP_AN_12_THI` |
 | Luyện đề TOEIC (theo Part) | `toeic` | `KHOA_LUYEN_DE_TOEIC` | `toeic.html` | `data/KHOA_LUYEN_DE_TOEIC/` | (chưa có – giai đoạn sau) |
 
-Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có trang riêng `toeic.html` và `toeic-part.html?part=1..7`. Giai đoạn 1 mới có khung khóa học, cả 7 Part đang "Đang cập nhật" (chưa làm bài/nộp bài). Chi tiết: [docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md](docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md).
+Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có trang riêng `toeic.html` và `toeic-part.html?part=1..7`. Listening Part 1 đã mở: 10 đề, làm bài với audio chung, chấm và chữa ngay trên trình duyệt (lưu trên máy học sinh, không gửi Google Sheets). Part 2–7 đang "Đang cập nhật". Chi tiết: [docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md](docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md).
 
 Hai khóa ngữ pháp dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
 
@@ -47,8 +47,9 @@ data/KHOA_LUYEN_12_THI/      Khóa 12 thì: hiện chỉ có danh_sach_buoi.json
 toeic.html                 Trang tổng quan khóa Luyện đề TOEIC (<body data-course="toeic">)
 toeic-part.html            Trang riêng từng Part: toeic-part.html?part=1..7
 assets/css/toeic.css       Giao diện riêng khóa TOEIC (mọi quy tắc nằm trong .toeic-page)
-assets/js/toeic/           toeic-common.js (App.Toeic), toeic-home.js, toeic-part.js
+assets/js/toeic/           toeic-common.js (App.Toeic), toeic-home.js, toeic-part.js, parts/part-1.js (Listening Part 1)
 data/KHOA_LUYEN_DE_TOEIC/    danh_sach_part.json (metadata 7 Part) + LISTENING/PART_1..4, READING/PART_5..7
+                           (PART_1 có index.json + test_01..10: data.json, audio MP3, ảnh WebP, PDF)
 docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md  Kiến trúc và quy ước phát triển khóa TOEIC
 data/topics.js             Các khóa "Sắp ra mắt" ở trang chủ (+ dữ liệu trang cũ)
 tools/dong_bo_hoc_lieu.py  Đồng bộ học liệu + xuất CSV đáp án
