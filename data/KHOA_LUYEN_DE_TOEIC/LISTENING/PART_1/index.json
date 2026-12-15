@@ -1,0 +1,92 @@
+{
+  "courseId": "toeic_listening",
+  "partId": "part_1",
+  "part": 1,
+  "title": "Listening Part 1",
+  "subtitle": "Photographs",
+  "titleVi": "Mô tả tranh",
+  "totalTests": 10,
+  "totalQuestions": 100,
+  "tests": [
+    {
+      "id": "P1_T01",
+      "test": 1,
+      "title": "Test 01",
+      "totalQuestions": 10,
+      "data": "test_01/data.json",
+      "audio": "test_01/audio/test_01.mp3"
+    },
+    {
+      "id": "P1_T02",
+      "test": 2,
+      "title": "Test 02",
+      "totalQuestions": 10,
+      "data": "test_02/data.json",
+      "audio": "test_02/audio/test_02.mp3"
+    },
+    {
+      "id": "P1_T03",
+      "test": 3,
+      "title": "Test 03",
+      "totalQuestions": 10,
+      "data": "test_03/data.json",
+      "audio": "test_03/audio/test_03.mp3"
+    },
+    {
+      "id": "P1_T04",
+      "test": 4,
+      "title": "Test 04",
+      "totalQuestions": 10,
+      "data": "test_04/data.json",
+      "audio": "test_04/audio/test_04.mp3"
+    },
+    {
+      "id": "P1_T05",
+      "test": 5,
+      "title": "Test 05",
+      "totalQuestions": 10,
+      "data": "test_05/data.json",
+      "audio": "test_05/audio/test_05.mp3"
+    },
+    {
+      "id": "P1_T06",
+      "test": 6,
+      "title": "Test 06",
+      "totalQuestions": 10,
+      "data": "test_06/data.json",
+      "audio": "test_06/audio/test_06.mp3"
+    },
+    {
+      "id": "P1_T07",
+      "test": 7,
+      "title": "Test 07",
+      "totalQuestions": 10,
+      "data": "test_07/data.json",
+      "audio": "test_07/audio/test_07.mp3"
+    },
+    {
+      "id": "P1_T08",
+      "test": 8,
+      "title": "Test 08",
+      "totalQuestions": 10,
+      "data": "test_08/data.json",
+      "audio": "test_08/audio/test_08.mp3"
+    },
+    {
+      "id": "P1_T09",
+      "test": 9,
+      "title": "Test 09",
+      "totalQuestions": 10,
+      "data": "test_09/data.json",
+      "audio": "test_09/audio/test_09.mp3"
+    },
+    {
+      "id": "P1_T10",
+      "test": 10,
+      "title": "Test 10",
+      "totalQuestions": 10,
+      "data": "test_10/data.json",
+      "audio": "test_10/audio/test_10.mp3"
+    }
+  ]
+}
