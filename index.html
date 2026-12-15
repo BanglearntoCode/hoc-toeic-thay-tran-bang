@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
   <!-- Trang chủ dùng giao diện Landing Page (assets/landing/). Không tải style.css/home.css của trang làm bài. -->
-  <link rel="stylesheet" href="assets/landing/css/styles.css?v=20261214d">
-  <link rel="stylesheet" href="assets/landing/css/integration.css?v=20261214d">
+  <link rel="stylesheet" href="assets/landing/css/styles.css?v=20261215a">
+  <link rel="stylesheet" href="assets/landing/css/integration.css?v=20261215a">
 </head>
 <body class="landing-home">
   <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
@@ -44,6 +44,7 @@
           <div class="nav-sub" aria-label="Các khóa học">
             <a href="grammar.html" class="nav-sub-link">25 chuyên đề ngữ pháp</a>
             <a href="tenses.html" class="nav-sub-link">Luyện tập 12 thì</a>
+            <a href="toeic.html" class="nav-sub-link">Luyện đề TOEIC</a>
             <a href="#sap-ra-mat" class="nav-sub-link">Các khóa sắp ra mắt</a>
           </div>
         </div>
@@ -103,10 +104,11 @@
           <p>Lựa chọn khóa học phù hợp và bắt đầu luyện tập cùng thầy ngay hôm nay.</p>
         </div>
 
-        <!-- Hai khóa đang mở. Trạng thái [data-status] được assets/js/home.js cập nhật từ danh_sach_buoi.json.
+        <!-- Các khóa đang mở (25 chuyên đề, 12 thì, Luyện đề TOEIC). Trạng thái [data-status] được assets/js/home.js cập nhật từ danh_sach_buoi.json
+             (khóa TOEIC: data/KHOA_LUYEN_DE_TOEIC/danh_sach_part.json).
              Khóa mới khai báo trong config.js (có HOME, PAGE) được home.js tự thêm vào lưới,
              rồi assets/landing/js/integration.js chuyển sang giao diện thẻ Landing Page. -->
-        <div class="online-grid" id="courses">
+        <div class="online-grid is-many" id="courses">
           <article class="online-course" data-course="grammar">
             <div class="online-head">
               <div class="online-badges">
@@ -150,6 +152,28 @@
                 <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Kiểm tra tổng hợp cuối khóa</li>
               </ul>
               <a class="btn btn-primary btn-lg btn-block online-go" href="tenses.html">Vào học ngay<span class="visually-hidden"> khóa Luyện tập 12 thì</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="online-course" data-course="toeic">
+            <div class="online-head">
+              <div class="online-badges">
+                <span class="badge badge-coming course-status" data-status>Đang cập nhật</span>
+                <span class="pill pill-gold">Luyện đề trực tuyến</span>
+              </div>
+              <h3 class="online-title">Luyện đề TOEIC</h3>
+              <p class="online-desc">Luyện tập đầy đủ 7 Part của bài thi TOEIC Listening &amp; Reading theo từng dạng câu hỏi.</p>
+            </div>
+            <div class="online-body">
+              <dl class="online-stats">
+                <div><dt>Listening</dt><dd>4 Part</dd></div>
+                <div><dt>Reading</dt><dd>3 Part</dd></div>
+              </dl>
+              <ul class="online-list">
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>4 phần Listening</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>3 phần Reading</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>7 phần luyện tập riêng biệt</li>
+              </ul>
+              <a class="btn btn-primary btn-lg btn-block online-go" href="toeic.html">Vào khóa học<span class="visually-hidden"> Luyện đề TOEIC</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </article>
         </div>
@@ -263,6 +287,7 @@
       <nav class="footer-links" aria-label="Liên kết chân trang">
         <a href="grammar.html">25 chuyên đề ngữ pháp</a>
         <a href="tenses.html">Luyện tập 12 thì</a>
+        <a href="toeic.html">Luyện đề TOEIC</a>
         <a href="#giao-vien">Đội ngũ giáo viên</a>
         <a href="#lien-he">Liên hệ</a>
       </nav>
@@ -304,14 +329,14 @@
   </svg>
 
   <!-- Hệ thống khóa học của web bài tập (giữ nguyên, chỉ đọc cấu hình) -->
-  <script src="data/topics.js?v=20261214c"></script>
-  <script src="assets/js/config.js?v=20261214c"></script>
-  <script src="assets/js/common.js?v=20261214c"></script>
-  <script src="assets/js/home.js?v=20261214c"></script>
+  <script src="data/topics.js?v=20261215a"></script>
+  <script src="assets/js/config.js?v=20261215a"></script>
+  <script src="assets/js/common.js?v=20261215a"></script>
+  <script src="assets/js/home.js?v=20261215a"></script>
   <!-- Giao diện Landing Page (chỉ tải ở trang chủ). header.js không tải ở đây vì main.js đã xử lý menu. -->
-  <script src="assets/landing/js/content.js?v=20261214d"></script>
-  <script src="assets/landing/js/testimonials.js?v=20261214d"></script>
-  <script src="assets/landing/js/main.js?v=20261214d"></script>
-  <script src="assets/landing/js/integration.js?v=20261214d"></script>
+  <script src="assets/landing/js/content.js?v=20261215a"></script>
+  <script src="assets/landing/js/testimonials.js?v=20261215a"></script>
+  <script src="assets/landing/js/main.js?v=20261215a"></script>
+  <script src="assets/landing/js/integration.js?v=20261215a"></script>
 </body>
 </html>

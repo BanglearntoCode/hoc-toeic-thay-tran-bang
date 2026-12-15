@@ -6,11 +6,15 @@ Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) 
 |---|---|---|---|---|---|
 | Khóa 25 chuyên đề ngữ pháp | `grammar` | `KHOA_NGU_PHAP_25_BUOI` | `grammar.html` | `data/KHOA_NGU_PHAP_25_BUOI/` | `DAP_AN` |
 | Luyện tập 12 thì trong tiếng Anh | `tenses` | `KHOA_LUYEN_12_THI` | `tenses.html` | `data/KHOA_LUYEN_12_THI/` | `DAP_AN_12_THI` |
+| Luyện đề TOEIC (theo Part) | `toeic` | `KHOA_LUYEN_DE_TOEIC` | `toeic.html` | `data/KHOA_LUYEN_DE_TOEIC/` | (chưa có – giai đoạn sau) |
 
-Cả hai khóa dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
+Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có trang riêng `toeic.html` và `toeic-part.html?part=1..7`. Giai đoạn 1 mới có khung khóa học, cả 7 Part đang "Đang cập nhật" (chưa làm bài/nộp bài). Chi tiết: [docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md](docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md).
+
+Hai khóa ngữ pháp dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
 
 ## Chức năng
-- **Trang chủ** (`index.html`): giới thiệu thương hiệu, thẻ các khóa học (tạo từ `SITE_CONFIG.COURSES`), các khóa luyện đề TOEIC/IELTS hiển thị "Sắp ra mắt".
+- **Trang chủ** (`index.html`): giới thiệu thương hiệu, thẻ 3 khóa đang mở (25 chuyên đề, 12 thì, Luyện đề TOEIC → `toeic.html`), các khóa IELTS và lớp khác hiển thị "Sắp ra mắt".
+- **Khóa Luyện đề TOEIC** (`toeic.html`): 2 nhóm Listening (Part 1–4) và Reading (Part 5–7), đọc từ `data/KHOA_LUYEN_DE_TOEIC/danh_sach_part.json`; mỗi Part có trang riêng `toeic-part.html?part=N` (hiện hiển thị "Đang cập nhật").
 - **Danh sách buổi** (`grammar.html`, `tenses.html`): đọc `danh_sach_buoi.json` của khóa, hiện các buổi theo thứ tự trong file; buổi chưa có dữ liệu hiện "Đang cập nhật" và không bấm vào làm bài được.
 - **Bài tập theo buổi** (`bai-tap.html?course=grammar#B03`, `bai-tap.html?course=tenses#B01`; đường dẫn cũ `bai-tap.html#B03`, `bai-tap.html?buoi=B03` vẫn mở khóa 25 chuyên đề):
   - Thông tin buổi + số câu trong ngân hàng, 3 lựa chọn đề: **Đề 30 câu** (10 trắc nghiệm, 10 tự điền, 10 dịch), **Đề 50 câu** (20/20/10), **Đề full** (50/50/20). Lựa chọn không đủ câu bị khóa và ghi rõ số câu hiện có.
@@ -40,6 +44,12 @@ data/KHOA_NGU_PHAP_25_BUOI/  Bản công khai do công cụ đồng bộ tạo (
     danh_sach_buoi.json, kiem_tra_du_lieu.json, Buoi_XX_.../de_bai.json
 data/KHOA_LUYEN_12_THI/      Khóa 12 thì: hiện chỉ có danh_sach_buoi.json (12 buổi "updating");
     sau khi đồng bộ sẽ có thêm kiem_tra_du_lieu.json và Buoi_XX_.../de_bai.json
+toeic.html                 Trang tổng quan khóa Luyện đề TOEIC (<body data-course="toeic">)
+toeic-part.html            Trang riêng từng Part: toeic-part.html?part=1..7
+assets/css/toeic.css       Giao diện riêng khóa TOEIC (mọi quy tắc nằm trong .toeic-page)
+assets/js/toeic/           toeic-common.js (App.Toeic), toeic-home.js, toeic-part.js
+data/KHOA_LUYEN_DE_TOEIC/    danh_sach_part.json (metadata 7 Part) + LISTENING/PART_1..4, READING/PART_5..7
+docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md  Kiến trúc và quy ước phát triển khóa TOEIC
 data/topics.js             Các khóa "Sắp ra mắt" ở trang chủ (+ dữ liệu trang cũ)
 tools/dong_bo_hoc_lieu.py  Đồng bộ học liệu + xuất CSV đáp án
 apps-script/Code.gs        Backend Google Apps Script
@@ -72,7 +82,8 @@ Chưa có URL thì website vẫn chạy và học sinh làm bài được, nhưn
 - **Một nơi cấu hình**: `SITE_CONFIG.COURSES` trong `assets/js/config.js` (mã URL → `ID`, `TITLE`, `DATA_ROOT`, `PAGE`, thẻ trang chủ...). `SITE_CONFIG.COURSE` vẫn còn (trỏ tới khóa mặc định) để tương thích.
 - **Xác định khóa**: `App.Courses.resolve()` đọc `?course=` trên URL, nếu không có thì dùng `data-course` của trang, cuối cùng là khóa mặc định `grammar`. Mã khóa trên URL chỉ dùng để **tra** trong cấu hình, không bao giờ ghép thành đường dẫn. Mã không khai báo → báo "Không tìm thấy khóa học", không tự chuyển khóa.
 - **Tách dữ liệu theo mã khóa + mã buổi + mã câu**: thư mục dữ liệu riêng; bài làm lưu tạm theo khóa `tb-lesson-draft-v1-<ID khóa>-<buổi>` (khóa 25 chuyên đề giữ nguyên khóa cũ); bài nộp gửi `courseId`; Apps Script chấm theo sheet đáp án riêng của khóa; `TONG_HOP` có cột Mã khóa học / Tên khóa học. Mã đề khóa 12 thì có tiền tố `T12-`.
-- **Thêm khóa thứ ba**: xem [docs/HUONG-DAN-GIAO-VIEN.md – mục 8](docs/HUONG-DAN-GIAO-VIEN.md#8-bổ-sung-khóa-học-thứ-ba-trong-tương-lai).
+- **Loại khóa** (`TYPE` trong `COURSES`): thiếu `TYPE` = `"lessons"` (theo buổi: grammar, tenses); `"parts"` = theo Part (toeic). `course.js`, `course-list.js`, `lesson.js` chỉ phục vụ khóa `"lessons"`: mở `bai-tap.html?course=toeic` hay `grammar.html?course=toeic` chỉ hiện lời nhắn và nút sang `toeic.html`, không tìm `danh_sach_buoi.json` của TOEIC. Trang chủ đọc trạng thái khóa TOEIC từ `danh_sach_part.json`.
+- **Thêm khóa theo buổi mới**: xem [docs/HUONG-DAN-GIAO-VIEN.md – mục 8](docs/HUONG-DAN-GIAO-VIEN.md#8-bổ-sung-khóa-học-thứ-ba-trong-tương-lai).
 
 ## Khi sửa file JS/CSS: đổi số phiên bản
-Các trang HTML gắn số phiên bản vào file JS/CSS (ví dụ `assets/js/lesson.js?v=20261214b`) để trình duyệt của học sinh tải bản mới ngay, không dùng bản cũ trong bộ nhớ đệm (GitHub Pages cho phép giữ bản cũ tới 10 phút). Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`, hãy đổi số `?v=...` trong **tất cả** các file `index.html`, `grammar.html`, `tenses.html`, `bai-tap.html`, `topic.html` thành cùng một giá trị mới (ví dụ ngày sửa). Trang chủ còn có `assets/css/home.css` và `assets/js/home.js`; mọi trang dùng chung `assets/js/header.js` (menu điện thoại).
+Các trang HTML gắn số phiên bản vào file JS/CSS (ví dụ `assets/js/lesson.js?v=20261215a`) để trình duyệt của học sinh tải bản mới ngay, không dùng bản cũ trong bộ nhớ đệm (GitHub Pages cho phép giữ bản cũ tới 10 phút). Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`, hãy đổi số `?v=...` trong **tất cả** các file `index.html`, `grammar.html`, `tenses.html`, `bai-tap.html`, `topic.html`, `toeic.html`, `toeic-part.html` thành cùng một giá trị mới (ví dụ ngày sửa). Trang chủ còn có `assets/css/home.css` và `assets/js/home.js`; mọi trang dùng chung `assets/js/header.js` (menu điện thoại).

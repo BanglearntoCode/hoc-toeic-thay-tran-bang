@@ -1,7 +1,8 @@
 /*
  * TRANG CHỦ – chỉ phục vụ hiển thị, không đụng tới làm bài / nộp bài / lưu tạm.
  *  1. Thanh điều hướng dựng từ cấu hình (App.Courses.renderNav).
- *  2. Trạng thái từng khóa ("Đang mở" / "Đang cập nhật") đọc từ danh_sach_buoi.json của khóa.
+ *  2. Trạng thái từng khóa ("Đang mở" / "Đang cập nhật") đọc từ danh_sach_buoi.json của khóa
+ *     (khóa theo Part như Luyện đề TOEIC: đọc danh_sach_part.json).
  *  3. Khóa mới khai báo trong config.js (có PAGE và HOME) nhưng chưa có thẻ viết sẵn → tự thêm thẻ.
  *  4. Khóa sắp ra mắt: window.OTHER_COURSES trong data/topics.js.
  */
@@ -37,6 +38,19 @@
   function loadStatus(course, card) {
     const root = String(course.DATA_ROOT || "").replace(/\/+$/, "");
     if (!root || location.protocol === "file:") return;
+    // Khóa theo Part (Luyện đề TOEIC): chỉ đọc metadata danh_sach_part.json (không tải database từng Part).
+    // Có ít nhất một Part "available" → Đang mở.
+    if (Courses.isLessonCourse && !Courses.isLessonCourse(course)) {
+      if (!course.PART_LIST) return;
+      fetch(root + "/" + course.PART_LIST, { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+        .then((data) => {
+          const parts = data && Array.isArray(data.parts) ? data.parts : [];
+          setStatus(card, parts.some((p) => p && p.status === "available"));
+        })
+        .catch((e) => console.warn("[Trang chủ] Không đọc được trạng thái khóa " + course.KEY + ":", e.message));
+      return;
+    }
     fetch(root + "/danh_sach_buoi.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
       .then((list) => {
@@ -63,7 +77,7 @@
           ? el("ul", { class: "course-facts", "aria-label": "Thông tin khóa học" },
               H.FEATURES.map((f) => el("li", {}, icon(ICON_CHECK), f)))
           : el("span"),
-        el("a", { class: "btn course-go", href: c.PAGE }, "Vào học ",
+        el("a", { class: "btn course-go", href: c.PAGE }, (H.BUTTON || "Vào học") + " ",
           el("span", { class: "sr-only" }, title), icon(ICON_ARROW))));
   }
 

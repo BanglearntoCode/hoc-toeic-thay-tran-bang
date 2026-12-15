@@ -112,6 +112,12 @@
     /** Danh sách khóa theo đúng thứ tự khai báo. */
     function list() { return Object.keys(MAP).map(get).filter(Boolean); }
     function defaultKey() { return get(CFG.DEFAULT_COURSE) ? CFG.DEFAULT_COURSE : (Object.keys(MAP)[0] || ""); }
+    /**
+     * Loại khóa: "lessons" (theo buổi – grammar, tenses; mặc định khi không khai báo TYPE)
+     * hoặc "parts" (theo Part – toeic). Chỉ khóa "lessons" dùng danh_sach_buoi.json và bai-tap.html.
+     */
+    function typeOf(course) { return course && course.TYPE === "parts" ? "parts" : "lessons"; }
+    function isLessonCourse(course) { return !!course && typeOf(course) === "lessons"; }
 
     /**
      * Xác định khóa học hiện tại:
@@ -160,7 +166,7 @@
       });
     }
 
-    return { get, byId, list, defaultKey, resolve, lessonUrl, listUrl, renderNav };
+    return { get, byId, list, defaultKey, resolve, lessonUrl, listUrl, renderNav, typeOf, isLessonCourse };
   })();
 
   window.App = Object.assign(window.App || {}, { el, statusBadge, findTopic, canStart, loadScript, toast, modal, uid, storageAvailable, STATUS, Courses });

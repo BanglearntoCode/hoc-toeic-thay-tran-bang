@@ -1,0 +1,137 @@
+# Hướng dẫn phát triển khóa LUYỆN ĐỀ TOEIC
+
+Tài liệu ngữ cảnh cho các lần phát triển tiếp theo (kể cả bằng Claude Code). Đọc kỹ trước khi sửa khóa TOEIC.
+
+**Trạng thái hiện tại: giai đoạn 1 – chỉ có khung khóa học.** Cả 7 Part ở trạng thái `updating`. Chưa có câu hỏi, audio, hình ảnh, đáp án, làm bài, chấm điểm hay nộp bài.
+
+## 1. Kiến trúc
+
+Website là HTML/CSS/JS thuần trên GitHub Pages (không build, không framework, đường dẫn tương đối).
+
+| Thành phần | Vai trò |
+|---|---|
+| `assets/js/config.js` → `SITE_CONFIG.COURSES.toeic` | Đăng ký khóa (ID, TYPE, PAGE, PART_PAGE, DATA_ROOT, PART_LIST, thẻ trang chủ) |
+| `assets/js/common.js` → `App.Courses.typeOf()`, `isLessonCourse()` | Phân biệt khóa theo buổi (`lessons`) và theo Part (`parts`) |
+| `data/KHOA_LUYEN_DE_TOEIC/danh_sach_part.json` | **Nguồn metadata duy nhất** của 2 kỹ năng và 7 Part |
+| `toeic.html` + `assets/js/toeic/toeic-home.js` | Trang tổng quan: Listening (4 thẻ) + Reading (3 thẻ) |
+| `toeic-part.html` + `assets/js/toeic/toeic-part.js` | Trang riêng của Part: `toeic-part.html?part=1..7` |
+| `assets/js/toeic/toeic-common.js` | `App.Toeic`: đọc/kiểm tra metadata, kiểm tra `?part=`, biểu tượng, breadcrumb, đăng ký module Part |
+| `assets/css/toeic.css` | Giao diện TOEIC, mọi quy tắc nằm trong `.toeic-page` |
+
+Hai loại khóa:
+1. **Theo buổi** (`TYPE` không khai báo = `"lessons"`): 25 chuyên đề ngữ pháp, 12 thì. Dùng `danh_sach_buoi.json`, `de_bai.json`, `bai-tap.html`, `course.js`, `course-list.js`, `lesson.js`, Apps Script.
+2. **Theo Part** (`TYPE: "parts"`): Luyện đề TOEIC. Không dùng các file trên. `course.js`/`course-list.js`/`lesson.js` có chặn khóa `parts` (hiện lời nhắn + nút sang `toeic.html`), nên không có request tới `danh_sach_buoi.json` của TOEIC.
+
+Trang chủ (`index.html`): thẻ TOEIC viết sẵn trong `#courses` (`data-course="toeic"`), `home.js` cập nhật nhãn trạng thái từ `danh_sach_part.json` (có ít nhất một Part `available` → "Đang mở", còn lại "Đang cập nhật"). `assets/landing/js/integration.js` không còn hiện thẻ TOEIC "Coming soon" khi khóa `toeic` đã khai báo; `data/topics.js` đã bỏ mục "Luyện đề TOEIC" trong `OTHER_COURSES`.
+
+Thanh điều hướng của các trang làm bài (`data-auto-nav`) tự có mục "Luyện đề TOEIC" vì `renderNav()` dựng từ `COURSES`.
+
+## 2. Danh sách 7 Part
+
+| Part | ID | Kỹ năng | Tên | Tên tiếng Việt | Thư mục dữ liệu | Trang |
+|---|---|---|---|---|---|---|
+| 1 | `TOEIC_L_P1` | listening | Photographs | Mô tả tranh | `LISTENING/PART_1/` | `toeic-part.html?part=1` |
+| 2 | `TOEIC_L_P2` | listening | Question–Response | Hỏi đáp | `LISTENING/PART_2/` | `toeic-part.html?part=2` |
+| 3 | `TOEIC_L_P3` | listening | Conversations | Đoạn hội thoại | `LISTENING/PART_3/` | `toeic-part.html?part=3` |
+| 4 | `TOEIC_L_P4` | listening | Talks | Bài nói ngắn | `LISTENING/PART_4/` | `toeic-part.html?part=4` |
+| 5 | `TOEIC_R_P5` | reading | Incomplete Sentences | Hoàn thành câu | `READING/PART_5/` | `toeic-part.html?part=5` |
+| 6 | `TOEIC_R_P6` | reading | Text Completion | Hoàn thành đoạn văn | `READING/PART_6/` | `toeic-part.html?part=6` |
+| 7 | `TOEIC_R_P7` | reading | Reading Comprehension | Đọc hiểu | `READING/PART_7/` | `toeic-part.html?part=7` |
+
+## 3. Cấu trúc thư mục
+
+```
+toeic.html
+toeic-part.html
+assets/css/toeic.css
+assets/js/toeic/
+├── toeic-common.js
+├── toeic-home.js
+├── toeic-part.js
+└── parts/                 (giai đoạn sau: module làm bài riêng của từng Part, ví dụ part-1.js)
+data/KHOA_LUYEN_DE_TOEIC/
+├── danh_sach_part.json
+├── LISTENING/
+│   ├── PART_1/README.md
+│   ├── PART_2/README.md
+│   ├── PART_3/README.md
+│   └── PART_4/README.md
+└── READING/
+    ├── PART_5/README.md
+    ├── PART_6/README.md
+    └── PART_7/README.md
+```
+`README.md` trong mỗi thư mục Part giữ thư mục trên GitHub (Git không lưu thư mục rỗng).
+
+## 4. Quy ước đặt tên và ID
+
+- URL key khóa: `toeic`. Course ID: `KHOA_LUYEN_DE_TOEIC` (KHÔNG đổi sau khi có bài nộp/lưu tạm).
+- ID Part: `TOEIC_<L|R>_P<số>` – `L` cho Part 1–4, `R` cho Part 5–7.
+- Thư mục: `LISTENING/PART_<n>/`, `READING/PART_<n>/` – chữ HOA, phân biệt hoa/thường trên GitHub Pages.
+- Tên file JS/CSS: chữ thường, gạch nối (`toeic-part.js`, `parts/part-1.js`).
+- Biến toàn cục: chỉ dùng `window.App.Toeic`. Module Part không tạo biến toàn cục riêng.
+- CSS: mọi quy tắc bắt đầu bằng `.toeic-page`; tên lớp có tiền tố `toeic-`.
+
+## 5. Metadata `danh_sach_part.json`
+
+```json
+{
+  "course": "KHOA_LUYEN_DE_TOEIC",
+  "version": 1,
+  "skills": [ { "id": "listening", "title": "TOEIC Listening", "folder": "LISTENING/", "description": "..." }, ... ],
+  "parts": [
+    { "id": "TOEIC_L_P1", "part": 1, "skill": "listening", "title": "Photographs", "titleVi": "Mô tả tranh",
+      "description": "...", "icon": "photo", "status": "updating", "dataRoot": "LISTENING/PART_1/" }
+  ]
+}
+```
+`toeic-common.js` kiểm tra từng mục: `part` 1–7, `skill` đúng với số Part, `id` đúng quy ước, không trùng số Part. Mục sai bị bỏ qua (không làm lỗi các Part khác). `dataRoot` luôn được tính lại theo quy ước, không bao giờ lấy từ URL. Trường tùy chọn `module` (giai đoạn sau) chỉ nhận `assets/js/toeic/parts/<tên>.js`.
+
+`icon` hợp lệ: `photo`, `qa`, `conversation`, `talk`, `sentence`, `text`, `reading` (định nghĩa trong `ICONS` của `toeic-common.js`).
+
+## 6. Trạng thái `updating` / `available`
+
+- `updating` → nhãn "Đang cập nhật". Trang Part hiện thông báo "Nội dung luyện tập đang được thầy Trần Bằng cập nhật…", không có nút làm bài.
+- `available` → nhãn "Đang mở". Trang Part gọi module làm bài đã đăng ký của Part đó. Nếu chưa có module, vẫn hiện thông báo đang cập nhật (an toàn).
+- Giá trị khác → coi như `updating`.
+
+Mở một Part = sửa **chỉ** mục của Part đó trong `danh_sach_part.json` (`"status": "available"`, thêm `"module"` nếu có). Các Part khác giữ nguyên. Sau đó đổi `?v=` theo quy ước nếu có sửa file trong `assets/`.
+
+## 7. Vị trí database của từng Part
+
+Database công khai (đề, hình ảnh, audio) của Part N đặt trong thư mục `dataRoot` của Part đó, ví dụ Listening Part 1: `data/KHOA_LUYEN_DE_TOEIC/LISTENING/PART_1/`. Cấu trúc file bên trong **chưa được quyết định** – sẽ theo database thực tế giáo viên cung cấp.
+
+Repo và website là CÔNG KHAI: **không** đặt đáp án, lời giải riêng, dữ liệu chấm điểm vào `data/`. `.gitignore` đã chặn `*.csv`, `*.xlsx`, `dap_an*.json`.
+
+## 8. Tích hợp module làm bài cho một Part (giai đoạn sau)
+
+1. Tạo `assets/js/toeic/parts/part-1.js` (IIFE, không tạo biến toàn cục):
+   ```js
+   (function () {
+     "use strict";
+     App.Toeic.registerPartModule("TOEIC_L_P1", {
+       mount(container, part, ctx) {
+         // container: khu "Danh sách đề luyện tập"; part: metadata đã kiểm tra;
+         // ctx.dataRoot = "data/KHOA_LUYEN_DE_TOEIC/LISTENING/PART_1/"
+         // Chỉ tải dữ liệu của Part này, khi học sinh thực sự mở Part.
+       }
+     });
+   })();
+   ```
+2. Trong `danh_sach_part.json`, mục Part 1: `"status": "available"`, `"module": "assets/js/toeic/parts/part-1.js"`.
+3. `toeic-part.js` tải module bằng `App.loadScript()` chỉ khi mở đúng Part đó; module lỗi chỉ hiện thông báo lỗi trong Part đó.
+4. Lưu tạm bài làm (nếu có): dùng khóa localStorage riêng, ví dụ `tb-toeic-draft-v1-<ID Part>-<mã đề>`. **Không** dùng/đổi khóa `tb-lesson-draft-v1-...` của khóa cũ.
+5. Nộp bài/chấm điểm TOEIC (nếu có) cần thiết kế riêng với Apps Script và sheet đáp án – chưa làm.
+
+## 9. Chưa triển khai (giai đoạn 1)
+
+Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript, bản dịch, lời giải, từ vựng; trình phát audio, trình đọc PDF, giao diện làm bài, đồng hồ, đảo câu, chấm điểm, bảng quy đổi điểm, nộp bài TOEIC, Google Sheets mới, sửa Apps Script, Full Test, đăng nhập, thanh toán.
+
+## 10. Lưu ý để không ảnh hưởng khóa cũ
+
+- Không đổi `ID`, `DATA_ROOT`, khóa localStorage, `CODE_PREFIX` của `grammar`, `tenses`; không đổi `DEFAULT_COURSE` (vẫn `grammar` – đường dẫn cũ `bai-tap.html#B03` phụ thuộc vào đó).
+- Không đổi `APPS_SCRIPT_URL`, `CLASSES`, `EXAM_FORMATS`, `apps-script/Code.gs`, `tools/dong_bo_hoc_lieu.py` khi làm việc với TOEIC.
+- Không ép khóa TOEIC vào `course.js`/`lesson.js`/`bai-tap.html`.
+- CSS TOEIC chỉ trong `assets/css/toeic.css` dưới `.toeic-page`. Sửa `style.css` dùng chung phải tối thiểu (giai đoạn 1 chỉ thêm thu gọn menu ở 761–900px vì menu có thêm mục thứ tư).
+- Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`: đổi `?v=` trong mọi trang HTML (`index.html`, `grammar.html`, `tenses.html`, `bai-tap.html`, `topic.html`, `toeic.html`, `toeic-part.html`) cùng một giá trị.
+- Kiểm thử bằng `python3 -m http.server 8000`; khi thử nộp bài phải giả lập Apps Script, không gửi vào Google Sheets thật.

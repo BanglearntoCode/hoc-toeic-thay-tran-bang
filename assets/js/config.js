@@ -99,6 +99,27 @@ window.SITE_CONFIG = {
         B11: { title_en: "Present Perfect Continuous – Past Perfect Continuous – Future Perfect Continuous" },
         B12: { title_en: "Comprehensive Test on the 12 English Tenses", label: "Kiểm tra tổng hợp", kind: "test" }
       }
+    },
+    // Khóa tổ chức THEO PART (TYPE: "parts"), không theo buổi. Hệ thống bài tập theo buổi
+    // (course.js, course-list.js, lesson.js, bai-tap.html) KHÔNG phục vụ khóa này và không tìm
+    // danh_sach_buoi.json / de_bai.json của nó. Metadata 7 Part: DATA_ROOT/danh_sach_part.json.
+    // Trang và module riêng: toeic.html, toeic-part.html, assets/js/toeic/. Xem docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md.
+    toeic: {
+      ID: "KHOA_LUYEN_DE_TOEIC",
+      TYPE: "parts",               // thiếu TYPE = "lessons" (khóa theo buổi như grammar, tenses)
+      TITLE: "Luyện đề TOEIC",
+      NAV_LABEL: "Luyện đề TOEIC",
+      DATA_ROOT: "data/KHOA_LUYEN_DE_TOEIC",
+      PAGE: "toeic.html",
+      PART_PAGE: "toeic-part.html",
+      PART_LIST: "danh_sach_part.json",
+      HOME: {
+        TITLE: "Luyện đề TOEIC",
+        DESCRIPTION: "Luyện tập đầy đủ 7 Part của bài thi TOEIC Listening & Reading theo từng dạng câu hỏi.",
+        FEATURES: ["4 phần Listening", "3 phần Reading", "7 phần luyện tập riêng biệt"],
+        BUTTON: "Vào khóa học",
+        THEME: "red"
+      }
     }
   },
 

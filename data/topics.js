@@ -49,9 +49,9 @@ window.GRAMMAR_TOPICS = [
   { id: "grammar-25", title: "Chuyên đề 25", description: "", status: "coming", dataFile: "" }
 ];
 
-/* Các khóa khác – hiển thị "Sắp ra mắt" trên trang chủ */
+/* Các khóa khác – hiển thị "Sắp ra mắt" trên trang chủ.
+ * Luyện đề TOEIC đã mở (toeic.html, khai báo trong assets/js/config.js) nên không còn ở danh sách này. */
 window.OTHER_COURSES = [
-  { title: "Luyện đề TOEIC", description: "Bộ đề luyện thi TOEIC Listening & Reading.", status: "Sắp ra mắt" },
   { title: "Luyện đề IELTS", description: "Bộ đề luyện thi IELTS theo từng kỹ năng.", status: "Sắp ra mắt" },
   { title: "Các khóa khác", description: "Các khóa học và tài liệu bổ trợ khác.", status: "Upcoming soon" }
 ];
