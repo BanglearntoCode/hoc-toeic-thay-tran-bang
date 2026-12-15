@@ -182,3 +182,13 @@ Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript,
 - Chữa bài: mỗi nhóm có nút "Nghe lại đoạn này", lời thoại hiện một lần, `transcript[i]` đi cặp với `translation[i]`, người nói A (chỉ số chẵn) / B (lẻ); công tắc "Hiện tiếng Việt". Mỗi câu: lựa chọn của em, đáp án tham khảo, `q.translation`, `explanation.summary`, `vocabulary[]` (word, meaning, example, exampleTranslation). Mọi chữ qua textContent.
 - Luyện lại: câu sai và bỏ trống theo nhóm gốc (số gốc, cùng audio), chỉ tính các câu đang luyện, lưu `mode: "retry"`, không thay kết quả bài đầy đủ.
 - JSON công khai nên ai cũng đọc được đáp án; chỉ dùng luyện tập.
+
+## 15. Listening Part 4 (đã tích hợp)
+
+- Dữ liệu: `data/KHOA_LUYEN_DE_TOEIC/LISTENING/PART_4/` (`index.json`, `test_01..10/{data.json, audio/Test_XX.mp3}`), chỉ sao chép `TOEIC_LISTENING/PART_4` của gói (không `teacher/`, ZIP, Word, CSV, prompt, báo cáo).
+- Module: `assets/js/toeic/parts/part-4.js` (đăng ký `TOEIC_L_P4`), cùng cấu trúc và hành vi với Part 3 (mục 14), dùng lại CSS `p3-` (+ `p4-para`). Khác Part 3:
+  - Nhóm là `data.talks` (10 bài nói), liên kết `q.talkId === group.id`; số câu 71–100; tiêu đề "Bài nói 01 · Câu 71–73".
+  - Lời bài nói: mỗi phần tử `transcript[i]` là một đoạn của một người nói, đi cặp với `translation[i]`; **không** gắn nhãn A/B.
+  - `vocabulary[]` gồm word, meaning, example (không có exampleTranslation; nếu có thì vẫn hiện).
+- Lưu cục bộ: `tb-toeic-draft-v1-TOEIC_L_P4-<ID đề>[-retry]`, `tb-toeic-history-v1-TOEIC_L_P4`.
+- Chấm luyện tập, chữa bài, nghe lại từng bài nói, luyện lại câu sai/bỏ trống: như Part 3.
