@@ -478,3 +478,93 @@
   .toeic-page .p2-col-head { margin-top: 6px; }
   .toeic-page .p2-sol-opt { flex-wrap: wrap; }
 }
+
+/* =====================================================================
+ * LISTENING PART 3 – assets/js/toeic/parts/part-3.js (tiền tố p3-; dùng lại p1-, p2-)
+ * ===================================================================== */
+.toeic-page .p3-audio-extra { margin-top: 8px; }
+.toeic-page .p3-vol-wrap input { width: 110px; }
+.toeic-page .p3-modes { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; border: 0; }
+.toeic-page .p3-modes legend { font-weight: 700; font-size: .9rem; margin-bottom: 4px; padding: 0; }
+.toeic-page .p3-check { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
+.toeic-page .p3-check input { width: 18px; height: 18px; accent-color: var(--toeic-l); }
+.toeic-page .p3-mode-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 6px; }
+.toeic-page .p3-mode-row [hidden] { display: none !important; }
+.toeic-page .p3-seg-btn[aria-pressed="true"], .toeic-page .p3-clip.is-playing { background: var(--toeic-l); border-color: var(--toeic-l); color: #fff; }
+
+.toeic-page .p3-gnav { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin: 14px 0 10px; }
+.toeic-page .p3-gnav-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 4px;
+  border: 2px solid var(--border); border-radius: 10px; background: #fff; font-weight: 800; cursor: pointer; font-family: inherit; color: var(--text);
+}
+.toeic-page .p3-gnav-btn small { font-weight: 600; font-size: .75rem; color: var(--muted); }
+.toeic-page .p3-gnav-btn.is-done { border-color: #f3b4b9; background: #fffafa; }
+.toeic-page .p3-gnav-btn.is-current { border-color: var(--toeic-l); box-shadow: 0 0 0 2px var(--toeic-l) inset; }
+.toeic-page .p3-gnav-btn:focus-visible, .toeic-page .p3-board-btn:focus-visible, .toeic-page .p3-group-title:focus-visible { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: 2px; }
+
+.toeic-page .p3-group { border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #fff; }
+.toeic-page .p3-group-title { margin: 0 0 10px; font-size: 1.1rem; }
+.toeic-page .p3-q { margin: 0 0 12px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px; min-width: 0; }
+.toeic-page .p3-q.is-answered { border-color: #f3b4b9; }
+.toeic-page .p3-q.is-flagged { border-color: var(--warn); box-shadow: inset 3px 0 0 var(--warn); }
+.toeic-page .p3-q-head, .toeic-page .p3-rq-head { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.toeic-page .p3-q-text { flex: 1; min-width: 200px; margin: 0 0 8px; font-weight: 700; }
+.toeic-page .p3-q-num { color: var(--toeic-l); }
+.toeic-page .p3-q-tools { display: flex; gap: 6px; }
+.toeic-page .p3-flag { width: auto; padding: 0 10px; }
+.toeic-page .p3-opts { display: grid; gap: 6px; }
+.toeic-page .p3-opt { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 2px solid var(--border); border-radius: 10px; cursor: pointer; background: #fff; }
+.toeic-page .p3-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.toeic-page .p3-opt-letter { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border); font-weight: 800; }
+.toeic-page .p3-opt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.toeic-page .p3-opt:hover { border-color: var(--toeic-l); }
+.toeic-page .p3-opt:has(input:checked) { border-color: var(--toeic-l); background: #fff5f5; }
+.toeic-page .p3-opt input:checked + .p3-opt-letter { background: var(--toeic-l); border-color: var(--toeic-l); color: #fff; }
+.toeic-page .p3-opt:has(input:focus-visible) { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: 2px; }
+.toeic-page .p3-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.toeic-page .p3-pager .btn { min-height: 44px; }
+
+.toeic-page .p3-status { margin-top: 16px; }
+.toeic-page .p3-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.toeic-page .p3-board-btn {
+  display: flex; flex-direction: column; align-items: center; min-height: 48px; padding: 4px 2px; border: 1.5px solid var(--border);
+  border-radius: 10px; background: #fff; cursor: pointer; font-family: inherit; color: var(--text);
+}
+.toeic-page .p3-board-num { font-weight: 800; }
+.toeic-page .p3-board-ans { font-size: .8rem; color: var(--muted); }
+.toeic-page .p3-board-btn.is-answered { border-color: #f3b4b9; background: #fffafa; }
+.toeic-page .p3-board-btn.is-answered .p3-board-ans { color: var(--text); font-weight: 700; }
+.toeic-page .p3-board-btn.is-flagged { border-color: var(--warn); }
+.toeic-page .p3-legend { font-size: .85rem; margin: 6px 0 0; }
+
+/* Chữa bài */
+.toeic-page .p3-review { display: grid; gap: 14px; }
+.toeic-page .p3-review.hide-vi .p3-vi { display: none; }
+.toeic-page .p3-rgroup { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; background: #fff; }
+.toeic-page .p3-rgroup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.toeic-page .p3-rgroup-head h4 { margin: 0; font-size: 1.05rem; }
+.toeic-page .p3-sub { margin: 10px 0 4px; font-weight: 700; font-size: .9rem; color: var(--muted); }
+.toeic-page .p3-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.toeic-page .p3-line { display: flex; gap: 8px; align-items: flex-start; padding: 6px 10px; border-radius: 10px; background: #f8f9fb; }
+.toeic-page .p3-line.is-b { background: #fff6f6; }
+.toeic-page .p3-line p { margin: 0; }
+.toeic-page .p3-speaker { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 800; font-size: .85rem; background: #e4e7ec; }
+.toeic-page .p3-line.is-b .p3-speaker { background: var(--toeic-l); color: #fff; }
+.toeic-page .p3-rq { margin-top: 10px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px; display: grid; gap: 6px; }
+.toeic-page .p3-rq p { margin: 0; }
+.toeic-page .p3-rq.is-correct { border-color: #9fd6b2; }
+.toeic-page .p3-rq.is-wrong { border-color: #f1a9ae; background: #fffafa; }
+.toeic-page .p3-rq.is-blank { border-color: #d0d5dd; }
+
+@media (max-width: 720px) {
+  .toeic-page .p3-gnav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .toeic-page .p3-board { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .toeic-page .p3-group { padding: 12px 10px; }
+  .toeic-page .p3-q-text { min-width: 0; flex-basis: 100%; }
+  .toeic-page .p3-rgroup { padding: 10px; }
+  /* Trình phát không dính trên điện thoại để không che câu hỏi */
+  .toeic-page .p3-player { position: static; }
+  .toeic-page .p3-review .p2-sol-opt { flex-wrap: wrap; }
+  .toeic-page .p3-review .p2-sol-opt > div { flex-basis: calc(100% - 40px); }
+  .toeic-page .p3-review .p2-sol-tag { margin-left: 30px; }
+}
