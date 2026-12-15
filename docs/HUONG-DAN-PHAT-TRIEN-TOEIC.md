@@ -146,3 +146,16 @@ Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript,
 - Lưu cục bộ (website không có tài khoản): bài dở `tb-toeic-draft-v1-TOEIC_L_P1-<ID đề>[-retry]` (kèm `DATA_VERSION`, danh sách ID câu, vị trí audio); lịch sử `tb-toeic-history-v1-TOEIC_L_P1` (tối đa 20 lần/đề, mỗi lần có `attemptId` để không ghi trùng). Không gửi Google Sheets.
 - Chấm: so đáp án đã chọn với `correctAnswer`; điểm = số đúng / tổng câu và %, tách Sai và Bỏ trống. Không quy đổi thang 990.
 - Luyện lại câu sai và bỏ trống: giữ số câu gốc, audio đầy đủ (học sinh tự tua); lưu `mode: "retry"`, không thay điểm bài gốc trên danh sách.
+
+## 13. Listening Part 2 (đã tích hợp)
+
+- Dữ liệu: `data/KHOA_LUYEN_DE_TOEIC/LISTENING/PART_2/` (`index.json`, `test_01..10/{data.json, audio/Test_XX.mp3}`). Chỉ sao chép thư mục `TOEIC_LISTENING/PART_2` của gói; **không** đưa `teacher/`, ZIP, file Word hay prompt vào repo.
+- Module: `assets/js/toeic/parts/part-2.js` (đăng ký `TOEIC_L_P2`); giao diện trong `assets/css/toeic.css` (tiền tố `p2-`, dùng lại một số lớp `p1-`).
+- URL: `indexURL` tuyệt đối từ `document.baseURI` (chạy được dưới `/hoc-toeic-thay-tran-bang/`); `dataURL = new URL(test.data, indexURL)`; `audio = new URL(data.audio, dataURL)`. Chỉ nạp `index.json` ở danh sách, `data.json` khi mở đề, MP3 khi học sinh bấm Bắt đầu (`preload="none"`). Lỗi HTTP/JSON có nút "Thử lại".
+- Màn hình theo hash: danh sách (trống), `#test-01`, `#test-01-ket-qua` (lượt mới nhất), `#test-01-luot-N` (xem lại lượt N), `#test-01-luyen-lai` (chỉ khi được chấm).
+- Phiếu trả lời: 3 cột 11–20, 21–30, 31–40 (≤900px thành 1 cột), thứ tự Tab 11→40. Hiển thị `q.number`; `q.position` chỉ để tính tiến độ; khóa lưu là `q.id`. Mỗi câu có nhóm radio A/B/C và nút ⚑ "đánh dấu nghe lại"; có bộ đếm và nút "Tới câu chưa làm" (phím N).
+- Audio: một trình phát cho cả đề, tốc độ 0.75–1.25×, tiếp tục từ vị trí đã lưu sau khi học sinh bấm; đổi câu/chọn đáp án không đụng tới audio; rời đề → dừng và gỡ.
+- Lưu cục bộ: nháp `tb-toeic-draft-v1-TOEIC_L_P2-<ID đề>[-retry]` (lựa chọn, đánh dấu, vị trí audio, `DATA_VERSION`); lịch sử `tb-toeic-history-v1-TOEIC_L_P2` (mỗi lượt có `attemptId` chống nộp đúp). Website không có tài khoản nên dữ liệu gắn với trình duyệt.
+- **Điều kiện chấm**: chỉ chấm khi `data.answerStatus === "verified"` **và** đủ đúng 30 câu có `correctAnswer` ∈ A/B/C. Nếu không, hiện "Chưa có đáp án đã xác minh. Bài làm sẽ được lưu để xem lại.", sau khi nộp chỉ báo số đã chọn / bỏ trống / đánh dấu, lưu `score: null` (không tính 0, không gắn đúng/sai). Gói hiện tại là `unverified`.
+- Khi có đáp án đã duyệt: giáo viên cập nhật bằng công cụ trong gói giáo viên **ngoài repo**, rồi sao chép lại `PART_2` (so sánh trước khi ghi đè). Website sẽ tự tách Đúng/Sai/Trống, tính số đúng/30 và %, cho luyện lại câu sai và bỏ trống (giữ số gốc, audio chung). Transcript, bản dịch, giải thích, từ vựng chỉ hiện sau khi nộp và khi có dữ liệu. Lưu ý: JSON công khai nên ai cũng đọc được đáp án.
+- Không dùng `suggested_answers.csv`, không tự suy đáp án.

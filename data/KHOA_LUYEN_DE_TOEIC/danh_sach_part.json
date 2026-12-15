@@ -36,8 +36,9 @@
       "titleVi": "Hỏi đáp",
       "description": "Nghe câu hỏi hoặc câu nói và lựa chọn lời phản hồi phù hợp nhất.",
       "icon": "qa",
-      "status": "updating",
-      "dataRoot": "LISTENING/PART_2/"
+      "status": "available",
+      "dataRoot": "LISTENING/PART_2/",
+      "module": "assets/js/toeic/parts/part-2.js"
     },
     {
       "id": "TOEIC_L_P3",
