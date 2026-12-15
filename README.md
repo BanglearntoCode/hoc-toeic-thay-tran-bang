@@ -8,13 +8,13 @@ Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) 
 | Luyện tập 12 thì trong tiếng Anh | `tenses` | `KHOA_LUYEN_12_THI` | `tenses.html` | `data/KHOA_LUYEN_12_THI/` | `DAP_AN_12_THI` |
 | Luyện đề TOEIC (theo Part) | `toeic` | `KHOA_LUYEN_DE_TOEIC` | `toeic.html` | `data/KHOA_LUYEN_DE_TOEIC/` | (chưa có – giai đoạn sau) |
 
-Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có trang riêng `toeic.html` và `toeic-part.html?part=1..7`. Listening Part 1 đã mở: 10 đề, làm bài với audio chung, chấm và chữa ngay trên trình duyệt (lưu trên máy học sinh, không gửi Google Sheets). Listening Part 2 (Hỏi – Đáp) đã mở: 10 đề × 30 câu (số 11–40), phiếu trả lời A/B/C với audio chung, chấm điểm luyện tập theo đáp án tham khảo từ audio (Test 03, 08, 09 tính trên 29 câu), chữa bài song ngữ và nghe lại từng câu. Listening Part 3 (Hội thoại) đã mở: 10 đề × 10 hội thoại × 3 câu (số 41–70), làm theo từng nhóm, nghe cả đề hoặc từng đoạn, chấm điểm luyện tập theo đáp án tham khảo từ audio và chữa bài có lời thoại A/B. Listening Part 4 (Bài nói) đã mở theo cùng cách làm với Part 3: 10 đề × 10 bài nói × 3 câu (số 71–100). Part 5–7 đang "Đang cập nhật". Chi tiết: [docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md](docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md).
+Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có trang riêng `toeic.html` và `toeic-part.html?part=1..7`. Listening Part 1 đã mở: 10 đề, làm bài với audio chung, chấm và chữa ngay trên trình duyệt (lưu trên máy học sinh, không gửi Google Sheets). Listening Part 2 (Hỏi – Đáp) đã mở: 10 đề × 30 câu (số 11–40), phiếu trả lời A/B/C với audio chung, chấm điểm luyện tập theo đáp án tham khảo từ audio (Test 03, 08, 09 tính trên 29 câu), chữa bài song ngữ và nghe lại từng câu. Listening Part 3 (Hội thoại) đã mở: 10 đề × 10 hội thoại × 3 câu (số 41–70), làm theo từng nhóm, nghe cả đề hoặc từng đoạn, chấm điểm luyện tập theo đáp án tham khảo từ audio và chữa bài có lời thoại A/B. Listening Part 4 (Bài nói) đã mở theo cùng cách làm với Part 3: 10 đề × 10 bài nói × 3 câu (số 71–100). Reading Part 5 (Hoàn thành câu) đã mở: 10 đề × 40 câu (số 101–140), làm bài không audio, có thể đảo câu hoặc đảo phương án, chấm điểm luyện tập khi nộp, chữa bài theo nhóm kiến thức và làm lại câu sai. Part 6–7 đang "Đang cập nhật". Chi tiết: [docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md](docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md).
 
 Hai khóa ngữ pháp dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
 
 ## Chức năng
 - **Trang chủ** (`index.html`): giới thiệu thương hiệu, thẻ 3 khóa đang mở (25 chuyên đề, 12 thì, Luyện đề TOEIC → `toeic.html`), các khóa IELTS và lớp khác hiển thị "Sắp ra mắt".
-- **Khóa Luyện đề TOEIC** (`toeic.html`): 2 nhóm Listening (Part 1–4) và Reading (Part 5–7), đọc từ `data/KHOA_LUYEN_DE_TOEIC/danh_sach_part.json`; mỗi Part có trang riêng `toeic-part.html?part=N` (Part 1–4 đã mở; các Part khác hiển thị "Đang cập nhật").
+- **Khóa Luyện đề TOEIC** (`toeic.html`): 2 nhóm Listening (Part 1–4) và Reading (Part 5–7), đọc từ `data/KHOA_LUYEN_DE_TOEIC/danh_sach_part.json`; mỗi Part có trang riêng `toeic-part.html?part=N` (Part 1–5 đã mở; các Part khác hiển thị "Đang cập nhật").
 - **Danh sách buổi** (`grammar.html`, `tenses.html`): đọc `danh_sach_buoi.json` của khóa, hiện các buổi theo thứ tự trong file; buổi chưa có dữ liệu hiện "Đang cập nhật" và không bấm vào làm bài được.
 - **Bài tập theo buổi** (`bai-tap.html?course=grammar#B03`, `bai-tap.html?course=tenses#B01`; đường dẫn cũ `bai-tap.html#B03`, `bai-tap.html?buoi=B03` vẫn mở khóa 25 chuyên đề):
   - Thông tin buổi + số câu trong ngân hàng, 3 lựa chọn đề: **Đề 30 câu** (10 trắc nghiệm, 10 tự điền, 10 dịch), **Đề 50 câu** (20/20/10), **Đề full** (50/50/20). Lựa chọn không đủ câu bị khóa và ghi rõ số câu hiện có.
@@ -47,10 +47,11 @@ data/KHOA_LUYEN_12_THI/      Khóa 12 thì: hiện chỉ có danh_sach_buoi.json
 toeic.html                 Trang tổng quan khóa Luyện đề TOEIC (<body data-course="toeic">)
 toeic-part.html            Trang riêng từng Part: toeic-part.html?part=1..7
 assets/css/toeic.css       Giao diện riêng khóa TOEIC (mọi quy tắc nằm trong .toeic-page)
-assets/js/toeic/           toeic-common.js (App.Toeic), toeic-home.js, toeic-part.js, parts/part-1.js, part-2.js, part-3.js, part-4.js (Listening Part 1–4)
+assets/js/toeic/           toeic-common.js (App.Toeic), toeic-home.js, toeic-part.js, parts/part-1.js, part-2.js, part-3.js, part-4.js (Listening Part 1–4), part-5.js (Reading Part 5)
 data/KHOA_LUYEN_DE_TOEIC/    danh_sach_part.json (metadata 7 Part) + LISTENING/PART_1..4, READING/PART_5..7
                            (PART_1 có index.json + test_01..10: data.json, audio MP3, ảnh WebP, PDF;
-                            PART_2, PART_3, PART_4 có index.json + test_01..10: data.json, audio MP3)
+                            PART_2, PART_3, PART_4 có index.json + test_01..10: data.json, audio MP3;
+                            READING/PART_5 có index.json + test_01..10: questions.json, answers.json)
 docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md  Kiến trúc và quy ước phát triển khóa TOEIC
 data/topics.js             Các khóa "Sắp ra mắt" ở trang chủ (+ dữ liệu trang cũ)
 tools/dong_bo_hoc_lieu.py  Đồng bộ học liệu + xuất CSV đáp án

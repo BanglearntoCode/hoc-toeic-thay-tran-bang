@@ -192,3 +192,17 @@ Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript,
   - `vocabulary[]` gồm word, meaning, example (không có exampleTranslation; nếu có thì vẫn hiện).
 - Lưu cục bộ: `tb-toeic-draft-v1-TOEIC_L_P4-<ID đề>[-retry]`, `tb-toeic-history-v1-TOEIC_L_P4`.
 - Chấm luyện tập, chữa bài, nghe lại từng bài nói, luyện lại câu sai/bỏ trống: như Part 3.
+
+## 16. Reading Part 5 (đã tích hợp)
+
+- Dữ liệu: `data/KHOA_LUYEN_DE_TOEIC/READING/PART_5/` (`index.json`, `test_01..10/{questions.json, answers.json}`), chỉ sao chép `TOEIC_READING/PART_5` của gói (không `teacher/`, Word, CSV, SQLite, `rebuild.py`, ZIP, prompt, báo cáo). Không sửa tay JSON.
+- Module: `assets/js/toeic/parts/part-5.js` (đăng ký `TOEIC_R_P5`), CSS `p5-` trong `toeic.css` (dùng lại một số lớp `p1-`, `p2-`, `p3-`).
+- Đường dẫn: `indexURL = new URL(dataRoot + "index.json", document.baseURI)`; đề và đáp án dùng `new URL(t.questions, indexURL)` và `new URL(t.answers, indexURL)`, và phải nằm trong thư mục PART_5. Chạy đúng ở `/hoc-toeic-thay-tran-bang/`.
+- Kiểm tra dữ liệu khi tải: HTTP, JSON, `testId` (`P5_Txx`) và `version` khớp `index.json`, ID câu duy nhất, đúng 4 lựa chọn A–D, số câu bằng `totalQuestions`. Lỗi thì hiện thông báo có nút Tải lại, không cho làm/chấm.
+- Luồng tải: danh sách chỉ tải `index.json`; mở đề chỉ tải `questions.json` (hủy request cũ bằng AbortController khi đổi đề); `answers.json` chỉ tải khi nộp bài hoặc xem chữa.
+- Đảo: mặc định giữ thứ tự Word. Khi bắt đầu lượt mới có thể chọn đảo câu và/hoặc đảo phương án. Lượt lưu một lần `order` (thứ tự ID câu) và `optOrder[id]` (mảng mã gốc theo thứ tự hiển thị). Radio `name = q.id`, `value` = mã gốc; nhãn hiển thị A–D theo vị trí. Chữa bài hiện nhãn đã hiển thị cùng nguyên văn phương án.
+- Chấm: hàm `score(paper, key, picks)` chuyển nguyên từ `score.mjs` của gói (cùng kiểm tra testId/version, cùng lỗi). Chấm theo `key.answers[q.id].correctAnswer`, tách đúng/sai/trống, hiện số đúng/tổng và %, không quy đổi 990. Câu `needsReview` vẫn tính điểm, hiện cảnh báo và `note` khi chữa. Luyện lại câu sai/bỏ trống truyền danh sách câu con vào `score` với cùng testId/version, lưu lịch sử `mode: "retry"` riêng.
+- Nộp: hỏi xác nhận (liệt kê câu trống, câu đánh dấu), khóa lựa chọn trong lúc tải đáp án, lỗi mạng thì giữ bài, không ghi điểm. Chống ghi trùng theo `attemptId`.
+- Lưu cục bộ (không có tài khoản, lưu theo trình duyệt): `tb-toeic-draft-v1-TOEIC_R_P5-<testId>[-retry]` (testId, version, attemptId, order, optOrder, picks, flags, pos, thời gian), `tb-toeic-history-v1-TOEIC_R_P5`. Nháp khác `version` bị bỏ và báo cho học sinh; lượt cũ khác phiên bản chỉ hiện điểm đã lưu.
+- Cập nhật dữ liệu từ Word và CSV: sửa `teacher/Part5_De.docx`, `teacher/Part5_Key.csv` trong gói nguồn → `python rebuild.py` → `node test.mjs` (phải `PASS`) → chép đè `TOEIC_READING/PART_5` vào thư mục dữ liệu trên. Xem README của thư mục dữ liệu.
+- Bảo mật: web tĩnh nên ai cũng xem được `answers.json` qua mạng. Muốn giấu đáp án cần máy chủ chấm điểm riêng.
