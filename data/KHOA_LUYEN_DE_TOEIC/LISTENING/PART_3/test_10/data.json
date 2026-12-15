@@ -1,0 +1,1276 @@
+{
+  "course": "toeic_listening",
+  "part": 3,
+  "test": 10,
+  "title": "Test 10",
+  "audio": "audio/Test_10.mp3",
+  "totalQuestions": 30,
+  "totalConversations": 10,
+  "answerStatus": "practice",
+  "answerSource": "audio_inference",
+  "instructions": "Nghe mỗi đoạn hội thoại và chọn đáp án phù hợp nhất cho ba câu hỏi đi kèm.",
+  "conversations": [
+    {
+      "id": "P3_T10_G01",
+      "firstNumber": 41,
+      "lastNumber": 43,
+      "startSec": 0,
+      "endSec": 60.68,
+      "questionIds": [
+        "P3_T10_Q41",
+        "P3_T10_Q42",
+        "P3_T10_Q43"
+      ],
+      "transcript": [
+        "Pedro will be coming by around four o'clock after the conference ends.",
+        "Great, and where will we be going after that?",
+        "He'll drop us off at the hotel by five o'clock. Then we'll meet his CEO over dinner and drinks in the lobby at six o'clock.",
+        "Sounds good. That should be enough time for me to prepare the documents."
+      ],
+      "translation": [
+        "Pedro sẽ tới khoảng bốn giờ sau hội nghị.",
+        "Sau đó đi đâu?",
+        "Anh ấy đưa ta về khách sạn trước năm giờ. Sáu giờ gặp CEO ăn uống ở sảnh.",
+        "Vậy tôi đủ giờ chuẩn bị tài liệu."
+      ]
+    },
+    {
+      "id": "P3_T10_G02",
+      "firstNumber": 44,
+      "lastNumber": 46,
+      "startSec": 60.68,
+      "endSec": 133.82,
+      "questionIds": [
+        "P3_T10_Q44",
+        "P3_T10_Q45",
+        "P3_T10_Q46"
+      ],
+      "transcript": [
+        "Will Ms. Jones allow Mr. Fernando to attend the conference in Zurich?",
+        "Well, Mr. Fernando's manager will have to give him permission. Ms. Jones is just the project coordinator.",
+        "The conference organizer has requested his participation. They want him to speak at the conference.",
+        "I'll be sure to pass that information along to Mr. Fernando's manager."
+      ],
+      "translation": [
+        "Cô Jones sẽ cho ông Fernando dự hội nghị Zurich chứ?",
+        "Quản lý của ông ấy mới có quyền. Jones chỉ điều phối dự án.",
+        "Ban tổ chức mời ông ấy phát biểu.",
+        "Tôi sẽ chuyển thông tin cho quản lý ông ấy."
+      ]
+    },
+    {
+      "id": "P3_T10_G03",
+      "firstNumber": 47,
+      "lastNumber": 49,
+      "startSec": 133.82,
+      "endSec": 201.85,
+      "questionIds": [
+        "P3_T10_Q47",
+        "P3_T10_Q48",
+        "P3_T10_Q49"
+      ],
+      "transcript": [
+        "Ms. Wang, I haven't received your expense receipts for your accommodation and meals from your business trip to Tokyo.",
+        "Ron, I'm pretty sure that I gave them to Kelly in accounting along with the additional flight expenses.",
+        "Well, I'll have to ask her to forward them to me as soon as possible. The quarterly reports must be completed by Friday.",
+        "I'll see Kelly later today at the training seminar. Why don't I get a copy of the invoices? I'll stop by your desk around five."
+      ],
+      "translation": [
+        "Cô Wang, tôi chưa nhận biên lai ăn ở chuyến Tokyo.",
+        "Ron, tôi đã đưa Kelly bên kế toán cùng chi phí bay thêm.",
+        "Tôi cần lấy ngay để xong báo cáo quý trước thứ Sáu.",
+        "Hôm nay tôi gặp Kelly tại hội thảo tập huấn, tôi sẽ lấy bản sao rồi ghé anh khoảng năm giờ."
+      ]
+    },
+    {
+      "id": "P3_T10_G04",
+      "firstNumber": 50,
+      "lastNumber": 52,
+      "startSec": 201.85,
+      "endSec": 267.81,
+      "questionIds": [
+        "P3_T10_Q50",
+        "P3_T10_Q51",
+        "P3_T10_Q52"
+      ],
+      "transcript": [
+        "Hello, I'm calling from Johnson Auto to reschedule your appointment to have your car serviced on Monday.",
+        "Oh, I was really hoping to get my car fixed as soon as possible. Is there a problem?",
+        "Yes, we had hoped to get the required parts in on Saturday. However, it looks like they won't arrive until Tuesday.",
+        "Well, I'm out of town on business until Wednesday. Why don't we make it for Thursday afternoon?"
+      ],
+      "translation": [
+        "Johnson Auto xin đổi lịch bảo dưỡng xe thứ Hai.",
+        "Tôi muốn sửa sớm, có vấn đề gì sao?",
+        "Phụ tùng dự kiến đến thứ Bảy nhưng phải thứ Ba mới có.",
+        "Tôi công tác đến thứ Tư. Chiều thứ Năm nhé?"
+      ]
+    },
+    {
+      "id": "P3_T10_G05",
+      "firstNumber": 53,
+      "lastNumber": 55,
+      "startSec": 267.81,
+      "endSec": 339.31,
+      "questionIds": [
+        "P3_T10_Q53",
+        "P3_T10_Q54",
+        "P3_T10_Q55"
+      ],
+      "transcript": [
+        "I know I promised to give you a ride to the airport today but I'm not sure what time we should leave.",
+        "My flight was originally scheduled to leave at seven p.m. but it's been delayed because of bad weather. The departure time is now scheduled for eight thirty p.m.",
+        "That works better for me anyway. We should leave a couple of hours before so that you have enough time to check in.",
+        "That sounds great. By the way, where are we going to meet? What about in my hotel lobby at six thirty?"
+      ],
+      "translation": [
+        "Tôi hứa đưa anh ra sân bay nhưng chưa rõ đi lúc nào.",
+        "Ban đầu bay bảy giờ tối, thời tiết xấu nên dời tám rưỡi.",
+        "Nên đi trước hai tiếng cho kịp làm thủ tục.",
+        "Gặp ở sảnh khách sạn tôi lúc sáu rưỡi nhé?"
+      ]
+    },
+    {
+      "id": "P3_T10_G06",
+      "firstNumber": 56,
+      "lastNumber": 58,
+      "startSec": 339.31,
+      "endSec": 409.38,
+      "questionIds": [
+        "P3_T10_Q56",
+        "P3_T10_Q57",
+        "P3_T10_Q58"
+      ],
+      "transcript": [
+        "Are we still experiencing difficulties with the ordering software?",
+        "Yes, when inputting the customer's relevant information an error message continually appears.",
+        "We'll have to write everything manually until we can have it repaired. Have you contacted the computer programmers we usually work with? I was hoping they could come by later today.",
+        "I have, but it doesn't seem like we'll be able to get an appointment until next week. It looks like we'll have another difficult weekend."
+      ],
+      "translation": [
+        "Phần mềm đặt hàng còn lỗi không?",
+        "Khi nhập thông tin khách thì cứ báo lỗi.",
+        "Ta phải ghi tay cho đến khi sửa xong. Liên hệ lập trình viên chưa? Tôi mong họ đến hôm nay.",
+        "Rồi, nhưng tuần tới mới hẹn được. Cuối tuần lại vất vả."
+      ]
+    },
+    {
+      "id": "P3_T10_G07",
+      "firstNumber": 59,
+      "lastNumber": 61,
+      "startSec": 409.38,
+      "endSec": 471.83,
+      "questionIds": [
+        "P3_T10_Q59",
+        "P3_T10_Q60",
+        "P3_T10_Q61"
+      ],
+      "transcript": [
+        "This piece of work created by Klive Anderson is beautiful.",
+        "I think it's great as well. It's the only time he's used watercolors, isn't it?",
+        "Yes, he usually works with oil paints but I think he wanted to try something different.",
+        "Well, it really paid off. Shall we move on to see the rest of the exhibit?"
+      ],
+      "translation": [
+        "Tác phẩm của Klive Anderson thật đẹp.",
+        "Tôi cũng thấy vậy. Đây là lần duy nhất ông dùng màu nước nhỉ?",
+        "Đúng, thường ông vẽ sơn dầu nhưng muốn thử khác.",
+        "Thành công thật, xem tiếp triển lãm nhé?"
+      ]
+    },
+    {
+      "id": "P3_T10_G08",
+      "firstNumber": 62,
+      "lastNumber": 64,
+      "startSec": 471.83,
+      "endSec": 544.96,
+      "questionIds": [
+        "P3_T10_Q62",
+        "P3_T10_Q63",
+        "P3_T10_Q64"
+      ],
+      "transcript": [
+        "This is Michael Duncan calling. I phoned a few weeks ago to arrange accommodation. I wanted to make sure that you have my reservation on file.",
+        "Of course Mr. Duncan. Just a moment and I will check our system for you. You're staying for two evenings, is that right?",
+        "Yes, that's correct. Now are there any rooms available in the East Corridor? I've heard that the view at night is absolutely beautiful from there.",
+        "You're in luck Mr. Duncan. I have one room available in the East Corridor. Unfortunately it isn't equipped with an Internet connection. Is that okay?"
+      ],
+      "translation": [
+        "Michael Duncan đây. Tôi đặt phòng vài tuần trước, muốn xác nhận hệ thống có lưu.",
+        "Anh ở hai đêm đúng không?",
+        "Đúng. Còn phòng dãy Đông không? Nghe nói cảnh đêm đẹp.",
+        "Còn một phòng dãy Đông nhưng không có kết nối Internet. Được không?"
+      ]
+    },
+    {
+      "id": "P3_T10_G09",
+      "firstNumber": 65,
+      "lastNumber": 67,
+      "startSec": 544.96,
+      "endSec": 607.54,
+      "questionIds": [
+        "P3_T10_Q65",
+        "P3_T10_Q66",
+        "P3_T10_Q67"
+      ],
+      "transcript": [
+        "Have we employed a new caterer in the company cafeteria?",
+        "Yes, and I really think there's a big improvement in the variety of the food.",
+        "I agree. I was definitely ready for a change. I also like that the location was moved to the main floor. It's much more convenient for me.",
+        "It's much more affordable as well."
+      ],
+      "translation": [
+        "Căng tin công ty đổi nhà cung cấp suất ăn à?",
+        "Đúng, món ăn đa dạng hẳn.",
+        "Tôi cũng thích việc chuyển xuống tầng chính, tiện hơn nhiều.",
+        "Giá cũng phải chăng hơn."
+      ]
+    },
+    {
+      "id": "P3_T10_G10",
+      "firstNumber": 68,
+      "lastNumber": 70,
+      "startSec": 607.54,
+      "endSec": 672.496327,
+      "questionIds": [
+        "P3_T10_Q68",
+        "P3_T10_Q69",
+        "P3_T10_Q70"
+      ],
+      "transcript": [
+        "Drew, when are we meeting with Roy Thompson on Friday?",
+        "My apologies, I should have told you earlier. Mr. Thompson emailed the office this morning and rescheduled the meeting to Thursday afternoon. Are you still free?",
+        "As a matter of fact I'm not. Please ask Mr. Thompson if Thursday morning would be all right.",
+        "I'll call him right away and then send you an email to confirm the time."
+      ],
+      "translation": [
+        "Drew, thứ Sáu ta gặp Roy Thompson lúc nào?",
+        "Xin lỗi, sáng nay ông ấy gửi thư đổi sang chiều thứ Năm. Anh còn rảnh không?",
+        "Không, hỏi ông ấy sáng thứ Năm được không.",
+        "Tôi sẽ gọi ông ấy rồi gửi email xác nhận cho anh."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P3_T10_Q41",
+      "part": 3,
+      "test": 10,
+      "number": 41,
+      "position": 1,
+      "conversationId": "P3_T10_G01",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 0,
+      "endSec": 60.68,
+      "image": null,
+      "question": "When will the speakers meet Pedro?",
+      "options": {
+        "A": "At 4 o'clock",
+        "B": "At 5 o'clock",
+        "C": "At 6 o’clock",
+        "D": "At 7 o'clock"
+      },
+      "correctAnswer": "A",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Họ gặp Pedro lúc nào?",
+      "explanation": {
+        "summary": "Pedro đến khoảng bốn giờ."
+      },
+      "vocabulary": [
+        {
+          "word": "coming by",
+          "meaning": "ghé qua",
+          "example": "Pedro will be coming by around four o'clock after the conference ends.",
+          "exampleTranslation": "Pedro sẽ tới khoảng bốn giờ sau hội nghị."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q42",
+      "part": 3,
+      "test": 10,
+      "number": 42,
+      "position": 2,
+      "conversationId": "P3_T10_G01",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 0,
+      "endSec": 60.68,
+      "image": null,
+      "question": "Where will the speakers meet the CEO?",
+      "options": {
+        "A": "In the conference lobby",
+        "B": "In a hotel room",
+        "C": "In the hotel restaurant",
+        "D": "In the hotel lobby"
+      },
+      "correctAnswer": "D",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Họ gặp CEO ở đâu?",
+      "explanation": {
+        "summary": "Sáu giờ họ gặp CEO tại sảnh khách sạn."
+      },
+      "vocabulary": [
+        {
+          "word": "lobby",
+          "meaning": "sảnh",
+          "example": "He'll drop us off at the hotel by five o'clock. Then we'll meet his CEO over dinner and drinks in the lobby at six o'clock.",
+          "exampleTranslation": "Anh ấy đưa ta về khách sạn trước năm giờ. Sáu giờ gặp CEO ăn uống ở sảnh."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q43",
+      "part": 3,
+      "test": 10,
+      "number": 43,
+      "position": 3,
+      "conversationId": "P3_T10_G01",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 0,
+      "endSec": 60.68,
+      "image": null,
+      "question": "What is the woman planning to do?",
+      "options": {
+        "A": "Have a cocktail in the lobby",
+        "B": "Work on some papers",
+        "C": "Meet a colleague",
+        "D": "Attend a conference"
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Cô định làm gì?",
+      "explanation": {
+        "summary": "Cô sẽ chuẩn bị giấy tờ."
+      },
+      "vocabulary": [
+        {
+          "word": "documents",
+          "meaning": "tài liệu",
+          "example": "Sounds good. That should be enough time for me to prepare the documents.",
+          "exampleTranslation": "Vậy tôi đủ giờ chuẩn bị tài liệu."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q44",
+      "part": 3,
+      "test": 10,
+      "number": 44,
+      "position": 4,
+      "conversationId": "P3_T10_G02",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 60.68,
+      "endSec": 133.82,
+      "image": null,
+      "question": "Where is the conference being held?",
+      "options": {
+        "A": "Chicago",
+        "B": "Paris",
+        "C": "Zurich",
+        "D": "Frankfurt"
+      },
+      "correctAnswer": "C",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Hội nghị ở đâu?",
+      "explanation": {
+        "summary": "Địa điểm được nêu là Zurich."
+      },
+      "vocabulary": [
+        {
+          "word": "conference",
+          "meaning": "hội nghị",
+          "example": "Will Ms. Jones allow Mr. Fernando to attend the conference in Zurich?",
+          "exampleTranslation": "Cô Jones sẽ cho ông Fernando dự hội nghị Zurich chứ?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q45",
+      "part": 3,
+      "test": 10,
+      "number": 45,
+      "position": 5,
+      "conversationId": "P3_T10_G02",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 60.68,
+      "endSec": 133.82,
+      "image": null,
+      "question": "Who must approve Mr. Fernando's participation?",
+      "options": {
+        "A": "The project coordinator",
+        "B": "Mr. Fernando’s manager",
+        "C": "The conference organizer",
+        "D": "The secretary"
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Ai phải duyệt cho ông Fernando?",
+      "explanation": {
+        "summary": "Quản lý mới có quyền duyệt."
+      },
+      "vocabulary": [
+        {
+          "word": "permission",
+          "meaning": "sự cho phép",
+          "example": "Well, Mr. Fernando's manager will have to give him permission. Ms. Jones is just the project coordinator.",
+          "exampleTranslation": "Quản lý của ông ấy mới có quyền. Jones chỉ điều phối dự án."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q46",
+      "part": 3,
+      "test": 10,
+      "number": 46,
+      "position": 6,
+      "conversationId": "P3_T10_G02",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 60.68,
+      "endSec": 133.82,
+      "image": null,
+      "question": "What will the man probably do next?",
+      "options": {
+        "A": "Deliver information to a manager",
+        "B": "Leave for Zurich to attend a meeting",
+        "C": "Reserve a flight ticket",
+        "D": "Give a speech at a conference"
+      },
+      "correctAnswer": "A",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Anh sẽ làm gì tiếp?",
+      "explanation": {
+        "summary": "Anh hứa chuyển thông tin cho quản lý."
+      },
+      "vocabulary": [
+        {
+          "word": "pass",
+          "meaning": "chuyển",
+          "example": "I'll be sure to pass that information along to Mr. Fernando's manager.",
+          "exampleTranslation": "Tôi sẽ chuyển thông tin cho quản lý ông ấy."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q47",
+      "part": 3,
+      "test": 10,
+      "number": 47,
+      "position": 7,
+      "conversationId": "P3_T10_G03",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 133.82,
+      "endSec": 201.85,
+      "image": null,
+      "question": "What costs do the receipts cover?",
+      "options": {
+        "A": "Shipment costs",
+        "B": "Accounting salaries",
+        "C": "Office furniture",
+        "D": "Travel expenses"
+      },
+      "correctAnswer": "D",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Biên lai cho chi phí gì?",
+      "explanation": {
+        "summary": "Ăn ở và vé máy bay thuộc công tác phí."
+      },
+      "vocabulary": [
+        {
+          "word": "business trip",
+          "meaning": "chuyến công tác",
+          "example": "Ms. Wang, I haven't received your expense receipts for your accommodation and meals from your business trip to Tokyo.",
+          "exampleTranslation": "Cô Wang, tôi chưa nhận biên lai ăn ở chuyến Tokyo."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q48",
+      "part": 3,
+      "test": 10,
+      "number": 48,
+      "position": 8,
+      "conversationId": "P3_T10_G03",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 133.82,
+      "endSec": 201.85,
+      "image": null,
+      "question": "Who did the woman give the receipts to?",
+      "options": {
+        "A": "Ms. Wang",
+        "B": "Ron",
+        "C": "Kelly",
+        "D": "Her manager"
+      },
+      "correctAnswer": "C",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Cô đưa biên lai cho ai?",
+      "explanation": {
+        "summary": "Người đã nhận là Kelly."
+      },
+      "vocabulary": [
+        {
+          "word": "accounting",
+          "meaning": "kế toán",
+          "example": "Ron, I'm pretty sure that I gave them to Kelly in accounting along with the additional flight expenses.",
+          "exampleTranslation": "Ron, tôi đã đưa Kelly bên kế toán cùng chi phí bay thêm."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q49",
+      "part": 3,
+      "test": 10,
+      "number": 49,
+      "position": 9,
+      "conversationId": "P3_T10_G03",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 133.82,
+      "endSec": 201.85,
+      "image": null,
+      "question": "What is the reason the woman and Kelly will meet?",
+      "options": {
+        "A": "To exchange documents",
+        "B": "To attend a seminar",
+        "C": "To go on a business trip",
+        "D": "To catch a train"
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Vì sao cô và Kelly sẽ gặp nhau?",
+      "explanation": {
+        "summary": "Hai người cùng dự tập huấn, việc lấy hóa đơn chỉ là tiện thể."
+      },
+      "vocabulary": [
+        {
+          "word": "training seminar",
+          "meaning": "hội thảo tập huấn",
+          "example": "I'll see Kelly later today at the training seminar. Why don't I get a copy of the invoices? I'll stop by your desk around five.",
+          "exampleTranslation": "Hôm nay tôi gặp Kelly tại hội thảo tập huấn, tôi sẽ lấy bản sao rồi ghé anh khoảng năm giờ."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q50",
+      "part": 3,
+      "test": 10,
+      "number": 50,
+      "position": 10,
+      "conversationId": "P3_T10_G04",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 201.85,
+      "endSec": 267.81,
+      "image": null,
+      "question": "What are the speakers discussing?",
+      "options": {
+        "A": "A difference in company policies",
+        "B": "New regulations for mechanics",
+        "C": "A change in an appointment time",
+        "D": "A symposium on Saturday"
+      },
+      "correctAnswer": "C",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Họ bàn về gì?",
+      "explanation": {
+        "summary": "Cuộc gọi nhằm dời lịch sửa xe."
+      },
+      "vocabulary": [
+        {
+          "word": "reschedule",
+          "meaning": "đổi lịch",
+          "example": "Hello, I'm calling from Johnson Auto to reschedule your appointment to have your car serviced on Monday.",
+          "exampleTranslation": "Johnson Auto xin đổi lịch bảo dưỡng xe thứ Hai."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q51",
+      "part": 3,
+      "test": 10,
+      "number": 51,
+      "position": 11,
+      "conversationId": "P3_T10_G04",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 201.85,
+      "endSec": 267.81,
+      "image": null,
+      "question": "Why was the man unable to fix the car?",
+      "options": {
+        "A": "The repair shop is too busy.",
+        "B": "There was a delay in a parts shipment.",
+        "C": "The man had to attend a training program.",
+        "D": "The store is closed until Tuesday."
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Vì sao anh chưa sửa xe được?",
+      "explanation": {
+        "summary": "Phụ tùng giao trễ đến thứ Ba."
+      },
+      "vocabulary": [
+        {
+          "word": "parts",
+          "meaning": "phụ tùng",
+          "example": "Yes, we had hoped to get the required parts in on Saturday. However, it looks like they won't arrive until Tuesday.",
+          "exampleTranslation": "Phụ tùng dự kiến đến thứ Bảy nhưng phải thứ Ba mới có."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q52",
+      "part": 3,
+      "test": 10,
+      "number": 52,
+      "position": 12,
+      "conversationId": "P3_T10_G04",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 201.85,
+      "endSec": 267.81,
+      "image": null,
+      "question": "When will the appointment most likely be rescheduled?",
+      "options": {
+        "A": "Monday",
+        "B": "Tuesday",
+        "C": "Wednesday",
+        "D": "Thursday"
+      },
+      "correctAnswer": "D",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Lịch mới có thể vào ngày nào?",
+      "explanation": {
+        "summary": "Cô đi công tác về mới rảnh thứ Năm."
+      },
+      "vocabulary": [
+        {
+          "word": "Thursday",
+          "meaning": "thứ Năm",
+          "example": "Well, I'm out of town on business until Wednesday. Why don't we make it for Thursday afternoon?",
+          "exampleTranslation": "Tôi công tác đến thứ Tư. Chiều thứ Năm nhé?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q53",
+      "part": 3,
+      "test": 10,
+      "number": 53,
+      "position": 13,
+      "conversationId": "P3_T10_G05",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 267.81,
+      "endSec": 339.31,
+      "image": null,
+      "question": "When was the original departure time?",
+      "options": {
+        "A": "7:00 A.M.",
+        "B": "6:30 P.M.",
+        "C": "7:00 P.M.",
+        "D": "8:30 P.M"
+      },
+      "correctAnswer": "C",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Giờ khởi hành ban đầu là khi nào?",
+      "explanation": {
+        "summary": "Bảy giờ tối là lịch cũ."
+      },
+      "vocabulary": [
+        {
+          "word": "originally",
+          "meaning": "ban đầu",
+          "example": "My flight was originally scheduled to leave at seven p.m. but it's been delayed because of bad weather. The departure time is now scheduled for eight thirty p.m.",
+          "exampleTranslation": "Ban đầu bay bảy giờ tối, thời tiết xấu nên dời tám rưỡi."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q54",
+      "part": 3,
+      "test": 10,
+      "number": 54,
+      "position": 14,
+      "conversationId": "P3_T10_G05",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 267.81,
+      "endSec": 339.31,
+      "image": null,
+      "question": "Why was the flight delayed?",
+      "options": {
+        "A": "Mechanical problems",
+        "B": "Bad weather",
+        "C": "Airport closure",
+        "D": "Employee strike"
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Vì sao trễ chuyến?",
+      "explanation": {
+        "summary": "Anh nói trễ vì thời tiết xấu."
+      },
+      "vocabulary": [
+        {
+          "word": "bad weather",
+          "meaning": "thời tiết xấu",
+          "example": "My flight was originally scheduled to leave at seven p.m. but it's been delayed because of bad weather. The departure time is now scheduled for eight thirty p.m.",
+          "exampleTranslation": "Ban đầu bay bảy giờ tối, thời tiết xấu nên dời tám rưỡi."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q55",
+      "part": 3,
+      "test": 10,
+      "number": 55,
+      "position": 15,
+      "conversationId": "P3_T10_G05",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 267.81,
+      "endSec": 339.31,
+      "image": null,
+      "question": "Where will the speakers most likely meet?",
+      "options": {
+        "A": "In the office",
+        "B": "At the airport",
+        "C": "At the reception desk",
+        "D": "In a hotel lobby"
+      },
+      "correctAnswer": "D",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Họ có thể gặp ở đâu?",
+      "explanation": {
+        "summary": "Sảnh khách sạn là nơi hẹn trước khi ra sân bay."
+      },
+      "vocabulary": [
+        {
+          "word": "hotel lobby",
+          "meaning": "sảnh khách sạn",
+          "example": "That sounds great. By the way, where are we going to meet? What about in my hotel lobby at six thirty?",
+          "exampleTranslation": "Gặp ở sảnh khách sạn tôi lúc sáu rưỡi nhé?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q56",
+      "part": 3,
+      "test": 10,
+      "number": 56,
+      "position": 16,
+      "conversationId": "P3_T10_G06",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 339.31,
+      "endSec": 409.38,
+      "image": null,
+      "question": "What are the speakers discussing?",
+      "options": {
+        "A": "Communication difficulties with overseas clients",
+        "B": "The number of appointments they have this weekend",
+        "C": "Results from a customer satisfaction survey",
+        "D": "A problem with the ordering system"
+      },
+      "correctAnswer": "D",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Họ bàn vấn đề gì?",
+      "explanation": {
+        "summary": "Hệ thống đặt hàng báo lỗi khi nhập."
+      },
+      "vocabulary": [
+        {
+          "word": "ordering software",
+          "meaning": "phần mềm đặt hàng",
+          "example": "Are we still experiencing difficulties with the ordering software?",
+          "exampleTranslation": "Phần mềm đặt hàng còn lỗi không?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q57",
+      "part": 3,
+      "test": 10,
+      "number": 57,
+      "position": 17,
+      "conversationId": "P3_T10_G06",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 339.31,
+      "endSec": 409.38,
+      "image": null,
+      "question": "What will the speakers do until the software is repaired?",
+      "options": {
+        "A": "Use another software program",
+        "B": "Use another computer system",
+        "C": "Write everything out by hand",
+        "D": "Hire additional staff"
+      },
+      "correctAnswer": "C",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Trong lúc chờ sửa họ làm gì?",
+      "explanation": {
+        "summary": "Manually ở đây là ghi tay."
+      },
+      "vocabulary": [
+        {
+          "word": "manually",
+          "meaning": "thủ công",
+          "example": "We'll have to write everything manually until we can have it repaired. Have you contacted the computer programmers we usually work with? I was hoping they could come by later today.",
+          "exampleTranslation": "Ta phải ghi tay cho đến khi sửa xong. Liên hệ lập trình viên chưa? Tôi mong họ đến hôm nay."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q58",
+      "part": 3,
+      "test": 10,
+      "number": 58,
+      "position": 18,
+      "conversationId": "P3_T10_G06",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 339.31,
+      "endSec": 409.38,
+      "image": null,
+      "question": "When most likely will the problem be fixed?",
+      "options": {
+        "A": "Today",
+        "B": "Tomorrow",
+        "C": "This weekend",
+        "D": "Next week"
+      },
+      "correctAnswer": "D",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Có thể sửa khi nào?",
+      "explanation": {
+        "summary": "Tuần sau mới hẹn được kỹ thuật."
+      },
+      "vocabulary": [
+        {
+          "word": "appointment",
+          "meaning": "lịch hẹn",
+          "example": "I have, but it doesn't seem like we'll be able to get an appointment until next week. It looks like we'll have another difficult weekend.",
+          "exampleTranslation": "Rồi, nhưng tuần tới mới hẹn được. Cuối tuần lại vất vả."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q59",
+      "part": 3,
+      "test": 10,
+      "number": 59,
+      "position": 19,
+      "conversationId": "P3_T10_G07",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 409.38,
+      "endSec": 471.83,
+      "image": null,
+      "question": "Where most likely are the speakers?",
+      "options": {
+        "A": "At an art gallery",
+        "B": "At a photographer's studio",
+        "C": "At a shopping mall",
+        "D": "At a clothing store"
+      },
+      "correctAnswer": "A",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Họ có thể ở đâu?",
+      "explanation": {
+        "summary": "Họ xem các tác phẩm trưng bày nên là phòng tranh."
+      },
+      "vocabulary": [
+        {
+          "word": "exhibit",
+          "meaning": "triển lãm",
+          "example": "Well, it really paid off. Shall we move on to see the rest of the exhibit?",
+          "exampleTranslation": "Thành công thật, xem tiếp triển lãm nhé?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q60",
+      "part": 3,
+      "test": 10,
+      "number": 60,
+      "position": 20,
+      "conversationId": "P3_T10_G07",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 409.38,
+      "endSec": 471.83,
+      "image": null,
+      "question": "What is Klive Anderson's profession?",
+      "options": {
+        "A": "Musician",
+        "B": "Photographer",
+        "C": "Artist",
+        "D": "Home Designer"
+      },
+      "correctAnswer": "C",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Anderson làm nghề gì?",
+      "explanation": {
+        "summary": "Anderson vẽ tranh nên là họa sĩ."
+      },
+      "vocabulary": [
+        {
+          "word": "oil paints",
+          "meaning": "sơn dầu",
+          "example": "Yes, he usually works with oil paints but I think he wanted to try something different.",
+          "exampleTranslation": "Đúng, thường ông vẽ sơn dầu nhưng muốn thử khác."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q61",
+      "part": 3,
+      "test": 10,
+      "number": 61,
+      "position": 21,
+      "conversationId": "P3_T10_G07",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 409.38,
+      "endSec": 471.83,
+      "image": null,
+      "question": "What is special about the piece of work the speakers are looking at?",
+      "options": {
+        "A": "It’s worth over 2 million dollars.",
+        "B": "It was painted with different materials.",
+        "C": "It was made before the 16th century.",
+        "D": "It took twice as long as the artist's other works."
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Tác phẩm này đặc biệt thế nào?",
+      "explanation": {
+        "summary": "Ông dùng màu nước thay sơn dầu thường dùng."
+      },
+      "vocabulary": [
+        {
+          "word": "watercolors",
+          "meaning": "màu nước",
+          "example": "I think it's great as well. It's the only time he's used watercolors, isn't it?",
+          "exampleTranslation": "Tôi cũng thấy vậy. Đây là lần duy nhất ông dùng màu nước nhỉ?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q62",
+      "part": 3,
+      "test": 10,
+      "number": 62,
+      "position": 22,
+      "conversationId": "P3_T10_G08",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 471.83,
+      "endSec": 544.96,
+      "image": null,
+      "question": "Why is the man calling?",
+      "options": {
+        "A": "To rent an apartment",
+        "B": "To cancel an appointment",
+        "C": "To make a reservation",
+        "D": "To confirm accommodation"
+      },
+      "correctAnswer": "D",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Anh gọi làm gì?",
+      "explanation": {
+        "summary": "Anh xác nhận đặt phòng từ trước."
+      },
+      "vocabulary": [
+        {
+          "word": "reservation",
+          "meaning": "đặt phòng",
+          "example": "This is Michael Duncan calling. I phoned a few weeks ago to arrange accommodation. I wanted to make sure that you have my reservation on file.",
+          "exampleTranslation": "Michael Duncan đây. Tôi đặt phòng vài tuần trước, muốn xác nhận hệ thống có lưu."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q63",
+      "part": 3,
+      "test": 10,
+      "number": 63,
+      "position": 23,
+      "conversationId": "P3_T10_G08",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 471.83,
+      "endSec": 544.96,
+      "image": null,
+      "question": "What does the man specifically ask for?",
+      "options": {
+        "A": "A room with a veranda",
+        "B": "A room in the East Corridor",
+        "C": "A room with an ocean view",
+        "D": "A room with Internet connection"
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Anh yêu cầu phòng nào?",
+      "explanation": {
+        "summary": "Anh hỏi đích danh dãy Đông."
+      },
+      "vocabulary": [
+        {
+          "word": "corridor",
+          "meaning": "hành lang",
+          "example": "Yes, that's correct. Now are there any rooms available in the East Corridor? I've heard that the view at night is absolutely beautiful from there.",
+          "exampleTranslation": "Đúng. Còn phòng dãy Đông không? Nghe nói cảnh đêm đẹp."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q64",
+      "part": 3,
+      "test": 10,
+      "number": 64,
+      "position": 24,
+      "conversationId": "P3_T10_G08",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 471.83,
+      "endSec": 544.96,
+      "image": null,
+      "question": "What is the issue with the room?",
+      "options": {
+        "A": "The telephone is broken.",
+        "B": "There is no way to use the Internet.",
+        "C": "It is booked for the date requested.",
+        "D": "It is not in the East Corridor."
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Phòng đó có vấn đề gì?",
+      "explanation": {
+        "summary": "Phòng còn trống không có Internet."
+      },
+      "vocabulary": [
+        {
+          "word": "equipped with",
+          "meaning": "được trang bị",
+          "example": "You're in luck Mr. Duncan. I have one room available in the East Corridor. Unfortunately it isn't equipped with an Internet connection. Is that okay?",
+          "exampleTranslation": "Còn một phòng dãy Đông nhưng không có kết nối Internet. Được không?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q65",
+      "part": 3,
+      "test": 10,
+      "number": 65,
+      "position": 25,
+      "conversationId": "P3_T10_G09",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 544.96,
+      "endSec": 607.54,
+      "image": null,
+      "question": "What are the speakers talking about?",
+      "options": {
+        "A": "A new company employee",
+        "B": "An interior agency",
+        "C": "A company cafeteria",
+        "D": "A new branch office"
+      },
+      "correctAnswer": "C",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Họ bàn về gì?",
+      "explanation": {
+        "summary": "Chủ đề là căng tin công ty."
+      },
+      "vocabulary": [
+        {
+          "word": "cafeteria",
+          "meaning": "căng tin",
+          "example": "Have we employed a new caterer in the company cafeteria?",
+          "exampleTranslation": "Căng tin công ty đổi nhà cung cấp suất ăn à?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q66",
+      "part": 3,
+      "test": 10,
+      "number": 66,
+      "position": 26,
+      "conversationId": "P3_T10_G09",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 544.96,
+      "endSec": 607.54,
+      "image": null,
+      "question": "What has the cafeteria changed?",
+      "options": {
+        "A": "Manager",
+        "B": "Location",
+        "C": "Staff",
+        "D": "Chairs"
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Căng tin thay đổi điểm gì?",
+      "explanation": {
+        "summary": "Cô nói rõ địa điểm chuyển xuống tầng chính."
+      },
+      "vocabulary": [
+        {
+          "word": "location",
+          "meaning": "vị trí",
+          "example": "I agree. I was definitely ready for a change. I also like that the location was moved to the main floor. It's much more convenient for me.",
+          "exampleTranslation": "Tôi cũng thích việc chuyển xuống tầng chính, tiện hơn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q67",
+      "part": 3,
+      "test": 10,
+      "number": 67,
+      "position": 27,
+      "conversationId": "P3_T10_G09",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 544.96,
+      "endSec": 607.54,
+      "image": null,
+      "question": "What did the man say about the cafeteria?",
+      "options": {
+        "A": "The menu is too limited.",
+        "B": "The caterer is very experienced.",
+        "C": "The prices are reasonable.",
+        "D": "The service isn't very good."
+      },
+      "correctAnswer": "C",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Anh nhận xét thế nào?",
+      "explanation": {
+        "summary": "Anh khen giá dễ chịu hơn."
+      },
+      "vocabulary": [
+        {
+          "word": "affordable",
+          "meaning": "giá phải chăng",
+          "example": "It's much more affordable as well.",
+          "exampleTranslation": "Giá cũng phải chăng hơn."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q68",
+      "part": 3,
+      "test": 10,
+      "number": 68,
+      "position": 28,
+      "conversationId": "P3_T10_G10",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 607.54,
+      "endSec": 672.496327,
+      "image": null,
+      "question": "What did Mr. Thompson do this morning?",
+      "options": {
+        "A": "He received a letter.",
+        "B": "He changed a meeting time.",
+        "C": "He hosted a conference call.",
+        "D": "He submitted a proposal."
+      },
+      "correctAnswer": "B",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Sáng nay Thompson làm gì?",
+      "explanation": {
+        "summary": "Thompson đổi lịch họp bằng email."
+      },
+      "vocabulary": [
+        {
+          "word": "rescheduled",
+          "meaning": "đổi lịch",
+          "example": "My apologies, I should have told you earlier. Mr. Thompson emailed the office this morning and rescheduled the meeting to Thursday afternoon. Are you still free?",
+          "exampleTranslation": "Xin lỗi, sáng nay ông ấy gửi thư đổi sang chiều thứ Năm. Anh còn rảnh không?"
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q69",
+      "part": 3,
+      "test": 10,
+      "number": 69,
+      "position": 29,
+      "conversationId": "P3_T10_G10",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 607.54,
+      "endSec": 672.496327,
+      "image": null,
+      "question": "When does the man want to meet with Mr. Thompson?",
+      "options": {
+        "A": "On Thursday morning",
+        "B": "On Thursday afternoon",
+        "C": "On Friday morning",
+        "D": "On Friday afternoon"
+      },
+      "correctAnswer": "A",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Anh muốn gặp khi nào?",
+      "explanation": {
+        "summary": "Anh đề xuất sáng thứ Năm thay cho buổi chiều."
+      },
+      "vocabulary": [
+        {
+          "word": "Thursday morning",
+          "meaning": "sáng thứ Năm",
+          "example": "As a matter of fact I'm not. Please ask Mr. Thompson if Thursday morning would be all right.",
+          "exampleTranslation": "Không, hỏi ông ấy sáng thứ Năm được không."
+        }
+      ]
+    },
+    {
+      "id": "P3_T10_Q70",
+      "part": 3,
+      "test": 10,
+      "number": 70,
+      "position": 30,
+      "conversationId": "P3_T10_G10",
+      "audio": "audio/Test_10.mp3",
+      "startSec": 607.54,
+      "endSec": 672.496327,
+      "image": null,
+      "question": "How will the woman contact the man?",
+      "options": {
+        "A": "By express mail",
+        "B": "By phone",
+        "C": "By fax",
+        "D": "By e-mail"
+      },
+      "correctAnswer": "D",
+      "answerStatus": "practice",
+      "scorable": true,
+      "translation": "Cô sẽ liên hệ anh bằng cách nào?",
+      "explanation": {
+        "summary": "Cô gọi Thompson nhưng gửi email cho người đang nói chuyện."
+      },
+      "vocabulary": [
+        {
+          "word": "confirm",
+          "meaning": "xác nhận",
+          "example": "I'll call him right away and then send you an email to confirm the time.",
+          "exampleTranslation": "Tôi sẽ gọi ông ấy rồi gửi email xác nhận cho anh."
+        }
+      ]
+    }
+  ]
+}

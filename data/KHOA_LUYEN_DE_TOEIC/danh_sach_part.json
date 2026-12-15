@@ -48,8 +48,9 @@
       "titleVi": "Đoạn hội thoại",
       "description": "Nghe các đoạn hội thoại và trả lời những câu hỏi liên quan.",
       "icon": "conversation",
-      "status": "updating",
-      "dataRoot": "LISTENING/PART_3/"
+      "status": "available",
+      "dataRoot": "LISTENING/PART_3/",
+      "module": "assets/js/toeic/parts/part-3.js"
     },
     {
       "id": "TOEIC_L_P4",
