@@ -1,0 +1,97 @@
+{
+  "course": "KHOA_LUYEN_DE_TOEIC",
+  "version": 1,
+  "skills": [
+    {
+      "id": "listening",
+      "title": "TOEIC Listening",
+      "folder": "LISTENING/",
+      "description": "Luyện kỹ năng nghe hiểu tiếng Anh qua 4 dạng bài trong bài thi TOEIC."
+    },
+    {
+      "id": "reading",
+      "title": "TOEIC Reading",
+      "folder": "READING/",
+      "description": "Luyện tập ngữ pháp, từ vựng và kỹ năng đọc hiểu qua 3 dạng bài trong bài thi TOEIC."
+    }
+  ],
+  "parts": [
+    {
+      "id": "TOEIC_L_P1",
+      "part": 1,
+      "skill": "listening",
+      "title": "Photographs",
+      "titleVi": "Mô tả tranh",
+      "description": "Nghe các câu mô tả và lựa chọn câu phù hợp nhất với hình ảnh.",
+      "icon": "photo",
+      "status": "updating",
+      "dataRoot": "LISTENING/PART_1/"
+    },
+    {
+      "id": "TOEIC_L_P2",
+      "part": 2,
+      "skill": "listening",
+      "title": "Question–Response",
+      "titleVi": "Hỏi đáp",
+      "description": "Nghe câu hỏi hoặc câu nói và lựa chọn lời phản hồi phù hợp nhất.",
+      "icon": "qa",
+      "status": "updating",
+      "dataRoot": "LISTENING/PART_2/"
+    },
+    {
+      "id": "TOEIC_L_P3",
+      "part": 3,
+      "skill": "listening",
+      "title": "Conversations",
+      "titleVi": "Đoạn hội thoại",
+      "description": "Nghe các đoạn hội thoại và trả lời những câu hỏi liên quan.",
+      "icon": "conversation",
+      "status": "updating",
+      "dataRoot": "LISTENING/PART_3/"
+    },
+    {
+      "id": "TOEIC_L_P4",
+      "part": 4,
+      "skill": "listening",
+      "title": "Talks",
+      "titleVi": "Bài nói ngắn",
+      "description": "Nghe các bài nói, thông báo hoặc bài giới thiệu và trả lời câu hỏi.",
+      "icon": "talk",
+      "status": "updating",
+      "dataRoot": "LISTENING/PART_4/"
+    },
+    {
+      "id": "TOEIC_R_P5",
+      "part": 5,
+      "skill": "reading",
+      "title": "Incomplete Sentences",
+      "titleVi": "Hoàn thành câu",
+      "description": "Lựa chọn đáp án phù hợp để hoàn thành câu dựa trên kiến thức ngữ pháp và từ vựng.",
+      "icon": "sentence",
+      "status": "updating",
+      "dataRoot": "READING/PART_5/"
+    },
+    {
+      "id": "TOEIC_R_P6",
+      "part": 6,
+      "skill": "reading",
+      "title": "Text Completion",
+      "titleVi": "Hoàn thành đoạn văn",
+      "description": "Lựa chọn từ, cụm từ hoặc câu phù hợp để hoàn thành đoạn văn.",
+      "icon": "text",
+      "status": "updating",
+      "dataRoot": "READING/PART_6/"
+    },
+    {
+      "id": "TOEIC_R_P7",
+      "part": 7,
+      "skill": "reading",
+      "title": "Reading Comprehension",
+      "titleVi": "Đọc hiểu",
+      "description": "Đọc các văn bản và trả lời những câu hỏi liên quan đến nội dung bài đọc.",
+      "icon": "reading",
+      "status": "updating",
+      "dataRoot": "READING/PART_7/"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện đề TOEIC theo Part – Học TIẾNG ANH cùng thầy Trần Bằng</title>
+  <meta name="description" content="Luyện đề TOEIC Listening & Reading theo từng Part cùng thầy Trần Bằng." />
+  <meta name="theme-color" content="#CC0010" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/landing/img/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261215a" />
+  <link rel="stylesheet" href="assets/css/toeic.css?v=20261215a" />
+</head>
+<body class="toeic-page" data-course="toeic">
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">
+        <img src="assets/images/logo.webp" alt="Học TIẾNG ANH cùng thầy Trần Bằng – Trang chủ" width="760" height="264" />
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Mở menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <nav class="nav" id="siteNav" data-auto-nav aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="grammar.html">25 chuyên đề ngữ pháp</a>
+        <a href="tenses.html">Luyện tập 12 thì</a>
+        <a href="toeic.html" class="active" aria-current="page">Luyện đề TOEIC</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container toeic-main" id="main">
+    <!-- Nội dung của Part (?part=1..7): assets/js/toeic/toeic-part.js -->
+    <div id="toeicPartRoot" class="toeic-root" aria-live="polite">
+      <div class="card muted">Đang tải thông tin Part...</div>
+    </div>
+    <noscript>
+      <div class="card alert alert-warn">Trình duyệt đang tắt JavaScript nên không hiển thị được nội dung Part.</div>
+      <p><a class="btn" href="toeic.html">Quay lại khóa TOEIC</a></p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><img src="assets/images/logo.webp" alt="Học TIẾNG ANH cùng thầy Trần Bằng – Trang chủ" width="760" height="264" loading="lazy" /></a>
+        <p class="footer-tagline">Học <strong>TIẾNG ANH</strong> cùng thầy Trần Bằng</p>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết chân trang">
+        <a href="index.html">Trang chủ</a>
+        <a href="grammar.html">25 chuyên đề ngữ pháp</a>
+        <a href="tenses.html">Luyện tập 12 thì</a>
+        <a href="toeic.html">Luyện đề TOEIC</a>
+      </nav>
+    </div>
+    <p class="footer-copy">© <span data-current-year>2026</span> Học TIẾNG ANH cùng thầy Trần Bằng.</p>
+  </footer>
+
+  <script src="assets/js/config.js?v=20261215a"></script>
+  <script src="assets/js/common.js?v=20261215a"></script>
+  <script src="assets/js/toeic/toeic-common.js?v=20261215a"></script>
+  <script src="assets/js/toeic/toeic-part.js?v=20261215a"></script>
+  <script src="assets/js/header.js?v=20261215a"></script>
+</body>
+</html>

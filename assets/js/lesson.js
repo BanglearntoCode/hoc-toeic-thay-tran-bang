@@ -91,6 +91,10 @@
     if (!RESOLVED.ok) {
       return renderMessage("Không tìm thấy khóa học", "Đường dẫn có mã khóa học không đúng. Em quay về trang chủ và chọn lại khóa học nhé.", "index.html", "← Về trang chủ");
     }
+    // Khóa theo Part (Luyện đề TOEIC) không làm bài theo buổi ở trang này.
+    if (Courses.isLessonCourse && !Courses.isLessonCourse(COURSE)) {
+      return renderMessage(COURSE.TITLE || "Khóa học", "Khóa này có trang luyện tập riêng.", LIST_PAGE, "Vào khóa " + (COURSE.TITLE || "học"));
+    }
     if (!lessonId) return renderMessage("Chưa chọn buổi học", "Em quay lại danh sách và chọn một buổi nhé.");
     let course;
     try { course = await Course.loadCourse(COURSE); }

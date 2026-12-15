@@ -27,6 +27,14 @@
     return;
   }
   const course = r.course;
+  // Khóa tổ chức theo Part (Luyện đề TOEIC) có trang riêng, không có danh sách buổi.
+  if (Courses.isLessonCourse && !Courses.isLessonCourse(course)) {
+    grid.innerHTML = "";
+    grid.append(el("div", { class: "card center" },
+      el("p", {}, "Khóa " + course.TITLE + " có trang riêng."),
+      el("a", { class: "btn", href: Courses.listUrl(course.KEY) }, "Vào khóa " + course.TITLE)));
+    return;
+  }
 
   function lessonCard(l) {
     const counts = l.report && l.report.counts;

@@ -13,6 +13,7 @@
  *     [data-status] để home.js vẫn cập nhật được trạng thái "Đang mở" / "Đang cập nhật".
  *  2. Dựng khu "Khóa học sắp ra mắt": TOEIC, IELTS, các lớp khác (content.js) + window.OTHER_COURSES
  *     (bỏ mục trùng TOEIC/IELTS). Không có nút vào học, không có lịch khai giảng, học phí hay ưu đãi.
+ *     Khi khóa Luyện đề TOEIC đã khai báo trong config.js thì không hiện thẻ TOEIC "Coming soon".
  */
 (function () {
   "use strict";
@@ -65,7 +66,7 @@
         });
         body.appendChild(ul);
       }
-      var go = el("a", "btn btn-primary btn-lg btn-block online-go", "Vào học ngay");
+      var go = el("a", "btn btn-primary btn-lg btn-block online-go", H.BUTTON || "Vào học ngay");
       go.href = c.PAGE;
       var sr = el("span", "visually-hidden", " " + title);
       go.appendChild(sr);
@@ -86,7 +87,10 @@
   var S = window.SITE || {};
   var items = [];
 
-  if (S.toeic) {
+  // Khóa Luyện đề TOEIC đã mở trên web bài tập (config.js → COURSES.toeic): thẻ TOEIC nằm ở lưới #courses,
+  // không hiện thêm thẻ TOEIC "Coming soon" ở đây để tránh trùng.
+  var toeicOpen = !!(Courses && Courses.get("toeic"));
+  if (S.toeic && !toeicOpen) {
     items.push({ tag: "TOEIC", title: S.toeic.title, text: S.toeic.teamNote });
   }
   if (S.ielts) {

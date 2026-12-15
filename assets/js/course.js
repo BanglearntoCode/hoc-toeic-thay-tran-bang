@@ -78,6 +78,10 @@
   /** Tải danh sách buổi + báo cáo kiểm tra của một khóa. */
   async function loadCourse(courseArg) {
     const course = pickCourse(courseArg);
+    // Khóa theo Part (TOEIC) không có danh_sach_buoi.json: không gửi request tới file không tồn tại.
+    if (Courses && Courses.isLessonCourse && !Courses.isLessonCourse(course)) {
+      throw new Error("Khóa " + (course.TITLE || course.KEY || "") + " không dùng danh sách buổi học.");
+    }
     const ROOT = rootOf(course);
     if (!ROOT) throw new Error("Chưa cấu hình DATA_ROOT cho khóa " + (course.KEY || "") + ".");
     let list = await fetchJson(ROOT + "/danh_sach_buoi.json");

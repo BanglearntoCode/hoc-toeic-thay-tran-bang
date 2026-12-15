@@ -1,0 +1,180 @@
+/* ===== KHÓA LUYỆN ĐỀ TOEIC – toeic.html, toeic-part.html =====
+ * Tải SAU assets/css/style.css. Mọi quy tắc nằm trong .toeic-page nên không ảnh hưởng trang khác.
+ * Listening: đỏ thương hiệu. Reading: xanh (cùng tông xanh của minh họa khóa 12 thì).
+ */
+.toeic-page {
+  --toeic-l: var(--red);
+  --toeic-l-soft: var(--red-soft);
+  --toeic-r: #0369A1;
+  --toeic-r-dark: #075985;
+  --toeic-r-soft: #E8F3FA;
+}
+.toeic-page .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.toeic-page .toeic-icon {
+  width: 1.15em; height: 1.15em; flex-shrink: 0;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.toeic-page .toeic-main { padding-top: 16px; }
+.toeic-page .toeic-root { min-height: 120px; }
+
+/* ---------- Đường dẫn (breadcrumb) ---------- */
+.toeic-page .toeic-breadcrumb { margin: 4px 0 16px; font-size: .92rem; }
+.toeic-page .toeic-breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; }
+.toeic-page .toeic-breadcrumb li { display: inline-flex; align-items: center; color: var(--muted); }
+.toeic-page .toeic-breadcrumb li + li::before { content: "›"; margin: 0 8px; color: #98a2b3; font-weight: 700; }
+.toeic-page .toeic-breadcrumb a { color: var(--muted); text-decoration: none; font-weight: 600; border-radius: 6px; }
+.toeic-page .toeic-breadcrumb a:hover { color: var(--red); text-decoration: underline; }
+.toeic-page .toeic-breadcrumb [aria-current] { color: var(--text); font-weight: 700; }
+
+/* ---------- Phần đầu trang tổng quan ---------- */
+.toeic-page .toeic-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); color: #fff;
+  border-radius: 20px; padding: 32px; box-shadow: 0 12px 32px rgba(168, 0, 13, .18); margin-bottom: 36px;
+}
+.toeic-page .toeic-hero-text { flex: 1 1 420px; min-width: 0; }
+.toeic-page .toeic-eyebrow { margin: 0 0 6px; font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.toeic-page .toeic-hero h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: .01em; text-transform: uppercase; color: #fff; }
+.toeic-page .toeic-hero-lead { margin: 0 0 18px; font-size: 1.08rem; max-width: 600px; opacity: .95; }
+.toeic-page .toeic-hero .btn-light { color: var(--red); }
+.toeic-page .toeic-hero-stats { display: flex; gap: 12px; margin: 0; }
+.toeic-page .toeic-hero-stats div {
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); border-radius: 14px;
+  padding: 12px 20px; text-align: center; min-width: 120px;
+}
+.toeic-page .toeic-hero-stats dt { font-size: .85rem; font-weight: 600; opacity: .9; }
+.toeic-page .toeic-hero-stats dd { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+
+/* ---------- Nhóm kỹ năng ---------- */
+.toeic-page .toeic-skill { margin-bottom: 40px; }
+.toeic-page .toeic-skill-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.toeic-page .toeic-skill-icon {
+  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0;
+  background: var(--toeic-l-soft); color: var(--toeic-l); font-size: 1.55rem;
+}
+.toeic-page .skill-reading .toeic-skill-icon { background: var(--toeic-r-soft); color: var(--toeic-r); }
+.toeic-page .toeic-skill-title { margin: 0 0 2px; font-size: 1.45rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+.toeic-page .skill-listening .toeic-skill-title { color: var(--toeic-l); }
+.toeic-page .skill-reading .toeic-skill-title { color: var(--toeic-r); }
+.toeic-page .toeic-skill-desc { margin: 0; color: var(--muted); }
+
+/* ---------- Lưới thẻ Part: điện thoại 1 cột, máy tính bảng 2 cột, máy tính 4 (Listening) / 3 (Reading) ---------- */
+.toeic-page .toeic-part-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 600px) {
+  .toeic-page .toeic-part-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .toeic-page .toeic-part-grid.count-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .toeic-page .toeic-part-grid.count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Thẻ Part ---------- */
+.toeic-page .toeic-part-card {
+  position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--toeic-l);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.toeic-page .toeic-part-card.skill-reading { border-top-color: var(--toeic-r); }
+.toeic-page .toeic-part-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(20, 20, 30, .10); }
+.toeic-page .toeic-part-card:focus-within { box-shadow: 0 0 0 3px rgba(204, 0, 16, .2), var(--shadow); }
+.toeic-page .toeic-part-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.toeic-page .toeic-part-num {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 58px; padding: 6px 10px; border-radius: 12px; line-height: 1;
+  background: var(--toeic-l); color: #fff; font-size: 1.7rem; font-weight: 800;
+}
+.toeic-page .toeic-part-num small { font-size: .62rem; letter-spacing: .12em; font-weight: 700; margin-bottom: 3px; opacity: .9; }
+.toeic-page .skill-reading .toeic-part-num { background: var(--toeic-r); }
+.toeic-page .toeic-part-icon {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.35rem;
+  background: var(--toeic-l-soft); color: var(--toeic-l);
+}
+.toeic-page .skill-reading .toeic-part-icon { background: var(--toeic-r-soft); color: var(--toeic-r); }
+.toeic-page .toeic-status { align-self: flex-start; }
+.toeic-page .toeic-part-title { margin: 4px 0 0; font-size: 1.12rem; font-weight: 800; overflow-wrap: anywhere; }
+.toeic-page .toeic-part-vi { margin: 0; font-weight: 700; color: var(--toeic-l); }
+.toeic-page .skill-reading .toeic-part-vi { color: var(--toeic-r); }
+.toeic-page .toeic-part-desc { margin: 0 0 8px; color: var(--muted); font-size: .95rem; }
+.toeic-page .toeic-part-go { margin-top: auto; align-self: stretch; min-height: 44px; }
+.toeic-page .skill-reading .toeic-part-go { color: var(--toeic-r); border-color: var(--toeic-r); }
+.toeic-page .skill-reading .toeic-part-go:hover { background: var(--toeic-r-soft); }
+.toeic-page .toeic-part-go .toeic-icon { transition: transform .18s; }
+.toeic-page .toeic-part-go:hover .toeic-icon { transform: translateX(3px); }
+.toeic-page .skill-reading a:focus-visible { outline-color: rgba(3, 105, 161, .5); }
+
+/* ---------- Trang riêng của Part ---------- */
+.toeic-page .toeic-part-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  background: #fff; border: 1px solid var(--border); border-left: 6px solid var(--toeic-l);
+  border-radius: 18px; padding: 28px; box-shadow: var(--shadow); margin-bottom: 20px;
+}
+.toeic-page .toeic-part-hero.skill-reading { border-left-color: var(--toeic-r); }
+.toeic-page .toeic-part-hero-text { min-width: 0; }
+.toeic-page .toeic-part-hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.toeic-page .toeic-skill-pill {
+  display: inline-block; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: var(--toeic-l-soft); color: var(--toeic-l); white-space: nowrap;
+}
+.toeic-page .toeic-skill-pill.skill-reading { background: var(--toeic-r-soft); color: var(--toeic-r-dark); }
+.toeic-page .toeic-part-h1 { margin: 0 0 8px; text-transform: uppercase; }
+.toeic-page .toeic-part-h1-main { display: block; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; color: var(--toeic-l); letter-spacing: .01em; }
+.toeic-page .skill-reading .toeic-part-h1-main { color: var(--toeic-r); }
+.toeic-page .toeic-part-h1-sub { display: block; font-size: clamp(1.05rem, 2.4vw, 1.3rem); font-weight: 700; color: var(--text); margin-top: 2px; overflow-wrap: anywhere; }
+.toeic-page .toeic-part-lead { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 680px; }
+.toeic-page .toeic-part-hero-icon {
+  width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center; flex-shrink: 0;
+  background: var(--toeic-l-soft); color: var(--toeic-l); font-size: 2.8rem;
+}
+.toeic-page .skill-reading .toeic-part-hero-icon { background: var(--toeic-r-soft); color: var(--toeic-r); }
+
+.toeic-page .toeic-practice-title { margin: 0 0 14px; font-size: 1.15rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.toeic-page .toeic-empty {
+  display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 12px;
+  background: var(--warn-soft); border: 1px dashed #f3c27a; color: #7a3e06;
+}
+.toeic-page .toeic-empty p { margin: 0; font-weight: 600; }
+.toeic-page .toeic-empty-icon { font-size: 1.8rem; display: grid; place-items: center; color: var(--warn); flex-shrink: 0; }
+.toeic-page .toeic-actions { margin: 20px 0; }
+.toeic-page .toeic-actions .btn { gap: 8px; }
+
+/* Thanh chuyển nhanh giữa các Part */
+.toeic-page .toeic-switcher { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+.toeic-page .toeic-switcher-label { color: var(--muted); font-weight: 600; font-size: .92rem; }
+.toeic-page .toeic-switcher ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.toeic-page .toeic-chip {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: #fff; color: var(--text); font-weight: 700; font-size: .9rem; text-decoration: none;
+}
+.toeic-page a.toeic-chip:hover { border-color: var(--toeic-l); color: var(--toeic-l); }
+.toeic-page a.toeic-chip.skill-reading:hover { border-color: var(--toeic-r); color: var(--toeic-r); }
+.toeic-page .toeic-chip.is-current { background: var(--toeic-l); border-color: var(--toeic-l); color: #fff; }
+.toeic-page .toeic-chip.is-current.skill-reading { background: var(--toeic-r); border-color: var(--toeic-r); }
+
+/* Thông báo lỗi / Part không hợp lệ */
+.toeic-page .toeic-message { text-align: center; padding: 32px 20px; }
+.toeic-page .toeic-message-title { font-size: 1.4rem; margin-bottom: 6px; }
+.toeic-page .toeic-message .toeic-actions { justify-content: center; margin: 16px 0 0; }
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 760px) {
+  .toeic-page .toeic-hero { padding: 24px 20px; border-radius: 16px; margin-bottom: 28px; }
+  .toeic-page .toeic-hero-stats { width: 100%; }
+  .toeic-page .toeic-hero-stats div { flex: 1; min-width: 0; padding: 10px 12px; }
+  .toeic-page .toeic-skill-title { font-size: 1.25rem; }
+  .toeic-page .toeic-part-hero { padding: 20px; align-items: flex-start; }
+  .toeic-page .toeic-part-hero-icon { width: 60px; height: 60px; border-radius: 16px; font-size: 1.8rem; }
+  .toeic-page .toeic-actions .btn { flex: 1 1 auto; }
+}
+@media (max-width: 420px) {
+  .toeic-page .toeic-part-hero { flex-direction: column-reverse; }
+  .toeic-page .toeic-skill-icon { width: 44px; height: 44px; font-size: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toeic-page .toeic-part-card:hover { transform: none; }
+  .toeic-page .toeic-part-go:hover .toeic-icon { transform: none; }
+}

@@ -320,6 +320,13 @@ a.topic-card:hover .lesson-foot .btn { background: var(--red-dark); }
 }
 
 /* ---------- Responsive ---------- */
+/* Máy tính bảng dọc (761–900px): menu 4 mục (thêm Luyện đề TOEIC) thu gọn để không tràn ngang */
+@media (min-width: 761px) and (max-width: 900px) {
+  .site-header .inner { gap: 10px; }
+  .logo img { width: 148px; }
+  .nav { gap: 2px; }
+  .nav a { padding: 8px 8px; font-size: 14px; }
+}
 @media (max-width: 760px) {
   /* Điện thoại: header không dính (thanh tiến độ bài làm dính ở top:0 như trước) */
   .site-header { position: relative; }
