@@ -571,3 +571,35 @@
 
 /* LISTENING PART 4 – assets/js/toeic/parts/part-4.js (dùng lại toàn bộ lớp p3-; chỉ thêm đoạn bài nói không nhãn người nói) */
 .toeic-page .p4-para { display: block; }
+
+/* =====================================================================
+ * READING PART 5 – assets/js/toeic/parts/part-5.js (tiền tố p5-; dùng lại p1-, p2-, p3-)
+ * ===================================================================== */
+.toeic-page .p5-start { border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #fff; }
+.toeic-page .p5-start .p3-modes { margin: 8px 0; }
+.toeic-page .p5-key-note { font-size: .88rem; margin: 8px 0; }
+.toeic-page .p5-status { margin: 0 0 14px; }
+.toeic-page .p5-list { display: grid; gap: 4px; }
+.toeic-page .p5-q { scroll-margin-top: calc(var(--header-h) + 12px); }
+.toeic-page .p5-sentence { font-weight: 600; line-height: 1.55; }
+.toeic-page .p5-blank { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--text); color: transparent; margin: 0 2px; }
+.toeic-page .p5-fill { background: #e9f7ee; color: var(--ok); font-weight: 800; padding: 0 3px; border-radius: 4px; }
+.toeic-page .p5-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.toeic-page .p5-shuffle-note { margin: 0 0 8px; font-size: .9rem; }
+.toeic-page .p5-review-tag { font-size: .78rem; font-weight: 700; color: var(--warn); background: var(--warn-soft); padding: 2px 8px; border-radius: 999px; }
+.toeic-page .p5-completed { margin: 0; }
+.toeic-page .p5-skill { margin: 0; font-size: .88rem; }
+.toeic-page .p5-note { margin: 0; font-size: .9rem; }
+.toeic-page .p5-filters { margin: 0 0 10px; flex-wrap: wrap; }
+.toeic-page .p5-filter[aria-pressed="true"] { background: var(--toeic-l); border-color: var(--toeic-l); color: #fff; }
+.toeic-page .p5-skills { margin: 0 0 12px; }
+.toeic-page .p5-skills summary { cursor: pointer; font-weight: 700; }
+.toeic-page .p5-skill-table { width: 100%; max-width: 560px; border-collapse: collapse; margin-top: 8px; font-size: .92rem; }
+.toeic-page .p5-skill-table th, .toeic-page .p5-skill-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+.toeic-page .p5-skill-table td { text-align: center; }
+.toeic-page .p5-review [hidden] , .toeic-page .p5-rq[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .toeic-page .p5-opts { grid-template-columns: 1fr; }
+  .toeic-page .p5-board { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .toeic-page .p3-review .p2-sol-opt { flex-wrap: wrap; }
+}
