@@ -568,3 +568,6 @@
   .toeic-page .p3-review .p2-sol-opt > div { flex-basis: calc(100% - 40px); }
   .toeic-page .p3-review .p2-sol-tag { margin-left: 30px; }
 }
+
+/* LISTENING PART 4 – assets/js/toeic/parts/part-4.js (dùng lại toàn bộ lớp p3-; chỉ thêm đoạn bài nói không nhãn người nói) */
+.toeic-page .p4-para { display: block; }
