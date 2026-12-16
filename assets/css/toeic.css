@@ -655,3 +655,45 @@
   .toeic-page .p6-board { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .toeic-page .p6-stage, .toeic-page .p6-rp { padding: 12px; }
 }
+
+/* ==========================================================================
+ * READING PART 7 – assets/js/toeic/parts/part-7.js (tiền tố p7-; dùng lại p1-, p2-, p3-, p5-, p6-)
+ * ========================================================================== */
+.toeic-page .p7-board { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.toeic-page .p7-gnav { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); margin-top: 6px; }
+.toeic-page .p7-gnav-label { margin: 10px 0 0; font-size: .88rem; }
+.toeic-page .p7-work { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.toeic-page .p7-doc-col { position: sticky; top: calc(var(--header-h) + 8px); min-width: 0; }
+.toeic-page .p7-doc { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; background: #f4f5f7; overflow: hidden; scroll-margin-top: calc(var(--header-h) + 8px); }
+.toeic-page .p7-doc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; background: #fff; border-bottom: 1px solid var(--border); }
+.toeic-page .p7-zoom-val { min-width: 3.2em; text-align: center; font-weight: 700; font-size: .9rem; }
+.toeic-page .p7-to-q { display: none; }
+.toeic-page .p7-doc-scroll { height: calc(100vh - var(--header-h) - 80px); min-height: 320px; overflow: auto; padding: 8px; overscroll-behavior: contain; }
+.toeic-page .p7-doc-scroll:focus-visible { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: -3px; }
+.toeic-page .p7-page { margin: 0 auto 8px; width: var(--p7-zoom, 100%); max-width: none; }
+.toeic-page .p7-page img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.toeic-page .p7-page img[hidden] { display: none; }
+.toeic-page .p7-img-error { margin: 0; }
+.toeic-page .p7-img-error[hidden] { display: none; }
+.toeic-page .p7-doc.is-max { position: fixed; inset: 0; z-index: 1000; border-radius: 0; }
+.toeic-page .p7-doc.is-max .p7-doc-scroll, .toeic-page .p7-doc:fullscreen .p7-doc-scroll { height: auto; flex: 1; }
+.toeic-page .p7-doc:fullscreen { background: #f4f5f7; }
+body.p7-noscroll { overflow: hidden; }
+.toeic-page .p7-legend { float: left; width: 100%; padding: 0; margin: 0 0 6px; font-weight: 700; }
+.toeic-page .p7-legend + * { clear: both; }
+.toeic-page .p7-q-tools { justify-content: flex-end; margin: 0 0 6px; }
+.toeic-page .p7-rdoc { margin: 0 0 10px; }
+.toeic-page .p7-rdoc summary { cursor: pointer; font-weight: 700; }
+.toeic-page .p7-rdoc-scroll .p7-page { max-width: 760px; }
+.toeic-page .p7-rdoc-scroll { height: auto; max-height: 80vh; margin-top: 8px; border: 1px solid var(--border); border-radius: 10px; background: #f4f5f7; }
+.toeic-page .p7-table-wrap { max-width: 100%; overflow-x: auto; }
+.toeic-page .p7-group-res td { white-space: nowrap; }
+@media (max-width: 900px) {
+  .toeic-page .p7-work { grid-template-columns: 1fr; }
+  .toeic-page .p7-doc-col { position: static; }
+  .toeic-page .p7-doc-scroll { height: auto; max-height: 75vh; }
+  .toeic-page .p7-to-q { display: inline-flex; }
+}
+@media (max-width: 720px) {
+  .toeic-page .p7-board { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}

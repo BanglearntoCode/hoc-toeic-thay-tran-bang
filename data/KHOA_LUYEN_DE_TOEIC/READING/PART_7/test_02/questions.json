@@ -1,0 +1,766 @@
+{
+  "testId": "P7_T02",
+  "part": 7,
+  "test": 2,
+  "version": "0e1ab97bd61ae226",
+  "passages": [
+    {
+      "id": "P7_T02_G01",
+      "position": 1,
+      "kind": "single",
+      "media": [
+        "media/02_01.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q153",
+        "P7_T02_Q154"
+      ]
+    },
+    {
+      "id": "P7_T02_G02",
+      "position": 2,
+      "kind": "single",
+      "media": [
+        "media/02_02.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q155",
+        "P7_T02_Q156"
+      ]
+    },
+    {
+      "id": "P7_T02_G03",
+      "position": 3,
+      "kind": "single",
+      "media": [
+        "media/02_03.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q157",
+        "P7_T02_Q158",
+        "P7_T02_Q159"
+      ]
+    },
+    {
+      "id": "P7_T02_G04",
+      "position": 4,
+      "kind": "single",
+      "media": [
+        "media/02_04.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q160",
+        "P7_T02_Q161",
+        "P7_T02_Q162"
+      ]
+    },
+    {
+      "id": "P7_T02_G05",
+      "position": 5,
+      "kind": "single",
+      "media": [
+        "media/02_05.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q163",
+        "P7_T02_Q164",
+        "P7_T02_Q165",
+        "P7_T02_Q166"
+      ]
+    },
+    {
+      "id": "P7_T02_G06",
+      "position": 6,
+      "kind": "single",
+      "media": [
+        "media/02_06.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q167",
+        "P7_T02_Q168"
+      ]
+    },
+    {
+      "id": "P7_T02_G07",
+      "position": 7,
+      "kind": "single",
+      "media": [
+        "media/02_07.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q169",
+        "P7_T02_Q170",
+        "P7_T02_Q171"
+      ]
+    },
+    {
+      "id": "P7_T02_G08",
+      "position": 8,
+      "kind": "single",
+      "media": [
+        "media/02_08.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q172",
+        "P7_T02_Q173",
+        "P7_T02_Q174",
+        "P7_T02_Q175"
+      ]
+    },
+    {
+      "id": "P7_T02_G09",
+      "position": 9,
+      "kind": "single",
+      "media": [
+        "media/02_09.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q176",
+        "P7_T02_Q177",
+        "P7_T02_Q178",
+        "P7_T02_Q179",
+        "P7_T02_Q180"
+      ]
+    },
+    {
+      "id": "P7_T02_G10",
+      "position": 10,
+      "kind": "double",
+      "media": [
+        "media/02_11.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q181",
+        "P7_T02_Q182",
+        "P7_T02_Q183",
+        "P7_T02_Q184",
+        "P7_T02_Q185"
+      ]
+    },
+    {
+      "id": "P7_T02_G11",
+      "position": 11,
+      "kind": "double",
+      "media": [
+        "media/02_13.jpg",
+        "media/02_14.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q186",
+        "P7_T02_Q187",
+        "P7_T02_Q188",
+        "P7_T02_Q189",
+        "P7_T02_Q190"
+      ]
+    },
+    {
+      "id": "P7_T02_G12",
+      "position": 12,
+      "kind": "double",
+      "media": [
+        "media/02_15.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q191",
+        "P7_T02_Q192",
+        "P7_T02_Q193",
+        "P7_T02_Q194",
+        "P7_T02_Q195"
+      ]
+    },
+    {
+      "id": "P7_T02_G13",
+      "position": 13,
+      "kind": "double",
+      "media": [
+        "media/02_17.jpg",
+        "media/02_18.jpg"
+      ],
+      "questionIds": [
+        "P7_T02_Q196",
+        "P7_T02_Q197",
+        "P7_T02_Q198",
+        "P7_T02_Q199",
+        "P7_T02_Q200"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P7_T02_Q153",
+      "passageId": "P7_T02_G01",
+      "number": 153,
+      "question": "Who is Robert Hulking?",
+      "options": {
+        "A": "The new sales associate",
+        "B": "A supervisor in the sales department",
+        "C": "An employee who will receive an award",
+        "D": "The Public Relations Director"
+      }
+    },
+    {
+      "id": "P7_T02_Q154",
+      "passageId": "P7_T02_G01",
+      "number": 154,
+      "question": "What should Ms. Monotail do before 2 p.m.?",
+      "options": {
+        "A": "Give a speech",
+        "B": "Reply to the invitation",
+        "C": "Attend the ceremony",
+        "D": "Supervise a meeting"
+      }
+    },
+    {
+      "id": "P7_T02_Q155",
+      "passageId": "P7_T02_G02",
+      "number": 155,
+      "question": "What kind of job is being advertised? ,",
+      "options": {
+        "A": "Construction worker",
+        "B": "Shipping supervisor",
+        "C": "Gym instructor",
+        "D": "Truck driver"
+      }
+    },
+    {
+      "id": "P7_T02_Q156",
+      "passageId": "P7_T02_G02",
+      "number": 156,
+      "question": "Why might the applicants contact Mr. Morton?",
+      "options": {
+        "A": "To ask for an application form",
+        "B": "To make an appointment for an interview",
+        "C": "To locate the main office",
+        "D": "To inquire about the job details"
+      }
+    },
+    {
+      "id": "P7_T02_Q157",
+      "passageId": "P7_T02_G03",
+      "number": 157,
+      "question": "According to the article, why has Deloit Industries’ decision been criticized?",
+      "options": {
+        "A": "It will probably exploit the environment.",
+        "B": "It does not encourage foreign investment.",
+        "C": "It will take advantage of regional workers.",
+        "D": "It makes employees work longer hours."
+      }
+    },
+    {
+      "id": "P7_T02_Q158",
+      "passageId": "P7_T02_G03",
+      "number": 158,
+      "question": "What does Deloit Industries plan to do at the facility in Rayong?",
+      "options": {
+        "A": "To provide workers better safety equipment",
+        "B": "To give medical coverage to employees",
+        "C": "To eliminate harmful waste products",
+        "D": "To introduce a new mining technology"
+      }
+    },
+    {
+      "id": "P7_T02_Q159",
+      "passageId": "P7_T02_G03",
+      "number": 159,
+      "question": "What is NOT mentioned as another one of Deloit Industries’ businesses?",
+      "options": {
+        "A": "Mining facilities",
+        "B": "Processing plants",
+        "C": "Packaging factories",
+        "D": "Automobile manufacturing"
+      }
+    },
+    {
+      "id": "P7_T02_Q160",
+      "passageId": "P7_T02_G04",
+      "number": 160,
+      "question": "What does the advertisement suggest about the course mentioned?",
+      "options": {
+        "A": "It is usually only offered during the spring semester.",
+        "B": "It is for students in their first year of study.",
+        "C": "It is a part of the advanced program.",
+        "D": "It is designed to give students practical experience."
+      }
+    },
+    {
+      "id": "P7_T02_Q161",
+      "passageId": "P7_T02_G04",
+      "number": 161,
+      "question": "Where will the successful candidate work?",
+      "options": {
+        "A": "Tokyo",
+        "B": "Los Angeles",
+        "C": "Geneva",
+        "D": "Paris"
+      }
+    },
+    {
+      "id": "P7_T02_Q162",
+      "passageId": "P7_T02_G04",
+      "number": 162,
+      "question": "What is NOT a requirement of the position?",
+      "options": {
+        "A": "To be prepared to live in a foreign country",
+        "B": "To have worked in a field related to the subject",
+        "C": "To have some form of teaching experience",
+        "D": "To be able to work during the weekend iS"
+      }
+    },
+    {
+      "id": "P7_T02_Q163",
+      "passageId": "P7_T02_G05",
+      "number": 163,
+      "question": "What is the reason for having the exhibition?",
+      "options": {
+        "A": "To recruit employees",
+        "B": "To test new computer programs",
+        "C": "To help small businesses prosper",
+        "D": "To display popular electronics"
+      }
+    },
+    {
+      "id": "P7_T02_Q164",
+      "passageId": "P7_T02_G05",
+      "number": 164,
+      "question": "Who will most likely attend the exhibition?",
+      "options": {
+        "A": "Business owners",
+        "B": "Potential investors",
+        "C": "College graduates",
+        "D": "Professional gamers"
+      }
+    },
+    {
+      "id": "P7_T02_Q165",
+      "passageId": "P7_T02_G05",
+      "number": 165,
+      "question": "Why will the exhibition be held in Hyderabad?",
+      "options": {
+        "A": "The company just opened a consulting firm in the area.",
+        "B": "The programmers decided it was the most convenient location.",
+        "C": "It is known to have many established software companies.",
+        "D": "Its technology shows the most rapid growth in the world."
+      }
+    },
+    {
+      "id": "P7_T02_Q166",
+      "passageId": "P7_T02_G05",
+      "number": 166,
+      "question": "What is NOT a way to be eligible for the event?",
+      "options": {
+        "A": "Fill out an electronic application",
+        "B": "Contact the company and request an application",
+        "C": "Submit the form by the specified date",
+        "D": "Send a check to pay for the registration fee"
+      }
+    },
+    {
+      "id": "P7_T02_Q167",
+      "passageId": "P7_T02_G06",
+      "number": 167,
+      "question": "What service will Waldorf Books offer?",
+      "options": {
+        "A": "Express delivery service",
+        "B": "Printable versions of books",
+        "C": "Hardcover copies of bestsellers",
+        "D": "Personal shopping assistants"
+      }
+    },
+    {
+      "id": "P7_T02_Q168",
+      "passageId": "P7_T02_G06",
+      "number": 168,
+      "question": "According to the advertisement, who will benefit the most from the service?",
+      "options": {
+        "A": "Small publishing companies looking to print more books",
+        "B": "Unpublished authors hoping to secure a contract",
+        "C": "People who read books that aren’t very popular",
+        "D": "Employees who are not familiar with the store’s database"
+      }
+    },
+    {
+      "id": "P7_T02_Q169",
+      "passageId": "P7_T02_G07",
+      "number": 169,
+      "question": "Why did Ross Cather write the letter?",
+      "options": {
+        "A": "To request some personal information",
+        "B": "To encourage the customer to extend her service",
+        "C": "To inquire about a bill that has not been paid",
+        "D": "To introduce a new service at the restaurant"
+      }
+    },
+    {
+      "id": "P7_T02_Q170",
+      "passageId": "P7_T02_G07",
+      "number": 170,
+      "question": "When will Mrs. Malloy’s existing subscription expire?",
+      "options": {
+        "A": "In March",
+        "B": "In August",
+        "C": "In September",
+        "D": "In October"
+      }
+    },
+    {
+      "id": "P7_T02_Q171",
+      "passageId": "P7_T02_G07",
+      "number": 171,
+      "question": "How much is Mr. Hopkins paying per month now?",
+      "options": {
+        "A": "$3.00",
+        "B": "$6.00",
+        "C": "$9.00",
+        "D": "$15.00"
+      }
+    },
+    {
+      "id": "P7_T02_Q172",
+      "passageId": "P7_T02_G08",
+      "number": 172,
+      "question": "Where might this announcement be found?",
+      "options": {
+        "A": "A product catalogue",
+        "B": "A local newspaper",
+        "C": "A company newsletter",
+        "D": "A shoe store"
+      }
+    },
+    {
+      "id": "P7_T02_Q173",
+      "passageId": "P7_T02_G08",
+      "number": 173,
+      "question": "Who is Mr. Sterling?",
+      "options": {
+        "A": "A department store clerk",
+        "B": "A retiring employee",
+        "C": "The Executive Advertising Assistant",
+        "D": "A member of the Hiring Committee"
+      }
+    },
+    {
+      "id": "P7_T02_Q174",
+      "passageId": "P7_T02_G08",
+      "number": 174,
+      "question": "What is TRUE about Mr. Sterling?",
+      "options": {
+        "A": "He worked as a salesman for a decade.",
+        "B": "He knows Mr. Portsmouth personally.",
+        "C": "He took the lead of a new ad campaign.",
+        "D": "He introduced a successful budget plan."
+      }
+    },
+    {
+      "id": "P7_T02_Q175",
+      "passageId": "P7_T02_G08",
+      "number": 175,
+      "question": "According to the announcement, what action is Mr. Portsmouth known for?",
+      "options": {
+        "A": "Getting promoted very quickly",
+        "B": "Increasing the company’s profits",
+        "C": "Designing a popular running shoe",
+        "D": "Planning an important sporting event"
+      }
+    },
+    {
+      "id": "P7_T02_Q176",
+      "passageId": "P7_T02_G09",
+      "number": 176,
+      "question": "Why are many surprised about Jerry i Walker's work?",
+      "options": {
+        "A": "It is not as easy as it appears to be.",
+        "B": "It pays less than most people expect.",
+        "C": "It doesn’t require previous experience.",
+        "D": "It benefits disadvantaged athletes."
+      }
+    },
+    {
+      "id": "P7_T02_Q177",
+      "passageId": "P7_T02_G09",
+      "number": 177,
+      "question": "What is NOT one of Mr. Walker's : responsibilities?",
+      "options": {
+        "A": "Hiring new employees",
+        "B": "Providing a training schedule",
+        "C": "Recruiting new players",
+        "D": "Attending athletic conferences"
+      }
+    },
+    {
+      "id": "P7_T02_Q178",
+      "passageId": "P7_T02_G09",
+      "number": 178,
+      "question": "What is Mr. Walker’s wife’s profession?",
+      "options": {
+        "A": "She is an athletic trainer.",
+        "B": "She is an executive manager.",
+        "C": "She is a professor.",
+        "D": "She is an athletic recruiter."
+      }
+    },
+    {
+      "id": "P7_T02_Q179",
+      "passageId": "P7_T02_G09",
+      "number": 179,
+      "question": "What does Mr. Walker like most about his job?",
+      "options": {
+        "A": "He loves the competition.",
+        "B": "He likes to help athletes succeed.",
+        "C": "He enjoys traveling with his team.",
+        "D": "He gets to be on television."
+      }
+    },
+    {
+      "id": "P7_T02_Q180",
+      "passageId": "P7_T02_G09",
+      "number": 180,
+      "question": "What would Mr. Walker like to be able to do?",
+      "options": {
+        "A": "Work with younger athletes",
+        "B": "Spend more time with his team",
+        "C": "Attend fewer media events",
+        "D": "Reduce his managerial responsibilities"
+      }
+    },
+    {
+      "id": "P7_T02_Q181",
+      "passageId": "P7_T02_G10",
+      "number": 181,
+      "question": "How long ago did Pip Imaging purchase the printer?",
+      "options": {
+        "A": "One week",
+        "B": "Two weeks",
+        "C": "Three weeks",
+        "D": "One month"
+      }
+    },
+    {
+      "id": "P7_T02_Q182",
+      "passageId": "P7_T02_G10",
+      "number": 182,
+      "question": "What kind of business is Pip Imaging most likely?",
+      "options": {
+        "A": "A copying company",
+        "B": "A hardware store",
+        "C": "A photography studio",
+        "D": "A software supplier"
+      }
+    },
+    {
+      "id": "P7_T02_Q183",
+      "passageId": "P7_T02_G10",
+      "number": 183,
+      "question": "According to the first email, when does the printer shut down?",
+      "options": {
+        "A": "Every time it finishes a printing task",
+        "B": "If the machine is not cleaned regularly",
+        "C": "When employees try to print on the front and back",
+        "D": "After it has been used for a certain amount of time"
+      }
+    },
+    {
+      "id": "P7_T02_Q184",
+      "passageId": "P7_T02_G10",
+      "number": 184,
+      "question": "What should Howard Hilton do before returning the product?",
+      "options": {
+        "A": "Check the receipt",
+        "B": "Repackage it",
+        "C": "Fill out a form",
+        "D": "Call the Repair Department"
+      }
+    },
+    {
+      "id": "P7_T02_Q185",
+      "passageId": "P7_T02_G10",
+      "number": 185,
+      "question": "Why might Howard Hilton not be satisfied with Margaret Willow’s offer?",
+      "options": {
+        "A": "He has to make an extra payment for parts.",
+        "B": "It takes longer than he wants.",
+        "C": "He does not want to pay for shipping fees.",
+        "D": "The warranty expires before it can be fixed."
+      }
+    },
+    {
+      "id": "P7_T02_Q186",
+      "passageId": "P7_T02_G11",
+      "number": 186,
+      "question": "Which job description mentions education as a requirement for the position?",
+      "options": {
+        "A": "Project Manager",
+        "B": "Media Consultant",
+        "C": "Sales Copy Writer",
+        "D": "Assistant Financial Officer"
+      }
+    },
+    {
+      "id": "P7_T02_Q187",
+      "passageId": "P7_T02_G11",
+      "number": 187,
+      "question": "What are applicants asked NOT to do?",
+      "options": {
+        "A": "Call the company",
+        "B": "Mail the cover letter",
+        "C": "Provide references",
+        "D": "Send the resume"
+      }
+    },
+    {
+      "id": "P7_T02_Q188",
+      "passageId": "P7_T02_G11",
+      "number": 188,
+      "question": "What is the purpose of Mr. Thimble’s letter?",
+      "options": {
+        "A": "To request more information about the company",
+        "B": "To express interest in the position advertised",
+        "C": "To change the date of the committee meeting",
+        "D": "To inquire about the need for his marketing service"
+      }
+    },
+    {
+      "id": "P7_T02_Q189",
+      "passageId": "P7_T02_G11",
+      "number": 189,
+      "question": "What is a requirement for the position that Mr. Thimble mentions in the letter?",
+      "options": {
+        "A": "Excellent written communication skills",
+        "B": "Extensive knowledge of accounting systems",
+        "C": "Willingness to work in a foreign country",
+        "D": "Ability to organize press conferences and seminars"
+      }
+    },
+    {
+      "id": "P7_T02_Q190",
+      "passageId": "P7_T02_G11",
+      "number": 190,
+      "question": "What did Mr. Thimble include with his letter?",
+      "options": {
+        "A": "A project portfolio",
+        "B": "A reference letter",
+        "C": "A resume",
+        "D": "A photograph"
+      }
+    },
+    {
+      "id": "P7_T02_Q191",
+      "passageId": "P7_T02_G12",
+      "number": 191,
+      "question": "What is TRUE about Gail Rogers’ computer problem?",
+      "options": {
+        "A": "It is not the first time it has happened to her.",
+        "B": "Other employees have not experienced the problem.",
+        "C": "It occurs when she saves a file.",
+        "D": "The source of the problem is not known."
+      }
+    },
+    {
+      "id": "P7_T02_Q192",
+      "passageId": "P7_T02_G12",
+      "number": 192,
+      "question": "Who did Gail Rogers try to contact first?",
+      "options": {
+        "A": "John Harlow",
+        "B": "Thomas Benson",
+        "C": "Jim Stevens",
+        "D": "Philip Downs"
+      }
+    },
+    {
+      "id": "P7_T02_Q193",
+      "passageId": "P7_T02_G12",
+      "number": 193,
+      "question": "In the first e-mail, the word “denied” in line 2 is closest in meaning to",
+      "options": {
+        "A": "prevented",
+        "B": "provoked",
+        "C": "proven",
+        "D": "promoted"
+      }
+    },
+    {
+      "id": "P7_T02_Q194",
+      "passageId": "P7_T02_G12",
+      "number": 194,
+      "question": "How does John Harlow plan to resolve the problem?",
+      "options": {
+        "A": "By replacing some of the office ( computers",
+        "B": "By repairing the electrical wires",
+        "C": "By sending a computer technician",
+        "D": "By speaking to a person from another department"
+      }
+    },
+    {
+      "id": "P7_T02_Q195",
+      "passageId": "P7_T02_G12",
+      "number": 195,
+      "question": "What is Gail Rogers advised to do?",
+      "options": {
+        "A": "Turn off her computer immediately",
+        "B": "Save her files to a disk",
+        "C": "Contact her department’s supervisor",
+        "D": "Consult the instruction manual"
+      }
+    },
+    {
+      "id": "P7_T02_Q196",
+      "passageId": "P7_T02_G13",
+      "number": 196,
+      "question": "Why did Mr. Orson write the letter to Ms. Hunt?",
+      "options": {
+        "A": "To introduce new hotel services",
+        "B": "To provide details about a conference",
+        "C": "To discuss technological advances",
+        "D": "To inquire about schedule changes"
+      }
+    },
+    {
+      "id": "P7_T02_Q197",
+      "passageId": "P7_T02_G13",
+      "number": 197,
+      "question": "In the letter, the word “exquisite” in paragraph 2, line 1 is closest in meaning to",
+      "options": {
+        "A": "expensive",
+        "B": "exclusive",
+        "C": "exterior",
+        "D": "elegant"
+      }
+    },
+    {
+      "id": "P7_T02_Q198",
+      "passageId": "P7_T02_G13",
+      "number": 198,
+      "question": "How is the registration process this year different from previous years?",
+      "options": {
+        "A": "A maximum of three employees from each company can attend.",
+        "B": "Applications can no longer be downloaded from the website.",
+        "C": "A display design is required along with the application.",
+        "D": "All documents must be submitted with the payment."
+      }
+    },
+    {
+      "id": "P7_T02_Q199",
+      "passageId": "P7_T02_G13",
+      "number": 199,
+      "question": "What does Ms. Hunt indicate in her e-mail to Mr. Orson?",
+      "options": {
+        "A": "She does not plan to go to the conference this year.",
+        "B": "She prefers to reserve a space in the Silver Springs Room.",
+        "C": "She wants to set up both of her displays in the multi-media room.",
+        "D": "She only plans to reserve enough space for her printed products."
+      }
+    },
+    {
+      "id": "P7_T02_Q200",
+      "passageId": "P7_T02_G13",
+      "number": 200,
+      "question": "What can be assumed about Ms. Hunt?",
+      "options": {
+        "A": "She is an employee of Watson and Rye Media.",
+        "B": "She is helping to organize the conference.",
+        "C": "She prefers print media to electronic media.",
+        "D": "She will talk to her supervisor about the conference."
+      }
+    }
+  ]
+}

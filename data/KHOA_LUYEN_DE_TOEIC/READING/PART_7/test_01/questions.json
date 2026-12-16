@@ -1,0 +1,766 @@
+{
+  "testId": "P7_T01",
+  "part": 7,
+  "test": 1,
+  "version": "a050502d01d84ff1",
+  "passages": [
+    {
+      "id": "P7_T01_G01",
+      "position": 1,
+      "kind": "single",
+      "media": [
+        "media/01_01.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q153",
+        "P7_T01_Q154"
+      ]
+    },
+    {
+      "id": "P7_T01_G02",
+      "position": 2,
+      "kind": "single",
+      "media": [
+        "media/01_02.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q155",
+        "P7_T01_Q156"
+      ]
+    },
+    {
+      "id": "P7_T01_G03",
+      "position": 3,
+      "kind": "single",
+      "media": [
+        "media/01_03.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q157",
+        "P7_T01_Q158",
+        "P7_T01_Q159",
+        "P7_T01_Q160"
+      ]
+    },
+    {
+      "id": "P7_T01_G04",
+      "position": 4,
+      "kind": "single",
+      "media": [
+        "media/01_04.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q161",
+        "P7_T01_Q162",
+        "P7_T01_Q163"
+      ]
+    },
+    {
+      "id": "P7_T01_G05",
+      "position": 5,
+      "kind": "single",
+      "media": [
+        "media/01_05.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q164",
+        "P7_T01_Q165",
+        "P7_T01_Q166"
+      ]
+    },
+    {
+      "id": "P7_T01_G06",
+      "position": 6,
+      "kind": "single",
+      "media": [
+        "media/01_06.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q167",
+        "P7_T01_Q168"
+      ]
+    },
+    {
+      "id": "P7_T01_G07",
+      "position": 7,
+      "kind": "single",
+      "media": [
+        "media/01_07.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q169",
+        "P7_T01_Q170",
+        "P7_T01_Q171",
+        "P7_T01_Q172"
+      ]
+    },
+    {
+      "id": "P7_T01_G08",
+      "position": 8,
+      "kind": "single",
+      "media": [
+        "media/01_08.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q173",
+        "P7_T01_Q174",
+        "P7_T01_Q175"
+      ]
+    },
+    {
+      "id": "P7_T01_G09",
+      "position": 9,
+      "kind": "single",
+      "media": [
+        "media/01_09.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q176",
+        "P7_T01_Q177",
+        "P7_T01_Q178",
+        "P7_T01_Q179",
+        "P7_T01_Q180"
+      ]
+    },
+    {
+      "id": "P7_T01_G10",
+      "position": 10,
+      "kind": "double",
+      "media": [
+        "media/01_11.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q181",
+        "P7_T01_Q182",
+        "P7_T01_Q183",
+        "P7_T01_Q184",
+        "P7_T01_Q185"
+      ]
+    },
+    {
+      "id": "P7_T01_G11",
+      "position": 11,
+      "kind": "double",
+      "media": [
+        "media/01_13.jpg",
+        "media/01_14.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q186",
+        "P7_T01_Q187",
+        "P7_T01_Q188",
+        "P7_T01_Q189",
+        "P7_T01_Q190"
+      ]
+    },
+    {
+      "id": "P7_T01_G12",
+      "position": 12,
+      "kind": "double",
+      "media": [
+        "media/01_15.jpg",
+        "media/01_16.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q191",
+        "P7_T01_Q192",
+        "P7_T01_Q193",
+        "P7_T01_Q194",
+        "P7_T01_Q195"
+      ]
+    },
+    {
+      "id": "P7_T01_G13",
+      "position": 13,
+      "kind": "double",
+      "media": [
+        "media/01_17.jpg"
+      ],
+      "questionIds": [
+        "P7_T01_Q196",
+        "P7_T01_Q197",
+        "P7_T01_Q198",
+        "P7_T01_Q199",
+        "P7_T01_Q200"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P7_T01_Q153",
+      "passageId": "P7_T01_G01",
+      "number": 153,
+      "question": "What does Samuel Stone include in the fax?",
+      "options": {
+        "A": "A detailed work schedule",
+        "B": "A job application",
+        "C": "A work agreement",
+        "D": "A letter from the executives"
+      }
+    },
+    {
+      "id": "P7_T01_Q154",
+      "passageId": "P7_T01_G01",
+      "number": 154,
+      "question": "What should Mike Bradshaw do by Friday at 6:00 p.m.?",
+      "options": {
+        "A": "Interview the employee",
+        "B": "Reply to the fax",
+        "C": "Schedule an appointment",
+        "D": "Call Samuel Stone"
+      }
+    },
+    {
+      "id": "P7_T01_Q155",
+      "passageId": "P7_T01_G02",
+      "number": 155,
+      "question": "What information is discussed in the email?",
+      "options": {
+        "A": "A possible merger with another company",
+        "B": "A plan to hire a new director",
+        "C": "A schedule for an upcoming event",
+        "D": "A request to reschedule a meeting"
+      }
+    },
+    {
+      "id": "P7_T01_Q156",
+      "passageId": "P7_T01_G02",
+      "number": 156,
+      "question": "What will Bob Hopey most likely receive on March 16th?",
+      "options": {
+        "A": "A promotion",
+        "B": "A retirement gift",
+        "C": "Retirement benefits",
+        "D": "A campaign proposal"
+      }
+    },
+    {
+      "id": "P7_T01_Q157",
+      "passageId": "P7_T01_G03",
+      "number": 157,
+      "question": "Why did Katherine Fields write this letter?",
+      "options": {
+        "A": "To introduce a special offer",
+        "B": "To remind readers to renew their subscription",
+        "C": "To ask customers about their subscription preference",
+        "D": "To invite clients to the ceremony"
+      }
+    },
+    {
+      "id": "P7_T01_Q158",
+      "passageId": "P7_T01_G03",
+      "number": 158,
+      "question": "Who will be featured in the anniversary issue?",
+      "options": {
+        "A": "A famous rider",
+        "B": "A new employee",
+        "C": "The winner of the race",
+        "D": "The Senior Editor"
+      }
+    },
+    {
+      "id": "P7_T01_Q159",
+      "passageId": "P7_T01_G03",
+      "number": 159,
+      "question": "According to the letter, how can readers get their comments published?",
+      "options": {
+        "A": "By writing a letter to the editor",
+        "B": "By submitting a review online",
+        "C": "By contacting the PR department",
+        "D": "By calling Marjorie Clemmons"
+      }
+    },
+    {
+      "id": "P7_T01_Q160",
+      "passageId": "P7_T01_G03",
+      "number": 160,
+      "question": "Which of the following is mentioned about Horse and Rider?",
+      "options": {
+        "A": "It is the only magazine of its kind.",
+        "B": "It is over thirty years old.",
+        "C": "It is very successful.",
+        "D": "It is changing owners."
+      }
+    },
+    {
+      "id": "P7_T01_Q161",
+      "passageId": "P7_T01_G04",
+      "number": 161,
+      "question": "What can be inferred about the new vitamins?",
+      "options": {
+        "A": "They are intended for athletes.",
+        "B": "They are the most popular.",
+        "C": "They are easy to swallow.",
+        "D": "They are not sold in stores."
+      }
+    },
+    {
+      "id": "P7_T01_Q162",
+      "passageId": "P7_T01_G04",
+      "number": 162,
+      "question": "What is NOT mentioned about the new vitamins?",
+      "options": {
+        "A": "They increase performance.",
+        "B": "They were tested on athletes.",
+        "C": "They are cheaper than other brands.",
+        "D": "They have more iron and calcium."
+      }
+    },
+    {
+      "id": "P7_T01_Q163",
+      "passageId": "P7_T01_G04",
+      "number": 163,
+      "question": "According to the article, how can people receive a discount?",
+      "options": {
+        "A": "Place an order online",
+        "B": "Apply for a membership card",
+        "C": "Enter a contest",
+        "D": "Spend a certain amount"
+      }
+    },
+    {
+      "id": "P7_T01_Q164",
+      "passageId": "P7_T01_G05",
+      "number": 164,
+      "question": "What is the purpose of the letter?",
+      "options": {
+        "A": "To complain about service",
+        "B": "To apply for a membership",
+        "C": "To discuss a late payment",
+        "D": "To order a clothing item"
+      }
+    },
+    {
+      "id": "P7_T01_Q165",
+      "passageId": "P7_T01_G05",
+      "number": 165,
+      "question": "What does Mrs. Applebee request from the company?",
+      "options": {
+        "A": "A receipt",
+        "B": "A refund",
+        "C": "An apology",
+        "D": "A coupon"
+      }
+    },
+    {
+      "id": "P7_T01_Q166",
+      "passageId": "P7_T01_G05",
+      "number": 166,
+      "question": "What does Mrs. Applebee say about Spotless Cleaner’s?",
+      "options": {
+        "A": "It has a bad reputation.",
+        "B": "It does not repair clothing.",
+        "C": "It usually provides good service.",
+        "D": "It is the only dry cleaner’s in town."
+      }
+    },
+    {
+      "id": "P7_T01_Q167",
+      "passageId": "P7_T01_G06",
+      "number": 167,
+      "question": "What does the SDT say about the new service?",
+      "options": {
+        "A": "It will decrease travel time.",
+        "B": "It will cost less money.",
+        "C": "It will take a year to complete.",
+        "D": "It will reduce pollution."
+      }
+    },
+    {
+      "id": "P7_T01_Q168",
+      "passageId": "P7_T01_G06",
+      "number": 168,
+      "question": "What is NOT mentioned in the article?",
+      "options": {
+        "A": "Commuters should take another route.",
+        "B": "Bus lines 3 and 4 will be closed.",
+        "C": "More studies are planned for July.",
+        "D": "The SDT hired Crane Construction."
+      }
+    },
+    {
+      "id": "P7_T01_Q169",
+      "passageId": "P7_T01_G07",
+      "number": 169,
+      "question": "What kind of product does JP Store sell?",
+      "options": {
+        "A": "Home furnishings",
+        "B": "Kitchenware",
+        "C": "Clothing",
+        "D": "Office supplies"
+      }
+    },
+    {
+      "id": "P7_T01_Q170",
+      "passageId": "P7_T01_G07",
+      "number": 170,
+      "question": "What will JP Gold Card holders receive?",
+      "options": {
+        "A": "Complimentary catalogues",
+        "B": "A discount on shipping charges",
+        "C": "Special coupons for the store",
+        "D": "An online account"
+      }
+    },
+    {
+      "id": "P7_T01_Q171",
+      "passageId": "P7_T01_G07",
+      "number": 171,
+      "question": "How often will cardholders receive the JP Catalogue?",
+      "options": {
+        "A": "Once a week",
+        "B": "Every two weeks",
+        "C": "Once a month",
+        "D": "Once a year"
+      }
+    },
+    {
+      "id": "P7_T01_Q172",
+      "passageId": "P7_T01_G07",
+      "number": 172,
+      "question": "How can interested customers apply for a card?",
+      "options": {
+        "A": "Get an application from the store",
+        "B": "Call customer service",
+        "C": "Email the company",
+        "D": "Submit an online application"
+      }
+    },
+    {
+      "id": "P7_T01_Q173",
+      "passageId": "P7_T01_G08",
+      "number": 173,
+      "question": "What kind of position is being advertised?",
+      "options": {
+        "A": "Medical assistant",
+        "B": "Receptionist",
+        "C": "Hospital director",
+        "D": "Manager of food services"
+      }
+    },
+    {
+      "id": "P7_T01_Q174",
+      "passageId": "P7_T01_G08",
+      "number": 174,
+      "question": "Which qualification is required of the successful candidate?",
+      "options": {
+        "A": "Five years’ experience",
+        "B": "Foreign language skill",
+        "C": "Cooking certificate",
+        "D": "Knowledge of the hospitality sector"
+      }
+    },
+    {
+      "id": "P7_T01_Q175",
+      "passageId": "P7_T01_G08",
+      "number": 175,
+      "question": "By what date must an applicant submit an application?",
+      "options": {
+        "A": "June 21st",
+        "B": "July 24th",
+        "C": "August 15th",
+        "D": "August 24th"
+      }
+    },
+    {
+      "id": "P7_T01_Q176",
+      "passageId": "P7_T01_G09",
+      "number": 176,
+      "question": "The word “losses” in line 5 is closest in meaning to",
+      "options": {
+        "A": "deficits",
+        "B": "fortunes",
+        "C": "properties",
+        "D": "resources"
+      }
+    },
+    {
+      "id": "P7_T01_Q177",
+      "passageId": "P7_T01_G09",
+      "number": 177,
+      "question": "According to the article, why are the two companies making the change?",
+      "options": {
+        "A": "To induce voluntary retirement",
+        "B": "To hire more employees",
+        "C": "To reduce operation costs",
+        "D": "To remain competitive"
+      }
+    },
+    {
+      "id": "P7_T01_Q178",
+      "passageId": "P7_T01_G09",
+      "number": 178,
+      "question": "According to the article, what happened in 1999?",
+      "options": {
+        "A": "Watson Media Inc. went bankrupt.",
+        "B": "Charles Duvet Jr. started a company.",
+        "C": "Harvey Media introduced a new campaign.",
+        "D": "Jackson Polkins published a book."
+      }
+    },
+    {
+      "id": "P7_T01_Q179",
+      "passageId": "P7_T01_G09",
+      "number": 179,
+      "question": "What can be inferred from the newspaper article?",
+      "options": {
+        "A": "The new company will lay off many workers.",
+        "B": "McDowell Publishing will invest considerable money.",
+        "C": "Watson Media Inc. is a huge company.",
+        "D": "Harvey Media will change locations."
+      }
+    },
+    {
+      "id": "P7_T01_Q180",
+      "passageId": "P7_T01_G09",
+      "number": 180,
+      "question": "What is Jackson Polkins’s occupation?",
+      "options": {
+        "A": "Company spokesman",
+        "B": "Financial advisor",
+        "C": "Children’s writer",
+        "D": "Publishing assistant"
+      }
+    },
+    {
+      "id": "P7_T01_Q181",
+      "passageId": "P7_T01_G10",
+      "number": 181,
+      "question": "According to the weather forecast, what is unusual about Saturday’s weather?",
+      "options": {
+        "A": "Low humidity",
+        "B": "Strong winds",
+        "C": "High temperatures",
+        "D": "No rain"
+      }
+    },
+    {
+      "id": "P7_T01_Q182",
+      "passageId": "P7_T01_G10",
+      "number": 182,
+      "question": "When was the picnic originally scheduled?",
+      "options": {
+        "A": "March 21st",
+        "B": "March 22nd",
+        "C": "March 23rd",
+        "D": "March 24th"
+      }
+    },
+    {
+      "id": "P7_T01_Q183",
+      "passageId": "P7_T01_G10",
+      "number": 183,
+      "question": "Why can’t the event be held in the Club House?",
+      "options": {
+        "A": "It is closed for renovations.",
+        "B": "It must be reserved in advance.",
+        "C": "It can’t accommodate all employees.",
+        "D": "It is being used by another group."
+      }
+    },
+    {
+      "id": "P7_T01_Q184",
+      "passageId": "P7_T01_G10",
+      "number": 184,
+      "question": "What can be inferred about Plymouth Autos from the email?",
+      "options": {
+        "A": "It will host an event on March 21st.",
+        "B": "It is celebrating an employee’s achievements.",
+        "C": "It has been in business more than twenty years.",
+        "D": "It is located next to Humble Country Club."
+      }
+    },
+    {
+      "id": "P7_T01_Q185",
+      "passageId": "P7_T01_G10",
+      "number": 185,
+      "question": "What did Belinda Pushkin add to her email?",
+      "options": {
+        "A": "The email addresses of all employees",
+        "B": "The Employee Preference Form",
+        "C": "The list of famous restaurants",
+        "D": "The menu for the luncheon"
+      }
+    },
+    {
+      "id": "P7_T01_Q186",
+      "passageId": "P7_T01_G11",
+      "number": 186,
+      "question": "Why did Mary Helmsford write the email?",
+      "options": {
+        "A": "To provide information about an event",
+        "B": "To change the date of a meeting",
+        "C": "To discuss a new company policy",
+        "D": "To introduce a new work schedule"
+      }
+    },
+    {
+      "id": "P7_T01_Q187",
+      "passageId": "P7_T01_G11",
+      "number": 187,
+      "question": "What does Mary Helmsford say about the conference?",
+      "options": {
+        "A": "It is held in San Francisco every year.",
+        "B": "It is organized by Anderson Entertainment.",
+        "C": "It is intended for new employees in the industry.",
+        "D": "It is an excellent place to develop business relationships."
+      }
+    },
+    {
+      "id": "P7_T01_Q188",
+      "passageId": "P7_T01_G11",
+      "number": 188,
+      "question": "What are employees expected to pay for?",
+      "options": {
+        "A": "Registration",
+        "B": "Transportation",
+        "C": "Accommodation",
+        "D": "Food and drinks"
+      }
+    },
+    {
+      "id": "P7_T01_Q189",
+      "passageId": "P7_T01_G11",
+      "number": 189,
+      "question": "What is TRUE about Michel Tupper?",
+      "options": {
+        "A": "He is the CEO of New Media Inc.",
+        "B": "He has written a book.",
+        "C": "He organized the conference.",
+        "D": "He is a company executive."
+      }
+    },
+    {
+      "id": "P7_T01_Q190",
+      "passageId": "P7_T01_G11",
+      "number": 190,
+      "question": "Which seminar was cancelled at the conference?",
+      "options": {
+        "A": "Understanding the Customer",
+        "B": "Making an Effective Presentation",
+        "C": "Increasing Productivity",
+        "D": "Future Trends in the Entertainment Industry"
+      }
+    },
+    {
+      "id": "P7_T01_Q191",
+      "passageId": "P7_T01_G12",
+      "number": 191,
+      "question": "Why did Beth Volt write the email?",
+      "options": {
+        "A": "To outline details of the conference",
+        "B": "To ask an employee to attend a meeting",
+        "C": "To inquire about a new software program",
+        "D": "To postpone a public relations event"
+      }
+    },
+    {
+      "id": "P7_T01_Q192",
+      "passageId": "P7_T01_G12",
+      "number": 192,
+      "question": "What is Mr. Gately required to do before entering Runt Corporation?",
+      "options": {
+        "A": "E-mail Beth Volt",
+        "B": "Acquire a security badge",
+        "C": "Contact the software designer",
+        "D": "Meet with a Spectron Inc. executive"
+      }
+    },
+    {
+      "id": "P7_T01_Q193",
+      "passageId": "P7_T01_G12",
+      "number": 193,
+      "question": "When will Ms. Volt and Mr. Gately meet?",
+      "options": {
+        "A": "On November 22nd",
+        "B": "On November 23rd",
+        "C": "On November 25th",
+        "D": "On December 2nd"
+      }
+    },
+    {
+      "id": "P7_T01_Q194",
+      "passageId": "P7_T01_G12",
+      "number": 194,
+      "question": "Who is Bill Front?",
+      "options": {
+        "A": "Public Relations Director",
+        "B": "Security guard",
+        "C": "Software designer",
+        "D": "Event organizer"
+      }
+    },
+    {
+      "id": "P7_T01_Q195",
+      "passageId": "P7_T01_G12",
+      "number": 195,
+      "question": "What does Mr. Gately plan to do on Wednesday?",
+      "options": {
+        "A": "Pick up his registration form",
+        "B": "Design the brochure for the event",
+        "C": "Leave a document with Mr. Walsh",
+        "D": "Meet with Mr. Front about the conference"
+      }
+    },
+    {
+      "id": "P7_T01_Q196",
+      "passageId": "P7_T01_G13",
+      "number": 196,
+      "question": "What did Richard Bolt achieve while at Georgetown University?",
+      "options": {
+        "A": "He used to be an assistant of the University Treasurer.",
+        "B": "He was president of the Debate Club.",
+        "C": "He wrote a thesis that received an award.",
+        "D": "He raised money for new sports facilities."
+      }
+    },
+    {
+      "id": "P7_T01_Q197",
+      "passageId": "P7_T01_G13",
+      "number": 197,
+      "question": "What does the letter suggest about Harvey Investments?",
+      "options": {
+        "A": "It is based in Boston.",
+        "B": "It pays very well.",
+        "C": "It is well known.",
+        "D": "It is an international firm."
+      }
+    },
+    {
+      "id": "P7_T01_Q198",
+      "passageId": "P7_T01_G13",
+      "number": 198,
+      "question": "What news does Mr. Wright give Richard Bolt?",
+      "options": {
+        "A": "The company does not accept personal interviews.",
+        "B": "The Assistant Accountant position is no longer available.",
+        "C": "The information in his transcript was incorrect.",
+        "D": "The Employment Officer has not received the resume."
+      }
+    },
+    {
+      "id": "P7_T01_Q199",
+      "passageId": "P7_T01_G13",
+      "number": 199,
+      "question": "Why might Mr. Bolt contact Martin Plaster?",
+      "options": {
+        "A": "To inquire about a job",
+        "B": "To schedule an interview",
+        "C": "To submit a resume",
+        "D": "To review a contract"
+      }
+    },
+    {
+      "id": "P7_T01_Q200",
+      "passageId": "P7_T01_G13",
+      "number": 200,
+      "question": "The word “extremely” in line 2 of the second letter is closest in meaning to",
+      "options": {
+        "A": "intelligently",
+        "B": "easily",
+        "C": "highly",
+        "D": "relatively"
+      }
+    }
+  ]
+}

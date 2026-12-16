@@ -1,0 +1,774 @@
+{
+  "testId": "P7_T04",
+  "part": 7,
+  "test": 4,
+  "version": "df945326c5240540",
+  "passages": [
+    {
+      "id": "P7_T04_G01",
+      "position": 1,
+      "kind": "single",
+      "media": [
+        "media/04_01.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q153",
+        "P7_T04_Q154"
+      ]
+    },
+    {
+      "id": "P7_T04_G02",
+      "position": 2,
+      "kind": "single",
+      "media": [
+        "media/04_02.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q155",
+        "P7_T04_Q156"
+      ]
+    },
+    {
+      "id": "P7_T04_G03",
+      "position": 3,
+      "kind": "single",
+      "media": [
+        "media/04_03.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q157",
+        "P7_T04_Q158",
+        "P7_T04_Q159"
+      ]
+    },
+    {
+      "id": "P7_T04_G04",
+      "position": 4,
+      "kind": "single",
+      "media": [
+        "media/04_04.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q160",
+        "P7_T04_Q161",
+        "P7_T04_Q162"
+      ]
+    },
+    {
+      "id": "P7_T04_G05",
+      "position": 5,
+      "kind": "single",
+      "media": [
+        "media/04_05.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q163",
+        "P7_T04_Q164"
+      ]
+    },
+    {
+      "id": "P7_T04_G06",
+      "position": 6,
+      "kind": "single",
+      "media": [
+        "media/04_06.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q165",
+        "P7_T04_Q166"
+      ]
+    },
+    {
+      "id": "P7_T04_G07",
+      "position": 7,
+      "kind": "single",
+      "media": [
+        "media/04_07.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q167",
+        "P7_T04_Q168",
+        "P7_T04_Q169",
+        "P7_T04_Q170"
+      ]
+    },
+    {
+      "id": "P7_T04_G08",
+      "position": 8,
+      "kind": "single",
+      "media": [
+        "media/04_09.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q171",
+        "P7_T04_Q172",
+        "P7_T04_Q173"
+      ]
+    },
+    {
+      "id": "P7_T04_G09",
+      "position": 9,
+      "kind": "single",
+      "media": [
+        "media/04_11.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q174",
+        "P7_T04_Q175",
+        "P7_T04_Q176",
+        "P7_T04_Q177"
+      ]
+    },
+    {
+      "id": "P7_T04_G10",
+      "position": 10,
+      "kind": "single",
+      "media": [
+        "media/04_12.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q178",
+        "P7_T04_Q179",
+        "P7_T04_Q180"
+      ]
+    },
+    {
+      "id": "P7_T04_G11",
+      "position": 11,
+      "kind": "double",
+      "media": [
+        "media/04_13.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q181",
+        "P7_T04_Q182",
+        "P7_T04_Q183",
+        "P7_T04_Q184",
+        "P7_T04_Q185"
+      ]
+    },
+    {
+      "id": "P7_T04_G12",
+      "position": 12,
+      "kind": "double",
+      "media": [
+        "media/04_15.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q186",
+        "P7_T04_Q187",
+        "P7_T04_Q188",
+        "P7_T04_Q189",
+        "P7_T04_Q190"
+      ]
+    },
+    {
+      "id": "P7_T04_G13",
+      "position": 13,
+      "kind": "double",
+      "media": [
+        "media/04_17.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q191",
+        "P7_T04_Q192",
+        "P7_T04_Q193",
+        "P7_T04_Q194",
+        "P7_T04_Q195"
+      ]
+    },
+    {
+      "id": "P7_T04_G14",
+      "position": 14,
+      "kind": "double",
+      "media": [
+        "media/04_19.jpg"
+      ],
+      "questionIds": [
+        "P7_T04_Q196",
+        "P7_T04_Q197",
+        "P7_T04_Q198",
+        "P7_T04_Q199",
+        "P7_T04_Q200"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P7_T04_Q153",
+      "passageId": "P7_T04_G01",
+      "number": 153,
+      "question": "What is different about this year’s tennis tournament?",
+      "options": {
+        "A": "It will be held at the Lanark Country Club.",
+        "B": "It will be a little less expensive.",
+        "C": "Better awards will be provided.",
+        "D": "There will be a party afterwards."
+      }
+    },
+    {
+      "id": "P7_T04_Q154",
+      "passageId": "P7_T04_G01",
+      "number": 154,
+      "question": "What reason is given for the slight price increase?",
+      "options": {
+        "A": "Tennis fees have gone up at the Lanark Country Club.",
+        "B": "The company providing food has raised their prices.",
+        "C": "The prizes are more expensive this year.",
+        "D": "Only 48 people are able to attend."
+      }
+    },
+    {
+      "id": "P7_T04_Q155",
+      "passageId": "P7_T04_G02",
+      "number": 155,
+      "question": "Who is this information intended for?",
+      "options": {
+        "A": "Guests of the hotel",
+        "B": "Potential employees",
+        "C": "Upper management in the company",
+        "D": "Those considering opening a branch"
+      }
+    },
+    {
+      "id": "P7_T04_Q156",
+      "passageId": "P7_T04_G02",
+      "number": 156,
+      "question": "How much could a franchisee make in the first year?",
+      "options": {
+        "A": "$75,000 (USD)",
+        "B": "$75,000 (USD) and 2% of the revenue",
+        "C": "$75,000 (USD) and 3% of the revenue",
+        "D": "The initial fee plus 7% of the revenue"
+      }
+    },
+    {
+      "id": "P7_T04_Q157",
+      "passageId": "P7_T04_G03",
+      "number": 157,
+      "question": "What is a Caldera Junior according to the notice?",
+      "options": {
+        "A": "An attachment for bicycles",
+        "B": "A special kind of bicycle",
+        "C": "A metal sleeve",
+        "D": "A bike helmet"
+      }
+    },
+    {
+      "id": "P7_T04_Q158",
+      "passageId": "P7_T04_G03",
+      "number": 158,
+      "question": "Which models of the Caldera Junior are not being recalled?",
+      "options": {
+        "A": "Those with a “Mongoose” logo",
+        "B": "Model numbers AC 100, 200, and 300",
+        "C": "Those with hitches with nylon or plastic coverings",
+        "D": "Models that attach to a standard bicycle"
+      }
+    },
+    {
+      "id": "P7_T04_Q159",
+      "passageId": "P7_T04_G03",
+      "number": 159,
+      "question": "What reason is given for the recall?",
+      "options": {
+        "A": "The logo violates a copyright law.",
+        "B": "The hitch has a dangerous flaw.",
+        "C": "The accessory does not attach properly.",
+        "D": "The nylon and plastic can break."
+      }
+    },
+    {
+      "id": "P7_T04_Q160",
+      "passageId": "P7_T04_G04",
+      "number": 160,
+      "question": "What products does this company offer?",
+      "options": {
+        "A": "Machine-made Persian rugs and carpets",
+        "B": "New Zealand wool pile",
+        "C": "Handmade rugs and carpets",
+        "D": "Weaving machines"
+      }
+    },
+    {
+      "id": "P7_T04_Q161",
+      "passageId": "P7_T04_G04",
+      "number": 161,
+      "question": "How can potential customers view their products?",
+      "options": {
+        "A": "At their showroom in Pakistan",
+        "B": "On the Internet",
+        "C": "At their workshops in New Zealand",
+        "D": "In their mail-order catalog"
+      }
+    },
+    {
+      "id": "P7_T04_Q162",
+      "passageId": "P7_T04_G04",
+      "number": 162,
+      "question": "Why do these rugs and carpets take so long to make according to the ad?",
+      "options": {
+        "A": "The materials are imported from New Zealand.",
+        "B": "The carpets are sent from Pakistan.",
+        "C": "The process involves a high degree of detail.",
+        "D": "There are only a few skilled craftsmen who work on them."
+      }
+    },
+    {
+      "id": "P7_T04_Q163",
+      "passageId": "P7_T04_G05",
+      "number": 163,
+      "question": "What is happening at Synchia Enterprises?",
+      "options": {
+        "A": "They are replacing their chairman, Mr. Spooner.",
+        "B": "Ms. Fines will be replaced by Mr. Myers as CFO.",
+        "C": "Ms. Fines is leaving the company due to poor performance.",
+        "D": "Mr. Myers is leaving to join LoveJoy Co."
+      }
+    },
+    {
+      "id": "P7_T04_Q164",
+      "passageId": "P7_T04_G05",
+      "number": 164,
+      "question": "According to the article, why is this change being made?",
+      "options": {
+        "A": "Myers was let go by LoveJoy.",
+        "B": "Synchia made Myers a better offer.",
+        "C": "The company had not been doing well under Fines.",
+        "D": "Synchia has started a new on-line music operation."
+      }
+    },
+    {
+      "id": "P7_T04_Q165",
+      "passageId": "P7_T04_G06",
+      "number": 165,
+      "question": "What is happening at the office?",
+      "options": {
+        "A": "They are giving the employees the weekend off.",
+        "B": "They are starting a new work-from-home program.",
+        "C": "They are rearranging the furniture on the weekend.",
+        "D": "The office is being repainted Saturday and Sunday."
+      }
+    },
+    {
+      "id": "P7_T04_Q166",
+      "passageId": "P7_T04_G06",
+      "number": 166,
+      "question": "What do staff members need to do in order to work overtime?",
+      "options": {
+        "A": "Come to the office on Sunday",
+        "B": "Get permission to work from home",
+        "C": "Rearrange their working hours",
+        "D": "Write down their hours in the logbook"
+      }
+    },
+    {
+      "id": "P7_T04_Q167",
+      "passageId": "P7_T04_G07",
+      "number": 167,
+      "question": "Why was the appointment with Mr. Walker cancelled?",
+      "options": {
+        "A": "Mr. Lasco was not able to bring the samples to the job site.",
+        "B": "Mr. Lasco had to attend to another client.",
+        "C": "Mr. Lasco had to pick up a new roller mechanism.",
+        "D": "Mr. Lasco was on a business trip."
+      }
+    },
+    {
+      "id": "P7_T04_Q168",
+      "passageId": "P7_T04_G07",
+      "number": 168,
+      "question": "What kind of service does this company offer?",
+      "options": {
+        "A": "Building construction",
+        "B": "Wallpaper manufacturing",
+        "C": "Large-scale redecoration",
+        "D": "Labor recruitment"
+      }
+    },
+    {
+      "id": "P7_T04_Q169",
+      "passageId": "P7_T04_G07",
+      "number": 169,
+      "question": "What did Mr. Lasco do for Mr. Walker the previous week?",
+      "options": {
+        "A": "Sent him a book of samples",
+        "B": "Visited his construction site",
+        "C": "Called him about the turn-around time",
+        "D": "Showed him a new papering process"
+      }
+    },
+    {
+      "id": "P7_T04_Q170",
+      "passageId": "P7_T04_G07",
+      "number": 170,
+      "question": "How long does Mr. Lasco estimate the job will take?",
+      "options": {
+        "A": "More than 15 days",
+        "B": "Until some time next week",
+        "C": "Three days with the new process",
+        "D": "Three days with traditional techniques"
+      }
+    },
+    {
+      "id": "P7_T04_Q171",
+      "passageId": "P7_T04_G08",
+      "number": 171,
+      "question": "What is unique about the Briars Resort, according to the advertisement?",
+      "options": {
+        "A": "They have space to accommodate 3,000 attendees.",
+        "B": "They can hold banquets for up to 1,000 ata time.",
+        "C": "They offer a shuttle service to Ottawa and Montreal.",
+        "D": "They provide modern facilities in a natural environment."
+      }
+    },
+    {
+      "id": "P7_T04_Q172",
+      "passageId": "P7_T04_G08",
+      "number": 172,
+      "question": "What did The Briars recently add?",
+      "options": {
+        "A": "A large new conference room",
+        "B": "Multimedia presentation equipment",
+        "C": "Conference planning services",
+        "D": "A new banquet facility"
+      }
+    },
+    {
+      "id": "P7_T04_Q173",
+      "passageId": "P7_T04_G08",
+      "number": 173,
+      "question": "What information is NOT discussed in the advertisement?",
+      "options": {
+        "A": "The convenient location",
+        "B": "The number of attendees that can be accommodated",
+        "C": "The competitive rates and special package deals",
+        "D": "The range of services provided by the staff"
+      }
+    },
+    {
+      "id": "P7_T04_Q174",
+      "passageId": "P7_T04_G09",
+      "number": 174,
+      "question": "Who is this information intended for?",
+      "options": {
+        "A": "Potential customers of Fastex",
+        "B": "People who will be attending the Expo",
+        "C": "Exhibitors traveling from the US",
+        "D": "Customs officials"
+      }
+    },
+    {
+      "id": "P7_T04_Q175",
+      "passageId": "P7_T04_G09",
+      "number": 175,
+      "question": "Where is the International Travel Expo being held?",
+      "options": {
+        "A": "France",
+        "B": "Denver",
+        "C": "New York",
+        "D": "Hong Kong"
+      }
+    },
+    {
+      "id": "P7_T04_Q176",
+      "passageId": "P7_T04_G09",
+      "number": 176,
+      "question": "If shipments are sent to one of the consolidation points, what must be done?",
+      "options": {
+        "A": "Include only one label for all items",
+        "B": "Make sure the cases are securely locked",
+        "C": "Ensure it arrives there before June 15th",
+        "D": "Phone to tell them when it will be arriving"
+      }
+    },
+    {
+      "id": "P7_T04_Q177",
+      "passageId": "P7_T04_G09",
+      "number": 177,
+      "question": "How does Fastex recommend that items be packed?",
+      "options": {
+        "A": "In weather-proof metal boxes",
+        "B": "In hefty wooden crates",
+        "C": "Loosely shrink-wrapped",
+        "D": "On individual skids"
+      }
+    },
+    {
+      "id": "P7_T04_Q178",
+      "passageId": "P7_T04_G10",
+      "number": 178,
+      "question": "What is the purpose of the letter?",
+      "options": {
+        "A": "To report a lost suitcase",
+        "B": "To claim repair expenses",
+        "C": "To complain about a flight",
+        "D": "To request a copy of a quote"
+      }
+    },
+    {
+      "id": "P7_T04_Q179",
+      "passageId": "P7_T04_G10",
+      "number": 179,
+      "question": "What was the Customer Service department’s response to Ms. Smallwood’s claim?",
+      "options": {
+        "A": "They will reimburse her for the repairs.",
+        "B": "They think she probably broke the handle herself.",
+        "C": "They said they are not responsible.",
+        "D": "They said Mr. Strathcona should pay the cost."
+      }
+    },
+    {
+      "id": "P7_T04_Q180",
+      "passageId": "P7_T04_G10",
+      "number": 180,
+      "question": "Why did Ms. Smallwood go to see a repairman?",
+      "options": {
+        "A": "To buy a suitcase",
+        "B": "To ask for a refund",
+        "C": "To find out about repair costs",
+        "D": "To pay an outstanding bill"
+      }
+    },
+    {
+      "id": "P7_T04_Q181",
+      "passageId": "P7_T04_G11",
+      "number": 181,
+      "question": "What are owners of the T-201 E-Klavier instructed to do?",
+      "options": {
+        "A": "Read all of the information on the website",
+        "B": "Send in their warranty card",
+        "C": "Go over all of the information in the manual",
+        "D": "Clean the keyboard surface thoroughly"
+      }
+    },
+    {
+      "id": "P7_T04_Q182",
+      "passageId": "P7_T04_G11",
+      "number": 182,
+      "question": "What are consumers told to do if there is a problem with their E-Klavier?",
+      "options": {
+        "A": "Call or e-mail a technician after checking the website",
+        "B": "Call a repairman after reading the manual",
+        "C": "Try to fix the problem before calling the company",
+        "D": "Submit a message on the FAQ section of the company’s website"
+      }
+    },
+    {
+      "id": "P7_T04_Q183",
+      "passageId": "P7_T04_G11",
+      "number": 183,
+      "question": "What should be used to clean the surface of the keyboard?",
+      "options": {
+        "A": "A non-abrasive soap",
+        "B": "A dry towel",
+        "C": "A moistened cloth",
+        "D": "A wet sponge"
+      }
+    },
+    {
+      "id": "P7_T04_Q184",
+      "passageId": "P7_T04_G11",
+      "number": 184,
+      "question": "What is the purpose of the e-mail?",
+      "options": {
+        "A": "To complain about a problem with the keyboard",
+        "B": "To ask for technical assistance in operating the keyboard",
+        "C": "To commend the company on an excellent product",
+        "D": "To ask the service department for advice"
+      }
+    },
+    {
+      "id": "P7_T04_Q185",
+      "passageId": "P7_T04_G11",
+      "number": 185,
+      "question": "What has Mr. Wilson already tried?",
+      "options": {
+        "A": "He followed the advice in the manual and searched the website.",
+        "B": "He tried some soaps and detergents but they didn’t work.",
+        "C": "He asked his son-in-law about how to solve the problem.",
+        "D": "He called the service department but they were unable to help."
+      }
+    },
+    {
+      "id": "P7_T04_Q186",
+      "passageId": "P7_T04_G12",
+      "number": 186,
+      "question": "When was Michael Bornstein originally supposed to deliver his presentation?",
+      "options": {
+        "A": "8:20 a.m.",
+        "B": "Noon",
+        "C": "10:30 a.m.",
+        "D": "6:00 p.m."
+      }
+    },
+    {
+      "id": "P7_T04_Q187",
+      "passageId": "P7_T04_G12",
+      "number": 187,
+      "question": "Who is the note for?",
+      "options": {
+        "A": "A member of the Association",
+        "B": "Someone giving a presentation",
+        "C": "An organizer of the conference",
+        "D": "The president of the association"
+      }
+    },
+    {
+      "id": "P7_T04_Q188",
+      "passageId": "P7_T04_G12",
+      "number": 188,
+      "question": "Why can Mr. Bornstein not give his presentation at 8:20 a.m.?",
+      "options": {
+        "A": "His flight was not booked according to his instructions.",
+        "B": "His flight was canceled at the last minute.",
+        "C": "He was late arriving at the airport and missed his flight.",
+        "D": "He has decided not to attend the conference."
+      }
+    },
+    {
+      "id": "P7_T04_Q189",
+      "passageId": "P7_T04_G12",
+      "number": 189,
+      "question": "When was the e-mail sent?",
+      "options": {
+        "A": "Just before the conference opened",
+        "B": "A few minutes before session I started",
+        "C": "The night before the conference",
+        "D": "A few days before the conference"
+      }
+    },
+    {
+      "id": "P7_T04_Q190",
+      "passageId": "P7_T04_G12",
+      "number": 190,
+      "question": "Who will inform the people attending the conference of the schedule changes?",
+      "options": {
+        "A": "James Ransom",
+        "B": "Michael Bornstein",
+        "C": "Bill Ripley",
+        "D": "Richard Grant"
+      }
+    },
+    {
+      "id": "P7_T04_Q191",
+      "passageId": "P7_T04_G13",
+      "number": 191,
+      "question": "According to the contract, what must be submitted if an employee is absent from work for three or more days?",
+      "options": {
+        "A": "A good excuse",
+        "B": "Permission from a doctor",
+        "C": "A doctor’s note",
+        "D": "An explanation in writing"
+      }
+    },
+    {
+      "id": "P7_T04_Q192",
+      "passageId": "P7_T04_G13",
+      "number": 192,
+      "question": "What could have happened if Ms. Wilson had not called her manager?",
+      "options": {
+        "A": "She would have had to pay compensation.",
+        "B": "She would have had to work extra hours.",
+        "C": "She would have been reported to the boss.",
+        "D": "She could have immediately lost her job."
+      }
+    },
+    {
+      "id": "P7_T04_Q193",
+      "passageId": "P7_T04_G13",
+      "number": 193,
+      "question": "Why did Ms. Wilson write to Mr. Witherspoon?",
+      "options": {
+        "A": "To ask him to reconsider his decision to fire her",
+        "B": "To inform him of her medical expenses",
+        "C": "To ask him to pay her for the days she took off work",
+        "D": "To tell him about her manager's poor job performance"
+      }
+    },
+    {
+      "id": "P7_T04_Q194",
+      "passageId": "P7_T04_G13",
+      "number": 194,
+      "question": "What was the reason that Ms. Wilson did not get a doctor’s note?",
+      "options": {
+        "A": "She forgot to ask the doctor to write her a note.",
+        "B": "She was too ill to go to the doctor.",
+        "C": "She was not aware of the company’s policy.",
+        "D": "She thought her manager would have told her."
+      }
+    },
+    {
+      "id": "P7_T04_Q195",
+      "passageId": "P7_T04_G13",
+      "number": 195,
+      "question": "Who is Mr. Witherspoon most likely?",
+      "options": {
+        "A": "Ms. Wilson’s coworker",
+        "B": "The company accountant",
+        "C": "Ms. Wilson's lawyer",
+        "D": "A senior manager"
+      }
+    },
+    {
+      "id": "P7_T04_Q196",
+      "passageId": "P7_T04_G14",
+      "number": 196,
+      "question": "Where would this job posting most likely be seen?",
+      "options": {
+        "A": "In a local newspaper",
+        "B": "On a company’s intranet",
+        "C": "On a community bulletin board",
+        "D": "On a website for jobseekers"
+      }
+    },
+    {
+      "id": "P7_T04_Q197",
+      "passageId": "P7_T04_G14",
+      "number": 197,
+      "question": "Why is the HR department hiring a new manager?",
+      "options": {
+        "A": "The previous manager has recently retired.",
+        "B": "They are expanding their current location.",
+        "C": "They are moving to a larger facility.",
+        "D": "They have been allocated a larger budget."
+      }
+    },
+    {
+      "id": "P7_T04_Q198",
+      "passageId": "P7_T04_G14",
+      "number": 198,
+      "question": "How did Ms. Appleby find out about the job posting?",
+      "options": {
+        "A": "The Information Systems manager pointed it out to her.",
+        "B": "She was browsing the company’s website.",
+        "C": "She was told about it by the HR director.",
+        "D": "She read about it in the company newsletter."
+      }
+    },
+    {
+      "id": "P7_T04_Q199",
+      "passageId": "P7_T04_G14",
+      "number": 199,
+      "question": "How long has Ms. Appleby worked for this company?",
+      "options": {
+        "A": "10 years",
+        "B": "12 years",
+        "C": "5 years",
+        "D": "7 years"
+      }
+    },
+    {
+      "id": "P7_T04_Q200",
+      "passageId": "P7_T04_G14",
+      "number": 200,
+      "question": "Why does Ms. Appleby say she would like to relocate?",
+      "options": {
+        "A": "She has been unhappy in her current department.",
+        "B": "She doesn’t want to work in Wilmington anymore.",
+        "C": "She lived in Arkansas before moving to Wilmington.",
+        "D": "Her husband is considering moving to the same location."
+      }
+    }
+  ]
+}
