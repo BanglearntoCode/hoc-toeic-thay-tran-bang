@@ -1,0 +1,17 @@
+{
+  "_ghi_chu": "Ghi đè đề bài (prompt) theo ID câu khi hiển thị. File de_bai.json gốc giữ nguyên. 'goc' là đề cũ: nếu đề gốc đã đổi khác 'goc' thì web bỏ qua dòng này để tránh ghi đè nhầm. Xóa một dòng để quay về đề gốc.",
+  "prompts": {
+    "B06-FILL-31": {
+      "goc": "___ you please hold the door for me? (Dùng will.)",
+      "moi": "___ you please hold the door for me? (Trợ động từ của thì tương lai đơn, dùng để nhờ vả.)"
+    },
+    "B09-FILL-26": {
+      "goc": "___ you be passing the post office on your way home tonight? (Dùng will.)",
+      "moi": "___ you be passing the post office on your way home tonight? (Trợ động từ của thì tương lai tiếp diễn, hỏi lịch sự về kế hoạch.)"
+    },
+    "B10-FILL-31": {
+      "goc": "___ you have paid the deposit by Friday? (Dùng will.)",
+      "moi": "___ you have paid the deposit by Friday? (Trợ động từ của thì tương lai hoàn thành.)"
+    }
+  }
+}

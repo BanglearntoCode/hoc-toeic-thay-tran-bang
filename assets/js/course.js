@@ -134,6 +134,23 @@
     return { list: lessons, report, course };
   }
 
+  /**
+   * File ghi đè đề bài (HINT_OVERRIDES): { prompts: { "<ID câu>": { goc, moi } } }.
+   * Chỉ áp dụng khi đề gốc còn đúng bằng "goc", để không ghi đè nhầm khi de_bai.json được cập nhật.
+   * Lỗi tải file không làm hỏng bài: khi đó dùng nguyên đề gốc.
+   */
+  const overrideCache = {};
+  function loadOverrides(course) {
+    const path = course.HINT_OVERRIDES;
+    if (!path) return Promise.resolve({});
+    if (!overrideCache[path]) {
+      overrideCache[path] = fetchJson(path)
+        .then((d) => (d && d.prompts && typeof d.prompts === "object" ? d.prompts : {}))
+        .catch((e) => { console.warn("[Khóa học] Không tải được file ghi đè gợi ý:", e.message); return {}; });
+    }
+    return overrideCache[path];
+  }
+
   /** Tải và kiểm tra de_bai.json của một buổi. Không bao giờ tự thêm/bịa câu hỏi. */
   async function loadLesson(entry, courseArg) {
     const course = pickCourse(courseArg || (entry.courseKey && Courses.get(entry.courseKey)));
@@ -142,6 +159,7 @@
     let de;
     try { de = await fetchJson(rootOf(course) + "/" + entry.folder + "/de_bai.json"); }
     catch (e) { return { ok: false, reasons: [e.notFound ? "Thiếu file de_bai.json." : e.message] }; }
+    const overrides = await loadOverrides(course);
 
     if (!de || typeof de !== "object" || !Array.isArray(de.questions)) return { ok: false, reasons: ["de_bai.json thiếu mảng questions."] };
     if (String(de.lesson_id || "").trim() !== entry.lesson_id) {
@@ -161,7 +179,9 @@
       if (!type) { reasons.push("Câu " + id + " có type không hỗ trợ: " + q.type); return; }
       const prompt = typeof q.prompt === "string" ? q.prompt : (typeof q.question === "string" ? q.question : "");
       if (!prompt.trim()) { reasons.push("Câu " + id + " thiếu prompt."); return; }
-      const item = { id, type, number: q.number, prompt: prompt.trim(), points: q.points != null ? q.points : 1 };
+      const ov = Object.prototype.hasOwnProperty.call(overrides, id) ? overrides[id] : null;
+      const shown = ov && typeof ov.moi === "string" && ov.moi.trim() && String(ov.goc || "").trim() === prompt.trim() ? ov.moi : prompt;
+      const item = { id, type, number: q.number, prompt: shown.trim(), points: q.points != null ? q.points : 1 };
       if (type === "multiple_choice") {
         const opts = normOptions(q.options);
         if (!opts || opts.length < 2) { reasons.push("Câu trắc nghiệm " + id + " thiếu hoặc sai options."); return; }

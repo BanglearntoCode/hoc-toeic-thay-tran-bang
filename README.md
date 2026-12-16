@@ -91,5 +91,9 @@ Chưa có URL thì website vẫn chạy và học sinh làm bài được, nhưn
 - **Loại khóa** (`TYPE` trong `COURSES`): thiếu `TYPE` = `"lessons"` (theo buổi: grammar, tenses); `"parts"` = theo Part (toeic). `course.js`, `course-list.js`, `lesson.js` chỉ phục vụ khóa `"lessons"`: mở `bai-tap.html?course=toeic` hay `grammar.html?course=toeic` chỉ hiện lời nhắn và nút sang `toeic.html`, không tìm `danh_sach_buoi.json` của TOEIC. Trang chủ đọc trạng thái khóa TOEIC từ `danh_sach_part.json`.
 - **Thêm khóa theo buổi mới**: xem [docs/HUONG-DAN-GIAO-VIEN.md – mục 8](docs/HUONG-DAN-GIAO-VIEN.md#8-bổ-sung-khóa-học-thứ-ba-trong-tương-lai).
 
+## Sửa gợi ý trong ngoặc mà không đụng đề gốc
+
+`data/goi_y_ghi_de/<MÃ KHÓA>.json` ghi đè đề bài (prompt) theo ID câu khi hiển thị, dùng cho các gợi ý lộ đáp án như "(Dùng where.)". Mỗi dòng có `goc` (đề cũ) và `moi` (đề hiển thị). Web chỉ dùng `moi` khi đề trong `de_bai.json` còn đúng bằng `goc`, nên đề gốc có đổi thì dòng đó tự bỏ qua. Xóa một dòng để trả lại đề gốc; bỏ `HINT_OVERRIDES` trong `config.js` để tắt hẳn. Thư mục này nằm ngoài `data/KHOA_...` nên `tools/dong_bo_hoc_lieu.py` không xóa nó. Trang xem lại sau khi nộp vẫn hiện đề lấy từ sheet DAP_AN (đề gốc).
+
 ## Khi sửa file JS/CSS: đổi số phiên bản
 Các trang HTML gắn số phiên bản vào file JS/CSS (ví dụ `assets/js/lesson.js?v=20261215a`) để trình duyệt của học sinh tải bản mới ngay, không dùng bản cũ trong bộ nhớ đệm (GitHub Pages cho phép giữ bản cũ tới 10 phút). Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`, hãy đổi số `?v=...` trong **tất cả** các file `index.html`, `grammar.html`, `tenses.html`, `bai-tap.html`, `topic.html`, `toeic.html`, `toeic-part.html` thành cùng một giá trị mới (ví dụ ngày sửa). Trang chủ còn có `assets/css/home.css` và `assets/js/home.js`; mọi trang dùng chung `assets/js/header.js` (menu điện thoại).
