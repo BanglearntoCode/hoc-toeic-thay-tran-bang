@@ -1,0 +1,776 @@
+{
+  "testId": "P7_T10",
+  "part": 7,
+  "test": 10,
+  "version": "7fe94baf56234c41",
+  "passages": [
+    {
+      "id": "P7_T10_G01",
+      "position": 1,
+      "kind": "single",
+      "media": [
+        "media/10_01.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q153",
+        "P7_T10_Q154",
+        "P7_T10_Q155"
+      ]
+    },
+    {
+      "id": "P7_T10_G02",
+      "position": 2,
+      "kind": "single",
+      "media": [
+        "media/10_02.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q156",
+        "P7_T10_Q157"
+      ]
+    },
+    {
+      "id": "P7_T10_G03",
+      "position": 3,
+      "kind": "single",
+      "media": [
+        "media/10_03.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q158",
+        "P7_T10_Q159",
+        "P7_T10_Q160"
+      ]
+    },
+    {
+      "id": "P7_T10_G04",
+      "position": 4,
+      "kind": "single",
+      "media": [
+        "media/10_04.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q161",
+        "P7_T10_Q162",
+        "P7_T10_Q163"
+      ]
+    },
+    {
+      "id": "P7_T10_G05",
+      "position": 5,
+      "kind": "single",
+      "media": [
+        "media/10_05.jpg",
+        "media/10_06.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q164",
+        "P7_T10_Q165",
+        "P7_T10_Q166",
+        "P7_T10_Q167"
+      ]
+    },
+    {
+      "id": "P7_T10_G06",
+      "position": 6,
+      "kind": "single",
+      "media": [
+        "media/10_07.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q168",
+        "P7_T10_Q169"
+      ]
+    },
+    {
+      "id": "P7_T10_G07",
+      "position": 7,
+      "kind": "single",
+      "media": [
+        "media/10_08.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q170",
+        "P7_T10_Q171",
+        "P7_T10_Q172"
+      ]
+    },
+    {
+      "id": "P7_T10_G08",
+      "position": 8,
+      "kind": "single",
+      "media": [
+        "media/10_10.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q173",
+        "P7_T10_Q174",
+        "P7_T10_Q175"
+      ]
+    },
+    {
+      "id": "P7_T10_G09",
+      "position": 9,
+      "kind": "single",
+      "media": [
+        "media/10_11.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q176",
+        "P7_T10_Q177",
+        "P7_T10_Q178"
+      ]
+    },
+    {
+      "id": "P7_T10_G10",
+      "position": 10,
+      "kind": "single",
+      "media": [
+        "media/10_12.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q179",
+        "P7_T10_Q180"
+      ]
+    },
+    {
+      "id": "P7_T10_G11",
+      "position": 11,
+      "kind": "double",
+      "media": [
+        "media/10_13.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q181",
+        "P7_T10_Q182",
+        "P7_T10_Q183",
+        "P7_T10_Q184",
+        "P7_T10_Q185"
+      ]
+    },
+    {
+      "id": "P7_T10_G12",
+      "position": 12,
+      "kind": "double",
+      "media": [
+        "media/10_15.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q186",
+        "P7_T10_Q187",
+        "P7_T10_Q188",
+        "P7_T10_Q189",
+        "P7_T10_Q190"
+      ]
+    },
+    {
+      "id": "P7_T10_G13",
+      "position": 13,
+      "kind": "double",
+      "media": [
+        "media/10_17.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q191",
+        "P7_T10_Q192",
+        "P7_T10_Q193",
+        "P7_T10_Q194",
+        "P7_T10_Q195"
+      ]
+    },
+    {
+      "id": "P7_T10_G14",
+      "position": 14,
+      "kind": "double",
+      "media": [
+        "media/10_19.jpg",
+        "media/10_20.jpg"
+      ],
+      "questionIds": [
+        "P7_T10_Q196",
+        "P7_T10_Q197",
+        "P7_T10_Q198",
+        "P7_T10_Q199",
+        "P7_T10_Q200"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P7_T10_Q153",
+      "passageId": "P7_T10_G01",
+      "number": 153,
+      "question": "Who would NOT be interested in this club?",
+      "options": {
+        "A": "Professional photographer",
+        "B": "Amateur photographer",
+        "C": "Web programmers",
+        "D": "Camera dealers"
+      }
+    },
+    {
+      "id": "P7_T10_Q154",
+      "passageId": "P7_T10_G01",
+      "number": 154,
+      "question": "What is required to join this club?",
+      "options": {
+        "A": "A computer access",
+        "B": "A camera",
+        "C": "Paying the registration fee",
+        "D": "Photographic equipment"
+      }
+    },
+    {
+      "id": "P7_T10_Q155",
+      "passageId": "P7_T10_G01",
+      "number": 155,
+      "question": "What kind of organization is this?",
+      "options": {
+        "A": "A debate club",
+        "B": "A professional society",
+        "C": "A non-governmental organization (NGO)",
+        "D": "A hobby group"
+      }
+    },
+    {
+      "id": "P7_T10_Q156",
+      "passageId": "P7_T10_G02",
+      "number": 156,
+      "question": "Who would receive this e-mail?",
+      "options": {
+        "A": "Pitts Lander",
+        "B": "Hanna Kortney",
+        "C": "Cynthia Mearns",
+        "D": "All the employees"
+      }
+    },
+    {
+      "id": "P7_T10_Q157",
+      "passageId": "P7_T10_G02",
+      "number": 157,
+      "question": "What does Pitts Lander feel is the key to the company’s success?",
+      "options": {
+        "A": "Increasing sales volume",
+        "B": "Maximizing profit on each item sold",
+        "C": "Offering the highest quality product",
+        "D": "Uncovering root causes and taking appropriate corrective actions"
+      }
+    },
+    {
+      "id": "P7_T10_Q158",
+      "passageId": "P7_T10_G03",
+      "number": 158,
+      "question": "What is the main topic of this e-mail?",
+      "options": {
+        "A": "How to get free ice cream",
+        "B": "A chance to meet company executives",
+        "C": "An online clothes-shopping program",
+        "D": "Various charity events"
+      }
+    },
+    {
+      "id": "P7_T10_Q159",
+      "passageId": "P7_T10_G03",
+      "number": 159,
+      "question": "What is indicated about the Kickoff Rally?",
+      "options": {
+        "A": "It is held to promote the campaign.",
+        "B": "It will raise money for a good cause.",
+        "C": "You have to pay to take part.",
+        "D": "You must walk to the park."
+      }
+    },
+    {
+      "id": "P7_T10_Q160",
+      "passageId": "P7_T10_G03",
+      "number": 160,
+      "question": "How can you learn about donating your jeans?",
+      "options": {
+        "A": "By attending the rally",
+        "B": "By asking a March of Dimes representative",
+        "C": "By contacting a participating employee",
+        "D": "By visiting the website"
+      }
+    },
+    {
+      "id": "P7_T10_Q161",
+      "passageId": "P7_T10_G04",
+      "number": 161,
+      "question": "What is the purpose of this announcement?",
+      "options": {
+        "A": "To inform about the temporary closing",
+        "B": "To notify of the permanent shutdown",
+        "C": "To attract more tourists to the gallery",
+        "D": "To raise some money for the renovation"
+      }
+    },
+    {
+      "id": "P7_T10_Q162",
+      "passageId": "P7_T10_G04",
+      "number": 162,
+      "question": "What will the city council's fund NOT be used for?",
+      "options": {
+        "A": "Installing the new wiring",
+        "B": "Repairing the wall",
+        "C": "Buying new artwork",
+        "D": "Getting some furniture"
+      }
+    },
+    {
+      "id": "P7_T10_Q163",
+      "passageId": "P7_T10_G04",
+      "number": 163,
+      "question": "When.can the people see well-known artists?",
+      "options": {
+        "A": "January 1",
+        "B": "January 2",
+        "C": "January 15",
+        "D": "January 16"
+      }
+    },
+    {
+      "id": "P7_T10_Q164",
+      "passageId": "P7_T10_G05",
+      "number": 164,
+      "question": "What is NOT a part of this job?",
+      "options": {
+        "A": "Supervising other workers",
+        "B": "Dealing with hotel guests",
+        "C": "Budgeting for food service",
+        "D": "Marketing the hotel to customers"
+      }
+    },
+    {
+      "id": "P7_T10_Q165",
+      "passageId": "P7_T10_G05",
+      "number": 165,
+      "question": "How would you classify this position?",
+      "options": {
+        "A": "Wage laborer",
+        "B": "Management",
+        "C": "Contractor",
+        "D": "Hotelier"
+      }
+    },
+    {
+      "id": "P7_T10_Q166",
+      "passageId": "P7_T10_G05",
+      "number": 166,
+      "question": "What should you do If you want this job?",
+      "options": {
+        "A": "Use the website to send an e-mail",
+        "B": "Contact the manager of the hotel",
+        "C": "Mail your resume and cover letter",
+        "D": "Visit the hotel in person"
+      }
+    },
+    {
+      "id": "P7_T10_Q167",
+      "passageId": "P7_T10_G05",
+      "number": 167,
+      "question": "What education level is required?",
+      "options": {
+        "A": "College graduate",
+        "B": "High schoo! graduate",
+        "C": "None",
+        "D": "The ad doesn’t specify."
+      }
+    },
+    {
+      "id": "P7_T10_Q168",
+      "passageId": "P7_T10_G06",
+      "number": 168,
+      "question": "If jeans are on sale for $30, how much would it cost to get two pairs?",
+      "options": {
+        "A": "$60",
+        "B": "$45",
+        "C": "$35",
+        "D": "$30"
+      }
+    },
+    {
+      "id": "P7_T10_Q169",
+      "passageId": "P7_T10_G06",
+      "number": 169,
+      "question": "What benefit can you get if you purchase items over $75?",
+      "options": {
+        "A": "You can get free express delivery.",
+        "B": "You can purchase item without tax.",
+        "C": "You can get a $25 discount.",
+        "D": "You can get the free coupon many times."
+      }
+    },
+    {
+      "id": "P7_T10_Q170",
+      "passageId": "P7_T10_G07",
+      "number": 170,
+      "question": "What is the main message of this article?",
+      "options": {
+        "A": "Americans eat too much salt.",
+        "B": "It is very difficult to detect salt.",
+        "C": "There are many things you must do to avoid excess salt.",
+        "D": "We need better food labels to protect our health.”"
+      }
+    },
+    {
+      "id": "P7_T10_Q171",
+      "passageId": "P7_T10_G07",
+      "number": 171,
+      "question": "Which is NOT a way to reduce your salt intake?",
+      "options": {
+        "A": "Eat all your meals at home.",
+        "B": "Avoid eating processed food.",
+        "C": "Eat as much fresh food as possible.",
+        "D": "Check labels for all forms of salt."
+      }
+    },
+    {
+      "id": "P7_T10_Q172",
+      "passageId": "P7_T10_G07",
+      "number": 172,
+      "question": "Who would be most interested in this?",
+      "options": {
+        "A": "Someone who wants to lose weight quickly",
+        "B": "Someone who likes spicy and salty food",
+        "C": "Someone with very low blood pressure",
+        "D": "Someone with heart trouble in their family"
+      }
+    },
+    {
+      "id": "P7_T10_Q173",
+      "passageId": "P7_T10_G08",
+      "number": 173,
+      "question": "Who is this message for?",
+      "options": {
+        "A": "Residents of Kansas City",
+        "B": "Winner's Circle members",
+        "C": "People who work at FiveFire",
+        "D": "Kansas Speedway employees"
+      }
+    },
+    {
+      "id": "P7_T10_Q174",
+      "passageId": "P7_T10_G08",
+      "number": 174,
+      "question": "What is TRUE about the races?",
+      "options": {
+        "A": "They are each the same format.",
+        "B": "They are both in the afternoon,",
+        "C": "They both offer free admission.",
+        "D": "The winner of each race is chosen at random."
+      }
+    },
+    {
+      "id": "P7_T10_Q175",
+      "passageId": "P7_T10_G08",
+      "number": 175,
+      "question": "How many tickets might one person win if he or she is very lucky?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "250",
+        "D": "300"
+      }
+    },
+    {
+      "id": "P7_T10_Q176",
+      "passageId": "P7_T10_G09",
+      "number": 176,
+      "question": "Who would probably be interested in this townhouse?",
+      "options": {
+        "A": "A professional couple",
+        "B": "A dog-lover",
+        "C": "Someone planning to travel overseas",
+        "D": "A family with several children"
+      }
+    },
+    {
+      "id": "P7_T10_Q177",
+      "passageId": "P7_T10_G09",
+      "number": 177,
+      "question": "What can you assume about the neighborhood?",
+      "options": {
+        "A": "It is in the countryside.",
+        "B": "itis right downtown.",
+        "C": "itis in a suburb.",
+        "D": "It is in the mountains."
+      }
+    },
+    {
+      "id": "P7_T10_Q178",
+      "passageId": "P7_T10_G09",
+      "number": 178,
+      "question": "What is being offered?",
+      "options": {
+        "A": "An apartment for rent",
+        "B": "A townhouse for sale",
+        "C": "Construction of a new home",
+        "D": "Remodeling of your house"
+      }
+    },
+    {
+      "id": "P7_T10_Q179",
+      "passageId": "P7_T10_G10",
+      "number": 179,
+      "question": "How long will the work take altogether?",
+      "options": {
+        "A": "The whole weekend",
+        "B": "About 8 hours",
+        "C": "About 24 hours",
+        "D": "3 days"
+      }
+    },
+    {
+      "id": "P7_T10_Q180",
+      "passageId": "P7_T10_G10",
+      "number": 180,
+      "question": "What is TRUE about the plan?",
+      "options": {
+        "A": "There will be no power in the building.",
+        "B": "Your equipment will be turned off for you.",
+        "C": "The electrical system needs repair.",
+        "D": "The work will be done at night."
+      }
+    },
+    {
+      "id": "P7_T10_Q181",
+      "passageId": "P7_T10_G11",
+      "number": 181,
+      "question": "What is the purpose of this message?",
+      "options": {
+        "A": "To notify employees of the closure of the fitness center",
+        "B": "To inform employees of current changes at a fitness center",
+        "C": "To ask for suggestions about classes",
+        "D": "To complain about a trainer !"
+      }
+    },
+    {
+      "id": "P7_T10_Q182",
+      "passageId": "P7_T10_G11",
+      "number": 182,
+      "question": "What is TRUE based on this e-mail?",
+      "options": {
+        "A": "Tony Stumpe will be manager of the fitness center.",
+        "B": "Sylvie Hamm is a new employee of the company.",
+        "C": "AGP8X Corporation employees requested weekend hours for operation of the fitness center.",
+        "D": "AGAP8X Corporation employees attend free fitness classes."
+      }
+    },
+    {
+      "id": "P7_T10_Q183",
+      "passageId": "P7_T10_G11",
+      "number": 183,
+      "question": "What will happen from January 2?",
+      "options": {
+        "A": "Employees can attend free fitness classes.",
+        "B": "The new equipment will be delivered.",
+        "C": "The fitness center will be open extra hours.",
+        "D": "The fitness center will be closed for renovations."
+      }
+    },
+    {
+      "id": "P7_T10_Q184",
+      "passageId": "P7_T10_G11",
+      "number": 184,
+      "question": "Who is asked NOT to use the equipment?",
+      "options": {
+        "A": "People who need it for an hour",
+        "B": "Women",
+        "C": "People under 18 years old",
+        "D": "Seniors"
+      }
+    },
+    {
+      "id": "P7_T10_Q185",
+      "passageId": "P7_T10_G11",
+      "number": 185,
+      "question": "What must a newcomer do to use this facility?",
+      "options": {
+        "A": "See their doctor",
+        "B": "Take the orientation session first",
+        "C": "Register for fitness classes",
+        "D": "Pay for one-year membership"
+      }
+    },
+    {
+      "id": "P7_T10_Q186",
+      "passageId": "P7_T10_G12",
+      "number": 186,
+      "question": "What is NOT a benefit of aromatherapy?",
+      "options": {
+        "A": "Relaxation",
+        "B": "Insecurity",
+        "C": "Focus",
+        "D": "Energy"
+      }
+    },
+    {
+      "id": "P7_T10_Q187",
+      "passageId": "P7_T10_G12",
+      "number": 187,
+      "question": "Why is Aromatherapy is so popular today?",
+      "options": {
+        "A": "It requires hard exercise.",
+        "B": "You need a professional therapist to practice aromatherapy.",
+        "C": "Essential oils are ineffective for managing stress.",
+        "D": "It improves mental clarity and body function."
+      }
+    },
+    {
+      "id": "P7_T10_Q188",
+      "passageId": "P7_T10_G12",
+      "number": 188,
+      "question": "What is the subject of the article?",
+      "options": {
+        "A": "How to practice aromatherapy",
+        "B": "Safety Information",
+        "C": "The benefits of aromatherapy",
+        "D": "History of aromatherapy"
+      }
+    },
+    {
+      "id": "P7_T10_Q189",
+      "passageId": "P7_T10_G12",
+      "number": 189,
+      "question": "What is good for energy?",
+      "options": {
+        "A": "Chamomile oil",
+        "B": "Thyme oil",
+        "C": "Rose oil",
+        "D": "Sage oil"
+      }
+    },
+    {
+      "id": "P7_T10_Q190",
+      "passageId": "P7_T10_G12",
+      "number": 190,
+      "question": "Which of the following is true?",
+      "options": {
+        "A": "Aromatherapy has a long history.",
+        "B": "Aromatherapy requires hard exercise.",
+        "C": "Aromatherapy can be fatal.",
+        "D": "Aromatherapy does not improve your holistic health."
+      }
+    },
+    {
+      "id": "P7_T10_Q191",
+      "passageId": "P7_T10_G13",
+      "number": 191,
+      "question": "What is Ms. Lilly most concerned about?",
+      "options": {
+        "A": "Finding a place to move in",
+        "B": "Getting a job",
+        "C": "Studying in Washington",
+        "D": "Getting married"
+      }
+    },
+    {
+      "id": "P7_T10_Q192",
+      "passageId": "P7_T10_G13",
+      "number": 192,
+      "question": "Why is Ms. Lilly moving?",
+      "options": {
+        "A": "She is getting married.",
+        "B": "She is graduating.",
+        "C": "Her mother passed away.",
+        "D": "She is starting a new internship."
+      }
+    },
+    {
+      "id": "P7_T10_Q193",
+      "passageId": "P7_T10_G13",
+      "number": 193,
+      "question": "What position is Ms. Lilly interested in?",
+      "options": {
+        "A": "Intern",
+        "B": "Administrator",
+        "C": "Attorney",
+        "D": "Receptionist"
+      }
+    },
+    {
+      "id": "P7_T10_Q194",
+      "passageId": "P7_T10_G13",
+      "number": 194,
+      "question": "Which of the following is NOT the duties of a receptionist?",
+      "options": {
+        "A": "Sending fax transmissions",
+        "B": "Answering multi-line phones",
+        "C": "Supervising investigations",
+        "D": "Greeting clients"
+      }
+    },
+    {
+      "id": "P7_T10_Q195",
+      "passageId": "P7_T10_G13",
+      "number": 195,
+      "question": "What is not a method of contacting JH Law Firm?",
+      "options": {
+        "A": "E-mail",
+        "B": "Telephone",
+        "C": "Fax",
+        "D": "In person"
+      }
+    },
+    {
+      "id": "P7_T10_Q196",
+      "passageId": "P7_T10_G14",
+      "number": 196,
+      "question": "What is the purpose of the e-mail from Save n Joy’?",
+      "options": {
+        "A": "To ask for shopper's comments",
+        "B": "To promote a special offer",
+        "C": "To advertise a new product",
+        "D": "To invite to its re-opening event"
+      }
+    },
+    {
+      "id": "P7_T10_Q197",
+      "passageId": "P7_T10_G14",
+      "number": 197,
+      "question": "Which section is NOT mentioned in Ms. Cohen's comments?",
+      "options": {
+        "A": "Electronics",
+        "B": "Food Court",
+        "C": "Clothing",
+        "D": "Photo Lab"
+      }
+    },
+    {
+      "id": "P7_T10_Q198",
+      "passageId": "P7_T10_G14",
+      "number": 198,
+      "question": "What is newly added to the food court?",
+      "options": {
+        "A": "A pizza station",
+        "B": "A hotdog station",
+        "C": "A photo lab",
+        "D": "A bakery"
+      }
+    },
+    {
+      "id": "P7_T10_Q199",
+      "passageId": "P7_T10_G14",
+      "number": 199,
+      "question": "What does Ms. Cohen like about ‘Save n Joy’?",
+      "options": {
+        "A": "Food Court",
+        "B": "Delivery",
+        "C": "Full Refund",
+        "D": "Books and DVDs"
+      }
+    },
+    {
+      "id": "P7_T10_Q200",
+      "passageId": "P7_T10_G14",
+      "number": 200,
+      "question": "What is most likely true about Ms. Cohen's Comments?",
+      "options": {
+        "A": "She does not like the photo lab.",
+        "B": "She does not enjoy shopping at Save n Joy.",
+        "C": "She plans to shop at Save n Joy again.",
+        "D": "She wants to get a refund for her membership fee."
+      }
+    }
+  ]
+}

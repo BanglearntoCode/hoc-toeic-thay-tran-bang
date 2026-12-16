@@ -1,0 +1,776 @@
+{
+  "testId": "P7_T05",
+  "part": 7,
+  "test": 5,
+  "version": "1662a8731d2f9fbf",
+  "passages": [
+    {
+      "id": "P7_T05_G01",
+      "position": 1,
+      "kind": "single",
+      "media": [
+        "media/05_01.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q153",
+        "P7_T05_Q154"
+      ]
+    },
+    {
+      "id": "P7_T05_G02",
+      "position": 2,
+      "kind": "single",
+      "media": [
+        "media/05_02.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q155",
+        "P7_T05_Q156"
+      ]
+    },
+    {
+      "id": "P7_T05_G03",
+      "position": 3,
+      "kind": "single",
+      "media": [
+        "media/05_03.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q157",
+        "P7_T05_Q158",
+        "P7_T05_Q159"
+      ]
+    },
+    {
+      "id": "P7_T05_G04",
+      "position": 4,
+      "kind": "single",
+      "media": [
+        "media/05_04.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q160",
+        "P7_T05_Q161",
+        "P7_T05_Q162"
+      ]
+    },
+    {
+      "id": "P7_T05_G05",
+      "position": 5,
+      "kind": "single",
+      "media": [
+        "media/05_05.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q163",
+        "P7_T05_Q164"
+      ]
+    },
+    {
+      "id": "P7_T05_G06",
+      "position": 6,
+      "kind": "single",
+      "media": [
+        "media/05_06.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q165",
+        "P7_T05_Q166"
+      ]
+    },
+    {
+      "id": "P7_T05_G07",
+      "position": 7,
+      "kind": "single",
+      "media": [
+        "media/05_07.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q167",
+        "P7_T05_Q168",
+        "P7_T05_Q169",
+        "P7_T05_Q170"
+      ]
+    },
+    {
+      "id": "P7_T05_G08",
+      "position": 8,
+      "kind": "single",
+      "media": [
+        "media/05_09.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q171",
+        "P7_T05_Q172",
+        "P7_T05_Q173"
+      ]
+    },
+    {
+      "id": "P7_T05_G09",
+      "position": 9,
+      "kind": "single",
+      "media": [
+        "media/05_10.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q174",
+        "P7_T05_Q175",
+        "P7_T05_Q176",
+        "P7_T05_Q177"
+      ]
+    },
+    {
+      "id": "P7_T05_G10",
+      "position": 10,
+      "kind": "single",
+      "media": [
+        "media/05_12.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q178",
+        "P7_T05_Q179",
+        "P7_T05_Q180"
+      ]
+    },
+    {
+      "id": "P7_T05_G11",
+      "position": 11,
+      "kind": "double",
+      "media": [
+        "media/05_13.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q181",
+        "P7_T05_Q182",
+        "P7_T05_Q183",
+        "P7_T05_Q184",
+        "P7_T05_Q185"
+      ]
+    },
+    {
+      "id": "P7_T05_G12",
+      "position": 12,
+      "kind": "double",
+      "media": [
+        "media/05_15.jpg",
+        "media/05_16.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q186",
+        "P7_T05_Q187",
+        "P7_T05_Q188",
+        "P7_T05_Q189",
+        "P7_T05_Q190"
+      ]
+    },
+    {
+      "id": "P7_T05_G13",
+      "position": 13,
+      "kind": "double",
+      "media": [
+        "media/05_17.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q191",
+        "P7_T05_Q192",
+        "P7_T05_Q193",
+        "P7_T05_Q194",
+        "P7_T05_Q195"
+      ]
+    },
+    {
+      "id": "P7_T05_G14",
+      "position": 14,
+      "kind": "double",
+      "media": [
+        "media/05_19.jpg",
+        "media/05_20.jpg"
+      ],
+      "questionIds": [
+        "P7_T05_Q196",
+        "P7_T05_Q197",
+        "P7_T05_Q198",
+        "P7_T05_Q199",
+        "P7_T05_Q200"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P7_T05_Q153",
+      "passageId": "P7_T05_G01",
+      "number": 153,
+      "question": "Where will the largest portion of the funding for the expansion come from?",
+      "options": {
+        "A": "Mirabel International Airport Authority",
+        "B": "Fort Reginald Ministry of Transportation",
+        "C": "Passengers",
+        "D": "Foreign investors"
+      }
+    },
+    {
+      "id": "P7_T05_Q154",
+      "passageId": "P7_T05_G01",
+      "number": 154,
+      "question": "What is NOT part of the proposed plan for the airport?",
+      "options": {
+        "A": "The demolition of the existing terminal",
+        "B": "An investment of more than 142 million Euros",
+        "C": "Building more gates to handle more passengers",
+        "D": "A new addition designed by a famous architect"
+      }
+    },
+    {
+      "id": "P7_T05_Q155",
+      "passageId": "P7_T05_G02",
+      "number": 155,
+      "question": "Where would this notice most likely be posted?",
+      "options": {
+        "A": "In a doctor's office",
+        "B": "Next to a photocopier",
+        "C": "On a public-interest bulletin board",
+        "D": "At a front-entrance security desk"
+      }
+    },
+    {
+      "id": "P7_T05_Q156",
+      "passageId": "P7_T05_G02",
+      "number": 156,
+      "question": "What are employees asked to do if they need to bring work home with them?",
+      "options": {
+        "A": "Use their own mass storage devices",
+        "B": "Get permission to use a key drive",
+        "C": "Make a request with their supervisor",
+        "D": "Check their personal hard drive with security"
+      }
+    },
+    {
+      "id": "P7_T05_Q157",
+      "passageId": "P7_T05_G03",
+      "number": 157,
+      "question": "Why is Ms. Kruger going to Toronto?",
+      "options": {
+        "A": "To inspect the facility",
+        "B": "To install a new computerized system",
+        "C": "To give a presentation at a meeting",
+        "D": "To attend a conference"
+      }
+    },
+    {
+      "id": "P7_T05_Q158",
+      "passageId": "P7_T05_G03",
+      "number": 158,
+      "question": "Why might Ms. Kruger need to contact Mr. Mitchell before she arrives?",
+      "options": {
+        "A": "To request a hotel reservation",
+        "B": "To ask to use a computer",
+        "C": "To let him know what flight she will be on",
+        "D": "To find out if she can use a digital projector"
+      }
+    },
+    {
+      "id": "P7_T05_Q159",
+      "passageId": "P7_T05_G03",
+      "number": 159,
+      "question": "Where does Mr. Mitchell say Ms. Kruger should have her lunch?",
+      "options": {
+        "A": "At the InterContinental Hotel",
+        "B": "At a restaurant in the area",
+        "C": "At the Kratschen Pharmaceutical offices",
+        "D": "At his favorite restaurant"
+      }
+    },
+    {
+      "id": "P7_T05_Q160",
+      "passageId": "P7_T05_G04",
+      "number": 160,
+      "question": "What is the purpose of this memo?",
+      "options": {
+        "A": "To advertise the start of a new fitness course",
+        "B": "To introduce the new fitness center",
+        "C": "To announce the hiring of a new staff member",
+        "D": "To remind staff about their health check- ups"
+      }
+    },
+    {
+      "id": "P7_T05_Q161",
+      "passageId": "P7_T05_G04",
+      "number": 161,
+      "question": "What are employees asked to do before registering for the class?",
+      "options": {
+        "A": "Buy a special mat so they can practice at home",
+        "B": "Pay $25 for the eight-week course",
+        "C": "Get a special form filled out by their doctor",
+        "D": "Attend an information session at the fitness center"
+      }
+    },
+    {
+      "id": "P7_T05_Q162",
+      "passageId": "P7_T05_G04",
+      "number": 162,
+      "question": "What is mentioned about equipment employees are required to bring?",
+      "options": {
+        "A": "They need to buy a mat.",
+        "B": "They must wear loose yoga pants.",
+        "C": "They are not allowed to use footwear.",
+        "D": "They don’t need any special equipment."
+      }
+    },
+    {
+      "id": "P7_T05_Q163",
+      "passageId": "P7_T05_G05",
+      "number": 163,
+      "question": "Who issued this notice?",
+      "options": {
+        "A": "The Manordale Residents’ Association",
+        "B": "The employees of Rogers Cable",
+        "C": "A by-law enforcement officer",
+        "D": "A manager at the company"
+      }
+    },
+    {
+      "id": "P7_T05_Q164",
+      "passageId": "P7_T05_G05",
+      "number": 164,
+      "question": "What are employees asked to do?",
+      "options": {
+        "A": "Ask their manager for a permit to park on the side streets",
+        "B": "Ask the residents for permission to park near Manordale Avenue",
+        "C": "Pay to park in the underground parking lot",
+        "D": "Buy a parking permit for one of the city parking lots"
+      }
+    },
+    {
+      "id": "P7_T05_Q165",
+      "passageId": "P7_T05_G06",
+      "number": 165,
+      "question": "Where would this notice likely be found?",
+      "options": {
+        "A": "In the laundry room",
+        "B": "At the reception desk",
+        "C": "In the guest’s bathroom",
+        "D": "In the hotel’s public restrooms"
+      }
+    },
+    {
+      "id": "P7_T05_Q166",
+      "passageId": "P7_T05_G06",
+      "number": 166,
+      "question": "What are guests asked to do if they require clean towels?",
+      "options": {
+        "A": "Leave them in the bath",
+        "B": "Make a request at the front desk",
+        "C": "Ask the housekeeper",
+        "D": "Put them on the floor"
+      }
+    },
+    {
+      "id": "P7_T05_Q167",
+      "passageId": "P7_T05_G07",
+      "number": 167,
+      "question": "What is the current position of the sender?",
+      "options": {
+        "A": "She is a member of the State Corporation Commission.",
+        "B": "She is the mayor of Windover.",
+        "C": "She is an employee of Vermont Hydro.",
+        "D": "She is the president of the Small Business Association."
+      }
+    },
+    {
+      "id": "P7_T05_Q168",
+      "passageId": "P7_T05_G07",
+      "number": 168,
+      "question": "What is the main purpose of this letter?",
+      "options": {
+        "A": "To inform residents of the increase in their electricity service rates",
+        "B": "To ask for help from the members of the association",
+        "C": "To complain to Vermont Hydro about their new rates",
+        "D": "To tell business owners where they can get more information"
+      }
+    },
+    {
+      "id": "P7_T05_Q169",
+      "passageId": "P7_T05_G07",
+      "number": 169,
+      "question": "What information is NOT included in the letter?",
+      "options": {
+        "A": "The phone number of the State Corporation Commission",
+        "B": "The hours during which the Commission receives calls",
+        "C": "The average increase in user’s monthly bills",
+        "D": "The amount of the Vermont Hydro rate increase"
+      }
+    },
+    {
+      "id": "P7_T05_Q170",
+      "passageId": "P7_T05_G07",
+      "number": 170,
+      "question": "Who should be contacted about the matter?",
+      "options": {
+        "A": "Vermont Hydro",
+        "B": "The State Corporation Commission",
+        "C": "Sylvie Depardieu",
+        "D": "The Windover Small Business Association"
+      }
+    },
+    {
+      "id": "P7_T05_Q171",
+      "passageId": "P7_T05_G08",
+      "number": 171,
+      "question": "Who would be interested in this advertisement?",
+      "options": {
+        "A": "Someone who is interested in buying new furniture",
+        "B": "Someone who wants to learn how to reupholster",
+        "C": "Someone who will recover or fix a sofa or armchair",
+        "D": "Someone who needs a new frame built"
+      }
+    },
+    {
+      "id": "P7_T05_Q172",
+      "passageId": "P7_T05_G08",
+      "number": 172,
+      "question": "What is NOT mentioned as an advantage of hiring Burnett & Sons?",
+      "options": {
+        "A": "You can have them give you a price at your house.",
+        "B": "You can have your sofa’s frame rebuilt.",
+        "C": "You can make use of modern materials and traditional skills.",
+        "D": "You can have your piece picked up and dropped off."
+      }
+    },
+    {
+      "id": "P7_T05_Q173",
+      "passageId": "P7_T05_G08",
+      "number": 173,
+      "question": "What is available on the company’s website?",
+      "options": {
+        "A": "Pictures of work they have done for their customers",
+        "B": "Directions to their other workshop location",
+        "C": "Pieces of the fabrics they have available",
+        "D": "A discount coupon"
+      }
+    },
+    {
+      "id": "P7_T05_Q174",
+      "passageId": "P7_T05_G09",
+      "number": 174,
+      "question": "Who sent this e-mail?",
+      "options": {
+        "A": "Mr. Fukazawa",
+        "B": "Reginald Mercer",
+        "C": "Mr. Fukazawa’s lawyer",
+        "D": "Mr. Mercer’s lawyer"
+      }
+    },
+    {
+      "id": "P7_T05_Q175",
+      "passageId": "P7_T05_G09",
+      "number": 175,
+      "question": "What did Mr. Mercer previously send to the writer of this letter?",
+      "options": {
+        "A": "A draft of a legal document",
+        "B": "A letter asking for some changes",
+        "C": "A request for distribution rights",
+        "D": "The final version of a contract"
+      }
+    },
+    {
+      "id": "P7_T05_Q176",
+      "passageId": "P7_T05_G09",
+      "number": 176,
+      "question": "What is NOT mentioned as a proposed change to the contract?",
+      "options": {
+        "A": "Extending the duration of the agreement",
+        "B": "The unit cost of the product",
+        "C": "Control of the marketing of the product",
+        "D": "The cost of shipping the product"
+      }
+    },
+    {
+      "id": "P7_T05_Q177",
+      "passageId": "P7_T05_G09",
+      "number": 177,
+      "question": "What is the recipient asked to do?",
+      "options": {
+        "A": "Make the changes to the contract",
+        "B": "Talk to his client about the requirements",
+        "C": "Ask his client not to continue the negotiations",
+        "D": "Sign the contract once the changes are made"
+      }
+    },
+    {
+      "id": "P7_T05_Q178",
+      "passageId": "P7_T05_G10",
+      "number": 178,
+      "question": "What is this information related to?",
+      "options": {
+        "A": "A traveler's itinerary",
+        "B": "A train schedule",
+        "C": "A flight plan",
+        "D": "A pilot’s directions"
+      }
+    },
+    {
+      "id": "P7_T05_Q179",
+      "passageId": "P7_T05_G10",
+      "number": 179,
+      "question": "What is this passenger's final destination on Thursday?",
+      "options": {
+        "A": "San Diego",
+        "B": "Phoenix",
+        "C": "Salt Lake City",
+        "D": "Brown Field"
+      }
+    },
+    {
+      "id": "P7_T05_Q180",
+      "passageId": "P7_T05_G10",
+      "number": 180,
+      "question": "How much time will be spent flying on the return trip?",
+      "options": {
+        "A": "1 hour and 15 minutes",
+        "B": "55 minutes",
+        "C": "1 hour and 10 minutes",
+        "D": "2 hours and 10 minutes"
+      }
+    },
+    {
+      "id": "P7_T05_Q181",
+      "passageId": "P7_T05_G11",
+      "number": 181,
+      "question": "What is this memo about?",
+      "options": {
+        "A": "A special company holiday",
+        "B": "An annual campaign for charity",
+        "C": "Some charitable organizations",
+        "D": "An increase in pay"
+      }
+    },
+    {
+      "id": "P7_T05_Q182",
+      "passageId": "P7_T05_G11",
+      "number": 182,
+      "question": "What does Mr. Fortright hope to do this year?",
+      "options": {
+        "A": "Get more staff to donate to charities this year",
+        "B": "Make donations to both the United Way and WorldSight",
+        "C": "Raise more for WorldSight than they donated to the United Way",
+        "D": "Contribute more money to the United Way than to WorldSight"
+      }
+    },
+    {
+      "id": "P7_T05_Q183",
+      "passageId": "P7_T05_G11",
+      "number": 183,
+      "question": "What are the staff asked to do?",
+      "options": {
+        "A": "Contact Alison McGee as soon as possible",
+        "B": "Contribute some money to Ms. McGee",
+        "C": "Fill out a form to have part of their pay withheld",
+        "D": "Give a donation to the United Way"
+      }
+    },
+    {
+      "id": "P7_T05_Q184",
+      "passageId": "P7_T05_G11",
+      "number": 184,
+      "question": "Who wrote the e-mail?",
+      "options": {
+        "A": "An employee of the United Way",
+        "B": "An employee of WorldSight",
+        "C": "A person who works with Alison McGee",
+        "D": "Someone who handed in the form"
+      }
+    },
+    {
+      "id": "P7_T05_Q185",
+      "passageId": "P7_T05_G11",
+      "number": 185,
+      "question": "What mistake did Mr. Allen make?",
+      "options": {
+        "A": "He left his form at the office.",
+        "B": "He did not fill out his form properly.",
+        "C": "He couriered his form to Ms. McGee.",
+        "D": "He forgot to drop off his form."
+      }
+    },
+    {
+      "id": "P7_T05_Q186",
+      "passageId": "P7_T05_G12",
+      "number": 186,
+      "question": "What type of job is being advertised?",
+      "options": {
+        "A": "A part-time, permanent position",
+        "B": "A full-time, permanent position",
+        "C": "A part-time, contract-based position",
+        "D": "A full-time, contract-based position"
+      }
+    },
+    {
+      "id": "P7_T05_Q187",
+      "passageId": "P7_T05_G12",
+      "number": 187,
+      "question": "What are applicants asked to do?",
+      "options": {
+        "A": "Post their resume on the jobseekers site",
+        "B": "Visit the SuperCAD International website",
+        "C": "Phone jobseekers.com for more details",
+        "D": "Send their resume directly to Chris Galliano"
+      }
+    },
+    {
+      "id": "P7_T05_Q188",
+      "passageId": "P7_T05_G12",
+      "number": 188,
+      "question": "How much experience is required to apply for this job?",
+      "options": {
+        "A": "None",
+        "B": "Six months",
+        "C": "One year",
+        "D": "Four years"
+      }
+    },
+    {
+      "id": "P7_T05_Q189",
+      "passageId": "P7_T05_G12",
+      "number": 189,
+      "question": "What is Mr. Dafoe’s purpose in writing this e-mail?",
+      "options": {
+        "A": "To find out more information about the position",
+        "B": "To ask about the company’s history",
+        "C": "To request a meeting with HR",
+        "D": "To see if they would like to see his resume"
+      }
+    },
+    {
+      "id": "P7_T05_Q190",
+      "passageId": "P7_T05_G12",
+      "number": 190,
+      "question": "What qualifications for this job does Paul Dafoe NOT have?",
+      "options": {
+        "A": "Civil Engineering background",
+        "B": "Experience with structural steel",
+        "C": "A bachelor’s degree",
+        "D": "Some work experience"
+      }
+    },
+    {
+      "id": "P7_T05_Q191",
+      "passageId": "P7_T05_G13",
+      "number": 191,
+      "question": "Who sent the e-mail?",
+      "options": {
+        "A": "A customer",
+        "B": "A salesperson",
+        "C": "An employee",
+        "D": "A manufacturer"
+      }
+    },
+    {
+      "id": "P7_T05_Q192",
+      "passageId": "P7_T05_G13",
+      "number": 192,
+      "question": "What is included with the e-mail?",
+      "options": {
+        "A": "The original sales receipt",
+        "B": "A copy of the store’s policy",
+        "C": "The manufacturer's instructions",
+        "D": "The opened box"
+      }
+    },
+    {
+      "id": "P7_T05_Q193",
+      "passageId": "P7_T05_G13",
+      "number": 193,
+      "question": "Why did Ms. Blithe want to return the product?",
+      "options": {
+        "A": "It was defective.",
+        "B": "The box was already opened.",
+        "C": "It did not work on her computer.",
+        "D": "She did not like the software."
+      }
+    },
+    {
+      "id": "P7_T05_Q194",
+      "passageId": "P7_T05_G13",
+      "number": 194,
+      "question": "Why is the store unable to give a refund or exchange coupon to Ms. Blithe?",
+      "options": {
+        "A": "She did not have her receipt and the box was not opened.",
+        "B": "She did not have her receipt and the box was opened.",
+        "C": "She had her receipt and the box was opened.",
+        "D": "She had her receipt and the box was unopened."
+      }
+    },
+    {
+      "id": "P7_T05_Q195",
+      "passageId": "P7_T05_G13",
+      "number": 195,
+      "question": "What would have happened if Ms. Blithe had had her receipt but the box had been opened?",
+      "options": {
+        "A": "She would not have got a refund or an exchange.",
+        "B": "She would have got a full refund or an exchange coupon.",
+        "C": "She would have got a replacement product.",
+        "D": "She would have got her product repaired."
+      }
+    },
+    {
+      "id": "P7_T05_Q196",
+      "passageId": "P7_T05_G14",
+      "number": 196,
+      "question": "Who wrote the notice?",
+      "options": {
+        "A": "Micheal Smith",
+        "B": "Aaron Rothschild",
+        "C": "Bill Sanderson",
+        "D": "Jim Watson"
+      }
+    },
+    {
+      "id": "P7_T05_Q197",
+      "passageId": "P7_T05_G14",
+      "number": 197,
+      "question": "According to the notice, what will happen on Friday morning?",
+      "options": {
+        "A": "They need to arrive early to finish a project.",
+        "B": "There will be a conference in the boardroom.",
+        "C": "They will all have a video meeting with head office.",
+        "D": "There will be a visit from Mr. Sanderson."
+      }
+    },
+    {
+      "id": "P7_T05_Q198",
+      "passageId": "P7_T05_G14",
+      "number": 198,
+      "question": "What are the readers of the notice asked to do?",
+      "options": {
+        "A": "Improve their workflow",
+        "B": "Get the project back on schedule",
+        "C": "Stay at work late on Friday night",
+        "D": "Send an e-mail to Bill Sanderson"
+      }
+    },
+    {
+      "id": "P7_T05_Q199",
+      "passageId": "P7_T05_G14",
+      "number": 199,
+      "question": "What is the main purpose of the e-mail?",
+      "options": {
+        "A": "To introduce the members of the team",
+        "B": "To explain the situation and suggest areas for improvement",
+        "C": "To apologize for being behind schedule",
+        "D": "To ask Mr. Sanderson for advice on the project"
+      }
+    },
+    {
+      "id": "P7_T05_Q200",
+      "passageId": "P7_T05_G14",
+      "number": 200,
+      "question": "What is the main cause of the delay in the project, according to Mr. Rothschild?",
+      "options": {
+        "A": "The blasting company that they hired made a mistake.",
+        "B": "The excavation blasting took longer than they had expected.",
+        "C": "The company that they usually hire was not available.",
+        "D": "They were not told they needed to hire a specialized blasting company."
+      }
+    }
+  ]
+}

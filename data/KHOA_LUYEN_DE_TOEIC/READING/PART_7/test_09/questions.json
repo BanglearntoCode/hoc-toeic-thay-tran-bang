@@ -1,0 +1,776 @@
+{
+  "testId": "P7_T09",
+  "part": 7,
+  "test": 9,
+  "version": "09552e952920755c",
+  "passages": [
+    {
+      "id": "P7_T09_G01",
+      "position": 1,
+      "kind": "single",
+      "media": [
+        "media/09_01.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q153",
+        "P7_T09_Q154"
+      ]
+    },
+    {
+      "id": "P7_T09_G02",
+      "position": 2,
+      "kind": "single",
+      "media": [
+        "media/09_02.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q155",
+        "P7_T09_Q156",
+        "P7_T09_Q157"
+      ]
+    },
+    {
+      "id": "P7_T09_G03",
+      "position": 3,
+      "kind": "single",
+      "media": [
+        "media/09_03.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q158",
+        "P7_T09_Q159",
+        "P7_T09_Q160"
+      ]
+    },
+    {
+      "id": "P7_T09_G04",
+      "position": 4,
+      "kind": "single",
+      "media": [
+        "media/09_05.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q161",
+        "P7_T09_Q162",
+        "P7_T09_Q163"
+      ]
+    },
+    {
+      "id": "P7_T09_G05",
+      "position": 5,
+      "kind": "single",
+      "media": [
+        "media/09_06.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q164",
+        "P7_T09_Q165"
+      ]
+    },
+    {
+      "id": "P7_T09_G06",
+      "position": 6,
+      "kind": "single",
+      "media": [
+        "media/09_07.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q166",
+        "P7_T09_Q167"
+      ]
+    },
+    {
+      "id": "P7_T09_G07",
+      "position": 7,
+      "kind": "single",
+      "media": [
+        "media/09_08.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q168",
+        "P7_T09_Q169",
+        "P7_T09_Q170"
+      ]
+    },
+    {
+      "id": "P7_T09_G08",
+      "position": 8,
+      "kind": "single",
+      "media": [
+        "media/09_09.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q171",
+        "P7_T09_Q172",
+        "P7_T09_Q173"
+      ]
+    },
+    {
+      "id": "P7_T09_G09",
+      "position": 9,
+      "kind": "single",
+      "media": [
+        "media/09_10.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q174",
+        "P7_T09_Q175",
+        "P7_T09_Q176"
+      ]
+    },
+    {
+      "id": "P7_T09_G10",
+      "position": 10,
+      "kind": "single",
+      "media": [
+        "media/09_11.jpg",
+        "media/09_12.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q177",
+        "P7_T09_Q178",
+        "P7_T09_Q179",
+        "P7_T09_Q180"
+      ]
+    },
+    {
+      "id": "P7_T09_G11",
+      "position": 11,
+      "kind": "double",
+      "media": [
+        "media/09_13.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q181",
+        "P7_T09_Q182",
+        "P7_T09_Q183",
+        "P7_T09_Q184",
+        "P7_T09_Q185"
+      ]
+    },
+    {
+      "id": "P7_T09_G12",
+      "position": 12,
+      "kind": "double",
+      "media": [
+        "media/09_15.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q186",
+        "P7_T09_Q187",
+        "P7_T09_Q188",
+        "P7_T09_Q189",
+        "P7_T09_Q190"
+      ]
+    },
+    {
+      "id": "P7_T09_G13",
+      "position": 13,
+      "kind": "double",
+      "media": [
+        "media/09_17.jpg",
+        "media/09_18.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q191",
+        "P7_T09_Q192",
+        "P7_T09_Q193",
+        "P7_T09_Q194",
+        "P7_T09_Q195"
+      ]
+    },
+    {
+      "id": "P7_T09_G14",
+      "position": 14,
+      "kind": "double",
+      "media": [
+        "media/09_19.jpg"
+      ],
+      "questionIds": [
+        "P7_T09_Q196",
+        "P7_T09_Q197",
+        "P7_T09_Q198",
+        "P7_T09_Q199",
+        "P7_T09_Q200"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P7_T09_Q153",
+      "passageId": "P7_T09_G01",
+      "number": 153,
+      "question": "What is the purpose of the e-mail?",
+      "options": {
+        "A": "To announce a job opening",
+        "B": "To talk about a new analyst position",
+        "C": "To talk about an employee leaving",
+        "D": "To plan a retirement party"
+      }
+    },
+    {
+      "id": "P7_T09_Q154",
+      "passageId": "P7_T09_G01",
+      "number": 154,
+      "question": "What company does Scott Williams work for?",
+      "options": {
+        "A": "PubSec Finance",
+        "B": "Reidy Team Organization",
+        "C": "Farm Credit",
+        "D": "Avera"
+      }
+    },
+    {
+      "id": "P7_T09_Q155",
+      "passageId": "P7_T09_G02",
+      "number": 155,
+      "question": "What will the attendees talk about at the meeting?",
+      "options": {
+        "A": "How to make decisions",
+        "B": "News stories",
+        "C": "Revealing challenges",
+        "D": "The Middle East"
+      }
+    },
+    {
+      "id": "P7_T09_Q156",
+      "passageId": "P7_T09_G02",
+      "number": 156,
+      "question": "What should attendees de who don't have the briefing book?",
+      "options": {
+        "A": "Register for membership",
+        "B": "Encourage discussion",
+        "C": "Join in the dialogue",
+        "D": "Phone for a copy"
+      }
+    },
+    {
+      "id": "P7_T09_Q157",
+      "passageId": "P7_T09_G02",
+      "number": 157,
+      "question": "Who can attend for free?",
+      "options": {
+        "A": "Members",
+        "B": "City employees",
+        "C": "People who register in advance",
+        "D": "Those who have a copy of the briefing book"
+      }
+    },
+    {
+      "id": "P7_T09_Q158",
+      "passageId": "P7_T09_G03",
+      "number": 158,
+      "question": "What Is the recipient asked to do?",
+      "options": {
+        "A": "Print the order page",
+        "B": "Check the status of the order",
+        "C": "Summarize the order",
+        "D": "Contact customer service"
+      }
+    },
+    {
+      "id": "P7_T09_Q159",
+      "passageId": "P7_T09_G03",
+      "number": 159,
+      "question": "Including this one, how many emails can Jessica Scarbo expect to receive from pinky.com?",
+      "options": {
+        "A": "One",
+        "B": "Two",
+        "C": "Three",
+        "D": "Four to seven"
+      }
+    },
+    {
+      "id": "P7_T09_Q160",
+      "passageId": "P7_T09_G03",
+      "number": 160,
+      "question": "When would this order probably have arrived?",
+      "options": {
+        "A": "January 13th",
+        "B": "The next day",
+        "C": "January 16th",
+        "D": "January 19th"
+      }
+    },
+    {
+      "id": "P7_T09_Q161",
+      "passageId": "P7_T09_G04",
+      "number": 161,
+      "question": "What does this listing describe?",
+      "options": {
+        "A": "A new car",
+        "B": "A used car",
+        "C": "A stereo system",
+        "D": "A special sale"
+      }
+    },
+    {
+      "id": "P7_T09_Q162",
+      "passageId": "P7_T09_G04",
+      "number": 162,
+      "question": "Where would you find this advertisement?",
+      "options": {
+        "A": "In a newspaper",
+        "B": "On the radio",
+        "C": "On the Internet",
+        "D": "On television"
+      }
+    },
+    {
+      "id": "P7_T09_Q163",
+      "passageId": "P7_T09_G04",
+      "number": 163,
+      "question": "What should you do to take advantage of this deal?",
+      "options": {
+        "A": "Print and bring in the listing",
+        "B": "Make an appointment with David Proctor",
+        "C": "Present accurate information",
+        "D": "Get data from the vehicle manufacturer"
+      }
+    },
+    {
+      "id": "P7_T09_Q164",
+      "passageId": "P7_T09_G05",
+      "number": 164,
+      "question": "What is the purpose of this notice?",
+      "options": {
+        "A": "To provide alternatives to throwing out cell phones",
+        "B": "To advertise a new wireless service",
+        "C": "To announce an education program about wireless phones",
+        "D": "To describe how to return old wireless phones for a cash refund"
+      }
+    },
+    {
+      "id": "P7_T09_Q165",
+      "passageId": "P7_T09_G05",
+      "number": 165,
+      "question": "What is TRUE about the program?",
+      "options": {
+        "A": "You can only participate if you are a previous Starlight customer.",
+        "B": "The program only applies to new Starlight customers.",
+        "C": "They will accept competitors’ products for donation.",
+        "D": "You can buy back your phone after & donating it."
+      }
+    },
+    {
+      "id": "P7_T09_Q166",
+      "passageId": "P7_T09_G06",
+      "number": 166,
+      "question": "How many people are still missing?",
+      "options": {
+        "A": "17",
+        "B": "50",
+        "C": "2,500",
+        "D": "20,000"
+      }
+    },
+    {
+      "id": "P7_T09_Q167",
+      "passageId": "P7_T09_G06",
+      "number": 167,
+      "question": "Which of the following is NOT a public response to tornado warnings?",
+      "options": {
+        "A": "The town imposed a curfew.",
+        "B": "Power lines were taken down.",
+        "C": "People left the town for safer areas.",
+        "D": "Warning sirens were sounded."
+      }
+    },
+    {
+      "id": "P7_T09_Q168",
+      "passageId": "P7_T09_G07",
+      "number": 168,
+      "question": "Who is this advertisement for?",
+      "options": {
+        "A": "Employees of the City of Austin",
+        "B": "Citizens of Austin",
+        "C": "Members of Council",
+        "D": "Librarians"
+      }
+    },
+    {
+      "id": "P7_T09_Q169",
+      "passageId": "P7_T09_G07",
+      "number": 169,
+      "question": "How much is the salary for this position?",
+      "options": {
+        "A": "There is no salary.",
+        "B": "The salary is negotiable.",
+        "C": "The salary is between 305 and 3485 dollars.",
+        "D": "The advertisement does not say,"
+      }
+    },
+    {
+      "id": "P7_T09_Q170",
+      "passageId": "P7_T09_G07",
+      "number": 170,
+      "question": "Who should you contact if you are not certain if you are qualified for the position?",
+      "options": {
+        "A": "The Public Library Board",
+        "B": "Barbara Caucey",
+        "C": "Mary Collier",
+        "D": "The City Clerk"
+      }
+    },
+    {
+      "id": "P7_T09_Q171",
+      "passageId": "P7_T09_G08",
+      "number": 171,
+      "question": "What is the purpose of this notice?",
+      "options": {
+        "A": "To provide information te volunteers",
+        "B": "To request assistance",
+        "C": "To announce a job opening",
+        "D": "To request donations"
+      }
+    },
+    {
+      "id": "P7_T09_Q172",
+      "passageId": "P7_T09_G08",
+      "number": 172,
+      "question": "What is meant by “let's take this year out with a BANG!?”",
+      "options": {
+        "A": "Angee wants the seasonal event to be very successful.",
+        "B": "The holiday is celebrated with firecrackers.",
+        "C": "Setting up the chairs will be very noisy.",
+        "D": "The building will be demolished at the end of the year."
+      }
+    },
+    {
+      "id": "P7_T09_Q173",
+      "passageId": "P7_T09_G08",
+      "number": 173,
+      "question": "Who is most likely the CRT Chair?",
+      "options": {
+        "A": "Angee Taylor",
+        "B": "The Executive Administrative Assistant",
+        "C": "Annie Zhou",
+        "D": "Max Bell"
+      }
+    },
+    {
+      "id": "P7_T09_Q174",
+      "passageId": "P7_T09_G09",
+      "number": 174,
+      "question": "What is this article about?",
+      "options": {
+        "A": "A new rental car service",
+        "B": "A new hotel booking website",
+        "C": "A new partnership between two travel services",
+        "D": "A new translation service"
+      }
+    },
+    {
+      "id": "P7_T09_Q175",
+      "passageId": "P7_T09_G09",
+      "number": 175,
+      "question": "What do EuropeanAuto and HOTELS.COM have in common?",
+      "options": {
+        "A": "They both operate worldwide.",
+        "B": "They both value good service.",
+        "C": "They are both based in Germany.",
+        "D": "They both do bookings by phone."
+      }
+    },
+    {
+      "id": "P7_T09_Q176",
+      "passageId": "P7_T09_G09",
+      "number": 176,
+      "question": "Who would be interested in this information?",
+      "options": {
+        "A": "Students backpacking through Europe",
+        "B": "Seniors looking for package tours",
+        "C": "People who like to plan their own vacations",
+        "D": "People who like to spend their vacation at a resort"
+      }
+    },
+    {
+      "id": "P7_T09_Q177",
+      "passageId": "P7_T09_G10",
+      "number": 177,
+      "question": "Who might be interested in this tour?",
+      "options": {
+        "A": "Japanese tourists",
+        "B": "People visiting Japan for the weekend",
+        "C": "Businesspeople attending a week-long conference",
+        "D": "Tourists who want a broad Japanese experience"
+      }
+    },
+    {
+      "id": "P7_T09_Q178",
+      "passageId": "P7_T09_G10",
+      "number": 178,
+      "question": "What is generally true of the itinerary?",
+      "options": {
+        "A": "Participants are responsible for making their own travel arrangements.",
+        "B": "Most morming activities are scheduled with free time later in the day-",
+        "C": "Most of the activities are in the countryside,",
+        "D": "Each day you can choose which city to visit."
+      }
+    },
+    {
+      "id": "P7_T09_Q179",
+      "passageId": "P7_T09_G10",
+      "number": 179,
+      "question": "Which of the following is NOT true?",
+      "options": {
+        "A": "The package cffers a chaice of different hotels in every city.",
+        "B": "You can choose the price level of your accommodations.",
+        "C": "Some of your living expenses are not included.",
+        "D": "You must pay more for excursions which are not listed."
+      }
+    },
+    {
+      "id": "P7_T09_Q180",
+      "passageId": "P7_T09_G10",
+      "number": 180,
+      "question": "Who would especially enjoy this tour?",
+      "options": {
+        "A": "Automobile fans",
+        "B": "People who enjoy flying",
+        "C": "Railroad enthusiasts",
+        "D": "Sailboat enthusiasts"
+      }
+    },
+    {
+      "id": "P7_T09_Q181",
+      "passageId": "P7_T09_G11",
+      "number": 181,
+      "question": "What can be said about Triton’s sales last year?",
+      "options": {
+        "A": "They were higher.",
+        "B": "They were lower,",
+        "C": "They were miscalculated.",
+        "D": "They were matched."
+      }
+    },
+    {
+      "id": "P7_T09_Q182",
+      "passageId": "P7_T09_G11",
+      "number": 182,
+      "question": "When did the promotional program begin?",
+      "options": {
+        "A": "In May",
+        "B": "In June",
+        "C": "In January",
+        "D": "In December"
+      }
+    },
+    {
+      "id": "P7_T09_Q183",
+      "passageId": "P7_T09_G11",
+      "number": 183,
+      "question": "What is NOT currently included in the promotional program?",
+      "options": {
+        "A": "Triton’s brand of butter",
+        "B": "Triton’s brand of soft drinks",
+        "C": "Triton’s brand of crackers",
+        "D": "Triton's brand of cookies"
+      }
+    },
+    {
+      "id": "P7_T09_Q184",
+      "passageId": "P7_T09_G11",
+      "number": 184,
+      "question": "What will Tara begin in September?",
+      "options": {
+        "A": "Intreducing new products.",
+        "B": "Awarding points to customers purchasing Triton products.",
+        "C": "Setling some of its licenses to other producers.",
+        "D": "Awarding points for other products with the “T\" logo."
+      }
+    },
+    {
+      "id": "P7_T09_Q185",
+      "passageId": "P7_T09_G11",
+      "number": 185,
+      "question": "According to Mr. Gray, in which prizes are most customers interested?",
+      "options": {
+        "A": "Bicycles",
+        "B": "DVD players",
+        "C": "Televisions",
+        "D": "Key chains"
+      }
+    },
+    {
+      "id": "P7_T09_Q186",
+      "passageId": "P7_T09_G12",
+      "number": 186,
+      "question": "What is being discussed in these emails?",
+      "options": {
+        "A": "Repairs to the building's west wing",
+        "B": "Granting access to the building",
+        "C": "Security training for new workers",
+        "D": "Updates to the security system"
+      }
+    },
+    {
+      "id": "P7_T09_Q187",
+      "passageId": "P7_T09_G12",
+      "number": 187,
+      "question": "What will employees have to do to maintain their access?",
+      "options": {
+        "A": "Update their records",
+        "B": "Attend the training session on Friday afternoon",
+        "C": "Get a new password",
+        "D": "Troubleshoot the issue"
+      }
+    },
+    {
+      "id": "P7_T09_Q188",
+      "passageId": "P7_T09_G12",
+      "number": 188,
+      "question": "Who is unable to accept the scheduling of the upgrade?",
+      "options": {
+        "A": "Gillian Jules",
+        "B": "Gigawire",
+        "C": "Kevin Farr",
+        "D": "Erich Gomez"
+      }
+    },
+    {
+      "id": "P7_T09_Q189",
+      "passageId": "P7_T09_G12",
+      "number": 189,
+      "question": "How did Mr. Gomez contact Ms. Jules?",
+      "options": {
+        "A": "By email",
+        "B": "At extension 323",
+        "C": "By attending a training session",
+        "D": "Through the intranet"
+      }
+    },
+    {
+      "id": "P7_T09_Q190",
+      "passageId": "P7_T09_G12",
+      "number": 190,
+      "question": "What will NOT have to be delayed?",
+      "options": {
+        "A": "The Sunday training session",
+        "B": "The change to the security system",
+        "C": "Raising the red flag",
+        "D": "The surprise party"
+      }
+    },
+    {
+      "id": "P7_T09_Q191",
+      "passageId": "P7_T09_G13",
+      "number": 191,
+      "question": "Why did Mr. Perna write the letter?",
+      "options": {
+        "A": "To request a replacement for his broken kettle.",
+        "B": "To request a copy of his warranty certificate.",
+        "C": "To ask for repayment of his expenses.",
+        "D": "To complain about an error on his bill."
+      }
+    },
+    {
+      "id": "P7_T09_Q192",
+      "passageId": "P7_T09_G13",
+      "number": 192,
+      "question": "In the letter, the word “warranty” in paragraph 1, line 3, is the closest meaning to",
+      "options": {
+        "A": "Service contract",
+        "B": "Condition",
+        "C": "Crucial",
+        "D": "Customized"
+      }
+    },
+    {
+      "id": "P7_T09_Q193",
+      "passageId": "P7_T09_G13",
+      "number": 193,
+      "question": "What does Mr. Perna say about Kitchen Knacks?",
+      "options": {
+        "A": "It is an unauthorized service center,",
+        "B": "It is an authorized service center.",
+        "C": "It performed unnecessary work.",
+        "D": "It took too tong to finish the job."
+      }
+    },
+    {
+      "id": "P7_T09_Q194",
+      "passageId": "P7_T09_G13",
+      "number": 194,
+      "question": "What did Kit's Kitchen Appliances Limited include with the product warranty?",
+      "options": {
+        "A": "A warranty registration form.",
+        "B": "A catalogue of new products.",
+        "C": "A list of service centers.",
+        "D": "A list of instructions for shipment."
+      }
+    },
+    {
+      "id": "P7_T09_Q195",
+      "passageId": "P7_T09_G13",
+      "number": 195,
+      "question": "What expenses would Mr. Perna's warranty NOT cover?",
+      "options": {
+        "A": "The cost of labor",
+        "B": "The cost of new coil",
+        "C": "The cost of new cord",
+        "D": "The cost of insurance &"
+      }
+    },
+    {
+      "id": "P7_T09_Q196",
+      "passageId": "P7_T09_G14",
+      "number": 196,
+      "question": "What does Brandon advise doing?",
+      "options": {
+        "A": "Arriving a day earlier in Boston",
+        "B": "Flight to Victoria",
+        "C": "Sightseeing in Vancouver",
+        "D": "Taking a ferry to Victoria"
+      }
+    },
+    {
+      "id": "P7_T09_Q197",
+      "passageId": "P7_T09_G14",
+      "number": 197,
+      "question": "Which flight would Brandon most likely prefer?",
+      "options": {
+        "A": "SA 4749",
+        "B": "AW 1719",
+        "C": "SA 4747",
+        "D": "SA 4748"
+      }
+    },
+    {
+      "id": "P7_T09_Q198",
+      "passageId": "P7_T09_G14",
+      "number": 198,
+      "question": "Where will the conference be held?",
+      "options": {
+        "A": "At the Blue Nose Hotel",
+        "B": "At the Vivian Hotel",
+        "C": "At the Blue Sea Inn",
+        "D": "At the Squall Hotel"
+      }
+    },
+    {
+      "id": "P7_T09_Q199",
+      "passageId": "P7_T09_G14",
+      "number": 199,
+      "question": "What does Brandon ask Andre to da?",
+      "options": {
+        "A": "Contact the conference organizer.",
+        "B": "Meet him in Victoria.",
+        "C": "Go sightseeing in Vancouver.",
+        "D": "Make a hote! reservation."
+      }
+    },
+    {
+      "id": "P7_T09_Q200",
+      "passageId": "P7_T09_G14",
+      "number": 200,
+      "question": "When will the conference end?",
+      "options": {
+        "A": "On August 11",
+        "B": "On August 7",
+        "C": "On August 10",
+        "D": "On August 9"
+      }
+    }
+  ]
+}
