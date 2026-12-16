@@ -1,0 +1,190 @@
+{
+  "testId": "P6_T06",
+  "part": 6,
+  "test": 6,
+  "version": "18a510f42019e250",
+  "passages": [
+    {
+      "id": "P6_T06_P01",
+      "position": 1,
+      "genre": "ARTICLE",
+      "body": "Many communities are working to reduce poverty. The need for support is especially clear in rural areas, {{P6_T06_Q141}} in regions with few jobs.\nFor these programs to succeed, both local authorities {{P6_T06_Q142}} international aid agencies must agree on how to fund them.\nWhen allocating funds, officials must take the needs of isolated villages into {{P6_T06_Q143}} so that families far from major towns can get help.",
+      "source": "supplement",
+      "questionIds": [
+        "P6_T06_Q141",
+        "P6_T06_Q142",
+        "P6_T06_Q143"
+      ]
+    },
+    {
+      "id": "P6_T06_P02",
+      "position": 2,
+      "genre": "ARTICLE",
+      "body": "The threat of hospital-acquired infections is causing much more vigilance in health-care settings.\nIn addition, pharmaceutical companies are urged not only to develop therapies for these infections, {{P6_T06_Q144}} to strengthen their efforts at preventing them.\nObviously, in the health care environment better hand hygiene can significantly reduce infection rates, {{P6_T06_Q145}} can good practices for sterilizing processing equipment.\nResearch announced at last year’s annual conference shows that traditional cleaning has little {{P6_T06_Q146}} on removing bacterial contamination in ambulances and crews potentially at risk from microbial infection, which can then be transported into hospitals.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T06_Q144",
+        "P6_T06_Q145",
+        "P6_T06_Q146"
+      ]
+    },
+    {
+      "id": "P6_T06_P03",
+      "position": 3,
+      "genre": "LETTER",
+      "body": "Dear Mr. Mackenzy,\nI'm writing in response to your letter inquiring about “loose skin” resulting {{P6_T06_Q147}} a diet.\nIf you have a lot of weight to lose, you may be worried about “loose skin” on your chin, underarms and thighs.\nPlease aim to lose weight slowly in order for your body to adjust.\nWhatever kind of diet you are on, your skin needs oil, {{P6_T06_Q148}} it will become dry and less elastic.\nIf you add a dressing made with olive to your salads, it may increase your skin’s radiance — your skin will also become smoother and softer.\nPlease {{P6_T06_Q149}} that water should be your primary beauty aid.\nNot only does it fill you up without calories, but it also takes toxins out of your body system.\nSincerely yours,\nEditor, Sara Williams.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T06_Q147",
+        "P6_T06_Q148",
+        "P6_T06_Q149"
+      ]
+    },
+    {
+      "id": "P6_T06_P04",
+      "position": 4,
+      "genre": "ARTICLE",
+      "body": "In the past, customers had a tendency of shopping in places where they were certain that {{P6_T06_Q150}} they wanted to buy was available, but things have changed.\nThanks to impressive advances in electronic commerce technology, consumers have become more comfortable with using credit cards to make purchases on the Internet.\nIn addition, as it has become a preferred method of purchasing products and services, the popularity of online shopping is expected to continue.\nOne of the greatest {{P6_T06_Q151}} of shopping online over visiting the store in person is being able to seek out the lowest prices or the best deals available {{P6_T06_Q152}} being provided with a large selection, variety, convenience and rapid delivery.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T06_Q150",
+        "P6_T06_Q151",
+        "P6_T06_Q152"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P6_T06_Q141",
+      "passageId": "P6_T06_P01",
+      "number": 141,
+      "options": {
+        "A": "particularly",
+        "B": "specially",
+        "C": "voluntarily",
+        "D": "easily"
+      }
+    },
+    {
+      "id": "P6_T06_Q142",
+      "passageId": "P6_T06_P01",
+      "number": 142,
+      "options": {
+        "A": "or",
+        "B": "and",
+        "C": "nor",
+        "D": "as well"
+      }
+    },
+    {
+      "id": "P6_T06_Q143",
+      "passageId": "P6_T06_P01",
+      "number": 143,
+      "options": {
+        "A": "penalty",
+        "B": "development",
+        "C": "account",
+        "D": "status"
+      }
+    },
+    {
+      "id": "P6_T06_Q144",
+      "passageId": "P6_T06_P02",
+      "number": 144,
+      "options": {
+        "A": "and",
+        "B": "or",
+        "C": "but also",
+        "D": "nor"
+      }
+    },
+    {
+      "id": "P6_T06_Q145",
+      "passageId": "P6_T06_P02",
+      "number": 145,
+      "options": {
+        "A": "but",
+        "B": "as",
+        "C": "not",
+        "D": "if"
+      }
+    },
+    {
+      "id": "P6_T06_Q146",
+      "passageId": "P6_T06_P02",
+      "number": 146,
+      "options": {
+        "A": "effected",
+        "B": "effecting",
+        "C": "effect",
+        "D": "effects"
+      }
+    },
+    {
+      "id": "P6_T06_Q147",
+      "passageId": "P6_T06_P03",
+      "number": 147,
+      "options": {
+        "A": "in",
+        "B": "from",
+        "C": "on",
+        "D": "upon"
+      }
+    },
+    {
+      "id": "P6_T06_Q148",
+      "passageId": "P6_T06_P03",
+      "number": 148,
+      "options": {
+        "A": "but",
+        "B": "yet",
+        "C": "so",
+        "D": "otherwise"
+      }
+    },
+    {
+      "id": "P6_T06_Q149",
+      "passageId": "P6_T06_P03",
+      "number": 149,
+      "options": {
+        "A": "remember",
+        "B": "remembering",
+        "C": "to remember",
+        "D": "be remembered"
+      }
+    },
+    {
+      "id": "P6_T06_Q150",
+      "passageId": "P6_T06_P04",
+      "number": 150,
+      "options": {
+        "A": "whatever",
+        "B": "anywhere",
+        "C": "ever",
+        "D": "however"
+      }
+    },
+    {
+      "id": "P6_T06_Q151",
+      "passageId": "P6_T06_P04",
+      "number": 151,
+      "options": {
+        "A": "incomes",
+        "B": "interests",
+        "C": "goods",
+        "D": "advantages"
+      }
+    },
+    {
+      "id": "P6_T06_Q152",
+      "passageId": "P6_T06_P04",
+      "number": 152,
+      "options": {
+        "A": "besides",
+        "B": "in addition",
+        "C": "without",
+        "D": "at"
+      }
+    }
+  ]
+}

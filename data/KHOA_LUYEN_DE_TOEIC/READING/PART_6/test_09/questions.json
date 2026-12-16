@@ -1,0 +1,190 @@
+{
+  "testId": "P6_T09",
+  "part": 6,
+  "test": 9,
+  "version": "7726d27663556f21",
+  "passages": [
+    {
+      "id": "P6_T09_P01",
+      "position": 1,
+      "genre": "LETTER",
+      "body": "Dear Gail Anderson.\nThanks for your phone calls regarding the order for our leather soap and conditioner to clean and freshen your leather upholstery.\nWhen {{P6_T09_Q141}} correctly on cracked and dirty leather, our cleaning product will help remove the dirt easily. The neutral feature of the cleaner containing protective oils also aids stain resistance and keep the leather supple, {{P6_T09_Q142}} some other leather cleaning products which contain solvents and can dry out the leather.\nIf you use our product in conjunction {{P6_T09_Q143}} our DOR care cream, you will have optimum protection and maintenance.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T09_Q141",
+        "P6_T09_Q142",
+        "P6_T09_Q143"
+      ]
+    },
+    {
+      "id": "P6_T09_P02",
+      "position": 2,
+      "genre": "LETTER",
+      "body": "Dear Susan Goodwin,\nI am writing in response to your letter {{P6_T09_Q144}} about any chance of you being covered if the product you wish to purchase doesn't perform as {{P6_T09_Q145}}. The law says that merchants make an implied promise that goods are fit to be sold every time they sell a product.\nFor example, if you, as an appliance retailer, sell an oven, you are promising that the oven is in proper condition {{P6_T09_Q146}} sale.\nIf the oven doesn't heat, or if it heats without proper temperature control, then the seller has breached the implied warranty of merchant promise. In such case, the law requires the seller to provide any solution so that the buyer will be able to get a working oven. Should you have any further questions about this matter, please contact us online at www.azeliialeagalconsult.co.kr",
+      "source": "scan",
+      "questionIds": [
+        "P6_T09_Q144",
+        "P6_T09_Q145",
+        "P6_T09_Q146"
+      ]
+    },
+    {
+      "id": "P6_T09_P03",
+      "position": 3,
+      "genre": "NOTICE",
+      "body": "Checking Out\n{{P6_T09_Q147}} you have selected all the items you would like to purchase and are ready to place your order, click on the Check Out link. The next screen displays a form for your shipping address.\nAfter entering your shipping address, you will be asked for the payment information required to complete your order. {{P6_T09_Q148}} it be necessary, you can print out your form and then send it to us by fax or postal service, or order over the phone, with all the information at your fingertips.\nIf you decide to make an order, your final order, {{P6_T09_Q149}} our special promotion offer, will be displayed for you to print and complete your order.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T09_Q147",
+        "P6_T09_Q148",
+        "P6_T09_Q149"
+      ]
+    },
+    {
+      "id": "P6_T09_P04",
+      "position": 4,
+      "genre": "TIPS",
+      "body": "You will find relocating to a new place costly.\nIn addition to paying for your first month's rent in advance, down payment fees and items you need for your new place may be needed. And you also have to spend more money on moving.\nBut this is the only expense you can cut down on.\nSo as to reduce moving expenses, you will need certain information on how to get packing boxes and cushioning materials to {{P6_T09_Q150}} breakage. Unless you own extremely fragile items, you can pack {{P6_T09_Q151}} all of your things using everyday materials to protect them.\nIf you are in need of packing tape or labeling markers, you can get anything you need on the Internet, where people give things out {{P6_T09_Q152}} free of charge, or from a neighbor who has recently moved to the building.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T09_Q150",
+        "P6_T09_Q151",
+        "P6_T09_Q152"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P6_T09_Q141",
+      "passageId": "P6_T09_P01",
+      "number": 141,
+      "options": {
+        "A": "use",
+        "B": "used",
+        "C": "using",
+        "D": "it used"
+      }
+    },
+    {
+      "id": "P6_T09_Q142",
+      "passageId": "P6_T09_P01",
+      "number": 142,
+      "options": {
+        "A": "unlike",
+        "B": "despite",
+        "C": "amid",
+        "D": "following"
+      }
+    },
+    {
+      "id": "P6_T09_Q143",
+      "passageId": "P6_T09_P01",
+      "number": 143,
+      "options": {
+        "A": "with",
+        "B": "on",
+        "C": "at",
+        "D": "of"
+      }
+    },
+    {
+      "id": "P6_T09_Q144",
+      "passageId": "P6_T09_P02",
+      "number": 144,
+      "options": {
+        "A": "inquiry",
+        "B": "inquire",
+        "C": "inquiring",
+        "D": "inquired"
+      }
+    },
+    {
+      "id": "P6_T09_Q145",
+      "passageId": "P6_T09_P02",
+      "number": 145,
+      "options": {
+        "A": "anticipate",
+        "B": "anticipated",
+        "C": "anticipating",
+        "D": "anticipation"
+      }
+    },
+    {
+      "id": "P6_T09_Q146",
+      "passageId": "P6_T09_P02",
+      "number": 146,
+      "options": {
+        "A": "on",
+        "B": "for",
+        "C": "in",
+        "D": "by"
+      }
+    },
+    {
+      "id": "P6_T09_Q147",
+      "passageId": "P6_T09_P03",
+      "number": 147,
+      "options": {
+        "A": "Moreover",
+        "B": "In addition to",
+        "C": "Once",
+        "D": "Besides"
+      }
+    },
+    {
+      "id": "P6_T09_Q148",
+      "passageId": "P6_T09_P03",
+      "number": 148,
+      "options": {
+        "A": "Since",
+        "B": "Should",
+        "C": "Unless",
+        "D": "When"
+      }
+    },
+    {
+      "id": "P6_T09_Q149",
+      "passageId": "P6_T09_P03",
+      "number": 149,
+      "options": {
+        "A": "include",
+        "B": "includes",
+        "C": "included",
+        "D": "including"
+      }
+    },
+    {
+      "id": "P6_T09_Q150",
+      "passageId": "P6_T09_P04",
+      "number": 150,
+      "options": {
+        "A": "promote",
+        "B": "prevent",
+        "C": "prohibit",
+        "D": "fluctuate"
+      }
+    },
+    {
+      "id": "P6_T09_Q151",
+      "passageId": "P6_T09_P04",
+      "number": 151,
+      "options": {
+        "A": "almost",
+        "B": "most",
+        "C": "every",
+        "D": "a few"
+      }
+    },
+    {
+      "id": "P6_T09_Q152",
+      "passageId": "P6_T09_P04",
+      "number": 152,
+      "options": {
+        "A": "absolute",
+        "B": "absolutely",
+        "C": "absolution",
+        "D": "absolve"
+      }
+    }
+  ]
+}

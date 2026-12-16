@@ -603,3 +603,55 @@
   .toeic-page .p5-board { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .toeic-page .p3-review .p2-sol-opt { flex-wrap: wrap; }
 }
+
+/* ==========================================================================
+ * READING PART 6 – assets/js/toeic/parts/part-6.js (tiền tố p6-; dùng lại p1-, p2-, p3-, p5-)
+ * ========================================================================== */
+.toeic-page .p6-pnav { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 520px; }
+.toeic-page .p6-board { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.toeic-page .p3-board-btn.is-current { box-shadow: 0 0 0 2px var(--toeic-l) inset; }
+.toeic-page .p6-stage, .toeic-page .p6-rp { border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #fff; margin: 0 0 12px; scroll-margin-top: calc(var(--header-h) + 12px); }
+.toeic-page .p6-rp[hidden] { display: none !important; }
+.toeic-page .p6-p-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; }
+.toeic-page .p6-p-title { margin: 0; font-size: 1.1rem; }
+.toeic-page .p6-p-title:focus-visible { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: 2px; }
+.toeic-page .p6-genre { font-size: .78rem; font-weight: 700; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
+.toeic-page .p6-supp { font-size: .8rem; font-weight: 800; color: var(--warn); background: var(--warn-soft); border: 1px dashed var(--warn); padding: 2px 8px; border-radius: 999px; }
+.toeic-page .p6-work { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.toeic-page .p6-text-col { position: sticky; top: calc(var(--header-h) + 8px); max-height: calc(100vh - var(--header-h) - 24px); overflow: auto; }
+.toeic-page .p6-text { white-space: pre-line; line-height: 1.75; overflow-wrap: anywhere; padding: 12px 14px; background: #fcfcfd; border: 1px solid var(--border); border-radius: 10px; }
+.toeic-page .p6-gap {
+  display: inline; font: inherit; line-height: inherit; color: inherit; background: #fff7d6; border: 0; border-bottom: 2px solid var(--text);
+  padding: 1px 4px; margin: 0 1px; border-radius: 4px 4px 0 0; cursor: pointer; scroll-margin-top: calc(var(--header-h) + 40px);
+}
+.toeic-page button.p6-gap:hover { background: #ffefad; }
+.toeic-page button.p6-gap:focus-visible { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: 2px; }
+.toeic-page .p6-gap-num { font-weight: 800; color: var(--toeic-l); }
+.toeic-page .p6-gap.is-filled { background: #eef4ff; border-bottom-style: solid; }
+.toeic-page .p6-gap.is-filled .p6-gap-fill { font-weight: 700; }
+.toeic-page .p6-gap.is-flagged { box-shadow: inset 0 -3px 0 var(--warn); }
+.toeic-page .p6-gap.is-locked { background: #f1f2f4; border-bottom: 2px dotted var(--muted); cursor: default; color: var(--muted); }
+.toeic-page .p6-rgap { cursor: default; background: transparent; }
+.toeic-page .p6-rgap.is-wrong { border-bottom-color: var(--danger, #c62828); }
+.toeic-page .p6-rgap.is-blank { border-bottom-style: dashed; }
+.toeic-page .p6-rgap-mark { font-weight: 800; }
+.toeic-page .p6-mine { font-size: .9em; color: var(--muted); }
+.toeic-page .p6-mine del { color: var(--danger, #c62828); }
+.toeic-page .p6-rp .p6-text-col { position: static; max-height: none; overflow: visible; }
+.toeic-page .p6-qs { min-width: 0; }
+.toeic-page .p6-q { scroll-margin-top: calc(var(--header-h) + 12px); }
+.toeic-page .p6-q-hint { font-weight: 600; font-size: .85rem; }
+.toeic-page .p6-back-text { display: none; margin-top: 6px; }
+.toeic-page .p6-pager { justify-content: space-between; align-items: center; margin: 0 0 12px; }
+.toeic-page .p6-pos { font-weight: 700; }
+.toeic-page .p6-expl { margin: 6px 0 0; }
+.toeic-page .p6-retry-note, .toeic-page .p6-review-hint { margin: 0 0 8px; font-size: .9rem; }
+@media (max-width: 900px) {
+  .toeic-page .p6-work { grid-template-columns: 1fr; }
+  .toeic-page .p6-text-col { position: static; max-height: none; overflow: visible; }
+  .toeic-page .p6-back-text { display: inline-flex; }
+}
+@media (max-width: 720px) {
+  .toeic-page .p6-board { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .toeic-page .p6-stage, .toeic-page .p6-rp { padding: 12px; }
+}
