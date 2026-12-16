@@ -303,7 +303,8 @@
             updateCounter();
             refresh(p.key); saveDraft();
           });
-          qNode.append(input, counter);
+          qNode.append(input);
+          if (counter) qNode.append(counter); // append(null) sẽ in ra chữ "null"
         }
         qNodes[q.id] = qNode;
         list.append(qNode);

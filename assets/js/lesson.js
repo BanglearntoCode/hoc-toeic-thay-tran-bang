@@ -376,7 +376,8 @@
             draft.answers[id] = input.value.slice(0, max);
             upd(); refresh(t); saveDraft();
           });
-          qNode.append(input, counter);
+          qNode.append(input);
+          if (counter) qNode.append(counter); // append(null) sẽ in ra chữ "null"
         }
         qNodes[id] = qNode;
         list.append(qNode);

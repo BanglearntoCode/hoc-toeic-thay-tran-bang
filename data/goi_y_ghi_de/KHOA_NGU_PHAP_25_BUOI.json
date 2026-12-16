@@ -1,0 +1,277 @@
+{
+  "_ghi_chu": "Ghi đè đề bài (prompt) theo ID câu khi hiển thị. File de_bai.json gốc giữ nguyên. 'goc' là đề cũ: nếu đề gốc đã đổi khác 'goc' thì web bỏ qua dòng này để tránh ghi đè nhầm. Xóa một dòng để quay về đề gốc.",
+  "prompts": {
+    "B09-FILL-29": {
+      "goc": "If he ___ (be) here now, he could help us. (dùng were)",
+      "moi": "If he ___ (be) here now, he could help us. (giả định loại 2: một dạng be dùng chung cho mọi ngôi)"
+    },
+    "B11-FILL-06": {
+      "goc": "If I ___ (be) more careful by nature, I would not have lost my bag yesterday. (dùng were)",
+      "moi": "If I ___ (be) more careful by nature, I would not have lost my bag yesterday. (giả định loại 2: một dạng be dùng chung cho mọi ngôi)"
+    },
+    "B11-FILL-17": {
+      "goc": "If my room ___ (be) larger, I could have a desk. (dùng were)",
+      "moi": "If my room ___ (be) larger, I could have a desk. (giả định loại 2: một dạng be dùng chung cho mọi ngôi)"
+    },
+    "B11-FILL-18": {
+      "goc": "If my parents ___ (be) here now, they could help. (dùng were)",
+      "moi": "If my parents ___ (be) here now, they could help. (giả định loại 2: một dạng be dùng chung cho mọi ngôi)"
+    },
+    "B14-FILL-03": {
+      "goc": "The car ___ belongs to Dad is red. (Dùng which.)",
+      "moi": "The car ___ belongs to Dad is red. (Đại từ quan hệ chỉ vật, bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-06": {
+      "goc": "The letter ___ she wrote is on my desk. (Dùng which.)",
+      "moi": "The letter ___ she wrote is on my desk. (Đại từ quan hệ chỉ vật, bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-07": {
+      "goc": "The pictures ___ hang on the wall are old. (Dùng that.)",
+      "moi": "The pictures ___ hang on the wall are old. (Đại từ quan hệ không bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-08": {
+      "goc": "Da Nang, ___ we spent our holiday, is by the sea. (Dùng where.)",
+      "moi": "Da Nang, ___ we spent our holiday, is by the sea. (Trạng từ quan hệ chỉ nơi chốn.)"
+    },
+    "B14-FILL-11": {
+      "goc": "The library ___ has free Wi-Fi is open. (Dùng which.)",
+      "moi": "The library ___ has free Wi-Fi is open. (Đại từ quan hệ chỉ vật, bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-12": {
+      "goc": "The man ___ you called is here. (Dùng that.)",
+      "moi": "The man ___ you called is here. (Đại từ quan hệ không bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-14": {
+      "goc": "That is the reason ___ I called you. (Dùng why.)",
+      "moi": "That is the reason ___ I called you. (Trạng từ quan hệ chỉ lý do.)"
+    },
+    "B14-FILL-15": {
+      "goc": "The cake ___ I made is for you. (Dùng which.)",
+      "moi": "The cake ___ I made is for you. (Đại từ quan hệ chỉ vật, bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-17": {
+      "goc": "The year ___ I spent in London was special. (Dùng which.)",
+      "moi": "The year ___ I spent in London was special. (Đại từ quan hệ chỉ vật, bắt đầu bằng wh-; lưu ý spent cần tân ngữ.)"
+    },
+    "B14-FILL-18": {
+      "goc": "I will never forget the summer ___ we lived by the sea. (Dùng when.)",
+      "moi": "I will never forget the summer ___ we lived by the sea. (Trạng từ quan hệ chỉ thời gian.)"
+    },
+    "B14-FILL-20": {
+      "goc": "A teacher is a person ___ helps students learn. (Dùng that.)",
+      "moi": "A teacher is a person ___ helps students learn. (Đại từ quan hệ không bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-21": {
+      "goc": "I met a boy ___ knows your brother. (Dùng who.)",
+      "moi": "I met a boy ___ knows your brother. (Đại từ quan hệ chỉ người, làm chủ ngữ, bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-27": {
+      "goc": "The girl ___ speaks English well is my cousin. (Dùng who.)",
+      "moi": "The girl ___ speaks English well is my cousin. (Đại từ quan hệ chỉ người, làm chủ ngữ, bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-28": {
+      "goc": "Tell me the reason ___ you are sad. (Dùng why.)",
+      "moi": "Tell me the reason ___ you are sad. (Trạng từ quan hệ chỉ lý do.)"
+    },
+    "B14-FILL-32": {
+      "goc": "The kitchen ___ Dad cooks is small. (Dùng where.)",
+      "moi": "The kitchen ___ Dad cooks is small. (Trạng từ quan hệ chỉ nơi chốn.)"
+    },
+    "B14-FILL-35": {
+      "goc": "The woman ___ he visited is his aunt. (Dùng whom.)",
+      "moi": "The woman ___ he visited is his aunt. (Đại từ quan hệ chỉ người, làm tân ngữ, dạng trang trọng.)"
+    },
+    "B14-FILL-36": {
+      "goc": "Friday is the day ___ we have our English class. (Dùng when.)",
+      "moi": "Friday is the day ___ we have our English class. (Trạng từ quan hệ chỉ thời gian.)"
+    },
+    "B14-FILL-38": {
+      "goc": "The village ___ she grew up is far away. (Dùng where.)",
+      "moi": "The village ___ she grew up is far away. (Trạng từ quan hệ chỉ nơi chốn.)"
+    },
+    "B14-FILL-40": {
+      "goc": "The teacher ___ we met was very nice. (Dùng whom.)",
+      "moi": "The teacher ___ we met was very nice. (Đại từ quan hệ chỉ người, làm tân ngữ, dạng trang trọng.)"
+    },
+    "B14-FILL-45": {
+      "goc": "This is the shop ___ I buy bread. (Dùng where.)",
+      "moi": "This is the shop ___ I buy bread. (Trạng từ quan hệ chỉ nơi chốn.)"
+    },
+    "B14-FILL-46": {
+      "goc": "I need a bag ___ can hold all my books. (Dùng which.)",
+      "moi": "I need a bag ___ can hold all my books. (Đại từ quan hệ chỉ vật, bắt đầu bằng wh-.)"
+    },
+    "B14-FILL-47": {
+      "goc": "The city ___ we visited was beautiful. (Dùng which.)",
+      "moi": "The city ___ we visited was beautiful. (Đại từ quan hệ chỉ vật, bắt đầu bằng wh-.)"
+    },
+    "B15-FILL-03": {
+      "goc": "___ the test was hard, she passed. (Dùng although.)",
+      "moi": "___ the test was hard, she passed. (Liên từ nhượng bộ 1 từ, bắt đầu bằng A.)"
+    },
+    "B15-FILL-04": {
+      "goc": "I enjoyed the film ___ it was long. (Dùng though.)",
+      "moi": "I enjoyed the film ___ it was long. (Liên từ nhượng bộ 1 từ, đứng giữa câu, bắt đầu bằng th.)"
+    },
+    "B15-FILL-05": {
+      "goc": "He says ___ the food is ready. (Điền that.)",
+      "moi": "He says ___ the food is ready. (Liên từ mở đầu mệnh đề danh từ. làm tân ngữ.)"
+    },
+    "B15-FILL-13": {
+      "goc": "She knows ___ the shop is closed. (Điền that.)",
+      "moi": "She knows ___ the shop is closed. (Liên từ mở đầu mệnh đề danh từ. làm tân ngữ.)"
+    },
+    "B15-FILL-07": {
+      "goc": "She kept walking ___ feeling tired. (Dùng in spite of.)",
+      "moi": "She kept walking ___ feeling tired. (Giới từ nhượng bộ gồm 3 từ, theo sau là V-ing.)"
+    },
+    "B15-FILL-08": {
+      "goc": "He asked ___ or not we were ready. (Điền whether.)",
+      "moi": "He asked ___ or not we were ready. (Liên từ nghĩa là 'liệu', đi được với 'or not' ngay sau.)"
+    },
+    "B15-FILL-09": {
+      "goc": "You will miss the bus ___ you hurry. (Dùng unless.)",
+      "moi": "You will miss the bus ___ you hurry. (Liên từ nghĩa là 'trừ khi'.)"
+    },
+    "B15-FILL-10": {
+      "goc": "We talked about ___ to buy a new car. (Dùng whether.)",
+      "moi": "We talked about ___ to buy a new car. (Liên từ nghĩa là 'liệu', đứng được sau giới từ và trước to V.)"
+    },
+    "B15-FILL-12": {
+      "goc": "___ I finish dinner, I will wash the dishes. (Sau khi; dùng after.)",
+      "moi": "___ I finish dinner, I will wash the dishes. (Liên từ nghĩa là 'sau khi'.)"
+    },
+    "B15-FILL-14": {
+      "goc": "We left the house ___ the rain stopped. (Ngay khi; dùng as soon as.)",
+      "moi": "We left the house ___ the rain stopped. (Liên từ nghĩa là 'ngay khi', gồm 3 từ.)"
+    },
+    "B15-FILL-19": {
+      "goc": "___ we have no bread, I'll go to the shop. (Dùng since chỉ lý do.)",
+      "moi": "___ we have no bread, I'll go to the shop. (Liên từ chỉ lý do, bắt đầu bằng S; cũng có nghĩa 'kể từ khi'.)"
+    },
+    "B15-FILL-20": {
+      "goc": "I opened the window, ___ fresh air came in. (Dùng and.)",
+      "moi": "I opened the window, ___ fresh air came in. (Liên từ đẳng lập chỉ sự nối tiếp, bổ sung (không phải so).)"
+    },
+    "B15-FILL-21": {
+      "goc": "The flight was late ___ bad weather. (Dùng because of.)",
+      "moi": "The flight was late ___ bad weather. (Giới từ chỉ nguyên nhân gồm 2 từ, bắt đầu bằng b, theo sau là danh từ.)"
+    },
+    "B15-FILL-46": {
+      "goc": "We couldn't play outside ___ the snow. (Dùng because of.)",
+      "moi": "We couldn't play outside ___ the snow. (Giới từ chỉ nguyên nhân gồm 2 từ, bắt đầu bằng b, theo sau là danh từ.)"
+    },
+    "B15-FILL-26": {
+      "goc": "I stayed in bed ___ I had a cold. (Dùng because.)",
+      "moi": "I stayed in bed ___ I had a cold. (Liên từ chỉ lý do, 1 từ, bắt đầu bằng b.)"
+    },
+    "B15-FILL-39": {
+      "goc": "She smiled ___ she was happy. (Dùng because.)",
+      "moi": "She smiled ___ she was happy. (Liên từ chỉ lý do, 1 từ, bắt đầu bằng b.)"
+    },
+    "B15-FILL-30": {
+      "goc": "The teacher ___ helps us is very kind. (Who hoặc that.)",
+      "moi": "The teacher ___ helps us is very kind. (Đại từ quan hệ chỉ người, làm chủ ngữ.)"
+    },
+    "B15-FILL-32": {
+      "goc": "The chair ___ is near the door is broken. (Which hoặc that.)",
+      "moi": "The chair ___ is near the door is broken. (Đại từ quan hệ chỉ vật, làm chủ ngữ.)"
+    },
+    "B15-FILL-33": {
+      "goc": "She wrote the address down ___ she would not forget it. (Dùng so that.)",
+      "moi": "She wrote the address down ___ she would not forget it. (Liên từ chỉ mục đích gồm 2 từ, theo sau là mệnh đề.)"
+    },
+    "B15-FILL-42": {
+      "goc": "I turned on the light ___ I could see. (Dùng so that.)",
+      "moi": "I turned on the light ___ I could see. (Liên từ chỉ mục đích gồm 2 từ, theo sau là mệnh đề.)"
+    },
+    "B15-FILL-36": {
+      "goc": "You can stay here ___ you keep the room clean. (Dùng as long as.)",
+      "moi": "You can stay here ___ you keep the room clean. (Liên từ nghĩa là 'miễn là', gồm 3 từ.)"
+    },
+    "B15-FILL-38": {
+      "goc": "My hope is ___ everyone will come. (Dùng that.)",
+      "moi": "My hope is ___ everyone will come. (Liên từ mở đầu mệnh đề danh từ. làm bổ ngữ sau be.)"
+    },
+    "B15-FILL-40": {
+      "goc": "___ he was sick, he went to work. (Dùng even though.)",
+      "moi": "___ he was sick, he went to work. (Liên từ nhượng bộ gồm 2 từ, nghĩa mạnh hơn though.)"
+    },
+    "B15-FILL-41": {
+      "goc": "They played outside ___ the cold weather. (Dùng despite.)",
+      "moi": "They played outside ___ the cold weather. (Giới từ nhượng bộ 1 từ.)"
+    },
+    "B15-FILL-44": {
+      "goc": "My brother likes football, ___ I prefer tennis. (Dùng but.)",
+      "moi": "My brother likes football, ___ I prefer tennis. (Liên từ đẳng lập chỉ sự đối lập, bắt đầu bằng b.)"
+    },
+    "B15-FILL-47": {
+      "goc": "This is the cafe ___ we first met. (Dùng where.)",
+      "moi": "This is the cafe ___ we first met. (Trạng từ quan hệ chỉ nơi chốn.)"
+    },
+    "B15-FILL-48": {
+      "goc": "I am not sure ___ she has a ticket. (Điền if hoặc whether.)",
+      "moi": "I am not sure ___ she has a ticket. (Liên từ nghĩa là 'liệu… có… không'.)"
+    },
+    "B15-FILL-49": {
+      "goc": "It is true ___ the room is small. (Dùng that.)",
+      "moi": "It is true ___ the room is small. (Liên từ mở đầu mệnh đề danh từ. sau 'It is + tính từ'.)"
+    },
+    "B15-FILL-50": {
+      "goc": "He was reading ___ his sister was drawing. (Dùng while.)",
+      "moi": "He was reading ___ his sister was drawing. (Liên từ chỉ hai hành động song song, nghĩa là 'trong khi', bắt đầu bằng w.)"
+    },
+    "B21-FILL-05": {
+      "goc": "I stayed home ___ I had a fever. (bởi vì; dùng because)",
+      "moi": "I stayed home ___ I had a fever. (bởi vì; liên từ 1 từ, bắt đầu bằng b)"
+    },
+    "B21-FILL-10": {
+      "goc": "She took notes ___ she could remember the lesson. (để; dùng in order that)",
+      "moi": "She took notes ___ she could remember the lesson. (để; liên từ gồm 3 từ, theo sau là mệnh đề)"
+    },
+    "B21-FILL-20": {
+      "goc": "The hotel is cheap. ___, it is near the station. (hơn nữa; dùng moreover)",
+      "moi": "The hotel is cheap. ___, it is near the station. (hơn nữa; trạng từ liên kết 1 từ, bắt đầu bằng m)"
+    },
+    "B21-FILL-22": {
+      "goc": "I would rather stay home ___ go out. (hơn là; hoàn thành would rather…than)",
+      "moi": "I would rather stay home ___ go out. (hơn là; từ đi cặp với would rather)"
+    },
+    "B21-FILL-31": {
+      "goc": "You can use my phone ___ you are careful. (với điều kiện là; dùng provided that)",
+      "moi": "You can use my phone ___ you are careful. (với điều kiện là; gồm 2 từ, từ đầu là dạng V3 của provide)"
+    },
+    "B21-FILL-32": {
+      "goc": "It was raining; ___, we stayed indoors. (do đó; dùng therefore)",
+      "moi": "It was raining; ___, we stayed indoors. (do đó; trạng từ liên kết 1 từ, 9 chữ cái)"
+    },
+    "B21-FILL-33": {
+      "goc": "___ it was late, we decided to leave. (vì; dùng as)",
+      "moi": "___ it was late, we decided to leave. (vì; liên từ 2 chữ cái)"
+    },
+    "B21-FILL-34": {
+      "goc": "The train was delayed ___ a broken signal. (do; dùng due to)",
+      "moi": "The train was delayed ___ a broken signal. (do; giới từ gồm 2 từ, bắt đầu bằng d)"
+    },
+    "B21-FILL-35": {
+      "goc": "She likes summer, ___ her brother prefers winter. (trong khi; dùng whereas)",
+      "moi": "She likes summer, ___ her brother prefers winter. (trong khi; liên từ chỉ sự đối lập, 1 từ, không phải while)"
+    },
+    "B21-FILL-36": {
+      "goc": "___ you are here, let us start. (vì; dùng since)",
+      "moi": "___ you are here, let us start. (vì; liên từ 5 chữ cái, cũng có nghĩa 'kể từ khi')"
+    },
+    "B21-FILL-38": {
+      "goc": "The game was canceled ___ the rain. (bởi vì; dùng because of)",
+      "moi": "The game was canceled ___ the rain. (bởi vì; giới từ gồm 2 từ, bắt đầu bằng b)"
+    },
+    "B21-FILL-43": {
+      "goc": "I opened the window ___ we could get some fresh air. (để; dùng so that)",
+      "moi": "I opened the window ___ we could get some fresh air. (để; liên từ gồm 2 từ, theo sau là mệnh đề)"
+    },
+    "B21-FILL-46": {
+      "goc": "We left a message ___ she would know where we were. (để; dùng so that)",
+      "moi": "We left a message ___ she would know where we were. (để; liên từ gồm 2 từ, theo sau là mệnh đề)"
+    }
+  }
+}

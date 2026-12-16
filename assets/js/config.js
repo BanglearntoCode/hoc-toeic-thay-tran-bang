@@ -73,6 +73,8 @@ window.SITE_CONFIG = {
       TITLE: "Khóa 25 chuyên đề ngữ pháp",
       NAV_LABEL: "25 chuyên đề ngữ pháp",
       DATA_ROOT: "data/KHOA_NGU_PHAP_25_BUOI",
+      // Sửa đề bài (gợi ý trong ngoặc) theo ID câu mà không đụng de_bai.json gốc. Bỏ dòng này để tắt.
+      HINT_OVERRIDES: "data/goi_y_ghi_de/KHOA_NGU_PHAP_25_BUOI.json",
       PAGE: "grammar.html",
       CODE_PREFIX: "",
       HOME: {
@@ -88,6 +90,8 @@ window.SITE_CONFIG = {
       TITLE: "Luyện tập 12 thì trong tiếng Anh",
       NAV_LABEL: "Luyện tập 12 thì",
       DATA_ROOT: "data/KHOA_LUYEN_12_THI",
+      // Sửa đề bài (gợi ý trong ngoặc) theo ID câu mà không đụng de_bai.json gốc. Bỏ dòng này để tắt.
+      HINT_OVERRIDES: "data/goi_y_ghi_de/KHOA_LUYEN_12_THI.json",
       PAGE: "tenses.html",
       CODE_PREFIX: "T12",
       HOME: {
