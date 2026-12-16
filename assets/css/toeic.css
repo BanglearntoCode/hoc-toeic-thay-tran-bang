@@ -697,3 +697,25 @@ body.p7-noscroll { overflow: hidden; }
 @media (max-width: 720px) {
   .toeic-page .p7-board { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
+
+/* ===== Thông tin học sinh + trạng thái gửi kết quả (toeic-submission.js, tiền tố tsub-) ===== */
+.toeic-page .tsub-form { max-width: 560px; margin: 0 auto; }
+.toeic-page .tsub-card { margin: 0 0 4px; }
+.toeic-page .tsub-start-card { max-width: 560px; margin: 0 0 16px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.toeic-page .tsub-title { margin: 0 0 4px; font-size: 1.15rem; letter-spacing: .02em; color: var(--red); }
+.toeic-page .tsub-desc { margin: 0 0 8px; color: var(--muted); }
+.toeic-page .tsub-test { display: inline-block; margin: 0 0 14px; padding: 4px 10px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-weight: 700; font-size: .92rem; }
+.toeic-page .tsub-note { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); }
+.toeic-page .tsub-card .input { width: 100%; max-width: 100%; box-sizing: border-box; }
+.toeic-page .tsub-actions { margin-top: 4px; flex-wrap: wrap; }
+.toeic-page .tsub-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #f7f8fa; font-weight: 600; }
+.toeic-page .tsub-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa0a6; flex: none; }
+.toeic-page .tsub-status.is-sending .tsub-dot { background: #f0a500; animation: tsub-pulse 1s ease-in-out infinite; }
+.toeic-page .tsub-status.is-sent { background: var(--ok-soft); border-color: #b7dfc3; color: var(--ok); }
+.toeic-page .tsub-status.is-sent .tsub-dot { background: var(--ok); }
+.toeic-page .tsub-status.is-failed { background: var(--warn-soft); border-color: #f3d29a; color: var(--warn); }
+.toeic-page .tsub-status.is-failed .tsub-dot { background: var(--warn); }
+.toeic-page .tsub-status.is-none { display: none; }
+.toeic-page .tsub-msg { flex: 1 1 220px; }
+@keyframes tsub-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .toeic-page .tsub-status.is-sending .tsub-dot { animation: none; } }

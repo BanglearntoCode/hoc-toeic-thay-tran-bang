@@ -28,6 +28,18 @@ window.SITE_CONFIG = {
     "FOUNDATION"
   ],
 
+  // Danh sách lớp RIÊNG cho khóa Luyện đề TOEIC (form "Thông tin học sinh" trước khi làm bài TOEIC).
+  // Không dùng chung với CLASSES ở trên (CLASSES chỉ dành cho hai khóa ngữ pháp và 12 thì).
+  // Phải khớp với TOEIC.CLASSES trong apps-script/Toeic.gs; mỗi lớp là một tab cùng tên trong Google Sheets.
+  // Thêm lớp mới: xem mục "Thêm TOEIC GEN 6, GEN 7" trong docs/HUONG-DAN-GOOGLE-SHEETS-TOEIC.md.
+  TOEIC_CLASSES: [
+    "TOEIC GEN 1",
+    "TOEIC GEN 2",
+    "TOEIC GEN 3",
+    "TOEIC GEN 4",
+    "TOEIC GEN 5"
+  ],
+
   // Giới hạn độ dài câu trả lời (ký tự). Phải khớp với Code.gs.
   MAX_FILL_LENGTH: 200,
   MAX_TRANSLATION_LENGTH: 1000,
