@@ -1,0 +1,190 @@
+{
+  "testId": "P6_T04",
+  "part": 6,
+  "test": 4,
+  "version": "772a65bbca41f3c7",
+  "passages": [
+    {
+      "id": "P6_T04_P01",
+      "position": 1,
+      "genre": "LETTER",
+      "body": "State Department of Health\nDear Parents,\nI am writing this letter to notify you of the change in a checkup schedule which has been moved up to Friday October 19, instead of Wednesday October 17.\nIf this day {{P6_T04_Q141}} convenient for you, please speak with our coordinator.\nIn addition, please note that the office phone number has also been changed.\nIt is {{P6_T04_Q142}} (518) 437-8329.\nWe are trying our best to respond with timely {{P6_T04_Q143}} and accuracy. Sorry again for the inconvenience.\nFor more information, please contact Donna Maser, the program coordinator, at (518) 437-5961.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T04_Q141",
+        "P6_T04_Q142",
+        "P6_T04_Q143"
+      ]
+    },
+    {
+      "id": "P6_T04_P02",
+      "position": 2,
+      "genre": "LETTER",
+      "body": "Luis Hawkins\n105 Mt. Wellington Lane\nAuckland, New Zealand\nMarch 2, 2007\nMr. Berman\nAve. Simon Bolivar 359\nMonterrey 6400 Mexico\nDear Mr. Berman,\nThe other day, I attended a seminar where you gave a presentation entitled “Ideal Renovation.” I found your talk very {{P6_T04_Q144}}.]==] Our company has been selected to renovate the Hempha Library, which is one of the biggest libraries scheduled to be {{P6_T04_Q145}} renovations soon, to enhance library services for the community. It would be of much help to have your ideas and suggestions as a consultant on the project from the outset, {{P6_T04_Q146}} we are considering how to best meet the needs of the prominent library.\nWe are looking forward to doing business with you.\nSincerely,\nLuis Hawkins",
+      "source": "scan",
+      "questionIds": [
+        "P6_T04_Q144",
+        "P6_T04_Q145",
+        "P6_T04_Q146"
+      ]
+    },
+    {
+      "id": "P6_T04_P03",
+      "position": 3,
+      "genre": "ANNOUNCEMENT",
+      "body": "Parking policy and regulations\nNATOKA has sufficient parking for all employees, on-site contractors and visitors to our site.\nTo ensure the effect of our parking privileges and safety of the workers and visitors, NATOKA’s parking policy has been modified to better monitor on-site parking.\nAll employees and on-site contractors are now required to register their {{P6_T04_Q147}}. Failure to display a parking permit might {{P6_T04_Q148}} your vehicle being towed.\nFor individuals who may use more than one vehicle for transportation to NATOKA, a separate permit for each vehicle is required. The procedure of obtaining additional permits is the same as for registering the first permitted vehicle.\nPermits must be renewed quarterly in accordance with the expiration date on each permit, so people who use the parking area {{P6_T04_Q149}} to read all the regulations on parking policies carefully.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T04_Q147",
+        "P6_T04_Q148",
+        "P6_T04_Q149"
+      ]
+    },
+    {
+      "id": "P6_T04_P04",
+      "position": 4,
+      "genre": "MESSAGE",
+      "body": "To: Employees <nkos@assoc.wc.edu>\nFrom: Dax Shepard <Dax@tpl.zs.us>\nDate: Tue.12. June 2007 14:58:23\nThis message is being posted to all employees.\nFirst of all, I’m pleased to announce that Dale Spencer was appointed as the district manager.\nAs you know, It’s fairly common for our employees to receive positive feedback from coworkers, but Dale’s case is {{P6_T04_Q150}}.\nFor the past few weeks, we have received many letters from customers expressing their {{P6_T04_Q151}}. They often said that Dale is exceptionally patient, courteous and quick to respond to special requests from his customers.\nThis sort of commitment indicates that Dale puts customer {{P6_T04_Q152}} before anything else.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T04_Q150",
+        "P6_T04_Q151",
+        "P6_T04_Q152"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P6_T04_Q141",
+      "passageId": "P6_T04_P01",
+      "number": 141,
+      "options": {
+        "A": "has not been",
+        "B": "was not",
+        "C": "will not be",
+        "D": "would have not been"
+      }
+    },
+    {
+      "id": "P6_T04_Q142",
+      "passageId": "P6_T04_P01",
+      "number": 142,
+      "options": {
+        "A": "here",
+        "B": "now",
+        "C": "why",
+        "D": "still"
+      }
+    },
+    {
+      "id": "P6_T04_Q143",
+      "passageId": "P6_T04_P01",
+      "number": 143,
+      "options": {
+        "A": "advice",
+        "B": "deliver",
+        "C": "clearing",
+        "D": "reminders"
+      }
+    },
+    {
+      "id": "P6_T04_Q144",
+      "passageId": "P6_T04_P02",
+      "number": 144,
+      "options": {
+        "A": "interested",
+        "B": "interest",
+        "C": "interesting",
+        "D": "interestingly"
+      }
+    },
+    {
+      "id": "P6_T04_Q145",
+      "passageId": "P6_T04_P02",
+      "number": 145,
+      "options": {
+        "A": "finishing",
+        "B": "undergoing",
+        "C": "postponing",
+        "D": "displaying"
+      }
+    },
+    {
+      "id": "P6_T04_Q146",
+      "passageId": "P6_T04_P02",
+      "number": 146,
+      "options": {
+        "A": "why",
+        "B": "that",
+        "C": "unless",
+        "D": "as"
+      }
+    },
+    {
+      "id": "P6_T04_Q147",
+      "passageId": "P6_T04_P03",
+      "number": 147,
+      "options": {
+        "A": "claims",
+        "B": "purchases",
+        "C": "vehicles",
+        "D": "companies"
+      }
+    },
+    {
+      "id": "P6_T04_Q148",
+      "passageId": "P6_T04_P03",
+      "number": 148,
+      "options": {
+        "A": "pose",
+        "B": "affect",
+        "C": "start on",
+        "D": "result in"
+      }
+    },
+    {
+      "id": "P6_T04_Q149",
+      "passageId": "P6_T04_P03",
+      "number": 149,
+      "options": {
+        "A": "encouraged",
+        "B": "are encouraged",
+        "C": "had encouraged",
+        "D": "to be encouraged"
+      }
+    },
+    {
+      "id": "P6_T04_Q150",
+      "passageId": "P6_T04_P04",
+      "number": 150,
+      "options": {
+        "A": "unique",
+        "B": "predictable",
+        "C": "common",
+        "D": "desirable"
+      }
+    },
+    {
+      "id": "P6_T04_Q151",
+      "passageId": "P6_T04_P04",
+      "number": 151,
+      "options": {
+        "A": "disappointment",
+        "B": "importance",
+        "C": "appreciation",
+        "D": "concern"
+      }
+    },
+    {
+      "id": "P6_T04_Q152",
+      "passageId": "P6_T04_P04",
+      "number": 152,
+      "options": {
+        "A": "satisfaction",
+        "B": "satisfied",
+        "C": "satisfying",
+        "D": "satisfyingly"
+      }
+    }
+  ]
+}

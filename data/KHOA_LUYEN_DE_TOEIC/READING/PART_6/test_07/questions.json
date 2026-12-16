@@ -1,0 +1,190 @@
+{
+  "testId": "P6_T07",
+  "part": 6,
+  "test": 7,
+  "version": "44aeb1201b32ed38",
+  "passages": [
+    {
+      "id": "P6_T07_P01",
+      "position": 1,
+      "genre": "ADVERTISEMENT",
+      "body": "The Volunteer Community here at WWA is {{P6_T07_Q141}} any other volunteer opportunity.\nThat will be good news for busy people who wish to get involved to make a {{P6_T07_Q142}} in the lives of others in need, but who need an alternative to traditional volunteering. In fact, these well-meaning people are often unable to commit themselves to any charitable activity that requires {{P6_T07_Q143}} to show up at a specific time or for specific lengths of time.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T07_Q141",
+        "P6_T07_Q142",
+        "P6_T07_Q143"
+      ]
+    },
+    {
+      "id": "P6_T07_P02",
+      "position": 2,
+      "genre": "ARTICLE",
+      "body": "All the speed camera fines issued by the Traffic Authority since 1998 may be invalid because a judge in a Sydney district court ruled the photos used to convict drivers were meaningless.\nThe authority {{P6_T07_Q144}} to convict a man of driving 95 km/h in an 80 km/h zone on Bollwell Street in July last year.\nYet Judge Nicolas ruled that the photograph provided by the Traffic Authority was not {{P6_T07_Q145}} evidence, since those speed cameras were not periodically tested for accuracy.\nThe Traffic Authority said its cameras were accurate and denied the courts decision.\nIt is considering an appeal, {{P6_T07_Q146}} that every camera was subject to comprehensive tests.\nThere are almost 150 fixed speed cameras in Sydney. Last year 50 million dollars worth of speed camera fines were issued, up from 45.9 million dollars in 2006.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T07_Q144",
+        "P6_T07_Q145",
+        "P6_T07_Q146"
+      ]
+    },
+    {
+      "id": "P6_T07_P03",
+      "position": 3,
+      "genre": "NEWS REPORT",
+      "body": "During the second half of last year, prices in the oilseed moved upward. The market reacted to the prospect of less ample supplies and reduced inventories, compared with the two {{P6_T07_Q147}} years, when supplies were abundant relative to demand. The rise was more pronounced for meal and cake prices, which have also come under the influence of rising prices of wheat and feed grains. The latest forecasts for 2008 confirm that production of oilseeds may not be sufficient to meet global demand for oils and fats.\nSuch an outlook suggests that prices for oils and fats may continue rising. By contrast, the increase in prices for meals and cakes could come to a {{P6_T07_Q148}} as global output of meals is now expected {{P6_T07_Q149}} demand, leading to more rising inventories.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T07_Q147",
+        "P6_T07_Q148",
+        "P6_T07_Q149"
+      ]
+    },
+    {
+      "id": "P6_T07_P04",
+      "position": 4,
+      "genre": "LETTER",
+      "body": "Dear Absolute Card customers,\nIt has come to my {{P6_T07_Q150}} that there may be some confusion as to how to process your Absolute Card applications.\nPlease refer to any of the three methods in place to solve this problem.\nFirst, on our website you can process applications, submit sales and review all of your impending and settled transactions.\nWe have received feedback on this system from many customers and the response has been overwhelmingly positive.\nSecondly, we have The Fast App system which allows you to call our automated credit approval system and submit an application by simply entering the information {{P6_T07_Q151}} the touch tone pad on your telephone.\nFinally, you can make a call to our credit department at 1-800-703-1254 and turn in the application directly to a credit representative.\nPlease remember to {{P6_T07_Q152}} one of these three methods for credit approvals on your Absolute Card.\nIf you have any questions regarding processing applications, don’t hesitate to call our services department at 800-525-3251.\nBest regards,\nMichael Lee\nShoppers Charge Accounts\nAbsolute Card",
+      "source": "scan",
+      "questionIds": [
+        "P6_T07_Q150",
+        "P6_T07_Q151",
+        "P6_T07_Q152"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P6_T07_Q141",
+      "passageId": "P6_T07_P01",
+      "number": 141,
+      "options": {
+        "A": "other",
+        "B": "rather than",
+        "C": "similar",
+        "D": "unlike"
+      }
+    },
+    {
+      "id": "P6_T07_Q142",
+      "passageId": "P6_T07_P01",
+      "number": 142,
+      "options": {
+        "A": "gain",
+        "B": "living",
+        "C": "difference",
+        "D": "progress"
+      }
+    },
+    {
+      "id": "P6_T07_Q143",
+      "passageId": "P6_T07_P01",
+      "number": 143,
+      "options": {
+        "A": "their",
+        "B": "theirs",
+        "C": "them",
+        "D": "themselves"
+      }
+    },
+    {
+      "id": "P6_T07_Q144",
+      "passageId": "P6_T07_P02",
+      "number": 144,
+      "options": {
+        "A": "seek",
+        "B": "seeks",
+        "C": "sought",
+        "D": "will seek"
+      }
+    },
+    {
+      "id": "P6_T07_Q145",
+      "passageId": "P6_T07_P02",
+      "number": 145,
+      "options": {
+        "A": "sincere",
+        "B": "discouraging",
+        "C": "valid",
+        "D": "extra"
+      }
+    },
+    {
+      "id": "P6_T07_Q146",
+      "passageId": "P6_T07_P02",
+      "number": 146,
+      "options": {
+        "A": "state",
+        "B": "stating",
+        "C": "statement",
+        "D": "stated"
+      }
+    },
+    {
+      "id": "P6_T07_Q147",
+      "passageId": "P6_T07_P03",
+      "number": 147,
+      "options": {
+        "A": "precede",
+        "B": "preceding",
+        "C": "preceded",
+        "D": "proceedings"
+      }
+    },
+    {
+      "id": "P6_T07_Q148",
+      "passageId": "P6_T07_P03",
+      "number": 148,
+      "options": {
+        "A": "halt",
+        "B": "block",
+        "C": "clarification",
+        "D": "conservation"
+      }
+    },
+    {
+      "id": "P6_T07_Q149",
+      "passageId": "P6_T07_P03",
+      "number": 149,
+      "options": {
+        "A": "excessively",
+        "B": "to exceed",
+        "C": "in excess",
+        "D": "exceeded"
+      }
+    },
+    {
+      "id": "P6_T07_Q150",
+      "passageId": "P6_T07_P04",
+      "number": 150,
+      "options": {
+        "A": "end",
+        "B": "appreciation",
+        "C": "attention",
+        "D": "amazement"
+      }
+    },
+    {
+      "id": "P6_T07_Q151",
+      "passageId": "P6_T07_P04",
+      "number": 151,
+      "options": {
+        "A": "upon",
+        "B": "amid",
+        "C": "through",
+        "D": "throughout"
+      }
+    },
+    {
+      "id": "P6_T07_Q152",
+      "passageId": "P6_T07_P04",
+      "number": 152,
+      "options": {
+        "A": "eliminate",
+        "B": "proceed",
+        "C": "incline",
+        "D": "utilize"
+      }
+    }
+  ]
+}

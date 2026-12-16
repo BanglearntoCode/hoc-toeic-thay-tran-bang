@@ -1,0 +1,190 @@
+{
+  "testId": "P6_T10",
+  "part": 6,
+  "test": 10,
+  "version": "b46b72e023ded102",
+  "passages": [
+    {
+      "id": "P6_T10_P01",
+      "position": 1,
+      "genre": "STATEMENT",
+      "body": "There has been considerable discussion about the global shortage of nurses.\nMost underdeveloped nations do not have the qualified nurse workforce to contend {{P6_T10_Q141}} their growing health problems let alone improve the health and well-being of their people.\nFactors {{P6_T10_Q142}} in the nursing shortage vary among countries.\nGlobally, demand outpaces supply.\nWhile in developed nations advances in science brought varied treatment options, ineffective health care systems contributed to those difficult situations in underdeveloped nations.\nIn addition, increased opportunities for other careers for women and failure to {{P6_T10_Q143}} them to nursing careers are considered to have been factors.\nIn order to overcome the shortage, the supply of new nurses must be increased.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T10_Q141",
+        "P6_T10_Q142",
+        "P6_T10_Q143"
+      ]
+    },
+    {
+      "id": "P6_T10_P02",
+      "position": 2,
+      "genre": "LETTER",
+      "body": "To whom it may concern,\nLet me begin {{P6_T10_Q144}} saying thank you in advance for anything you can do to help me out of this situation. Five months ago, I started looking for a house from Nationwide Homes. At first glance, I liked my salesperson, Clark. He showed me homes in my price range, told me they had a mortgager, and asked me to pay for the appraisal costs. These costs were $400. He also told me that after the bank paid Nationwide for the appraisal costs they would refund my money to me.\nI did so as {{P6_T10_Q145}}.\nBut months later, Nationwide Homes went bankrupt.\nI haven't received my money back yet.\nI would like my money {{P6_T10_Q146}}.\nI don't know if you can help me, but my bad experience might keep someone else from making the same mistake I did.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T10_Q144",
+        "P6_T10_Q145",
+        "P6_T10_Q146"
+      ]
+    },
+    {
+      "id": "P6_T10_P03",
+      "position": 3,
+      "genre": "ANNOUNCEMENT",
+      "body": "Graduates of K4M University will have more than one reason to celebrate on graduation day. {{P6_T10_Q147}} will they be earning a diploma for their academic achievement, but they will also be venturing into a {{P6_T10_Q148}} job market. Corporations are facing more competition for new college graduates and that means higher salaries.\nAccording to a survey conducted by TOCE, engineering disciplines, including chemical, mechanical, and electrical, accounted for half of the careers in the highest demand. That's not surprising {{P6_T10_Q149}} the demand we have seen from manufacturers.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T10_Q147",
+        "P6_T10_Q148",
+        "P6_T10_Q149"
+      ]
+    },
+    {
+      "id": "P6_T10_P04",
+      "position": 4,
+      "genre": "MEMORANDUM",
+      "body": "To: Debra Fullerton\nFrom: Susan Drake\nRe: New Recycling Project\nThis past summer we implemented a new recycling project. New bins were placed at a significant number of locations throughout the city. Residents had opportunities to provide feedback on the style, positioning and location of the new recycling bins.\nAdvertisements on the bins provided residents {{P6_T10_Q150}} information about a telephone survey where they would have their voices {{P6_T10_Q151}}.\nIn addition to this survey feedback mechanism, we hired some people to conduct a street-level survey.\nPublic {{P6_T10_Q152}} to the survey were noticeable.\nIn total, approximately 4,500 surveys were completed.\nCity officials designed the survey tools and collected all of the data.\nIf you want to go over these survey results, contact me at any time.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T10_Q150",
+        "P6_T10_Q151",
+        "P6_T10_Q152"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P6_T10_Q141",
+      "passageId": "P6_T10_P01",
+      "number": 141,
+      "options": {
+        "A": "at",
+        "B": "in",
+        "C": "from",
+        "D": "with"
+      }
+    },
+    {
+      "id": "P6_T10_Q142",
+      "passageId": "P6_T10_P01",
+      "number": 142,
+      "options": {
+        "A": "involve",
+        "B": "involving",
+        "C": "involved",
+        "D": "involvement"
+      }
+    },
+    {
+      "id": "P6_T10_Q143",
+      "passageId": "P6_T10_P01",
+      "number": 143,
+      "options": {
+        "A": "extend",
+        "B": "persuade",
+        "C": "attract",
+        "D": "discourage"
+      }
+    },
+    {
+      "id": "P6_T10_Q144",
+      "passageId": "P6_T10_P02",
+      "number": 144,
+      "options": {
+        "A": "at",
+        "B": "by",
+        "C": "in",
+        "D": "on"
+      }
+    },
+    {
+      "id": "P6_T10_Q145",
+      "passageId": "P6_T10_P02",
+      "number": 145,
+      "options": {
+        "A": "request",
+        "B": "requests",
+        "C": "requested",
+        "D": "requesting"
+      }
+    },
+    {
+      "id": "P6_T10_Q146",
+      "passageId": "P6_T10_P02",
+      "number": 146,
+      "options": {
+        "A": "refund",
+        "B": "to refund",
+        "C": "refunded",
+        "D": "refunding"
+      }
+    },
+    {
+      "id": "P6_T10_Q147",
+      "passageId": "P6_T10_P03",
+      "number": 147,
+      "options": {
+        "A": "Seldom",
+        "B": "Nor",
+        "C": "No sooner",
+        "D": "Not only"
+      }
+    },
+    {
+      "id": "P6_T10_Q148",
+      "passageId": "P6_T10_P03",
+      "number": 148,
+      "options": {
+        "A": "favor",
+        "B": "favorite",
+        "C": "favorably",
+        "D": "favorable"
+      }
+    },
+    {
+      "id": "P6_T10_Q149",
+      "passageId": "P6_T10_P03",
+      "number": 149,
+      "options": {
+        "A": "give",
+        "B": "giving",
+        "C": "given",
+        "D": "to give"
+      }
+    },
+    {
+      "id": "P6_T10_Q150",
+      "passageId": "P6_T10_P04",
+      "number": 150,
+      "options": {
+        "A": "to",
+        "B": "for",
+        "C": "on",
+        "D": "with"
+      }
+    },
+    {
+      "id": "P6_T10_Q151",
+      "passageId": "P6_T10_P04",
+      "number": 151,
+      "options": {
+        "A": "hear",
+        "B": "to hear",
+        "C": "heard",
+        "D": "hearing"
+      }
+    },
+    {
+      "id": "P6_T10_Q152",
+      "passageId": "P6_T10_P04",
+      "number": 152,
+      "options": {
+        "A": "respond",
+        "B": "responding",
+        "C": "response",
+        "D": "responses"
+      }
+    }
+  ]
+}

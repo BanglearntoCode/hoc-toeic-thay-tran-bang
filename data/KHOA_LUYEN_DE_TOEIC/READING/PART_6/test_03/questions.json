@@ -1,0 +1,190 @@
+{
+  "testId": "P6_T03",
+  "part": 6,
+  "test": 3,
+  "version": "aa680f2702e31f70",
+  "passages": [
+    {
+      "id": "P6_T03_P01",
+      "position": 1,
+      "genre": "ARTICLE",
+      "body": "Is there a way to prevent jet lag? Jet lag is a sleep disturbance. {{P6_T03_Q141}} common symptoms of jet lag are fatigue and irritability.\nOne of the most recommended ways of reducing its effects is to adjust to the new time zone of your destination.\nResearch into the effects of natural light on the body {{P6_T03_Q142}} that light may help you become used to the area you visit. So, if you fly east to west, stay outside for several hours in the afternoon on the day you arrive to {{P6_T03_Q143}} yourself to the sun and get out early the next morning.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T03_Q141",
+        "P6_T03_Q142",
+        "P6_T03_Q143"
+      ]
+    },
+    {
+      "id": "P6_T03_P02",
+      "position": 2,
+      "genre": "MEMORANDUM",
+      "body": "Yesterday, November 10, at approximately 3 p.m. we had a temporary {{P6_T03_Q144}} of services. At the time, an electrician was setting up some electric outlets in the machine room, {{P6_T03_Q145}} various network servers are housed.\nWhen he was finishing up, he found a loose wire which he connected the other day, so he had to reconnect it.\nHowever, it appears that when reconnecting it, he made some mistakes. {{P6_T03_Q146}} the machines affected were the new NS3, one of the primary name servers, and Happer, which controls the new operating system. Thanks.\nBill",
+      "source": "scan",
+      "questionIds": [
+        "P6_T03_Q144",
+        "P6_T03_Q145",
+        "P6_T03_Q146"
+      ]
+    },
+    {
+      "id": "P6_T03_P03",
+      "position": 3,
+      "genre": "STATEMENT",
+      "body": "You may wish to modify an employee’s contract of employment as the nature of your business changes or you undergo changing economic circumstances, whichever it may be for you.\nPlease make sure you {{P6_T03_Q147}} yourself thoroughly with the details of the existing contracts before considering {{P6_T03_Q148}} modifications you want to make. And discuss any changes with your employees, fully explaining the reasons for any planned change and take into {{P6_T03_Q149}} the influence of the modifications on them.\nIf an agreement isn’t reached on changes, you'd better try to negotiate a new contract.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T03_Q147",
+        "P6_T03_Q148",
+        "P6_T03_Q149"
+      ]
+    },
+    {
+      "id": "P6_T03_P04",
+      "position": 4,
+      "genre": "LETTER",
+      "body": "Dear donors,\nWe are extremely grateful for your generous {{P6_T03_Q150}} to UNICEF. The money you donated will help UNICEF provide both immediate relief and long-term rehabilitation of essential services for children in need.\nOur review committee recently found that in 55 out of 80 villages, water systems have been severely damaged. Therefore, there’s an {{P6_T03_Q151}} need for expanding the distribution of bottled water and sanitation systems.\nAnother major challenge includes the threat of landmines.\nMany children are presently receiving treatment in the hospitals for injuries resulting from remnants of bombs.\nSo as to alleviate the problem, UNICEF is involved in a campaign to {{P6_T03_Q152}} people to the dangers of unexploded bombs.\nWe are appealing to you, companies, and foundations for continuous support.\nThanks again for your generosity.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T03_Q150",
+        "P6_T03_Q151",
+        "P6_T03_Q152"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P6_T03_Q141",
+      "passageId": "P6_T03_P01",
+      "number": 141,
+      "options": {
+        "A": "Much",
+        "B": "Many",
+        "C": "More",
+        "D": "The most"
+      }
+    },
+    {
+      "id": "P6_T03_Q142",
+      "passageId": "P6_T03_P01",
+      "number": 142,
+      "options": {
+        "A": "suggest",
+        "B": "suggesting",
+        "C": "suggests",
+        "D": "to suggest"
+      }
+    },
+    {
+      "id": "P6_T03_Q143",
+      "passageId": "P6_T03_P01",
+      "number": 143,
+      "options": {
+        "A": "enjoy",
+        "B": "expose",
+        "C": "take",
+        "D": "relax"
+      }
+    },
+    {
+      "id": "P6_T03_Q144",
+      "passageId": "P6_T03_P02",
+      "number": 144,
+      "options": {
+        "A": "affordability",
+        "B": "interruption",
+        "C": "status",
+        "D": "affair"
+      }
+    },
+    {
+      "id": "P6_T03_Q145",
+      "passageId": "P6_T03_P02",
+      "number": 145,
+      "options": {
+        "A": "which",
+        "B": "nearby",
+        "C": "where",
+        "D": "however"
+      }
+    },
+    {
+      "id": "P6_T03_Q146",
+      "passageId": "P6_T03_P02",
+      "number": 146,
+      "options": {
+        "A": "Among",
+        "B": "Amid",
+        "C": "So",
+        "D": "Until"
+      }
+    },
+    {
+      "id": "P6_T03_Q147",
+      "passageId": "P6_T03_P03",
+      "number": 147,
+      "options": {
+        "A": "familiarize",
+        "B": "adapt",
+        "C": "renew",
+        "D": "redeem"
+      }
+    },
+    {
+      "id": "P6_T03_Q148",
+      "passageId": "P6_T03_P03",
+      "number": 148,
+      "options": {
+        "A": "whether",
+        "B": "unless",
+        "C": "that",
+        "D": "what"
+      }
+    },
+    {
+      "id": "P6_T03_Q149",
+      "passageId": "P6_T03_P03",
+      "number": 149,
+      "options": {
+        "A": "consider",
+        "B": "considered",
+        "C": "considering",
+        "D": "consideration"
+      }
+    },
+    {
+      "id": "P6_T03_Q150",
+      "passageId": "P6_T03_P04",
+      "number": 150,
+      "options": {
+        "A": "acquisitions",
+        "B": "benefits",
+        "C": "excursion",
+        "D": "contributions"
+      }
+    },
+    {
+      "id": "P6_T03_Q151",
+      "passageId": "P6_T03_P04",
+      "number": 151,
+      "options": {
+        "A": "urgent",
+        "B": "current",
+        "C": "prior",
+        "D": "neutral"
+      }
+    },
+    {
+      "id": "P6_T03_Q152",
+      "passageId": "P6_T03_P04",
+      "number": 152,
+      "options": {
+        "A": "disregard",
+        "B": "alert",
+        "C": "volunteer",
+        "D": "promote"
+      }
+    }
+  ]
+}

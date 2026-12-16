@@ -1,0 +1,190 @@
+{
+  "testId": "P6_T05",
+  "part": 6,
+  "test": 5,
+  "version": "8279ab53f1f845fc",
+  "passages": [
+    {
+      "id": "P6_T05_P01",
+      "position": 1,
+      "genre": "LETTER",
+      "body": "Ms. Adrina Arc,\nGeneral Manager\nGarta Engineering\nArlington CA 95402\nDear Ms. Arc,\nI read about your job vacancy in the newspaper. It stated that your company is looking for individuals who possess excellent communication skills and a leadership background to train entry-level employees.\nAs my enclosed resume {{P6_T05_Q141}}, I have more than 10 years of the training experience you seek.\nI have also attached a list {{P6_T05_Q142}} all my previous supervisory work experience as required.\nPlease don’t hesitate to contact any of the people on the list. {{P6_T05_Q143}} can attest to the fact that I am a strong candidate for the position.\nI would welcome the opportunity to discuss these qualifications with you.\nPlease contact me at (352) 555-8140 at any time.\nI look forward to hearing from you soon.\nSincerely,\nDane Cook\nMarilyn Appleton\n135400 Hilltop Avenue\nMantana CA 99444\nSeptember 3, 2007\nEnclosure : Resume & list.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T05_Q141",
+        "P6_T05_Q142",
+        "P6_T05_Q143"
+      ]
+    },
+    {
+      "id": "P6_T05_P02",
+      "position": 2,
+      "genre": "ANNOUNCEMENT",
+      "body": "Dear members,\nThe Houston Book Club thanks you for {{P6_T05_Q144}} your ASAF membership.\nAnnual membership dues from September 2007 through September 2008 are $350.00.\nPlease click the purchase button below to complete your renewal process by credit card. Or if you'd like, you will {{P6_T05_Q145}} be granted an option to pay by sending us a check or money order by post. In that case, please make it payable to ASAF of Houston, P.O.Box 123756 Houston, TX 77251.\nAs our way of saying thank you, we will offer a travel certificate for a free one-night stay at your choice of 3 different hotels.\nWe hope you {{P6_T05_Q146}} to enjoy the Houston Book Club for years to come.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T05_Q144",
+        "P6_T05_Q145",
+        "P6_T05_Q146"
+      ]
+    },
+    {
+      "id": "P6_T05_P03",
+      "position": 3,
+      "genre": "ADVERTISEMENT",
+      "body": "Gardening can be a success\nDear Fellow Gardeners,\nGet valuable tips from a newly published book by Tomas Gray. In his book, the writer tells the story about {{P6_T05_Q147}} he could turn his passion of gardening into a lucrative business.\nOwing to increasing customer awareness of the hazards of using a lot of pesticides in food production, people are rushing for organic produce.\nOnly if you have a small back garden you can develop a thriving business {{P6_T05_Q148}} a couple of years, though.\nIf you want to start your own business in organic produce, Tomas Gray’s book can {{P6_T05_Q149}} you money.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T05_Q147",
+        "P6_T05_Q148",
+        "P6_T05_Q149"
+      ]
+    },
+    {
+      "id": "P6_T05_P04",
+      "position": 4,
+      "genre": "ARTICLE",
+      "body": "Concert by New York Symphony\nThe New York Symphony Orchestra is internationally recognized as having achieved a top place among prominent orchestras.\nThe NYSO will make musical history next week on October 10, 2007. An official announcement {{P6_T05_Q150}} by Maria Simpson, the former music director, yesterday.\nSingers and Actors will also be able to have the opportunity to perform in full production, accompanied {{P6_T05_Q151}} the famous orchestra and presented at the Shore Theater.\nPurchasing tickets early is {{P6_T05_Q152}}, because many fans are expected to undoubtedly rush to the concert.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T05_Q150",
+        "P6_T05_Q151",
+        "P6_T05_Q152"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P6_T05_Q141",
+      "passageId": "P6_T05_P01",
+      "number": 141,
+      "options": {
+        "A": "shows",
+        "B": "showed",
+        "C": "showing",
+        "D": "show"
+      }
+    },
+    {
+      "id": "P6_T05_Q142",
+      "passageId": "P6_T05_P01",
+      "number": 142,
+      "options": {
+        "A": "across",
+        "B": "to",
+        "C": "among",
+        "D": "of"
+      }
+    },
+    {
+      "id": "P6_T05_Q143",
+      "passageId": "P6_T05_P01",
+      "number": 143,
+      "options": {
+        "A": "He",
+        "B": "They",
+        "C": "Whose",
+        "D": "Which"
+      }
+    },
+    {
+      "id": "P6_T05_Q144",
+      "passageId": "P6_T05_P02",
+      "number": 144,
+      "options": {
+        "A": "enrolling",
+        "B": "renewing",
+        "C": "offering",
+        "D": "removing"
+      }
+    },
+    {
+      "id": "P6_T05_Q145",
+      "passageId": "P6_T05_P02",
+      "number": 145,
+      "options": {
+        "A": "lately",
+        "B": "also",
+        "C": "only",
+        "D": "then"
+      }
+    },
+    {
+      "id": "P6_T05_Q146",
+      "passageId": "P6_T05_P02",
+      "number": 146,
+      "options": {
+        "A": "have continued",
+        "B": "continued",
+        "C": "will have continued",
+        "D": "continue"
+      }
+    },
+    {
+      "id": "P6_T05_Q147",
+      "passageId": "P6_T05_P03",
+      "number": 147,
+      "options": {
+        "A": "it",
+        "B": "what",
+        "C": "how",
+        "D": "when"
+      }
+    },
+    {
+      "id": "P6_T05_Q148",
+      "passageId": "P6_T05_P03",
+      "number": 148,
+      "options": {
+        "A": "within",
+        "B": "during",
+        "C": "under",
+        "D": "besides"
+      }
+    },
+    {
+      "id": "P6_T05_Q149",
+      "passageId": "P6_T05_P03",
+      "number": 149,
+      "options": {
+        "A": "charge",
+        "B": "lose",
+        "C": "produce",
+        "D": "make"
+      }
+    },
+    {
+      "id": "P6_T05_Q150",
+      "passageId": "P6_T05_P04",
+      "number": 150,
+      "options": {
+        "A": "made",
+        "B": "will be made",
+        "C": "was made",
+        "D": "had made"
+      }
+    },
+    {
+      "id": "P6_T05_Q151",
+      "passageId": "P6_T05_P04",
+      "number": 151,
+      "options": {
+        "A": "following",
+        "B": "by",
+        "C": "beyond",
+        "D": "into"
+      }
+    },
+    {
+      "id": "P6_T05_Q152",
+      "passageId": "P6_T05_P04",
+      "number": 152,
+      "options": {
+        "A": "advice",
+        "B": "advising",
+        "C": "advisor",
+        "D": "advisable"
+      }
+    }
+  ]
+}

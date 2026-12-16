@@ -1,0 +1,190 @@
+{
+  "testId": "P6_T01",
+  "part": 6,
+  "test": 1,
+  "version": "935fcbb7dafc9fa3",
+  "passages": [
+    {
+      "id": "P6_T01_P01",
+      "position": 1,
+      "genre": "ARTICLE",
+      "body": "Ace Supplies, a Paris-based firm {{P6_T01_Q141}} in office supplies, announced its plan to relocate its headquarters.\nAfter decades of progress and growth, Ace Supplies found itself needing extra facilities. Storage rooms are also filled to capacity. {{P6_T01_Q142}}, the inadequate number of employees parking space is another concern of the company.\nBut the most important challenge that lies ahead is {{P6_T01_Q143}} to move quickly to the new headquarters without affecting work.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T01_Q141",
+        "P6_T01_Q142",
+        "P6_T01_Q143"
+      ]
+    },
+    {
+      "id": "P6_T01_P02",
+      "position": 2,
+      "genre": "ARTICLE",
+      "body": "Headhunting firms are increasingly a powerful {{P6_T01_Q144}} for many companies to find scarce high level professionals.\nSuch headhunters secure and justify their fees by searching for the most competent candidate in all areas, including the client's competitors.\nWhen a list of promising candidates is obtained, a headhunter will contact the candidates on the list to {{P6_T01_Q145}} career details and make sure he or she is still interested in the job.\nAfter this lengthy process is completed, the list will be {{P6_T01_Q146}} down to a small number of interested candidates with the best capabilities.\nOnly the list of the top candidates will be presented to their client firm, who will then contact you and negotiate terms with you in person.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T01_Q144",
+        "P6_T01_Q145",
+        "P6_T01_Q146"
+      ]
+    },
+    {
+      "id": "P6_T01_P03",
+      "position": 3,
+      "genre": "EVENT PERSONNEL ADVERTISEMENT",
+      "body": "LaDon Talent has good opportunities for part-time personnel. Positions available are part-time, mostly weekends, and typically 5-7 hours a day.\nEarn $8 for a 5-hour event plus bonuses.\nYou will be {{P6_T01_Q147}} for promoting brands by distributing brochures and samples or demonstrating products to prospective customers, {{P6_T01_Q148}} creating brand awareness of the product features.\nIf you apply for this position and it’s not available at the time, please be assured that LaDon Talent will retain your application in our files for 60 days.\nDuring this time your application will remain available for {{P6_T01_Q149}} until opportunities become open.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T01_Q147",
+        "P6_T01_Q148",
+        "P6_T01_Q149"
+      ]
+    },
+    {
+      "id": "P6_T01_P04",
+      "position": 4,
+      "genre": "MEMORANDUM",
+      "body": "To: Employees\nFrom: Palm Eastwood Personnel Manager\nSubject: Time off from work\nDate: Dec. 5, 2007\nThe {{P6_T01_Q150}} of this memo is to let the employees know about the policy on sick leave and other absences.\nTime off from work may be authorized for various reasons. Generally, when employees want to be absent for any personal {{P6_T01_Q151}}, it is subject to approval by their immediate supervisor.\nFor excessive tardiness without a valid reason or any unreported leave, even if it’s {{P6_T01_Q152}} court leave or military leave, they will receive a written warning.\nPlease be aware that three written warnings will result in dismissal.",
+      "source": "scan",
+      "questionIds": [
+        "P6_T01_Q150",
+        "P6_T01_Q151",
+        "P6_T01_Q152"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P6_T01_Q141",
+      "passageId": "P6_T01_P01",
+      "number": 141,
+      "options": {
+        "A": "is specializing",
+        "B": "specializes",
+        "C": "specialize",
+        "D": "specializing"
+      }
+    },
+    {
+      "id": "P6_T01_Q142",
+      "passageId": "P6_T01_P01",
+      "number": 142,
+      "options": {
+        "A": "Thus",
+        "B": "To the contrary",
+        "C": "Despite the fact",
+        "D": "Furthermore"
+      }
+    },
+    {
+      "id": "P6_T01_Q143",
+      "passageId": "P6_T01_P01",
+      "number": 143,
+      "options": {
+        "A": "way",
+        "B": "sent",
+        "C": "how",
+        "D": "equal"
+      }
+    },
+    {
+      "id": "P6_T01_Q144",
+      "passageId": "P6_T01_P02",
+      "number": 144,
+      "options": {
+        "A": "tool",
+        "B": "behavior",
+        "C": "content",
+        "D": "reason"
+      }
+    },
+    {
+      "id": "P6_T01_Q145",
+      "passageId": "P6_T01_P02",
+      "number": 145,
+      "options": {
+        "A": "verify",
+        "B": "feature",
+        "C": "condense",
+        "D": "notify"
+      }
+    },
+    {
+      "id": "P6_T01_Q146",
+      "passageId": "P6_T01_P02",
+      "number": 146,
+      "options": {
+        "A": "short",
+        "B": "shorting",
+        "C": "shortened",
+        "D": "shorten"
+      }
+    },
+    {
+      "id": "P6_T01_Q147",
+      "passageId": "P6_T01_P03",
+      "number": 147,
+      "options": {
+        "A": "aware",
+        "B": "eligible",
+        "C": "responsible",
+        "D": "qualified"
+      }
+    },
+    {
+      "id": "P6_T01_Q148",
+      "passageId": "P6_T01_P03",
+      "number": 148,
+      "options": {
+        "A": "if",
+        "B": "given",
+        "C": "within",
+        "D": "besides"
+      }
+    },
+    {
+      "id": "P6_T01_Q149",
+      "passageId": "P6_T01_P03",
+      "number": 149,
+      "options": {
+        "A": "consider",
+        "B": "considering",
+        "C": "considered",
+        "D": "consideration"
+      }
+    },
+    {
+      "id": "P6_T01_Q150",
+      "passageId": "P6_T01_P04",
+      "number": 150,
+      "options": {
+        "A": "advantage",
+        "B": "study",
+        "C": "purpose",
+        "D": "influence"
+      }
+    },
+    {
+      "id": "P6_T01_Q151",
+      "passageId": "P6_T01_P04",
+      "number": 151,
+      "options": {
+        "A": "proximity",
+        "B": "conclusion",
+        "C": "matters",
+        "D": "contents"
+      }
+    },
+    {
+      "id": "P6_T01_Q152",
+      "passageId": "P6_T01_P04",
+      "number": 152,
+      "options": {
+        "A": "because",
+        "B": "from",
+        "C": "due to",
+        "D": "yet"
+      }
+    }
+  ]
+}
