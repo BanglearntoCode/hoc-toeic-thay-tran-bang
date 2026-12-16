@@ -90,6 +90,7 @@ function doPost(e) {
     return fail_('BAD_JSON', 'Dữ liệu gửi lên không hợp lệ.');
   }
   if (payload && payload.action === 'submit_lesson') return handleLessonSubmit_(payload);
+  if (payload && payload.action === 'submit_toeic') return handleToeicSubmit_(payload);
 
   var input;
   try {

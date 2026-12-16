@@ -412,7 +412,7 @@
   }
 
   // ================= 2. Làm bài =================
-  function showTest(data, mode) {
+  function showTest(data, mode, student) {
     const test = data.test;
     const allIds = data.questions.map((q) => q.id);
     const byId = data.qMap;
@@ -428,6 +428,12 @@
       draft.answers && typeof draft.answers === "object";
     if (!valid) draft = null;
     const resumed = !!draft;
+    // [Gửi kết quả TOEIC] Lượt làm cả đề (đề đã có đáp án) cần họ tên + lớp trước khi bắt đầu.
+    const Sub = data.gradable ? App.ToeicSubmit : null;
+    if (mode === "full" && Sub && !student && !(draft && Sub.validStudent(draft.student))) {
+      setFocus(true);
+      return Sub.ask(C.container, { part: 4, testNumber: test.number, resumed }, (s) => showTest(data, mode, s));
+    }
     if (!draft && mode === "retry") {
       const base = attemptsOf(test.id).filter((a) => a.mode === "full" && a.score).pop();
       const scope = base ? retryIds(base, data) : [];
@@ -435,6 +441,7 @@
       draft = newDraft(test, mode, allIds, scope);
     }
     if (!draft) draft = newDraft(test, "full", allIds, allIds);
+    if (mode === "full" && student) draft.student = student;
     if (!draft.flags || typeof draft.flags !== "object") draft.flags = {};
     Object.keys(draft.answers).forEach((id) => { if (!byId.has(id) || LETTERS.indexOf(draft.answers[id]) === -1) delete draft.answers[id]; });
     Object.keys(draft.flags).forEach((id) => { if (!byId.has(id) || draft.flags[id] !== true) delete draft.flags[id]; });
@@ -675,6 +682,13 @@
       submitted = true;
       removeKey(key);
       if (!saved) App.toast && App.toast("Không lưu được bài trên máy này. Kết quả chỉ hiển thị lần này.");
+      // [Gửi kết quả TOEIC] Gửi tóm tắt kết quả đã chấm (chỉ lượt làm cả đề). Câu không tính điểm không vào tổng
+      // và không vào danh sách câu sai; câu bỏ trống tính là câu sai.
+      if (mode === "full" && Sub && att.graded) {
+        Sub.submit({ attemptId: att.attemptId, part: 4, testNumber: test.number, student: draft.student,
+          submittedAt: att.submittedAt, correct: att.score.correct, total: att.score.total,
+          wrong: scope.filter((id) => att.results[id] === "wrong" || att.results[id] === "blank").map((id) => byId.get(id).number) });
+      }
       const keep = player;
       keep.stopClip();
       session.cleanup = null;
@@ -851,6 +865,8 @@
           chip("is-blank", "Đánh dấu: " + att.flagged)));
     }
 
+    // [Gửi kết quả TOEIC] Trạng thái gửi kết quả cho giáo viên (chỉ hiện với lượt có bản gửi).
+    const sendSt = att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null;
     const toRetry = graded ? retryIds(att, data) : [];
     const startRetry = () => {
       writeJson(draftKey(test.id, "retry"), newDraft(test, "retry", data.questions.map((q) => q.id), toRetry));
@@ -874,6 +890,7 @@
     appendAll(C.container,
       header(data, (att.mode === "retry" ? "Lượt luyện lại" : "Bài làm cả đề") + (attIndex ? " · lượt " + attIndex : "") + (att.submittedAt ? " · nộp lúc " + fmtDate(att.submittedAt) : "")),
       scoreSection,
+      sendSt || "",
       el("div", { class: "p1-result-actions btn-row" },
         el("button", { class: "btn", type: "button", onclick: restart }, "Làm lại đề"),
         graded ? el("button", { class: "btn btn-outline", type: "button", disabled: !toRetry.length, onclick: startRetry },

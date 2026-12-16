@@ -342,7 +342,19 @@
     const test = paper.test;
     const key = draftKey(test.testId, mode);
     const stored = readJson(key);
-    if (validDraft(stored, paper, mode)) return runTest(paper, skills, mode, stored, true);
+    if (validDraft(stored, paper, mode)) {
+      // [Gửi kết quả TOEIC] Bài làm dở cũ chưa có thông tin học sinh: hỏi rồi làm tiếp đúng bài đó (không tạo lượt mới).
+      const Sub = App.ToeicSubmit;
+      if (mode === "full" && Sub && !Sub.validStudent(stored.student)) {
+        setFocus(true);
+      return Sub.ask(C.container, { part: 5, testNumber: test.number, resumed: true }, (s) => {
+          stored.student = s;
+          writeJson(key, stored);
+          runTest(paper, skills, mode, stored, true);
+        });
+      }
+      return runTest(paper, skills, mode, stored, true);
+    }
     const staleVersion = stored && stored.testId === test.testId && stored.version && stored.version !== paper.version;
     if (stored) removeKey(key); // không ghép bài khác phiên bản / sai cấu trúc
     if (mode === "retry") {
@@ -357,15 +369,22 @@
     const shufQ = el("input", { type: "checkbox" });
     const shufO = el("input", { type: "checkbox" });
     const startBtn = el("button", { class: "btn", type: "button" }, "Bắt đầu làm bài");
+    // [Gửi kết quả TOEIC] Form thông tin học sinh ngay trên màn hình bắt đầu.
+    const Sub = App.ToeicSubmit;
+    const F = Sub ? Sub.fields({ part: 5, testNumber: test.number }) : null;
     startBtn.addEventListener("click", () => {
+      const student = F ? F.read() : null;
+      if (F && !student) return; // chưa đủ thông tin: chưa tạo lượt, chưa bấm giờ
       const ids = paper.questions.map((q) => q.id);
       const d = newDraft(paper, "full", shufQ.checked ? shuffled(ids) : ids, shufO.checked, { shuffleQuestions: shufQ.checked, shuffleOptions: shufO.checked });
+      if (student) d.student = student;
       writeJson(draftKey(test.testId, "full"), d);
       runTest(paper, skills, "full", d, false);
     });
     C.container.innerHTML = "";
     appendAll(C.container,
       header(paper, "Reading Part 5 · Incomplete Sentences – Hoàn thành câu"),
+      F ? el("div", { class: "tsub-start-card" }, F.node) : null,
       staleVersion ? el("p", { class: "alert alert-warn" }, "Đề đã được cập nhật phiên bản mới. Bài làm dở của phiên bản cũ không thể ghép vào nên em bắt đầu lượt mới nhé.") : null,
       el("section", { class: "p5-start" },
         el("p", {}, "Đề có " + paper.questions.length + " câu (câu " + paper.questions[0].number + "–" + paper.questions[paper.questions.length - 1].number + "). Mỗi câu chọn một trong bốn phương án A–D."),
@@ -376,8 +395,8 @@
         el("p", { class: "muted" }, "Mặc định giữ nguyên thứ tự như đề in. Thứ tự đã chọn được giữ cố định trong cả lượt làm."),
         keyNote(),
         storageNote(),
-        el("div", { class: "btn-row" }, startBtn)));
-    startBtn.focus();
+        el("div", { class: "btn-row" }, startBtn, F ? el("a", { class: "btn btn-ghost", href: "#" }, "Quay lại") : null)));
+    if (F) F.focus(); else startBtn.focus();
   }
 
   function newDraft(paper, mode, order, shuffleOptions, settings) {
@@ -555,6 +574,13 @@
       submitted = true;
       removeKey(key);
       if (saved === "fail") App.toast && App.toast("Không lưu được bài trên máy này. Kết quả chỉ hiển thị lần này.");
+      // [Gửi kết quả TOEIC] Gửi tóm tắt kết quả vừa chấm (chỉ lượt làm cả đề). Số câu là số gốc trong đề
+      // (không phụ thuộc thứ tự đảo); câu bỏ trống tính là câu sai.
+      if (mode === "full" && App.ToeicSubmit) {
+        App.ToeicSubmit.submit({ attemptId: att.attemptId, part: 5, testNumber: test.number, student: draft.student,
+          submittedAt: att.submittedAt, correct: res.correct, total: res.total,
+          wrong: res.details.filter((d) => d.status !== "correct").map((d) => paper.byId.get(d.id).number) });
+      }
       session.persist = null;
       teardown();
       const n = attemptsOf(test.testId).findIndex((a) => a.attemptId === att.attemptId) + 1;
@@ -732,6 +758,7 @@
       appendAll(C.container,
         header(paper, subtitle),
         scoreSection,
+        att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
         keyNote(),
         el("div", { class: "p1-result-actions btn-row" },
           el("a", { class: "btn", href: hashFor(test, "full") }, "Làm lại cả đề"),

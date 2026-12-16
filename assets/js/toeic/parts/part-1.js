@@ -383,7 +383,7 @@
   }
 
   // ================= 2. Làm bài =================
-  function showTest(data, mode) {
+  function showTest(data, mode, student) {
     const test = data.test;
     const allIds = data.questions.map((q) => q.id);
     const byId = {};
@@ -397,6 +397,12 @@
       Array.isArray(draft.scope) && draft.scope.length && draft.scope.every((id) => byId[id]) && draft.answers && typeof draft.answers === "object";
     if (!valid) draft = null;
     const resumed = !!draft;
+    // [Gửi kết quả TOEIC] Lượt làm cả đề cần họ tên + lớp trước khi bắt đầu (bài dở cũ chưa có thì hỏi rồi làm tiếp).
+    const Sub = App.ToeicSubmit;
+    if (mode === "full" && Sub && !student && !(draft && Sub.validStudent(draft.student))) {
+      setFocus(true);
+      return Sub.ask(C.container, { part: 1, testNumber: test.number, resumed }, (s) => showTest(data, mode, s));
+    }
     if (!draft && mode === "retry") {
       const base = latestAttempt(test.id, "full");
       const scope = base ? allIds.filter((id) => base.results && base.results[id] !== "correct") : [];
@@ -407,6 +413,7 @@
       draft = newDraft(test, mode, allIds, scope);
     }
     if (!draft) draft = newDraft(test, "full", allIds, allIds);
+    if (mode === "full" && student) draft.student = student;
     // Bỏ đáp án không còn hợp lệ
     Object.keys(draft.answers).forEach((id) => { if (!byId[id] || LETTERS.indexOf(draft.answers[id]) === -1) delete draft.answers[id]; });
     const scope = draft.scope;
@@ -557,6 +564,12 @@
       submitted = true;
       removeKey(key);
       if (!saved) App.toast && App.toast("Không lưu được kết quả trên máy này. Kết quả chỉ hiển thị lần này.");
+      // [Gửi kết quả TOEIC] Gửi tóm tắt kết quả đã chấm (chỉ lượt làm cả đề). Câu bỏ trống tính là câu sai.
+      if (mode === "full" && Sub) {
+        Sub.submit({ attemptId: attempt.attemptId, part: 1, testNumber: test.number, student: draft.student,
+          submittedAt: attempt.submittedAt, correct, total,
+          wrong: scope.filter((id) => results[id] !== "correct").map((id) => byId[id].number) });
+      }
       // Chuyển sang kết quả, giữ nguyên trình phát audio đang dùng (không phát lại từ đầu).
       const keep = player;
       session.cleanup = () => { document.removeEventListener("keydown", onKey); };
@@ -721,6 +734,9 @@
       reviewBox);
     renderNav();
     renderReview();
+    // [Gửi kết quả TOEIC] Trạng thái gửi kết quả cho giáo viên (chỉ hiện với lượt có bản gửi).
+    const sendSt = att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null;
+    if (sendSt) C.container.querySelector(".p1-score").after(sendSt);
     session = { persist: null, cleanup: () => { player.stop(); if (zoomDialog && zoomDialog.open) zoomDialog.close(); } };
   }
 
