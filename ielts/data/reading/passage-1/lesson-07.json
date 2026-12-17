@@ -1,0 +1,468 @@
+{
+  "id": "ielts-r-p1-07",
+  "title": "The Lord Howe Island Stick Insect",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "status": "published",
+  "types": [
+    "true_false_not_given",
+    "note_completion"
+  ],
+  "schemaVersion": 2,
+  "revision": 1,
+  "skill": "reading",
+  "passageNumber": 1,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid. The survey team found nine adult insects and took seven to join the captive breeding programme. Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate. 'This species is very cryptic and hard to detect as they have an incredible ability to hide and camouflage themselves,' says a threatened species officer with the department."
+    },
+    {
+      "id": "p2",
+      "label": "B",
+      "text": "Ball's Pyramid, a steep volcanic sea stack rising 572 metres out of the ocean about 23 kilometres from Lord Howe Island, is the only place in the world where the insect still survives in the wild. Known to science as Dryococelus australis, the insect is large and wingless. It grows to around 15 centimetres. On Ball's Pyramid, adults are nocturnal and spend the night eating the leaf tips of a single shrub species (Melaleuca howeana). Newly hatched young, known as nymphs, are bright green and, unlike the adults, active by day. Older insects are darker, a colour difference linked to camouflage."
+    },
+    {
+      "id": "p3",
+      "label": "C",
+      "text": "The insect is named after Lord Howe Island, off the coast of New South Wales, where it was once abundant and survived until the early twentieth century. In 1918 the supply ship Makambo ran aground there, and black rats became established on the island. These rats are blamed for the loss of the stick insect. Within two years none could be found, and for many years the species was generally believed to be extinct."
+    },
+    {
+      "id": "p4",
+      "label": "D",
+      "text": "The first indication of survival came in 1964, when a dead insect was found on Ball's Pyramid. Nearly four decades later, a small team that included two government scientists landed on the Pyramid. In daylight they found nothing but droppings beneath a bush, and it wasn't until two of them returned that night that they came upon three live insects – two adult females and a young green nymph – on a single Melaleuca howeana shrub. On a visit the following year, 24 live insects were counted."
+    },
+    {
+      "id": "p5",
+      "label": "E",
+      "text": "One night in February 2003, two pairs of insects were collected from Ball's Pyramid and carried in specially designed tubes to two breeding facilities in mainland Australia. One pair went to a private breeder in Sydney, where the female laid 21 eggs in her first two weeks at the facility; however, the male died 29 days after collection and the female the following day, and eight nymphs eventually hatched from her eggs. Meanwhile, the other pair went to Melbourne Zoo, where Patrick Honan, the head of the zoo's invertebrate department, named them Adam and Eve. Eve nearly died, but Honan revived her by dripping into her mouth a mixture of ground melaleuca leaves, sugar and calcium. She lived for 15 months and laid about 250 eggs, from which 71 young hatched. The first of these nymphs emerged that September, on the day Australia dedicates each year to its threatened species."
+    },
+    {
+      "id": "p6",
+      "label": "F",
+      "text": "Four males from Melbourne were subsequently exchanged for four males from Sydney, and more than a decade later a further female was collected from Ball's Pyramid in order to widen the gene pool of a captive population that had by then produced more than 14,000 nymphs at Melbourne Zoo."
+    },
+    {
+      "id": "p7",
+      "label": "G",
+      "text": "The living insects differ noticeably in form from museum specimens collected on Lord Howe Island, raising the question of whether they are the same species. In 2017 the biologist Mikheyev, then working in Japan, led a team that compared the DNA of the two groups for a study in the journal Current Biology. Yet this comparison showed the two groups to differ by less than one per cent. 'We found what everyone hoped to find – that despite some significant morphological differences, these are indeed the same species,' says Mikheyev. 'Unlike most stories involving extinction, this one gives us a unique second chance.'"
+    },
+    {
+      "id": "p8",
+      "label": "H",
+      "text": "Any return to Lord Howe Island, of course, depended on eliminating the rats. A baiting operation to exterminate the island's black rats was carried out in 2019, and in 2023 the island was declared free of them. The chief executive of the board that administers the island has already indicated where the first insects would go. 'Based on the scientific advice, the first place they would be brought back to would be in the remote areas of the permanent park preserve,' she says."
+    },
+    {
+      "id": "p9",
+      "label": "I",
+      "text": "There are also colonies abroad, in zoos such as Bristol Zoo in the UK. Eggs sent from Bristol founded a colony at Prague Zoo, which recently hatched 13 insects, the first ever successfully bred in the Czech Republic. According to Melbourne Zoo, its colony of between 700 and 800 live insects, a total that varies with the season, has produced 19 generations from five wild-caught founders. Rohan Cleave, who manages the zoo's breeding programme, says the genes of the seven wild insects taken from Ball's Pyramid this year mean a stronger species that could eventually be returned to the wild."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "g1",
+      "type": "true_false_not_given",
+      "questions": [
+        {
+          "id": "ielts-r-p1-07-q01",
+          "number": 1,
+          "prompt": "Fewer than half of the adult stick insects spotted during the recent survey were taken into captivity.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "The survey team found nine adult insects and took seven to join the captive breeding programme.",
+            "role": "proof"
+          },
+          "explanationVi": "Bắt 7 trong 9 cá thể trưởng thành là hơn một nửa, trái với fewer than half.",
+          "keywords": [
+            "nine adult insects"
+          ],
+          "paraphrases": [
+            {
+              "text": "nine adult insects",
+              "equivalent": "nine mature individuals"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q02",
+          "number": 2,
+          "prompt": "On Ball’s Pyramid, adult stick insects feed on a variety of plants at night.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "On Ball's Pyramid, adults are nocturnal and spend the night eating the leaf tips of a single shrub species (Melaleuca howeana).",
+            "role": "proof"
+          },
+          "explanationVi": "Con trưởng thành chỉ ăn ngọn lá của một loài cây bụi tại đây. A variety đòi hỏi nhiều loài.",
+          "keywords": [
+            "single shrub species"
+          ],
+          "paraphrases": [
+            {
+              "text": "single shrub species",
+              "equivalent": "only one type of shrub"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q03",
+          "number": 3,
+          "prompt": "Nymphs and adults of the Lord Howe Island stick insect are active at different times of the day.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "On Ball's Pyramid, adults are nocturnal and spend the night eating the leaf tips of a single shrub species (Melaleuca howeana). Newly hatched young, known as nymphs, are bright green and, unlike the adults, active by day.",
+            "role": "proof"
+          },
+          "explanationVi": "Con non hoạt động ban ngày còn con trưởng thành kiếm ăn ban đêm, nên thời điểm khác nhau.",
+          "keywords": [
+            "active by day"
+          ],
+          "paraphrases": [
+            {
+              "text": "active by day",
+              "equivalent": "active in daylight"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q04",
+          "number": 4,
+          "prompt": "The stick insect had already died out on Lord Howe Island before the Makambo was stranded there.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "In 1918 the supply ship Makambo ran aground there, and black rats became established on the island. These rats are blamed for the loss of the stick insect. Within two years none could be found, and for many years the species was generally believed to be extinct.",
+            "role": "proof"
+          },
+          "explanationVi": "Chuột xuất hiện sau khi tàu mắc cạn năm 1918. Côn trùng biến mất sau sự kiện này.",
+          "keywords": [
+            "ran aground"
+          ],
+          "paraphrases": [
+            {
+              "text": "ran aground",
+              "equivalent": "became stranded"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q05",
+          "number": 5,
+          "prompt": "A climber discovered the body of a stick insect on Ball’s Pyramid in 1964.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "The first indication of survival came in 1964, when a dead insect was found on Ball's Pyramid.",
+            "role": "context"
+          },
+          "explanationVi": "Bài xác nhận năm và địa điểm nhưng dùng thể bị động, không xác định người phát hiện có phải nhà leo núi hay không.",
+          "keywords": [
+            "was found"
+          ],
+          "paraphrases": [
+            {
+              "text": "was found",
+              "equivalent": "was discovered"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q06",
+          "number": 6,
+          "prompt": "The insects removed from the wild in 2003 were chosen because they looked the healthiest.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "One night in February 2003, two pairs of insects were collected from Ball's Pyramid and carried in specially designed tubes to two breeding facilities in mainland Australia.",
+            "role": "context"
+          },
+          "explanationVi": "Bài mô tả số lượng và cách vận chuyển năm 2003 nhưng không nêu tiêu chí chọn cá thể khỏe nhất.",
+          "keywords": [
+            "two pairs"
+          ],
+          "paraphrases": [
+            {
+              "text": "two pairs",
+              "equivalent": "four insects"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q07",
+          "number": 7,
+          "prompt": "Honan saved Eve’s life with a blend of crushed foliage, sugar and calcium.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "Eve nearly died, but Honan revived her by dripping into her mouth a mixture of ground melaleuca leaves, sugar and calcium.",
+            "role": "proof"
+          },
+          "explanationVi": "Honan cứu Eve bằng lá nghiền, đường và canxi. Cả ba thành phần đều khớp.",
+          "keywords": [
+            "revived"
+          ],
+          "paraphrases": [
+            {
+              "text": "revived",
+              "equivalent": "saved from near death"
+            }
+          ]
+        }
+      ],
+      "sections": [],
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "instruction": "Do the statements agree with the information in the passage? Choose TRUE if the statement agrees, FALSE if it contradicts the text, or NOT GIVEN if the text does not say.",
+      "range": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "note_completion",
+      "questions": [
+        {
+          "id": "ielts-r-p1-07-q08",
+          "number": 8,
+          "prompt": "Mikheyev’s team compared the two groups’ ____ and found a difference of less than one per cent.",
+          "acceptedAnswers": [
+            "DNA"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "In 2017 the biologist Mikheyev, then working in Japan, led a team that compared the DNA of the two groups for a study in the journal Current Biology. Yet this comparison showed the two groups to differ by less than one per cent.",
+            "role": "proof"
+          },
+          "explanationVi": "Nhóm nghiên cứu so sánh DNA của hai nhóm, không so mức chênh lệch hình thái bằng phần trăm.",
+          "keywords": [
+            "compared"
+          ],
+          "paraphrases": [
+            {
+              "text": "compared",
+              "equivalent": "examined for differences"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q09",
+          "number": 9,
+          "prompt": "The island was declared free of ____ in 2023.",
+          "acceptedAnswers": [
+            "rats"
+          ],
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "Any return to Lord Howe Island, of course, depended on eliminating the rats. A baiting operation to exterminate the island's black rats was carried out in 2019, and in 2023 the island was declared free of them.",
+            "role": "proof"
+          },
+          "explanationVi": "Them trong câu tuyên bố năm 2023 thay cho rats. Chỉ dùng một từ nên bỏ tính từ black.",
+          "keywords": [
+            "eliminating"
+          ],
+          "paraphrases": [
+            {
+              "text": "eliminating",
+              "equivalent": "getting rid of"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q10",
+          "number": 10,
+          "prompt": "The first release site would be chosen on the basis of scientific ____.",
+          "acceptedAnswers": [
+            "advice"
+          ],
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "'Based on the scientific advice, the first place they would be brought back to would be in the remote areas of the permanent park preserve,' she says.",
+            "role": "proof"
+          },
+          "explanationVi": "Địa điểm thả đầu tiên phụ thuộc tư vấn khoa học. Sau scientific cần danh từ advice.",
+          "keywords": [
+            "based on"
+          ],
+          "paraphrases": [
+            {
+              "text": "based on",
+              "equivalent": "guided by"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q11",
+          "number": 11,
+          "prompt": "Prague Zoo’s colony began with ____ sent from Bristol Zoo.",
+          "acceptedAnswers": [
+            "eggs"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "Eggs sent from Bristol founded a colony at Prague Zoo, which recently hatched 13 insects, the first ever successfully bred in the Czech Republic.",
+            "role": "proof"
+          },
+          "explanationVi": "Trứng từ Bristol tạo nên quần thể tại Prague. Điền eggs, không điền số con nở.",
+          "keywords": [
+            "founded a colony"
+          ],
+          "paraphrases": [
+            {
+              "text": "founded a colony",
+              "equivalent": "started a breeding group"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q12",
+          "number": 12,
+          "prompt": "The number of live insects at Melbourne Zoo changes with the ____.",
+          "acceptedAnswers": [
+            "season"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "According to Melbourne Zoo, its colony of between 700 and 800 live insects, a total that varies with the season, has produced 19 generations from five wild-caught founders.",
+            "role": "proof"
+          },
+          "explanationVi": "Số cá thể sống dao động từ 700 đến 800 tùy theo mùa. Sau the cần season số ít.",
+          "keywords": [
+            "varies with"
+          ],
+          "paraphrases": [
+            {
+              "text": "varies with",
+              "equivalent": "changes according to"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-07-q13",
+          "number": 13,
+          "prompt": "Cleave expects the ____ of seven wild insects to make the species stronger.",
+          "acceptedAnswers": [
+            "genes"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "Rohan Cleave, who manages the zoo's breeding programme, says the genes of the seven wild insects taken from Ball's Pyramid this year mean a stronger species that could eventually be returned to the wild.",
+            "role": "proof"
+          },
+          "explanationVi": "Cleave nhấn mạnh đóng góp di truyền của bảy cá thể, nên dùng genes. DNA xuất hiện trong nghiên cứu khác.",
+          "keywords": [
+            "a stronger species"
+          ],
+          "paraphrases": [
+            {
+              "text": "a stronger species",
+              "equivalent": "greater resilience"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "The genetic study",
+          "numbers": [
+            8
+          ]
+        },
+        {
+          "title": "Preparing Lord Howe Island",
+          "numbers": [
+            9,
+            10
+          ]
+        },
+        {
+          "title": "Zoo colonies and the future",
+          "numbers": [
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "instruction": "Complete the notes. Choose ONE WORD ONLY from the passage for each answer.",
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      },
+      "range": [
+        8,
+        13
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "term": "nine adult insects",
+      "meaningEn": "nine mature individuals",
+      "question": 1,
+      "meaningVi": "chín cá thể trưởng thành"
+    },
+    {
+      "term": "active by day",
+      "meaningEn": "active in daylight",
+      "question": 3,
+      "meaningVi": "hoạt động ban ngày"
+    },
+    {
+      "term": "compared",
+      "meaningEn": "examined for differences",
+      "question": 8,
+      "meaningVi": "đã so sánh"
+    },
+    {
+      "term": "eliminating",
+      "meaningEn": "getting rid of",
+      "question": 9,
+      "meaningVi": "loại bỏ"
+    },
+    {
+      "term": "based on",
+      "meaningEn": "guided by",
+      "question": 10,
+      "meaningVi": "dựa trên"
+    },
+    {
+      "term": "founded a colony",
+      "meaningEn": "started a breeding group",
+      "question": 11,
+      "meaningVi": "gây dựng một quần thể"
+    },
+    {
+      "term": "varies with",
+      "meaningEn": "changes according to",
+      "question": 12,
+      "meaningVi": "thay đổi theo"
+    },
+    {
+      "term": "a stronger species",
+      "meaningEn": "greater resilience",
+      "question": 13,
+      "meaningVi": "một loài có sức chống chịu tốt hơn"
+    }
+  ]
+}

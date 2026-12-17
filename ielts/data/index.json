@@ -1,0 +1,53 @@
+{
+  "id": "ielts",
+  "title": "IELTS",
+  "skills": [
+    {
+      "id": "listening",
+      "title": "Listening · Nghe",
+      "status": "coming_soon"
+    },
+    {
+      "id": "reading",
+      "title": "Reading · Đọc",
+      "status": "available",
+      "passages": [
+        {
+          "id": "passage-1",
+          "title": "Passage 1",
+          "status": "available",
+          "index": "reading/passage-1/index.json"
+        },
+        {
+          "id": "passage-2",
+          "title": "Passage 2",
+          "status": "coming_soon"
+        },
+        {
+          "id": "passage-3",
+          "title": "Passage 3",
+          "status": "coming_soon"
+        },
+        {
+          "id": "full-test",
+          "title": "Full Test",
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "Writing · Viết",
+      "status": "coming_soon"
+    }
+  ],
+  "labels": {
+    "coming_soon": "Coming soon"
+  },
+  "schemaVersion": 2,
+  "track": "Academic",
+  "modes": [
+    "practice",
+    "test"
+  ]
+}
