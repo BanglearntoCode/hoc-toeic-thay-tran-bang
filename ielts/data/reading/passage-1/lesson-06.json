@@ -1,0 +1,463 @@
+{
+  "id": "ielts-r-p1-06",
+  "title": "The Whale Goes to Court",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "status": "published",
+  "types": [
+    "true_false_not_given",
+    "note_completion"
+  ],
+  "schemaVersion": 2,
+  "revision": 1,
+  "skill": "reading",
+  "passageNumber": 1,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "In 1818, a whale became the subject of a controversial court case in New York City. The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified. However, an oil merchant named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil and whales were not fish. The state disagreed, and so a date was set for a court to decide not a question of law, but the answer to a more fundamental question: Is a whale a fish?"
+    },
+    {
+      "id": "p2",
+      "label": "B",
+      "text": "As simple as that question may appear today, the answer was far from obvious in the early nineteenth century. Indeed, the public debate in New York sparked off by the trial was sensational. At stake was nothing less than what most regarded as the order of nature. According to the commonly accepted scheme of things, if an animal was not a beast or a bird, it was a fish, regardless of whether it breathed air or suckled its young. For as long as anyone could remember, all non-human creatures had been organized according to the categories of birds, beasts, or fish. For the average person, the answer seemed perfectly obvious: whales swam in the sea and therefore they were fish."
+    },
+    {
+      "id": "p3",
+      "label": "C",
+      "text": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things. Barely half a century old in 1818, the Linnaean system controversially classified whales as mammals because they shared two mammalian characteristics: they were warm-blooded and breathed air."
+    },
+    {
+      "id": "p4",
+      "label": "D",
+      "text": "So the trial began in December 1818. Judd's defense lawyers chose as their star witness one of New York's most prominent figures, the congressman Samuel Mitchill. Referred to as a ‘living encyclopedia’ and a ‘walking library,’ Mitchill was a renowned natural history lecturer at the College of Physicians and Surgeons who liked to dare his students to test his knowledge of the natural world. ‘Show me the fin, and I will name the fish,’ he boasted. Scientifically, it was an open-and-shut case, and Judd's defense lawyers believed they only had to do one simple thing to win the trial: insist that it be decided by biology alone. Mitchill seemed fully qualified for this role."
+    },
+    {
+      "id": "p5",
+      "label": "E",
+      "text": "But this is where the case becomes interesting, and is the reason why the trial of the whale is not some dusty nineteenth-century obscurity. For rather than debate Mitchill on his area of expertise, lawyers for the New York City fish-oil inspectors chose a different tack. Lead counsel William Sampson turned the trial into a contest between scientific learning and common sense, by asking plain-spoken whalers to make their case before the jury."
+    },
+    {
+      "id": "p6",
+      "label": "F",
+      "text": "The crux of Sampson's case was the trial's implication with regard to humans: should Judd be found not guilty? Sampson told jury members that if they accepted Mitchill's testimony on whales, they were obliged to accept a lower place for their own kind in the natural order. As a result, Mitchill's day in court did not go smoothly, not least because he was forced to acknowledge serious disputes among his peers regarding exactly how to classify biological organisms. Sampson then took aim at Mitchill himself and what he represented: privileged aristocrats from the scientific community who had lost touch with reality. The smooth-talking Sampson then claimed Mitchill's beliefs had their origin in Europe - something he rightly judged would infuriate the citizens of always-independent New York. This revolutionary new thinking, Sampson claimed, was something that honest working New Yorkers could do without. No longer was this a case about barrels of oil; but the proper place of scientific knowledge in the U.S.A."
+    },
+    {
+      "id": "p7",
+      "label": "G",
+      "text": "Ultimately, what won the case for Samuel Judd were not Mitchill's scientific arguments, but testimony from a different sphere altogether. In New York's markets, the merchants implicitly understood that whale oil and fish oil were not the same: whale oil could be used as a fuel for lamps because it could be burned without giving off smoke; fish oil, on the other hand, was nasty, impure stuff used primarily in tanning leather. In the end, it was this testimony that led to Judd's victory."
+    },
+    {
+      "id": "p8",
+      "label": "H",
+      "text": "The trial of the whale still has relevance today, when the court of public opinion remains easily swayed by skeptics. The 1818 trial was really about this question: who gets to decide on the place of the natural world in the human world — scientific experts or public opinion? Whether the issue today is the effects of human activity on the climate of this planet, or one of many other contemporary topics, the legacy of Judd's case continues to be of relevance."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "g1",
+      "type": "true_false_not_given",
+      "questions": [
+        {
+          "id": "ielts-r-p1-06-q01",
+          "number": 1,
+          "prompt": "New York first imposed the fish-oil inspection charge in 1818.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "In 1818, a whale became the subject of a controversial court case in New York City. The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+            "role": "proof"
+          },
+          "explanationVi": "1818 là năm xảy ra vụ kiện. Luật thu phí đã có trước đó nên không phải được ban hành năm này.",
+          "keywords": [
+            "old law"
+          ],
+          "paraphrases": [
+            {
+              "text": "old law",
+              "equivalent": "pre-existing rule"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q02",
+          "number": 2,
+          "prompt": "Judd believed that the fee did not apply to whale oil.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "However, an oil merchant named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil and whales were not fish.",
+            "role": "proof"
+          },
+          "explanationVi": "Judd cho rằng cá voi không phải cá nên dầu cá voi không thuộc diện kiểm tra thu phí.",
+          "keywords": [
+            "refused to pay"
+          ],
+          "paraphrases": [
+            {
+              "text": "refused to pay",
+              "equivalent": "disputed the charge"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q03",
+          "number": 3,
+          "prompt": "Judd had previously had disputes with city officials.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+            "role": "context"
+          },
+          "explanationVi": "Bài nêu vụ tranh chấp hiện tại, không cho biết Judd từng gặp rắc rối với giới chức trước đó hay chưa.",
+          "keywords": [
+            "city officials"
+          ],
+          "paraphrases": [
+            {
+              "text": "city officials",
+              "equivalent": "municipal authorities"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q04",
+          "number": 4,
+          "prompt": "The trial attracted considerable public attention in New York.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "Indeed, the public debate in New York sparked off by the trial was sensational.",
+            "role": "proof"
+          },
+          "explanationVi": "Cuộc tranh luận gây xôn xao ở New York cho thấy công chúng rất quan tâm.",
+          "keywords": [
+            "public debate"
+          ],
+          "paraphrases": [
+            {
+              "text": "public debate",
+              "equivalent": "widespread public interest"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q05",
+          "number": 5,
+          "prompt": "The traditional system divided non-human animals into three categories.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "For as long as anyone could remember, all non-human creatures had been organized according to the categories of birds, beasts, or fish.",
+            "role": "proof"
+          },
+          "explanationVi": "Cách phân loại cũ chia sinh vật ngoài con người thành chim, thú hoặc cá, đúng ba nhóm.",
+          "keywords": [
+            "birds, beasts, or fish"
+          ],
+          "paraphrases": [
+            {
+              "text": "birds, beasts, or fish",
+              "equivalent": "three traditional categories"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q06",
+          "number": 6,
+          "prompt": "Ordinary people generally ranked fish below all other creatures.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "For the average person, the answer seemed perfectly obvious: whales swam in the sea and therefore they were fish.",
+            "role": "context"
+          },
+          "explanationVi": "Người dân xem cá voi là cá vì nó bơi dưới biển. Không có nhận định rằng cá ở bậc thấp nhất.",
+          "keywords": [
+            "average person"
+          ],
+          "paraphrases": [
+            {
+              "text": "average person",
+              "equivalent": "ordinary people"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q07",
+          "number": 7,
+          "prompt": "The Linnaean classification left whales out altogether in 1818.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "Barely half a century old in 1818, the Linnaean system controversially classified whales as mammals because they shared two mammalian characteristics: they were warm-blooded and breathed air.",
+            "role": "proof"
+          },
+          "explanationVi": "Hệ Linnaeus xếp cá voi vào động vật có vú. Đã xếp loại nghĩa là không loại khỏi hệ thống.",
+          "keywords": [
+            "classified whales"
+          ],
+          "paraphrases": [
+            {
+              "text": "classified whales",
+              "equivalent": "included whales in a category"
+            }
+          ]
+        }
+      ],
+      "sections": [],
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "instruction": "Do the statements agree with the information in the passage? Choose TRUE if the statement agrees, FALSE if it contradicts the text, or NOT GIVEN if the text does not say.",
+      "range": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "note_completion",
+      "questions": [
+        {
+          "id": "ielts-r-p1-06-q08",
+          "number": 8,
+          "prompt": "Besides being a congressman, Mitchill was a natural history ____.",
+          "acceptedAnswers": [
+            "lecturer"
+          ],
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Referred to as a ‘living encyclopedia’ and a ‘walking library,’ Mitchill was a renowned natural history lecturer at the College of Physicians and Surgeons who liked to dare his students to test his knowledge of the natural world.",
+            "role": "proof"
+          },
+          "explanationVi": "Ngoài chức nghị sĩ, Mitchill giảng dạy lịch sử tự nhiên. Chỗ trống cần danh từ nghề nghiệp lecturer.",
+          "keywords": [
+            "natural history"
+          ],
+          "paraphrases": [
+            {
+              "text": "natural history",
+              "equivalent": "study of the natural world"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q09",
+          "number": 9,
+          "prompt": "Sampson invited ____ to argue their case before the jury.",
+          "acceptedAnswers": [
+            "whalers"
+          ],
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "Lead counsel William Sampson turned the trial into a contest between scientific learning and common sense, by asking plain-spoken whalers to make their case before the jury.",
+            "role": "proof"
+          },
+          "explanationVi": "Sampson mời những người săn cá voi trình bày trước bồi thẩm đoàn. Dùng whalers ở số nhiều.",
+          "keywords": [
+            "make their case"
+          ],
+          "paraphrases": [
+            {
+              "text": "make their case",
+              "equivalent": "present their argument"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q10",
+          "number": 10,
+          "prompt": "Mitchill’s ideas were said to have originated in ____.",
+          "acceptedAnswers": [
+            "Europe"
+          ],
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "The smooth-talking Sampson then claimed Mitchill's beliefs had their origin in Europe - something he rightly judged would infuriate the citizens of always-independent New York.",
+            "role": "proof"
+          },
+          "explanationVi": "Sampson nói quan điểm của Mitchill bắt nguồn từ châu Âu. Đây là lời của Sampson.",
+          "keywords": [
+            "had their origin in"
+          ],
+          "paraphrases": [
+            {
+              "text": "had their origin in",
+              "equivalent": "came from"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q11",
+          "number": 11,
+          "prompt": "New York’s ____ recognised a distinction between the two oils.",
+          "acceptedAnswers": [
+            "merchants"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "In New York's markets, the merchants implicitly understood that whale oil and fish oil were not the same: whale oil could be used as a fuel for lamps because it could be burned without giving off smoke; fish oil, on the other hand, was nasty, impure stuff used primarily in tanning leather.",
+            "role": "proof"
+          },
+          "explanationVi": "Những người buôn bán ở chợ New York hiểu sự khác biệt giữa hai loại dầu. Cần tên nhóm người.",
+          "keywords": [
+            "implicitly understood"
+          ],
+          "paraphrases": [
+            {
+              "text": "implicitly understood",
+              "equivalent": "recognised without saying so"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q12",
+          "number": 12,
+          "prompt": "Whale oil was suitable for use as lamp ____.",
+          "acceptedAnswers": [
+            "fuel"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "In New York's markets, the merchants implicitly understood that whale oil and fish oil were not the same: whale oil could be used as a fuel for lamps because it could be burned without giving off smoke; fish oil, on the other hand, was nasty, impure stuff used primarily in tanning leather.",
+            "role": "proof"
+          },
+          "explanationVi": "Dầu cá voi cháy không khói nên dùng làm nhiên liệu đèn. Từ chỉ công dụng là fuel.",
+          "keywords": [
+            "lamps"
+          ],
+          "paraphrases": [
+            {
+              "text": "lamps",
+              "equivalent": "lighting devices"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-06-q13",
+          "number": 13,
+          "prompt": "A modern debate concerns the impact of human activity on the planet’s ____.",
+          "acceptedAnswers": [
+            "climate"
+          ],
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "Whether the issue today is the effects of human activity on the climate of this planet, or one of many other contemporary topics, the legacy of Judd's case continues to be of relevance.",
+            "role": "proof"
+          },
+          "explanationVi": "Ví dụ hiện đại đề cập tác động của con người lên khí hậu. Điền climate, không phải planet.",
+          "keywords": [
+            "human activity"
+          ],
+          "paraphrases": [
+            {
+              "text": "human activity",
+              "equivalent": "what people do"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "The witnesses",
+          "numbers": [
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Arguments and evidence",
+          "numbers": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "title": "A modern parallel",
+          "numbers": [
+            13
+          ]
+        }
+      ],
+      "instruction": "Complete the notes. Choose ONE WORD ONLY from the passage for each answer.",
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      },
+      "range": [
+        8,
+        13
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "term": "old law",
+      "meaningEn": "pre-existing rule",
+      "question": 1,
+      "meaningVi": "luật đã có từ trước"
+    },
+    {
+      "term": "city officials",
+      "meaningEn": "municipal authorities",
+      "question": 3,
+      "meaningVi": "viên chức thành phố"
+    },
+    {
+      "term": "natural history",
+      "meaningEn": "study of the natural world",
+      "question": 8,
+      "meaningVi": "lịch sử tự nhiên"
+    },
+    {
+      "term": "make their case",
+      "meaningEn": "present their argument",
+      "question": 9,
+      "meaningVi": "trình bày lập luận"
+    },
+    {
+      "term": "had their origin in",
+      "meaningEn": "came from",
+      "question": 10,
+      "meaningVi": "bắt nguồn từ"
+    },
+    {
+      "term": "implicitly understood",
+      "meaningEn": "recognised without saying so",
+      "question": 11,
+      "meaningVi": "ngầm hiểu"
+    },
+    {
+      "term": "lamps",
+      "meaningEn": "lighting devices",
+      "question": 12,
+      "meaningVi": "đèn"
+    },
+    {
+      "term": "human activity",
+      "meaningEn": "what people do",
+      "question": 13,
+      "meaningVi": "hoạt động của con người"
+    }
+  ]
+}

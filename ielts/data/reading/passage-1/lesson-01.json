@@ -1,0 +1,482 @@
+{
+  "id": "ielts-r-p1-01",
+  "title": "The Impact of the Potato",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "status": "published",
+  "types": [
+    "true_false_not_given",
+    "sentence_completion"
+  ],
+  "schemaVersion": 2,
+  "revision": 1,
+  "skill": "reading",
+  "passageNumber": 1,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "The potato was first cultivated in South America between three and seven thousand years ago, though scientists believe they may have grown wild in the region as long as 13,000 years ago. The genetic patterns of potato distribution indicate that the potato probably originated in the mountainous west-central region of the continent."
+    },
+    {
+      "id": "p2",
+      "label": "B",
+      "text": "Early Spanish chroniclers who misused the Indian word batata (sweet potato) as the name for the potato noted the importance of the tuber to the Incan Empire. The Incas had learned to preserve the potato for storage by dehydrating and mashing potatoes into a substance called Chuchu. Chuchu could be stored in a room for up to 10 years, providing excellent insurance against possible crop failures. As well as using the food as a staple crop, the Incas thought potatoes made childbirth easier and used them to treat injuries."
+    },
+    {
+      "id": "p3",
+      "label": "C",
+      "text": "The Spanish conquistadors first encountered the potato when they arrived in Peru in 1532 in search of gold, and noted Inca miners eating chuchu. At the time the Spaniards failed to realize that the potato represented a far more important treasure than either silver or gold, but they did gradually begin to use potatoes as basic rations aboard their ships. After the arrival of the potato in Spain in 1570, a few Spanish farmers began to cultivate them on a small scale, mostly as food for livestock."
+    },
+    {
+      "id": "p4",
+      "label": "D",
+      "text": "Throughout Europe, potatoes were regarded with suspicion, distaste and fear. Generally considered to be unfit for human consumption, they were used only as animal fodder and sustenance for the starving. In northern Europe, potatoes were primarily grown in botanical gardens as an exotic novelty. Even peasants refused to eat from a plant that produced ugly, misshapen tubers and that had come from a heathen civilization. Some felt that the potato plant's resemblance to plants in the nightshade family hinted that it was the creation of witches or devils."
+    },
+    {
+      "id": "p5",
+      "label": "E",
+      "text": "In meat-loving England, farmers and urban workers regarded potatoes with extreme distaste. In 1662, the Royal Society recommended the cultivation of the tuber to the English government and the nation, but this recommendation had little impact. Potatoes did not become a staple until, during the food shortages associated with the Revolutionary Wars, the English government began to officially encourage potato cultivation. In 1795, the Board of Agriculture issued a pamphlet entitled ‘Hints Respecting the Culture and Use of Potatoes’. This was followed shortly by pro-potato editorials and potato recipes in The Times. Gradually, the lower classes began to follow the lead of the upper classes."
+    },
+    {
+      "id": "p6",
+      "label": "F",
+      "text": "A similar pattern emerged across the English Channel in the Netherlands, Belgium and France. While the potato slowly gained ground in eastern France (where it was often the only crop remaining after marauding soldiers plundered wheat fields and vineyards), it did not achieve widespread acceptance until the late 1700s. The peasants remained suspicious, in spite of a 1771 paper from the Faculté de Paris testifying that the potato was not harmful but beneficial. The people began to overcome their distaste when the plant received the royal seal of approval: Louis XVI began to sport a potato flower in his buttonhole, and Marie-Antoinette wore the purple potato blossom in her hair."
+    },
+    {
+      "id": "p7",
+      "label": "G",
+      "text": "Frederick the Great of Prussia saw the potato's potential to help feed his nation and lower the price of bread, but faced the challenge of overcoming the people's prejudice against the plant. When he issued a 1774 order for his subjects to grow potatoes as protection against famine, the town of Kolberg replied: ‘The things have neither smell nor taste, not even the dogs will eat them, so what use are they to us?’ Trying a less direct approach to encourage his subjects to begin planting potatoes, Frederick used a bit of reverse psychology: he planted a royal field of potato plants and stationed a heavy guard to protect this field from thieves. Nearby peasants naturally assumed that anything worth guarding was worth stealing, and so snuck into the field and snatched the plants for their home gardens. Of course, this was entirely in line with Frederick's wishes."
+    },
+    {
+      "id": "p8",
+      "label": "H",
+      "text": "Historians debate whether the potato was primarily a cause or an effect of the huge population boom in industrial-era England and Wales. Prior to 1800, the English diet had consisted primarily of meat, supplemented by bread, butter and cheese. Few vegetables were consumed, most vegetables being regarded as nutritionally worthless and potentially harmful. This view began to change gradually in the late 1700s. The Industrial Revolution was drawing an ever-increasing percentage of the populace into crowded cities, where only the richest could afford homes with ovens or coal storage rooms, and people were working 12–16 hour days which left them with little time or energy to prepare food. High-yielding, easily prepared potato crops were the obvious solution to England's food problems."
+    },
+    {
+      "id": "p9",
+      "label": "I",
+      "text": "Whereas most of their neighbors regarded the potato with suspicion and had to be persuaded to use it by the upper classes, the Irish peasantry embraced the tuber more passionately than anyone since the Incas. The potato was well suited to the Irish soil and climate, and its high yield suited the most important concern of most Irish farmers: to feed their families."
+    },
+    {
+      "id": "p10",
+      "label": "J",
+      "text": "The most dramatic example of the potato's potential to alter population patterns occurred in Ireland, where the potato had become a staple by 1800. The Irish population doubled to eight million between 1780 and 1841, without any significant expansion of industry or reform of agricultural techniques beyond the widespread cultivation of the potato. Though Irish landholding practices were primitive in comparison with those of England, the potato's high yields allowed even the poorest farmers to produce more healthy food than they needed with scarcely any investment or hard labor. Even children could easily plant, harvest and cook potatoes, which of course required no threshing, curing or grinding. The abundance provided by potatoes greatly decreased infant mortality and encouraged early marriage."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "g1",
+      "type": "true_false_not_given",
+      "questions": [
+        {
+          "id": "ielts-r-p1-01-q01",
+          "number": 1,
+          "prompt": "The early Spanish called the potato by the Incan name “Chuchu”.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "Early Spanish chroniclers who misused the Indian word batata (sweet potato) as the name for the potato noted the importance of the tuber to the Incan Empire. The Incas had learned to preserve the potato for storage by dehydrating and mashing potatoes into a substance called Chuchu.",
+            "role": "proof"
+          },
+          "explanationVi": "Người Tây Ban Nha dùng batata. Chuchu là sản phẩm người Inca làm từ khoai đã khử nước và nghiền, nên phát biểu nhầm tên gọi với chế phẩm.",
+          "keywords": [
+            "batata"
+          ],
+          "paraphrases": [
+            {
+              "text": "batata",
+              "equivalent": "name used by the Spanish"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q02",
+          "number": 2,
+          "prompt": "The Spanish first travelled to Peru to search for potatoes.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "The Spanish conquistadors first encountered the potato when they arrived in Peru in 1532 in search of gold, and noted Inca miners eating chuchu.",
+            "role": "proof"
+          },
+          "explanationVi": "Mục đích đến Peru là tìm vàng. Khoai tây là thứ họ tình cờ gặp tại đó.",
+          "keywords": [
+            "in search of gold"
+          ],
+          "paraphrases": [
+            {
+              "text": "in search of gold",
+              "equivalent": "looking for gold"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q03",
+          "number": 3,
+          "prompt": "The Spaniards believed that potatoes had the same nutritional value as other vegetables.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "At the time the Spaniards failed to realize that the potato represented a far more important treasure than either silver or gold, but they did gradually begin to use potatoes as basic rations aboard their ships.",
+            "role": "context"
+          },
+          "explanationVi": "Việc dùng khoai làm khẩu phần trên tàu không cho biết người Tây Ban Nha so sánh giá trị dinh dưỡng của nó với rau khác ra sao.",
+          "keywords": [
+            "basic rations"
+          ],
+          "paraphrases": [
+            {
+              "text": "basic rations",
+              "equivalent": "food supplies on ships"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q04",
+          "number": 4,
+          "prompt": "Peasants disliked eating potatoes partly because the tubers looked ugly.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Even peasants refused to eat from a plant that produced ugly, misshapen tubers and that had come from a heathen civilization.",
+            "role": "proof"
+          },
+          "explanationVi": "Củ xấu xí, méo mó là một trong các lý do nông dân từ chối ăn. Từ partly cho phép còn có lý do khác.",
+          "keywords": [
+            "misshapen tubers"
+          ],
+          "paraphrases": [
+            {
+              "text": "misshapen tubers",
+              "equivalent": "unattractive potatoes"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q05",
+          "number": 5,
+          "prompt": "Potatoes became a staple in England after food shortages during the Revolutionary Wars led the government to promote their cultivation.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "Potatoes did not become a staple until, during the food shortages associated with the Revolutionary Wars, the English government began to officially encourage potato cultivation.",
+            "role": "proof"
+          },
+          "explanationVi": "Đến khi thiếu thực phẩm trong chiến tranh, chính phủ mới khuyến khích trồng khoai và khoai mới trở thành lương thực chính.",
+          "keywords": [
+            "officially encourage"
+          ],
+          "paraphrases": [
+            {
+              "text": "officially encourage",
+              "equivalent": "promote cultivation"
+            }
+          ]
+        }
+      ],
+      "sections": [],
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "instruction": "Do the statements agree with the information in the passage? Choose TRUE if the statement agrees, FALSE if it contradicts the text, or NOT GIVEN if the text does not say.",
+      "range": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "sentence_completion",
+      "questions": [
+        {
+          "id": "ielts-r-p1-01-q06",
+          "number": 6,
+          "prompt": "French people began to overcome their dislike of potatoes after Louis XVI wore a potato ____ in his buttonhole.",
+          "acceptedAnswers": [
+            "flower"
+          ],
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "The people began to overcome their distaste when the plant received the royal seal of approval: Louis XVI began to sport a potato flower in his buttonhole, and Marie-Antoinette wore the purple potato blossom in her hair.",
+            "role": "proof"
+          },
+          "explanationVi": "Sport ở đây là cài để trang trí. Louis XVI cài hoa ở khuy áo, còn người cài hoa lên tóc là hoàng hậu.",
+          "keywords": [
+            "sport"
+          ],
+          "paraphrases": [
+            {
+              "text": "sport",
+              "equivalent": "wear as decoration"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q07",
+          "number": 7,
+          "prompt": "Frederick saw the potato’s potential but had to overcome the people’s ____ against the plant.",
+          "acceptedAnswers": [
+            "prejudice"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "Frederick the Great of Prussia saw the potato's potential to help feed his nation and lower the price of bread, but faced the challenge of overcoming the people's prejudice against the plant.",
+            "role": "proof"
+          },
+          "explanationVi": "Khó khăn của Frederick là vượt qua định kiến của dân chúng. Danh từ đi với against là prejudice.",
+          "keywords": [
+            "overcoming"
+          ],
+          "paraphrases": [
+            {
+              "text": "overcoming",
+              "equivalent": "getting past public resistance"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q08",
+          "number": 8,
+          "prompt": "Frederick used a bit of ____ psychology to encourage people to plant potatoes.",
+          "acceptedAnswers": [
+            "reverse"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "When he issued a 1774 order for his subjects to grow potatoes as protection against famine, the town of Kolberg replied: ‘The things have neither smell nor taste, not even the dogs will eat them, so what use are they to us?’ Trying a less direct approach to encourage his subjects to begin planting potatoes, Frederick used a bit of reverse psychology: he planted a royal field of potato plants and stationed a heavy guard to protect this field from thieves.",
+            "role": "proof"
+          },
+          "explanationVi": "Ông cho canh giữ ruộng khoai để dân muốn lấy cây về trồng. Đó là reverse psychology, chỉ thiếu từ đứng trước psychology.",
+          "keywords": [
+            "less direct approach"
+          ],
+          "paraphrases": [
+            {
+              "text": "less direct approach",
+              "equivalent": "indirect persuasion"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q09",
+          "number": 9,
+          "prompt": "Before 1800, the English diet consisted primarily of ____.",
+          "acceptedAnswers": [
+            "meat"
+          ],
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "Prior to 1800, the English diet had consisted primarily of meat, supplemented by bread, butter and cheese.",
+            "role": "proof"
+          },
+          "explanationVi": "Primarily chỉ thành phần chính là thịt. Bánh mì, bơ và phô mai chỉ là thực phẩm bổ sung.",
+          "keywords": [
+            "prior to"
+          ],
+          "paraphrases": [
+            {
+              "text": "prior to",
+              "equivalent": "before"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q10",
+          "number": 10,
+          "prompt": "High-yielding potato ____ were an obvious solution to England’s food problems.",
+          "acceptedAnswers": [
+            "crops"
+          ],
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "High-yielding, easily prepared potato crops were the obvious solution to England's food problems.",
+            "role": "proof"
+          },
+          "explanationVi": "High-yielding bổ nghĩa cho danh từ số nhiều crops. Giữ nguyên số nhiều để phù hợp với were.",
+          "keywords": [
+            "obvious solution"
+          ],
+          "paraphrases": [
+            {
+              "text": "obvious solution",
+              "equivalent": "clear answer to the problem"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q11",
+          "number": 11,
+          "prompt": "The potato was well suited to the Irish ____ and climate.",
+          "acceptedAnswers": [
+            "soil"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "The potato was well suited to the Irish soil and climate, and its high yield suited the most important concern of most Irish farmers: to feed their families.",
+            "role": "proof"
+          },
+          "explanationVi": "Hai điều kiện tự nhiên được ghép bằng and là đất và khí hậu. Chỗ trống cần soil.",
+          "keywords": [
+            "well suited"
+          ],
+          "paraphrases": [
+            {
+              "text": "well suited",
+              "equivalent": "a good fit"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q12",
+          "number": 12,
+          "prompt": "The widespread ____ of potatoes helped the Irish population grow rapidly.",
+          "acceptedAnswers": [
+            "cultivation"
+          ],
+          "evidence": {
+            "paragraphId": "p10",
+            "quote": "The Irish population doubled to eight million between 1780 and 1841, without any significant expansion of industry or reform of agricultural techniques beyond the widespread cultivation of the potato.",
+            "role": "proof"
+          },
+          "explanationVi": "Đoạn này liên hệ dân số tăng gấp đôi với việc trồng khoai rộng rãi. Sau widespread cần danh từ cultivation.",
+          "keywords": [
+            "population doubled"
+          ],
+          "paraphrases": [
+            {
+              "text": "population doubled",
+              "equivalent": "rapid population growth"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p1-01-q13",
+          "number": 13,
+          "prompt": "Poor farmers could grow more food than they needed with scarcely any ____ or hard labor.",
+          "acceptedAnswers": [
+            "investment"
+          ],
+          "evidence": {
+            "paragraphId": "p10",
+            "quote": "Though Irish landholding practices were primitive in comparison with those of England, the potato's high yields allowed even the poorest farmers to produce more healthy food than they needed with scarcely any investment or hard labor.",
+            "role": "proof"
+          },
+          "explanationVi": "Cụm sau chỗ trống đã nêu lao động nặng nhọc. Yếu tố còn lại trong cặp là vốn đầu tư.",
+          "keywords": [
+            "scarcely any"
+          ],
+          "paraphrases": [
+            {
+              "text": "scarcely any",
+              "equivalent": "almost no"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "The potato in Europe",
+          "numbers": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "title": "England and Ireland",
+          "numbers": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "instruction": "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.",
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      },
+      "range": [
+        6,
+        13
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "term": "batata",
+      "meaningEn": "name used by the Spanish",
+      "question": 1,
+      "meaningVi": "từ chỉ khoai lang"
+    },
+    {
+      "term": "basic rations",
+      "meaningEn": "food supplies on ships",
+      "question": 3,
+      "meaningVi": "khẩu phần cơ bản"
+    },
+    {
+      "term": "sport",
+      "meaningEn": "wear as decoration",
+      "question": 6,
+      "meaningVi": "cài để trang trí"
+    },
+    {
+      "term": "overcoming",
+      "meaningEn": "getting past public resistance",
+      "question": 7,
+      "meaningVi": "vượt qua"
+    },
+    {
+      "term": "less direct approach",
+      "meaningEn": "indirect persuasion",
+      "question": 8,
+      "meaningVi": "cách thuyết phục gián tiếp hơn"
+    },
+    {
+      "term": "prior to",
+      "meaningEn": "before",
+      "question": 9,
+      "meaningVi": "trước khi"
+    },
+    {
+      "term": "obvious solution",
+      "meaningEn": "clear answer to the problem",
+      "question": 10,
+      "meaningVi": "giải pháp rõ ràng"
+    },
+    {
+      "term": "well suited",
+      "meaningEn": "a good fit",
+      "question": 11,
+      "meaningVi": "rất phù hợp"
+    },
+    {
+      "term": "population doubled",
+      "meaningEn": "rapid population growth",
+      "question": 12,
+      "meaningVi": "dân số tăng gấp đôi"
+    },
+    {
+      "term": "scarcely any",
+      "meaningEn": "almost no",
+      "question": 13,
+      "meaningVi": "hầu như không có"
+    }
+  ]
+}

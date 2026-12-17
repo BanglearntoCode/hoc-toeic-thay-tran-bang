@@ -93,7 +93,9 @@
   if (S.toeic && !toeicOpen) {
     items.push({ tag: "TOEIC", title: S.toeic.title, text: S.toeic.teamNote });
   }
-  if (S.ielts) {
+  // Khóa IELTS đã mở (thẻ [data-course="ielts"] trong lưới #courses, trỏ tới ielts/): không hiện thẻ IELTS "Coming soon".
+  var ieltsOpen = !!(grid && grid.querySelector('[data-course="ielts"]'));
+  if (S.ielts && !ieltsOpen) {
     items.push({
       tag: S.ielts.tag || "IELTS",
       title: S.ielts.title,
