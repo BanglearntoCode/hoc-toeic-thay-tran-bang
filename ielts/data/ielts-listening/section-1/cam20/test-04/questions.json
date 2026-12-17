@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T04-S01",
+  "fullTestId": "CAM20-T04",
+  "book": 20,
+  "test": 4,
+  "section": 1,
+  "title": "Advice on family visit",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T04-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Advice on family visit"
+        },
+        {
+          "type": "heading",
+          "text": "Accommodation"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "{{1}} Hotel on George Street"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "cost of a family room per night: {{2}} £ (approx.)"
+        },
+        {
+          "type": "heading",
+          "text": "Recommended trips"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "a {{3}} tour of the city centre (starts in Carlton Square)"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "a trip by {{4}} to the old fort"
+        },
+        {
+          "type": "heading",
+          "text": "Science Museum"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "best day to visit: {{5}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "see the exhibition about {{6}}, which opens soon"
+        },
+        {
+          "type": "heading",
+          "text": "Food"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Clacton Market:"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "good for {{7}}"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "need to have lunch before {{8}} p.m."
+        },
+        {
+          "type": "heading",
+          "text": "Theatre tickets"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "save up to {{9}} % on ticket prices at bargaintickets.com"
+        },
+        {
+          "type": "heading",
+          "text": "Free activities"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Blakewell Gardens:"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "Roots Music Festival"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "climb Telegraph Hill to see a view of the {{10}}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T04-S01-Q01",
+          "number": 1,
+          "text": "{{1}} Hotel on George Street",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q02",
+          "number": 2,
+          "text": "cost of a family room per night: {{2}} £ (approx.)",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q03",
+          "number": 3,
+          "text": "a {{3}} tour of the city centre (starts in Carlton Square)",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q04",
+          "number": 4,
+          "text": "a trip by {{4}} to the old fort",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q05",
+          "number": 5,
+          "text": "best day to visit: {{5}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q06",
+          "number": 6,
+          "text": "see the exhibition about {{6}}, which opens soon",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q07",
+          "number": 7,
+          "text": "good for {{7}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q08",
+          "number": 8,
+          "text": "need to have lunch before {{8}} p.m.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q09",
+          "number": 9,
+          "text": "save up to {{9}} % on ticket prices at bargaintickets.com",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S01-Q10",
+          "number": 10,
+          "text": "climb Telegraph Hill to see a view of the {{10}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

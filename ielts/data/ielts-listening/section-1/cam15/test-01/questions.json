@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T01-S01",
+  "fullTestId": "CAM15-T01",
+  "book": 15,
+  "test": 1,
+  "section": 1,
+  "title": "Bankside Recruitment Agency",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T01-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Bankside Recruitment Agency"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Address of agency: 497 Eastside, Docklands"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Name of agent: Becky {{1}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Phone number: 07866 510333"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Best to call her in the {{2}}"
+        },
+        {
+          "type": "heading",
+          "text": "Typical jobs"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Clerical and admin roles, mainly in the finance industry"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Must have good {{3}} skills"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Jobs are usually for at least one {{4}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Pay is usually £ {{5}} per hour"
+        },
+        {
+          "type": "heading",
+          "text": "Registration process"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Wear a {{6}} to the interview"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Must bring your {{7}} to the interview"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "They will ask questions about each applicant’s {{8}}"
+        },
+        {
+          "type": "heading",
+          "text": "Advantages of using an agency"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "The {{9}} you receive at interview will benefit you"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Will get access to vacancies which are not advertised"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Less {{10}} is involved in applying for jobs"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T01-S01-Q01",
+          "number": 1,
+          "text": "Name of agent: Becky {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q02",
+          "number": 2,
+          "text": "Best to call her in the {{2}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q03",
+          "number": 3,
+          "text": "Must have good {{3}} skills",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q04",
+          "number": 4,
+          "text": "Jobs are usually for at least one {{4}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q05",
+          "number": 5,
+          "text": "Pay is usually £ {{5}} per hour",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q06",
+          "number": 6,
+          "text": "Wear a {{6}} to the interview",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q07",
+          "number": 7,
+          "text": "Must bring your {{7}} to the interview",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q08",
+          "number": 8,
+          "text": "They will ask questions about each applicant’s {{8}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q09",
+          "number": 9,
+          "text": "The {{9}} you receive at interview will benefit you",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S01-Q10",
+          "number": 10,
+          "text": "Less {{10}} is involved in applying for jobs",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM20-T01-S01",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "web",
+      "reference": "https://www.band9prep.com/ielts-listening-answers/cambridge-20-test-1"
+    },
+    {
+      "id": "src2",
+      "kind": "web",
+      "reference": "https://zim.vn/cam-20-test-1-listening-part-1-restaurant-recommendation"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        1
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "fish"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        2
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "roof"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        3
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "Spanish"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        4
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "vegetarian"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        5
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "Audley"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        6
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "hotel"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        7
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "reviews"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        8
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "local"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        9
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "30"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        10
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "average"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    }
+  ]
+}

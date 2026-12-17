@@ -5,7 +5,43 @@
     {
       "id": "listening",
       "title": "Listening · Nghe",
-      "status": "coming_soon"
+      "status": "available",
+      "sections": [
+        {
+          "id": "section-1",
+          "number": 1,
+          "title": "Section 1",
+          "subtitle": "Everyday Conversation",
+          "description": "Hội thoại trong các tình huống đời sống.",
+          "status": "available",
+          "index": "ielts-listening/section-1/index.json",
+          "scorer": "ielts-listening/section-1/tools/score.mjs"
+        },
+        {
+          "id": "section-2",
+          "number": 2,
+          "title": "Section 2",
+          "subtitle": "Everyday Monologue",
+          "description": "Độc thoại trong các tình huống đời sống.",
+          "status": "coming_soon"
+        },
+        {
+          "id": "section-3",
+          "number": 3,
+          "title": "Section 3",
+          "subtitle": "Academic Conversation",
+          "description": "Hội thoại trong môi trường học thuật.",
+          "status": "coming_soon"
+        },
+        {
+          "id": "section-4",
+          "number": 4,
+          "title": "Section 4",
+          "subtitle": "Academic Lecture",
+          "description": "Bài giảng học thuật.",
+          "status": "coming_soon"
+        }
+      ]
     },
     {
       "id": "reading",

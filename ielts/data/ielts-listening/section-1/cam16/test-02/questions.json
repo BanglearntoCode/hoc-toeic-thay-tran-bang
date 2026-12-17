@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T02-S01",
+  "fullTestId": "CAM16-T02",
+  "book": 16,
+  "test": 2,
+  "section": 1,
+  "title": "Copying photos to digital format",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T02-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Copying photos to digital format"
+        },
+        {
+          "type": "heading",
+          "text": "Name of company: Picturerep"
+        },
+        {
+          "type": "heading",
+          "text": "Requirements"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Maximum size of photos is 30 cm, minimum size 4 cm."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Photos must not be in a {{1}} or an album."
+        },
+        {
+          "type": "heading",
+          "text": "Cost"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "The cost for 360 photos is £ {{2}} (including one disk)."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Before the completed order is sent, {{3}} is required."
+        },
+        {
+          "type": "heading",
+          "text": "Services included in the price"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Photos can be placed in a folder, e.g. with the name {{4}}."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "The {{5}} and contrast can be improved if necessary."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Photos which are very fragile will be scanned by {{6}}."
+        },
+        {
+          "type": "heading",
+          "text": "Special restore service (costs extra)"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "It may be possible to remove an object from a photo, or change the {{7}}."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "A photo which is not correctly in {{8}} cannot be fixed."
+        },
+        {
+          "type": "heading",
+          "text": "Other information"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Orders are completed within {{9}}."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Send the photos in a box (not {{10}})."
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T02-S01-Q01",
+          "number": 1,
+          "text": "Photos must not be in a {{1}} or an album.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q02",
+          "number": 2,
+          "text": "The cost for 360 photos is £ {{2}} (including one disk).",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q03",
+          "number": 3,
+          "text": "Before the completed order is sent, {{3}} is required.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q04",
+          "number": 4,
+          "text": "Photos can be placed in a folder, e.g. with the name {{4}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q05",
+          "number": 5,
+          "text": "The {{5}} and contrast can be improved if necessary.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q06",
+          "number": 6,
+          "text": "Photos which are very fragile will be scanned by {{6}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q07",
+          "number": 7,
+          "text": "It may be possible to remove an object from a photo, or change the {{7}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q08",
+          "number": 8,
+          "text": "A photo which is not correctly in {{8}} cannot be fixed.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q09",
+          "number": 9,
+          "text": "Orders are completed within {{9}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S01-Q10",
+          "number": 10,
+          "text": "Send the photos in a box (not {{10}}).",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

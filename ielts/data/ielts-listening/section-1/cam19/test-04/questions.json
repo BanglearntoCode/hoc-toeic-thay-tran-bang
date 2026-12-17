@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T04-S01",
+  "fullTestId": "CAM19-T04",
+  "book": 19,
+  "test": 4,
+  "section": 1,
+  "title": "First day at work",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T04-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "First day at work"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Name of supervisor:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{1}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Where to leave coat and bag:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "use {{2}} in staffroom",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "See Tiffany in HR:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "to give {{3}} number",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "to collect {{4}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Location of HR office:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "on {{5}} floor",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Supervisor’s mobile number:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{6}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T04-S01-Q01",
+          "number": 1,
+          "text": "Name of supervisor: · {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S01-Q02",
+          "number": 2,
+          "text": "Where to leave coat and bag: · use {{2}} in staffroom",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S01-Q03",
+          "number": 3,
+          "text": "See Tiffany in HR: · to give {{3}} number",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S01-Q04",
+          "number": 4,
+          "text": " · to collect {{4}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S01-Q05",
+          "number": 5,
+          "text": "Location of HR office: · on {{5}} floor",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S01-Q06",
+          "number": 6,
+          "text": "Supervisor’s mobile number: · {{6}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T04-S01-G02",
+      "type": "table_completion",
+      "instruction": "Complete the table below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Responsibilities"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Task 1",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Task 2",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Notes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "Bakery section",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Check sell-by dates",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Change price labels",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Use {{7}} labels",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Sushi takeaway counter",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Re-stock with {{8}} boxes if needed",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Wipe preparation area and clean the sink",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Do not clean any knives",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Meat and fish counters",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Clean the serving area, including the weighing scales",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Collect {{9}} for the fish from the cold-room",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Must wear special {{10}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T04-S01-Q07",
+          "number": 7,
+          "text": "Bakery section · Check sell-by dates · Change price labels · Use {{7}} labels",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S01-Q08",
+          "number": 8,
+          "text": "Sushi takeaway counter · Re-stock with {{8}} boxes if needed · Wipe preparation area and clean the sink · Do not clean any knives",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S01-Q09",
+          "number": 9,
+          "text": "Meat and fish counters · Clean the serving area, including the weighing scales · Collect {{9}} for the fish from the cold-room · Must wear special {{10}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S01-Q10",
+          "number": 10,
+          "text": "Meat and fish counters · Clean the serving area, including the weighing scales · Collect {{9}} for the fish from the cold-room · Must wear special {{10}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T04-S01",
+  "fullTestId": "CAM15-T04",
+  "book": 15,
+  "test": 4,
+  "section": 1,
+  "title": "Customer Satisfaction Survey",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T04-S01-G01",
+      "type": "form_completion",
+      "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Customer Satisfaction Survey"
+        },
+        {
+          "type": "heading",
+          "text": "Customer details"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Name:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Sophie Bird",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Occupation:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{1}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Reason for travel today:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{2}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Journey information"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Name of station returning to:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{3}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Type of ticket purchased:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "standard {{4}} ticket",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Cost of ticket:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "£ {{5}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "When ticket was purchased:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "yesterday",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Where ticket was bought:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{6}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Satisfaction with journey"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Most satisfied with:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "the wifi",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Least satisfied with:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "the {{7}} this morning",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Satisfaction with station facilities"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Most satisfied with:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "how much {{8}} was provided",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Least satisfied with:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "lack of seats, particularly on the {{9}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Neither satisfied nor dissatisfied with:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "the {{10}} available",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T04-S01-Q01",
+          "number": 1,
+          "text": "Occupation: · {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q02",
+          "number": 2,
+          "text": "Reason for travel today: · {{2}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q03",
+          "number": 3,
+          "text": "Name of station returning to: · {{3}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q04",
+          "number": 4,
+          "text": "Type of ticket purchased: · standard {{4}} ticket",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q05",
+          "number": 5,
+          "text": "Cost of ticket: · £ {{5}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q06",
+          "number": 6,
+          "text": "Where ticket was bought: · {{6}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q07",
+          "number": 7,
+          "text": "Least satisfied with: · the {{7}} this morning",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q08",
+          "number": 8,
+          "text": "Most satisfied with: · how much {{8}} was provided",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q09",
+          "number": 9,
+          "text": "Least satisfied with: · lack of seats, particularly on the {{9}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S01-Q10",
+          "number": 10,
+          "text": "Neither satisfied nor dissatisfied with: · the {{10}} available",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

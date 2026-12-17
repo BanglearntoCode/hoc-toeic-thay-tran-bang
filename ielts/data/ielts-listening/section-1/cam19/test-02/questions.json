@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T02-S01",
+  "fullTestId": "CAM19-T02",
+  "book": 19,
+  "test": 2,
+  "section": 1,
+  "title": "Guitar Group",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T02-S01-G01",
+      "type": "form_completion",
+      "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Guitar Group"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Coordinator:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Gary {{1}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Level:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{2}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Place:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "the {{3}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{4}} Street",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "First floor, Room T347",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Time:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Thursday morning at {{5}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Recommended website:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "‘The perfect {{6}}’",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T02-S01-Q01",
+          "number": 1,
+          "text": "Coordinator: · Gary {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S01-Q02",
+          "number": 2,
+          "text": "Level: · {{2}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S01-Q03",
+          "number": 3,
+          "text": "Place: · the {{3}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S01-Q04",
+          "number": 4,
+          "text": " · {{4}} Street",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S01-Q05",
+          "number": 5,
+          "text": "Time: · Thursday morning at {{5}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S01-Q06",
+          "number": 6,
+          "text": "Recommended website: · ‘The perfect {{6}}’",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T02-S01-G02",
+      "type": "table_completion",
+      "instruction": "Complete the table below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "A typical 45-minute guitar lesson"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Time",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Activity",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Notes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "5 minutes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "tuning guitars",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "using an app or by {{7}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "10 minutes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "strumming chords using our thumbs",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "keeping time while the teacher is {{8}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "15 minutes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "playing songs",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "often listening to a {{9}} of a song",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "10 minutes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "playing single notes and simple tunes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "playing together, then {{10}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "5 minutes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "noting things to practise at home",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T02-S01-Q07",
+          "number": 7,
+          "text": "5 minutes · tuning guitars · using an app or by {{7}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S01-Q08",
+          "number": 8,
+          "text": "10 minutes · strumming chords using our thumbs · keeping time while the teacher is {{8}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S01-Q09",
+          "number": 9,
+          "text": "15 minutes · playing songs · often listening to a {{9}} of a song",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S01-Q10",
+          "number": 10,
+          "text": "10 minutes · playing single notes and simple tunes · playing together, then {{10}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

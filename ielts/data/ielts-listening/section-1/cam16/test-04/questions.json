@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T04-S01",
+  "fullTestId": "CAM16-T04",
+  "book": 16,
+  "test": 4,
+  "section": 1,
+  "title": "Holiday rental",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T04-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Holiday rental"
+        },
+        {
+          "type": "paragraph",
+          "text": "Owners’ names: Jack Fitzgerald and Shirley Fitzgerald"
+        },
+        {
+          "type": "heading",
+          "text": "Granary Cottage"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "available for week beginning {{1}} May"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "cost for the week: £ {{2}}"
+        },
+        {
+          "type": "heading",
+          "text": "{{3}} Cottage"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "cost for the week: £480"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "building was originally a {{4}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "walk through doors from living room into a {{5}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "several {{6}} spaces at the front"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "bathroom has a shower"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "central heating and stove that burns {{7}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "views of old {{8}} from living room"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "view of hilltop {{9}} from the bedroom"
+        },
+        {
+          "type": "heading",
+          "text": "Payment"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "deposit: £144"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "deadline for final payment: end of {{10}}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T04-S01-Q01",
+          "number": 1,
+          "text": "available for week beginning {{1}} May",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q02",
+          "number": 2,
+          "text": "cost for the week: £ {{2}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q03",
+          "number": 3,
+          "text": "{{3}} Cottage",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q04",
+          "number": 4,
+          "text": "building was originally a {{4}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q05",
+          "number": 5,
+          "text": "walk through doors from living room into a {{5}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q06",
+          "number": 6,
+          "text": "several {{6}} spaces at the front",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q07",
+          "number": 7,
+          "text": "central heating and stove that burns {{7}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q08",
+          "number": 8,
+          "text": "views of old {{8}} from living room",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q09",
+          "number": 9,
+          "text": "view of hilltop {{9}} from the bedroom",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S01-Q10",
+          "number": 10,
+          "text": "deadline for final payment: end of {{10}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

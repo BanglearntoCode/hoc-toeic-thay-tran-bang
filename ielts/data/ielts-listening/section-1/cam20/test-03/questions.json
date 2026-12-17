@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T03-S01",
+  "fullTestId": "CAM20-T03",
+  "book": 20,
+  "test": 3,
+  "section": 1,
+  "title": "Furniture rental companies",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T03-S01-G01",
+      "type": "table_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Furniture rental companies"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Name of companies",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Information about costs",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Additional notes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "Peak Rentals",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Prices range from 105 dollars to {{1}} dollars per room per month",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "The furniture is very {{2}}\nDelivers in 1-2 days\nSpecial offer: free {{3}} with every living room set",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "{{4}} and Oliver",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Mid-range prices\n12% monthly fee for {{5}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Also offers a cleaning service",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Larch Furniture",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Offers cheapest prices for renting furniture and {{6}} items",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Must have own {{7}}\nMinimum contract length: six months",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "{{8}} Rentals",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "See the {{9}} for the most up-to-date prices",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{10}} are allowed within 7 days of delivery",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T03-S01-Q01",
+          "number": 1,
+          "text": "Peak Rentals · Prices range from 105 dollars to {{1}} dollars per room per month · The furniture is very {{2}}\nDelivers in 1-2 days\nSpecial offer: free {{3}} with every living room set",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q02",
+          "number": 2,
+          "text": "Peak Rentals · Prices range from 105 dollars to {{1}} dollars per room per month · The furniture is very {{2}}\nDelivers in 1-2 days\nSpecial offer: free {{3}} with every living room set",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q03",
+          "number": 3,
+          "text": "Peak Rentals · Prices range from 105 dollars to {{1}} dollars per room per month · The furniture is very {{2}}\nDelivers in 1-2 days\nSpecial offer: free {{3}} with every living room set",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q04",
+          "number": 4,
+          "text": "{{4}} and Oliver · Mid-range prices\n12% monthly fee for {{5}} · Also offers a cleaning service",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q05",
+          "number": 5,
+          "text": "{{4}} and Oliver · Mid-range prices\n12% monthly fee for {{5}} · Also offers a cleaning service",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q06",
+          "number": 6,
+          "text": "Larch Furniture · Offers cheapest prices for renting furniture and {{6}} items · Must have own {{7}}\nMinimum contract length: six months",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q07",
+          "number": 7,
+          "text": "Larch Furniture · Offers cheapest prices for renting furniture and {{6}} items · Must have own {{7}}\nMinimum contract length: six months",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q08",
+          "number": 8,
+          "text": "{{8}} Rentals · See the {{9}} for the most up-to-date prices · {{10}} are allowed within 7 days of delivery",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q09",
+          "number": 9,
+          "text": "{{8}} Rentals · See the {{9}} for the most up-to-date prices · {{10}} are allowed within 7 days of delivery",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S01-Q10",
+          "number": 10,
+          "text": "{{8}} Rentals · See the {{9}} for the most up-to-date prices · {{10}} are allowed within 7 days of delivery",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

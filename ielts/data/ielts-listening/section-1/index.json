@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0.0",
+  "course": "ielts-listening",
+  "section": 1,
+  "tests": [
+    {
+      "id": "CAM15-T01-S01",
+      "fullTestId": "CAM15-T01",
+      "book": 15,
+      "test": 1,
+      "section": 1,
+      "title": "Bankside Recruitment Agency",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam15/test-01/questions.json",
+      "answersPath": "cam15/test-01/answers.json",
+      "audioPath": "cam15/test-01/audio.m4a",
+      "durationSeconds": 460.245333,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM15-T02-S01",
+      "fullTestId": "CAM15-T02",
+      "book": 15,
+      "test": 2,
+      "section": 1,
+      "title": "Festival information",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam15/test-02/questions.json",
+      "answersPath": "cam15/test-02/answers.json",
+      "audioPath": "cam15/test-02/audio.m4a",
+      "durationSeconds": 486.997333,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM15-T03-S01",
+      "fullTestId": "CAM15-T03",
+      "book": 15,
+      "test": 3,
+      "section": 1,
+      "title": "Employment Agency: Possible Jobs",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam15/test-03/questions.json",
+      "answersPath": "cam15/test-03/answers.json",
+      "audioPath": "cam15/test-03/audio.m4a",
+      "durationSeconds": 470.613333,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM15-T04-S01",
+      "fullTestId": "CAM15-T04",
+      "book": 15,
+      "test": 4,
+      "section": 1,
+      "title": "Customer Satisfaction Survey",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam15/test-04/questions.json",
+      "answersPath": "cam15/test-04/answers.json",
+      "audioPath": "cam15/test-04/audio.m4a",
+      "durationSeconds": 474.666667,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM16-T01-S01",
+      "fullTestId": "CAM16-T01",
+      "book": 16,
+      "test": 1,
+      "section": 1,
+      "title": "Children’s Engineering Workshops",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam16/test-01/questions.json",
+      "answersPath": "cam16/test-01/answers.json",
+      "audioPath": "cam16/test-01/audio.mp3",
+      "durationSeconds": 422.040313,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM16-T02-S01",
+      "fullTestId": "CAM16-T02",
+      "book": 16,
+      "test": 2,
+      "section": 1,
+      "title": "Copying photos to digital format",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam16/test-02/questions.json",
+      "answersPath": "cam16/test-02/answers.json",
+      "audioPath": "cam16/test-02/audio.mp3",
+      "durationSeconds": 397.538281,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM16-T03-S01",
+      "fullTestId": "CAM16-T03",
+      "book": 16,
+      "test": 3,
+      "section": 1,
+      "title": "JUNIOR CYCLE CAMP",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam16/test-03/questions.json",
+      "answersPath": "cam16/test-03/answers.json",
+      "audioPath": "cam16/test-03/audio.mp3",
+      "durationSeconds": 493.015313,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM16-T04-S01",
+      "fullTestId": "CAM16-T04",
+      "book": 16,
+      "test": 4,
+      "section": 1,
+      "title": "Holiday rental",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam16/test-04/questions.json",
+      "answersPath": "cam16/test-04/answers.json",
+      "audioPath": "cam16/test-04/audio.mp3",
+      "durationSeconds": 425.823906,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM18-T01-S01",
+      "fullTestId": "CAM18-T01",
+      "book": 18,
+      "test": 1,
+      "section": 1,
+      "title": "Transport survey",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam18/test-01/questions.json",
+      "answersPath": "cam18/test-01/answers.json",
+      "audioPath": "cam18/test-01/audio.mp3",
+      "durationSeconds": 431.289688,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM18-T02-S01",
+      "fullTestId": "CAM18-T02",
+      "book": 18,
+      "test": 2,
+      "section": 1,
+      "title": "Working at Milo’s Restaurants",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam18/test-02/questions.json",
+      "answersPath": "cam18/test-02/answers.json",
+      "audioPath": "cam18/test-02/audio.mp3",
+      "durationSeconds": 468.8015,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM18-T03-S01",
+      "fullTestId": "CAM18-T03",
+      "book": 18,
+      "test": 3,
+      "section": 1,
+      "title": "Wayside Camera Club membership form",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam18/test-03/questions.json",
+      "answersPath": "cam18/test-03/answers.json",
+      "audioPath": "cam18/test-03/audio.mp3",
+      "durationSeconds": 470.577813,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM18-T04-S01",
+      "fullTestId": "CAM18-T04",
+      "book": 18,
+      "test": 4,
+      "section": 1,
+      "title": "Job details from employment agency",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam18/test-04/questions.json",
+      "answersPath": "cam18/test-04/answers.json",
+      "audioPath": "cam18/test-04/audio.mp3",
+      "durationSeconds": 442.888,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM19-T01-S01",
+      "fullTestId": "CAM19-T01",
+      "book": 19,
+      "test": 1,
+      "section": 1,
+      "title": "Hinchingbrooke Country Park",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam19/test-01/questions.json",
+      "answersPath": "cam19/test-01/answers.json",
+      "audioPath": "cam19/test-01/audio.mp3",
+      "durationSeconds": 472.659592,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM19-T02-S01",
+      "fullTestId": "CAM19-T02",
+      "book": 19,
+      "test": 2,
+      "section": 1,
+      "title": "Guitar Group",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam19/test-02/questions.json",
+      "answersPath": "cam19/test-02/answers.json",
+      "audioPath": "cam19/test-02/audio.mp3",
+      "durationSeconds": 481.906939,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM19-T03-S01",
+      "fullTestId": "CAM19-T03",
+      "book": 19,
+      "test": 3,
+      "section": 1,
+      "title": "Local food shops",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam19/test-03/questions.json",
+      "answersPath": "cam19/test-03/answers.json",
+      "audioPath": "cam19/test-03/audio.mp3",
+      "durationSeconds": 396.199184,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM19-T04-S01",
+      "fullTestId": "CAM19-T04",
+      "book": 19,
+      "test": 4,
+      "section": 1,
+      "title": "First day at work",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam19/test-04/questions.json",
+      "answersPath": "cam19/test-04/answers.json",
+      "audioPath": "cam19/test-04/audio.mp3",
+      "durationSeconds": 405.159184,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM20-T01-S01",
+      "fullTestId": "CAM20-T01",
+      "book": 20,
+      "test": 1,
+      "section": 1,
+      "title": "Cambridge 20 - Test 1 - Section 1",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam20/test-01/questions.json",
+      "answersPath": "cam20/test-01/answers.json",
+      "audioPath": "cam20/test-01/audio.m4a",
+      "durationSeconds": 501.318821,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM20-T02-S01",
+      "fullTestId": "CAM20-T02",
+      "book": 20,
+      "test": 2,
+      "section": 1,
+      "title": "Cambridge 20 - Test 2 - Section 1",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam20/test-02/questions.json",
+      "answersPath": "cam20/test-02/answers.json",
+      "audioPath": "cam20/test-02/audio.m4a",
+      "durationSeconds": 408.253243,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM20-T03-S01",
+      "fullTestId": "CAM20-T03",
+      "book": 20,
+      "test": 3,
+      "section": 1,
+      "title": "Furniture rental companies",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam20/test-03/questions.json",
+      "answersPath": "cam20/test-03/answers.json",
+      "audioPath": "cam20/test-03/audio.m4a",
+      "durationSeconds": 439.693061,
+      "transcriptPath": null,
+      "status": "ready"
+    },
+    {
+      "id": "CAM20-T04-S01",
+      "fullTestId": "CAM20-T04",
+      "book": 20,
+      "test": 4,
+      "section": 1,
+      "title": "Advice on family visit",
+      "questionRange": [
+        1,
+        10
+      ],
+      "questionCount": 10,
+      "questionsPath": "cam20/test-04/questions.json",
+      "answersPath": "cam20/test-04/answers.json",
+      "audioPath": "cam20/test-04/audio.m4a",
+      "durationSeconds": 442.340136,
+      "transcriptPath": null,
+      "status": "ready"
+    }
+  ]
+}

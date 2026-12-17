@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T03-S01",
+  "fullTestId": "CAM18-T03",
+  "book": 18,
+  "test": 3,
+  "section": 1,
+  "title": "Wayside Camera Club membership form",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T03-S01-G01",
+      "type": "form_completion",
+      "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Wayside Camera Club membership form"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Name:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Dan Green",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Email address:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "dan1068@market.com",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Home address:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "52 {{1}} Street, Peacetown",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Heard about us:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "from a {{2}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Reasons for joining:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "to enter competitions\nto {{3}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Type of membership:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{4}} membership (£30)",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T03-S01-Q01",
+          "number": 1,
+          "text": "Home address: · 52 {{1}} Street, Peacetown",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S01-Q02",
+          "number": 2,
+          "text": "Heard about us: · from a {{2}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S01-Q03",
+          "number": 3,
+          "text": "Reasons for joining: · to enter competitions\nto {{3}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S01-Q04",
+          "number": 4,
+          "text": "Type of membership: · {{4}} membership (£30)",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T03-S01-G02",
+      "type": "table_completion",
+      "instruction": "Complete the table below. Write NO MORE THAN TWO WORDS for each answer.",
+      "questionNumbers": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 2,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Photography competitions"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Title of competition",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Instructions",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Feedback to Dan",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "‘{{5}}’",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "A scene in the home",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "The picture’s composition was not good.",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "‘Beautiful Sunsets’",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Scene must show some {{6}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "The {{7}} was wrong.",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "‘{{8}}’",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Scene must show {{9}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "The photograph was too {{10}}.",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T03-S01-Q05",
+          "number": 5,
+          "text": "‘{{5}}’ · A scene in the home · The picture’s composition was not good.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S01-Q06",
+          "number": 6,
+          "text": "‘Beautiful Sunsets’ · Scene must show some {{6}} · The {{7}} was wrong.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S01-Q07",
+          "number": 7,
+          "text": "‘Beautiful Sunsets’ · Scene must show some {{6}} · The {{7}} was wrong.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S01-Q08",
+          "number": 8,
+          "text": "‘{{8}}’ · Scene must show {{9}} · The photograph was too {{10}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S01-Q09",
+          "number": 9,
+          "text": "‘{{8}}’ · Scene must show {{9}} · The photograph was too {{10}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S01-Q10",
+          "number": 10,
+          "text": "‘{{8}}’ · Scene must show {{9}} · The photograph was too {{10}}.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

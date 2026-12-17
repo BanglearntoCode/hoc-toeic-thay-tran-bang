@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T03-S01",
+  "fullTestId": "CAM16-T03",
+  "book": 16,
+  "test": 3,
+  "section": 1,
+  "title": "JUNIOR CYCLE CAMP",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T03-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "JUNIOR CYCLE CAMP"
+        },
+        {
+          "type": "paragraph",
+          "text": "The course focuses on skills and safety."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Charlie would be placed in Level 5."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "First of all, children at this level are taken to practise in a {{1}}."
+        },
+        {
+          "type": "heading",
+          "text": "Instructors"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Instructors wear {{2}} shirts."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "A {{3}} is required and training is given."
+        },
+        {
+          "type": "heading",
+          "text": "Classes"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "The size of the classes is limited."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "There are quiet times during the morning for a {{4}} or a game."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Classes are held even if there is {{5}}."
+        },
+        {
+          "type": "heading",
+          "text": "What to bring"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "a change of clothing"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "a {{6}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "shoes (not sandals)"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Charlie’s {{7}}"
+        },
+        {
+          "type": "heading",
+          "text": "Day 1"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Charlie should arrive at 9.20 am on the first day."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Before the class, his {{8}} will be checked."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "He should then go to the {{9}} to meet his class instructor."
+        },
+        {
+          "type": "heading",
+          "text": "Cost"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "The course costs $ {{10}} per week."
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T03-S01-Q01",
+          "number": 1,
+          "text": "First of all, children at this level are taken to practise in a {{1}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q02",
+          "number": 2,
+          "text": "Instructors wear {{2}} shirts.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q03",
+          "number": 3,
+          "text": "A {{3}} is required and training is given.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q04",
+          "number": 4,
+          "text": "There are quiet times during the morning for a {{4}} or a game.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q05",
+          "number": 5,
+          "text": "Classes are held even if there is {{5}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q06",
+          "number": 6,
+          "text": "a {{6}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q07",
+          "number": 7,
+          "text": "Charlie’s {{7}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q08",
+          "number": 8,
+          "text": "Before the class, his {{8}} will be checked.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q09",
+          "number": 9,
+          "text": "He should then go to the {{9}} to meet his class instructor.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S01-Q10",
+          "number": 10,
+          "text": "The course costs $ {{10}} per week.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

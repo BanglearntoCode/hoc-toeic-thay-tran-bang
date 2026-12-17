@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T01-S01",
+  "fullTestId": "CAM20-T01",
+  "book": 20,
+  "test": 1,
+  "section": 1,
+  "title": "Cambridge 20 - Test 1 - Section 1",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T01-S01-G01",
+      "type": "table_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Name of restaurants",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Location",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Reason for recommendation",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Other comments",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "The junction",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Greyson Street, near the station",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Good for people who are especially keen on {{1}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Quite expensive\nThe {{2}} is a good place for a drink",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Paloma",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "In Bow Street next to the cinema",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{3}} food, good for sharing",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Staff are very friendly\nNeed to pay 50 deposit\nA limited section of {{4}} on the menu",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "The {{5}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "At the top of a {{6}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "A famous chef\nAll the {{7}} are very good\nOnly uses {{8}} ingredients",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Set lunch cost: {{9}} per person\nProportions probably of {{10}} size",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T01-S01-Q01",
+          "number": 1,
+          "text": "The junction · Greyson Street, near the station · Good for people who are especially keen on {{1}} · Quite expensive\nThe {{2}} is a good place for a drink",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q02",
+          "number": 2,
+          "text": "The junction · Greyson Street, near the station · Good for people who are especially keen on {{1}} · Quite expensive\nThe {{2}} is a good place for a drink",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q03",
+          "number": 3,
+          "text": "Paloma · In Bow Street next to the cinema · {{3}} food, good for sharing · Staff are very friendly\nNeed to pay 50 deposit\nA limited section of {{4}} on the menu",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q04",
+          "number": 4,
+          "text": "Paloma · In Bow Street next to the cinema · {{3}} food, good for sharing · Staff are very friendly\nNeed to pay 50 deposit\nA limited section of {{4}} on the menu",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q05",
+          "number": 5,
+          "text": "The {{5}} · At the top of a {{6}} · A famous chef\nAll the {{7}} are very good\nOnly uses {{8}} ingredients · Set lunch cost: {{9}} per person\nProportions probably of {{10}} size",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q06",
+          "number": 6,
+          "text": "The {{5}} · At the top of a {{6}} · A famous chef\nAll the {{7}} are very good\nOnly uses {{8}} ingredients · Set lunch cost: {{9}} per person\nProportions probably of {{10}} size",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q07",
+          "number": 7,
+          "text": "The {{5}} · At the top of a {{6}} · A famous chef\nAll the {{7}} are very good\nOnly uses {{8}} ingredients · Set lunch cost: {{9}} per person\nProportions probably of {{10}} size",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q08",
+          "number": 8,
+          "text": "The {{5}} · At the top of a {{6}} · A famous chef\nAll the {{7}} are very good\nOnly uses {{8}} ingredients · Set lunch cost: {{9}} per person\nProportions probably of {{10}} size",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q09",
+          "number": 9,
+          "text": "The {{5}} · At the top of a {{6}} · A famous chef\nAll the {{7}} are very good\nOnly uses {{8}} ingredients · Set lunch cost: {{9}} per person\nProportions probably of {{10}} size",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S01-Q10",
+          "number": 10,
+          "text": "The {{5}} · At the top of a {{6}} · A famous chef\nAll the {{7}} are very good\nOnly uses {{8}} ingredients · Set lunch cost: {{9}} per person\nProportions probably of {{10}} size",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

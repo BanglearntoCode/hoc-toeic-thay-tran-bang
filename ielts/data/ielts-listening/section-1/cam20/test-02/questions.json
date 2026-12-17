@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T02-S01",
+  "fullTestId": "CAM20-T02",
+  "book": 20,
+  "test": 2,
+  "section": 1,
+  "title": "Cambridge 20 - Test 2 - Section 1",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T02-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Local councils can arrange practical support to help those caring for elderly people at home."
+        },
+        {
+          "type": "heading",
+          "text": "This can give the carer:"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "time for other responsibilities"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "a {{1}}"
+        },
+        {
+          "type": "heading",
+          "text": "Assessment of mother’s needs"
+        },
+        {
+          "type": "paragraph",
+          "text": "This may include discussion of:"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "how much {{2}} the caring involves"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "what types of tasks are involved, e.g."
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "help with dressing"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "helping her have a {{3}}"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "shopping"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "helping with meals"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "dealing with {{4}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "any aspects of caring that are especially difficult, e.g."
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "loss of {{5}}"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "{{6}} her"
+        },
+        {
+          "type": "bullet",
+          "level": 2,
+          "text": "preventing a {{7}}"
+        },
+        {
+          "type": "heading",
+          "text": "Types of support that may be offered to carers"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "transport costs, e.g. cost of a {{8}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "car-related costs, e.g. fuel and {{9}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "help with housework"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "help to reduce {{10}}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T02-S01-Q01",
+          "number": 1,
+          "text": "a {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q02",
+          "number": 2,
+          "text": "how much {{2}} the caring involves",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q03",
+          "number": 3,
+          "text": "helping her have a {{3}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q04",
+          "number": 4,
+          "text": "dealing with {{4}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q05",
+          "number": 5,
+          "text": "loss of {{5}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q06",
+          "number": 6,
+          "text": "{{6}} her",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q07",
+          "number": 7,
+          "text": "preventing a {{7}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q08",
+          "number": 8,
+          "text": "transport costs, e.g. cost of a {{8}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q09",
+          "number": 9,
+          "text": "car-related costs, e.g. fuel and {{9}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S01-Q10",
+          "number": 10,
+          "text": "help to reduce {{10}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

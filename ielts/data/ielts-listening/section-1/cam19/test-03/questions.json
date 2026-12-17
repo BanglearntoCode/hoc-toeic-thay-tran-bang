@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T03-S01",
+  "fullTestId": "CAM19-T03",
+  "book": 19,
+  "test": 3,
+  "section": 1,
+  "title": "Local food shops",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T03-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Local food shops"
+        },
+        {
+          "type": "heading",
+          "text": "Where to go"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Kite Place – near the {{1}}"
+        },
+        {
+          "type": "heading",
+          "text": "Fish market"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "cross the {{2}} and turn right"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "best to go before {{3}} pm, earlier than closing time"
+        },
+        {
+          "type": "heading",
+          "text": "Organic shop"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "called ‘{{4}}’"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "below a restaurant in the large, grey building"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "look for the large {{5}} outside"
+        },
+        {
+          "type": "heading",
+          "text": "Supermarket"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "take a {{6}} minibus, number 289"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T03-S01-Q01",
+          "number": 1,
+          "text": "Kite Place – near the {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S01-Q02",
+          "number": 2,
+          "text": "cross the {{2}} and turn right",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S01-Q03",
+          "number": 3,
+          "text": "best to go before {{3}} pm, earlier than closing time",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S01-Q04",
+          "number": 4,
+          "text": "called ‘{{4}}’",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S01-Q05",
+          "number": 5,
+          "text": "look for the large {{5}} outside",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S01-Q06",
+          "number": 6,
+          "text": "take a {{6}} minibus, number 289",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T03-S01-G02",
+      "type": "table_completion",
+      "instruction": "Complete the table below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Shopping"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "To buy",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Other ideas",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "Fish market",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "a dozen prawns",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "a handful of {{7}} (type of seaweed)",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Organic shop",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "beans and a {{8}} for dessert",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "spices and {{9}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Bakery",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "a brown loaf",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "a {{10}} tart",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T03-S01-Q07",
+          "number": 7,
+          "text": "Fish market · a dozen prawns · a handful of {{7}} (type of seaweed)",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S01-Q08",
+          "number": 8,
+          "text": "Organic shop · beans and a {{8}} for dessert · spices and {{9}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S01-Q09",
+          "number": 9,
+          "text": "Organic shop · beans and a {{8}} for dessert · spices and {{9}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S01-Q10",
+          "number": 10,
+          "text": "Bakery · a brown loaf · a {{10}} tart",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

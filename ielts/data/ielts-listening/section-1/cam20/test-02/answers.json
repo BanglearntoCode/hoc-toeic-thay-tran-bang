@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM20-T02-S01",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "web",
+      "reference": "https://ieltsbeacon.com/ielts-answers/listening/cambridge-ielts-20-test-2/"
+    },
+    {
+      "id": "src2",
+      "kind": "web",
+      "reference": "https://www.nextbandielts.com/ielts-listening-answers/cambridge-20-test-2"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        1
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "break"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        2
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "time"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        3
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "shower"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        4
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "money"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        5
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "memory"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        6
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "lifting"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        7
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "fall"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        8
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "taxi"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        9
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "insurance"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        10
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "stress"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    }
+  ]
+}
