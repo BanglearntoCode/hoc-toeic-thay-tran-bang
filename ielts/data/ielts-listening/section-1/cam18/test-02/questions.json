@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T02-S01",
+  "fullTestId": "CAM18-T02",
+  "book": 18,
+  "test": 2,
+  "section": 1,
+  "title": "Working at Milo’s Restaurants",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T02-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Working at Milo’s Restaurants"
+        },
+        {
+          "type": "heading",
+          "text": "Benefits"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "{{1}} provided for all staff"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "{{2}} during weekdays at all Milo’s Restaurants"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "{{3}} provided after midnight"
+        },
+        {
+          "type": "heading",
+          "text": "Person specification"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "must be prepared to work well in a team"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "must care about maintaining a high standard of {{4}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "must have a qualification in {{5}}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T02-S01-Q01",
+          "number": 1,
+          "text": "{{1}} provided for all staff",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S01-Q02",
+          "number": 2,
+          "text": "{{2}} during weekdays at all Milo’s Restaurants",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S01-Q03",
+          "number": 3,
+          "text": "{{3}} provided after midnight",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S01-Q04",
+          "number": 4,
+          "text": "must care about maintaining a high standard of {{4}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S01-Q05",
+          "number": 5,
+          "text": "must have a qualification in {{5}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T02-S01-G02",
+      "type": "table_completion",
+      "instruction": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Location",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Job title",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Responsibilities include",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Pay and conditions",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "{{6}} Street",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Breakfast supervisor",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Checking portions, etc. are correct\nMaking sure {{7}} is clean",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Starting salary £ {{8}} per hour\nStart work at 5.30 a.m.",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "City Road",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Junior chef",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Supporting senior chefs\nMaintaining stock and organising {{9}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Annual salary £23,000\nNo work on a {{10}} once a month",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T02-S01-Q06",
+          "number": 6,
+          "text": "{{6}} Street · Breakfast supervisor · Checking portions, etc. are correct\nMaking sure {{7}} is clean · Starting salary £ {{8}} per hour\nStart work at 5.30 a.m.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S01-Q07",
+          "number": 7,
+          "text": "{{6}} Street · Breakfast supervisor · Checking portions, etc. are correct\nMaking sure {{7}} is clean · Starting salary £ {{8}} per hour\nStart work at 5.30 a.m.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S01-Q08",
+          "number": 8,
+          "text": "{{6}} Street · Breakfast supervisor · Checking portions, etc. are correct\nMaking sure {{7}} is clean · Starting salary £ {{8}} per hour\nStart work at 5.30 a.m.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S01-Q09",
+          "number": 9,
+          "text": "City Road · Junior chef · Supporting senior chefs\nMaintaining stock and organising {{9}} · Annual salary £23,000\nNo work on a {{10}} once a month",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S01-Q10",
+          "number": 10,
+          "text": "City Road · Junior chef · Supporting senior chefs\nMaintaining stock and organising {{9}} · Annual salary £23,000\nNo work on a {{10}} once a month",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

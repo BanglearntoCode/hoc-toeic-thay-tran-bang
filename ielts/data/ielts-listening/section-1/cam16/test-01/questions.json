@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T01-S01",
+  "fullTestId": "CAM16-T01",
+  "book": 16,
+  "test": 1,
+  "section": 1,
+  "title": "Children’s Engineering Workshops",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T01-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Children’s Engineering Workshops"
+        },
+        {
+          "type": "heading",
+          "text": "Tiny Engineers (ages 4–5)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Activities"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Create a cover for an {{1}} so they can drop it from a height without breaking it."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Take part in a competition to build the tallest {{2}}."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Make a {{3}} powered by a balloon."
+        },
+        {
+          "type": "heading",
+          "text": "Junior Engineers (ages 6–8)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Activities:"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Build model cars, trucks and {{4}} and learn how to program them so they can move."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Take part in a competition to build the longest {{5}} using card and wood."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Create a short {{6}} with special software."
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Build, {{7}} and program a humanoid robot."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cost for a five-week block: £50"
+        },
+        {
+          "type": "paragraph",
+          "text": "Held on {{8}} from 10 am to 11 am"
+        },
+        {
+          "type": "heading",
+          "text": "Location"
+        },
+        {
+          "type": "paragraph",
+          "text": "Building 10A, {{9}} Industrial Estate, Grasford"
+        },
+        {
+          "type": "paragraph",
+          "text": "Plenty of {{10}} is available."
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T01-S01-Q01",
+          "number": 1,
+          "text": "Create a cover for an {{1}} so they can drop it from a height without breaking it.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q02",
+          "number": 2,
+          "text": "Take part in a competition to build the tallest {{2}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q03",
+          "number": 3,
+          "text": "Make a {{3}} powered by a balloon.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q04",
+          "number": 4,
+          "text": "Build model cars, trucks and {{4}} and learn how to program them so they can move.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q05",
+          "number": 5,
+          "text": "Take part in a competition to build the longest {{5}} using card and wood.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q06",
+          "number": 6,
+          "text": "Create a short {{6}} with special software.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q07",
+          "number": 7,
+          "text": "Build, {{7}} and program a humanoid robot.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q08",
+          "number": 8,
+          "text": "Held on {{8}} from 10 am to 11 am",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q09",
+          "number": 9,
+          "text": "Building 10A, {{9}} Industrial Estate, Grasford",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S01-Q10",
+          "number": 10,
+          "text": "Plenty of {{10}} is available.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T03-S01",
+  "fullTestId": "CAM15-T03",
+  "book": 15,
+  "test": 3,
+  "section": 1,
+  "title": "Employment Agency: Possible Jobs",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T03-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Employment Agency: Possible Jobs"
+        },
+        {
+          "type": "heading",
+          "text": "First Job"
+        },
+        {
+          "type": "paragraph",
+          "text": "Administrative assistant in a company that produces {{1}} (North London)"
+        },
+        {
+          "type": "heading",
+          "text": "Responsibilities"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "data entry"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "go to {{2}} and take notes"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "general admin"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "management of {{3}}"
+        },
+        {
+          "type": "heading",
+          "text": "Requirements"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "good computer skills including spreadsheets"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "good interpersonal skills"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "attention to {{4}}"
+        },
+        {
+          "type": "heading",
+          "text": "Experience"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "need a minimum of {{5}} of experience of teleconferencing"
+        },
+        {
+          "type": "heading",
+          "text": "Second Job"
+        },
+        {
+          "type": "paragraph",
+          "text": "Warehouse assistant in South London"
+        },
+        {
+          "type": "heading",
+          "text": "Responsibilities"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "stock management"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "managing {{6}}"
+        },
+        {
+          "type": "heading",
+          "text": "Requirements"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "ability to work with numbers"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "good computer skills"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "very organised and {{7}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "good communication skills"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "used to working in a {{8}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "able to cope with items that are {{9}}"
+        },
+        {
+          "type": "heading",
+          "text": "Need experience of"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "driving in London"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "warehouse work"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "{{10}} service"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T03-S01-Q01",
+          "number": 1,
+          "text": "Administrative assistant in a company that produces {{1}} (North London)",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q02",
+          "number": 2,
+          "text": "go to {{2}} and take notes",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q03",
+          "number": 3,
+          "text": "management of {{3}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q04",
+          "number": 4,
+          "text": "attention to {{4}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q05",
+          "number": 5,
+          "text": "need a minimum of {{5}} of experience of teleconferencing",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q06",
+          "number": 6,
+          "text": "managing {{6}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q07",
+          "number": 7,
+          "text": "very organised and {{7}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q08",
+          "number": 8,
+          "text": "used to working in a {{8}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q09",
+          "number": 9,
+          "text": "able to cope with items that are {{9}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S01-Q10",
+          "number": 10,
+          "text": "{{10}} service",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

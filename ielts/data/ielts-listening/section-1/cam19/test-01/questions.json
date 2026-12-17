@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T01-S01",
+  "fullTestId": "CAM19-T01",
+  "book": 19,
+  "test": 1,
+  "section": 1,
+  "title": "Hinchingbrooke Country Park",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T01-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Hinchingbrooke Country Park"
+        },
+        {
+          "type": "heading",
+          "text": "The park"
+        },
+        {
+          "type": "paragraph",
+          "text": "Area: {{1}} hectares"
+        },
+        {
+          "type": "paragraph",
+          "text": "Habitats: wetland, grassland and woodland"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wetland: lakes, ponds and a {{2}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wildlife includes birds, insects and animals"
+        },
+        {
+          "type": "heading",
+          "text": "Subjects studied in educational visits include"
+        },
+        {
+          "type": "paragraph",
+          "text": "Science: Children look at {{3}} about plants, etc."
+        },
+        {
+          "type": "paragraph",
+          "text": "Geography: includes learning to use a {{4}} and compass"
+        },
+        {
+          "type": "paragraph",
+          "text": "History: changes in land use"
+        },
+        {
+          "type": "paragraph",
+          "text": "Leisure and tourism: mostly concentrates on the park’s {{5}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Music: Children make {{6}} with natural materials, and experiment with rhythm and speed."
+        },
+        {
+          "type": "heading",
+          "text": "Benefits of outdoor educational visits"
+        },
+        {
+          "type": "paragraph",
+          "text": "They give children a feeling of {{7}} that they may not have elsewhere."
+        },
+        {
+          "type": "paragraph",
+          "text": "Children learn new {{8}} and gain self-confidence."
+        },
+        {
+          "type": "heading",
+          "text": "Practical issues"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cost per child: £ {{9}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adults, such as {{10}}, free"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T01-S01-Q01",
+          "number": 1,
+          "text": "Area: {{1}} hectares",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q02",
+          "number": 2,
+          "text": "Wetland: lakes, ponds and a {{2}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q03",
+          "number": 3,
+          "text": "Science: Children look at {{3}} about plants, etc.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q04",
+          "number": 4,
+          "text": "Geography: includes learning to use a {{4}} and compass",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q05",
+          "number": 5,
+          "text": "Leisure and tourism: mostly concentrates on the park’s {{5}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q06",
+          "number": 6,
+          "text": "Music: Children make {{6}} with natural materials, and experiment with rhythm and speed.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q07",
+          "number": 7,
+          "text": "They give children a feeling of {{7}} that they may not have elsewhere.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q08",
+          "number": 8,
+          "text": "Children learn new {{8}} and gain self-confidence.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q09",
+          "number": 9,
+          "text": "Cost per child: £ {{9}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S01-Q10",
+          "number": 10,
+          "text": "Adults, such as {{10}}, free",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

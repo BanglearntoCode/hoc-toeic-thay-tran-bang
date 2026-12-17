@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T01-S01",
+  "fullTestId": "CAM18-T01",
+  "book": 18,
+  "test": 1,
+  "section": 1,
+  "title": "Transport survey",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T01-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Transport survey"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Name:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Sadie Jones",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Year of birth:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "1991",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Postcode:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{1}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Travelling by bus"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Date of bus journey:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{2}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Reason for trip:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "shopping and visit to the {{3}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Travelled by bus because cost of",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{4}} too high",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Got on bus at",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{5}} Street",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Complaints about bus service:",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "– bus today was {{6}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "– frequency of buses in the {{7}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Travelling by car"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Goes to the",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{8}} by car",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Travelling by bicycle"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dislikes travelling by bike in the city centre because of the {{9}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Doesn’t own a bike because of a lack of {{10}}"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T01-S01-Q01",
+          "number": 1,
+          "text": "Postcode: · {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q02",
+          "number": 2,
+          "text": "Date of bus journey: · {{2}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q03",
+          "number": 3,
+          "text": "Reason for trip: · shopping and visit to the {{3}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q04",
+          "number": 4,
+          "text": "Travelled by bus because cost of · {{4}} too high",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q05",
+          "number": 5,
+          "text": "Got on bus at · {{5}} Street",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q06",
+          "number": 6,
+          "text": "Complaints about bus service: · – bus today was {{6}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q07",
+          "number": 7,
+          "text": " · – frequency of buses in the {{7}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q08",
+          "number": 8,
+          "text": "Goes to the · {{8}} by car",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q09",
+          "number": 9,
+          "text": "Dislikes travelling by bike in the city centre because of the {{9}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S01-Q10",
+          "number": 10,
+          "text": "Doesn’t own a bike because of a lack of {{10}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

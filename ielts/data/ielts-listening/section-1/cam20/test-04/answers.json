@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM20-T04-S01",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "web",
+      "reference": "https://ieltsbeacon.com/ielts-answers/listening/cambridge-ielts-20-test-4/"
+    },
+    {
+      "id": "src2",
+      "kind": "web",
+      "reference": "https://langujet.com/cambridge-listening-answers/cambridge-20/advice-on-family-visit/"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        1
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "Kings",
+        "King's"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        2
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "125"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        3
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "walking"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        4
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "boat"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        5
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "Tuesday"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        6
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "space"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        7
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "vegetarian"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        8
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "2.30",
+        "two thirty"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        9
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "75",
+        "seventy-five"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        10
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "port"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    }
+  ]
+}

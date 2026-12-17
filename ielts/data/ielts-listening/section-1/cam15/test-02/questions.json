@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T02-S01",
+  "fullTestId": "CAM15-T02",
+  "book": 15,
+  "test": 2,
+  "section": 1,
+  "title": "Festival information",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T02-S01-G01",
+      "type": "table_completion",
+      "instruction": "Complete the table below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Festival information"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Date",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Type of event",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Details",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "17th",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "a concert",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "performers from Canada",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "18th",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "a ballet",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "company called {{1}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "19th–20th (afternoon)",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "a play",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "type of play: a comedy called Jemima / has had a good {{2}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "20th (evening)",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "a {{3}} show",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "show is called {{4}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T02-S01-Q01",
+          "number": 1,
+          "text": "18th · a ballet · company called {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S01-Q02",
+          "number": 2,
+          "text": "19th–20th (afternoon) · a play · type of play: a comedy called Jemima / has had a good {{2}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S01-Q03",
+          "number": 3,
+          "text": "20th (evening) · a {{3}} show · show is called {{4}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S01-Q04",
+          "number": 4,
+          "text": "20th (evening) · a {{3}} show · show is called {{4}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T02-S01-G02",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Workshops"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Making {{5}} food"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "(children only) Making {{6}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "(adults only) Making toys from {{7}} using various tools"
+        },
+        {
+          "type": "heading",
+          "text": "Outdoor activities"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Swimming in the {{8}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "Walking in the woods, led by an expert on {{9}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "See the festival organiser’s {{10}} for more information"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T02-S01-Q05",
+          "number": 5,
+          "text": "Making {{5}} food",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S01-Q06",
+          "number": 6,
+          "text": "(children only) Making {{6}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S01-Q07",
+          "number": 7,
+          "text": "(adults only) Making toys from {{7}} using various tools",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S01-Q08",
+          "number": 8,
+          "text": "Swimming in the {{8}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S01-Q09",
+          "number": 9,
+          "text": "Walking in the woods, led by an expert on {{9}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S01-Q10",
+          "number": 10,
+          "text": "See the festival organiser’s {{10}} for more information",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

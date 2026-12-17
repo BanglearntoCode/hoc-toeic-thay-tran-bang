@@ -1,0 +1,228 @@
+{
+  "tests": [
+    {
+      "testId": "CAM15-T01-S01",
+      "originalAudio": "Cam 15/Cambridge IELTS 15 audio/ielts15_test1_audio1.m4a",
+      "sha256": "c4f0efe14b9a8e3362e2cfee5f028dbc87c05758b078d4124213aea504a27362",
+      "decodedPCM": "SHA256=ab3dfaa39118aa370ac007d84784b5e21bb384f174345784cd8d3807e1df5716",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM15-T02-S01",
+      "originalAudio": "Cam 15/Cambridge IELTS 15 audio/ielts15_test2_audio1.m4a",
+      "sha256": "b6038832cd2cccf0b6750541e817ef4da6827f65ae543bcdfe37f05a45ba935e",
+      "decodedPCM": "SHA256=b7c776c07172eb7333ffc6e072f9fa6bc04a83734ea91890bf38bf76a258a1c3",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM15-T03-S01",
+      "originalAudio": "Cam 15/Cambridge IELTS 15 audio/ielts15_test3_audio1.m4a",
+      "sha256": "ef7e14b87ab280ac03e41d0058eed6151ba52a3c84d582c497000316bbc78565",
+      "decodedPCM": "SHA256=301b08b39366f7051b8c61b13940b7ab5d67e1771bd553701e33a83dca8dfa82",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM15-T04-S01",
+      "originalAudio": "Cam 15/Cambridge IELTS 15 audio/ielts15_test4_audio1.m4a",
+      "sha256": "1ddaea93cfcf0fbe6aaba07be0bed5adbf7a968bb931265a93e6442349ae04fe",
+      "decodedPCM": "SHA256=c18ccc8cf3ad40848cab7807b1e0162fcfe8c267c551049e3d423655013116c8",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM16-T01-S01",
+      "originalAudio": "Test 1 Part 1.mp3",
+      "sha256": "0ab5c21d09421649106c432304c5c3b471064a373348d9a6705e95488e6f989d",
+      "decodedPCM": "SHA256=b7a7e22e3ca214a5f707ea192a2a32514bd8674651d4f66f3410c9e83f1cf4b4",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM16-T02-S01",
+      "originalAudio": "Test 2 Part 1.mp3",
+      "sha256": "618e129c35d8ac7c6c0c831c22fc59e613043b85d1b39c0e0c3d5073dbf53f11",
+      "decodedPCM": "SHA256=c9f9ac7df86566664c28a42ae1ec2f3238e8d97b85f3cd755ccb61a8cbdfd47c",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM16-T03-S01",
+      "originalAudio": "Test 3 Part 1.mp3",
+      "sha256": "18a8e68862b70145d5baede37c62ac6affb37fe70f32da5a70206fa026cd0b6a",
+      "decodedPCM": "SHA256=99c7e9ce5b93a489d57f163deaef46b88c352938c23209d16efdda2392c3adca",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM16-T04-S01",
+      "originalAudio": "Test 4 Part 1.mp3",
+      "sha256": "eb518572fd3231ade6ba8957b46ff171d21f10fefd36ca308a65ed2806dda199",
+      "decodedPCM": "SHA256=0b367b8e54ed4df49a5a9a65e1efa94fb3efd8fce836b6231ac5766e2c409514",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM18-T01-S01",
+      "originalAudio": "Cambridge 18 - The IELTS Workshop/AUDIO FILES/Test 1/\u525118 section1-part1.mp3",
+      "sha256": "c97e1b3aec47a05b54da77db01941e3b5064fbf4480d905c0a625310e1c92056",
+      "decodedPCM": "SHA256=8a90a58a8b06a2d55e7af5f5483cf00960215836b4f9b23acceeea44b85bee57",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM18-T02-S01",
+      "originalAudio": "Cambridge 18 - The IELTS Workshop/AUDIO FILES/Test 2/\u525118 section2-part1.mp3",
+      "sha256": "db4ddc60106225c83d8c8b102dae447b2f546a387b5406de5a8112ade461b262",
+      "decodedPCM": "SHA256=dc8b8ff055f708cff3658295ae6b49f8fb07bf86577c25f475701b18119a5a6f",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM18-T03-S01",
+      "originalAudio": "Cambridge 18 - The IELTS Workshop/AUDIO FILES/Test 3/\u525118 section3 part1.mp3",
+      "sha256": "db7734781e43877228e9b5e682e2b8f7175ef08221ac5f955441860104d2661e",
+      "decodedPCM": "SHA256=c2c6b57b9fab3ce54ecfc0c9a7cd9be30ddafb49832203d41c12497d2541af65",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM18-T04-S01",
+      "originalAudio": "Cambridge 18 - The IELTS Workshop/AUDIO FILES/Test 4/\u525118 section4 part1.mp3",
+      "sha256": "c4ba3cb30b3208acd298cf6a2c31a9fe46414d3fd35472680babd810fdbd5051",
+      "decodedPCM": "SHA256=428ac5acbfb2c6a53999c1a0848fe23c75430340394c2241ec2380edda7336a8",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM19-T01-S01",
+      "originalAudio": "IELTS 19 Audio/Test1 Part1.mp3",
+      "sha256": "9297b29a5f03fe7a61220ae4efe1998fe7cfcaae1a2d5d4f3e52b4d41db8753c",
+      "decodedPCM": "SHA256=ec7cfc76ce19e3b7d9906fcc653d7a294cddbe6bb7935701d4f458fd28e1e865",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM19-T02-S01",
+      "originalAudio": "IELTS 19 Audio/Test2 Part1.mp3",
+      "sha256": "87bd934522d3f332a3ce71a1fa55c97d1380ef45a3df981e2baa10e427a01f9b",
+      "decodedPCM": "SHA256=bd4f3a55cca47815c12691b3df906effce6365db943ed76f2878987848212a68",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM19-T03-S01",
+      "originalAudio": "IELTS 19 Audio/Test3 Part1.mp3",
+      "sha256": "97e6fbb34e21eeb1ade85ed22223bd99d449815e89ef374dabddd89620c54e2b",
+      "decodedPCM": "SHA256=97a4edc70a440754abb1798c3d180d7cb96528e91f21fb05cbca4c3de83a9a81",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM19-T04-S01",
+      "originalAudio": "IELTS 19 Audio/Test4 Part1.mp3",
+      "sha256": "6adef56d3145a0d7d49d1c5e08a9e957104ddcef2a95d2a0bb2d0026a89ca2d6",
+      "decodedPCM": "SHA256=f06dad77a1422435e8daa64e932e2f4d118b2bd90bc28cbd3b7f3ff3d743fd05",
+      "verificationStatus": "official",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM20-T01-S01",
+      "originalAudio": "\u03c3\u00eb\u00e6\u00b5\u00ed\u00d120/T1S1.m4a",
+      "sha256": "e912ed87c4697597a0108cd96aa52772e10739f4e44baf65bd5438a33df7ff12",
+      "decodedPCM": "SHA256=115803f613fa6e8d305c2d1924b9ee11f7067645d837839c992a88403d0a1640",
+      "verificationStatus": "cross_checked",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM20-T02-S01",
+      "originalAudio": "\u03c3\u00eb\u00e6\u00b5\u00ed\u00d120/T2S1.m4a",
+      "sha256": "8c0b0821563da09bd9fadd5543f7ef15d091a4a7c13ac0d59b68be246e4893e9",
+      "decodedPCM": "SHA256=fd4b97a377e844946efbcfb0643048e6b2e80b37838425bf833ead6f8b689827",
+      "verificationStatus": "cross_checked",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM20-T03-S01",
+      "originalAudio": "\u03c3\u00eb\u00e6\u00b5\u00ed\u00d120/T3S1.m4a",
+      "sha256": "2bac4bf39ad2320fe3877a8426b1cafb26b1b46754f6a56b7e1df6b8ecc5443e",
+      "decodedPCM": "SHA256=5631fe3e06081ed37ba80f21760400308ddf382a9495a957c32e3416182c45e6",
+      "verificationStatus": "cross_checked",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    },
+    {
+      "testId": "CAM20-T04-S01",
+      "originalAudio": "\u03c3\u00eb\u00e6\u00b5\u00ed\u00d120/T4S1.m4a",
+      "sha256": "7190aaab382b2592b16e76619aa24a8f6232d9d38d9642b61b700c6e3ec1c917",
+      "decodedPCM": "SHA256=61222d62e3bd450f6bed25ff2360cf8e775ca3274fdb0579549e8afb06dcf56a",
+      "verificationStatus": "cross_checked",
+      "errors": [],
+      "score": 10,
+      "status": "ready"
+    }
+  ],
+  "counts": {
+    "tests": 20,
+    "questions": 200,
+    "audio": 20,
+    "official": 160,
+    "cross_checked": 40,
+    "unresolved": 0,
+    "ready": 20
+  },
+  "audioCheck": "FFmpeg full decode, unique PCM hashes, byte match to original Part 1 files. No speech recognition.",
+  "transcripts": 0,
+  "notes": [
+    "Cam 20 T3 Q8: blank reinstated after printed 8.",
+    "Cam 20 T1 wording retained from supplied PDF."
+  ],
+  "checks": {
+    "jsonSchemaFilesPassed": 41,
+    "validate.mjs": "passed",
+    "score.test.mjs": "passed",
+    "perfectScores": 20,
+    "audioDecoded": 20,
+    "visualReviewPages": 24,
+    "browserIntegration": "not run"
+  }
+}

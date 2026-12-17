@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T04-S01",
+  "fullTestId": "CAM18-T04",
+  "book": 18,
+  "test": 4,
+  "section": 1,
+  "title": "Job details from employment agency",
+  "questionRange": [
+    1,
+    10
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T04-S01-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Job details from employment agency"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "Role",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{1}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Location",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Fordham {{2}} Centre",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "{{3}} Road, Fordham",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Work involves"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "dealing with enquiries"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "making {{4}} and reorganising them"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "maintaining the internal {{5}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "general administration"
+        },
+        {
+          "type": "heading",
+          "text": "Requirements"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "{{6}} (essential)"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "a calm and {{7}} manner"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "good IT skills"
+        },
+        {
+          "type": "heading",
+          "text": "Other information"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "a {{8}} job – further opportunities may be available"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "hours: 7.45 a.m. to {{9}} p.m. Monday to Friday"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "{{10}} is available onsite"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T04-S01-Q01",
+          "number": 1,
+          "text": "Role · {{1}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q02",
+          "number": 2,
+          "text": "Location · Fordham {{2}} Centre",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q03",
+          "number": 3,
+          "text": " · {{3}} Road, Fordham",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q04",
+          "number": 4,
+          "text": "making {{4}} and reorganising them",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q05",
+          "number": 5,
+          "text": "maintaining the internal {{5}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q06",
+          "number": 6,
+          "text": "{{6}} (essential)",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q07",
+          "number": 7,
+          "text": "a calm and {{7}} manner",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q08",
+          "number": 8,
+          "text": "a {{8}} job – further opportunities may be available",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q09",
+          "number": 9,
+          "text": "hours: 7.45 a.m. to {{9}} p.m. Monday to Friday",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S01-Q10",
+          "number": 10,
+          "text": "{{10}} is available onsite",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}
