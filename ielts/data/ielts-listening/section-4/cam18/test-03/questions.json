@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T03-S04",
+  "fullTestId": "CAM18-T03",
+  "book": 18,
+  "test": 3,
+  "section": 4,
+  "title": "Space Traffic Management",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T03-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Space Traffic Management"
+        },
+        {
+          "type": "heading",
+          "text": "A Space Traffic Management system"
+        },
+        {
+          "type": "bullet",
+          "text": "is a concept similar to Air Traffic Control, but for satellites rather than planes.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "would aim to set up legal and {{31}} ways of improving safety.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "does not actually exist at present.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Problems in developing effective Space Traffic Management"
+        },
+        {
+          "type": "bullet",
+          "text": "Satellites are now quite {{32}} and therefore more widespread (e.g. there are constellations made up of {{33}} of satellites).",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "At present, satellites are not required to transmit information to help with their {{34}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "There are few systems for {{35}} satellites.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Small pieces of debris may be difficult to identify.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Operators may be unwilling to share details of satellites used for {{36}} or commercial reasons.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "It may be hard to collect details of the object’s {{37}} at a given time.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Scientists can only make a {{38}} about where the satellite will go.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Solutions"
+        },
+        {
+          "type": "bullet",
+          "text": "Common standards should be agreed on for the presentation of information.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The information should be combined in one {{39}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "A coordinated system must be designed to create {{40}} in its users.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T03-S04-Q31",
+          "number": 31,
+          "text": "would aim to set up legal and {{31}} ways of improving safety.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q32",
+          "number": 32,
+          "text": "Satellites are now quite {{32}} and therefore more widespread (e.g. there are constellations made up of {{33}} of satellites).",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q33",
+          "number": 33,
+          "text": "Satellites are now quite {{32}} and therefore more widespread (e.g. there are constellations made up of {{33}} of satellites).",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q34",
+          "number": 34,
+          "text": "At present, satellites are not required to transmit information to help with their {{34}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q35",
+          "number": 35,
+          "text": "There are few systems for {{35}} satellites.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q36",
+          "number": 36,
+          "text": "Operators may be unwilling to share details of satellites used for {{36}} or commercial reasons.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q37",
+          "number": 37,
+          "text": "It may be hard to collect details of the object’s {{37}} at a given time.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q38",
+          "number": 38,
+          "text": "Scientists can only make a {{38}} about where the satellite will go.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q39",
+          "number": 39,
+          "text": "The information should be combined in one {{39}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S04-Q40",
+          "number": 40,
+          "text": "A coordinated system must be designed to create {{40}} in its users.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

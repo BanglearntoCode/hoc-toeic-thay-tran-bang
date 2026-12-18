@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T01-S04",
+  "fullTestId": "CAM19-T01",
+  "book": 19,
+  "test": 1,
+  "section": 4,
+  "title": "Céide Fields",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T01-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Céide Fields"
+        },
+        {
+          "type": "bullet",
+          "text": "an important Neolithic archaeological site in the northwest of Ireland",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Discovery"
+        },
+        {
+          "type": "bullet",
+          "text": "In the 1930s, a local teacher realised that stones beneath the bog surface were once {{31}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "His {{32}} became an archaeologist and undertook an investigation of the site:",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "a traditional method used by local people to dig for {{33}} was used to identify where stones were located",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "carbon dating later proved the site was Neolithic.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Items are well preserved in the bog because of a lack of {{34}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Neolithic farmers"
+        },
+        {
+          "type": "bullet",
+          "text": "Houses were {{35}} in shape and had a hole in the roof.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Neolithic innovations include:",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "cooking indoors",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "pots used for storage and to make {{36}}.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Each field at Céide was large enough to support a big {{37}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The fields were probably used to restrict the grazing of animals – no evidence of structures to house them during {{38}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Reasons for the decline in farming"
+        },
+        {
+          "type": "bullet",
+          "text": "a decline in {{39}} quality",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "an increase in {{40}}",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T01-S04-Q31",
+          "number": 31,
+          "text": "In the 1930s, a local teacher realised that stones beneath the bog surface were once {{31}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q32",
+          "number": 32,
+          "text": "His {{32}} became an archaeologist and undertook an investigation of the site:",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q33",
+          "number": 33,
+          "text": "a traditional method used by local people to dig for {{33}} was used to identify where stones were located",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q34",
+          "number": 34,
+          "text": "Items are well preserved in the bog because of a lack of {{34}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q35",
+          "number": 35,
+          "text": "Houses were {{35}} in shape and had a hole in the roof.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q36",
+          "number": 36,
+          "text": "pots used for storage and to make {{36}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q37",
+          "number": 37,
+          "text": "Each field at Céide was large enough to support a big {{37}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q38",
+          "number": 38,
+          "text": "The fields were probably used to restrict the grazing of animals – no evidence of structures to house them during {{38}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q39",
+          "number": 39,
+          "text": "a decline in {{39}} quality",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S04-Q40",
+          "number": 40,
+          "text": "an increase in {{40}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

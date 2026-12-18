@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T04-S04",
+  "fullTestId": "CAM16-T04",
+  "book": 16,
+  "test": 4,
+  "section": 4,
+  "title": "THE EXTINCTION OF THE DODO BIRD",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T04-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "THE EXTINCTION OF THE DODO BIRD"
+        },
+        {
+          "type": "paragraph",
+          "text": "The dodo was a large flightless bird which used to inhabit the island of Mauritius."
+        },
+        {
+          "type": "heading",
+          "text": "History"
+        },
+        {
+          "type": "bullet",
+          "text": "1507 – Portuguese ships transporting {{31}} stopped at the island to collect food and water.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "1638 – The Dutch established a {{32}} on the island.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "They killed the dodo birds for their meat.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The last one was killed in 1681.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Description"
+        },
+        {
+          "type": "bullet",
+          "text": "The only record we have is written descriptions and pictures (possibly unreliable).",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "A Dutch painting suggests the dodo was very {{33}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The only remaining soft tissue is a dried {{34}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Recent studies of a dodo skeleton suggest the birds were capable of rapid {{35}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "It’s thought they were able to use their small wings to maintain {{36}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Their {{37}} was of average size.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Their sense of {{38}} enabled them to find food.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Reasons for extinction"
+        },
+        {
+          "type": "bullet",
+          "text": "Hunting was probably not the main cause.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Sailors brought dogs and monkeys.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "{{39}} also escaped onto the island and ate the birds’ eggs.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The arrival of farming meant the {{40}} was destroyed.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T04-S04-Q31",
+          "number": 31,
+          "text": "1507 – Portuguese ships transporting {{31}} stopped at the island to collect food and water.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q32",
+          "number": 32,
+          "text": "1638 – The Dutch established a {{32}} on the island.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q33",
+          "number": 33,
+          "text": "A Dutch painting suggests the dodo was very {{33}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q34",
+          "number": 34,
+          "text": "The only remaining soft tissue is a dried {{34}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q35",
+          "number": 35,
+          "text": "Recent studies of a dodo skeleton suggest the birds were capable of rapid {{35}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q36",
+          "number": 36,
+          "text": "It’s thought they were able to use their small wings to maintain {{36}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q37",
+          "number": 37,
+          "text": "Their {{37}} was of average size.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q38",
+          "number": 38,
+          "text": "Their sense of {{38}} enabled them to find food.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q39",
+          "number": 39,
+          "text": "{{39}} also escaped onto the island and ate the birds’ eggs.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S04-Q40",
+          "number": 40,
+          "text": "The arrival of farming meant the {{40}} was destroyed.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

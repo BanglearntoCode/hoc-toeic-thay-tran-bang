@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T01-S04",
+  "fullTestId": "CAM18-T01",
+  "book": 18,
+  "test": 1,
+  "section": 4,
+  "title": "Elephant translocation",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T01-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Elephant translocation"
+        },
+        {
+          "type": "heading",
+          "text": "Reasons for overpopulation at Majete National Park"
+        },
+        {
+          "type": "bullet",
+          "text": "strict enforcement of anti-poaching laws",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "successful breeding",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Problems caused by elephant overpopulation"
+        },
+        {
+          "type": "bullet",
+          "text": "greater competition, causing hunger for elephants",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "damage to {{31}} in the park",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "The translocation process"
+        },
+        {
+          "type": "bullet",
+          "text": "a suitable group of elephants from the same {{32}} was selected",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "vets and park staff made use of {{33}} to help guide the elephants into an open plain",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "elephants were immobilised with tranquilisers",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "this process had to be completed quickly to reduce {{34}}",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "elephants had to be turned on their {{35}} to avoid damage to their lungs",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "elephants’ {{36}} had to be monitored constantly",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "tracking devices were fitted to the matriarchs",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "data including the size of their tusks and {{37}} was taken",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "elephants were taken by truck to their new reserve",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Advantages of translocation at Nkhotakota Wildlife Park"
+        },
+        {
+          "type": "bullet",
+          "text": "{{38}} opportunities",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "a reduction in the number of poachers and {{39}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "an example of conservation that other parks can follow",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "an increase in {{40}} as a contributor to GDP",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T01-S04-Q31",
+          "number": 31,
+          "text": "damage to {{31}} in the park",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q32",
+          "number": 32,
+          "text": "a suitable group of elephants from the same {{32}} was selected",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q33",
+          "number": 33,
+          "text": "vets and park staff made use of {{33}} to help guide the elephants into an open plain",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q34",
+          "number": 34,
+          "text": "this process had to be completed quickly to reduce {{34}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q35",
+          "number": 35,
+          "text": "elephants had to be turned on their {{35}} to avoid damage to their lungs",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q36",
+          "number": 36,
+          "text": "elephants’ {{36}} had to be monitored constantly",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q37",
+          "number": 37,
+          "text": "data including the size of their tusks and {{37}} was taken",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q38",
+          "number": 38,
+          "text": "{{38}} opportunities",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q39",
+          "number": 39,
+          "text": "a reduction in the number of poachers and {{39}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T01-S04-Q40",
+          "number": 40,
+          "text": "an increase in {{40}} as a contributor to GDP",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

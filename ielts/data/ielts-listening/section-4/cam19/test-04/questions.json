@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T04-S04",
+  "fullTestId": "CAM19-T04",
+  "book": 19,
+  "test": 4,
+  "section": 4,
+  "title": "Tree planting",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T04-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Tree planting"
+        },
+        {
+          "type": "heading",
+          "text": "Reforestation projects should:"
+        },
+        {
+          "type": "bullet",
+          "text": "include a range of tree species",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "not include invasive species because of possible {{31}} with native species",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "aim to capture carbon, protect the environment and provide sustainable sources of {{32}} for local people",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "use tree seeds with a high genetic diversity to increase resistance to {{33}} and climate change",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "plant trees on previously forested land which is in a bad condition, not select land which is being used for {{34}}",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Large-scale reforestation projects"
+        },
+        {
+          "type": "bullet",
+          "text": "Base planning decisions on information from accurate {{35}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Drones are useful for identifying areas in Brazil which are endangered by keeping {{36}} and illegal logging.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Lampang Province, Northern Thailand"
+        },
+        {
+          "type": "bullet",
+          "text": "A forest was restored in an area damaged by mining.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "A variety of native fig trees were planted, which are important for",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "supporting many wildlife species",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "increasing the {{37}} of recovery by attracting animals and birds, e.g., {{38}} were soon attracted to the area.",
+          "level": 2
+        },
+        {
+          "type": "heading",
+          "text": "Involving local communities"
+        },
+        {
+          "type": "bullet",
+          "text": "Destruction of mangrove forests in Madagascar made it difficult for people to make a living from {{39}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The mangrove reforestation project:",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "provided employment for local people",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "restored a healthy ecosystem",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "protects against the higher risk of {{40}}.",
+          "level": 2
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T04-S04-Q31",
+          "number": 31,
+          "text": "not include invasive species because of possible {{31}} with native species",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q32",
+          "number": 32,
+          "text": "aim to capture carbon, protect the environment and provide sustainable sources of {{32}} for local people",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q33",
+          "number": 33,
+          "text": "use tree seeds with a high genetic diversity to increase resistance to {{33}} and climate change",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q34",
+          "number": 34,
+          "text": "plant trees on previously forested land which is in a bad condition, not select land which is being used for {{34}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q35",
+          "number": 35,
+          "text": "Base planning decisions on information from accurate {{35}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q36",
+          "number": 36,
+          "text": "Drones are useful for identifying areas in Brazil which are endangered by keeping {{36}} and illegal logging.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q37",
+          "number": 37,
+          "text": "increasing the {{37}} of recovery by attracting animals and birds, e.g., {{38}} were soon attracted to the area.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q38",
+          "number": 38,
+          "text": "increasing the {{37}} of recovery by attracting animals and birds, e.g., {{38}} were soon attracted to the area.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q39",
+          "number": 39,
+          "text": "Destruction of mangrove forests in Madagascar made it difficult for people to make a living from {{39}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S04-Q40",
+          "number": 40,
+          "text": "protects against the higher risk of {{40}}.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

@@ -148,6 +148,11 @@ export function validateQuestions(q, meta) {
     const ph = placeholdersOf(g);
     need(new Set(ph).size === ph.length, `nhóm ${g.id} có ô trống bị lặp.`);
     need(ph.every((n) => g.questionNumbers.includes(n)), `nhóm ${g.id} có ô trống không thuộc nhóm.`);
+    if (g.type === 'note_completion' && g.questions.every((x) => x.inputType === 'text')) {
+      // Ghi chú: mỗi câu phải có đúng một {{n}} trong blocks (không vẽ bù từ questions[].text).
+      const missing = g.questions.map((x) => x.number).filter((n) => !ph.includes(n));
+      need(!missing.length, `nhóm ${g.id} thiếu ô trống cho câu ${missing.join(', ')} trong ghi chú.`);
+    }
   }
   need(!q.questionCount || q.questionCount === nums.size, 'số câu không khớp questionCount.');
   need(!meta.questionCount || meta.questionCount === nums.size, 'số câu không khớp danh sách bài.');

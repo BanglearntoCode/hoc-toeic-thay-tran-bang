@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T02-S04",
+  "fullTestId": "CAM15-T02",
+  "book": 15,
+  "test": 2,
+  "section": 4,
+  "title": "Agricultural programme in Mozambique",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T02-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Agricultural programme in Mozambique"
+        },
+        {
+          "type": "heading",
+          "text": "How the programme was organised"
+        },
+        {
+          "type": "bullet",
+          "text": "It focused on a dry and arid region in Chicualacuala district, near the Limpopo River.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "People depended on the forest to provide charcoal as a source of income.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "{{31}} was seen as the main priority to ensure the supply of water.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Most of the work organised by farmers’ associations was done by {{32}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Fenced areas were created to keep animals away from crops.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The programme provided",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "{{33}} for the fences",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "{{34}} for suitable crops",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "water pumps.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "The farmers provided",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "labour",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "{{35}} for the fences on their land.",
+          "level": 2
+        },
+        {
+          "type": "heading",
+          "text": "Further developments"
+        },
+        {
+          "type": "bullet",
+          "text": "The marketing of produce was sometimes difficult due to lack of {{36}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Training was therefore provided in methods of food {{37}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Farmers made special places where {{38}} could be kept.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Local people later suggested keeping {{39}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Evaluation and lessons learned"
+        },
+        {
+          "type": "bullet",
+          "text": "Agricultural production increased, improving incomes and food security.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Enough time must be allowed, particularly for the {{40}} phase of the programme.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T02-S04-Q31",
+          "number": 31,
+          "text": "{{31}} was seen as the main priority to ensure the supply of water.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q32",
+          "number": 32,
+          "text": "Most of the work organised by farmers’ associations was done by {{32}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q33",
+          "number": 33,
+          "text": "{{33}} for the fences",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q34",
+          "number": 34,
+          "text": "{{34}} for suitable crops",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q35",
+          "number": 35,
+          "text": "{{35}} for the fences on their land.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q36",
+          "number": 36,
+          "text": "The marketing of produce was sometimes difficult due to lack of {{36}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q37",
+          "number": 37,
+          "text": "Training was therefore provided in methods of food {{37}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q38",
+          "number": 38,
+          "text": "Farmers made special places where {{38}} could be kept.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q39",
+          "number": 39,
+          "text": "Local people later suggested keeping {{39}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S04-Q40",
+          "number": 40,
+          "text": "Enough time must be allowed, particularly for the {{40}} phase of the programme.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

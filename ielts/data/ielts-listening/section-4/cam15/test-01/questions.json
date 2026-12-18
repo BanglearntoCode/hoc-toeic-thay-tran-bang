@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T01-S04",
+  "fullTestId": "CAM15-T01",
+  "book": 15,
+  "test": 1,
+  "section": 4,
+  "title": "The Eucalyptus Tree in Australia",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T01-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The Eucalyptus Tree in Australia"
+        },
+        {
+          "type": "heading",
+          "text": "Importance"
+        },
+        {
+          "type": "bullet",
+          "text": "it provides {{31}} and food for a wide range of species",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "its leaves provide {{32}} which is used to make a disinfectant",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Reasons for present decline in number"
+        },
+        {
+          "type": "heading",
+          "text": "A) Diseases"
+        },
+        {
+          "type": "paragraph",
+          "text": "(i) ‘Mundulla Yellows’"
+        },
+        {
+          "type": "bullet",
+          "text": "Cause – lime used for making {{33}} was absorbed",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "trees were unable to take in necessary iron through their roots",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "(ii) ‘Bell-miner Associated Die-back’"
+        },
+        {
+          "type": "bullet",
+          "text": "Cause – {{34}} feed on eucalyptus leaves",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "they secrete a substance containing sugar",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "bell-miner birds are attracted by this and keep away other species",
+          "level": 2
+        },
+        {
+          "type": "heading",
+          "text": "B) Bushfires"
+        },
+        {
+          "type": "paragraph",
+          "text": "William Jackson’s theory:"
+        },
+        {
+          "type": "bullet",
+          "text": "high-frequency bushfires have impact on vegetation, resulting in the growth of {{35}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "mid-frequency bushfires result in the growth of eucalyptus forests, because they:",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "make more {{36}} available to the trees",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "maintain the quality of the {{37}}",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "low-frequency bushfires result in the growth of ‘{{38}} rainforest’, which is:",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "a {{39}} ecosystem",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "an ideal environment for the {{40}} of the bell-miner",
+          "level": 2
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T01-S04-Q31",
+          "number": 31,
+          "text": "it provides {{31}} and food for a wide range of species",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q32",
+          "number": 32,
+          "text": "its leaves provide {{32}} which is used to make a disinfectant",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q33",
+          "number": 33,
+          "text": "Cause – lime used for making {{33}} was absorbed",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q34",
+          "number": 34,
+          "text": "Cause – {{34}} feed on eucalyptus leaves",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q35",
+          "number": 35,
+          "text": "high-frequency bushfires have impact on vegetation, resulting in the growth of {{35}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q36",
+          "number": 36,
+          "text": "make more {{36}} available to the trees",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q37",
+          "number": 37,
+          "text": "maintain the quality of the {{37}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q38",
+          "number": 38,
+          "text": "low-frequency bushfires result in the growth of ‘{{38}} rainforest’, which is:",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q39",
+          "number": 39,
+          "text": "a {{39}} ecosystem",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S04-Q40",
+          "number": 40,
+          "text": "an ideal environment for the {{40}} of the bell-miner",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

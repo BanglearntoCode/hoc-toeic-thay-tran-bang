@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T02-S04",
+  "fullTestId": "CAM19-T02",
+  "book": 19,
+  "test": 2,
+  "section": 4,
+  "title": "Tardigrades",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T02-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Tardigrades"
+        },
+        {
+          "type": "bullet",
+          "text": "more than 1,000 species, 0.05–1.2 millimetres long",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "also known as water ‘bears’ (due to how they {{31}}) and ‘moss piglets’",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Physical appearance"
+        },
+        {
+          "type": "bullet",
+          "text": "a {{32}} round body and four pairs of legs",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "claws or {{33}} for gripping",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "absence of respiratory organs",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "body filled with a liquid that carries both {{34}} and blood",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "mouth shaped like a {{35}} with teeth called stylets",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Habitat"
+        },
+        {
+          "type": "bullet",
+          "text": "often found at the bottom of a lake or on plants",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "very resilient and can exist in very low or high {{36}}",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Cryptobiosis"
+        },
+        {
+          "type": "bullet",
+          "text": "In dry conditions, they roll into a ball called a ‘tun’.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "They stay alive with a much lower metabolism than usual.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "A type of {{37}} ensures their DNA is not damaged.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Research is underway to find out how many days they can stay alive in {{38}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Feeding"
+        },
+        {
+          "type": "bullet",
+          "text": "consume liquids, e.g., those found in moss or {{39}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "may eat other tardigrades",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Conservation status"
+        },
+        {
+          "type": "bullet",
+          "text": "They are not considered to be {{40}}.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T02-S04-Q31",
+          "number": 31,
+          "text": "also known as water ‘bears’ (due to how they {{31}}) and ‘moss piglets’",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q32",
+          "number": 32,
+          "text": "a {{32}} round body and four pairs of legs",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q33",
+          "number": 33,
+          "text": "claws or {{33}} for gripping",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q34",
+          "number": 34,
+          "text": "body filled with a liquid that carries both {{34}} and blood",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q35",
+          "number": 35,
+          "text": "mouth shaped like a {{35}} with teeth called stylets",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q36",
+          "number": 36,
+          "text": "very resilient and can exist in very low or high {{36}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q37",
+          "number": 37,
+          "text": "A type of {{37}} ensures their DNA is not damaged.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q38",
+          "number": 38,
+          "text": "Research is underway to find out how many days they can stay alive in {{38}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q39",
+          "number": 39,
+          "text": "consume liquids, e.g., those found in moss or {{39}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S04-Q40",
+          "number": 40,
+          "text": "They are not considered to be {{40}}.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T01-S04",
+  "fullTestId": "CAM20-T01",
+  "book": 20,
+  "test": 1,
+  "section": 4,
+  "title": "Reclaiming urban rivers",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T01-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Reclaiming urban rivers"
+        },
+        {
+          "type": "heading",
+          "text": "Historical background"
+        },
+        {
+          "type": "bullet",
+          "text": "Nearly all major cities were built on a river.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Rivers were traditionally used by city dwellers for transport, fishing and recreation.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Industrial development and rising populations later led to:",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "more sewage from houses being discharged into the river",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "pollution from {{31}} on the river bank.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "In 1957, the River Thames in London was declared biologically {{32}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Recent improvements"
+        },
+        {
+          "type": "bullet",
+          "text": "Seals and even a {{33}} have been seen in the River Thames.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Riverside warehouses are converted to restaurants and {{34}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "In Los Angeles, there are plans to:",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "build a riverside {{35}}",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "display {{36}} projects",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "In Paris, {{37}} are created on the sides of the river every summer.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Transport possibilities"
+        },
+        {
+          "type": "bullet",
+          "text": "Over 2 billion passengers already travel by {{38}} in cities round the world.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Changes in shopping habits mean the number of deliveries that are made is increasing",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Instead of road transport, goods could be transported by large freight barges and electric {{39}}, or in the future, by {{40}}",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T01-S04-Q31",
+          "number": 31,
+          "text": "pollution from {{31}} on the river bank.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q32",
+          "number": 32,
+          "text": "In 1957, the River Thames in London was declared biologically {{32}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q33",
+          "number": 33,
+          "text": "Seals and even a {{33}} have been seen in the River Thames.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q34",
+          "number": 34,
+          "text": "Riverside warehouses are converted to restaurants and {{34}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q35",
+          "number": 35,
+          "text": "build a riverside {{35}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q36",
+          "number": 36,
+          "text": "display {{36}} projects",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q37",
+          "number": 37,
+          "text": "In Paris, {{37}} are created on the sides of the river every summer.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q38",
+          "number": 38,
+          "text": "Over 2 billion passengers already travel by {{38}} in cities round the world.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q39",
+          "number": 39,
+          "text": "Instead of road transport, goods could be transported by large freight barges and electric {{39}}, or in the future, by {{40}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S04-Q40",
+          "number": 40,
+          "text": "Instead of road transport, goods could be transported by large freight barges and electric {{39}}, or in the future, by {{40}}",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM20-T01-S04",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "web",
+      "reference": "https://www.band9prep.com/ielts-listening-answers/cambridge-20-test-1"
+    },
+    {
+      "id": "src2",
+      "kind": "web",
+      "reference": "https://www.nextbandielts.com/ielts-listening-answers/cambridge-20-test-1"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        31
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "factories"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        32
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "dead"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        33
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "whale"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        34
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "apartments"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        35
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "park"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        36
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "art"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        37
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "beaches"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        38
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "ferry"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        39
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "bikes"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        40
+      ],
+      "mode": "text",
+      "acceptedAnswers": [
+        "drone"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    }
+  ]
+}

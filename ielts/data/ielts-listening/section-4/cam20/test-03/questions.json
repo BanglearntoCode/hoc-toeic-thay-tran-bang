@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T03-S04",
+  "fullTestId": "CAM20-T03",
+  "book": 20,
+  "test": 3,
+  "section": 4,
+  "title": "Inclusive design",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T03-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Inclusive design"
+        },
+        {
+          "type": "heading",
+          "text": "Definition"
+        },
+        {
+          "type": "bullet",
+          "text": "Designing products that can be accessed by a diverse range of people without the need for any {{31}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Not the same as universal design: that is design for everyone, including catering for people with {{32}} problems",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Examples of inclusive design"
+        },
+        {
+          "type": "bullet",
+          "text": "{{33}} which are adjustable, avoiding back or neck problems",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "{{34}} in public toilets which are easier to use",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "To assist the elderly:"
+        },
+        {
+          "type": "bullet",
+          "text": "Designers avoid using {{35}} in interfaces",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "People can make commands using a mouse, keyboard or their {{36}}",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Impact of non-inclusive designs"
+        },
+        {
+          "type": "bullet",
+          "text": "Access",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Loss of independence for disabled people.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Safety",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Seatbelts are especially problematic for {{37}} women.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "PPE jackets are often unsuitable because of the size of women’s {{38}}",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "PPE for female {{39}} officers dealing with emergencies is the worst.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Comfort in the workplace",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The {{40}} in offices is often too low for women.",
+          "level": 2
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T03-S04-Q31",
+          "number": 31,
+          "text": "Designing products that can be accessed by a diverse range of people without the need for any {{31}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q32",
+          "number": 32,
+          "text": "Not the same as universal design: that is design for everyone, including catering for people with {{32}} problems",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q33",
+          "number": 33,
+          "text": "{{33}} which are adjustable, avoiding back or neck problems",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q34",
+          "number": 34,
+          "text": "{{34}} in public toilets which are easier to use",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q35",
+          "number": 35,
+          "text": "Designers avoid using {{35}} in interfaces",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q36",
+          "number": 36,
+          "text": "People can make commands using a mouse, keyboard or their {{36}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q37",
+          "number": 37,
+          "text": "Seatbelts are especially problematic for {{37}} women.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q38",
+          "number": 38,
+          "text": "PPE jackets are often unsuitable because of the size of women’s {{38}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q39",
+          "number": 39,
+          "text": "PPE for female {{39}} officers dealing with emergencies is the worst.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T03-S04-Q40",
+          "number": 40,
+          "text": "The {{40}} in offices is often too low for women.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}
