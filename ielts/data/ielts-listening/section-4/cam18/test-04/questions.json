@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T04-S04",
+  "fullTestId": "CAM18-T04",
+  "book": 18,
+  "test": 4,
+  "section": 4,
+  "title": "Victor Hugo",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T04-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Victor Hugo"
+        },
+        {
+          "type": "heading",
+          "text": "His novel, Les Misérables"
+        },
+        {
+          "type": "bullet",
+          "text": "It has been adapted for theatre and cinema.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "We know more about its overall {{31}} than about its author.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "His early career"
+        },
+        {
+          "type": "bullet",
+          "text": "In Paris, his career was successful and he led the Romantic movement.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "He spoke publicly about social issues, such as {{32}} and education.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Napoleon III disliked his views and exiled him.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "His exile from France"
+        },
+        {
+          "type": "bullet",
+          "text": "Victor Hugo had to live elsewhere in {{33}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "He used his income from the sale of some {{34}} he had written to buy a house on Guernsey.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "His house on Guernsey"
+        },
+        {
+          "type": "bullet",
+          "text": "Victor Hugo lived in this house until the end of the Empire in France.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The ground floor contains portraits, {{35}} and tapestries that he valued.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "He bought cheap {{36}} made of wood and turned this into beautiful wall carvings.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The first floor consists of furnished areas with wallpaper and {{37}} that have a Chinese design.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The library still contains many of his favourite books.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "He wrote in a room at the top of the house that had a view of the {{38}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "He entertained other writers as well as poor {{39}} in his house.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Victor Hugo’s {{40}} gave ownership of the house to the city of Paris in 1927.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T04-S04-Q31",
+          "number": 31,
+          "text": "We know more about its overall {{31}} than about its author.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q32",
+          "number": 32,
+          "text": "He spoke publicly about social issues, such as {{32}} and education.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q33",
+          "number": 33,
+          "text": "Victor Hugo had to live elsewhere in {{33}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q34",
+          "number": 34,
+          "text": "He used his income from the sale of some {{34}} he had written to buy a house on Guernsey.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q35",
+          "number": 35,
+          "text": "The ground floor contains portraits, {{35}} and tapestries that he valued.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q36",
+          "number": 36,
+          "text": "He bought cheap {{36}} made of wood and turned this into beautiful wall carvings.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q37",
+          "number": 37,
+          "text": "The first floor consists of furnished areas with wallpaper and {{37}} that have a Chinese design.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q38",
+          "number": 38,
+          "text": "He wrote in a room at the top of the house that had a view of the {{38}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q39",
+          "number": 39,
+          "text": "He entertained other writers as well as poor {{39}} in his house.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S04-Q40",
+          "number": 40,
+          "text": "Victor Hugo’s {{40}} gave ownership of the house to the city of Paris in 1927.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

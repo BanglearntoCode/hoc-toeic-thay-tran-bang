@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T03-S04",
+  "fullTestId": "CAM16-T03",
+  "book": 16,
+  "test": 3,
+  "section": 4,
+  "title": "Hand knitting",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T03-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Hand knitting"
+        },
+        {
+          "type": "heading",
+          "text": "Interest in knitting"
+        },
+        {
+          "type": "bullet",
+          "text": "Knitting has a long history around the world.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "We imagine someone like a {{31}} knitting.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "A {{32}} ago, knitting was expected to disappear.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The number of knitting classes is now increasing.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "People are buying more {{33}} for knitting nowadays.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Benefits of knitting"
+        },
+        {
+          "type": "bullet",
+          "text": "gives support in times of {{34}} difficulty",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "requires only {{35}} skills and little money to start",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "reduces stress in a busy life",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Early knitting"
+        },
+        {
+          "type": "bullet",
+          "text": "The origins are not known.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Findings show early knitted items to be {{36}} in shape.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The first needles were made of natural materials such as wood and {{37}}.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Early yarns felt {{38}} to touch.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Wool became the most popular yarn for spinning.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Geographical areas had their own {{39}} of knitting.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Everyday tasks like looking after {{40}} were done while knitting.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T03-S04-Q31",
+          "number": 31,
+          "text": "We imagine someone like a {{31}} knitting.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q32",
+          "number": 32,
+          "text": "A {{32}} ago, knitting was expected to disappear.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q33",
+          "number": 33,
+          "text": "People are buying more {{33}} for knitting nowadays.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q34",
+          "number": 34,
+          "text": "gives support in times of {{34}} difficulty",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q35",
+          "number": 35,
+          "text": "requires only {{35}} skills and little money to start",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q36",
+          "number": 36,
+          "text": "Findings show early knitted items to be {{36}} in shape.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q37",
+          "number": 37,
+          "text": "The first needles were made of natural materials such as wood and {{37}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q38",
+          "number": 38,
+          "text": "Early yarns felt {{38}} to touch.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q39",
+          "number": 39,
+          "text": "Geographical areas had their own {{39}} of knitting.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S04-Q40",
+          "number": 40,
+          "text": "Everyday tasks like looking after {{40}} were done while knitting.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

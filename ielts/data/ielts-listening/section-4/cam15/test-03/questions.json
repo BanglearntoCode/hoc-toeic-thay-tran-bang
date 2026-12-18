@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T03-S04",
+  "fullTestId": "CAM15-T03",
+  "book": 15,
+  "test": 3,
+  "section": 4,
+  "title": "Early history of keeping clean",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T03-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Early history of keeping clean"
+        },
+        {
+          "type": "heading",
+          "text": "Prehistoric times:"
+        },
+        {
+          "type": "bullet",
+          "text": "water was used to wash off {{31}}",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Ancient Babylon:"
+        },
+        {
+          "type": "bullet",
+          "text": "soap-like material found in {{32}} cylinders",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Ancient Greece:"
+        },
+        {
+          "type": "bullet",
+          "text": "people cleaned themselves with sand and other substances",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "used a strigil – scraper made of {{33}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "washed clothes in streams",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Ancient Germany and Gaul:"
+        },
+        {
+          "type": "bullet",
+          "text": "used soap to colour their {{34}}",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Ancient Rome:"
+        },
+        {
+          "type": "bullet",
+          "text": "animal fat, ashes and clay mixed through action of rain, used for washing clothes",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "from about 312 BC, water carried to Roman {{35}} by aqueducts",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Europe in Middle Ages:"
+        },
+        {
+          "type": "bullet",
+          "text": "decline in bathing contributed to occurrence of {{36}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "{{37}} began to be added to soap",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Europe from 17th century:"
+        },
+        {
+          "type": "bullet",
+          "text": "1600s: cleanliness and bathing started becoming usual",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "1791: Leblanc invented a way of making soda ash from {{38}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "early 1800s: Chevreul turned soapmaking into a {{39}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "from 1800s, there was no longer a {{40}} on soap",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T03-S04-Q31",
+          "number": 31,
+          "text": "water was used to wash off {{31}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q32",
+          "number": 32,
+          "text": "soap-like material found in {{32}} cylinders",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q33",
+          "number": 33,
+          "text": "used a strigil – scraper made of {{33}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q34",
+          "number": 34,
+          "text": "used soap to colour their {{34}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q35",
+          "number": 35,
+          "text": "from about 312 BC, water carried to Roman {{35}} by aqueducts",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q36",
+          "number": 36,
+          "text": "decline in bathing contributed to occurrence of {{36}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q37",
+          "number": 37,
+          "text": "{{37}} began to be added to soap",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q38",
+          "number": 38,
+          "text": "1791: Leblanc invented a way of making soda ash from {{38}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q39",
+          "number": 39,
+          "text": "early 1800s: Chevreul turned soapmaking into a {{39}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S04-Q40",
+          "number": 40,
+          "text": "from 1800s, there was no longer a {{40}} on soap",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

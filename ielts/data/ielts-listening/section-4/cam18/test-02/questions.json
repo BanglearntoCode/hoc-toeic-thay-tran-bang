@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T02-S04",
+  "fullTestId": "CAM18-T02",
+  "book": 18,
+  "test": 2,
+  "section": 4,
+  "title": "Pockets",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T02-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Pockets"
+        },
+        {
+          "type": "heading",
+          "text": "Reason for choice of subject"
+        },
+        {
+          "type": "bullet",
+          "text": "They are {{31}} but can be overlooked by consumers and designers.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Pockets in men’s clothes"
+        },
+        {
+          "type": "bullet",
+          "text": "Men started to wear {{32}} in the 18th century.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "A {{33}} sewed pockets into the lining of the garments.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The wearer could use the pockets for small items.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Bigger pockets might be made for men who belonged to a certain type of {{34}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Pockets in women’s clothes"
+        },
+        {
+          "type": "bullet",
+          "text": "Women’s pockets were less {{35}} than men’s.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Women were very concerned about pickpockets.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Pockets were produced in pairs using {{36}} to link them together.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Pockets hung from the women’s {{37}} under skirts and petticoats.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Items such as {{38}} could be reached through a gap in the material.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Pockets, of various sizes, stayed inside clothing for many decades.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "When dresses changed shape, hidden pockets had a negative effect on the {{39}} of women.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Bags called ‘pouches’ became popular, before women carried a {{40}}.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T02-S04-Q31",
+          "number": 31,
+          "text": "They are {{31}} but can be overlooked by consumers and designers.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q32",
+          "number": 32,
+          "text": "Men started to wear {{32}} in the 18th century.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q33",
+          "number": 33,
+          "text": "A {{33}} sewed pockets into the lining of the garments.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q34",
+          "number": 34,
+          "text": "Bigger pockets might be made for men who belonged to a certain type of {{34}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q35",
+          "number": 35,
+          "text": "Women’s pockets were less {{35}} than men’s.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q36",
+          "number": 36,
+          "text": "Pockets were produced in pairs using {{36}} to link them together.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q37",
+          "number": 37,
+          "text": "Pockets hung from the women’s {{37}} under skirts and petticoats.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q38",
+          "number": 38,
+          "text": "Items such as {{38}} could be reached through a gap in the material.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q39",
+          "number": 39,
+          "text": "When dresses changed shape, hidden pockets had a negative effect on the {{39}} of women.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S04-Q40",
+          "number": 40,
+          "text": "Bags called ‘pouches’ became popular, before women carried a {{40}}.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

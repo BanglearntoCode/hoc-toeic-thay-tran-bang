@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T04-S04",
+  "fullTestId": "CAM20-T04",
+  "book": 20,
+  "test": 4,
+  "section": 4,
+  "title": "Research in the area around Chembe Bird Sanctuary",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T04-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Research in the area around Chembe Bird Sanctuary"
+        },
+        {
+          "type": "heading",
+          "text": "The importance of birds of prey to the local communities"
+        },
+        {
+          "type": "bullet",
+          "text": "They destroy {{31}} and other rodents.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "They help to prevent farmers from being bitten by {{32}}",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "They have been an important part of the local culture for many years.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "They now support the economy by encouraging {{33}} in the area.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Falling numbers of birds of prey"
+        },
+        {
+          "type": "bullet",
+          "text": "The birds may be accidentally killed",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "by {{34}} when they are hunting or sleeping",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "by electrocution from contact with power lines, especially at times when there is a lot of {{35}}",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "Local farmers may illegally shoot them or {{36}} them.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Ways of protecting chickens from birds of prey"
+        },
+        {
+          "type": "bullet",
+          "text": "clearing away vegetation from the area (unhelpful)",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "providing a {{37}} for chickens (expensive)",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "frightening birds of prey by",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "keeping a {{38}}",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "making a {{39}} – e.g. with metal objects",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "A {{40}} of methods is usually most effective.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T04-S04-Q31",
+          "number": 31,
+          "text": "They destroy {{31}} and other rodents.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q32",
+          "number": 32,
+          "text": "They help to prevent farmers from being bitten by {{32}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q33",
+          "number": 33,
+          "text": "They now support the economy by encouraging {{33}} in the area.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q34",
+          "number": 34,
+          "text": "by {{34}} when they are hunting or sleeping",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q35",
+          "number": 35,
+          "text": "by electrocution from contact with power lines, especially at times when there is a lot of {{35}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q36",
+          "number": 36,
+          "text": "Local farmers may illegally shoot them or {{36}} them.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q37",
+          "number": 37,
+          "text": "providing a {{37}} for chickens (expensive)",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q38",
+          "number": 38,
+          "text": "keeping a {{38}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q39",
+          "number": 39,
+          "text": "making a {{39}} – e.g. with metal objects",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S04-Q40",
+          "number": 40,
+          "text": "A {{40}} of methods is usually most effective.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

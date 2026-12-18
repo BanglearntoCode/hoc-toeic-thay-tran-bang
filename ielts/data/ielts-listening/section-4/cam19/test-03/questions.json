@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T03-S04",
+  "fullTestId": "CAM19-T03",
+  "book": 19,
+  "test": 3,
+  "section": 4,
+  "title": "Microplastics",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T03-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Microplastics"
+        },
+        {
+          "type": "heading",
+          "text": "Where microplastics come from"
+        },
+        {
+          "type": "bullet",
+          "text": "fibres from some {{31}} during washing",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "the breakdown of large pieces of plastic",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "waste from industry",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "the action of vehicle tyres on roads",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Effects of microplastics"
+        },
+        {
+          "type": "bullet",
+          "text": "They cause injuries to the {{32}} of wildlife and affect their digestive systems.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "They enter the food chain, e.g., in bottled and tap water, {{33}} and seafood.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "They may not affect human health, but they are already banned in skin cleaning products and {{34}} in some countries.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Microplastics enter the soil through the air, rain and {{35}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Microplastics in the soil – a study by Anglia Ruskin University"
+        },
+        {
+          "type": "bullet",
+          "text": "Earthworms are important because they add {{36}} to the soil.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The study aimed to find whether microplastics in earthworms affect the {{37}} of plants.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The study found that microplastics caused:",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "{{38}} loss in earthworms",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "fewer seeds to germinate",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "a rise in the level of {{39}} in the soil.",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "The study concluded:"
+        },
+        {
+          "type": "bullet",
+          "text": "soil should be seen as an important natural process.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "changes to soil damage both ecosystems and {{40}}.",
+          "level": 2
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T03-S04-Q31",
+          "number": 31,
+          "text": "fibres from some {{31}} during washing",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q32",
+          "number": 32,
+          "text": "They cause injuries to the {{32}} of wildlife and affect their digestive systems.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q33",
+          "number": 33,
+          "text": "They enter the food chain, e.g., in bottled and tap water, {{33}} and seafood.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q34",
+          "number": 34,
+          "text": "They may not affect human health, but they are already banned in skin cleaning products and {{34}} in some countries.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q35",
+          "number": 35,
+          "text": "Microplastics enter the soil through the air, rain and {{35}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q36",
+          "number": 36,
+          "text": "Earthworms are important because they add {{36}} to the soil.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q37",
+          "number": 37,
+          "text": "The study aimed to find whether microplastics in earthworms affect the {{37}} of plants.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q38",
+          "number": 38,
+          "text": "{{38}} loss in earthworms",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q39",
+          "number": 39,
+          "text": "a rise in the level of {{39}} in the soil.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S04-Q40",
+          "number": 40,
+          "text": "changes to soil damage both ecosystems and {{40}}.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

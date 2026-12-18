@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T01-S04",
+  "fullTestId": "CAM16-T01",
+  "book": 16,
+  "test": 1,
+  "section": 4,
+  "title": "Stoicism",
+  "questionRange": [
+    31,
+    40
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T01-S04-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Stoicism"
+        },
+        {
+          "type": "paragraph",
+          "text": "Stoicism is still relevant today because of its {{31}} appeal."
+        },
+        {
+          "type": "heading",
+          "text": "Ancient Stoics"
+        },
+        {
+          "type": "bullet",
+          "text": "Stoicism was founded over 2,000 years ago in Greece.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The Stoics’ ideas are surprisingly well known, despite not being intended for {{32}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Stoic principles"
+        },
+        {
+          "type": "bullet",
+          "text": "Happiness could be achieved by leading a virtuous life.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Controlling emotions was essential.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Epictetus said that external events cannot be controlled but the {{33}} people make in response can be controlled.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "A Stoic is someone who has a different view on experiences which others would consider as {{34}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "The influence of Stoicism"
+        },
+        {
+          "type": "bullet",
+          "text": "George Washington organised a {{35}} about Cato to motivate his men.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "The French artist Delacroix was a Stoic.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Adam Smith’s ideas on {{36}} were influenced by Stoicism.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Some of today’s political leaders are inspired by the Stoics.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "Cognitive Behaviour Therapy (CBT)",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "the treatment for {{37}} is based on ideas from Stoicism",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "people learn to base their thinking on {{38}}.",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "In business, people benefit from Stoicism by identifying obstacles as {{39}}.",
+          "level": 1
+        },
+        {
+          "type": "heading",
+          "text": "Relevance of Stoicism"
+        },
+        {
+          "type": "bullet",
+          "text": "It requires a lot of {{40}} but Stoicism can help people to lead a good life.",
+          "level": 1
+        },
+        {
+          "type": "bullet",
+          "text": "It teaches people that having a strong character is more important than anything else.",
+          "level": 1
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T01-S04-Q31",
+          "number": 31,
+          "text": "Stoicism is still relevant today because of its {{31}} appeal.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q32",
+          "number": 32,
+          "text": "The Stoics’ ideas are surprisingly well known, despite not being intended for {{32}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q33",
+          "number": 33,
+          "text": "Epictetus said that external events cannot be controlled but the {{33}} people make in response can be controlled.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q34",
+          "number": 34,
+          "text": "A Stoic is someone who has a different view on experiences which others would consider as {{34}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q35",
+          "number": 35,
+          "text": "George Washington organised a {{35}} about Cato to motivate his men.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q36",
+          "number": 36,
+          "text": "Adam Smith’s ideas on {{36}} were influenced by Stoicism.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q37",
+          "number": 37,
+          "text": "the treatment for {{37}} is based on ideas from Stoicism",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q38",
+          "number": 38,
+          "text": "people learn to base their thinking on {{38}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q39",
+          "number": 39,
+          "text": "In business, people benefit from Stoicism by identifying obstacles as {{39}}.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S04-Q40",
+          "number": 40,
+          "text": "It requires a lot of {{40}} but Stoicism can help people to lead a good life.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}
