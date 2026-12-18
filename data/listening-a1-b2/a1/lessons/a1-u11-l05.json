@@ -1,0 +1,140 @@
+{
+  "id": "a1-u11-l05",
+  "titleVi": "Xác định địa điểm gần hơn",
+  "topicId": "a1-u11-t2",
+  "activity": 1,
+  "audio": "audio/2-28.mp3",
+  "durationSec": 135.504,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u11-l05.json",
+  "level": "A1",
+  "topic": "Street directions",
+  "bookPages": [
+    "pages/43.webp",
+    "pages/44.webp"
+  ],
+  "transcriptPages": [
+    "pages/77.webp",
+    "pages/78.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp",
+    "pages/92.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Is the {{blank}} of {{blank}} in this street?",
+      "questions": [
+        {
+          "id": "a1-u11-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn địa điểm gần hơn",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u11-l05-g2-q01",
+          "number": 1,
+          "options": [
+            "Everfresh Supermarket",
+            "Rose Hotel",
+            "Bank of Scotland",
+            "Museum of Modern Art"
+          ]
+        },
+        {
+          "id": "a1-u11-l05-g2-q02",
+          "number": 2,
+          "options": [
+            "Mediterranean Travel",
+            "Everfresh Supermarket",
+            "Museum of Modern Art",
+            "Bank of Scotland"
+          ]
+        },
+        {
+          "id": "a1-u11-l05-g2-q03",
+          "number": 3,
+          "options": [
+            "Rose Hotel",
+            "Museum of Modern Art",
+            "Hong Kong Restaurant",
+            "Bank of Scotland"
+          ]
+        },
+        {
+          "id": "a1-u11-l05-g2-q04",
+          "number": 4,
+          "options": [
+            "Hong Kong Restaurant",
+            "Rose Hotel",
+            "Museum of Modern Art",
+            "Everfresh Supermarket"
+          ]
+        },
+        {
+          "id": "a1-u11-l05-g2-q05",
+          "number": 5,
+          "options": [
+            "Museum of Modern Art",
+            "Rose Hotel",
+            "Mediterranean Travel",
+            "Hong Kong Restaurant"
+          ]
+        },
+        {
+          "id": "a1-u11-l05-g2-q06",
+          "number": 6,
+          "options": [
+            "Museum of Modern Art",
+            "Mediterranean Travel",
+            "Bank of Scotland",
+            "Hong Kong Restaurant"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u11-l05-g1-q01": [
+      "Bank"
+    ],
+    "a1-u11-l05-g1-q02": [
+      "Scotland"
+    ],
+    "a1-u11-l05-g2-q01": [
+      "Bank of Scotland"
+    ],
+    "a1-u11-l05-g2-q02": [
+      "Everfresh Supermarket"
+    ],
+    "a1-u11-l05-g2-q03": [
+      "Hong Kong Restaurant"
+    ],
+    "a1-u11-l05-g2-q04": [
+      "Rose Hotel"
+    ],
+    "a1-u11-l05-g2-q05": [
+      "Museum of Modern Art"
+    ],
+    "a1-u11-l05-g2-q06": [
+      "Mediterranean Travel"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

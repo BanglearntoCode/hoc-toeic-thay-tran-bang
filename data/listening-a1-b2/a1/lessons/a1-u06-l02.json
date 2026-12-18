@@ -1,0 +1,123 @@
+{
+  "id": "a1-u06-l02",
+  "titleVi": "Nghe giá bằng bảng Anh, dùng dấu chấm thập phân",
+  "topicId": "a1-u06-t1",
+  "activity": 2,
+  "audio": "audio/1-47.mp3",
+  "durationSec": 84.42,
+  "mappingStatus": "provisional",
+  "itemCount": 10,
+  "file": "lessons/a1-u06-l02.json",
+  "level": "A1",
+  "topic": "Prices",
+  "bookPages": [
+    "pages/22.webp"
+  ],
+  "transcriptPages": [
+    "pages/70.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "dictation",
+      "instructionVi": "Nghe giá bằng bảng Anh, dùng dấu chấm thập phân. Nhập lần lượt theo thứ tự nghe.",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u06-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q02",
+          "number": 2,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q03",
+          "number": 3,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q04",
+          "number": 4,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q05",
+          "number": 5,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q06",
+          "number": 6,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q07",
+          "number": 7,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q08",
+          "number": 8,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q09",
+          "number": 9,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l02-g1-q10",
+          "number": 10,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l02-g1-q01": [
+      "56.50",
+      "56.5"
+    ],
+    "a1-u06-l02-g1-q02": [
+      "11.17"
+    ],
+    "a1-u06-l02-g1-q03": [
+      "69.09"
+    ],
+    "a1-u06-l02-g1-q04": [
+      "1067",
+      "1067.00"
+    ],
+    "a1-u06-l02-g1-q05": [
+      "109.45"
+    ],
+    "a1-u06-l02-g1-q06": [
+      "198000",
+      "198000.00"
+    ],
+    "a1-u06-l02-g1-q07": [
+      "550",
+      "550.00"
+    ],
+    "a1-u06-l02-g1-q08": [
+      "15670",
+      "15670.00"
+    ],
+    "a1-u06-l02-g1-q09": [
+      "125900",
+      "125900.00"
+    ],
+    "a1-u06-l02-g1-q10": [
+      "1350000",
+      "1350000.00"
+    ]
+  },
+  "normalizer": "price",
+  "requiresBookPage": false,
+  "segments": []
+}

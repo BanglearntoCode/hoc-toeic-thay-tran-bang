@@ -1,0 +1,141 @@
+{
+  "id": "a1-u02-l08",
+  "titleVi": "Nhận biết địa danh ở Anh",
+  "topicId": "a1-u02-t3",
+  "activity": 1,
+  "audio": "audio/1-17.mp3",
+  "durationSec": 48.492,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u02-l08.json",
+  "level": "A1",
+  "topic": "Places",
+  "bookPages": [
+    "pages/08.webp"
+  ],
+  "transcriptPages": [
+    "pages/65.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp",
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "Nhận biết địa danh ở Anh",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u02-l08-g1-q01",
+          "number": 1,
+          "options": [
+            "Durham",
+            "Berkshire",
+            "Strathclyde",
+            "Gwent"
+          ]
+        },
+        {
+          "id": "a1-u02-l08-g1-q02",
+          "number": 2,
+          "options": [
+            "Durham",
+            "Lancashire",
+            "Cornwall",
+            "Gwent"
+          ]
+        },
+        {
+          "id": "a1-u02-l08-g1-q03",
+          "number": 3,
+          "options": [
+            "Lancashire",
+            "Durham",
+            "Berkshire",
+            "Gwent"
+          ]
+        },
+        {
+          "id": "a1-u02-l08-g1-q04",
+          "number": 4,
+          "options": [
+            "Berkshire",
+            "Gwent",
+            "Durham",
+            "Tayside"
+          ]
+        },
+        {
+          "id": "a1-u02-l08-g1-q05",
+          "number": 5,
+          "options": [
+            "Strathclyde",
+            "Berkshire",
+            "Lancashire",
+            "Tayside"
+          ]
+        },
+        {
+          "id": "a1-u02-l08-g1-q06",
+          "number": 6,
+          "options": [
+            "Berkshire",
+            "Tayside",
+            "West Glamorgan",
+            "Durham"
+          ]
+        },
+        {
+          "id": "a1-u02-l08-g1-q07",
+          "number": 7,
+          "options": [
+            "West Glamorgan",
+            "Strathclyde",
+            "Berkshire",
+            "Cornwall"
+          ]
+        },
+        {
+          "id": "a1-u02-l08-g1-q08",
+          "number": 8,
+          "options": [
+            "Lancashire",
+            "Berkshire",
+            "Strathclyde",
+            "West Glamorgan"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u02-l08-g1-q01": [
+      "Berkshire"
+    ],
+    "a1-u02-l08-g1-q02": [
+      "Cornwall"
+    ],
+    "a1-u02-l08-g1-q03": [
+      "Durham"
+    ],
+    "a1-u02-l08-g1-q04": [
+      "Gwent"
+    ],
+    "a1-u02-l08-g1-q05": [
+      "Lancashire"
+    ],
+    "a1-u02-l08-g1-q06": [
+      "Tayside"
+    ],
+    "a1-u02-l08-g1-q07": [
+      "Strathclyde"
+    ],
+    "a1-u02-l08-g1-q08": [
+      "West Glamorgan"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

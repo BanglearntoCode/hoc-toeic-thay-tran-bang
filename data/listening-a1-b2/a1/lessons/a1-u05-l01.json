@@ -1,0 +1,164 @@
+{
+  "id": "a1-u05-l01",
+  "titleVi": "Trọng âm của đồ gia dụng",
+  "topicId": "a1-u05-t1",
+  "activity": 2,
+  "audio": "audio/1-39.mp3",
+  "durationSec": 57.744,
+  "mappingStatus": "provisional",
+  "itemCount": 10,
+  "file": "lessons/a1-u05-l01.json",
+  "level": "A1",
+  "topic": "Furniture and rooms",
+  "bookPages": [
+    "pages/17.webp"
+  ],
+  "transcriptPages": [
+    "pages/69.webp"
+  ],
+  "keyPages": [
+    "pages/87.webp",
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "a {{blank}} / a {{blank}} / a fireplace",
+      "questions": [
+        {
+          "id": "a1-u05-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u05-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn đồ vật theo thứ tự nghe",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u05-l01-g2-q01",
+          "number": 1,
+          "options": [
+            "fireplace",
+            "bookcase",
+            "wardrobe",
+            "cooker"
+          ]
+        },
+        {
+          "id": "a1-u05-l01-g2-q02",
+          "number": 2,
+          "options": [
+            "wardrobe",
+            "bookcase",
+            "television",
+            "shower"
+          ]
+        },
+        {
+          "id": "a1-u05-l01-g2-q03",
+          "number": 3,
+          "options": [
+            "fireplace",
+            "bookcase",
+            "stereo system",
+            "wardrobe"
+          ]
+        },
+        {
+          "id": "a1-u05-l01-g2-q04",
+          "number": 4,
+          "options": [
+            "wardrobe",
+            "washing machine",
+            "stereo system",
+            "bookcase"
+          ]
+        },
+        {
+          "id": "a1-u05-l01-g2-q05",
+          "number": 5,
+          "options": [
+            "stereo system",
+            "cooker",
+            "wardrobe",
+            "television"
+          ]
+        },
+        {
+          "id": "a1-u05-l01-g2-q06",
+          "number": 6,
+          "options": [
+            "wardrobe",
+            "washing machine",
+            "stereo system",
+            "cooker"
+          ]
+        },
+        {
+          "id": "a1-u05-l01-g2-q07",
+          "number": 7,
+          "options": [
+            "washing machine",
+            "bookcase",
+            "stereo system",
+            "cooker"
+          ]
+        },
+        {
+          "id": "a1-u05-l01-g2-q08",
+          "number": 8,
+          "options": [
+            "cooker",
+            "wardrobe",
+            "television",
+            "washing machine"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u05-l01-g1-q01": [
+      "cooker"
+    ],
+    "a1-u05-l01-g1-q02": [
+      "shower"
+    ],
+    "a1-u05-l01-g2-q01": [
+      "cooker"
+    ],
+    "a1-u05-l01-g2-q02": [
+      "shower"
+    ],
+    "a1-u05-l01-g2-q03": [
+      "fireplace"
+    ],
+    "a1-u05-l01-g2-q04": [
+      "washing machine"
+    ],
+    "a1-u05-l01-g2-q05": [
+      "wardrobe"
+    ],
+    "a1-u05-l01-g2-q06": [
+      "stereo system"
+    ],
+    "a1-u05-l01-g2-q07": [
+      "bookcase"
+    ],
+    "a1-u05-l01-g2-q08": [
+      "television"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

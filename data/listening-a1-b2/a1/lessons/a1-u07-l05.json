@@ -1,0 +1,53 @@
+{
+  "id": "a1-u07-l05",
+  "titleVi": "Tai nạn trong sinh hoạt",
+  "topicId": "a1-u07-t1",
+  "activity": 6,
+  "audio": "audio/2-02.mp3",
+  "durationSec": 91.8,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u07-l05.json",
+  "level": "A1",
+  "topic": "Health",
+  "bookPages": [
+    "pages/28.webp"
+  ],
+  "transcriptPages": [
+    "pages/72.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp",
+    "pages/89.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I was at the top of the {{blank}} trying to put away the {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u07-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u07-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u07-l05-g1-q01": [
+      "ladder"
+    ],
+    "a1-u07-l05-g1-q02": [
+      "dishes"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

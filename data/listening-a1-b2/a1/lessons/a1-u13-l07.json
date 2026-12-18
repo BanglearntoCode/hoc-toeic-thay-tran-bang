@@ -1,0 +1,53 @@
+{
+  "id": "a1-u13-l07",
+  "titleVi": "Phản hồi lời mời",
+  "topicId": "a1-u13-t2",
+  "activity": 3,
+  "audio": "audio/2-47.mp3",
+  "durationSec": 51.048,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u13-l07.json",
+  "level": "A1",
+  "topic": "Invitations and arrangements",
+  "bookPages": [
+    "pages/53.webp"
+  ],
+  "transcriptPages": [
+    "pages/82.webp"
+  ],
+  "keyPages": [
+    "pages/93.webp",
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Do you like {{blank}} food? What did you think of the {{blank}}?",
+      "questions": [
+        {
+          "id": "a1-u13-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u13-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u13-l07-g1-q01": [
+      "Mexican"
+    ],
+    "a1-u13-l07-g1-q02": [
+      "lecture"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "a1-u08-l06",
+  "titleVi": "Nhận diện thành viên gia đình",
+  "topicId": "a1-u08-t2",
+  "activity": 2,
+  "audio": "audio/2-09.mp3",
+  "durationSec": 72.108,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u08-l06.json",
+  "level": "A1",
+  "topic": "Describing people",
+  "bookPages": [
+    "pages/34.webp"
+  ],
+  "transcriptPages": [
+    "pages/73.webp",
+    "pages/74.webp"
+  ],
+  "keyPages": [
+    "pages/89.webp",
+    "pages/90.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "That’s my older {{blank}} Tracy, the one in {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u08-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u08-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u08-l06-g1-q01": [
+      "sister"
+    ],
+    "a1-u08-l06-g1-q02": [
+      "glasses"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

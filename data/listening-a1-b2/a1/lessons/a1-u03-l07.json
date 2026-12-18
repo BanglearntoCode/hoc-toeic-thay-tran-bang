@@ -1,0 +1,52 @@
+{
+  "id": "a1-u03-l07",
+  "titleVi": "Nghe ngày tháng",
+  "topicId": "a1-u03-t2",
+  "activity": 3,
+  "audio": "audio/1-27.mp3",
+  "durationSec": 63.54,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u03-l07.json",
+  "level": "A1",
+  "topic": "Dates",
+  "bookPages": [
+    "pages/12.webp"
+  ],
+  "transcriptPages": [
+    "pages/67.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "The seventh of {{blank}} 1948. The eighth of {{blank}} 1985.",
+      "questions": [
+        {
+          "id": "a1-u03-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u03-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u03-l07-g1-q01": [
+      "June"
+    ],
+    "a1-u03-l07-g1-q02": [
+      "February"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

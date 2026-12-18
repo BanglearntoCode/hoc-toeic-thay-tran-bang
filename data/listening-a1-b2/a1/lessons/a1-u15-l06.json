@@ -1,0 +1,164 @@
+{
+  "id": "a1-u15-l06",
+  "titleVi": "Trả lời nhân viên nhập cảnh",
+  "topicId": "a1-u15-t2",
+  "activity": 1,
+  "audio": null,
+  "durationSec": null,
+  "mappingStatus": "unassigned",
+  "itemCount": 10,
+  "file": "lessons/a1-u15-l06.json",
+  "level": "A1",
+  "topic": "Immigration",
+  "bookPages": [
+    "pages/61.webp"
+  ],
+  "transcriptPages": [
+    "pages/84.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp",
+    "pages/95.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "What’s the {{blank}} of your {{blank}}?",
+      "questions": [
+        {
+          "id": "a1-u15-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u15-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn câu trả lời phù hợp",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u15-l06-g2-q01",
+          "number": 1,
+          "options": [
+            "SQ 250.",
+            "No I’m alone.",
+            "To see friends.",
+            "For a month."
+          ]
+        },
+        {
+          "id": "a1-u15-l06-g2-q02",
+          "number": 2,
+          "options": [
+            "With friends.",
+            "The brown one.",
+            "To see friends.",
+            "SQ 250."
+          ]
+        },
+        {
+          "id": "a1-u15-l06-g2-q03",
+          "number": 3,
+          "options": [
+            "$1 500.",
+            "Here it is.",
+            "SQ 250.",
+            "With friends."
+          ]
+        },
+        {
+          "id": "a1-u15-l06-g2-q04",
+          "number": 4,
+          "options": [
+            "With friends.",
+            "The brown one.",
+            "No I’m alone.",
+            "To see friends."
+          ]
+        },
+        {
+          "id": "a1-u15-l06-g2-q05",
+          "number": 5,
+          "options": [
+            "For a month.",
+            "Here it is.",
+            "SQ 250.",
+            "To see friends."
+          ]
+        },
+        {
+          "id": "a1-u15-l06-g2-q06",
+          "number": 6,
+          "options": [
+            "For a month.",
+            "Here it is.",
+            "The brown one.",
+            "No I’m alone."
+          ]
+        },
+        {
+          "id": "a1-u15-l06-g2-q07",
+          "number": 7,
+          "options": [
+            "For a month.",
+            "The brown one.",
+            "Here it is.",
+            "With friends."
+          ]
+        },
+        {
+          "id": "a1-u15-l06-g2-q08",
+          "number": 8,
+          "options": [
+            "SQ 250.",
+            "$1 500.",
+            "The brown one.",
+            "No I’m alone."
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u15-l06-g1-q01": [
+      "purpose"
+    ],
+    "a1-u15-l06-g1-q02": [
+      "visit"
+    ],
+    "a1-u15-l06-g2-q01": [
+      "For a month."
+    ],
+    "a1-u15-l06-g2-q02": [
+      "To see friends."
+    ],
+    "a1-u15-l06-g2-q03": [
+      "$1 500."
+    ],
+    "a1-u15-l06-g2-q04": [
+      "With friends."
+    ],
+    "a1-u15-l06-g2-q05": [
+      "SQ 250."
+    ],
+    "a1-u15-l06-g2-q06": [
+      "No I’m alone."
+    ],
+    "a1-u15-l06-g2-q07": [
+      "Here it is."
+    ],
+    "a1-u15-l06-g2-q08": [
+      "The brown one."
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

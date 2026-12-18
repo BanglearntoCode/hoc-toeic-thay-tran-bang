@@ -1,0 +1,53 @@
+{
+  "id": "a1-u02-l05",
+  "titleVi": "Danh xưng khi đăng ký khách sạn",
+  "topicId": "a1-u02-t1",
+  "activity": 7,
+  "audio": "audio/1-14.mp3",
+  "durationSec": 101.988,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u02-l05.json",
+  "level": "A1",
+  "topic": "Names",
+  "bookPages": [
+    "pages/07.webp"
+  ],
+  "transcriptPages": [
+    "pages/64.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp",
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "That's {{blank}} {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u02-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u02-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u02-l05-g1-q01": [
+      "Doctor"
+    ],
+    "a1-u02-l05-g1-q02": [
+      "Agrabanti"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

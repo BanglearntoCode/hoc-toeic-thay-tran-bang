@@ -1,0 +1,141 @@
+{
+  "id": "a1-u08-l01",
+  "titleVi": "Phân biệt số ít và số nhiều",
+  "topicId": "a1-u08-t1",
+  "activity": 2,
+  "audio": "audio/2-04.mp3",
+  "durationSec": 44.856,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u08-l01.json",
+  "level": "A1",
+  "topic": "Describing objects",
+  "bookPages": [
+    "pages/30.webp"
+  ],
+  "transcriptPages": [
+    "pages/73.webp"
+  ],
+  "keyPages": [
+    "pages/89.webp",
+    "pages/90.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "Phân biệt số ít và số nhiều",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u08-l01-g1-q01",
+          "number": 1,
+          "options": [
+            "shoe",
+            "brushes",
+            "umbrella",
+            "radios"
+          ]
+        },
+        {
+          "id": "a1-u08-l01-g1-q02",
+          "number": 2,
+          "options": [
+            "glass",
+            "shoe",
+            "umbrella",
+            "radios"
+          ]
+        },
+        {
+          "id": "a1-u08-l01-g1-q03",
+          "number": 3,
+          "options": [
+            "suitcases",
+            "watch",
+            "glass",
+            "brushes"
+          ]
+        },
+        {
+          "id": "a1-u08-l01-g1-q04",
+          "number": 4,
+          "options": [
+            "suitcases",
+            "shoe",
+            "radios",
+            "brushes"
+          ]
+        },
+        {
+          "id": "a1-u08-l01-g1-q05",
+          "number": 5,
+          "options": [
+            "shoe",
+            "umbrella",
+            "radios",
+            "watch"
+          ]
+        },
+        {
+          "id": "a1-u08-l01-g1-q06",
+          "number": 6,
+          "options": [
+            "radios",
+            "watch",
+            "bottles",
+            "suitcases"
+          ]
+        },
+        {
+          "id": "a1-u08-l01-g1-q07",
+          "number": 7,
+          "options": [
+            "glass",
+            "umbrella",
+            "shoe",
+            "watch"
+          ]
+        },
+        {
+          "id": "a1-u08-l01-g1-q08",
+          "number": 8,
+          "options": [
+            "bottles",
+            "shoe",
+            "watch",
+            "radios"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u08-l01-g1-q01": [
+      "radios"
+    ],
+    "a1-u08-l01-g1-q02": [
+      "shoe"
+    ],
+    "a1-u08-l01-g1-q03": [
+      "glass"
+    ],
+    "a1-u08-l01-g1-q04": [
+      "brushes"
+    ],
+    "a1-u08-l01-g1-q05": [
+      "watch"
+    ],
+    "a1-u08-l01-g1-q06": [
+      "suitcases"
+    ],
+    "a1-u08-l01-g1-q07": [
+      "umbrella"
+    ],
+    "a1-u08-l01-g1-q08": [
+      "bottles"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

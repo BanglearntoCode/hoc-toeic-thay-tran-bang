@@ -1,0 +1,53 @@
+{
+  "id": "a1-u02-l04",
+  "titleVi": "Kiểm tra họ tên",
+  "topicId": "a1-u02-t1",
+  "activity": 6,
+  "audio": "audio/1-13.mp3",
+  "durationSec": 168.192,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u02-l04.json",
+  "level": "A1",
+  "topic": "Names",
+  "bookPages": [
+    "pages/06.webp"
+  ],
+  "transcriptPages": [
+    "pages/64.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp",
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Your name’s Jessie {{blank}}. That's Trisha {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u02-l04-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u02-l04-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u02-l04-g1-q01": [
+      "Bowman"
+    ],
+    "a1-u02-l04-g1-q02": [
+      "Everett"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

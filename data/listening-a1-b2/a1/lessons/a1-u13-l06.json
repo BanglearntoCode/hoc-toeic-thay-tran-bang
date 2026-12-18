@@ -1,0 +1,112 @@
+{
+  "id": "a1-u13-l06",
+  "titleVi": "Hẹn ngày và giờ",
+  "topicId": "a1-u13-t2",
+  "activity": 2,
+  "audio": "audio/2-46.mp3",
+  "durationSec": 90.576,
+  "mappingStatus": "provisional",
+  "itemCount": 6,
+  "file": "lessons/a1-u13-l06.json",
+  "level": "A1",
+  "topic": "Invitations and arrangements",
+  "bookPages": [
+    "pages/53.webp"
+  ],
+  "transcriptPages": [
+    "pages/82.webp"
+  ],
+  "keyPages": [
+    "pages/93.webp",
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "How about going to see {{blank}} 6 on {{blank}}?",
+      "questions": [
+        {
+          "id": "a1-u13-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u13-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn ngày và giờ cuối cùng đã hẹn",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u13-l06-g2-q01",
+          "number": 1,
+          "options": [
+            "Saturday 9:00",
+            "Saturday 7:30",
+            "Friday 7:00",
+            "Sunday 11:00"
+          ]
+        },
+        {
+          "id": "a1-u13-l06-g2-q02",
+          "number": 2,
+          "options": [
+            "Friday 7:00",
+            "Saturday 7:30",
+            "Sunday 11:00",
+            "Saturday 9:00"
+          ]
+        },
+        {
+          "id": "a1-u13-l06-g2-q03",
+          "number": 3,
+          "options": [
+            "Friday 7:00",
+            "Saturday 9:00",
+            "Saturday 7:30",
+            "Sunday 11:00"
+          ]
+        },
+        {
+          "id": "a1-u13-l06-g2-q04",
+          "number": 4,
+          "options": [
+            "Sunday 11:00",
+            "Saturday 7:30",
+            "Friday 7:00",
+            "Saturday 9:00"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u13-l06-g1-q01": [
+      "Rocky"
+    ],
+    "a1-u13-l06-g1-q02": [
+      "Saturday"
+    ],
+    "a1-u13-l06-g2-q01": [
+      "Saturday 9:00"
+    ],
+    "a1-u13-l06-g2-q02": [
+      "Saturday 7:30"
+    ],
+    "a1-u13-l06-g2-q03": [
+      "Friday 7:00"
+    ],
+    "a1-u13-l06-g2-q04": [
+      "Sunday 11:00"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

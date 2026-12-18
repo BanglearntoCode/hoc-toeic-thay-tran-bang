@@ -1,0 +1,53 @@
+{
+  "id": "a1-u15-l01",
+  "titleVi": "Nhận biết khu vực sân bay",
+  "topicId": "a1-u15-t1",
+  "activity": 2,
+  "audio": "audio/2-55.mp3",
+  "durationSec": 50.364,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u15-l01.json",
+  "level": "A1",
+  "topic": "Airports",
+  "bookPages": [
+    "pages/59.webp"
+  ],
+  "transcriptPages": [
+    "pages/83.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp",
+    "pages/95.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Please take this to {{blank}}. You'll find a {{blank}} booth …",
+      "questions": [
+        {
+          "id": "a1-u15-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u15-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u15-l01-g1-q01": [
+      "immigration"
+    ],
+    "a1-u15-l01-g1-q02": [
+      "telephone"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

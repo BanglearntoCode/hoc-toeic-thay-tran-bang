@@ -1,0 +1,141 @@
+{
+  "id": "a1-u02-l09",
+  "titleVi": "Xác định các bang của Mỹ",
+  "topicId": "a1-u02-t3",
+  "activity": 2,
+  "audio": "audio/1-18.mp3",
+  "durationSec": 94.284,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u02-l09.json",
+  "level": "A1",
+  "topic": "Places",
+  "bookPages": [
+    "pages/08.webp"
+  ],
+  "transcriptPages": [
+    "pages/65.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp",
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "Xác định các bang của Mỹ",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u02-l09-g1-q01",
+          "number": 1,
+          "options": [
+            "Arizona",
+            "Pennsylvania",
+            "Oregon",
+            "Colorado"
+          ]
+        },
+        {
+          "id": "a1-u02-l09-g1-q02",
+          "number": 2,
+          "options": [
+            "Colorado",
+            "Alabama",
+            "Indiana",
+            "Oregon"
+          ]
+        },
+        {
+          "id": "a1-u02-l09-g1-q03",
+          "number": 3,
+          "options": [
+            "Indiana",
+            "Alabama",
+            "Colorado",
+            "Illinois"
+          ]
+        },
+        {
+          "id": "a1-u02-l09-g1-q04",
+          "number": 4,
+          "options": [
+            "Alabama",
+            "Oregon",
+            "Pennsylvania",
+            "Montana"
+          ]
+        },
+        {
+          "id": "a1-u02-l09-g1-q05",
+          "number": 5,
+          "options": [
+            "Indiana",
+            "Oregon",
+            "Pennsylvania",
+            "Arizona"
+          ]
+        },
+        {
+          "id": "a1-u02-l09-g1-q06",
+          "number": 6,
+          "options": [
+            "Pennsylvania",
+            "Montana",
+            "Arizona",
+            "Colorado"
+          ]
+        },
+        {
+          "id": "a1-u02-l09-g1-q07",
+          "number": 7,
+          "options": [
+            "Illinois",
+            "Pennsylvania",
+            "Montana",
+            "Arizona"
+          ]
+        },
+        {
+          "id": "a1-u02-l09-g1-q08",
+          "number": 8,
+          "options": [
+            "Alabama",
+            "Pennsylvania",
+            "Montana",
+            "Oregon"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u02-l09-g1-q01": [
+      "Colorado"
+    ],
+    "a1-u02-l09-g1-q02": [
+      "Indiana"
+    ],
+    "a1-u02-l09-g1-q03": [
+      "Illinois"
+    ],
+    "a1-u02-l09-g1-q04": [
+      "Alabama"
+    ],
+    "a1-u02-l09-g1-q05": [
+      "Pennsylvania"
+    ],
+    "a1-u02-l09-g1-q06": [
+      "Arizona"
+    ],
+    "a1-u02-l09-g1-q07": [
+      "Montana"
+    ],
+    "a1-u02-l09-g1-q08": [
+      "Oregon"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

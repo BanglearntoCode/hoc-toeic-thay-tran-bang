@@ -1,0 +1,54 @@
+{
+  "id": "a1-u13-l01",
+  "titleVi": "Đang làm gì khi điện thoại reo",
+  "topicId": "a1-u13-t1",
+  "activity": 2,
+  "audio": "audio/2-41.mp3",
+  "durationSec": 104.724,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u13-l01.json",
+  "level": "A1",
+  "topic": "Leisure activities",
+  "bookPages": [
+    "pages/50.webp"
+  ],
+  "transcriptPages": [
+    "pages/80.webp",
+    "pages/81.webp"
+  ],
+  "keyPages": [
+    "pages/93.webp",
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I’m still {{blank}} for next week’s {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u13-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u13-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u13-l01-g1-q01": [
+      "studying"
+    ],
+    "a1-u13-l01-g1-q02": [
+      "exam"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

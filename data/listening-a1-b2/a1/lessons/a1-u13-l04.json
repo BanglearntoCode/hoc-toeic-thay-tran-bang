@@ -1,0 +1,144 @@
+{
+  "id": "a1-u13-l04",
+  "titleVi": "Đánh giá hoạt động giải trí",
+  "topicId": "a1-u13-t1",
+  "activity": 5,
+  "audio": "audio/2-44.mp3",
+  "durationSec": 95.832,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u13-l04.json",
+  "level": "A1",
+  "topic": "Leisure activities",
+  "bookPages": [
+    "pages/52.webp"
+  ],
+  "transcriptPages": [
+    "pages/81.webp"
+  ],
+  "keyPages": [
+    "pages/93.webp",
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "What did you think of the {{blank}}? Well, the {{blank}} was good …",
+      "questions": [
+        {
+          "id": "a1-u13-l04-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u13-l04-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Đánh giá mức độ yêu thích",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u13-l04-g2-q01",
+          "number": 1,
+          "options": [
+            "liked some things",
+            "did not like anything",
+            "liked everything"
+          ]
+        },
+        {
+          "id": "a1-u13-l04-g2-q02",
+          "number": 2,
+          "options": [
+            "liked everything",
+            "did not like anything",
+            "liked some things"
+          ]
+        },
+        {
+          "id": "a1-u13-l04-g2-q03",
+          "number": 3,
+          "options": [
+            "liked some things",
+            "liked everything",
+            "did not like anything"
+          ]
+        },
+        {
+          "id": "a1-u13-l04-g2-q04",
+          "number": 4,
+          "options": [
+            "liked everything",
+            "did not like anything",
+            "liked some things"
+          ]
+        },
+        {
+          "id": "a1-u13-l04-g2-q05",
+          "number": 5,
+          "options": [
+            "did not like anything",
+            "liked everything",
+            "liked some things"
+          ]
+        },
+        {
+          "id": "a1-u13-l04-g2-q06",
+          "number": 6,
+          "options": [
+            "liked everything",
+            "liked some things",
+            "did not like anything"
+          ]
+        },
+        {
+          "id": "a1-u13-l04-g2-q07",
+          "number": 7,
+          "options": [
+            "liked everything",
+            "did not like anything",
+            "liked some things"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u13-l04-g1-q01": [
+      "film"
+    ],
+    "a1-u13-l04-g1-q02": [
+      "music"
+    ],
+    "a1-u13-l04-g2-q01": [
+      "liked some things"
+    ],
+    "a1-u13-l04-g2-q02": [
+      "did not like anything"
+    ],
+    "a1-u13-l04-g2-q03": [
+      "liked everything"
+    ],
+    "a1-u13-l04-g2-q04": [
+      "liked some things"
+    ],
+    "a1-u13-l04-g2-q05": [
+      "did not like anything"
+    ],
+    "a1-u13-l04-g2-q06": [
+      "liked everything"
+    ],
+    "a1-u13-l04-g2-q07": [
+      "liked everything"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

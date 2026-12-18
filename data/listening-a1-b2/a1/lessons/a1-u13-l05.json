@@ -1,0 +1,137 @@
+{
+  "id": "a1-u13-l05",
+  "titleVi": "Nhận lời hoặc từ chối",
+  "topicId": "a1-u13-t2",
+  "activity": 1,
+  "audio": "audio/2-45.mp3",
+  "durationSec": 82.692,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u13-l05.json",
+  "level": "A1",
+  "topic": "Invitations and arrangements",
+  "bookPages": [
+    "pages/52.webp"
+  ],
+  "transcriptPages": [
+    "pages/81.webp"
+  ],
+  "keyPages": [
+    "pages/93.webp",
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "How about going to a {{blank}} {{blank}}?",
+      "questions": [
+        {
+          "id": "a1-u13-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u13-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Người được mời có đồng ý không?",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u13-l05-g2-q01",
+          "number": 1,
+          "options": [
+            "No",
+            "Yes"
+          ]
+        },
+        {
+          "id": "a1-u13-l05-g2-q02",
+          "number": 2,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "id": "a1-u13-l05-g2-q03",
+          "number": 3,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "id": "a1-u13-l05-g2-q04",
+          "number": 4,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "id": "a1-u13-l05-g2-q05",
+          "number": 5,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "id": "a1-u13-l05-g2-q06",
+          "number": 6,
+          "options": [
+            "No",
+            "Yes"
+          ]
+        },
+        {
+          "id": "a1-u13-l05-g2-q07",
+          "number": 7,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u13-l05-g1-q01": [
+      "disco"
+    ],
+    "a1-u13-l05-g1-q02": [
+      "tonight"
+    ],
+    "a1-u13-l05-g2-q01": [
+      "No"
+    ],
+    "a1-u13-l05-g2-q02": [
+      "Yes"
+    ],
+    "a1-u13-l05-g2-q03": [
+      "No"
+    ],
+    "a1-u13-l05-g2-q04": [
+      "Yes"
+    ],
+    "a1-u13-l05-g2-q05": [
+      "No"
+    ],
+    "a1-u13-l05-g2-q06": [
+      "No"
+    ],
+    "a1-u13-l05-g2-q07": [
+      "Yes"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

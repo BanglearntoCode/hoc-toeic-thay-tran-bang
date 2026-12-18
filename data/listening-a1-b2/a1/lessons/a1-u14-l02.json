@@ -1,0 +1,163 @@
+{
+  "id": "a1-u14-l02",
+  "titleVi": "Các bước nấu ăn",
+  "topicId": "a1-u14-t1",
+  "activity": 3,
+  "audio": "audio/2-49.mp3",
+  "durationSec": 60.876,
+  "mappingStatus": "provisional",
+  "itemCount": 10,
+  "file": "lessons/a1-u14-l02.json",
+  "level": "A1",
+  "topic": "Instructions",
+  "bookPages": [
+    "pages/54.webp"
+  ],
+  "transcriptPages": [
+    "pages/82.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "First cut up the {{blank}} into very small {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u14-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u14-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn bước nấu ăn theo thứ tự",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u14-l02-g2-q01",
+          "number": 1,
+          "options": [
+            "cut up the garlic",
+            "fry the garlic",
+            "cook for ten minutes",
+            "fry the chicken and aubergine"
+          ]
+        },
+        {
+          "id": "a1-u14-l02-g2-q02",
+          "number": 2,
+          "options": [
+            "fry the garlic",
+            "cook for ten minutes",
+            "cut up the chicken",
+            "cut up the garlic"
+          ]
+        },
+        {
+          "id": "a1-u14-l02-g2-q03",
+          "number": 3,
+          "options": [
+            "cut up the aubergine",
+            "add the sauce and herbs",
+            "add the water",
+            "fry the chicken and aubergine"
+          ]
+        },
+        {
+          "id": "a1-u14-l02-g2-q04",
+          "number": 4,
+          "options": [
+            "fry the garlic",
+            "add the water",
+            "fry the chicken and aubergine",
+            "cook for ten minutes"
+          ]
+        },
+        {
+          "id": "a1-u14-l02-g2-q05",
+          "number": 5,
+          "options": [
+            "add the water",
+            "fry the chicken and aubergine",
+            "add the sauce and herbs",
+            "cook for ten minutes"
+          ]
+        },
+        {
+          "id": "a1-u14-l02-g2-q06",
+          "number": 6,
+          "options": [
+            "cut up the chicken",
+            "fry the chicken and aubergine",
+            "add the sauce and herbs",
+            "cut up the aubergine"
+          ]
+        },
+        {
+          "id": "a1-u14-l02-g2-q07",
+          "number": 7,
+          "options": [
+            "fry the garlic",
+            "fry the chicken and aubergine",
+            "cook for ten minutes",
+            "add the water"
+          ]
+        },
+        {
+          "id": "a1-u14-l02-g2-q08",
+          "number": 8,
+          "options": [
+            "fry the chicken and aubergine",
+            "add the water",
+            "cook for ten minutes",
+            "add the sauce and herbs"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u14-l02-g1-q01": [
+      "garlic"
+    ],
+    "a1-u14-l02-g1-q02": [
+      "pieces"
+    ],
+    "a1-u14-l02-g2-q01": [
+      "cut up the garlic"
+    ],
+    "a1-u14-l02-g2-q02": [
+      "cut up the chicken"
+    ],
+    "a1-u14-l02-g2-q03": [
+      "cut up the aubergine"
+    ],
+    "a1-u14-l02-g2-q04": [
+      "fry the garlic"
+    ],
+    "a1-u14-l02-g2-q05": [
+      "fry the chicken and aubergine"
+    ],
+    "a1-u14-l02-g2-q06": [
+      "add the sauce and herbs"
+    ],
+    "a1-u14-l02-g2-q07": [
+      "add the water"
+    ],
+    "a1-u14-l02-g2-q08": [
+      "cook for ten minutes"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

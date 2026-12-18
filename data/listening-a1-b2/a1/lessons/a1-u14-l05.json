@@ -1,0 +1,176 @@
+{
+  "id": "a1-u14-l05",
+  "titleVi": "Yêu cầu khi sử dụng dịch vụ",
+  "topicId": "a1-u14-t1",
+  "activity": 6,
+  "audio": "audio/2-52.mp3",
+  "durationSec": 57.636,
+  "mappingStatus": "provisional",
+  "itemCount": 11,
+  "file": "lessons/a1-u14-l05.json",
+  "level": "A1",
+  "topic": "Instructions",
+  "bookPages": [
+    "pages/56.webp"
+  ],
+  "transcriptPages": [
+    "pages/83.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Just a little off the {{blank}} and {{blank}}, please.",
+      "questions": [
+        {
+          "id": "a1-u14-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u14-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn yêu cầu của từng khách hàng",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u14-l05-g2-q01",
+          "number": 1,
+          "options": [
+            "cut only",
+            "washed and mended",
+            "heeled and soled",
+            "not cut much"
+          ]
+        },
+        {
+          "id": "a1-u14-l05-g2-q02",
+          "number": 2,
+          "options": [
+            "heeled and soled",
+            "cut only",
+            "repaired and painted",
+            "cleaned"
+          ]
+        },
+        {
+          "id": "a1-u14-l05-g2-q03",
+          "number": 3,
+          "options": [
+            "washed and mended",
+            "heeled and soled",
+            "repaired and painted",
+            "polished and checked"
+          ]
+        },
+        {
+          "id": "a1-u14-l05-g2-q04",
+          "number": 4,
+          "options": [
+            "washed and mended",
+            "cut only",
+            "cleaned",
+            "full tank of petrol"
+          ]
+        },
+        {
+          "id": "a1-u14-l05-g2-q05",
+          "number": 5,
+          "options": [
+            "not cut much",
+            "full tank of petrol",
+            "repaired and painted",
+            "repaired"
+          ]
+        },
+        {
+          "id": "a1-u14-l05-g2-q06",
+          "number": 6,
+          "options": [
+            "repaired and painted",
+            "repaired",
+            "polished and checked",
+            "cleaned"
+          ]
+        },
+        {
+          "id": "a1-u14-l05-g2-q07",
+          "number": 7,
+          "options": [
+            "cleaned",
+            "repaired",
+            "washed and mended",
+            "cut only"
+          ]
+        },
+        {
+          "id": "a1-u14-l05-g2-q08",
+          "number": 8,
+          "options": [
+            "repaired",
+            "cut only",
+            "heeled and soled",
+            "cleaned"
+          ]
+        },
+        {
+          "id": "a1-u14-l05-g2-q09",
+          "number": 9,
+          "options": [
+            "repaired and painted",
+            "full tank of petrol",
+            "heeled and soled",
+            "polished and checked"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u14-l05-g1-q01": [
+      "top"
+    ],
+    "a1-u14-l05-g1-q02": [
+      "sides"
+    ],
+    "a1-u14-l05-g2-q01": [
+      "not cut much"
+    ],
+    "a1-u14-l05-g2-q02": [
+      "cut only"
+    ],
+    "a1-u14-l05-g2-q03": [
+      "washed and mended"
+    ],
+    "a1-u14-l05-g2-q04": [
+      "full tank of petrol"
+    ],
+    "a1-u14-l05-g2-q05": [
+      "repaired and painted"
+    ],
+    "a1-u14-l05-g2-q06": [
+      "polished and checked"
+    ],
+    "a1-u14-l05-g2-q07": [
+      "repaired"
+    ],
+    "a1-u14-l05-g2-q08": [
+      "cleaned"
+    ],
+    "a1-u14-l05-g2-q09": [
+      "heeled and soled"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

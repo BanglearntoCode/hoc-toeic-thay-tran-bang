@@ -1,0 +1,151 @@
+{
+  "id": "a1-u08-l04",
+  "titleVi": "Đổi trả hàng",
+  "topicId": "a1-u08-t1",
+  "activity": 5,
+  "audio": "audio/2-07.mp3",
+  "durationSec": 89.892,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u08-l04.json",
+  "level": "A1",
+  "topic": "Describing objects",
+  "bookPages": [
+    "pages/33.webp"
+  ],
+  "transcriptPages": [
+    "pages/73.webp"
+  ],
+  "keyPages": [
+    "pages/89.webp",
+    "pages/90.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I'll have to change these {{blank}}. … Have you got a bigger {{blank}}?",
+      "questions": [
+        {
+          "id": "a1-u08-l04-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u08-l04-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Xác định lỗi của từng sản phẩm",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u08-l04-g2-q01",
+          "number": 1,
+          "options": [
+            "sleeves too short",
+            "too small",
+            "broken light",
+            "broken earphones"
+          ]
+        },
+        {
+          "id": "a1-u08-l04-g2-q02",
+          "number": 2,
+          "options": [
+            "broken light",
+            "sleeves too short",
+            "broken earphones",
+            "too small"
+          ]
+        },
+        {
+          "id": "a1-u08-l04-g2-q03",
+          "number": 3,
+          "options": [
+            "does not open properly",
+            "wrong time",
+            "broken light",
+            "sleeves too short"
+          ]
+        },
+        {
+          "id": "a1-u08-l04-g2-q04",
+          "number": 4,
+          "options": [
+            "missing key",
+            "broken light",
+            "does not open properly",
+            "sleeves too short"
+          ]
+        },
+        {
+          "id": "a1-u08-l04-g2-q05",
+          "number": 5,
+          "options": [
+            "sleeves too short",
+            "wrong time",
+            "too small",
+            "broken earphones"
+          ]
+        },
+        {
+          "id": "a1-u08-l04-g2-q06",
+          "number": 6,
+          "options": [
+            "broken light",
+            "sleeves too short",
+            "does not open properly",
+            "broken earphones"
+          ]
+        },
+        {
+          "id": "a1-u08-l04-g2-q07",
+          "number": 7,
+          "options": [
+            "broken light",
+            "broken earphones",
+            "does not open properly",
+            "wrong time"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u08-l04-g1-q01": [
+      "shoes"
+    ],
+    "a1-u08-l04-g1-q02": [
+      "size"
+    ],
+    "a1-u08-l04-g2-q01": [
+      "too small"
+    ],
+    "a1-u08-l04-g2-q02": [
+      "sleeves too short"
+    ],
+    "a1-u08-l04-g2-q03": [
+      "wrong time"
+    ],
+    "a1-u08-l04-g2-q04": [
+      "missing key"
+    ],
+    "a1-u08-l04-g2-q05": [
+      "broken earphones"
+    ],
+    "a1-u08-l04-g2-q06": [
+      "does not open properly"
+    ],
+    "a1-u08-l04-g2-q07": [
+      "broken light"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

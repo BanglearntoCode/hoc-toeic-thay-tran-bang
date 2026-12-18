@@ -1,0 +1,53 @@
+{
+  "id": "a1-u07-l02",
+  "titleVi": "Xác định vị trí đau",
+  "topicId": "a1-u07-t1",
+  "activity": 3,
+  "audio": "audio/1-56.mp3",
+  "durationSec": 47.664,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u07-l02.json",
+  "level": "A1",
+  "topic": "Health",
+  "bookPages": [
+    "pages/27.webp"
+  ],
+  "transcriptPages": [
+    "pages/72.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp",
+    "pages/89.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "The pain is here on the top of my {{blank}}. It hurts here, just above my {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u07-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u07-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u07-l02-g1-q01": [
+      "shoulder"
+    ],
+    "a1-u07-l02-g1-q02": [
+      "nose"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

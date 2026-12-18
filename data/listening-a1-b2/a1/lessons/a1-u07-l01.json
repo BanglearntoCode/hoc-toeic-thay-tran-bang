@@ -1,0 +1,141 @@
+{
+  "id": "a1-u07-l01",
+  "titleVi": "Phân biệt tên bộ phận cơ thể",
+  "topicId": "a1-u07-t1",
+  "activity": 2,
+  "audio": "audio/1-55.mp3",
+  "durationSec": 70.2,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u07-l01.json",
+  "level": "A1",
+  "topic": "Health",
+  "bookPages": [
+    "pages/26.webp"
+  ],
+  "transcriptPages": [
+    "pages/72.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp",
+    "pages/89.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "Phân biệt tên bộ phận cơ thể",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u07-l01-g1-q01",
+          "number": 1,
+          "options": [
+            "hair",
+            "throat",
+            "nose",
+            "neck"
+          ]
+        },
+        {
+          "id": "a1-u07-l01-g1-q02",
+          "number": 2,
+          "options": [
+            "neck",
+            "wrist",
+            "nose",
+            "throat"
+          ]
+        },
+        {
+          "id": "a1-u07-l01-g1-q03",
+          "number": 3,
+          "options": [
+            "wrist",
+            "leg",
+            "hips",
+            "neck"
+          ]
+        },
+        {
+          "id": "a1-u07-l01-g1-q04",
+          "number": 4,
+          "options": [
+            "throat",
+            "leg",
+            "hair",
+            "nose"
+          ]
+        },
+        {
+          "id": "a1-u07-l01-g1-q05",
+          "number": 5,
+          "options": [
+            "nose",
+            "ears",
+            "hips",
+            "throat"
+          ]
+        },
+        {
+          "id": "a1-u07-l01-g1-q06",
+          "number": 6,
+          "options": [
+            "ears",
+            "hips",
+            "hair",
+            "wrist"
+          ]
+        },
+        {
+          "id": "a1-u07-l01-g1-q07",
+          "number": 7,
+          "options": [
+            "hair",
+            "ears",
+            "wrist",
+            "leg"
+          ]
+        },
+        {
+          "id": "a1-u07-l01-g1-q08",
+          "number": 8,
+          "options": [
+            "hair",
+            "leg",
+            "ears",
+            "throat"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u07-l01-g1-q01": [
+      "nose"
+    ],
+    "a1-u07-l01-g1-q02": [
+      "neck"
+    ],
+    "a1-u07-l01-g1-q03": [
+      "hips"
+    ],
+    "a1-u07-l01-g1-q04": [
+      "hair"
+    ],
+    "a1-u07-l01-g1-q05": [
+      "throat"
+    ],
+    "a1-u07-l01-g1-q06": [
+      "wrist"
+    ],
+    "a1-u07-l01-g1-q07": [
+      "ears"
+    ],
+    "a1-u07-l01-g1-q08": [
+      "leg"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

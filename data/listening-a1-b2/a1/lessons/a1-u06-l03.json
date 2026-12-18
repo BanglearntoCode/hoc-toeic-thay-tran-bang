@@ -1,0 +1,52 @@
+{
+  "id": "a1-u06-l03",
+  "titleVi": "Kiểm tra hóa đơn nhà hàng",
+  "topicId": "a1-u06-t1",
+  "activity": 3,
+  "audio": "audio/1-48.mp3",
+  "durationSec": 74.556,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u06-l03.json",
+  "level": "A1",
+  "topic": "Prices",
+  "bookPages": [
+    "pages/22.webp"
+  ],
+  "transcriptPages": [
+    "pages/70.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Now that’s eleven {{blank}} for the main {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u06-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l03-g1-q01": [
+      "fifty"
+    ],
+    "a1-u06-l03-g1-q02": [
+      "course"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

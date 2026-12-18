@@ -1,0 +1,102 @@
+{
+  "id": "a1-u01-l07",
+  "titleVi": "Kiểm tra số đã quay theo sáu biển hiệu trên trang 3",
+  "topicId": "a1-u01-t2",
+  "activity": 5,
+  "audio": "audio/1-07.mp3",
+  "durationSec": 86.184,
+  "mappingStatus": "provisional",
+  "itemCount": 6,
+  "file": "lessons/a1-u01-l07.json",
+  "level": "A1",
+  "topic": "Telephone numbers",
+  "bookPages": [
+    "pages/03.webp"
+  ],
+  "transcriptPages": [
+    "pages/63.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "Xem trang 3. Đối chiếu số được quay với số trên từng biển hiệu.",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u01-l07-g1-q01",
+          "number": 1,
+          "options": [
+            "wrong",
+            "right"
+          ]
+        },
+        {
+          "id": "a1-u01-l07-g1-q02",
+          "number": 2,
+          "options": [
+            "wrong",
+            "right"
+          ]
+        },
+        {
+          "id": "a1-u01-l07-g1-q03",
+          "number": 3,
+          "options": [
+            "right",
+            "wrong"
+          ]
+        },
+        {
+          "id": "a1-u01-l07-g1-q04",
+          "number": 4,
+          "options": [
+            "wrong",
+            "right"
+          ]
+        },
+        {
+          "id": "a1-u01-l07-g1-q05",
+          "number": 5,
+          "options": [
+            "right",
+            "wrong"
+          ]
+        },
+        {
+          "id": "a1-u01-l07-g1-q06",
+          "number": 6,
+          "options": [
+            "right",
+            "wrong"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u01-l07-g1-q01": [
+      "wrong"
+    ],
+    "a1-u01-l07-g1-q02": [
+      "right"
+    ],
+    "a1-u01-l07-g1-q03": [
+      "wrong"
+    ],
+    "a1-u01-l07-g1-q04": [
+      "wrong"
+    ],
+    "a1-u01-l07-g1-q05": [
+      "wrong"
+    ],
+    "a1-u01-l07-g1-q06": [
+      "right"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": true,
+  "segments": []
+}

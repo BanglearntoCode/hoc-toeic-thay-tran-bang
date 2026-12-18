@@ -1,0 +1,53 @@
+{
+  "id": "a1-u09-l03",
+  "titleVi": "Kiểm tra thực phẩm còn lại",
+  "topicId": "a1-u09-t1",
+  "activity": 3,
+  "audio": "audio/2-13.mp3",
+  "durationSec": 56.052,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u09-l03.json",
+  "level": "A1",
+  "topic": "Shops and shopping",
+  "bookPages": [
+    "pages/35.webp"
+  ],
+  "transcriptPages": [
+    "pages/74.webp"
+  ],
+  "keyPages": [
+    "pages/90.webp",
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "We've only got two {{blank}} of {{blank}} left.",
+      "questions": [
+        {
+          "id": "a1-u09-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u09-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u09-l03-g1-q01": [
+      "slices"
+    ],
+    "a1-u09-l03-g1-q02": [
+      "bread"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

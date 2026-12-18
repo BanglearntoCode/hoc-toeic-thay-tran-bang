@@ -1,0 +1,53 @@
+{
+  "id": "a1-u04-l01",
+  "titleVi": "Nghe từ chỉ trái cây và thịt gà",
+  "topicId": "a1-u04-t1",
+  "activity": 1,
+  "audio": "audio/1-31.mp3",
+  "durationSec": 47.664,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u04-l01.json",
+  "level": "A1",
+  "topic": "Food",
+  "bookPages": [
+    "pages/14.webp"
+  ],
+  "transcriptPages": [
+    "pages/67.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp",
+    "pages/87.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "{{blank}} … {{blank}}",
+      "questions": [
+        {
+          "id": "a1-u04-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u04-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u04-l01-g1-q01": [
+      "mango"
+    ],
+    "a1-u04-l01-g1-q02": [
+      "chicken"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

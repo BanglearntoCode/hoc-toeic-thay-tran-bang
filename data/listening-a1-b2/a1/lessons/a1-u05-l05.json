@@ -1,0 +1,138 @@
+{
+  "id": "a1-u05-l05",
+  "titleVi": "Người nhà đang ở đâu",
+  "topicId": "a1-u05-t2",
+  "activity": 1,
+  "audio": "audio/1-43.mp3",
+  "durationSec": 74.772,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u05-l05.json",
+  "level": "A1",
+  "topic": "At home",
+  "bookPages": [
+    "pages/20.webp"
+  ],
+  "transcriptPages": [
+    "pages/69.webp"
+  ],
+  "keyPages": [
+    "pages/87.webp",
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Could I speak to {{blank}}, please? … She’s working on her {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u05-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u05-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Xác định vị trí của Kathy, Bill, Susan, Terry, Mr Lee và Helen",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u05-l05-g2-q01",
+          "number": 1,
+          "options": [
+            "out",
+            "garage",
+            "bedroom",
+            "bathroom"
+          ]
+        },
+        {
+          "id": "a1-u05-l05-g2-q02",
+          "number": 2,
+          "options": [
+            "bedroom",
+            "living room",
+            "garage",
+            "bathroom"
+          ]
+        },
+        {
+          "id": "a1-u05-l05-g2-q03",
+          "number": 3,
+          "options": [
+            "living room",
+            "bedroom",
+            "bathroom",
+            "garage"
+          ]
+        },
+        {
+          "id": "a1-u05-l05-g2-q04",
+          "number": 4,
+          "options": [
+            "kitchen",
+            "out",
+            "living room",
+            "bathroom"
+          ]
+        },
+        {
+          "id": "a1-u05-l05-g2-q05",
+          "number": 5,
+          "options": [
+            "kitchen",
+            "out",
+            "bedroom",
+            "living room"
+          ]
+        },
+        {
+          "id": "a1-u05-l05-g2-q06",
+          "number": 6,
+          "options": [
+            "living room",
+            "garage",
+            "bedroom",
+            "out"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u05-l05-g1-q01": [
+      "Kathy"
+    ],
+    "a1-u05-l05-g1-q02": [
+      "car"
+    ],
+    "a1-u05-l05-g2-q01": [
+      "garage"
+    ],
+    "a1-u05-l05-g2-q02": [
+      "bedroom"
+    ],
+    "a1-u05-l05-g2-q03": [
+      "bathroom"
+    ],
+    "a1-u05-l05-g2-q04": [
+      "out"
+    ],
+    "a1-u05-l05-g2-q05": [
+      "kitchen"
+    ],
+    "a1-u05-l05-g2-q06": [
+      "living room"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

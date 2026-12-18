@@ -1,0 +1,53 @@
+{
+  "id": "a1-u05-l06",
+  "titleVi": "Phân công việc nhà",
+  "topicId": "a1-u05-t2",
+  "activity": 2,
+  "audio": "audio/1-44.mp3",
+  "durationSec": 58.824,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u05-l06.json",
+  "level": "A1",
+  "topic": "At home",
+  "bookPages": [
+    "pages/20.webp"
+  ],
+  "transcriptPages": [
+    "pages/70.webp"
+  ],
+  "keyPages": [
+    "pages/87.webp",
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I'll clean the {{blank}}, if you like. … I'll take out the {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u05-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u05-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u05-l06-g1-q01": [
+      "bathroom"
+    ],
+    "a1-u05-l06-g1-q02": [
+      "rubbish"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

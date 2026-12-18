@@ -1,0 +1,52 @@
+{
+  "id": "a1-u10-l02",
+  "titleVi": "Những nơi đã đến",
+  "topicId": "a1-u10-t1",
+  "activity": 3,
+  "audio": "audio/2-19.mp3",
+  "durationSec": 47.736,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u10-l02.json",
+  "level": "A1",
+  "topic": "Going on holiday",
+  "bookPages": [
+    "pages/39.webp"
+  ],
+  "transcriptPages": [
+    "pages/76.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "We really loved {{blank}}. We wanted to go to {{blank}}, too.",
+      "questions": [
+        {
+          "id": "a1-u10-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u10-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u10-l02-g1-q01": [
+      "Japan"
+    ],
+    "a1-u10-l02-g1-q02": [
+      "Korea"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

@@ -1,0 +1,165 @@
+{
+  "id": "a1-u09-l05",
+  "titleVi": "Hỏi về đồ cũ",
+  "topicId": "a1-u09-t1",
+  "activity": 5,
+  "audio": "audio/2-15.mp3",
+  "durationSec": 131.544,
+  "mappingStatus": "provisional",
+  "itemCount": 10,
+  "file": "lessons/a1-u09-l05.json",
+  "level": "A1",
+  "topic": "Shops and shopping",
+  "bookPages": [
+    "pages/36.webp"
+  ],
+  "transcriptPages": [
+    "pages/75.webp"
+  ],
+  "keyPages": [
+    "pages/90.webp",
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "And is it {{blank}} or {{blank}} and white?",
+      "questions": [
+        {
+          "id": "a1-u09-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u09-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn mặt hàng theo thứ tự cuộc gọi",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u09-l05-g2-q01",
+          "number": 1,
+          "options": [
+            "fridge",
+            "washing machine",
+            "television",
+            "aquarium"
+          ]
+        },
+        {
+          "id": "a1-u09-l05-g2-q02",
+          "number": 2,
+          "options": [
+            "aquarium",
+            "bed",
+            "television",
+            "desk"
+          ]
+        },
+        {
+          "id": "a1-u09-l05-g2-q03",
+          "number": 3,
+          "options": [
+            "desk",
+            "car",
+            "bed",
+            "aquarium"
+          ]
+        },
+        {
+          "id": "a1-u09-l05-g2-q04",
+          "number": 4,
+          "options": [
+            "washing machine",
+            "camera",
+            "desk",
+            "car"
+          ]
+        },
+        {
+          "id": "a1-u09-l05-g2-q05",
+          "number": 5,
+          "options": [
+            "aquarium",
+            "bed",
+            "television",
+            "fridge"
+          ]
+        },
+        {
+          "id": "a1-u09-l05-g2-q06",
+          "number": 6,
+          "options": [
+            "camera",
+            "television",
+            "fridge",
+            "bed"
+          ]
+        },
+        {
+          "id": "a1-u09-l05-g2-q07",
+          "number": 7,
+          "options": [
+            "washing machine",
+            "aquarium",
+            "desk",
+            "bed"
+          ]
+        },
+        {
+          "id": "a1-u09-l05-g2-q08",
+          "number": 8,
+          "options": [
+            "aquarium",
+            "fridge",
+            "washing machine",
+            "bed"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u09-l05-g1-q01": [
+      "colour",
+      "color"
+    ],
+    "a1-u09-l05-g1-q02": [
+      "black"
+    ],
+    "a1-u09-l05-g2-q01": [
+      "television"
+    ],
+    "a1-u09-l05-g2-q02": [
+      "bed"
+    ],
+    "a1-u09-l05-g2-q03": [
+      "car"
+    ],
+    "a1-u09-l05-g2-q04": [
+      "desk"
+    ],
+    "a1-u09-l05-g2-q05": [
+      "fridge"
+    ],
+    "a1-u09-l05-g2-q06": [
+      "camera"
+    ],
+    "a1-u09-l05-g2-q07": [
+      "washing machine"
+    ],
+    "a1-u09-l05-g2-q08": [
+      "aquarium"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

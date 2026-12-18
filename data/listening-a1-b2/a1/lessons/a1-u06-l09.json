@@ -1,0 +1,52 @@
+{
+  "id": "a1-u06-l09",
+  "titleVi": "Hỏi giá và trả giá",
+  "topicId": "a1-u06-t2",
+  "activity": 4,
+  "audio": "audio/1-54.mp3",
+  "durationSec": 63.756,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u06-l09.json",
+  "level": "A1",
+  "topic": "Paying",
+  "bookPages": [
+    "pages/25.webp"
+  ],
+  "transcriptPages": [
+    "pages/72.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "How much is the {{blank}}? Do you have anything {{blank}}?",
+      "questions": [
+        {
+          "id": "a1-u06-l09-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l09-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l09-g1-q01": [
+      "camera"
+    ],
+    "a1-u06-l09-g1-q02": [
+      "cheaper"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

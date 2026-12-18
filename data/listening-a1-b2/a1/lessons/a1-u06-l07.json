@@ -1,0 +1,52 @@
+{
+  "id": "a1-u06-l07",
+  "titleVi": "Đổi séc du lịch",
+  "topicId": "a1-u06-t2",
+  "activity": 2,
+  "audio": "audio/1-52.mp3",
+  "durationSec": 109.872,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u06-l07.json",
+  "level": "A1",
+  "topic": "Paying",
+  "bookPages": [
+    "pages/24.webp"
+  ],
+  "transcriptPages": [
+    "pages/71.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Three {{blank}} and {{blank}}, please.",
+      "questions": [
+        {
+          "id": "a1-u06-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l07-g1-q01": [
+      "hundred"
+    ],
+    "a1-u06-l07-g1-q02": [
+      "fifty"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

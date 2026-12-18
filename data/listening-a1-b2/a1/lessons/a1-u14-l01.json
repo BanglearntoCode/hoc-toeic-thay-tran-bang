@@ -1,0 +1,52 @@
+{
+  "id": "a1-u14-l01",
+  "titleVi": "Hướng dẫn sử dụng thiết bị",
+  "topicId": "a1-u14-t1",
+  "activity": 2,
+  "audio": "audio/2-48.mp3",
+  "durationSec": 85.356,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u14-l01.json",
+  "level": "A1",
+  "topic": "Instructions",
+  "bookPages": [
+    "pages/54.webp"
+  ],
+  "transcriptPages": [
+    "pages/82.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Well, you go {{blank}} the {{blank}} …",
+      "questions": [
+        {
+          "id": "a1-u14-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u14-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u14-l01-g1-q01": [
+      "into"
+    ],
+    "a1-u14-l01-g1-q02": [
+      "booth"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

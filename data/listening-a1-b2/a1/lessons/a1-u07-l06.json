@@ -1,0 +1,54 @@
+{
+  "id": "a1-u07-l06",
+  "titleVi": "Phản hồi khi hỏi thăm sức khỏe",
+  "topicId": "a1-u07-t1",
+  "activity": 7,
+  "audio": "audio/2-03.mp3",
+  "durationSec": 57.24,
+  "mappingStatus": "review",
+  "itemCount": 2,
+  "file": "lessons/a1-u07-l06.json",
+  "level": "A1",
+  "topic": "Health",
+  "bookPages": [
+    "pages/29.webp"
+  ],
+  "transcriptPages": [
+    "pages/72.webp",
+    "pages/73.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp",
+    "pages/89.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "My {{blank}}’s nearly gone. I feel much {{blank}} now.",
+      "questions": [
+        {
+          "id": "a1-u07-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u07-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u07-l06-g1-q01": [
+      "headache"
+    ],
+    "a1-u07-l06-g1-q02": [
+      "better"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

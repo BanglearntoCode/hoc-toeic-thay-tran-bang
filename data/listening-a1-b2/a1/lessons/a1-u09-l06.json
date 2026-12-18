@@ -1,0 +1,53 @@
+{
+  "id": "a1-u09-l06",
+  "titleVi": "Tìm quầy hàng",
+  "topicId": "a1-u09-t1",
+  "activity": 6,
+  "audio": "audio/2-16.mp3",
+  "durationSec": 92.412,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u09-l06.json",
+  "level": "A1",
+  "topic": "Shops and shopping",
+  "bookPages": [
+    "pages/37.webp"
+  ],
+  "transcriptPages": [
+    "pages/75.webp"
+  ],
+  "keyPages": [
+    "pages/90.webp",
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I’m looking for the {{blank}} {{blank}}, please.",
+      "questions": [
+        {
+          "id": "a1-u09-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u09-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u09-l06-g1-q01": [
+      "toy"
+    ],
+    "a1-u09-l06-g1-q02": [
+      "section"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "a1-u04-l04",
+  "titleVi": "Định lượng nguyên liệu",
+  "topicId": "a1-u04-t2",
+  "activity": 1,
+  "audio": "audio/1-34.mp3",
+  "durationSec": 119.412,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u04-l04.json",
+  "level": "A1",
+  "topic": "Recipes",
+  "bookPages": [
+    "pages/15.webp"
+  ],
+  "transcriptPages": [
+    "pages/68.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp",
+    "pages/87.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Now you'll need about {{blank}} grams of {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u04-l04-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u04-l04-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u04-l04-g1-q01": [
+      "800",
+      "eight hundred"
+    ],
+    "a1-u04-l04-g1-q02": [
+      "beef"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

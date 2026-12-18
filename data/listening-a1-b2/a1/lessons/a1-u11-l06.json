@@ -1,0 +1,53 @@
+{
+  "id": "a1-u11-l06",
+  "titleVi": "Tìm địa điểm trên bản đồ",
+  "topicId": "a1-u11-t2",
+  "activity": 2,
+  "audio": "audio/2-29.mp3",
+  "durationSec": 61.452,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u11-l06.json",
+  "level": "A1",
+  "topic": "Street directions",
+  "bookPages": [
+    "pages/44.webp"
+  ],
+  "transcriptPages": [
+    "pages/78.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp",
+    "pages/92.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Where's the nearest {{blank}}, please? It’s on the {{blank}} …",
+      "questions": [
+        {
+          "id": "a1-u11-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u11-l06-g1-q01": [
+      "chemist"
+    ],
+    "a1-u11-l06-g1-q02": [
+      "corner"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

@@ -1,0 +1,52 @@
+{
+  "id": "a1-u14-l07",
+  "titleVi": "Sắp xếp lại phòng",
+  "topicId": "a1-u14-t1",
+  "activity": 8,
+  "audio": "audio/2-54.mp3",
+  "durationSec": 61.488,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u14-l07.json",
+  "level": "A1",
+  "topic": "Instructions",
+  "bookPages": [
+    "pages/57.webp"
+  ],
+  "transcriptPages": [
+    "pages/83.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "The {{blank}} doesn’t look very nice near the {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u14-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u14-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u14-l07-g1-q01": [
+      "bookcase"
+    ],
+    "a1-u14-l07-g1-q02": [
+      "window"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

@@ -1,0 +1,53 @@
+{
+  "id": "a1-u04-l03",
+  "titleVi": "Danh sách đi siêu thị",
+  "topicId": "a1-u04-t1",
+  "activity": 3,
+  "audio": "audio/1-33.mp3",
+  "durationSec": 51.264,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u04-l03.json",
+  "level": "A1",
+  "topic": "Food",
+  "bookPages": [
+    "pages/14.webp"
+  ],
+  "transcriptPages": [
+    "pages/68.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp",
+    "pages/87.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I'd better get some {{blank}} today. I don’t think I need to get any more {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u04-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u04-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u04-l03-g1-q01": [
+      "broccoli"
+    ],
+    "a1-u04-l03-g1-q02": [
+      "cabbage"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

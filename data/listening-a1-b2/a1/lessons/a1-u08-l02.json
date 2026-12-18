@@ -1,0 +1,152 @@
+{
+  "id": "a1-u08-l02",
+  "titleVi": "Đoán đồ vật qua mô tả",
+  "topicId": "a1-u08-t1",
+  "activity": 3,
+  "audio": "audio/2-05.mp3",
+  "durationSec": 77.76,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u08-l02.json",
+  "level": "A1",
+  "topic": "Describing objects",
+  "bookPages": [
+    "pages/31.webp"
+  ],
+  "transcriptPages": [
+    "pages/73.webp"
+  ],
+  "keyPages": [
+    "pages/89.webp",
+    "pages/90.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "It’s very {{blank}} and wide enough for {{blank}} people to sit on.",
+      "questions": [
+        {
+          "id": "a1-u08-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u08-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Đoán đồ vật qua mô tả",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u08-l02-g2-q01",
+          "number": 1,
+          "options": [
+            "coffee table",
+            "settee",
+            "rucksack",
+            "typewriter"
+          ]
+        },
+        {
+          "id": "a1-u08-l02-g2-q02",
+          "number": 2,
+          "options": [
+            "typewriter",
+            "settee",
+            "suitcase",
+            "family car"
+          ]
+        },
+        {
+          "id": "a1-u08-l02-g2-q03",
+          "number": 3,
+          "options": [
+            "trainers",
+            "typewriter",
+            "rucksack",
+            "settee"
+          ]
+        },
+        {
+          "id": "a1-u08-l02-g2-q04",
+          "number": 4,
+          "options": [
+            "coffee table",
+            "typewriter",
+            "settee",
+            "rucksack"
+          ]
+        },
+        {
+          "id": "a1-u08-l02-g2-q05",
+          "number": 5,
+          "options": [
+            "settee",
+            "rucksack",
+            "coffee table",
+            "family car"
+          ]
+        },
+        {
+          "id": "a1-u08-l02-g2-q06",
+          "number": 6,
+          "options": [
+            "rucksack",
+            "suitcase",
+            "settee",
+            "trainers"
+          ]
+        },
+        {
+          "id": "a1-u08-l02-g2-q07",
+          "number": 7,
+          "options": [
+            "family car",
+            "coffee table",
+            "rucksack",
+            "suitcase"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u08-l02-g1-q01": [
+      "comfortable"
+    ],
+    "a1-u08-l02-g1-q02": [
+      "three",
+      "3"
+    ],
+    "a1-u08-l02-g2-q01": [
+      "settee"
+    ],
+    "a1-u08-l02-g2-q02": [
+      "suitcase"
+    ],
+    "a1-u08-l02-g2-q03": [
+      "trainers"
+    ],
+    "a1-u08-l02-g2-q04": [
+      "typewriter"
+    ],
+    "a1-u08-l02-g2-q05": [
+      "family car"
+    ],
+    "a1-u08-l02-g2-q06": [
+      "rucksack"
+    ],
+    "a1-u08-l02-g2-q07": [
+      "coffee table"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

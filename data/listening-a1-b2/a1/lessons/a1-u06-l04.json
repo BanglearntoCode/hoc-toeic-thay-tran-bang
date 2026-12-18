@@ -1,0 +1,53 @@
+{
+  "id": "a1-u06-l04",
+  "titleVi": "Khai giá trị hàng hóa",
+  "topicId": "a1-u06-t1",
+  "activity": 4,
+  "audio": "audio/1-49.mp3",
+  "durationSec": 118.584,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u06-l04.json",
+  "level": "A1",
+  "topic": "Prices",
+  "bookPages": [
+    "pages/23.webp"
+  ],
+  "transcriptPages": [
+    "pages/70.webp",
+    "pages/71.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "From Hong Kong. And I’ve been to {{blank}} and {{blank}} too.",
+      "questions": [
+        {
+          "id": "a1-u06-l04-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l04-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l04-g1-q01": [
+      "Tokyo"
+    ],
+    "a1-u06-l04-g1-q02": [
+      "Singapore"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

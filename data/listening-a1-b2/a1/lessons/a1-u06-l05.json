@@ -1,0 +1,72 @@
+{
+  "id": "a1-u06-l05",
+  "titleVi": "So sánh giá bánh mì từ cao đến thấp",
+  "topicId": "a1-u06-t1",
+  "activity": 5,
+  "audio": "audio/1-50.mp3",
+  "durationSec": 77.76,
+  "mappingStatus": "provisional",
+  "itemCount": 3,
+  "file": "lessons/a1-u06-l05.json",
+  "level": "A1",
+  "topic": "Prices",
+  "bookPages": [
+    "pages/23.webp"
+  ],
+  "transcriptPages": [
+    "pages/71.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "So sánh giá bánh mì từ cao đến thấp",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u06-l05-g1-q01",
+          "number": 1,
+          "options": [
+            "Paris",
+            "Madrid",
+            "London"
+          ]
+        },
+        {
+          "id": "a1-u06-l05-g1-q02",
+          "number": 2,
+          "options": [
+            "Madrid",
+            "London",
+            "Paris"
+          ]
+        },
+        {
+          "id": "a1-u06-l05-g1-q03",
+          "number": 3,
+          "options": [
+            "Paris",
+            "Madrid",
+            "London"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l05-g1-q01": [
+      "London"
+    ],
+    "a1-u06-l05-g1-q02": [
+      "Paris"
+    ],
+    "a1-u06-l05-g1-q03": [
+      "Madrid"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "a1-u12-l08",
+  "titleVi": "Để lại lời nhắn",
+  "topicId": "a1-u12-t2",
+  "activity": 1,
+  "audio": "audio/2-38.mp3",
+  "durationSec": 114.84,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u12-l08.json",
+  "level": "A1",
+  "topic": "Leaving messages",
+  "bookPages": [
+    "pages/48.webp"
+  ],
+  "transcriptPages": [
+    "pages/79.webp",
+    "pages/80.webp"
+  ],
+  "keyPages": [
+    "pages/92.webp",
+    "pages/93.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Could I {{blank}} to Miss Cole, please? She's on another {{blank}} …",
+      "questions": [
+        {
+          "id": "a1-u12-l08-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u12-l08-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u12-l08-g1-q01": [
+      "speak"
+    ],
+    "a1-u12-l08-g1-q02": [
+      "line"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}
