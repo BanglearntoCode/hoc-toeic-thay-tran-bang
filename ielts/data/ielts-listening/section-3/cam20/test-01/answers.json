@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM20-T01-S03",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "web",
+      "reference": "https://www.band9prep.com/ielts-listening-answers/cambridge-20-test-1"
+    },
+    {
+      "id": "src2",
+      "kind": "web",
+      "reference": "https://mocktest.live/answers/cambridge-ielts-20/listening-test-1"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "mode": "unordered_set",
+      "acceptedAnswers": [
+        "C",
+        "E"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "mode": "unordered_set",
+      "acceptedAnswers": [
+        "A",
+        "C"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        25,
+        26
+      ],
+      "mode": "unordered_set",
+      "acceptedAnswers": [
+        "A",
+        "B"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        27
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        28
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "B"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        29
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        30
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "C"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    }
+  ]
+}

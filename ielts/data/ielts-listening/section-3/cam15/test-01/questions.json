@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T01-S03",
+  "fullTestId": "CAM15-T01",
+  "book": 15,
+  "test": 1,
+  "section": 3,
+  "title": "Cambridge 15 - Test 1 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T01-S03-G01",
+      "type": "matching",
+      "instruction": "What did findings of previous research claim about the personality traits a child is likely to have because of their position in the family? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 21–26.",
+      "questionNumbers": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "outgoing"
+        },
+        {
+          "id": "B",
+          "text": "selfish"
+        },
+        {
+          "id": "C",
+          "text": "independent"
+        },
+        {
+          "id": "D",
+          "text": "attention-seeking"
+        },
+        {
+          "id": "E",
+          "text": "introverted"
+        },
+        {
+          "id": "F",
+          "text": "co-operative"
+        },
+        {
+          "id": "G",
+          "text": "caring"
+        },
+        {
+          "id": "H",
+          "text": "competitive"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Personality Traits"
+        },
+        {
+          "type": "heading",
+          "text": "Position in family"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T01-S03-Q21",
+          "number": 21,
+          "text": "the eldest child",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S03-Q22",
+          "number": 22,
+          "text": "a middle child",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S03-Q23",
+          "number": 23,
+          "text": "the youngest child",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S03-Q24",
+          "number": 24,
+          "text": "a twin",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S03-Q25",
+          "number": 25,
+          "text": "an only child",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S03-Q26",
+          "number": 26,
+          "text": "a child with much older siblings",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T01-S03-G02",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        27,
+        28
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM15-T01-S03-Q27",
+          "number": 27,
+          "text": "What do the speakers say about the evidence relating to birth order and academic success?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "There is conflicting evidence about whether oldest children perform best in intelligence tests."
+            },
+            {
+              "id": "B",
+              "text": "There is little doubt that birth order has less influence on academic achievement than socio-economic status."
+            },
+            {
+              "id": "C",
+              "text": "Some studies have neglected to include important factors such as family size."
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T01-S03-Q28",
+          "number": 28,
+          "text": "What does Ruth think is surprising about the difference in oldest children’s academic performance?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "It is mainly thanks to their roles as teachers for their younger siblings."
+            },
+            {
+              "id": "B",
+              "text": "The advantages they have only lead to a slightly higher level of achievement."
+            },
+            {
+              "id": "C",
+              "text": "The extra parental attention they receive at a young age makes little difference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T01-S03-G03",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "learning to share"
+        },
+        {
+          "id": "B",
+          "text": "learning to stand up for oneself"
+        },
+        {
+          "id": "C",
+          "text": "learning to be a good loser"
+        },
+        {
+          "id": "D",
+          "text": "learning to be tolerant"
+        },
+        {
+          "id": "E",
+          "text": "learning to say sorry"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO experiences of sibling rivalry do the speakers agree has been valuable for them?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T01-S03-Q29",
+          "number": 29,
+          "text": "Which TWO experiences of sibling rivalry do the speakers agree has been valuable for them?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S03-Q30",
+          "number": 30,
+          "text": "Which TWO experiences of sibling rivalry do the speakers agree has been valuable for them?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

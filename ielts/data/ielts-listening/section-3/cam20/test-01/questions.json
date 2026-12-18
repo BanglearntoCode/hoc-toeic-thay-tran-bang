@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T01-S03",
+  "fullTestId": "CAM20-T01",
+  "book": 20,
+  "test": 1,
+  "section": 3,
+  "title": "Loneliness and mental health",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T01-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "social media"
+        },
+        {
+          "id": "B",
+          "text": "smaller nuclear families"
+        },
+        {
+          "id": "C",
+          "text": "urban design"
+        },
+        {
+          "id": "D",
+          "text": "longer lifespans"
+        },
+        {
+          "id": "E",
+          "text": "a mobile workforce"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO things do the students both believe are responsible for the increase in loneliness?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T01-S03-Q21",
+          "number": 21,
+          "text": "Which TWO things do the students both believe are responsible for the increase in loneliness?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S03-Q22",
+          "number": 22,
+          "text": "Which TWO things do the students both believe are responsible for the increase in loneliness?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T01-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "a weakened immune system"
+        },
+        {
+          "id": "B",
+          "text": "dementia"
+        },
+        {
+          "id": "C",
+          "text": "cancer"
+        },
+        {
+          "id": "D",
+          "text": "obesity"
+        },
+        {
+          "id": "E",
+          "text": "cardiovascular disease"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO health risks associated with loneliness do the students agree are based on solid evidence"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T01-S03-Q23",
+          "number": 23,
+          "text": "Which TWO health risks associated with loneliness do the students agree are based on solid evidence",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S03-Q24",
+          "number": 24,
+          "text": "Which TWO health risks associated with loneliness do the students agree are based on solid evidence",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T01-S03-G03",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        25,
+        26
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "It has little practical relevance."
+        },
+        {
+          "id": "B",
+          "text": "It needs further investigation."
+        },
+        {
+          "id": "C",
+          "text": "It is misleading."
+        },
+        {
+          "id": "D",
+          "text": "It should be more widely accepted."
+        },
+        {
+          "id": "E",
+          "text": "It is difficult to understand."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO opinions do both the students express about the evolutionary theory of loneliness?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T01-S03-Q25",
+          "number": 25,
+          "text": "Which TWO opinions do both the students express about the evolutionary theory of loneliness?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM20-T01-S03-Q26",
+          "number": 26,
+          "text": "Which TWO opinions do both the students express about the evolutionary theory of loneliness?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T01-S03-G04",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Loneliness and mental health"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T01-S03-Q27",
+          "number": 27,
+          "text": "When comparing loneliness to depression, the students",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "doubt that there will ever be a medical cure for loneliness."
+            },
+            {
+              "id": "B",
+              "text": "claim that the link between loneliness and mental health is overstated."
+            },
+            {
+              "id": "C",
+              "text": "express frustration that loneliness is not taken more seriously."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T01-S03-Q28",
+          "number": 28,
+          "text": "Why do the students decide to start their presentation with an example from their own experience?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "to explain how difficult loneliness can be"
+            },
+            {
+              "id": "B",
+              "text": "to highlight a situation that most students will recognise"
+            },
+            {
+              "id": "C",
+              "text": "to emphasise that feeling lonely is more common for men than women"
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T01-S03-Q29",
+          "number": 29,
+          "text": "The students agree that talking to strangers is a good strategy for dealing with loneliness because",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "It creates a sense of belonging."
+            },
+            {
+              "id": "B",
+              "text": "It builds self-confidence."
+            },
+            {
+              "id": "C",
+              "text": "It makes people feel more positive."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T01-S03-Q30",
+          "number": 30,
+          "text": "The students find it difficult to understand why solitude is considered to be",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "similar to loneliness."
+            },
+            {
+              "id": "B",
+              "text": "necessary for mental health."
+            },
+            {
+              "id": "C",
+              "text": "an enjoyable experience."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

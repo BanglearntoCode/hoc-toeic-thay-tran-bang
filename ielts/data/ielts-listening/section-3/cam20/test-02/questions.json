@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T02-S03",
+  "fullTestId": "CAM20-T02",
+  "book": 20,
+  "test": 2,
+  "section": 3,
+  "title": "Aspects of human geography",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T02-S03-G01",
+      "type": "matching",
+      "instruction": "What is Rosie and Colin's opinion about each of the following aspects of human geography? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 21–25.",
+      "questionNumbers": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "The information given about this was too vague."
+        },
+        {
+          "id": "B",
+          "text": "This may not be relevant to their course."
+        },
+        {
+          "id": "C",
+          "text": "This will involve only a small number of statistics."
+        },
+        {
+          "id": "D",
+          "text": "It will be easy to find facts about this."
+        },
+        {
+          "id": "E",
+          "text": "The facts about this may not be reliable"
+        },
+        {
+          "id": "F",
+          "text": "No useful research has been done on this"
+        },
+        {
+          "id": "G",
+          "text": "The information provided about this was interesting."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Aspects of human geography"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T02-S03-Q21",
+          "number": 21,
+          "text": "Population",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S03-Q22",
+          "number": 22,
+          "text": "Health",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S03-Q23",
+          "number": 23,
+          "text": "Economies",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S03-Q24",
+          "number": 24,
+          "text": "Culture",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S03-Q25",
+          "number": 25,
+          "text": "Poverty",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T02-S03-G02",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM20-T02-S03-Q26",
+          "number": 26,
+          "text": "Rosie says that in her own city the main problem is",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "crime."
+            },
+            {
+              "id": "B",
+              "text": "housing."
+            },
+            {
+              "id": "C",
+              "text": "unemployment."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T02-S03-Q27",
+          "number": 27,
+          "text": "What recent additions to the outskirts of their cities are both students happy about?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "conference centres"
+            },
+            {
+              "id": "B",
+              "text": "sports centres"
+            },
+            {
+              "id": "C",
+              "text": "retail centres"
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T02-S03-Q28",
+          "number": 28,
+          "text": "The students agree that developing disused industrial sites may",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "have unexpected costs."
+            },
+            {
+              "id": "B",
+              "text": "damage the urban environment."
+            },
+            {
+              "id": "C",
+              "text": "destroy valuable historical buildings."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T02-S03-Q29",
+          "number": 29,
+          "text": "The students will mention Masdar City as an example of an attempt to achieve",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "daily collections for waste recycling."
+            },
+            {
+              "id": "B",
+              "text": "sustainable energy use."
+            },
+            {
+              "id": "C",
+              "text": "free transport for everyone."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T02-S03-Q30",
+          "number": 30,
+          "text": "When discussing the ecotown of Greenhill Abbots, Colin is uncertain about",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "what its objectives were."
+            },
+            {
+              "id": "B",
+              "text": "why there was opposition to it."
+            },
+            {
+              "id": "C",
+              "text": "how much of it has actually been built."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

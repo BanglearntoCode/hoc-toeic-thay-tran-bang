@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T02-S03",
+  "fullTestId": "CAM16-T02",
+  "book": 16,
+  "test": 2,
+  "section": 3,
+  "title": "Assignment on sleep and dreams",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T02-S03-G01",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Assignment on sleep and dreams"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T02-S03-Q21",
+          "number": 21,
+          "text": "Luke read that one reason why we often forget dreams is that",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "our memories cannot cope with too much information."
+            },
+            {
+              "id": "B",
+              "text": "we might otherwise be confused about what is real."
+            },
+            {
+              "id": "C",
+              "text": "we do not think they are important."
+            }
+          ]
+        },
+        {
+          "id": "CAM16-T02-S03-Q22",
+          "number": 22,
+          "text": "What do Luke and Susie agree about dreams predicting the future?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "It may just be due to chance."
+            },
+            {
+              "id": "B",
+              "text": "It only happens with certain types of event."
+            },
+            {
+              "id": "C",
+              "text": "It happens more often than some people think."
+            }
+          ]
+        },
+        {
+          "id": "CAM16-T02-S03-Q23",
+          "number": 23,
+          "text": "Susie says that a study on pre-school children having a short nap in the day",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "had controversial results."
+            },
+            {
+              "id": "B",
+              "text": "used faulty research methodology."
+            },
+            {
+              "id": "C",
+              "text": "failed to reach any clear conclusions."
+            }
+          ]
+        },
+        {
+          "id": "CAM16-T02-S03-Q24",
+          "number": 24,
+          "text": "In their last assignment, both students had problems with",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "statistical analysis."
+            },
+            {
+              "id": "B",
+              "text": "making an action plan."
+            },
+            {
+              "id": "C",
+              "text": "self-assessment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T02-S03-G02",
+      "type": "flowchart_completion",
+      "instruction": "Complete the flow chart below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Assignment plan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Decide on research question:\nIs there a relationship between hours of sleep and number of dreams?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Decide on sample:\nTwelve students from the {{25}} department"
+        },
+        {
+          "type": "paragraph",
+          "text": "Decide on methodology:\nSelf-reporting"
+        },
+        {
+          "type": "paragraph",
+          "text": "Decide on procedure:\nAnswers on {{26}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Check ethical guidelines for working with {{27}}\nEnsure that risk is assessed and {{28}} is kept to a minimum"
+        },
+        {
+          "type": "paragraph",
+          "text": "Analyse the results\nCalculate the correlation and make a {{29}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "{{30}} the research"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T02-S03-Q25",
+          "number": 25,
+          "text": "Twelve students from the {{25}} department",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S03-Q26",
+          "number": 26,
+          "text": "Answers on {{26}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S03-Q27",
+          "number": 27,
+          "text": "Check ethical guidelines for working with {{27}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S03-Q28",
+          "number": 28,
+          "text": "Ensure that risk is assessed and {{28}} is kept to a minimum",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S03-Q29",
+          "number": 29,
+          "text": "Calculate the correlation and make a {{29}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM16-T02-S03-Q30",
+          "number": 30,
+          "text": "{{30}} the research",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

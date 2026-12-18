@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T02-S03",
+  "fullTestId": "CAM19-T02",
+  "book": 19,
+  "test": 2,
+  "section": 3,
+  "title": "Cambridge 19 - Test 2 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T02-S03-G01",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM19-T02-S03-Q21",
+          "number": 21,
+          "text": "At first, Don thought the topic of recycling footwear might be too",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "limited in scope."
+            },
+            {
+              "id": "B",
+              "text": "hard to research."
+            },
+            {
+              "id": "C",
+              "text": "boring for listeners."
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T02-S03-Q22",
+          "number": 22,
+          "text": "When discussing trainers, Bella and Don disagree about",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "how popular they are among young people."
+            },
+            {
+              "id": "B",
+              "text": "how suitable they are for school."
+            },
+            {
+              "id": "C",
+              "text": "how quickly they wear out."
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T02-S03-Q23",
+          "number": 23,
+          "text": "Bella says that she sometimes recycles shoes because",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "they no longer fit."
+            },
+            {
+              "id": "B",
+              "text": "she no longer likes them."
+            },
+            {
+              "id": "C",
+              "text": "they are no longer in fashion."
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T02-S03-Q24",
+          "number": 24,
+          "text": "What did the article say that confused Don?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "Public consumption of footwear has risen."
+            },
+            {
+              "id": "B",
+              "text": "Less footwear is recycled now than in the past."
+            },
+            {
+              "id": "C",
+              "text": "People dispose of more footwear than they used to."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T02-S03-G02",
+      "type": "matching",
+      "instruction": "What reasons did the recycling manager give for rejecting footwear, according to the students? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "one shoe was missing"
+        },
+        {
+          "id": "B",
+          "text": "the colour of one shoe had faded"
+        },
+        {
+          "id": "C",
+          "text": "one shoe had a hole in it"
+        },
+        {
+          "id": "D",
+          "text": "the shoes were brand new"
+        },
+        {
+          "id": "E",
+          "text": "the shoes were too dirty"
+        },
+        {
+          "id": "F",
+          "text": "the stitching on the shoes was broken"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Reasons"
+        },
+        {
+          "type": "heading",
+          "text": "Footwear"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T02-S03-Q25",
+          "number": 25,
+          "text": "the high-heeled shoes",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S03-Q26",
+          "number": 26,
+          "text": "the ankle boots",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S03-Q27",
+          "number": 27,
+          "text": "the baby shoes",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T02-S03-Q28",
+          "number": 28,
+          "text": "the trainers",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T02-S03-G03",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM19-T02-S03-Q29",
+          "number": 29,
+          "text": "Why did the project to make ‘new’ shoes out of old shoes fail?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "People believed the ‘new’ pairs of shoes were unhygienic."
+            },
+            {
+              "id": "B",
+              "text": "There were not enough good parts to use in the old shoes."
+            },
+            {
+              "id": "C",
+              "text": "The shoes in the ‘new’ pairs were not completely alike."
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T02-S03-Q30",
+          "number": 30,
+          "text": "Bella and Don agree that they can present their topic",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "from a new angle."
+            },
+            {
+              "id": "B",
+              "text": "with relevant images."
+            },
+            {
+              "id": "C",
+              "text": "in a straightforward way."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

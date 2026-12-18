@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T04-S03",
+  "fullTestId": "CAM16-T04",
+  "book": 16,
+  "test": 4,
+  "section": 3,
+  "title": "Cambridge 16 - Test 4 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T04-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "reducing noise pollution"
+        },
+        {
+          "id": "B",
+          "text": "reducing traffic congestion"
+        },
+        {
+          "id": "C",
+          "text": "improving air quality"
+        },
+        {
+          "id": "D",
+          "text": "encouraging health and fitness"
+        },
+        {
+          "id": "E",
+          "text": "making cycling affordable"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO benefits of city bike-sharing schemes do the students agree are the most important?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T04-S03-Q21",
+          "number": 21,
+          "text": "Which TWO benefits of city bike-sharing schemes do the students agree are the most important?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S03-Q22",
+          "number": 22,
+          "text": "Which TWO benefits of city bike-sharing schemes do the students agree are the most important?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T04-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Bikes should have a GPS system."
+        },
+        {
+          "id": "B",
+          "text": "The app should be easy to use."
+        },
+        {
+          "id": "C",
+          "text": "Public awareness should be raised."
+        },
+        {
+          "id": "D",
+          "text": "Only one scheme should be available."
+        },
+        {
+          "id": "E",
+          "text": "There should be a large network of cycle lanes."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO things do the students think are necessary for successful bike-sharing schemes?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T04-S03-Q23",
+          "number": 23,
+          "text": "Which TWO things do the students think are necessary for successful bike-sharing schemes?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S03-Q24",
+          "number": 24,
+          "text": "Which TWO things do the students think are necessary for successful bike-sharing schemes?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T04-S03-G03",
+      "type": "matching",
+      "instruction": "What is the speakers’ opinion of the bike-sharing schemes in each of the following cities? Choose SIX answers from the box and write the correct letter, A–G, next to Questions 25–30.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "They agree it has been disappointing."
+        },
+        {
+          "id": "B",
+          "text": "They think it should be cheaper."
+        },
+        {
+          "id": "C",
+          "text": "They are surprised it has been so successful."
+        },
+        {
+          "id": "D",
+          "text": "They agree that more investment is required."
+        },
+        {
+          "id": "E",
+          "text": "They think the system has been well designed."
+        },
+        {
+          "id": "F",
+          "text": "They disagree about the reasons for its success."
+        },
+        {
+          "id": "G",
+          "text": "They think it has expanded too quickly."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Opinion of bike-sharing scheme"
+        },
+        {
+          "type": "heading",
+          "text": "Cities"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T04-S03-Q25",
+          "number": 25,
+          "text": "Amsterdam",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S03-Q26",
+          "number": 26,
+          "text": "Dublin",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S03-Q27",
+          "number": 27,
+          "text": "London",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S03-Q28",
+          "number": 28,
+          "text": "Buenos Aires",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S03-Q29",
+          "number": 29,
+          "text": "New York",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T04-S03-Q30",
+          "number": 30,
+          "text": "Sydney",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

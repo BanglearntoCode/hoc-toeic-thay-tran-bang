@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T03-S03",
+  "fullTestId": "CAM16-T03",
+  "book": 16,
+  "test": 3,
+  "section": 3,
+  "title": "Cambridge 16 - Test 3 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T03-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "The results were what he had predicted."
+        },
+        {
+          "id": "B",
+          "text": "The experiment was simple to set up."
+        },
+        {
+          "id": "C",
+          "text": "A large sample of people was tested."
+        },
+        {
+          "id": "D",
+          "text": "The subjects were unaware of what they were drinking."
+        },
+        {
+          "id": "E",
+          "text": "The test was repeated several times for each person."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO points does Adam make about his experiment on artificial sweeteners?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T03-S03-Q21",
+          "number": 21,
+          "text": "Which TWO points does Adam make about his experiment on artificial sweeteners?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S03-Q22",
+          "number": 22,
+          "text": "Which TWO points does Adam make about his experiment on artificial sweeteners?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T03-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "She used the wrong sort of nuts."
+        },
+        {
+          "id": "B",
+          "text": "She used an unsuitable chemical."
+        },
+        {
+          "id": "C",
+          "text": "She did not grind the nuts finely enough."
+        },
+        {
+          "id": "D",
+          "text": "The information on the nut package was incorrect."
+        },
+        {
+          "id": "E",
+          "text": "The weighing scales may have been unsuitable."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO problems did Rosie have when measuring the fat content of nuts?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T03-S03-Q23",
+          "number": 23,
+          "text": "Which TWO problems did Rosie have when measuring the fat content of nuts?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S03-Q24",
+          "number": 24,
+          "text": "Which TWO problems did Rosie have when measuring the fat content of nuts?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T03-S03-G03",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM16-T03-S03-Q25",
+          "number": 25,
+          "text": "Adam suggests that restaurants could reduce obesity if their menus",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "offered fewer options."
+            },
+            {
+              "id": "B",
+              "text": "had more low-calorie foods."
+            },
+            {
+              "id": "C",
+              "text": "were organised in a particular way."
+            }
+          ]
+        },
+        {
+          "id": "CAM16-T03-S03-Q26",
+          "number": 26,
+          "text": "The students agree that food manufacturers deliberately",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "make calorie counts hard to understand."
+            },
+            {
+              "id": "B",
+              "text": "fail to provide accurate calorie counts."
+            },
+            {
+              "id": "C",
+              "text": "use ineffective methods to reduce calories."
+            }
+          ]
+        },
+        {
+          "id": "CAM16-T03-S03-Q27",
+          "number": 27,
+          "text": "What does Rosie say about levels of exercise in England?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "The amount recommended is much too low."
+            },
+            {
+              "id": "B",
+              "text": "Most people overestimate how much they do."
+            },
+            {
+              "id": "C",
+              "text": "Women now exercise more than they used to."
+            }
+          ]
+        },
+        {
+          "id": "CAM16-T03-S03-Q28",
+          "number": 28,
+          "text": "Adam refers to the location and width of stairs in a train station to illustrate",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "practical changes that can influence people’s behaviour."
+            },
+            {
+              "id": "B",
+              "text": "methods of helping people who have mobility problems."
+            },
+            {
+              "id": "C",
+              "text": "ways of preventing accidents by controlling crowd movement."
+            }
+          ]
+        },
+        {
+          "id": "CAM16-T03-S03-Q29",
+          "number": 29,
+          "text": "What do the students agree about including reference to exercise in their presentation?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "They should probably leave it out."
+            },
+            {
+              "id": "B",
+              "text": "They need to do more research on it."
+            },
+            {
+              "id": "C",
+              "text": "They should discuss this with their tutor."
+            }
+          ]
+        },
+        {
+          "id": "CAM16-T03-S03-Q30",
+          "number": 30,
+          "text": "What are the students going to do next for their presentation?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "prepare some slides for it"
+            },
+            {
+              "id": "B",
+              "text": "find out how long they have for it"
+            },
+            {
+              "id": "C",
+              "text": "decide on its content and organisation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T01-S03",
+  "fullTestId": "CAM16-T01",
+  "book": 16,
+  "test": 1,
+  "section": 3,
+  "title": "Cambridge 16 - Test 1 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T01-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "the Bird Park visit"
+        },
+        {
+          "id": "B",
+          "text": "the workshop sessions"
+        },
+        {
+          "id": "C",
+          "text": "the Natural History Museum visit"
+        },
+        {
+          "id": "D",
+          "text": "the projects done in previous years"
+        },
+        {
+          "id": "E",
+          "text": "the handouts with research sources"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO parts of the introductory stage to their art projects do Jess and Tom agree were useful?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T01-S03-Q21",
+          "number": 21,
+          "text": "Which TWO parts of the introductory stage to their art projects do Jess and Tom agree were useful?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S03-Q22",
+          "number": 22,
+          "text": "Which TWO parts of the introductory stage to their art projects do Jess and Tom agree were useful?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T01-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "by giving a rationale for their action plans"
+        },
+        {
+          "id": "B",
+          "text": "by being less specific about the outcome"
+        },
+        {
+          "id": "C",
+          "text": "by adding a video diary presentation"
+        },
+        {
+          "id": "D",
+          "text": "by providing a timeline and a mind map"
+        },
+        {
+          "id": "E",
+          "text": "by making their notes more evaluative"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In which TWO ways do both Jess and Tom decide to change their proposals?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T01-S03-Q23",
+          "number": 23,
+          "text": "In which TWO ways do both Jess and Tom decide to change their proposals?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S03-Q24",
+          "number": 24,
+          "text": "In which TWO ways do both Jess and Tom decide to change their proposals?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T01-S03-G03",
+      "type": "matching",
+      "instruction": "Which personal meaning do the students decide to give to each of the following pictures? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "a childhood memory"
+        },
+        {
+          "id": "B",
+          "text": "hope for the future"
+        },
+        {
+          "id": "C",
+          "text": "fast movement"
+        },
+        {
+          "id": "D",
+          "text": "a potential threat"
+        },
+        {
+          "id": "E",
+          "text": "the power of colour"
+        },
+        {
+          "id": "F",
+          "text": "the continuity of life"
+        },
+        {
+          "id": "G",
+          "text": "protection of nature"
+        },
+        {
+          "id": "H",
+          "text": "a confused attitude to nature"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Personal meanings"
+        },
+        {
+          "type": "heading",
+          "text": "Pictures"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T01-S03-Q25",
+          "number": 25,
+          "text": "Falcon (Landseer)",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S03-Q26",
+          "number": 26,
+          "text": "Fish hawk (Audubon)",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S03-Q27",
+          "number": 27,
+          "text": "Kingfisher (van Gogh)",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S03-Q28",
+          "number": 28,
+          "text": "Portrait of William Wells",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S03-Q29",
+          "number": 29,
+          "text": "Vairumati (Gauguin)",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T01-S03-Q30",
+          "number": 30,
+          "text": "Portrait of Giovanni de Medici",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

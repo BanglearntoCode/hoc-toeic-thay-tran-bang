@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM16-T01-S03",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "book",
+      "reference": "Cambridge IELTS 16 Academic, Test 1, Listening Part 3, Questions 21–30, p. 121"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "mode": "unordered_set",
+      "acceptedAnswers": [
+        "C",
+        "E"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "mode": "unordered_set",
+      "acceptedAnswers": [
+        "B",
+        "E"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        25
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "D"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        26
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "C"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        27
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        28
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "H"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        29
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "F"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        30
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "G"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    }
+  ]
+}

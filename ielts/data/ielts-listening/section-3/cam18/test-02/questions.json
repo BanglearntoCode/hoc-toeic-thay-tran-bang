@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T02-S03",
+  "fullTestId": "CAM18-T02",
+  "book": 18,
+  "test": 2,
+  "section": 3,
+  "title": "Cambridge 18 - Test 2 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T02-S03-G01",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM18-T02-S03-Q21",
+          "number": 21,
+          "text": "Why do the students think the Laki eruption of 1783 is so important?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "It was the most severe eruption in modern times."
+            },
+            {
+              "id": "B",
+              "text": "It led to the formal study of volcanoes."
+            },
+            {
+              "id": "C",
+              "text": "It had a profound effect on society."
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T02-S03-Q22",
+          "number": 22,
+          "text": "What surprised Adam about observations made at the time?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "the number of places producing them"
+            },
+            {
+              "id": "B",
+              "text": "the contradictions in them"
+            },
+            {
+              "id": "C",
+              "text": "the lack of scientific data to support them"
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T02-S03-Q23",
+          "number": 23,
+          "text": "According to Michelle, what did the contemporary sources say about the Laki haze?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "People thought it was similar to ordinary fog."
+            },
+            {
+              "id": "B",
+              "text": "It was associated with health issues."
+            },
+            {
+              "id": "C",
+              "text": "It completely blocked out the sun for weeks."
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T02-S03-Q24",
+          "number": 24,
+          "text": "Adam corrects Michelle when she claims that Benjamin Franklin",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "came to the wrong conclusion about the cause of the haze."
+            },
+            {
+              "id": "B",
+              "text": "was the first to identify the reason for the haze."
+            },
+            {
+              "id": "C",
+              "text": "supported the opinions of other observers about the haze."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T02-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        25,
+        26
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "how widespread the effects were"
+        },
+        {
+          "id": "B",
+          "text": "how long-lasting the effects were"
+        },
+        {
+          "id": "C",
+          "text": "the number of deaths it caused"
+        },
+        {
+          "id": "D",
+          "text": "the speed at which the volcanic ash cloud spread"
+        },
+        {
+          "id": "E",
+          "text": "how people ignored the warning signs"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO issues following the Laki eruption surprised the students?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T02-S03-Q25",
+          "number": 25,
+          "text": "Which TWO issues following the Laki eruption surprised the students?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S03-Q26",
+          "number": 26,
+          "text": "Which TWO issues following the Laki eruption surprised the students?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T02-S03-G03",
+      "type": "matching",
+      "instruction": "What comment do the students make about the impact of the Laki eruption on the following countries? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.",
+      "questionNumbers": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "This country suffered the most severe loss of life."
+        },
+        {
+          "id": "B",
+          "text": "The impact on agriculture was predictable."
+        },
+        {
+          "id": "C",
+          "text": "There was a significant increase in deaths of young people."
+        },
+        {
+          "id": "D",
+          "text": "Animals suffered from a sickness."
+        },
+        {
+          "id": "E",
+          "text": "This country saw the highest rise in food prices in the world."
+        },
+        {
+          "id": "F",
+          "text": "It caused a particularly harsh winter."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Comments"
+        },
+        {
+          "type": "heading",
+          "text": "Countries"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T02-S03-Q27",
+          "number": 27,
+          "text": "Iceland",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S03-Q28",
+          "number": 28,
+          "text": "Egypt",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S03-Q29",
+          "number": 29,
+          "text": "UK",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S03-Q30",
+          "number": 30,
+          "text": "USA",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

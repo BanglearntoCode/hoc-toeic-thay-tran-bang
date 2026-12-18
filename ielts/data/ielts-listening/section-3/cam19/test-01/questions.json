@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T01-S03",
+  "fullTestId": "CAM19-T01",
+  "book": 19,
+  "test": 1,
+  "section": 3,
+  "title": "Cambridge 19 - Test 1 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T01-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "receiving support from local restaurants"
+        },
+        {
+          "id": "B",
+          "text": "finding a good way to prevent waste"
+        },
+        {
+          "id": "C",
+          "text": "overcoming problems in a basic process"
+        },
+        {
+          "id": "D",
+          "text": "experimenting with designs and colours"
+        },
+        {
+          "id": "E",
+          "text": "learning how to apply 3-D printing"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO things did Colin find most satisfying about his bread reuse project?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T01-S03-Q21",
+          "number": 21,
+          "text": "Which TWO things did Colin find most satisfying about his bread reuse project?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S03-Q22",
+          "number": 22,
+          "text": "Which TWO things did Colin find most satisfying about his bread reuse project?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T01-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "for use on medical products"
+        },
+        {
+          "id": "B",
+          "text": "to show that food is no longer fit to eat"
+        },
+        {
+          "id": "C",
+          "text": "for use with drinks as well as foods"
+        },
+        {
+          "id": "D",
+          "text": "to provide applications for blind people"
+        },
+        {
+          "id": "E",
+          "text": "to indicate the weight of certain foods"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO ways do the students agree that touch-sensitive sensors for food labels could be developed in future?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T01-S03-Q23",
+          "number": 23,
+          "text": "Which TWO ways do the students agree that touch-sensitive sensors for food labels could be developed in future?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S03-Q24",
+          "number": 24,
+          "text": "Which TWO ways do the students agree that touch-sensitive sensors for food labels could be developed in future?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T01-S03-G03",
+      "type": "matching",
+      "instruction": "What is the students’ opinion about each of the following food trends? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "This is only relevant to young people."
+        },
+        {
+          "id": "B",
+          "text": "This may have disappointing results."
+        },
+        {
+          "id": "C",
+          "text": "This already seems to be widespread."
+        },
+        {
+          "id": "D",
+          "text": "Retailers should do more to encourage this."
+        },
+        {
+          "id": "E",
+          "text": "More financial support is needed for this."
+        },
+        {
+          "id": "F",
+          "text": "Most people know little about this."
+        },
+        {
+          "id": "G",
+          "text": "There should be stricter regulations about this."
+        },
+        {
+          "id": "H",
+          "text": "This could be dangerous."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Opinions"
+        },
+        {
+          "type": "heading",
+          "text": "Food trends"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T01-S03-Q25",
+          "number": 25,
+          "text": "Use of local products",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S03-Q26",
+          "number": 26,
+          "text": "Reduction in unnecessary packaging",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S03-Q27",
+          "number": 27,
+          "text": "Gluten-free and lactose-free food",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S03-Q28",
+          "number": 28,
+          "text": "Use of branded products related to celebrity chefs",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S03-Q29",
+          "number": 29,
+          "text": "Development of ‘ghost kitchens’ for takeaway food",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S03-Q30",
+          "number": 30,
+          "text": "Use of mushrooms for common health concerns",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}
