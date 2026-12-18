@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T04-S02",
+  "fullTestId": "CAM19-T04",
+  "book": 19,
+  "test": 4,
+  "section": 2,
+  "title": "Cambridge 19 - Test 4 - Section 2",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T04-S02-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        11,
+        12
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "There is a risk of serious injury."
+        },
+        {
+          "id": "B",
+          "text": "They are unsuitable for certain age groups."
+        },
+        {
+          "id": "C",
+          "text": "They are unsuitable for people with health issues."
+        },
+        {
+          "id": "D",
+          "text": "It is difficult to stay motivated."
+        },
+        {
+          "id": "E",
+          "text": "There is a lack of individual support."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO problems with some training programmes for new runners does Liz mention?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T04-S02-Q11",
+          "number": 11,
+          "text": "Which TWO problems with some training programmes for new runners does Liz mention?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S02-Q12",
+          "number": 12,
+          "text": "Which TWO problems with some training programmes for new runners does Liz mention?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T04-S02-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        13,
+        14
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "doing two runs a week"
+        },
+        {
+          "id": "B",
+          "text": "running in the evening"
+        },
+        {
+          "id": "C",
+          "text": "going on runs with a friend"
+        },
+        {
+          "id": "D",
+          "text": "listening to music during runs"
+        },
+        {
+          "id": "E",
+          "text": "running very slowly"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO tips does Liz recommend for new runners?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T04-S02-Q13",
+          "number": 13,
+          "text": "Which TWO tips does Liz recommend for new runners?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S02-Q14",
+          "number": 14,
+          "text": "Which TWO tips does Liz recommend for new runners?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T04-S02-G03",
+      "type": "matching",
+      "instruction": "What reason prevented each of the following members of the Compton Park Runners Club from joining until recently? Write the correct letter, A, B, or C next to Questions 15–18.",
+      "questionNumbers": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": true
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "a lack of confidence"
+        },
+        {
+          "id": "B",
+          "text": "a dislike of running"
+        },
+        {
+          "id": "C",
+          "text": "a lack of time"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Reasons"
+        },
+        {
+          "type": "heading",
+          "text": "Club members"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T04-S02-Q15",
+          "number": 15,
+          "text": "Ceri",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S02-Q16",
+          "number": 16,
+          "text": "James",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S02-Q17",
+          "number": 17,
+          "text": "Leo",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T04-S02-Q18",
+          "number": 18,
+          "text": "Mark",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T04-S02-G04",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM19-T04-S02-Q19",
+          "number": 19,
+          "text": "What does Liz say about running her first marathon?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "It had always been her ambition."
+            },
+            {
+              "id": "B",
+              "text": "Her husband persuaded her to do it."
+            },
+            {
+              "id": "C",
+              "text": "She nearly gave up before the end."
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T04-S02-Q20",
+          "number": 20,
+          "text": "Liz says new runners should sign up for a race",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "every six months."
+            },
+            {
+              "id": "B",
+              "text": "within a few weeks of taking up running."
+            },
+            {
+              "id": "C",
+              "text": "after completing several practice runs."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

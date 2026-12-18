@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T04-S02",
+  "fullTestId": "CAM20-T04",
+  "book": 20,
+  "test": 4,
+  "section": 2,
+  "title": "Cambridge 20 - Test 4 - Section 2",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T04-S02-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        11,
+        12
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Children can get their photo taken with a football player."
+        },
+        {
+          "id": "B",
+          "text": "There is a competition for children today."
+        },
+        {
+          "id": "C",
+          "text": "Parents must stay with their children at all times."
+        },
+        {
+          "id": "D",
+          "text": "Children will need sunhats and drinks."
+        },
+        {
+          "id": "E",
+          "text": "The café has a special offer on meals for children."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO things does the speaker say about visiting the football stadium with children?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T04-S02-Q11",
+          "number": 11,
+          "text": "Which TWO things does the speaker say about visiting the football stadium with children?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S02-Q12",
+          "number": 12,
+          "text": "Which TWO things does the speaker say about visiting the football stadium with children?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T04-S02-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        13,
+        14
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "VIP tour"
+        },
+        {
+          "id": "B",
+          "text": "360 cinema experience"
+        },
+        {
+          "id": "C",
+          "text": "audio guide"
+        },
+        {
+          "id": "D",
+          "text": "dressing room tour"
+        },
+        {
+          "id": "E",
+          "text": "tours in other languages"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO features of the stadium tour are new this year?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T04-S02-Q13",
+          "number": 13,
+          "text": "Which TWO features of the stadium tour are new this year?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S02-Q14",
+          "number": 14,
+          "text": "Which TWO features of the stadium tour are new this year?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T04-S02-G03",
+      "type": "matching",
+      "instruction": "Which event in the history of football in the UK took place in each of the following years? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.",
+      "questionNumbers": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "the introduction of pay for the players"
+        },
+        {
+          "id": "B",
+          "text": "a change to the design of the goal"
+        },
+        {
+          "id": "C",
+          "text": "the first use of lights for matches"
+        },
+        {
+          "id": "D",
+          "text": "the introduction of goalkeepers"
+        },
+        {
+          "id": "E",
+          "text": "the first international match"
+        },
+        {
+          "id": "F",
+          "text": "two changes to the rules of the game"
+        },
+        {
+          "id": "G",
+          "text": "the introduction of a fee for spectators"
+        },
+        {
+          "id": "H",
+          "text": "an agreement on the length of a game"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Events in the history of football"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T04-S02-Q15",
+          "number": 15,
+          "text": "1870",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S02-Q16",
+          "number": 16,
+          "text": "1874",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S02-Q17",
+          "number": 17,
+          "text": "1875",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S02-Q18",
+          "number": 18,
+          "text": "1877",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S02-Q19",
+          "number": 19,
+          "text": "1878",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S02-Q20",
+          "number": 20,
+          "text": "1880",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

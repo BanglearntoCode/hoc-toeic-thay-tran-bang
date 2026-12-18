@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T01-S02",
+  "fullTestId": "CAM19-T01",
+  "book": 19,
+  "test": 1,
+  "section": 2,
+  "title": "Stanthorpe Twinning Association",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T01-S02-G01",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Stanthorpe Twinning Association"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T01-S02-Q11",
+          "number": 11,
+          "text": "During the visit to Malatte, in France, members especially enjoyed",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "going to a theme park."
+            },
+            {
+              "id": "B",
+              "text": "experiencing a river trip."
+            },
+            {
+              "id": "C",
+              "text": "visiting a cheese factory."
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T01-S02-Q12",
+          "number": 12,
+          "text": "What will happen in Stanthorpe to mark the 25th anniversary of the Twinning Association?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "A tree will be planted."
+            },
+            {
+              "id": "B",
+              "text": "A garden seat will be bought."
+            },
+            {
+              "id": "C",
+              "text": "A footbridge will be built."
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T01-S02-Q13",
+          "number": 13,
+          "text": "Which event raised most funds this year?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "the film show"
+            },
+            {
+              "id": "B",
+              "text": "the pancake evening"
+            },
+            {
+              "id": "C",
+              "text": "the cookery demonstration"
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T01-S02-Q14",
+          "number": 14,
+          "text": "For the first evening with the French visitors host families are advised to",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "take them for a walk round the town."
+            },
+            {
+              "id": "B",
+              "text": "go to a local restaurant."
+            },
+            {
+              "id": "C",
+              "text": "have a meal at home."
+            }
+          ]
+        },
+        {
+          "id": "CAM19-T01-S02-Q15",
+          "number": 15,
+          "text": "On Saturday evening there will be the chance to",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "listen to a concert."
+            },
+            {
+              "id": "B",
+              "text": "watch a match."
+            },
+            {
+              "id": "C",
+              "text": "take part in a competition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T01-S02-G02",
+      "type": "map_labelling",
+      "instruction": "Label the map below. Write the correct letter, A–H, next to Questions 16–20.",
+      "questionNumbers": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "A"
+        },
+        {
+          "id": "B",
+          "text": "B"
+        },
+        {
+          "id": "C",
+          "text": "C"
+        },
+        {
+          "id": "D",
+          "text": "D"
+        },
+        {
+          "id": "E",
+          "text": "E"
+        },
+        {
+          "id": "F",
+          "text": "F"
+        },
+        {
+          "id": "G",
+          "text": "G"
+        },
+        {
+          "id": "H",
+          "text": "H"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Farley House"
+        },
+        {
+          "type": "image",
+          "src": "images/map-01.webp",
+          "alt": "Farley House — map A–H"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T01-S02-Q16",
+          "number": 16,
+          "text": "Farm shop",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S02-Q17",
+          "number": 17,
+          "text": "Disabled entry",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S02-Q18",
+          "number": 18,
+          "text": "Adventure playground",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S02-Q19",
+          "number": 19,
+          "text": "Kitchen gardens",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T01-S02-Q20",
+          "number": 20,
+          "text": "The Temple of the Four Winds",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM19-T03-S02",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "book",
+      "reference": "Cambridge IELTS 19 Academic, Test 3, Listening Part 2, Questions 11–20, p. 124"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        11
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "C"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        12
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "D"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        13
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "F"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        14
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "G"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        15
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "B"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        16
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "H"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        17,
+        18
+      ],
+      "mode": "unordered_set",
+      "acceptedAnswers": [
+        "D",
+        "E"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        19,
+        20
+      ],
+      "mode": "unordered_set",
+      "acceptedAnswers": [
+        "B",
+        "C"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    }
+  ]
+}

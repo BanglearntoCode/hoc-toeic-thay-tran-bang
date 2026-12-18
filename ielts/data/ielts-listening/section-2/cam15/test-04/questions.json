@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T04-S02",
+  "fullTestId": "CAM15-T04",
+  "book": 15,
+  "test": 4,
+  "section": 2,
+  "title": "Croft Valley Park",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T04-S02-G01",
+      "type": "map_labelling",
+      "instruction": "Label the map below. Write the correct letter, A–H, next to Questions 15–20.",
+      "questionNumbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "A"
+        },
+        {
+          "id": "B",
+          "text": "B"
+        },
+        {
+          "id": "C",
+          "text": "C"
+        },
+        {
+          "id": "D",
+          "text": "D"
+        },
+        {
+          "id": "E",
+          "text": "E"
+        },
+        {
+          "id": "F",
+          "text": "F"
+        },
+        {
+          "id": "G",
+          "text": "G"
+        },
+        {
+          "id": "H",
+          "text": "H"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Croft Valley Park"
+        },
+        {
+          "type": "image",
+          "src": "images/map-01.webp",
+          "alt": "Croft Valley Park — map A–H"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T04-S02-Q11",
+          "number": 11,
+          "text": "café",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S02-Q12",
+          "number": 12,
+          "text": "toilets",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S02-Q13",
+          "number": 13,
+          "text": "formal gardens",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S02-Q14",
+          "number": 14,
+          "text": "outdoor gym",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S02-Q15",
+          "number": 15,
+          "text": "skateboard ramp",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S02-Q16",
+          "number": 16,
+          "text": "wild flowers",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T04-S02-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        17,
+        18
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Children must be supervised."
+        },
+        {
+          "id": "B",
+          "text": "It costs more in winter."
+        },
+        {
+          "id": "C",
+          "text": "Some activities are only for younger children."
+        },
+        {
+          "id": "D",
+          "text": "No payment is required."
+        },
+        {
+          "id": "E",
+          "text": "It was recently expanded."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "What does the speaker say about the adventure playground?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T04-S02-Q17",
+          "number": 17,
+          "text": "What does the speaker say about the adventure playground?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S02-Q18",
+          "number": 18,
+          "text": "What does the speaker say about the adventure playground?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T04-S02-G03",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "They are closed at weekends."
+        },
+        {
+          "id": "B",
+          "text": "Volunteers are needed to work there."
+        },
+        {
+          "id": "C",
+          "text": "They were badly damaged by fire."
+        },
+        {
+          "id": "D",
+          "text": "More money is needed to repair some of the glass."
+        },
+        {
+          "id": "E",
+          "text": "Visitors can see palm trees from tropical regions."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "What does the speaker say about the glass houses?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T04-S02-Q19",
+          "number": 19,
+          "text": "What does the speaker say about the glass houses?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM15-T04-S02-Q20",
+          "number": 20,
+          "text": "What does the speaker say about the glass houses?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

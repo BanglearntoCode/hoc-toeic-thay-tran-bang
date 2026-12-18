@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T03-S02",
+  "fullTestId": "CAM18-T03",
+  "book": 18,
+  "test": 3,
+  "section": 2,
+  "title": "Cambridge 18 - Test 3 - Section 2",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T03-S02-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        11,
+        12
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Don't pick more than one variety of mushroom at a time."
+        },
+        {
+          "id": "B",
+          "text": "Don't pick mushrooms near busy roads."
+        },
+        {
+          "id": "C",
+          "text": "Don’t eat mushrooms given to you."
+        },
+        {
+          "id": "D",
+          "text": "Don’t eat mushrooms while picking them."
+        },
+        {
+          "id": "E",
+          "text": "Don’t pick old mushrooms."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO warnings does Dan give about picking mushrooms?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T03-S02-Q11",
+          "number": 11,
+          "text": "Which TWO warnings does Dan give about picking mushrooms?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S02-Q12",
+          "number": 12,
+          "text": "Which TWO warnings does Dan give about picking mushrooms?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T03-S02-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        13,
+        14
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Mushrooms should always be peeled before eating."
+        },
+        {
+          "id": "B",
+          "text": "Mushrooms eaten by animals may be unsafe."
+        },
+        {
+          "id": "C",
+          "text": "Cooking destroys toxins in mushrooms."
+        },
+        {
+          "id": "D",
+          "text": "Brightly coloured mushrooms can be edible."
+        },
+        {
+          "id": "E",
+          "text": "All poisonous mushrooms have a bad smell."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO ideas about wild mushrooms does Dan say are correct?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T03-S02-Q13",
+          "number": 13,
+          "text": "Which TWO ideas about wild mushrooms does Dan say are correct?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S02-Q14",
+          "number": 14,
+          "text": "Which TWO ideas about wild mushrooms does Dan say are correct?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T03-S02-G03",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM18-T03-S02-Q15",
+          "number": 15,
+          "text": "What advice does Dan give about picking mushrooms in parks?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "Choose wooded areas."
+            },
+            {
+              "id": "B",
+              "text": "Don’t disturb wildlife."
+            },
+            {
+              "id": "C",
+              "text": "Get there early."
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T03-S02-Q16",
+          "number": 16,
+          "text": "Dan says it is a good idea for beginners to",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "use a mushroom app."
+            },
+            {
+              "id": "B",
+              "text": "join a group."
+            },
+            {
+              "id": "C",
+              "text": "take a reference book."
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T03-S02-Q17",
+          "number": 17,
+          "text": "What does Dan say is important for conservation?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "selecting only fully grown mushrooms"
+            },
+            {
+              "id": "B",
+              "text": "picking a limited amount of mushrooms"
+            },
+            {
+              "id": "C",
+              "text": "avoiding areas where rare mushroom species grow"
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T03-S02-Q18",
+          "number": 18,
+          "text": "According to Dan, some varieties of wild mushrooms are in decline because there is",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "a huge demand for them from restaurants."
+            },
+            {
+              "id": "B",
+              "text": "a lack of rain in this part of the country."
+            },
+            {
+              "id": "C",
+              "text": "a rise in building developments locally."
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T03-S02-Q19",
+          "number": 19,
+          "text": "Dan says that when storing mushrooms, people should",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "keep them in the fridge for no more than two days."
+            },
+            {
+              "id": "B",
+              "text": "keep them in a brown bag in a dark room."
+            },
+            {
+              "id": "C",
+              "text": "leave them for a period after washing them."
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T03-S02-Q20",
+          "number": 20,
+          "text": "What does Dan say about trying new varieties of mushrooms?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "Experiment with different recipes."
+            },
+            {
+              "id": "B",
+              "text": "Expect some to have a strong taste."
+            },
+            {
+              "id": "C",
+              "text": "Cook them for a long time."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

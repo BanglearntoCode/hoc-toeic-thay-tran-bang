@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM19-T03-S02",
+  "fullTestId": "CAM19-T03",
+  "book": 19,
+  "test": 3,
+  "section": 2,
+  "title": "Cambridge 19 - Test 3 - Section 2",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM19-T03-S02-G01",
+      "type": "matching",
+      "instruction": "What information is given about each of the following festival workshops? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 11–16.",
+      "questionNumbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "involves painting and drawing"
+        },
+        {
+          "id": "B",
+          "text": "will be led by a prize-winning author"
+        },
+        {
+          "id": "C",
+          "text": "is aimed at children with a disability"
+        },
+        {
+          "id": "D",
+          "text": "involves a drama activity"
+        },
+        {
+          "id": "E",
+          "text": "focuses on new relationships"
+        },
+        {
+          "id": "F",
+          "text": "is aimed at a specific age group"
+        },
+        {
+          "id": "G",
+          "text": "explores an unhappy feeling"
+        },
+        {
+          "id": "H",
+          "text": "raises awareness of a particular culture"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Information"
+        },
+        {
+          "type": "heading",
+          "text": "Festival workshops"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T03-S02-Q11",
+          "number": 11,
+          "text": "Superheroes",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S02-Q12",
+          "number": 12,
+          "text": "Just do it",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S02-Q13",
+          "number": 13,
+          "text": "Count on me",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S02-Q14",
+          "number": 14,
+          "text": "Speak up",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S02-Q15",
+          "number": 15,
+          "text": "Jump for joy",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S02-Q16",
+          "number": 16,
+          "text": "Sticks and stones",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T03-S02-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        17,
+        18
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "It will appeal to both boys and girls."
+        },
+        {
+          "id": "B",
+          "text": "The author is well known."
+        },
+        {
+          "id": "C",
+          "text": "It has colourful illustrations."
+        },
+        {
+          "id": "D",
+          "text": "It is funny."
+        },
+        {
+          "id": "E",
+          "text": "It deals with an important topic."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO reasons does the speaker give for recommending Alive and Kicking?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T03-S02-Q17",
+          "number": 17,
+          "text": "Which TWO reasons does the speaker give for recommending Alive and Kicking?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S02-Q18",
+          "number": 18,
+          "text": "Which TWO reasons does the speaker give for recommending Alive and Kicking?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM19-T03-S02-G03",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Encourage children to write down new vocabulary."
+        },
+        {
+          "id": "B",
+          "text": "Allow children to listen to audio books."
+        },
+        {
+          "id": "C",
+          "text": "Get recommendations from librarians."
+        },
+        {
+          "id": "D",
+          "text": "Give children a choice about what they read."
+        },
+        {
+          "id": "E",
+          "text": "Only read aloud to children until they can read independently."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO pieces of advice does the speaker give to parents about reading?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM19-T03-S02-Q19",
+          "number": 19,
+          "text": "Which TWO pieces of advice does the speaker give to parents about reading?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM19-T03-S02-Q20",
+          "number": 20,
+          "text": "Which TWO pieces of advice does the speaker give to parents about reading?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

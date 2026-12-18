@@ -2,10 +2,9 @@
 // Dùng chung cho result.html và cho trường hợp không lưu được lịch sử (vẽ ngay trên practice.html).
 import { el } from '../../js/ui.js';
 import { renderTest } from './question-renderer.js';
-import { questionStates, keyMap } from './scoring.js';
+import { questionStates, keyMap, tally, isSetGroup } from './scoring.js';
 import { createAudioPlayer, fmtTime } from './audio-player.js';
 import { ring, fmtPct, fmtDateTime, sectionHref, practiceHref, resultHref, bookLabel } from './common.js';
-import { allQuestions } from './data-loader.js';
 
 const RLABEL = { correct: 'Đúng', wrong: 'Sai', blank: 'Bỏ trống', unknown: 'Chưa chấm' };
 
@@ -19,10 +18,10 @@ export function renderResult(o) {
   const scoredOk = attempt.status === 'scored';
   const states = questionStates(questions, scoredOk ? attempt : null);
   const keys = keyMap(answers);
-  const items = allQuestions(questions);
-  const nCorrect = [...states.values()].filter((s) => s === 'correct').length;
-  const nWrong = [...states.values()].filter((s) => s === 'wrong').length;
-  const nBlank = [...states.values()].filter((s) => s === 'blank').length;
+  // Đúng / sai / bỏ trống theo README database: câu đơn từ wrong/unansweredQuestions, nhóm từ groupResults
+  const t = scoredOk ? tally(attempt) : null;
+  const nCorrect = t ? t.correct : 0, nWrong = t ? t.wrong : 0, nBlank = t ? t.blank : 0;
+  const groupRes = new Map(((scoredOk && attempt.groupResults) || []).map((r) => [r.groupId, r]));
   const idx = sec.tests.findIndex((t) => t.id === meta.id);
   const next = idx >= 0 ? sec.tests.slice(idx + 1).find((t) => t.status === 'ready') : null;
 
@@ -57,32 +56,47 @@ export function renderResult(o) {
   const finished = next ? null : el('p', { class: 'ie-alert ie-alert-ok' }, `Em đã đi hết danh sách bài của ${sec.section.title}. Em có thể quay lại danh sách để làm lại các bài muốn luyện thêm.`);
 
   // ---------- Bảng chữa bài ----------
-  const respOf = (g, q) => {
-    const isSet = g.questions.every((x) => x.inputType === 'checkbox_group');
-    const v = isSet ? attempt.responses[g.id] : attempt.responses[q.id];
-    return Array.isArray(v) ? v.join(', ') : typeof v === 'string' ? v.trim() : '';
+  const respOf = (q) => { const v = attempt.responses[q.id]; return typeof v === 'string' ? v.trim() : ''; };
+  const keyCell = (k) => el('td', { lang: 'en' }, k.length ? k.map((x, i) => [i ? el('span', { class: 'il-or' }, ' / ') : null, el('span', { class: 'il-keyv' }, x)]) : '–',
+    k.length > 1 ? el('span', { class: 'il-variants' }, ` (${k.length} cách viết được chấp nhận)`) : null);
+  // Nhóm chọn nhiều đáp án: MỘT dòng cho cả cặp (vd “17–18 · 1/2”), không khẳng định riêng câu nào sai
+  const setRow = (g) => {
+    const nums = g.questionNumbers.slice().sort((a, b) => a - b);
+    const lbl = `${nums[0]}–${nums[nums.length - 1]}`;
+    const raw = attempt.responses[g.id];
+    const mine = [...new Set((Array.isArray(raw) ? raw : []).map((v) => String(v).trim().toUpperCase()).filter(Boolean))];
+    const k = keys.get(nums[0]) || [];
+    const gr = groupRes.get(g.id);
+    const got = gr ? gr.correctCount : null;
+    const st = got == null ? 'unknown' : got === nums.length ? 'correct' : mine.length === 0 ? 'blank' : got === 0 ? 'wrong' : 'partial';
+    const missing = k.filter((x) => !mine.includes(x));
+    return el('tr', { class: 'is-' + st, 'data-set': g.id },
+      el('th', { scope: 'row' }, el('a', { href: '#il-q-' + nums[0], class: 'il-res-qlink il-res-qlink-set' }, lbl)),
+      el('td', { lang: 'en' }, mine.length ? mine.join(', ') : el('em', { class: 'ie-muted', lang: 'vi' }, '(bỏ trống)')),
+      el('td', {}, el('span', { class: 'il-keyv', lang: 'en' }, k.join(', ')), el('span', { class: 'il-variants' }, ' (bộ đúng, không phân biệt thứ tự)')),
+      el('td', {}, el('span', { class: 'il-rbadge is-' + st }, got == null ? RLABEL.unknown : `${lbl} · ${got}/${nums.length}`),
+        got != null && got < nums.length && missing.length ? el('span', { class: 'il-missing' }, ' Còn thiếu: ', el('strong', { lang: 'en' }, missing.join(', '))) : null));
   };
   const table = el('section', { class: 'il-res-table-sec ie-card', 'aria-labelledby': 'il-tbl-h' },
     el('h2', { id: 'il-tbl-h' }, 'Bảng chữa bài chi tiết'),
     el('div', { class: 'il-table-wrap', role: 'region', 'aria-label': 'Bảng chữa bài', tabindex: 0 },
       el('table', { class: 'il-res-table' },
         el('thead', {}, el('tr', {}, ['Câu', 'Đáp án của bạn', 'Đáp án đúng', 'Kết quả'].map((h) => el('th', { scope: 'col' }, h)))),
-        el('tbody', {}, items.map(({ g, q }) => {
+        el('tbody', {}, questions.groups.flatMap((g) => (isSetGroup(g) ? [setRow(g)] : g.questions.map((q) => {
           const st = states.get(q.number) || 'unknown';
-          const mine = respOf(g, q);
+          const mine = respOf(q);
           const k = keys.get(q.number) || [];
           return el('tr', { class: 'is-' + st },
             el('th', { scope: 'row' }, el('a', { href: '#il-q-' + q.number, class: 'il-res-qlink' }, String(q.number))),
             el('td', { lang: 'en' }, mine || el('em', { class: 'ie-muted' }, '(bỏ trống)')),
-            el('td', { lang: 'en' }, k.length ? k.map((x, i) => [i ? el('span', { class: 'il-or' }, ' / ') : null, el('span', { class: 'il-keyv' }, x)]) : '–',
-              k.length > 1 ? el('span', { class: 'il-variants' }, ` (${k.length} cách viết được chấp nhận)`) : null),
+            keyCell(k),
             el('td', {}, el('span', { class: 'il-rbadge is-' + st }, RLABEL[st])));
-        })))));
+        })))))));
 
   // ---------- Xem lại đề ----------
   const view = renderTest(questions, {
     mode: 'review', baseUrl: meta.questionsUrl, responses: attempt.responses || {},
-    review: { stateOf: (n) => states.get(n), keyOf: (n) => keys.get(n) || [] },
+    review: { stateOf: (n) => states.get(n), keyOf: (n) => keys.get(n) || [], groupOf: (gid) => groupRes.get(gid) || null },
   });
   const onlyBad = el('input', { type: 'checkbox', id: 'il-only-bad' });
   const reviewSec = el('section', { class: 'il-review ie-card', id: 'il-review', 'aria-labelledby': 'il-review-h' },
@@ -124,7 +138,7 @@ function applyFilter(root, states, on) {
     p.classList.toggle('il-hide', on && !has);
   }
   for (const g of root.querySelectorAll('.il-group')) {
-    const any = [...g.querySelectorAll('.il-rgap')].some((x) => x.classList.contains('is-wrong') || x.classList.contains('is-blank'));
+    const any = g.querySelector('.il-rset.is-bad') || [...g.querySelectorAll('.il-rgap')].some((x) => x.classList.contains('is-wrong') || x.classList.contains('is-blank'));
     g.classList.toggle('il-hide', on && !any);
   }
 }

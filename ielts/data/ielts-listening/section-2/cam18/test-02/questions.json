@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T02-S02",
+  "fullTestId": "CAM18-T02",
+  "book": 18,
+  "test": 2,
+  "section": 2,
+  "title": "Cambridge 18 - Test 2 - Section 2",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T02-S02-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        11,
+        12
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "It has suitable geographical features."
+        },
+        {
+          "id": "B",
+          "text": "There is easy access to local facilities."
+        },
+        {
+          "id": "C",
+          "text": "It has good connections with the airport."
+        },
+        {
+          "id": "D",
+          "text": "The land is of little agricultural value."
+        },
+        {
+          "id": "E",
+          "text": "It will be convenient for workers."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "What are the TWO main reasons why this site has been chosen for the housing development?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T02-S02-Q11",
+          "number": 11,
+          "text": "What are the TWO main reasons why this site has been chosen for the housing development?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S02-Q12",
+          "number": 12,
+          "text": "What are the TWO main reasons why this site has been chosen for the housing development?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T02-S02-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        13,
+        14
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "the facilities for cyclists"
+        },
+        {
+          "id": "B",
+          "text": "the impact on the environment"
+        },
+        {
+          "id": "C",
+          "text": "the encouragement of good relations between residents"
+        },
+        {
+          "id": "D",
+          "text": "the low cost of all the accommodation"
+        },
+        {
+          "id": "E",
+          "text": "the rural location"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO aspects of the planned housing development have people given positive feedback about?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T02-S02-Q13",
+          "number": 13,
+          "text": "Which TWO aspects of the planned housing development have people given positive feedback about?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S02-Q14",
+          "number": 14,
+          "text": "Which TWO aspects of the planned housing development have people given positive feedback about?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T02-S02-G03",
+      "type": "map_labelling",
+      "instruction": "Label the map below. Write the correct letter, A–I, next to Questions 15–20.",
+      "questionNumbers": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "A"
+        },
+        {
+          "id": "B",
+          "text": "B"
+        },
+        {
+          "id": "C",
+          "text": "C"
+        },
+        {
+          "id": "D",
+          "text": "D"
+        },
+        {
+          "id": "E",
+          "text": "E"
+        },
+        {
+          "id": "F",
+          "text": "F"
+        },
+        {
+          "id": "G",
+          "text": "G"
+        },
+        {
+          "id": "H",
+          "text": "H"
+        },
+        {
+          "id": "I",
+          "text": "I"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "src": "images/map-01.webp",
+          "alt": "Housing development — map A–I"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T02-S02-Q15",
+          "number": 15,
+          "text": "School",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S02-Q16",
+          "number": 16,
+          "text": "Sports centre",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S02-Q17",
+          "number": 17,
+          "text": "Clinic",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S02-Q18",
+          "number": 18,
+          "text": "Community centre",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S02-Q19",
+          "number": 19,
+          "text": "Supermarket",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T02-S02-Q20",
+          "number": 20,
+          "text": "Playground",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

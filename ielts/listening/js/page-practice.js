@@ -5,7 +5,7 @@ import { renderTest } from './question-renderer.js';
 import { createAudioPlayer, fmtTime, svgIcon } from './audio-player.js';
 import { createTimer } from './timer.js';
 import * as PS from './progress-storage.js';
-import { gradeAttempt, answeredNumbers, ScoreError } from './scoring.js';
+import { gradeAttempt, answeredNumbers, fillStatus, ScoreError } from './scoring.js';
 import { renderResult } from './result-renderer.js';
 import { buildPayload, submitIeltsListeningResult } from './result-sync.js';
 import { LISTENING_CONFIG as CFG } from './config.js';
@@ -94,6 +94,7 @@ async function page() {
       el('ul', { class: 'il-legend', 'aria-label': 'Chú thích màu' },
         el('li', {}, el('i', { class: 'is-blank' }), 'Chưa trả lời'),
         el('li', {}, el('i', { class: 'is-answered' }), 'Đã trả lời'),
+        questions.groups.some((g) => g.questions.length && g.questions.every((q) => q.inputType === 'checkbox_group')) ? el('li', {}, el('i', { class: 'is-partial' }), 'Chọn chưa đủ') : null,
         el('li', {}, el('i', { class: 'is-current' }), 'Đang chọn'),
         el('li', {}, el('i', { class: 'is-flagged' }), 'Đánh dấu')),
       el('button', { type: 'button', class: 'btn il-nav-submit' }, 'Nộp bài')));
@@ -124,9 +125,15 @@ async function page() {
     refreshNav(ans);
   }
   function refreshNav(ans = answeredNumbers(questions, st.responses)) {
+    const fill = fillStatus(questions, st.responses);
+    const setOf = new Map(fill.sets.flatMap((x) => x.nums.map((n) => [n, x])));
     for (const [n, b] of navBtns) {
-      b.className = 'il-nav-n' + (ans.has(n) ? ' is-answered' : '') + (st.flags.has(n) ? ' is-flagged' : '') + (st.current === n ? ' is-current' : '');
-      b.setAttribute('aria-label', `Câu ${n}: ${ans.has(n) ? 'đã trả lời' : 'chưa trả lời'}${st.flags.has(n) ? ', đã đánh dấu' : ''}`);
+      // Nhóm chọn nhiều đáp án: cả cặp số cùng trạng thái (một phần khi chưa chọn đủ), không gán lựa chọn cho số cụ thể
+      const set = setOf.get(n), part = fill.partial.has(n);
+      const done = set ? set.picked >= set.need : ans.has(n);
+      b.className = 'il-nav-n' + (done ? ' is-answered' : '') + (part ? ' is-partial' : '') + (st.flags.has(n) ? ' is-flagged' : '') + (st.current === n ? ' is-current' : '');
+      const stateTxt = set ? `nhóm câu ${set.nums[0]}–${set.nums[set.nums.length - 1]}, đã chọn ${set.picked}/${set.need}` : ans.has(n) ? 'đã trả lời' : 'chưa trả lời';
+      b.setAttribute('aria-label', `Câu ${n}: ${stateTxt}${st.flags.has(n) ? ', đã đánh dấu' : ''}`);
       if (st.current === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     }
     const un = numbers.length - ans.size;
@@ -204,7 +211,9 @@ async function page() {
   async function confirmSubmit() {
     if (st.submitting || st.locked) return;
     const ans = answeredNumbers(questions, st.responses);
-    const un = numbers.filter((n) => !ans.has(n));
+    const fill = fillStatus(questions, st.responses);
+    const un = fill.blanks;
+    const lack = fill.sets.filter((x) => x.picked < x.need);
     const fl = numbers.filter((n) => st.flags.has(n));
     st.submitting = true;
     const v = await modal({
@@ -212,6 +221,8 @@ async function page() {
       body: el('div', { class: 'il-confirm' },
         el('p', {}, 'Bạn đã hoàn thành ', el('strong', {}, `${ans.size}/${numbers.length}`), ' câu hỏi.'),
         un.length ? el('p', {}, 'Câu chưa trả lời: ', el('strong', {}, un.join(', ')), '.') : null,
+        lack.length ? el('ul', { class: 'il-confirm-sets' }, lack.map((x) => el('li', {}, `Câu ${x.nums[0]}–${x.nums[x.nums.length - 1]}: `,
+          el('strong', {}, x.picked ? `còn thiếu ${x.need - x.picked} lựa chọn` : `chưa chọn (cần ${x.need} lựa chọn)`), ` · đã chọn ${x.picked}/${x.need}`))) : null,
         fl.length ? el('p', {}, 'Câu đánh dấu xem lại: ', el('strong', {}, fl.join(', ')), '.') : null,
         el('p', {}, 'Bạn có chắc chắn muốn nộp bài không?')),
       buttons: [{ label: 'Tiếp tục làm bài', value: null, cls: 'btn-ghost' }, { label: 'Xác nhận nộp bài', value: 'ok' }],
@@ -259,7 +270,9 @@ async function page() {
       responses: JSON.parse(JSON.stringify(st.responses)), flags: [...st.flags],
       schemaVersion: CFG.STORAGE_SCHEMA, dbVersion: T.dbVersion,
     };
-    const saved = canStore ? PS.addAttempt(learner, attempt) : { ok: false, reason: 'denied' };
+    // Chỉ lưu lượt đã chấm (scored). needs_review: không ghi điểm, không vào lịch sử, giữ bản nháp.
+    const pending = attempt.status !== 'scored';
+    const saved = pending ? { ok: false, reason: 'needs_review' } : canStore ? PS.addAttempt(learner, attempt) : { ok: false, reason: 'denied' };
     if (saved.ok) PS.clearDraft(learner, meta.id);
     // Gửi Google Sheets: chuẩn bị sẵn, mặc định TẮT (không tạo request).
     if (attempt.status === 'scored') submitIeltsListeningResult(buildPayload(attempt, learner)).catch(() => {});
@@ -271,7 +284,9 @@ async function page() {
     document.body.classList.remove('il-body-app');
     root.replaceChildren(el('div', { class: 'ie-page il-result-page' }, renderResult({
       sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history: [attempt],
-      notice: el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, 'Trình duyệt không cho lưu dữ liệu nên kết quả này chỉ xem được bây giờ (không có trong lịch sử).'),
+      notice: el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, pending
+        ? 'Bài này chưa đủ dữ liệu đáp án để chấm nên không có điểm và lượt này không được lưu vào lịch sử. Bài làm của em vẫn được giữ trên máy để làm tiếp.'
+        : 'Trình duyệt không cho lưu dữ liệu nên kết quả này chỉ xem được bây giờ (không có trong lịch sử).'),
     })));
     window.scrollTo(0, 0);
   }

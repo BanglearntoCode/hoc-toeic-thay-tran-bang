@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T02-S02",
+  "fullTestId": "CAM20-T02",
+  "book": 20,
+  "test": 2,
+  "section": 2,
+  "title": "Cambridge 20 - Test 2 - Section 2",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T02-S02-G01",
+      "type": "matching",
+      "instruction": "What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A–I, next to Questions 11–16.",
+      "questionNumbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "providing entertainment"
+        },
+        {
+          "id": "B",
+          "text": "providing publicity about a council service"
+        },
+        {
+          "id": "C",
+          "text": "contacting local businesses"
+        },
+        {
+          "id": "D",
+          "text": "giving advice to visitors"
+        },
+        {
+          "id": "E",
+          "text": "collecting feedback on events"
+        },
+        {
+          "id": "F",
+          "text": "selling tickets"
+        },
+        {
+          "id": "G",
+          "text": "introducing guest speakers at an event"
+        },
+        {
+          "id": "H",
+          "text": "encouraging cooperation between local organisations"
+        },
+        {
+          "id": "I",
+          "text": "helping people find their seats"
+        }
+      ],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM20-T02-S02-Q11",
+          "number": 11,
+          "text": "walking around the town centre",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S02-Q12",
+          "number": 12,
+          "text": "helping at concerts",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S02-Q13",
+          "number": 13,
+          "text": "getting involved with community groups",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S02-Q14",
+          "number": 14,
+          "text": "helping with a magazine",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S02-Q15",
+          "number": 15,
+          "text": "participating at lunches for retired people",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM20-T02-S02-Q16",
+          "number": 16,
+          "text": "helping with the website",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T02-S02-G02",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM20-T02-S02-Q17",
+          "number": 17,
+          "text": "Which event requires the largest number of volunteers?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "the music festival"
+            },
+            {
+              "id": "B",
+              "text": "the science festival"
+            },
+            {
+              "id": "C",
+              "text": "the book festival"
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T02-S02-Q18",
+          "number": 18,
+          "text": "What is the most important requirement for volunteers at the festivals?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "interpersonal skills"
+            },
+            {
+              "id": "B",
+              "text": "personal interest in the event"
+            },
+            {
+              "id": "C",
+              "text": "flexibility"
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T02-S02-Q19",
+          "number": 19,
+          "text": "New volunteers will start working in the week beginning",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "2 September."
+            },
+            {
+              "id": "B",
+              "text": "9 September."
+            },
+            {
+              "id": "C",
+              "text": "23 September."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T02-S02-Q20",
+          "number": 20,
+          "text": "What is the next annual event for volunteers?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "a boat trip"
+            },
+            {
+              "id": "B",
+              "text": "a barbecue"
+            },
+            {
+              "id": "C",
+              "text": "a party"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

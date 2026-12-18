@@ -1,0 +1,609 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "test": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "fullTestId": {
+          "type": "string"
+        },
+        "book": {
+          "type": "integer"
+        },
+        "test": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "section": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "title": {
+          "type": "string"
+        },
+        "questionRange": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "questionCount": {
+          "const": 10
+        },
+        "questionsPath": {
+          "type": "string"
+        },
+        "answersPath": {
+          "type": "string"
+        },
+        "audioPath": {
+          "type": "string"
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "transcriptPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "needs_review"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "fullTestId",
+        "book",
+        "test",
+        "section",
+        "title",
+        "questionRange",
+        "questionCount",
+        "questionsPath",
+        "answersPath",
+        "audioPath",
+        "durationSeconds",
+        "transcriptPath",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "index": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "course": {
+          "const": "ielts-listening"
+        },
+        "section": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/test"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "course",
+        "section",
+        "tests"
+      ],
+      "additionalProperties": false
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "rowSpan": {
+          "type": "integer"
+        },
+        "colSpan": {
+          "type": "integer"
+        },
+        "header": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "rowSpan",
+        "colSpan",
+        "header"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "heading",
+                "paragraph"
+              ]
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "bullet"
+              ]
+            },
+            "level": {
+              "type": "integer"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "level",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "table"
+              ]
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/cell"
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "image"
+              ]
+            },
+            "src": {
+              "type": "string"
+            },
+            "alt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "src",
+            "alt"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "maxWords": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "maxNumbers": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "selectCount": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "allowReuse": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "maxWords",
+        "maxNumbers",
+        "selectCount",
+        "allowReuse"
+      ],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "inputType": {
+          "enum": [
+            "text",
+            "radio",
+            "checkbox_group",
+            "select"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "text",
+        "inputType",
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "form_completion",
+            "note_completion",
+            "table_completion",
+            "sentence_completion",
+            "summary_completion",
+            "flowchart_completion",
+            "single_choice",
+            "multiple_choice",
+            "matching",
+            "map_labelling",
+            "plan_labelling",
+            "diagram_labelling",
+            "short_answer"
+          ]
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "questionNumbers": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "constraints": {
+          "$ref": "#/$defs/constraints"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "instruction",
+        "questionNumbers",
+        "constraints",
+        "options",
+        "blocks",
+        "questions"
+      ],
+      "additionalProperties": false
+    },
+    "questions": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "type": "string"
+        },
+        "fullTestId": {
+          "type": "string"
+        },
+        "book": {
+          "type": "integer"
+        },
+        "test": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "section": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "title": {
+          "type": "string"
+        },
+        "questionRange": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "questionCount": {
+          "const": 10
+        },
+        "audio": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "fullTestId",
+        "book",
+        "test",
+        "section",
+        "title",
+        "questionRange",
+        "questionCount",
+        "audio",
+        "groups"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "questionNumbers": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "mode": {
+          "enum": [
+            "text",
+            "choice",
+            "unordered_set"
+          ]
+        },
+        "acceptedAnswers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verificationStatus": {
+          "enum": [
+            "official",
+            "cross_checked",
+            "unresolved"
+          ]
+        }
+      },
+      "required": [
+        "questionNumbers",
+        "mode",
+        "acceptedAnswers",
+        "sourceIds",
+        "verificationStatus"
+      ],
+      "additionalProperties": false
+    },
+    "answers": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "testId": {
+          "type": "string"
+        },
+        "maxScore": {
+          "const": 10
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "testId",
+        "maxScore",
+        "sources",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "transcript": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "testId": {
+          "type": "string"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "speaker": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "startSeconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "endSeconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "speaker",
+              "text",
+              "startSeconds",
+              "endSeconds"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "testId",
+        "segments"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/index"
+    },
+    {
+      "$ref": "#/$defs/questions"
+    },
+    {
+      "$ref": "#/$defs/answers"
+    },
+    {
+      "$ref": "#/$defs/transcript"
+    }
+  ]
+}
