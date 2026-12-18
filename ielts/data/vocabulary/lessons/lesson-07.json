@@ -1,0 +1,864 @@
+{
+  "lessonId": "ielts-r-p1-07",
+  "items": [
+    {
+      "wordId": "recent-a",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 5,
+      "surfaceForm": "recent",
+      "sourceSentence": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q01"
+      ],
+      "exampleEn": "A recent survey examined food prices.",
+      "exampleVi": "Một khảo sát gần đây xem xét giá thực phẩm.",
+      "review": {
+        "prompt": "In a ____ survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+        "answer": "recent"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "survey-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 12,
+      "surfaceForm": "survey",
+      "sourceSentence": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q01"
+      ],
+      "exampleEn": "A recent survey examined food prices.",
+      "exampleVi": "Một khảo sát gần đây xem xét giá thực phẩm.",
+      "review": {
+        "prompt": "In a recent ____, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+        "answer": "survey"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "environment-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 54,
+      "surfaceForm": "environment",
+      "sourceSentence": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The department monitors the local environment.",
+      "exampleVi": "Phòng này giám sát môi trường địa phương.",
+      "review": {
+        "prompt": "In a recent survey, officers from the New South Wales ____ department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+        "answer": "environment"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "department-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 66,
+      "surfaceForm": "department",
+      "sourceSentence": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The department monitors the local environment.",
+      "exampleVi": "Phòng này giám sát môi trường địa phương.",
+      "review": {
+        "prompt": "In a recent survey, officers from the New South Wales environment ____ reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+        "answer": "department"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "existence-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 90,
+      "surfaceForm": "existence",
+      "sourceSentence": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Researchers confirmed the existence of a colony.",
+      "exampleVi": "Các nhà nghiên cứu xác nhận có một quần thể.",
+      "review": {
+        "prompt": "In a recent survey, officers from the New South Wales environment department reported the ____ of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+        "answer": "existence"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "colony-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 115,
+      "surfaceForm": "colonies",
+      "sourceSentence": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q11"
+      ],
+      "exampleEn": "Researchers confirmed the existence of a colony.",
+      "exampleVi": "Các nhà nghiên cứu xác nhận có một quần thể.",
+      "review": {
+        "prompt": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy ____ of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+        "answer": "colonies"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "location-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 168,
+      "surfaceForm": "locations",
+      "sourceSentence": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new locations on Ball's Pyramid.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A secure location is essential for captive birds.",
+      "exampleVi": "Địa điểm an toàn rất cần cho chim nuôi nhốt.",
+      "review": {
+        "prompt": "In a recent survey, officers from the New South Wales environment department reported the existence of two healthy colonies of the Lord Howe Island stick insect at new ____ on Ball's Pyramid.",
+        "answer": "locations"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "captive-a",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 265,
+      "surfaceForm": "captive",
+      "sourceSentence": "The survey team found nine adult insects and took seven to join the captive breeding programme.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q01"
+      ],
+      "exampleEn": "A secure location is essential for captive birds.",
+      "exampleVi": "Địa điểm an toàn rất cần cho chim nuôi nhốt.",
+      "review": {
+        "prompt": "The survey team found nine adult insects and took seven to join the ____ breeding programme.",
+        "answer": "captive"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "breeding-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 273,
+      "surfaceForm": "breeding",
+      "sourceSentence": "The survey team found nine adult insects and took seven to join the captive breeding programme.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q01"
+      ],
+      "exampleEn": "A breeding programme restored the population.",
+      "exampleVi": "Chương trình nhân giống giúp phục hồi quần thể.",
+      "review": {
+        "prompt": "The survey team found nine adult insects and took seven to join the captive ____ programme.",
+        "answer": "breeding"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "population-n-bio",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 311,
+      "surfaceForm": "population",
+      "sourceSentence": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A breeding programme restored the population.",
+      "exampleVi": "Chương trình nhân giống giúp phục hồi quần thể.",
+      "review": {
+        "prompt": "Even so, the wild ____ is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+        "answer": "population"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "mature-a",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 360,
+      "surfaceForm": "mature",
+      "sourceSentence": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Each mature individual weighs ten grams.",
+      "exampleVi": "Mỗi cá thể trưởng thành nặng mười gam.",
+      "review": {
+        "prompt": "Even so, the wild population is officially listed as fewer than 50 ____ individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+        "answer": "mature"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "individual-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 367,
+      "surfaceForm": "individuals",
+      "sourceSentence": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Each mature individual weighs ten grams.",
+      "exampleVi": "Mỗi cá thể trưởng thành nặng mười gam.",
+      "review": {
+        "prompt": "Even so, the wild population is officially listed as fewer than 50 mature ____, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+        "answer": "individuals"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "remote-a",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 426,
+      "surfaceForm": "remote",
+      "sourceSentence": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The birds live in a remote habitat.",
+      "exampleVi": "Những con chim sống ở một sinh cảnh xa xôi.",
+      "review": {
+        "prompt": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their ____ habitat makes their numbers difficult to estimate.",
+        "answer": "remote"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "habitat-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 433,
+      "surfaceForm": "habitat",
+      "sourceSentence": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The birds live in a remote habitat.",
+      "exampleVi": "Những con chim sống ở một sinh cảnh xa xôi.",
+      "review": {
+        "prompt": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote ____ makes their numbers difficult to estimate.",
+        "answer": "habitat"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "estimate-v",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 474,
+      "surfaceForm": "estimate",
+      "sourceSentence": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to estimate.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We estimate the number of species.",
+      "exampleVi": "Chúng tôi ước tính số lượng loài.",
+      "review": {
+        "prompt": "Even so, the wild population is officially listed as fewer than 50 mature individuals, though the insects are hard to find and their remote habitat makes their numbers difficult to ____.",
+        "answer": "estimate"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "species-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 490,
+      "surfaceForm": "species",
+      "sourceSentence": "'This species is very cryptic and hard to detect as they have an incredible ability to hide and camouflage themselves,' says a threatened species officer with the department.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q13"
+      ],
+      "exampleEn": "We estimate the number of species.",
+      "exampleVi": "Chúng tôi ước tính số lượng loài.",
+      "review": {
+        "prompt": "'This ____ is very cryptic and hard to detect as they have an incredible ability to hide and camouflage themselves,' says a threatened ____ officer with the department.",
+        "answer": "species"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "detect-v",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 526,
+      "surfaceForm": "detect",
+      "sourceSentence": "'This species is very cryptic and hard to detect as they have an incredible ability to hide and camouflage themselves,' says a threatened species officer with the department.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "review": {
+        "prompt": "'This species is very cryptic and hard to ____ as they have an incredible ability to hide and camouflage themselves,' says a threatened species officer with the department.",
+        "answer": "detect"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "ability-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 560,
+      "surfaceForm": "ability",
+      "sourceSentence": "'This species is very cryptic and hard to detect as they have an incredible ability to hide and camouflage themselves,' says a threatened species officer with the department.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "review": {
+        "prompt": "'This species is very cryptic and hard to detect as they have an incredible ____ to hide and camouflage themselves,' says a threatened species officer with the department.",
+        "answer": "ability"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "threatened-a",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 611,
+      "surfaceForm": "threatened",
+      "sourceSentence": "'This species is very cryptic and hard to detect as they have an incredible ability to hide and camouflage themselves,' says a threatened species officer with the department.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Few threatened animals survive without protection.",
+      "exampleVi": "Ít động vật bị đe dọa sống sót nếu thiếu sự bảo vệ.",
+      "review": {
+        "prompt": "'This species is very cryptic and hard to detect as they have an incredible ability to hide and camouflage themselves,' says a ____ species officer with the department.",
+        "answer": "threatened"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "survive-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 175,
+      "surfaceForm": "survives",
+      "sourceSentence": "Ball's Pyramid, a steep volcanic sea stack rising 572 metres out of the ocean about 23 kilometres from Lord Howe Island, is the only place in the world where the insect still survives in the wild.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Few threatened animals survive without protection.",
+      "exampleVi": "Ít động vật bị đe dọa sống sót nếu thiếu sự bảo vệ.",
+      "review": {
+        "prompt": "Ball's Pyramid, a steep volcanic sea stack rising 572 metres out of the ocean about 23 kilometres from Lord Howe Island, is the only place in the world where the insect still ____ in the wild.",
+        "answer": "survives"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "adult-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 328,
+      "surfaceForm": "adults",
+      "sourceSentence": "On Ball's Pyramid, adults are nocturnal and spend the night eating the leaf tips of a single shrub species (Melaleuca howeana).",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q01",
+        "ielts-r-p1-07-q02",
+        "ielts-r-p1-07-q03"
+      ],
+      "exampleEn": "The adult is nocturnal.",
+      "exampleVi": "Cá thể trưởng thành hoạt động về đêm.",
+      "review": {
+        "prompt": "On Ball's Pyramid, ____ are nocturnal and spend the night eating the leaf tips of a single shrub species (Melaleuca howeana).",
+        "answer": "adults"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "nocturnal-a",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 339,
+      "surfaceForm": "nocturnal",
+      "sourceSentence": "On Ball's Pyramid, adults are nocturnal and spend the night eating the leaf tips of a single shrub species (Melaleuca howeana).",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q02",
+        "ielts-r-p1-07-q03"
+      ],
+      "exampleEn": "The adult is nocturnal.",
+      "exampleVi": "Cá thể trưởng thành hoạt động về đêm.",
+      "review": {
+        "prompt": "On Ball's Pyramid, adults are ____ and spend the night eating the leaf tips of a single shrub species (Melaleuca howeana).",
+        "answer": "nocturnal"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "active-a",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 516,
+      "surfaceForm": "active",
+      "sourceSentence": "Newly hatched young, known as nymphs, are bright green and, unlike the adults, active by day.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q03"
+      ],
+      "exampleEn": "Otters are active where fish are abundant.",
+      "exampleVi": "Rái cá hoạt động ở nơi nguồn cá dồi dào.",
+      "review": {
+        "prompt": "Newly hatched young, known as nymphs, are bright green and, unlike the adults, ____ by day.",
+        "answer": "active"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "abundant-a",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 96,
+      "surfaceForm": "abundant",
+      "sourceSentence": "The insect is named after Lord Howe Island, off the coast of New South Wales, where it was once abundant and survived until the early twentieth century.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Otters are active where fish are abundant.",
+      "exampleVi": "Rái cá hoạt động ở nơi nguồn cá dồi dào.",
+      "review": {
+        "prompt": "The insect is named after Lord Howe Island, off the coast of New South Wales, where it was once ____ and survived until the early twentieth century.",
+        "answer": "abundant"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "supply-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 165,
+      "surfaceForm": "supply",
+      "sourceSentence": "In 1918 the supply ship Makambo ran aground there, and black rats became established on the island.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q04"
+      ],
+      "exampleEn": "Residents blame leaks for the poor water supply.",
+      "exampleVi": "Cư dân cho rằng rò rỉ khiến nguồn nước kém.",
+      "review": {
+        "prompt": "In 1918 the ____ ship Makambo ran aground there, and black rats became established on the island.",
+        "answer": "supply"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "establish-v",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 226,
+      "surfaceForm": "established",
+      "sourceSentence": "In 1918 the supply ship Makambo ran aground there, and black rats became established on the island.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q04"
+      ],
+      "exampleEn": "Costs vary when firms establish new offices.",
+      "exampleVi": "Chi phí thay đổi khi doanh nghiệp lập văn phòng mới.",
+      "review": {
+        "prompt": "In 1918 the supply ship Makambo ran aground there, and black rats became ____ on the island.",
+        "answer": "established"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "blame-v",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 268,
+      "surfaceForm": "blamed",
+      "sourceSentence": "These rats are blamed for the loss of the stick insect.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q04"
+      ],
+      "exampleEn": "Residents blame leaks for the poor water supply.",
+      "exampleVi": "Cư dân cho rằng rò rỉ khiến nguồn nước kém.",
+      "review": {
+        "prompt": "These rats are ____ for the loss of the stick insect.",
+        "answer": "blamed"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "extinct-a",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 407,
+      "surfaceForm": "extinct",
+      "sourceSentence": "Within two years none could be found, and for many years the species was generally believed to be extinct.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q04"
+      ],
+      "exampleEn": "There is no indication that the species is extinct.",
+      "exampleVi": "Không có dấu hiệu cho thấy loài này đã tuyệt chủng.",
+      "review": {
+        "prompt": "Within two years none could be found, and for many years the species was generally believed to be ____.",
+        "answer": "extinct"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "indication-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 10,
+      "surfaceForm": "indication",
+      "sourceSentence": "The first indication of survival came in 1964, when a dead insect was found on Ball's Pyramid.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q05"
+      ],
+      "exampleEn": "There is no indication that the species is extinct.",
+      "exampleVi": "Không có dấu hiệu cho thấy loài này đã tuyệt chủng.",
+      "review": {
+        "prompt": "The first ____ of survival came in 1964, when a dead insect was found on Ball's Pyramid.",
+        "answer": "indication"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "survival-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 24,
+      "surfaceForm": "survival",
+      "sourceSentence": "The first indication of survival came in 1964, when a dead insect was found on Ball's Pyramid.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q05"
+      ],
+      "exampleEn": "Survival rates rose over the past decade.",
+      "exampleVi": "Tỷ lệ sống tăng trong thập kỷ qua.",
+      "review": {
+        "prompt": "The first indication of ____ came in 1964, when a dead insect was found on Ball's Pyramid.",
+        "answer": "survival"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "decade-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 107,
+      "surfaceForm": "decades",
+      "sourceSentence": "Nearly four decades later, a small team that included two government scientists landed on the Pyramid.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Survival rates rose over the past decade.",
+      "exampleVi": "Tỷ lệ sống tăng trong thập kỷ qua.",
+      "review": {
+        "prompt": "Nearly four ____ later, a small team that included two government scientists landed on the Pyramid.",
+        "answer": "decades"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "collect-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 54,
+      "surfaceForm": "collected",
+      "sourceSentence": "One night in February 2003, two pairs of insects were collected from Ball's Pyramid and carried in specially designed tubes to two breeding facilities in mainland Australia.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q06"
+      ],
+      "exampleEn": "We collect samples at a research facility.",
+      "exampleVi": "Chúng tôi thu thập mẫu tại cơ sở nghiên cứu.",
+      "review": {
+        "prompt": "One night in February 2003, two pairs of insects were ____ from Ball's Pyramid and carried in specially designed tubes to two breeding facilities in mainland Australia.",
+        "answer": "collected"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "facility-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 140,
+      "surfaceForm": "facilities",
+      "sourceSentence": "One night in February 2003, two pairs of insects were collected from Ball's Pyramid and carried in specially designed tubes to two breeding facilities in mainland Australia.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q06"
+      ],
+      "exampleEn": "We collect samples at a research facility.",
+      "exampleVi": "Chúng tôi thu thập mẫu tại cơ sở nghiên cứu.",
+      "review": {
+        "prompt": "One night in February 2003, two pairs of insects were collected from Ball's Pyramid and carried in specially designed tubes to two breeding ____ in mainland Australia.",
+        "answer": "facilities"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "mixture-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 633,
+      "surfaceForm": "mixture",
+      "sourceSentence": "Eve nearly died, but Honan revived her by dripping into her mouth a mixture of ground melaleuca leaves, sugar and calcium.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q07"
+      ],
+      "exampleEn": "Bubbles emerge from the mixture.",
+      "exampleVi": "Bọt khí xuất hiện từ hỗn hợp.",
+      "review": {
+        "prompt": "Eve nearly died, but Honan revived her by dripping into her mouth a ____ of ground melaleuca leaves, sugar and calcium.",
+        "answer": "mixture"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "emerge-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 792,
+      "surfaceForm": "emerged",
+      "sourceSentence": "The first of these nymphs emerged that September, on the day Australia dedicates each year to its threatened species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Bubbles emerge from the mixture.",
+      "exampleVi": "Bọt khí xuất hiện từ hỗn hợp.",
+      "review": {
+        "prompt": "The first of these nymphs ____ that September, on the day Australia dedicates each year to its threatened species.",
+        "answer": "emerged"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "exchange-v",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 44,
+      "surfaceForm": "exchanged",
+      "sourceSentence": "Four males from Melbourne were subsequently exchanged for four males from Sydney, and more than a decade later a further female was collected from Ball's Pyramid in order to widen the gene pool of a captive population that had by then produced more than 14,000 nymphs at Melbourne Zoo.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Researchers exchange ideas even when their views differ.",
+      "exampleVi": "Các nhà nghiên cứu trao đổi ý tưởng ngay cả khi quan điểm khác nhau.",
+      "review": {
+        "prompt": "Four males from Melbourne were subsequently ____ for four males from Sydney, and more than a decade later a further female was collected from Ball's Pyramid in order to widen the gene pool of a captive population that had by then produced more than 14,000 nymphs at Melbourne Zoo.",
+        "answer": "exchanged"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "differ-v",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 19,
+      "surfaceForm": "differ",
+      "sourceSentence": "The living insects differ noticeably in form from museum specimens collected on Lord Howe Island, raising the question of whether they are the same species.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q08"
+      ],
+      "exampleEn": "Researchers exchange ideas even when their views differ.",
+      "exampleVi": "Các nhà nghiên cứu trao đổi ý tưởng ngay cả khi quan điểm khác nhau.",
+      "review": {
+        "prompt": "The living insects ____ noticeably in form from museum specimens collected on Lord Howe Island, raising the question of whether they are the same species.",
+        "answer": "differ"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "specimen-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 57,
+      "surfaceForm": "specimens",
+      "sourceSentence": "The living insects differ noticeably in form from museum specimens collected on Lord Howe Island, raising the question of whether they are the same species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We compare each specimen with a photograph.",
+      "exampleVi": "Chúng tôi so sánh từng mẫu vật với một bức ảnh.",
+      "review": {
+        "prompt": "The living insects differ noticeably in form from museum ____ collected on Lord Howe Island, raising the question of whether they are the same species.",
+        "answer": "specimens"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "compare-v",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 228,
+      "surfaceForm": "compared",
+      "sourceSentence": "In 2017 the biologist Mikheyev, then working in Japan, led a team that compared the DNA of the two groups for a study in the journal Current Biology.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q08"
+      ],
+      "exampleEn": "We compare each specimen with a photograph.",
+      "exampleVi": "Chúng tôi so sánh từng mẫu vật với một bức ảnh.",
+      "review": {
+        "prompt": "In 2017 the biologist Mikheyev, then working in Japan, led a team that ____ the DNA of the two groups for a study in the journal Current Biology.",
+        "answer": "compared"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "significant-a",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 444,
+      "surfaceForm": "significant",
+      "sourceSentence": "'We found what everyone hoped to find – that despite some significant morphological differences, these are indeed the same species,' says Mikheyev.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The species faces a significant risk of extinction.",
+      "exampleVi": "Loài này đối mặt với nguy cơ tuyệt chủng đáng kể.",
+      "review": {
+        "prompt": "'We found what everyone hoped to find – that despite some ____ morphological differences, these are indeed the same species,' says Mikheyev.",
+        "answer": "significant"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "extinction-n",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 565,
+      "surfaceForm": "extinction",
+      "sourceSentence": "'Unlike most stories involving extinction, this one gives us a unique second chance.'",
+      "linkedQuestionIds": [],
+      "exampleEn": "The species faces a significant risk of extinction.",
+      "exampleVi": "Loài này đối mặt với nguy cơ tuyệt chủng đáng kể.",
+      "review": {
+        "prompt": "'Unlike most stories involving ____, this one gives us a unique second chance.'",
+        "answer": "extinction"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "unique-a",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 597,
+      "surfaceForm": "unique",
+      "sourceSentence": "'Unlike most stories involving extinction, this one gives us a unique second chance.'",
+      "linkedQuestionIds": [],
+      "exampleEn": "The unique design helps eliminate noise.",
+      "exampleVi": "Thiết kế độc đáo giúp loại bỏ tiếng ồn.",
+      "review": {
+        "prompt": "'Unlike most stories involving extinction, this one gives us a ____ second chance.'",
+        "answer": "unique"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "eliminate-v",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 55,
+      "surfaceForm": "eliminating",
+      "sourceSentence": "Any return to Lord Howe Island, of course, depended on eliminating the rats.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q09"
+      ],
+      "exampleEn": "The unique design helps eliminate noise.",
+      "exampleVi": "Thiết kế độc đáo giúp loại bỏ tiếng ồn.",
+      "review": {
+        "prompt": "Any return to Lord Howe Island, of course, depended on ____ the rats.",
+        "answer": "eliminating"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "declare-v",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 188,
+      "surfaceForm": "declared",
+      "sourceSentence": "A baiting operation to exterminate the island's black rats was carried out in 2019, and in 2023 the island was declared free of them.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q09"
+      ],
+      "exampleEn": "Officials must declare any funding for scientific work.",
+      "exampleVi": "Giới chức phải công bố mọi tài trợ cho công trình khoa học.",
+      "review": {
+        "prompt": "A baiting operation to exterminate the island's black rats was carried out in 2019, and in 2023 the island was ____ free of them.",
+        "answer": "declared"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "scientific-a",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 342,
+      "surfaceForm": "scientific",
+      "sourceSentence": "'Based on the scientific advice, the first place they would be brought back to would be in the remote areas of the permanent park preserve,' she says.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q10"
+      ],
+      "exampleEn": "Officials must declare any funding for scientific work.",
+      "exampleVi": "Giới chức phải công bố mọi tài trợ cho công trình khoa học.",
+      "review": {
+        "prompt": "'Based on the ____ advice, the first place they would be brought back to would be in the remote areas of the permanent park preserve,' she says.",
+        "answer": "scientific"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "advice-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 353,
+      "surfaceForm": "advice",
+      "sourceSentence": "'Based on the scientific advice, the first place they would be brought back to would be in the remote areas of the permanent park preserve,' she says.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q10"
+      ],
+      "exampleEn": "Seek advice before making a permanent change.",
+      "exampleVi": "Hãy xin tư vấn trước khi thực hiện thay đổi lâu dài.",
+      "review": {
+        "prompt": "'Based on the scientific ____, the first place they would be brought back to would be in the remote areas of the permanent park preserve,' she says.",
+        "answer": "advice"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "permanent-a",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 443,
+      "surfaceForm": "permanent",
+      "sourceSentence": "'Based on the scientific advice, the first place they would be brought back to would be in the remote areas of the permanent park preserve,' she says.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q10"
+      ],
+      "exampleEn": "Seek advice before making a permanent change.",
+      "exampleVi": "Hãy xin tư vấn trước khi thực hiện thay đổi lâu dài.",
+      "review": {
+        "prompt": "'Based on the scientific advice, the first place they would be brought back to would be in the remote areas of the ____ park preserve,' she says.",
+        "answer": "permanent"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "vary-v",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 306,
+      "surfaceForm": "varies",
+      "sourceSentence": "According to Melbourne Zoo, its colony of between 700 and 800 live insects, a total that varies with the season, has produced 19 generations from five wild-caught founders.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q12"
+      ],
+      "exampleEn": "Costs vary when firms establish new offices.",
+      "exampleVi": "Chi phí thay đổi khi doanh nghiệp lập văn phòng mới.",
+      "review": {
+        "prompt": "According to Melbourne Zoo, its colony of between 700 and 800 live insects, a total that ____ with the season, has produced 19 generations from five wild-caught founders.",
+        "answer": "varies"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "generation-n",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 346,
+      "surfaceForm": "generations",
+      "sourceSentence": "According to Melbourne Zoo, its colony of between 700 and 800 live insects, a total that varies with the season, has produced 19 generations from five wild-caught founders.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q12"
+      ],
+      "exampleEn": "The next generation will manage these resources.",
+      "exampleVi": "Thế hệ sau sẽ quản lý những tài nguyên này.",
+      "review": {
+        "prompt": "According to Melbourne Zoo, its colony of between 700 and 800 live insects, a total that varies with the season, has produced 19 ____ from five wild-caught founders.",
+        "answer": "generations"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "manage-v",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 408,
+      "surfaceForm": "manages",
+      "sourceSentence": "Rohan Cleave, who manages the zoo's breeding programme, says the genes of the seven wild insects taken from Ball's Pyramid this year mean a stronger species that could eventually be returned to the wild.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-07-q13"
+      ],
+      "exampleEn": "The next generation will manage these resources.",
+      "exampleVi": "Thế hệ sau sẽ quản lý những tài nguyên này.",
+      "review": {
+        "prompt": "Rohan Cleave, who ____ the zoo's breeding programme, says the genes of the seven wild insects taken from Ball's Pyramid this year mean a stronger species that could eventually be returned to the wild.",
+        "answer": "manages"
+      },
+      "set": 5
+    }
+  ]
+}

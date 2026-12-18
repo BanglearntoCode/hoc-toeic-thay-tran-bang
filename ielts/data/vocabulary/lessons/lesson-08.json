@@ -1,0 +1,843 @@
+{
+  "lessonId": "ielts-r-p1-08",
+  "items": [
+    {
+      "wordId": "origin-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 29,
+      "surfaceForm": "Origin",
+      "sourceSentence": "The naturalist and author of Origin of Species, Charles Darwin, was fascinated by carnivorous plants.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The origin of this species remains unknown.",
+      "exampleVi": "Nguồn gốc loài này vẫn chưa được biết.",
+      "review": {
+        "prompt": "The naturalist and author of ____ of Species, Charles Darwin, was fascinated by carnivorous plants.",
+        "answer": "Origin"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "experiment-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 300,
+      "surfaceForm": "experiments",
+      "sourceSentence": "In 1860, soon after he came across his first carnivorous plant — the sundew, Drosera — he wrote, 'I care more about Drosera than the origin of all the species in the world.' He spent months running experiments on the plants.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The experiment produced incredible results.",
+      "exampleVi": "Thí nghiệm mang lại kết quả khó tin.",
+      "review": {
+        "prompt": "In 1860, soon after he came across his first carnivorous plant — the sundew, Drosera — he wrote, 'I care more about Drosera than the origin of all the species in the world.' He spent months running ____ on the plants.",
+        "answer": "experiments"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "incredible-a",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 460,
+      "surfaceForm": "incredible",
+      "sourceSentence": "He thought it incredible that brushing a leaf with a single strand of human hair was enough to bring about a response.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The experiment produced incredible results.",
+      "exampleVi": "Thí nghiệm mang lại kết quả khó tin.",
+      "review": {
+        "prompt": "He thought it ____ that brushing a leaf with a single strand of human hair was enough to bring about a response.",
+        "answer": "incredible"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "response-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 555,
+      "surfaceForm": "response",
+      "sourceSentence": "He thought it incredible that brushing a leaf with a single strand of human hair was enough to bring about a response.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We observe the response to light.",
+      "exampleVi": "Chúng tôi quan sát phản ứng với ánh sáng.",
+      "review": {
+        "prompt": "He thought it incredible that brushing a leaf with a single strand of human hair was enough to bring about a ____.",
+        "answer": "response"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "observe-v",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 581,
+      "surfaceForm": "observed",
+      "sourceSentence": "Yet sundews, he observed, ignored raindrops.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q01"
+      ],
+      "exampleEn": "We observe the response to light.",
+      "exampleVi": "Chúng tôi quan sát phản ứng với ánh sáng.",
+      "review": {
+        "prompt": "Yet sundews, he ____, ignored raindrops.",
+        "answer": "observed"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "ignore-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 591,
+      "surfaceForm": "ignored",
+      "sourceSentence": "Yet sundews, he observed, ignored raindrops.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q01"
+      ],
+      "exampleEn": "Researchers cannot ignore this adaptation.",
+      "exampleVi": "Các nhà nghiên cứu không thể bỏ qua sự thích nghi này.",
+      "review": {
+        "prompt": "Yet sundews, he observed, ____ raindrops.",
+        "answer": "ignored"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "adaptation-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 732,
+      "surfaceForm": "adaptation",
+      "sourceSentence": "This was adaptation.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Researchers cannot ignore this adaptation.",
+      "exampleVi": "Các nhà nghiên cứu không thể bỏ qua sự thích nghi này.",
+      "review": {
+        "prompt": "This was ____.",
+        "answer": "adaptation"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "expand-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 7,
+      "surfaceForm": "expanded",
+      "sourceSentence": "Darwin expanded his studies from sundews to other species in his book Insectivorous Plants.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Schools expand capacity with temporary classrooms.",
+      "exampleVi": "Trường tăng sức chứa bằng phòng học tạm.",
+      "review": {
+        "prompt": "Darwin ____ his studies from sundews to other species in his book Insectivorous Plants.",
+        "answer": "expanded"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "species-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 50,
+      "surfaceForm": "species",
+      "sourceSentence": "Darwin expanded his studies from sundews to other species in his book Insectivorous Plants.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The origin of this species remains unknown.",
+      "exampleVi": "Nguồn gốc loài này vẫn chưa được biết.",
+      "review": {
+        "prompt": "Darwin expanded his studies from sundews to other ____ in his book Insectivorous Plants.",
+        "answer": "species"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "temporary-a",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 231,
+      "surfaceForm": "temporary",
+      "sourceSentence": "He showed that when one of its leaves snapped shut, it formed itself into a temporary 'stomach', secreting enzymes that could dissolve the prey.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q02"
+      ],
+      "exampleEn": "Schools expand capacity with temporary classrooms.",
+      "exampleVi": "Trường tăng sức chứa bằng phòng học tạm.",
+      "review": {
+        "prompt": "He showed that when one of its leaves snapped shut, it formed itself into a ____ 'stomach', secreting enzymes that could dissolve the prey.",
+        "answer": "temporary"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "dissolve-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 281,
+      "surfaceForm": "dissolve",
+      "sourceSentence": "He showed that when one of its leaves snapped shut, it formed itself into a temporary 'stomach', secreting enzymes that could dissolve the prey.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q02"
+      ],
+      "exampleEn": "Allow the sugar to dissolve.",
+      "exampleVi": "Hãy để đường tan.",
+      "review": {
+        "prompt": "He showed that when one of its leaves snapped shut, it formed itself into a temporary 'stomach', secreting enzymes that could ____ the prey.",
+        "answer": "dissolve"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "allow-v",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 439,
+      "surfaceForm": "allowed",
+      "sourceSentence": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to escape, saving the plant the expense of digesting an insufficient meal.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Allow the sugar to dissolve.",
+      "exampleVi": "Hãy để đường tan.",
+      "review": {
+        "prompt": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf ____ tiny insects to escape, saving the plant the expense of digesting an insufficient meal.",
+        "answer": "allowed"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "escape-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 463,
+      "surfaceForm": "escape",
+      "sourceSentence": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to escape, saving the plant the expense of digesting an insufficient meal.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Animals escape danger at the expense of feeding time.",
+      "exampleVi": "Động vật thoát hiểm nhưng phải đánh đổi thời gian kiếm ăn.",
+      "review": {
+        "prompt": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to ____, saving the plant the expense of digesting an insufficient meal.",
+        "answer": "escape"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "expense-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 492,
+      "surfaceForm": "expense",
+      "sourceSentence": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to escape, saving the plant the expense of digesting an insufficient meal.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Animals escape danger at the expense of feeding time.",
+      "exampleVi": "Động vật thoát hiểm nhưng phải đánh đổi thời gian kiếm ăn.",
+      "review": {
+        "prompt": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to escape, saving the plant the ____ of digesting an insufficient meal.",
+        "answer": "expense"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "digest-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 503,
+      "surfaceForm": "digesting",
+      "sourceSentence": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to escape, saving the plant the expense of digesting an insufficient meal.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Insufficient time makes it hard to digest food.",
+      "exampleVi": "Quá ít thời gian khiến việc tiêu hóa thức ăn trở nên khó khăn.",
+      "review": {
+        "prompt": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to escape, saving the plant the expense of ____ an insufficient meal.",
+        "answer": "digesting"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "insufficient-a",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 516,
+      "surfaceForm": "insufficient",
+      "sourceSentence": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to escape, saving the plant the expense of digesting an insufficient meal.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Insufficient time makes it hard to digest food.",
+      "exampleVi": "Quá ít thời gian khiến việc tiêu hóa thức ăn trở nên khó khăn.",
+      "review": {
+        "prompt": "He noted that a leaf took more than a week to reopen after closing, and reasoned that the interlocking spines along the margin of the leaf allowed tiny insects to escape, saving the plant the expense of digesting an ____ meal.",
+        "answer": "insufficient"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "cell-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 52,
+      "surfaceForm": "cells",
+      "sourceSentence": "Today, biologists using 21st-century tools to study cells and DNA are beginning to understand how these plants hunt, eat, and digest — and how these strange adaptations came about in the first place.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q03"
+      ],
+      "exampleEn": "Each cell carries an electric charge.",
+      "exampleVi": "Mỗi tế bào mang một điện tích.",
+      "review": {
+        "prompt": "Today, biologists using 21st-century tools to study ____ and DNA are beginning to understand how these plants hunt, eat, and digest — and how these strange adaptations came about in the first place.",
+        "answer": "cells"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "charge-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 484,
+      "surfaceForm": "charge",
+      "sourceSentence": "'This,' Volkov declares, 'is an electrical plant.' When an insect brushes against a hair on the leaf of a Venus flytrap, the movement sets off an electric charge.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q03"
+      ],
+      "exampleEn": "Each cell carries an electric charge.",
+      "exampleVi": "Mỗi tế bào mang một điện tích.",
+      "review": {
+        "prompt": "'This,' Volkov declares, 'is an electrical plant.' When an insect brushes against a hair on the leaf of a Venus flytrap, the movement sets off an electric ____.",
+        "answer": "charge"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "tissue-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 524,
+      "surfaceForm": "tissue",
+      "sourceSentence": "The charge builds up inside the tissue of the leaf but is not enough to stimulate the snap, which keeps the Venus flytrap from reacting to false alarms, such as raindrops.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Exercise can stimulate muscle tissue.",
+      "exampleVi": "Tập thể dục có thể kích thích mô cơ.",
+      "review": {
+        "prompt": "The charge builds up inside the ____ of the leaf but is not enough to stimulate the snap, which keeps the Venus flytrap from reacting to false alarms, such as raindrops.",
+        "answer": "tissue"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "stimulate-v",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 564,
+      "surfaceForm": "stimulate",
+      "sourceSentence": "The charge builds up inside the tissue of the leaf but is not enough to stimulate the snap, which keeps the Venus flytrap from reacting to false alarms, such as raindrops.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Exercise can stimulate muscle tissue.",
+      "exampleVi": "Tập thể dục có thể kích thích mô cơ.",
+      "review": {
+        "prompt": "The charge builds up inside the tissue of the leaf but is not enough to ____ the snap, which keeps the Venus flytrap from reacting to false alarms, such as raindrops.",
+        "answer": "stimulate"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "reveal-v",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 792,
+      "surfaceForm": "reveal",
+      "sourceSentence": "Volkov's experiments reveal that the electric charge travels down fluid-filled tunnels in a leaf, which opens up pores in cell membranes.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q03"
+      ],
+      "exampleEn": "New equipment can reveal tiny cracks.",
+      "exampleVi": "Thiết bị mới có thể phát hiện vết nứt nhỏ.",
+      "review": {
+        "prompt": "Volkov's experiments ____ that the electric charge travels down fluid-filled tunnels in a leaf, which opens up pores in cell membranes.",
+        "answer": "reveal"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "sophisticated-a",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 37,
+      "surfaceForm": "sophisticated",
+      "sourceSentence": "The bladderwort plant has an equally sophisticated way of setting its underwater trap.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Sophisticated sensors measure air pressure.",
+      "exampleVi": "Cảm biến tinh vi đo áp suất không khí.",
+      "review": {
+        "prompt": "The bladderwort plant has an equally ____ way of setting its underwater trap.",
+        "answer": "sophisticated"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "pressure-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 149,
+      "surfaceForm": "pressure",
+      "sourceSentence": "It pumps water out of tiny air sacs or bladders, lowering the pressure inside.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Sophisticated sensors measure air pressure.",
+      "exampleVi": "Cảm biến tinh vi đo áp suất không khí.",
+      "review": {
+        "prompt": "It pumps water out of tiny air sacs or bladders, lowering the ____ inside.",
+        "answer": "pressure"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "creature-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 204,
+      "surfaceForm": "creature",
+      "sourceSentence": "When a water flea or some other small creature swims past, it bends hairs on the bladder, causing a flap to spring apart.",
+      "linkedQuestionIds": [],
+      "exampleEn": "This creature has a unique hunting strategy.",
+      "exampleVi": "Sinh vật này có chiến lược săn mồi độc đáo.",
+      "review": {
+        "prompt": "When a water flea or some other small ____ swims past, it bends hairs on the bladder, causing a flap to spring apart.",
+        "answer": "creature"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "strategy-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 136,
+      "surfaceForm": "strategy",
+      "sourceSentence": "Pitcher plants use yet another strategy, growing long tube-shaped leaves into which insects fall.",
+      "linkedQuestionIds": [],
+      "exampleEn": "This creature has a unique hunting strategy.",
+      "exampleVi": "Sinh vật này có chiến lược săn mồi độc đáo.",
+      "review": {
+        "prompt": "Pitcher plants use yet another ____, growing long tube-shaped leaves into which insects fall.",
+        "answer": "strategy"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "consume-v",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 261,
+      "surfaceForm": "consume",
+      "sourceSentence": "Some of the largest have pitchers up to 30cm deep and can consume whole frogs unlucky enough to fall into them.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q05"
+      ],
+      "exampleEn": "Evolutionary changes affect what animals consume.",
+      "exampleVi": "Thay đổi tiến hóa ảnh hưởng đến những gì động vật tiêu thụ.",
+      "review": {
+        "prompt": "Some of the largest have pitchers up to 30cm deep and can ____ whole frogs unlucky enough to fall into them.",
+        "answer": "consume"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "evolutionary-a",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 77,
+      "surfaceForm": "evolutionary",
+      "sourceSentence": "Nicholas Gotelli, of the University of Vermont, is trying to figure out what evolutionary forces pushed these plants towards meat.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Evolutionary changes affect what animals consume.",
+      "exampleVi": "Thay đổi tiến hóa ảnh hưởng đến những gì động vật tiêu thụ.",
+      "review": {
+        "prompt": "Nicholas Gotelli, of the University of Vermont, is trying to figure out what ____ forces pushed these plants towards meat.",
+        "answer": "evolutionary"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "benefit-v",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 158,
+      "surfaceForm": "benefit",
+      "sourceSentence": "Carnivorous plants clearly benefit from eating animals; when scientists feed pitcher plants extra bugs, the plants get bigger.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q06"
+      ],
+      "exampleEn": "We expect local communities to benefit.",
+      "exampleVi": "Chúng tôi kỳ vọng cộng đồng địa phương được hưởng lợi.",
+      "review": {
+        "prompt": "Carnivorous plants clearly ____ from eating animals; when scientists feed pitcher plants extra bugs, the plants get bigger.",
+        "answer": "benefit"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "expect-v",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 318,
+      "surfaceForm": "expect",
+      "sourceSentence": "But the benefits of eating flesh are not the ones you might expect.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We expect local communities to benefit.",
+      "exampleVi": "Chúng tôi kỳ vọng cộng đồng địa phương được hưởng lợi.",
+      "review": {
+        "prompt": "But the benefits of eating flesh are not the ones you might ____.",
+        "answer": "expect"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "store-v",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 430,
+      "surfaceForm": "store",
+      "sourceSentence": "Carnivorous animals, like ourselves, use the carbon in protein and the fat in meat to build muscles and store energy.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Batteries store energy.",
+      "exampleVi": "Pin lưu trữ năng lượng.",
+      "review": {
+        "prompt": "Carnivorous animals, like ourselves, use the carbon in protein and the fat in meat to build muscles and ____ energy.",
+        "answer": "store"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "energy-n",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 436,
+      "surfaceForm": "energy",
+      "sourceSentence": "Carnivorous animals, like ourselves, use the carbon in protein and the fat in meat to build muscles and store energy.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Batteries store energy.",
+      "exampleVi": "Pin lưu trữ năng lượng.",
+      "review": {
+        "prompt": "Carnivorous animals, like ourselves, use the carbon in protein and the fat in meat to build muscles and store ____.",
+        "answer": "energy"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "equipment-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 107,
+      "surfaceForm": "equipment",
+      "sourceSentence": "That's because they have to use a lot of energy to make the equipment they need to catch animals — the enzymes, the pumps, the sticky tentacles, and so on.",
+      "linkedQuestionIds": [],
+      "exampleEn": "New equipment can reveal tiny cracks.",
+      "exampleVi": "Thiết bị mới có thể phát hiện vết nứt nhỏ.",
+      "review": {
+        "prompt": "That's because they have to use a lot of energy to make the ____ they need to catch animals — the enzymes, the pumps, the sticky tentacles, and so on.",
+        "answer": "equipment"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "ordinary-a",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 289,
+      "surfaceForm": "ordinary",
+      "sourceSentence": "A pitcher or a flytrap is not very good at photosynthesis because, unlike plants with ordinary leaves, they do not have flat solar panels that can absorb lots of sunlight.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q08"
+      ],
+      "exampleEn": "Ordinary bricks absorb water.",
+      "exampleVi": "Gạch thông thường hút nước.",
+      "review": {
+        "prompt": "A pitcher or a flytrap is not very good at photosynthesis because, unlike plants with ____ leaves, they do not have flat solar panels that can absorb lots of sunlight.",
+        "answer": "ordinary"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "absorb-v",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 350,
+      "surfaceForm": "absorb",
+      "sourceSentence": "A pitcher or a flytrap is not very good at photosynthesis because, unlike plants with ordinary leaves, they do not have flat solar panels that can absorb lots of sunlight.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q08"
+      ],
+      "exampleEn": "Ordinary bricks absorb water.",
+      "exampleVi": "Gạch thông thường hút nước.",
+      "review": {
+        "prompt": "A pitcher or a flytrap is not very good at photosynthesis because, unlike plants with ordinary leaves, they do not have flat solar panels that can ____ lots of sunlight.",
+        "answer": "absorb"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "special-a",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 408,
+      "surfaceForm": "special",
+      "sourceSentence": "Gotelli suspects that only under special conditions are the benefits of being carnivorous greater than the costs.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Local firms have a special advantage.",
+      "exampleVi": "Doanh nghiệp địa phương có lợi thế đặc biệt.",
+      "review": {
+        "prompt": "Gotelli suspects that only under ____ conditions are the benefits of being carnivorous greater than the costs.",
+        "answer": "special"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "advantage-n",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 629,
+      "surfaceForm": "advantage",
+      "sourceSentence": "The poor soil of bogs and swamps, where many carnivorous plants grow, offers little nitrogen and phosphorus, so carnivorous plants enjoy an advantage there over 'conventional' plants.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q09"
+      ],
+      "exampleEn": "Local firms have a special advantage.",
+      "exampleVi": "Doanh nghiệp địa phương có lợi thế đặc biệt.",
+      "review": {
+        "prompt": "The poor soil of bogs and swamps, where many carnivorous plants grow, offers little nitrogen and phosphorus, so carnivorous plants enjoy an ____ there over 'conventional' plants.",
+        "answer": "advantage"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "conventional-a",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 651,
+      "surfaceForm": "conventional",
+      "sourceSentence": "The poor soil of bogs and swamps, where many carnivorous plants grow, offers little nitrogen and phosphorus, so carnivorous plants enjoy an advantage there over 'conventional' plants.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q09"
+      ],
+      "exampleEn": "Conventional methods can be inefficient.",
+      "exampleVi": "Phương pháp thông thường có thể kém hiệu quả.",
+      "review": {
+        "prompt": "The poor soil of bogs and swamps, where many carnivorous plants grow, offers little nitrogen and phosphorus, so carnivorous plants enjoy an advantage there over '____' plants.",
+        "answer": "conventional"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "inefficient-a",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 728,
+      "surfaceForm": "inefficient",
+      "sourceSentence": "Also, bogs are often flooded with sunshine, so even an inefficient carnivorous plant can carry out enough photosynthesis to survive.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q10"
+      ],
+      "exampleEn": "Conventional methods can be inefficient.",
+      "exampleVi": "Phương pháp thông thường có thể kém hiệu quả.",
+      "review": {
+        "prompt": "Also, bogs are often flooded with sunshine, so even an ____ carnivorous plant can carry out enough photosynthesis to survive.",
+        "answer": "inefficient"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "enable-v",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 36,
+      "surfaceForm": "enable",
+      "sourceSentence": "Unfortunately, the adaptations that enable carnivorous plants to survive in harsh habitats also make them extremely sensitive to environmental changes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Thick coats enable animals to survive harsh winters.",
+      "exampleVi": "Bộ lông dày giúp động vật sống qua mùa đông khắc nghiệt.",
+      "review": {
+        "prompt": "Unfortunately, the adaptations that ____ carnivorous plants to survive in harsh habitats also make them extremely sensitive to environmental changes.",
+        "answer": "enable"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "harsh-a",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 76,
+      "surfaceForm": "harsh",
+      "sourceSentence": "Unfortunately, the adaptations that enable carnivorous plants to survive in harsh habitats also make them extremely sensitive to environmental changes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Thick coats enable animals to survive harsh winters.",
+      "exampleVi": "Bộ lông dày giúp động vật sống qua mùa đông khắc nghiệt.",
+      "review": {
+        "prompt": "Unfortunately, the adaptations that enable carnivorous plants to survive in ____ habitats also make them extremely sensitive to environmental changes.",
+        "answer": "harsh"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "habitat-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 82,
+      "surfaceForm": "habitats",
+      "sourceSentence": "Unfortunately, the adaptations that enable carnivorous plants to survive in harsh habitats also make them extremely sensitive to environmental changes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The garden provides a habitat for exotic plants.",
+      "exampleVi": "Khu vườn tạo môi trường sống cho thực vật ngoại lai.",
+      "review": {
+        "prompt": "Unfortunately, the adaptations that enable carnivorous plants to survive in harsh ____ also make them extremely sensitive to environmental changes.",
+        "answer": "habitats"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "sensitive-a",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 116,
+      "surfaceForm": "sensitive",
+      "sourceSentence": "Unfortunately, the adaptations that enable carnivorous plants to survive in harsh habitats also make them extremely sensitive to environmental changes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Corals are sensitive to environmental changes.",
+      "exampleVi": "San hô nhạy cảm với thay đổi môi trường.",
+      "review": {
+        "prompt": "Unfortunately, the adaptations that enable carnivorous plants to survive in harsh habitats also make them extremely ____ to environmental changes.",
+        "answer": "sensitive"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "environmental-a",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 129,
+      "surfaceForm": "environmental",
+      "sourceSentence": "Unfortunately, the adaptations that enable carnivorous plants to survive in harsh habitats also make them extremely sensitive to environmental changes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Corals are sensitive to environmental changes.",
+      "exampleVi": "San hô nhạy cảm với thay đổi môi trường.",
+      "review": {
+        "prompt": "Unfortunately, the adaptations that enable carnivorous plants to survive in harsh habitats also make them extremely sensitive to ____ changes.",
+        "answer": "environmental"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "agriculture-n",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 181,
+      "surfaceForm": "agriculture",
+      "sourceSentence": "Chemical fertilizers used in agriculture and pollution from power plants are adding extra nitrogen to many bogs in North America.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q11"
+      ],
+      "exampleEn": "Agriculture can contribute to water pollution.",
+      "exampleVi": "Nông nghiệp có thể góp phần gây ô nhiễm nước.",
+      "review": {
+        "prompt": "Chemical fertilizers used in ____ and pollution from power plants are adding extra nitrogen to many bogs in North America.",
+        "answer": "agriculture"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "pollution-n",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 197,
+      "surfaceForm": "pollution",
+      "sourceSentence": "Chemical fertilizers used in agriculture and pollution from power plants are adding extra nitrogen to many bogs in North America.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q11"
+      ],
+      "exampleEn": "Agriculture can contribute to water pollution.",
+      "exampleVi": "Nông nghiệp có thể góp phần gây ô nhiễm nước.",
+      "review": {
+        "prompt": "Chemical fertilizers used in agriculture and ____ from power plants are adding extra nitrogen to many bogs in North America.",
+        "answer": "pollution"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "overload-v",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 379,
+      "surfaceForm": "overloading",
+      "sourceSentence": "Carnivorous plants are so finely adapted to low levels of nitrogen that this extra fertilizer is overloading their systems.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Floods can overload drains and threaten homes.",
+      "exampleVi": "Lũ có thể gây quá tải cống thoát nước và đe dọa nhà cửa.",
+      "review": {
+        "prompt": "Carnivorous plants are so finely adapted to low levels of nitrogen that this extra fertilizer is ____ their systems.",
+        "answer": "overloading"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "threaten-v",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 418,
+      "surfaceForm": "threaten",
+      "sourceSentence": "Humans also threaten carnivorous plants in other ways.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Floods can overload drains and threaten homes.",
+      "exampleVi": "Lũ có thể gây quá tải cống thoát nước và đe dọa nhà cửa.",
+      "review": {
+        "prompt": "Humans also ____ carnivorous plants in other ways.",
+        "answer": "threaten"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "exotic-a",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 487,
+      "surfaceForm": "exotic",
+      "sourceSentence": "The black market trade in exotic carnivorous plants is strong, but even if this can be prevented, carnivorous plants will continue to suffer from other dangers.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q12"
+      ],
+      "exampleEn": "The garden provides a habitat for exotic plants.",
+      "exampleVi": "Khu vườn tạo môi trường sống cho thực vật ngoại lai.",
+      "review": {
+        "prompt": "The black market trade in ____ carnivorous plants is strong, but even if this can be prevented, carnivorous plants will continue to suffer from other dangers.",
+        "answer": "exotic"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "suppression-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 704,
+      "surfaceForm": "suppression",
+      "sourceSentence": "The suppression of wildfires by government agencies allows other plants to grow quickly and outcompete the Venus flytraps.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q13"
+      ],
+      "exampleEn": "Fire suppression allows shrubs to outcompete grasses.",
+      "exampleVi": "Việc ngăn cháy khiến cây bụi lấn át các loài cỏ.",
+      "review": {
+        "prompt": "The ____ of wildfires by government agencies allows other plants to grow quickly and outcompete the Venus flytraps.",
+        "answer": "suppression"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "outcompete-v",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 792,
+      "surfaceForm": "outcompete",
+      "sourceSentence": "The suppression of wildfires by government agencies allows other plants to grow quickly and outcompete the Venus flytraps.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-08-q13"
+      ],
+      "exampleEn": "Fire suppression allows shrubs to outcompete grasses.",
+      "exampleVi": "Việc ngăn cháy khiến cây bụi lấn át các loài cỏ.",
+      "review": {
+        "prompt": "The suppression of wildfires by government agencies allows other plants to grow quickly and ____ the Venus flytraps.",
+        "answer": "outcompete"
+      },
+      "set": 5
+    }
+  ]
+}

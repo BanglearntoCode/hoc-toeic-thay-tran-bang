@@ -1,0 +1,851 @@
+{
+  "lessonId": "ielts-r-p1-03",
+  "items": [
+    {
+      "wordId": "architecture-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 48,
+      "surfaceForm": "architecture",
+      "sourceSentence": "Sydney Opera House is an example of late modern architecture; it is admired internationally and treasured by the people of Australia.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Tourists admire the local architecture.",
+      "exampleVi": "Du khách ngưỡng mộ kiến trúc địa phương.",
+      "review": {
+        "prompt": "Sydney Opera House is an example of late modern ____; it is admired internationally and treasured by the people of Australia.",
+        "answer": "architecture"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "admire-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 68,
+      "surfaceForm": "admired",
+      "sourceSentence": "Sydney Opera House is an example of late modern architecture; it is admired internationally and treasured by the people of Australia.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Tourists admire the local architecture.",
+      "exampleVi": "Du khách ngưỡng mộ kiến trúc địa phương.",
+      "review": {
+        "prompt": "Sydney Opera House is an example of late modern architecture; it is ____ internationally and treasured by the people of Australia.",
+        "answer": "admired"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "announce-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 51,
+      "surfaceForm": "announced",
+      "sourceSentence": "In 1956 the Premier of New South Wales, Australia, announced an international competition for the design of an opera house for Sydney.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The organisers will announce the international winners.",
+      "exampleVi": "Ban tổ chức sẽ công bố những người thắng giải quốc tế.",
+      "review": {
+        "prompt": "In 1956 the Premier of New South Wales, Australia, ____ an international competition for the design of an opera house for Sydney.",
+        "answer": "announced"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "international-a",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 64,
+      "surfaceForm": "international",
+      "sourceSentence": "In 1956 the Premier of New South Wales, Australia, announced an international competition for the design of an opera house for Sydney.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The organisers will announce the international winners.",
+      "exampleVi": "Ban tổ chức sẽ công bố những người thắng giải quốc tế.",
+      "review": {
+        "prompt": "In 1956 the Premier of New South Wales, Australia, announced an ____ competition for the design of an opera house for Sydney.",
+        "answer": "international"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "competition-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 78,
+      "surfaceForm": "competition",
+      "sourceSentence": "In 1956 the Premier of New South Wales, Australia, announced an international competition for the design of an opera house for Sydney.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q02"
+      ],
+      "exampleEn": "The competition could attract young designers.",
+      "exampleVi": "Cuộc thi có thể thu hút nhà thiết kế trẻ.",
+      "review": {
+        "prompt": "In 1956 the Premier of New South Wales, Australia, announced an international ____ for the design of an opera house for Sydney.",
+        "answer": "competition"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "attract-v",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 138,
+      "surfaceForm": "attracted",
+      "sourceSentence": "It attracted more than 200 entries from around the world and was won by Jørn Utzon, a relatively little-known architect from Denmark.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q01"
+      ],
+      "exampleEn": "The competition could attract young designers.",
+      "exampleVi": "Cuộc thi có thể thu hút nhà thiết kế trẻ.",
+      "review": {
+        "prompt": "It ____ more than 200 entries from around the world and was won by Jørn Utzon, a relatively little-known architect from Denmark.",
+        "answer": "attracted"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "architect-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 245,
+      "surfaceForm": "architect",
+      "sourceSentence": "It attracted more than 200 entries from around the world and was won by Jørn Utzon, a relatively little-known architect from Denmark.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q01",
+        "ielts-r-p1-03-q02",
+        "ielts-r-p1-03-q06"
+      ],
+      "exampleEn": "An architect will assess the damage.",
+      "exampleVi": "Một kiến trúc sư sẽ đánh giá thiệt hại.",
+      "review": {
+        "prompt": "It attracted more than 200 entries from around the world and was won by Jørn Utzon, a relatively little-known ____ from Denmark.",
+        "answer": "architect"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "assess-v",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 432,
+      "surfaceForm": "assessing",
+      "sourceSentence": "The story goes that during the judging of the competition, one judge, American architect Eero Saarinen, arrived in Sydney after the other three judges had started assessing the entries.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q02"
+      ],
+      "exampleEn": "An architect will assess the damage.",
+      "exampleVi": "Một kiến trúc sư sẽ đánh giá thiệt hại.",
+      "review": {
+        "prompt": "The story goes that during the judging of the competition, one judge, American architect Eero Saarinen, arrived in Sydney after the other three judges had started ____ the entries.",
+        "answer": "assessing"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "reject-v",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 479,
+      "surfaceForm": "rejected",
+      "sourceSentence": "He looked through their rejected entries and stopped at the Utzon design, declaring it to be outstanding.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q02"
+      ],
+      "exampleEn": "Even outstanding applicants may reject the offer.",
+      "exampleVi": "Ngay cả ứng viên xuất sắc cũng có thể từ chối đề nghị.",
+      "review": {
+        "prompt": "He looked through their ____ entries and stopped at the Utzon design, declaring it to be outstanding.",
+        "answer": "rejected"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "outstanding-a",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 548,
+      "surfaceForm": "outstanding",
+      "sourceSentence": "He looked through their rejected entries and stopped at the Utzon design, declaring it to be outstanding.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q02"
+      ],
+      "exampleEn": "Even outstanding applicants may reject the offer.",
+      "exampleVi": "Ngay cả ứng viên xuất sắc cũng có thể từ chối đề nghị.",
+      "review": {
+        "prompt": "He looked through their rejected entries and stopped at the Utzon design, declaring it to be ____.",
+        "answer": "outstanding"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "shape-v",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 41,
+      "surfaceForm": "shaped",
+      "sourceSentence": "It was Utzon’s life and travels that had shaped his design for the Sydney Opera House.",
+      "linkedQuestionIds": [],
+      "exampleEn": "New routes shape maritime trade.",
+      "exampleVi": "Tuyến đường mới định hình thương mại hàng hải.",
+      "review": {
+        "prompt": "It was Utzon’s life and travels that had ____ his design for the Sydney Opera House.",
+        "answer": "shaped"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "maritime-a",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 137,
+      "surfaceForm": "maritime",
+      "sourceSentence": "Though he had never visited the site, he used his maritime background to study naval charts of Sydney Harbour.",
+      "linkedQuestionIds": [],
+      "exampleEn": "New routes shape maritime trade.",
+      "exampleVi": "Tuyến đường mới định hình thương mại hàng hải.",
+      "review": {
+        "prompt": "Though he had never visited the site, he used his ____ background to study naval charts of Sydney Harbour.",
+        "answer": "maritime"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "background-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 146,
+      "surfaceForm": "background",
+      "sourceSentence": "Though he had never visited the site, he used his maritime background to study naval charts of Sydney Harbour.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Her cultural background is a source of inspiration.",
+      "exampleVi": "Nền tảng văn hóa là nguồn cảm hứng của cô ấy.",
+      "review": {
+        "prompt": "Though he had never visited the site, he used his maritime ____ to study naval charts of Sydney Harbour.",
+        "answer": "background"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "inspiration-n",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 246,
+      "surfaceForm": "inspiration",
+      "sourceSentence": "His early exposure to shipbuilding provided the inspiration for the design of the roof, which is a series of curved ‘shells’ that look like the sails of a sailing ship billowing in the wind.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q03"
+      ],
+      "exampleEn": "Her cultural background is a source of inspiration.",
+      "exampleVi": "Nền tảng văn hóa là nguồn cảm hứng của cô ấy.",
+      "review": {
+        "prompt": "His early exposure to shipbuilding provided the ____ for the design of the roof, which is a series of curved ‘shells’ that look like the sails of a sailing ship billowing in the wind.",
+        "answer": "inspiration"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "horizontal-a",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 467,
+      "surfaceForm": "horizontal",
+      "sourceSentence": "From his travels to Mexico, he had the idea of placing his building on a wide horizontal platform.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q04"
+      ],
+      "exampleEn": "The platform must remain horizontal.",
+      "exampleVi": "Bệ phải luôn nằm ngang.",
+      "review": {
+        "prompt": "From his travels to Mexico, he had the idea of placing his building on a wide ____ platform.",
+        "answer": "horizontal"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "platform-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 478,
+      "surfaceForm": "platform",
+      "sourceSentence": "From his travels to Mexico, he had the idea of placing his building on a wide horizontal platform.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q04"
+      ],
+      "exampleEn": "The platform must remain horizontal.",
+      "exampleVi": "Bệ phải luôn nằm ngang.",
+      "review": {
+        "prompt": "From his travels to Mexico, he had the idea of placing his building on a wide horizontal ____.",
+        "answer": "platform"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "construction-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 0,
+      "surfaceForm": "Construction",
+      "sourceSentence": "Construction of the platform began in 1959, and throughout the early 1960s Utzon amended his original designs in order to develop a way to build the large ‘shells’ that cover the two main halls.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q05"
+      ],
+      "exampleEn": "Officials may amend construction rules.",
+      "exampleVi": "Giới chức có thể sửa quy định xây dựng.",
+      "review": {
+        "prompt": "____ of the platform began in 1959, and throughout the early 1960s Utzon amended his original designs in order to develop a way to build the large ‘shells’ that cover the two main halls.",
+        "answer": "Construction"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "amend-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 81,
+      "surfaceForm": "amended",
+      "sourceSentence": "Construction of the platform began in 1959, and throughout the early 1960s Utzon amended his original designs in order to develop a way to build the large ‘shells’ that cover the two main halls.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q05"
+      ],
+      "exampleEn": "Officials may amend construction rules.",
+      "exampleVi": "Giới chức có thể sửa quy định xây dựng.",
+      "review": {
+        "prompt": "Construction of the platform began in 1959, and throughout the early 1960s Utzon ____ his original designs in order to develop a way to build the large ‘shells’ that cover the two main halls.",
+        "answer": "amended"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "original-a",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 93,
+      "surfaceForm": "original",
+      "sourceSentence": "Construction of the platform began in 1959, and throughout the early 1960s Utzon amended his original designs in order to develop a way to build the large ‘shells’ that cover the two main halls.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q05"
+      ],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "review": {
+        "prompt": "Construction of the platform began in 1959, and throughout the early 1960s Utzon amended his ____ designs in order to develop a way to build the large ‘shells’ that cover the two main halls.",
+        "answer": "original"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "develop-v",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 122,
+      "surfaceForm": "develop",
+      "sourceSentence": "Construction of the platform began in 1959, and throughout the early 1960s Utzon amended his original designs in order to develop a way to build the large ‘shells’ that cover the two main halls.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q05"
+      ],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "review": {
+        "prompt": "Construction of the platform began in 1959, and throughout the early 1960s Utzon amended his original designs in order to ____ a way to build the large ‘shells’ that cover the two main halls.",
+        "answer": "develop"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "devise-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 291,
+      "surfaceForm": "devising",
+      "sourceSentence": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major visual impact in accordance with Utzon’s vision.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Engineers devise innovative solutions.",
+      "exampleVi": "Kỹ sư nghĩ ra giải pháp mới.",
+      "review": {
+        "prompt": "The construction of the roof brought together some of the world’s best engineers and craftsmen, ____ innovative techniques to create a major visual impact in accordance with Utzon’s vision.",
+        "answer": "devising"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "innovative-a",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 300,
+      "surfaceForm": "innovative",
+      "sourceSentence": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major visual impact in accordance with Utzon’s vision.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Engineers devise innovative solutions.",
+      "exampleVi": "Kỹ sư nghĩ ra giải pháp mới.",
+      "review": {
+        "prompt": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising ____ techniques to create a major visual impact in accordance with Utzon’s vision.",
+        "answer": "innovative"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "technique-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 311,
+      "surfaceForm": "techniques",
+      "sourceSentence": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major visual impact in accordance with Utzon’s vision.",
+      "linkedQuestionIds": [],
+      "exampleEn": "This visual technique improves recall.",
+      "exampleVi": "Kỹ thuật trực quan này cải thiện khả năng ghi nhớ.",
+      "review": {
+        "prompt": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative ____ to create a major visual impact in accordance with Utzon’s vision.",
+        "answer": "techniques"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "visual-a",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 340,
+      "surfaceForm": "visual",
+      "sourceSentence": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major visual impact in accordance with Utzon’s vision.",
+      "linkedQuestionIds": [],
+      "exampleEn": "This visual technique improves recall.",
+      "exampleVi": "Kỹ thuật trực quan này cải thiện khả năng ghi nhớ.",
+      "review": {
+        "prompt": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major ____ impact in accordance with Utzon’s vision.",
+        "answer": "visual"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "impact-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 347,
+      "surfaceForm": "impact",
+      "sourceSentence": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major visual impact in accordance with Utzon’s vision.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Her vision had a lasting impact.",
+      "exampleVi": "Tầm nhìn của cô để lại tác động lâu dài.",
+      "review": {
+        "prompt": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major visual ____ in accordance with Utzon’s vision.",
+        "answer": "impact"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "vision-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 381,
+      "surfaceForm": "vision",
+      "sourceSentence": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major visual impact in accordance with Utzon’s vision.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Her vision had a lasting impact.",
+      "exampleVi": "Tầm nhìn của cô để lại tác động lâu dài.",
+      "review": {
+        "prompt": "The construction of the roof brought together some of the world’s best engineers and craftsmen, devising innovative techniques to create a major visual impact in accordance with Utzon’s ____.",
+        "answer": "vision"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "complex-a",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 470,
+      "surfaceForm": "complex",
+      "sourceSentence": "The design was one of the first examples of the use of computer-aided design for complex shapes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The complex design produced spectacular results.",
+      "exampleVi": "Thiết kế phức tạp mang lại kết quả ngoạn mục.",
+      "review": {
+        "prompt": "The design was one of the first examples of the use of computer-aided design for ____ shapes.",
+        "answer": "complex"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "spectacular-a",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 19,
+      "surfaceForm": "spectacular",
+      "sourceSentence": "Although Utzon had spectacular plans for the interior, he was unable to realise them.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The complex design produced spectacular results.",
+      "exampleVi": "Thiết kế phức tạp mang lại kết quả ngoạn mục.",
+      "review": {
+        "prompt": "Although Utzon had ____ plans for the interior, he was unable to realise them.",
+        "answer": "spectacular"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "contribute-v",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 100,
+      "surfaceForm": "contributed",
+      "sourceSentence": "Cost overruns contributed to criticism of the project and, after a change of government, the Minister of Works began questioning Utzon’s schedules and cost estimates.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Public criticism can contribute to reform.",
+      "exampleVi": "Chỉ trích từ công chúng có thể góp phần cải cách.",
+      "review": {
+        "prompt": "Cost overruns ____ to criticism of the project and, after a change of government, the Minister of Works began questioning Utzon’s schedules and cost estimates.",
+        "answer": "contributed"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "criticism-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 115,
+      "surfaceForm": "criticism",
+      "sourceSentence": "Cost overruns contributed to criticism of the project and, after a change of government, the Minister of Works began questioning Utzon’s schedules and cost estimates.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Public criticism can contribute to reform.",
+      "exampleVi": "Chỉ trích từ công chúng có thể góp phần cải cách.",
+      "review": {
+        "prompt": "Cost overruns contributed to ____ of the project and, after a change of government, the Minister of Works began questioning Utzon’s schedules and cost estimates.",
+        "answer": "criticism"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "estimate-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 242,
+      "surfaceForm": "estimates",
+      "sourceSentence": "Cost overruns contributed to criticism of the project and, after a change of government, the Minister of Works began questioning Utzon’s schedules and cost estimates.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The firm may withdraw its cost estimate.",
+      "exampleVi": "Công ty có thể rút lại dự toán.",
+      "review": {
+        "prompt": "Cost overruns contributed to criticism of the project and, after a change of government, the Minister of Works began questioning Utzon’s schedules and cost ____.",
+        "answer": "estimates"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "withdraw-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 305,
+      "surfaceForm": "withdraw",
+      "sourceSentence": "Payments to Utzon were stopped and he was forced to withdraw as chief architect in 1966.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The firm may withdraw its cost estimate.",
+      "exampleVi": "Công ty có thể rút lại dự toán.",
+      "review": {
+        "prompt": "Payments to Utzon were stopped and he was forced to ____ as chief architect in 1966.",
+        "answer": "withdraw"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "resignation-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 356,
+      "surfaceForm": "resignation",
+      "sourceSentence": "Following his resignation, there were protests through the streets led by prominent architect Harry Seidler and others, demanding that Utzon be reinstated as architect.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q06"
+      ],
+      "exampleEn": "His resignation sparked a public protest.",
+      "exampleVi": "Việc ông từ chức châm ngòi một cuộc biểu tình.",
+      "review": {
+        "prompt": "Following his ____, there were protests through the streets led by prominent architect Harry Seidler and others, demanding that Utzon be reinstated as architect.",
+        "answer": "resignation"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "protest-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 380,
+      "surfaceForm": "protests",
+      "sourceSentence": "Following his resignation, there were protests through the streets led by prominent architect Harry Seidler and others, demanding that Utzon be reinstated as architect.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q06"
+      ],
+      "exampleEn": "His resignation sparked a public protest.",
+      "exampleVi": "Việc ông từ chức châm ngòi một cuộc biểu tình.",
+      "review": {
+        "prompt": "Following his resignation, there were ____ through the streets led by prominent architect Harry Seidler and others, demanding that Utzon be reinstated as architect.",
+        "answer": "protests"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "prominent-a",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 416,
+      "surfaceForm": "prominent",
+      "sourceSentence": "Following his resignation, there were protests through the streets led by prominent architect Harry Seidler and others, demanding that Utzon be reinstated as architect.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q06"
+      ],
+      "exampleEn": "Prominent artists demand fair pay.",
+      "exampleVi": "Nghệ sĩ tên tuổi yêu cầu thù lao công bằng.",
+      "review": {
+        "prompt": "Following his resignation, there were protests through the streets led by ____ architect Harry Seidler and others, demanding that Utzon be reinstated as architect.",
+        "answer": "prominent"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "demand-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 462,
+      "surfaceForm": "demanding",
+      "sourceSentence": "Following his resignation, there were protests through the streets led by prominent architect Harry Seidler and others, demanding that Utzon be reinstated as architect.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q06"
+      ],
+      "exampleEn": "Prominent artists demand fair pay.",
+      "exampleVi": "Nghệ sĩ tên tuổi yêu cầu thù lao công bằng.",
+      "review": {
+        "prompt": "Following his resignation, there were protests through the streets led by prominent architect Harry Seidler and others, ____ that Utzon be reinstated as architect.",
+        "answer": "demanding"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "appoint-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 616,
+      "surfaceForm": "appointed",
+      "sourceSentence": "He never returned, and new architects were appointed to complete the building in his absence.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q07"
+      ],
+      "exampleEn": "We must appoint a deputy during her absence.",
+      "exampleVi": "Chúng ta phải bổ nhiệm cấp phó khi cô ấy vắng mặt.",
+      "review": {
+        "prompt": "He never returned, and new architects were ____ to complete the building in his absence.",
+        "answer": "appointed"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "absence-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 658,
+      "surfaceForm": "absence",
+      "sourceSentence": "He never returned, and new architects were appointed to complete the building in his absence.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q07"
+      ],
+      "exampleEn": "We must appoint a deputy during her absence.",
+      "exampleVi": "Chúng ta phải bổ nhiệm cấp phó khi cô ấy vắng mặt.",
+      "review": {
+        "prompt": "He never returned, and new architects were appointed to complete the building in his ____.",
+        "answer": "absence"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "reputation-n",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 59,
+      "surfaceForm": "reputation",
+      "sourceSentence": "Since its opening in 1973, Sydney Opera House has earned a reputation as a world-class performing arts centre and become a symbol of both Sydney and Australia.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The school has a reputation for excellence.",
+      "exampleVi": "Trường nổi tiếng về chất lượng xuất sắc.",
+      "review": {
+        "prompt": "Since its opening in 1973, Sydney Opera House has earned a ____ as a world-class performing arts centre and become a symbol of both Sydney and Australia.",
+        "answer": "reputation"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "symbol-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 123,
+      "surfaceForm": "symbol",
+      "sourceSentence": "Since its opening in 1973, Sydney Opera House has earned a reputation as a world-class performing arts centre and become a symbol of both Sydney and Australia.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The steel structure became a symbol of hope.",
+      "exampleVi": "Kết cấu thép trở thành biểu tượng hy vọng.",
+      "review": {
+        "prompt": "Since its opening in 1973, Sydney Opera House has earned a reputation as a world-class performing arts centre and become a ____ of both Sydney and Australia.",
+        "answer": "symbol"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "structure-n",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 361,
+      "surfaceForm": "structure",
+      "sourceSentence": "Situated at Bennelong Point on Sydney Harbour, it consists of a series of large precast ‘shells’ made of concrete, each composed of sections of a sphere of 75.2 metres radius, forming the roofs of the structure, set on a monumental platform.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The steel structure became a symbol of hope.",
+      "exampleVi": "Kết cấu thép trở thành biểu tượng hy vọng.",
+      "review": {
+        "prompt": "Situated at Bennelong Point on Sydney Harbour, it consists of a series of large precast ‘shells’ made of concrete, each composed of sections of a sphere of 75.2 metres radius, forming the roofs of the ____, set on a monumental platform.",
+        "answer": "structure"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "manufacture-v",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 199,
+      "surfaceForm": "manufactured",
+      "sourceSentence": "The ‘shells’ are covered with 1,056,006 white and cream-coloured tiles manufactured in a factory in Sweden that generally produced stoneware tiles for the paper-mill industry.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q09"
+      ],
+      "exampleEn": "Local firms manufacture parts for the car industry.",
+      "exampleVi": "Doanh nghiệp địa phương sản xuất linh kiện cho ngành ô tô.",
+      "review": {
+        "prompt": "The ‘shells’ are covered with 1,056,006 white and cream-coloured tiles ____ in a factory in Sweden that generally produced stoneware tiles for the paper-mill industry.",
+        "answer": "manufactured"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "industry-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 294,
+      "surfaceForm": "industry",
+      "sourceSentence": "The ‘shells’ are covered with 1,056,006 white and cream-coloured tiles manufactured in a factory in Sweden that generally produced stoneware tiles for the paper-mill industry.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q09"
+      ],
+      "exampleEn": "Local firms manufacture parts for the car industry.",
+      "exampleVi": "Doanh nghiệp địa phương sản xuất linh kiện cho ngành ô tô.",
+      "review": {
+        "prompt": "The ‘shells’ are covered with 1,056,006 white and cream-coloured tiles manufactured in a factory in Sweden that generally produced stoneware tiles for the paper-mill ____.",
+        "answer": "industry"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "solution-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 315,
+      "surfaceForm": "solution",
+      "sourceSentence": "The design solution and construction of the shell structure took eight years to complete, and the development of the special ceramic tiles took over three years.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Urban development requires a long-term solution.",
+      "exampleVi": "Phát triển đô thị đòi hỏi giải pháp dài hạn.",
+      "review": {
+        "prompt": "The design ____ and construction of the shell structure took eight years to complete, and the development of the special ceramic tiles took over three years.",
+        "answer": "solution"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "development-n",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 402,
+      "surfaceForm": "development",
+      "sourceSentence": "The design solution and construction of the shell structure took eight years to complete, and the development of the special ceramic tiles took over three years.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Urban development requires a long-term solution.",
+      "exampleVi": "Phát triển đô thị đòi hỏi giải pháp dài hạn.",
+      "review": {
+        "prompt": "The design solution and construction of the shell structure took eight years to complete, and the ____ of the special ceramic tiles took over three years.",
+        "answer": "development"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "principle-n",
+      "quick": true,
+      "paragraphId": "p11",
+      "offset": 56,
+      "surfaceForm": "principles",
+      "sourceSentence": "In 1999 Utzon was re-engaged to develop a set of design principles to act as a guide for future changes to the building.",
+      "linkedQuestionIds": [],
+      "exampleEn": "One small alteration preserved the original principle.",
+      "exampleVi": "Một thay đổi nhỏ vẫn giữ nguyên nguyên tắc ban đầu.",
+      "review": {
+        "prompt": "In 1999 Utzon was re-engaged to develop a set of design ____ to act as a guide for future changes to the building.",
+        "answer": "principles"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "ensure-v",
+      "quick": true,
+      "paragraphId": "p11",
+      "offset": 202,
+      "surfaceForm": "ensure",
+      "sourceSentence": "These principles help to ensure that the building’s architectural integrity is maintained.",
+      "linkedQuestionIds": [],
+      "exampleEn": "These tools enable us to ensure accuracy.",
+      "exampleVi": "Các công cụ này giúp chúng ta đảm bảo độ chính xác.",
+      "review": {
+        "prompt": "These principles help to ____ that the building’s architectural integrity is maintained.",
+        "answer": "ensure"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "alteration-n",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 278,
+      "surfaceForm": "alteration",
+      "sourceSentence": "The first alteration to the exterior was the addition of a new colonnade, which shades nine large glass openings in the previously solid exterior wall.",
+      "linkedQuestionIds": [],
+      "exampleEn": "One small alteration preserved the original principle.",
+      "exampleVi": "Một thay đổi nhỏ vẫn giữ nguyên nguyên tắc ban đầu.",
+      "review": {
+        "prompt": "The first ____ to the exterior was the addition of a new colonnade, which shades nine large glass openings in the previously solid exterior wall.",
+        "answer": "alteration"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "enable-v",
+      "quick": true,
+      "paragraphId": "p11",
+      "offset": 463,
+      "surfaceForm": "enabled",
+      "sourceSentence": "This Utzon-led project, completed in 2006, enabled theatre patrons to see the harbour for the first time from the theatre foyers.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-03-q13"
+      ],
+      "exampleEn": "These tools enable us to ensure accuracy.",
+      "exampleVi": "Các công cụ này giúp chúng ta đảm bảo độ chính xác.",
+      "review": {
+        "prompt": "This Utzon-led project, completed in 2006, ____ theatre patrons to see the harbour for the first time from the theatre foyers.",
+        "answer": "enabled"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "incorporate-v",
+      "quick": true,
+      "paragraphId": "p11",
+      "offset": 566,
+      "surfaceForm": "incorporates",
+      "sourceSentence": "The design also incorporates the first public lift and interior escalators to assist less-mobile patrons.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Designers incorporate feedback into each model.",
+      "exampleVi": "Nhà thiết kế tích hợp phản hồi vào từng mẫu.",
+      "review": {
+        "prompt": "The design also ____ the first public lift and interior escalators to assist less-mobile patrons.",
+        "answer": "incorporates"
+      },
+      "set": 5
+    }
+  ]
+}

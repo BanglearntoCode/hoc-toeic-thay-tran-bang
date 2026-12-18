@@ -1,0 +1,877 @@
+{
+  "lessonId": "ielts-r-p1-06",
+  "items": [
+    {
+      "wordId": "controversial-a",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 41,
+      "surfaceForm": "controversial",
+      "sourceSentence": "In 1818, a whale became the subject of a controversial court case in New York City.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q01"
+      ],
+      "exampleEn": "Controversial decisions often involve financial risks.",
+      "exampleVi": "Quyết định gây tranh cãi thường kéo theo rủi ro tài chính.",
+      "review": {
+        "prompt": "In 1818, a whale became the subject of a ____ court case in New York City.",
+        "answer": "controversial"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "involve-v",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 93,
+      "surfaceForm": "involved",
+      "sourceSentence": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q01",
+        "ielts-r-p1-06-q03"
+      ],
+      "exampleEn": "Controversial decisions often involve financial risks.",
+      "exampleVi": "Quyết định gây tranh cãi thường kéo theo rủi ro tài chính.",
+      "review": {
+        "prompt": "The case ____ an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+        "answer": "involved"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "require-v",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 113,
+      "surfaceForm": "requiring",
+      "sourceSentence": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q01",
+        "ielts-r-p1-06-q03"
+      ],
+      "exampleEn": "Some courses require a registration fee.",
+      "exampleVi": "Một số khóa học yêu cầu phí đăng ký.",
+      "review": {
+        "prompt": "The case involved an old law ____ those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+        "answer": "requiring"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "fee-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 156,
+      "surfaceForm": "fee",
+      "sourceSentence": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q01",
+        "ielts-r-p1-06-q02",
+        "ielts-r-p1-06-q03"
+      ],
+      "exampleEn": "Some courses require a registration fee.",
+      "exampleVi": "Một số khóa học yêu cầu phí đăng ký.",
+      "review": {
+        "prompt": "The case involved an old law requiring those who sold fish oil to pay a ____ in order to have their barrels inspected by city officials and certified.",
+        "answer": "fee"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "inspect-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 191,
+      "surfaceForm": "inspected",
+      "sourceSentence": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q01",
+        "ielts-r-p1-06-q03"
+      ],
+      "exampleEn": "An official will inspect the premises.",
+      "exampleVi": "Một viên chức sẽ kiểm tra cơ sở.",
+      "review": {
+        "prompt": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels ____ by city officials and certified.",
+        "answer": "inspected"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "official-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 209,
+      "surfaceForm": "officials",
+      "sourceSentence": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q01",
+        "ielts-r-p1-06-q03"
+      ],
+      "exampleEn": "An official will inspect the premises.",
+      "exampleVi": "Một viên chức sẽ kiểm tra cơ sở.",
+      "review": {
+        "prompt": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city ____ and certified.",
+        "answer": "officials"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "certify-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 223,
+      "surfaceForm": "certified",
+      "sourceSentence": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and certified.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q01",
+        "ielts-r-p1-06-q03"
+      ],
+      "exampleEn": "The agency can certify each merchant.",
+      "exampleVi": "Cơ quan này có thể cấp chứng nhận cho từng thương nhân.",
+      "review": {
+        "prompt": "The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials and ____.",
+        "answer": "certified"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "merchant-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 250,
+      "surfaceForm": "merchant",
+      "sourceSentence": "However, an oil merchant named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil and whales were not fish.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q02"
+      ],
+      "exampleEn": "The agency can certify each merchant.",
+      "exampleVi": "Cơ quan này có thể cấp chứng nhận cho từng thương nhân.",
+      "review": {
+        "prompt": "However, an oil ____ named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil and whales were not fish.",
+        "answer": "merchant"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "refuse-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 277,
+      "surfaceForm": "refused",
+      "sourceSentence": "However, an oil merchant named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil and whales were not fish.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q02"
+      ],
+      "exampleEn": "Owners may refuse an inspection.",
+      "exampleVi": "Chủ sở hữu có thể từ chối một cuộc kiểm tra.",
+      "review": {
+        "prompt": "However, an oil merchant named Samuel Judd ____ to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil and whales were not fish.",
+        "answer": "refused"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "inspection-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 296,
+      "surfaceForm": "inspection",
+      "sourceSentence": "However, an oil merchant named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil and whales were not fish.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q01",
+        "ielts-r-p1-06-q02"
+      ],
+      "exampleEn": "Owners may refuse an inspection.",
+      "exampleVi": "Chủ sở hữu có thể từ chối một cuộc kiểm tra.",
+      "review": {
+        "prompt": "However, an oil merchant named Samuel Judd refused to pay the ____ fee on three barrels of oil, claiming that no ____ was necessary because it was whale oil and whales were not fish.",
+        "answer": "inspection"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "necessary-a",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 368,
+      "surfaceForm": "necessary",
+      "sourceSentence": "However, an oil merchant named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil and whales were not fish.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q02"
+      ],
+      "exampleEn": "Experts disagree about which measures are necessary.",
+      "exampleVi": "Chuyên gia bất đồng về những biện pháp cần thiết.",
+      "review": {
+        "prompt": "However, an oil merchant named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was ____ because it was whale oil and whales were not fish.",
+        "answer": "necessary"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "disagree-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 439,
+      "surfaceForm": "disagreed",
+      "sourceSentence": "The state disagreed, and so a date was set for a court to decide not a question of law, but the answer to a more fundamental question: Is a whale a fish?",
+      "linkedQuestionIds": [],
+      "exampleEn": "Experts disagree about which measures are necessary.",
+      "exampleVi": "Chuyên gia bất đồng về những biện pháp cần thiết.",
+      "review": {
+        "prompt": "The state ____, and so a date was set for a court to decide not a question of law, but the answer to a more fundamental question: Is a whale a fish?",
+        "answer": "disagreed"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "fundamental-a",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 542,
+      "surfaceForm": "fundamental",
+      "sourceSentence": "The state disagreed, and so a date was set for a court to decide not a question of law, but the answer to a more fundamental question: Is a whale a fish?",
+      "linkedQuestionIds": [],
+      "exampleEn": "The fundamental problem is obvious.",
+      "exampleVi": "Vấn đề cơ bản đã rõ.",
+      "review": {
+        "prompt": "The state disagreed, and so a date was set for a court to decide not a question of law, but the answer to a more ____ question: Is a whale a fish?",
+        "answer": "fundamental"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "obvious-a",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 69,
+      "surfaceForm": "obvious",
+      "sourceSentence": "As simple as that question may appear today, the answer was far from obvious in the early nineteenth century.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q06"
+      ],
+      "exampleEn": "The fundamental problem is obvious.",
+      "exampleVi": "Vấn đề cơ bản đã rõ.",
+      "review": {
+        "prompt": "As simple as that question may appear today, the answer was far from ____ in the early nineteenth century.",
+        "answer": "obvious"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "debate-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 129,
+      "surfaceForm": "debate",
+      "sourceSentence": "Indeed, the public debate in New York sparked off by the trial was sensational.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q04",
+        "ielts-r-p1-06-q13"
+      ],
+      "exampleEn": "New findings can spark debate.",
+      "exampleVi": "Phát hiện mới có thể làm dấy lên tranh luận.",
+      "review": {
+        "prompt": "Indeed, the public ____ in New York sparked off by the trial was sensational.",
+        "answer": "debate"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "spark-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 148,
+      "surfaceForm": "sparked",
+      "sourceSentence": "Indeed, the public debate in New York sparked off by the trial was sensational.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q04"
+      ],
+      "exampleEn": "New findings can spark debate.",
+      "exampleVi": "Phát hiện mới có thể làm dấy lên tranh luận.",
+      "review": {
+        "prompt": "Indeed, the public debate in New York ____ off by the trial was sensational.",
+        "answer": "sparked"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "trial-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 167,
+      "surfaceForm": "trial",
+      "sourceSentence": "Indeed, the public debate in New York sparked off by the trial was sensational.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q04"
+      ],
+      "exampleEn": "A witness spoke at the trial.",
+      "exampleVi": "Một nhân chứng phát biểu tại phiên tòa.",
+      "review": {
+        "prompt": "Indeed, the public debate in New York sparked off by the ____ was sensational.",
+        "answer": "trial"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "creature-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 484,
+      "surfaceForm": "creatures",
+      "sourceSentence": "For as long as anyone could remember, all non-human creatures had been organized according to the categories of birds, beasts, or fish.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q05"
+      ],
+      "exampleEn": "This creature belongs to a different category.",
+      "exampleVi": "Sinh vật này thuộc một nhóm khác.",
+      "review": {
+        "prompt": "For as long as anyone could remember, all non-human ____ had been organized according to the categories of birds, beasts, or fish.",
+        "answer": "creatures"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "category-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 530,
+      "surfaceForm": "categories",
+      "sourceSentence": "For as long as anyone could remember, all non-human creatures had been organized according to the categories of birds, beasts, or fish.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q05"
+      ],
+      "exampleEn": "This creature belongs to a different category.",
+      "exampleVi": "Sinh vật này thuộc một nhóm khác.",
+      "review": {
+        "prompt": "For as long as anyone could remember, all non-human creatures had been organized according to the ____ of birds, beasts, or fish.",
+        "answer": "categories"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "traditional-a",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 13,
+      "surfaceForm": "traditional",
+      "sourceSentence": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q05"
+      ],
+      "exampleEn": "The traditional framework needs updating.",
+      "exampleVi": "Khuôn khổ truyền thống cần được cập nhật.",
+      "review": {
+        "prompt": "Against this ____ framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things.",
+        "answer": "traditional"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "framework-n",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 25,
+      "surfaceForm": "framework",
+      "sourceSentence": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The traditional framework needs updating.",
+      "exampleVi": "Khuôn khổ truyền thống cần được cập nhật.",
+      "review": {
+        "prompt": "Against this traditional ____ stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things.",
+        "answer": "framework"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "classification-n",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 68,
+      "surfaceForm": "classification",
+      "sourceSentence": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q07"
+      ],
+      "exampleEn": "Libraries plan to introduce a new classification system.",
+      "exampleVi": "Các thư viện dự định đưa vào hệ thống phân loại mới.",
+      "review": {
+        "prompt": "Against this traditional framework stood the new Linnaean system of ____, which sought to introduce more scientific values into the ____ of living things.",
+        "answer": "classification"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "introduce-v",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 100,
+      "surfaceForm": "introduce",
+      "sourceSentence": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Libraries plan to introduce a new classification system.",
+      "exampleVi": "Các thư viện dự định đưa vào hệ thống phân loại mới.",
+      "review": {
+        "prompt": "Against this traditional framework stood the new Linnaean system of classification, which sought to ____ more scientific values into the classification of living things.",
+        "answer": "introduce"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "scientific-a",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 115,
+      "surfaceForm": "scientific",
+      "sourceSentence": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Accuracy is a core scientific value.",
+      "exampleVi": "Tính chính xác là giá trị khoa học cốt lõi.",
+      "review": {
+        "prompt": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more ____ values into the classification of living things.",
+        "answer": "scientific"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "value-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 126,
+      "surfaceForm": "values",
+      "sourceSentence": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Accuracy is a core scientific value.",
+      "exampleVi": "Tính chính xác là giá trị khoa học cốt lõi.",
+      "review": {
+        "prompt": "Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific ____ into the classification of living things.",
+        "answer": "values"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "classify-v",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 246,
+      "surfaceForm": "classified",
+      "sourceSentence": "Barely half a century old in 1818, the Linnaean system controversially classified whales as mammals because they shared two mammalian characteristics: they were warm-blooded and breathed air.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q07"
+      ],
+      "exampleEn": "We classify each plant by one key characteristic.",
+      "exampleVi": "Chúng tôi phân loại từng cây theo một đặc điểm chính.",
+      "review": {
+        "prompt": "Barely half a century old in 1818, the Linnaean system controversially ____ whales as mammals because they shared two mammalian characteristics: they were warm-blooded and breathed air.",
+        "answer": "classified"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "characteristic-n",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 309,
+      "surfaceForm": "characteristics",
+      "sourceSentence": "Barely half a century old in 1818, the Linnaean system controversially classified whales as mammals because they shared two mammalian characteristics: they were warm-blooded and breathed air.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q07"
+      ],
+      "exampleEn": "We classify each plant by one key characteristic.",
+      "exampleVi": "Chúng tôi phân loại từng cây theo một đặc điểm chính.",
+      "review": {
+        "prompt": "Barely half a century old in 1818, the Linnaean system controversially classified whales as mammals because they shared two mammalian ____: they were warm-blooded and breathed air.",
+        "answer": "characteristics"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "witness-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 80,
+      "surfaceForm": "witness",
+      "sourceSentence": "Judd's defense lawyers chose as their star witness one of New York's most prominent figures, the congressman Samuel Mitchill.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A witness spoke at the trial.",
+      "exampleVi": "Một nhân chứng phát biểu tại phiên tòa.",
+      "review": {
+        "prompt": "Judd's defense lawyers chose as their star ____ one of New York's most prominent figures, the congressman Samuel Mitchill.",
+        "answer": "witness"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "prominent-a",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 111,
+      "surfaceForm": "prominent",
+      "sourceSentence": "Judd's defense lawyers chose as their star witness one of New York's most prominent figures, the congressman Samuel Mitchill.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The renowned artist became a prominent activist.",
+      "exampleVi": "Nghệ sĩ nổi tiếng trở thành nhà hoạt động nổi bật.",
+      "review": {
+        "prompt": "Judd's defense lawyers chose as their star witness one of New York's most ____ figures, the congressman Samuel Mitchill.",
+        "answer": "prominent"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "renowned-a",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 242,
+      "surfaceForm": "renowned",
+      "sourceSentence": "Referred to as a ‘living encyclopedia’ and a ‘walking library,’ Mitchill was a renowned natural history lecturer at the College of Physicians and Surgeons who liked to dare his students to test his knowledge of the natural world.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q08"
+      ],
+      "exampleEn": "The renowned artist became a prominent activist.",
+      "exampleVi": "Nghệ sĩ nổi tiếng trở thành nhà hoạt động nổi bật.",
+      "review": {
+        "prompt": "Referred to as a ‘living encyclopedia’ and a ‘walking library,’ Mitchill was a ____ natural history lecturer at the College of Physicians and Surgeons who liked to dare his students to test his knowledge of the natural world.",
+        "answer": "renowned"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "lecturer-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 267,
+      "surfaceForm": "lecturer",
+      "sourceSentence": "Referred to as a ‘living encyclopedia’ and a ‘walking library,’ Mitchill was a renowned natural history lecturer at the College of Physicians and Surgeons who liked to dare his students to test his knowledge of the natural world.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q08"
+      ],
+      "exampleEn": "Our lecturer has extensive knowledge of law.",
+      "exampleVi": "Giảng viên của chúng tôi có kiến thức sâu rộng về luật.",
+      "review": {
+        "prompt": "Referred to as a ‘living encyclopedia’ and a ‘walking library,’ Mitchill was a renowned natural history ____ at the College of Physicians and Surgeons who liked to dare his students to test his knowledge of the natural world.",
+        "answer": "lecturer"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "knowledge-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 361,
+      "surfaceForm": "knowledge",
+      "sourceSentence": "Referred to as a ‘living encyclopedia’ and a ‘walking library,’ Mitchill was a renowned natural history lecturer at the College of Physicians and Surgeons who liked to dare his students to test his knowledge of the natural world.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q08"
+      ],
+      "exampleEn": "Our lecturer has extensive knowledge of law.",
+      "exampleVi": "Giảng viên của chúng tôi có kiến thức sâu rộng về luật.",
+      "review": {
+        "prompt": "Referred to as a ‘living encyclopedia’ and a ‘walking library,’ Mitchill was a renowned natural history lecturer at the College of Physicians and Surgeons who liked to dare his students to test his ____ of the natural world.",
+        "answer": "knowledge"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "insist-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 587,
+      "surfaceForm": "insist",
+      "sourceSentence": "Scientifically, it was an open-and-shut case, and Judd's defense lawyers believed they only had to do one simple thing to win the trial: insist that it be decided by biology alone.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Parents insist on qualified teachers.",
+      "exampleVi": "Phụ huynh yêu cầu giáo viên đủ trình độ.",
+      "review": {
+        "prompt": "Scientifically, it was an open-and-shut case, and Judd's defense lawyers believed they only had to do one simple thing to win the trial: ____ that it be decided by biology alone.",
+        "answer": "insist"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "qualified-a",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 653,
+      "surfaceForm": "qualified",
+      "sourceSentence": "Mitchill seemed fully qualified for this role.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Parents insist on qualified teachers.",
+      "exampleVi": "Phụ huynh yêu cầu giáo viên đủ trình độ.",
+      "review": {
+        "prompt": "Mitchill seemed fully ____ for this role.",
+        "answer": "qualified"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "expertise-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 188,
+      "surfaceForm": "expertise",
+      "sourceSentence": "For rather than debate Mitchill on his area of expertise, lawyers for the New York City fish-oil inspectors chose a different tack.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Her expertise helped clarify one implication of the law.",
+      "exampleVi": "Chuyên môn của cô giúp làm rõ một hệ quả của luật.",
+      "review": {
+        "prompt": "For rather than debate Mitchill on his area of ____, lawyers for the New York City fish-oil inspectors chose a different tack.",
+        "answer": "expertise"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "implication-n",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 43,
+      "surfaceForm": "implication",
+      "sourceSentence": "The crux of Sampson's case was the trial's implication with regard to humans: should Judd be found not guilty?",
+      "linkedQuestionIds": [],
+      "exampleEn": "Her expertise helped clarify one implication of the law.",
+      "exampleVi": "Chuyên môn của cô giúp làm rõ một hệ quả của luật.",
+      "review": {
+        "prompt": "The crux of Sampson's case was the trial's ____ with regard to humans: should Judd be found not guilty?",
+        "answer": "implication"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "guilty-a",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 103,
+      "surfaceForm": "guilty",
+      "sourceSentence": "The crux of Sampson's case was the trial's implication with regard to humans: should Judd be found not guilty?",
+      "linkedQuestionIds": [],
+      "exampleEn": "The testimony suggested he was guilty.",
+      "exampleVi": "Lời khai cho thấy anh ta có tội.",
+      "review": {
+        "prompt": "The crux of Sampson's case was the trial's implication with regard to humans: should Judd be found not ____?",
+        "answer": "guilty"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "testimony-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 170,
+      "surfaceForm": "testimony",
+      "sourceSentence": "Sampson told jury members that if they accepted Mitchill's testimony on whales, they were obliged to accept a lower place for their own kind in the natural order.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The testimony suggested he was guilty.",
+      "exampleVi": "Lời khai cho thấy anh ta có tội.",
+      "review": {
+        "prompt": "Sampson told jury members that if they accepted Mitchill's ____ on whales, they were obliged to accept a lower place for their own kind in the natural order.",
+        "answer": "testimony"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "acknowledge-v",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 367,
+      "surfaceForm": "acknowledge",
+      "sourceSentence": "As a result, Mitchill's day in court did not go smoothly, not least because he was forced to acknowledge serious disputes among his peers regarding exactly how to classify biological organisms.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Both sides acknowledge the dispute.",
+      "exampleVi": "Hai bên thừa nhận có tranh chấp.",
+      "review": {
+        "prompt": "As a result, Mitchill's day in court did not go smoothly, not least because he was forced to ____ serious disputes among his peers regarding exactly how to classify biological organisms.",
+        "answer": "acknowledge"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "dispute-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 387,
+      "surfaceForm": "disputes",
+      "sourceSentence": "As a result, Mitchill's day in court did not go smoothly, not least because he was forced to acknowledge serious disputes among his peers regarding exactly how to classify biological organisms.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Both sides acknowledge the dispute.",
+      "exampleVi": "Hai bên thừa nhận có tranh chấp.",
+      "review": {
+        "prompt": "As a result, Mitchill's day in court did not go smoothly, not least because he was forced to acknowledge serious ____ among his peers regarding exactly how to classify biological organisms.",
+        "answer": "disputes"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "privileged-a",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 535,
+      "surfaceForm": "privileged",
+      "sourceSentence": "Sampson then took aim at Mitchill himself and what he represented: privileged aristocrats from the scientific community who had lost touch with reality.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Only a privileged community enjoyed these benefits.",
+      "exampleVi": "Chỉ một cộng đồng có đặc quyền được hưởng những lợi ích này.",
+      "review": {
+        "prompt": "Sampson then took aim at Mitchill himself and what he represented: ____ aristocrats from the scientific community who had lost touch with reality.",
+        "answer": "privileged"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "community-n",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 578,
+      "surfaceForm": "community",
+      "sourceSentence": "Sampson then took aim at Mitchill himself and what he represented: privileged aristocrats from the scientific community who had lost touch with reality.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Only a privileged community enjoyed these benefits.",
+      "exampleVi": "Chỉ một cộng đồng có đặc quyền được hưởng những lợi ích này.",
+      "review": {
+        "prompt": "Sampson then took aim at Mitchill himself and what he represented: privileged aristocrats from the scientific ____ who had lost touch with reality.",
+        "answer": "community"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "origin-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 690,
+      "surfaceForm": "origin",
+      "sourceSentence": "The smooth-talking Sampson then claimed Mitchill's beliefs had their origin in Europe - something he rightly judged would infuriate the citizens of always-independent New York.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q10"
+      ],
+      "exampleEn": "Independent tests confirmed the origin of the sample.",
+      "exampleVi": "Các xét nghiệm độc lập xác nhận nguồn gốc mẫu vật.",
+      "review": {
+        "prompt": "The smooth-talking Sampson then claimed Mitchill's beliefs had their ____ in Europe - something he rightly judged would infuriate the citizens of always-independent New York.",
+        "answer": "origin"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "independent-a",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 776,
+      "surfaceForm": "independent",
+      "sourceSentence": "The smooth-talking Sampson then claimed Mitchill's beliefs had their origin in Europe - something he rightly judged would infuriate the citizens of always-independent New York.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q10"
+      ],
+      "exampleEn": "Independent tests confirmed the origin of the sample.",
+      "exampleVi": "Các xét nghiệm độc lập xác nhận nguồn gốc mẫu vật.",
+      "review": {
+        "prompt": "The smooth-talking Sampson then claimed Mitchill's beliefs had their origin in Europe - something he rightly judged would infuriate the citizens of always-____ New York.",
+        "answer": "independent"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "argument-n",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 77,
+      "surfaceForm": "arguments",
+      "sourceSentence": "Ultimately, what won the case for Samuel Judd were not Mitchill's scientific arguments, but testimony from a different sphere altogether.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The argument for cleaner fuel is strong.",
+      "exampleVi": "Lập luận ủng hộ nhiên liệu sạch hơn rất thuyết phục.",
+      "review": {
+        "prompt": "Ultimately, what won the case for Samuel Judd were not Mitchill's scientific ____, but testimony from a different sphere altogether.",
+        "answer": "arguments"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "fuel-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 273,
+      "surfaceForm": "fuel",
+      "sourceSentence": "In New York's markets, the merchants implicitly understood that whale oil and fish oil were not the same: whale oil could be used as a fuel for lamps because it could be burned without giving off smoke; fish oil, on the other hand, was nasty, impure stuff used primarily in tanning leather.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q11",
+        "ielts-r-p1-06-q12"
+      ],
+      "exampleEn": "The argument for cleaner fuel is strong.",
+      "exampleVi": "Lập luận ủng hộ nhiên liệu sạch hơn rất thuyết phục.",
+      "review": {
+        "prompt": "In New York's markets, the merchants implicitly understood that whale oil and fish oil were not the same: whale oil could be used as a ____ for lamps because it could be burned without giving off smoke; fish oil, on the other hand, was nasty, impure stuff used primarily in tanning leather.",
+        "answer": "fuel"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "relevance-n",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 33,
+      "surfaceForm": "relevance",
+      "sourceSentence": "The trial of the whale still has relevance today, when the court of public opinion remains easily swayed by skeptics.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q13"
+      ],
+      "exampleEn": "The book has relevance to contemporary society.",
+      "exampleVi": "Cuốn sách có liên quan tới xã hội đương thời.",
+      "review": {
+        "prompt": "The trial of the whale still has ____ today, when the court of public opinion remains easily swayed by skeptics.",
+        "answer": "relevance"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "activity-n",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 325,
+      "surfaceForm": "activity",
+      "sourceSentence": "Whether the issue today is the effects of human activity on the climate of this planet, or one of many other contemporary topics, the legacy of Judd's case continues to be of relevance.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q13"
+      ],
+      "exampleEn": "Human activity can affect the climate.",
+      "exampleVi": "Hoạt động của con người có thể ảnh hưởng khí hậu.",
+      "review": {
+        "prompt": "Whether the issue today is the effects of human ____ on the climate of this planet, or one of many other contemporary topics, the legacy of Judd's case continues to be of relevance.",
+        "answer": "activity"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "climate-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 341,
+      "surfaceForm": "climate",
+      "sourceSentence": "Whether the issue today is the effects of human activity on the climate of this planet, or one of many other contemporary topics, the legacy of Judd's case continues to be of relevance.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q13"
+      ],
+      "exampleEn": "Human activity can affect the climate.",
+      "exampleVi": "Hoạt động của con người có thể ảnh hưởng khí hậu.",
+      "review": {
+        "prompt": "Whether the issue today is the effects of human activity on the ____ of this planet, or one of many other contemporary topics, the legacy of Judd's case continues to be of relevance.",
+        "answer": "climate"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "contemporary-a",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 386,
+      "surfaceForm": "contemporary",
+      "sourceSentence": "Whether the issue today is the effects of human activity on the climate of this planet, or one of many other contemporary topics, the legacy of Judd's case continues to be of relevance.",
+      "linkedQuestionIds": [
+        "ielts-r-p1-06-q13"
+      ],
+      "exampleEn": "The book has relevance to contemporary society.",
+      "exampleVi": "Cuốn sách có liên quan tới xã hội đương thời.",
+      "review": {
+        "prompt": "Whether the issue today is the effects of human activity on the climate of this planet, or one of many other ____ topics, the legacy of Judd's case continues to be of relevance.",
+        "answer": "contemporary"
+      },
+      "set": 5
+    }
+  ]
+}

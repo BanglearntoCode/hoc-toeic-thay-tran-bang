@@ -1,0 +1,81 @@
+/* ===== Từ vựng IELTS Reading v3 – chỉ tải ở ielts/vocab.html. Mọi lớp có tiền tố .iv- ===== */
+.iv-h2 { margin: 0 0 6px; font-size: 1.3rem; }
+.iv-crumbs { margin-top: -4px; }
+.iv-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+.iv-actions .btn { justify-content: center; text-align: center; }
+.iv-stats dd { font-size: 1.2rem; font-weight: 700; margin: 2px 0 0; }
+.iv-stats dt { font-size: .85rem; color: var(--muted); }
+.iv-device-note { margin-top: 14px; }
+.iv-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 600; color: var(--muted); margin: 0 0 10px; }
+.iv-bar { flex: 1; min-width: 120px; height: 6px; background: #eef0f3; border-radius: 99px; overflow: hidden; }
+.iv-bar > span { display: block; height: 100%; background: var(--red); transition: width .2s; }
+.iv-learn-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.iv-word-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+.iv-lemma { font-size: 1.7rem; font-weight: 800; }
+.iv-pos { color: var(--ie-blue); font-weight: 600; }
+.iv-ipa { color: var(--muted); font-family: "Segoe UI", "Noto Sans", sans-serif; }
+.iv-details { margin: 10px 0 0; display: grid; gap: 6px; }
+.iv-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
+.iv-row dt { color: var(--muted); font-size: .9rem; }
+.iv-row dd { margin: 0; }
+.iv-card-full { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; }
+.iv-rate3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 4px; }
+.iv-rate3 .btn, .iv-rate4 .btn { justify-content: center; }
+.iv-fav.is-on { color: #b45309; background: #fff7e6; }
+.iv-star { color: #b45309; }
+.iv-q-title { font-weight: 700; margin: 4px 0 6px; }
+.iv-q-prompt { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px; }
+.iv-options { display: grid; gap: 8px; margin-bottom: 8px; }
+.iv-opt { display: flex; align-items: center; gap: 10px; border: 1px solid #cfd4dc; border-radius: 10px; padding: 10px 12px; cursor: pointer; background: #fff; }
+.iv-opt:has(input:checked) { border-color: var(--red); background: var(--red-soft); }
+.iv-opt input { margin: 0; }
+.iv-opt-key { font-weight: 700; color: var(--muted); width: 1.2em; }
+.iv-opt.is-correct { border-color: var(--ok); background: var(--ok-soft); }
+.iv-opt.is-wrong { border-color: var(--ie-bad); background: var(--ie-bad-soft); }
+.iv-feedback { font-weight: 700; padding: 8px 12px; border-radius: 10px; }
+.iv-feedback.is-ok { background: var(--ok-soft); color: #0f5c2b; }
+.iv-feedback.is-bad { background: var(--ie-bad-soft); color: var(--ie-bad); }
+.iv-result { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 10px; }
+.iv-wrong-list li { margin-bottom: 6px; }
+.iv-source { background: #fffbea; border-left: 3px solid #f2c94c; padding: 8px 12px; border-radius: 6px; font-size: 1.05rem; }
+.iv-mark { background: #ffd7a8; padding: 0 2px; border-radius: 3px; font-weight: 700; }
+.iv-gap { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--text); color: transparent; }
+.iv-type-row { display: flex; gap: 8px; }
+.iv-type-row .ie-input { max-width: 340px; }
+.iv-reveal { border-top: 1px dashed var(--border); margin-top: 12px; padding-top: 10px; }
+.iv-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 6px 0 14px; padding: 10px; background: var(--bg); border-radius: 12px; }
+.iv-filter { display: flex; flex-direction: column; gap: 2px; font-size: .85rem; color: var(--muted); }
+.iv-check { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 6px; }
+.iv-flash { position: relative; min-height: 240px; border: 2px solid var(--border); border-radius: 16px; padding: 22px; background: #fff; cursor: pointer; box-shadow: var(--shadow); touch-action: pan-y; transition: transform .25s ease, border-color .2s; }
+.iv-flash.is-flipped { border-color: var(--ie-blue); }
+.iv-flash:focus-visible { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: 3px; }
+.iv-face[hidden] { display: none; }
+.iv-front { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 190px; gap: 8px; }
+.iv-front-label { color: var(--muted); margin: 0; }
+.iv-front-main { font-size: 1.6rem; font-weight: 800; margin: 0; }
+.iv-listen { font-size: 1.1rem; }
+.iv-flash-tools { justify-content: center; }
+.iv-rate4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.iv-rate4 .btn { flex-direction: column; gap: 2px; }
+.iv-rate4 small { font-weight: 500; opacity: .8; }
+.iv-r-again { background: var(--ie-bad); border-color: var(--ie-bad); }
+.iv-r-hard { background: #b45309; border-color: #b45309; }
+.iv-r-good { background: var(--ok); border-color: var(--ok); }
+.iv-r-easy { background: var(--ie-blue); border-color: var(--ie-blue); }
+.iv-bank-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.iv-bank td, .iv-bank th { vertical-align: top; }
+.iv-rel { display: block; }
+.iv-lesson-links { padding-left: 18px; }
+.iv-lesson-links li { margin: 4px 0; }
+/* Điểm vào từ vựng trên các trang Reading (tải cùng ielts.css qua lớp riêng) */
+@media (max-width: 600px) {
+  .iv-row { grid-template-columns: 1fr; gap: 0; }
+  .iv-rate4 { grid-template-columns: repeat(2, 1fr); }
+  .iv-rate3 { grid-template-columns: 1fr; }
+  .iv-type-row { flex-direction: column; }
+  .iv-lemma { font-size: 1.4rem; }
+  .iv-flash { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iv-flash, .iv-bar > span { transition: none; }
+}
