@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM20-T04-S03",
+  "fullTestId": "CAM20-T04",
+  "book": 20,
+  "test": 4,
+  "section": 3,
+  "title": "Teaching handwriting",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM20-T04-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "improved fine motor skills"
+        },
+        {
+          "id": "B",
+          "text": "improved memory"
+        },
+        {
+          "id": "C",
+          "text": "improved concentration"
+        },
+        {
+          "id": "D",
+          "text": "improved imagination"
+        },
+        {
+          "id": "E",
+          "text": "improved spatial awareness"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO benefits for children of learning to write did both students find surprising?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T04-S03-Q21",
+          "number": 21,
+          "text": "Which TWO benefits for children of learning to write did both students find surprising?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S03-Q22",
+          "number": 22,
+          "text": "Which TWO benefits for children of learning to write did both students find surprising?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T04-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "not spacing letters correctly"
+        },
+        {
+          "id": "B",
+          "text": "not writing in a straight line"
+        },
+        {
+          "id": "C",
+          "text": "applying too much pressure when writing"
+        },
+        {
+          "id": "D",
+          "text": "confusing letter shapes"
+        },
+        {
+          "id": "E",
+          "text": "writing very slowly"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For children with dyspraxia, which TWO problems with handwriting do the students think are easiest to correct?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T04-S03-Q23",
+          "number": 23,
+          "text": "For children with dyspraxia, which TWO problems with handwriting do the students think are easiest to correct?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM20-T04-S03-Q24",
+          "number": 24,
+          "text": "For children with dyspraxia, which TWO problems with handwriting do the students think are easiest to correct?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM20-T04-S03-G03",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Teaching handwriting"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM20-T04-S03-Q25",
+          "number": 25,
+          "text": "What does the woman say about using laptops to teach writing to children with dyslexia?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "Children often lack motivation to learn that way."
+            },
+            {
+              "id": "B",
+              "text": "Children become fluent relatively quickly."
+            },
+            {
+              "id": "C",
+              "text": "Children react more positively if they make a mistake."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T04-S03-Q26",
+          "number": 26,
+          "text": "When discussing whether to teach cursive or print writing, the woman thinks that",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "Cursive writing disadvantages a certain group of children."
+            },
+            {
+              "id": "B",
+              "text": "Print writing is associated with lower academic performance."
+            },
+            {
+              "id": "C",
+              "text": "Most teachers in the UK prefer a traditional approach to handwriting."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T04-S03-Q27",
+          "number": 27,
+          "text": "According to the students, what impact does poor handwriting have on exam performance?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "There is evidence to suggest grades are affected by poor handwriting."
+            },
+            {
+              "id": "B",
+              "text": "Neat handwriting is less important now than it used to be."
+            },
+            {
+              "id": "C",
+              "text": "Candidates write more slowly and produce shorter answers."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T04-S03-Q28",
+          "number": 28,
+          "text": "What prediction does the man make about the future of handwriting?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "Touch typing will be taught before writing by hand."
+            },
+            {
+              "id": "B",
+              "text": "Children will continue to learn to write by hand."
+            },
+            {
+              "id": "C",
+              "text": "People will dislike handwriting on digital devices."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T04-S03-Q29",
+          "number": 29,
+          "text": "The woman is concerned that relying on digital devices has made it difficult for her to",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "take detailed notes."
+            },
+            {
+              "id": "B",
+              "text": "spell and punctuate."
+            },
+            {
+              "id": "C",
+              "text": "read old documents."
+            }
+          ]
+        },
+        {
+          "id": "CAM20-T04-S03-Q30",
+          "number": 30,
+          "text": "How do the students feel about their own handwriting?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "concerned they are unable to write quickly"
+            },
+            {
+              "id": "B",
+              "text": "embarrassed by comments made about it"
+            },
+            {
+              "id": "C",
+              "text": "regretful that they have lost the habit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

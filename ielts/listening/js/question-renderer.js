@@ -82,7 +82,12 @@ function renderGroup(g, ctx) {
   // Danh sách lựa chọn dùng chung (matching / map / plan) hiển thị một lần.
   // Matching có hai heading: heading đầu là tên hộp lựa chọn, heading sau là tên danh sách câu.
   const headings = blocks.filter((b) => b && b.type === 'heading');
-  const box = opts.length && hasSelect && !(isMap && lettersOnly) ? optionBox(opts) : null;
+  let box = opts.length && hasSelect && !(isMap && lettersOnly) ? optionBox(opts) : null;
+  if (box && g.type === 'flowchart_completion') {
+    // Hộp lựa chọn thu gọn/mở lại được, đặt trên lưu đồ, không nổi đè lên câu hỏi.
+    box = el('details', { class: 'il-optdetails', open: true },
+      el('summary', { lang: 'vi' }, `Hộp lựa chọn ${opts[0].id}–${opts[opts.length - 1].id}`, el('span', { class: 'il-optdetails-hint' }, ' (bấm để thu gọn / mở lại)')), box);
+  }
   const boxAfter = box && !isMap && headings.length >= 2 ? headings[0] : null;
   if (box && !boxAfter && !isMap) body.append(box);
   const rest = () => g.questions.filter((q) => !placed.has(q.number));
@@ -100,6 +105,22 @@ function renderGroup(g, ctx) {
       box,
       el('div', { class: 'il-qlist' }, rest().map((q) => questionRow(q, gctx))));
     body.append(el('div', { class: 'il-map' }, el('div', { class: 'il-map-fig' }, fig), panel));
+  } else if (g.type === 'flowchart_completion') {
+    // Lưu đồ: mỗi paragraph là một bước (kể cả bước không có chỗ trống), nối dọc bằng mũi tên CSS.
+    // Một bước có thể chứa nhiều {{n}}: inline() duyệt hết mọi placeholder trong đoạn.
+    let flow = null;
+    for (const b of blocks) {
+      if (b && b.type === 'paragraph') {
+        if (!flow) { flow = el('ol', { class: 'il-flow', 'aria-label': 'Lưu đồ (các bước từ trên xuống)', lang: 'en' }); body.append(flow); }
+        const gaps = gapsIn(b.text);
+        flow.append(el('li', { class: 'il-flow-step' + (gaps.length ? ' has-gap' : ''), 'data-gaps': gaps.join(',') },
+          el('div', { class: 'il-flow-box' }, inline(b.text, gctx))));
+        continue;
+      }
+      flow = null;
+      const n = renderBlock(b, gctx);
+      if (n) body.append(n);
+    }
   } else {
     for (const b of blocks) {
       const n = renderBlock(b, gctx);

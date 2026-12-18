@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T04-S03",
+  "fullTestId": "CAM18-T04",
+  "book": 18,
+  "test": 4,
+  "section": 3,
+  "title": "Cambridge 18 - Test 4 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T04-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "solving problems"
+        },
+        {
+          "id": "B",
+          "text": "following instructions"
+        },
+        {
+          "id": "C",
+          "text": "working cooperatively"
+        },
+        {
+          "id": "D",
+          "text": "learning through play"
+        },
+        {
+          "id": "E",
+          "text": "developing hand-eye coordination"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO educational skills were shown in the video of children doing origami?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T04-S03-Q21",
+          "number": 21,
+          "text": "Which TWO educational skills were shown in the video of children doing origami?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S03-Q22",
+          "number": 22,
+          "text": "Which TWO educational skills were shown in the video of children doing origami?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T04-S03-G02",
+      "type": "matching",
+      "instruction": "Which comment do the students make about each of the following children in the video? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 23–27.",
+      "questionNumbers": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "demonstrated independence"
+        },
+        {
+          "id": "B",
+          "text": "asked for teacher support"
+        },
+        {
+          "id": "C",
+          "text": "developed a competitive attitude"
+        },
+        {
+          "id": "D",
+          "text": "seemed to find the activity calming"
+        },
+        {
+          "id": "E",
+          "text": "seemed pleased with the results"
+        },
+        {
+          "id": "F",
+          "text": "seemed confused"
+        },
+        {
+          "id": "G",
+          "text": "seemed to find the activity easy"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Comments"
+        },
+        {
+          "type": "heading",
+          "text": "Children"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T04-S03-Q23",
+          "number": 23,
+          "text": "Sid",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S03-Q24",
+          "number": 24,
+          "text": "Jack",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S03-Q25",
+          "number": 25,
+          "text": "Naomi",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S03-Q26",
+          "number": 26,
+          "text": "Anya",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T04-S03-Q27",
+          "number": 27,
+          "text": "Zara",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T04-S03-G03",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [],
+      "questions": [
+        {
+          "id": "CAM18-T04-S03-Q28",
+          "number": 28,
+          "text": "Before starting an origami activity in class, the students think it is important for the teacher to",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "make models that demonstrate the different stages."
+            },
+            {
+              "id": "B",
+              "text": "check children understand the terminology involved."
+            },
+            {
+              "id": "C",
+              "text": "tell children not to worry if they find the activity difficult."
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T04-S03-Q29",
+          "number": 29,
+          "text": "The students agree that some teachers might be unwilling to use origami in class because",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "they may not think that crafts are important."
+            },
+            {
+              "id": "B",
+              "text": "they may not have the necessary skills."
+            },
+            {
+              "id": "C",
+              "text": "they may worry that it will take up too much time."
+            }
+          ]
+        },
+        {
+          "id": "CAM18-T04-S03-Q30",
+          "number": 30,
+          "text": "Why do the students decide to use origami in their maths teaching practice?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "to correct a particular misunderstanding"
+            },
+            {
+              "id": "B",
+              "text": "to set a challenge"
+            },
+            {
+              "id": "C",
+              "text": "to introduce a new concept"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

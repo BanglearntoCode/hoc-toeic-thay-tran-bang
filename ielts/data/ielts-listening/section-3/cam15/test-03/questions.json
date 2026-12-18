@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T03-S03",
+  "fullTestId": "CAM15-T03",
+  "book": 15,
+  "test": 3,
+  "section": 3,
+  "title": "What Hazel should analyse about items in newspapers",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T03-S03-G01",
+      "type": "note_completion",
+      "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "questionNumbers": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 0,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Hazel should analyse about items in newspapers:"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "what {{21}} the item is on"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "the {{22}} of the item, including the headline"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "any {{23}} accompanying the item"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "the {{24}} of the item, e.g. what’s made prominent"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "the writer’s main {{25}}"
+        },
+        {
+          "type": "bullet",
+          "level": 1,
+          "text": "the {{26}} the writer may make about the reader"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T03-S03-Q21",
+          "number": 21,
+          "text": "what {{21}} the item is on",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S03-Q22",
+          "number": 22,
+          "text": "the {{22}} of the item, including the headline",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S03-Q23",
+          "number": 23,
+          "text": "any {{23}} accompanying the item",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S03-Q24",
+          "number": 24,
+          "text": "the {{24}} of the item, e.g. what’s made prominent",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S03-Q25",
+          "number": 25,
+          "text": "the writer’s main {{25}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S03-Q26",
+          "number": 26,
+          "text": "the {{26}} the writer may make about the reader",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T03-S03-G02",
+      "type": "matching",
+      "instruction": "What does Hazel decide to do about each of the following types of articles? Write the correct letter, A, B or C, next to Questions 27–30.",
+      "questionNumbers": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": true
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "She will definitely look for a suitable article."
+        },
+        {
+          "id": "B",
+          "text": "She may look for a suitable article."
+        },
+        {
+          "id": "C",
+          "text": "She definitely won't look for an article."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Types of articles"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T03-S03-Q27",
+          "number": 27,
+          "text": "national news item",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S03-Q28",
+          "number": 28,
+          "text": "editorial",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S03-Q29",
+          "number": 29,
+          "text": "human interest",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S03-Q30",
+          "number": 30,
+          "text": "arts",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

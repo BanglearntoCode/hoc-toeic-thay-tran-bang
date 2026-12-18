@@ -33,7 +33,9 @@
           "title": "Section 3",
           "subtitle": "Academic Conversation",
           "description": "Hội thoại trong môi trường học thuật.",
-          "status": "coming_soon"
+          "status": "available",
+          "index": "ielts-listening/section-3/index.json",
+          "scorer": "ielts-listening/section-3/tools/score.mjs"
         },
         {
           "id": "section-4",

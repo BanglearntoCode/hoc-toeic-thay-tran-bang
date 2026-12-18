@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM18-T03-S03",
+  "fullTestId": "CAM18-T03",
+  "book": 18,
+  "test": 3,
+  "section": 3,
+  "title": "Cambridge 18 - Test 3 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM18-T03-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Their actions were ineffective."
+        },
+        {
+          "id": "B",
+          "text": "They are still influential today."
+        },
+        {
+          "id": "C",
+          "text": "They have received unfair criticism."
+        },
+        {
+          "id": "D",
+          "text": "They were proved right."
+        },
+        {
+          "id": "E",
+          "text": "Their attitude is understandable."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO opinions about the Luddites do the students express?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T03-S03-Q21",
+          "number": 21,
+          "text": "Which TWO opinions about the Luddites do the students express?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S03-Q22",
+          "number": 22,
+          "text": "Which TWO opinions about the Luddites do the students express?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T03-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "Work will be more rewarding."
+        },
+        {
+          "id": "B",
+          "text": "Unemployment will fall."
+        },
+        {
+          "id": "C",
+          "text": "People will want to delay retiring."
+        },
+        {
+          "id": "D",
+          "text": "Working hours will be shorter."
+        },
+        {
+          "id": "E",
+          "text": "People will change jobs more frequently."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO predictions about the future of work are the students doubtful about?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T03-S03-Q23",
+          "number": 23,
+          "text": "Which TWO predictions about the future of work are the students doubtful about?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S03-Q24",
+          "number": 24,
+          "text": "Which TWO predictions about the future of work are the students doubtful about?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM18-T03-S03-G03",
+      "type": "matching",
+      "instruction": "What comment do the students make about each of the following jobs? Choose SIX answers from the box and write the correct letter, A–G, next to Questions 25–30.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "These jobs are likely to be at risk."
+        },
+        {
+          "id": "B",
+          "text": "Their role has become more interesting in recent years."
+        },
+        {
+          "id": "C",
+          "text": "The number of people working in this sector has fallen dramatically."
+        },
+        {
+          "id": "D",
+          "text": "This job will require more qualifications."
+        },
+        {
+          "id": "E",
+          "text": "Higher disposable income has led to a huge increase in jobs."
+        },
+        {
+          "id": "F",
+          "text": "There is likely to be a significant rise in demand for this service."
+        },
+        {
+          "id": "G",
+          "text": "Both employment and productivity have risen."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Comments"
+        },
+        {
+          "type": "heading",
+          "text": "Jobs"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM18-T03-S03-Q25",
+          "number": 25,
+          "text": "Accountants",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S03-Q26",
+          "number": 26,
+          "text": "Hairdressers",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S03-Q27",
+          "number": 27,
+          "text": "Administrative staff",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S03-Q28",
+          "number": 28,
+          "text": "Agricultural workers",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S03-Q29",
+          "number": 29,
+          "text": "Care workers",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM18-T03-S03-Q30",
+          "number": 30,
+          "text": "Bank clerks",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

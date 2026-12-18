@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T02-S03",
+  "fullTestId": "CAM15-T02",
+  "book": 15,
+  "test": 2,
+  "section": 3,
+  "title": "Cambridge 15 - Test 2 - Section 3",
+  "questionRange": [
+    21,
+    30
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T02-S03-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        21,
+        22
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "students from the English department"
+        },
+        {
+          "id": "B",
+          "text": "residents of the local area"
+        },
+        {
+          "id": "C",
+          "text": "the university's teaching staff"
+        },
+        {
+          "id": "D",
+          "text": "potential new students"
+        },
+        {
+          "id": "E",
+          "text": "students from other departments"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO groups of people is the display primarily intended for?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T02-S03-Q21",
+          "number": 21,
+          "text": "Which TWO groups of people is the display primarily intended for?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S03-Q22",
+          "number": 22,
+          "text": "Which TWO groups of people is the display primarily intended for?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T02-S03-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        23,
+        24
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "His speeches inspired others to try to improve society."
+        },
+        {
+          "id": "B",
+          "text": "He used his publications to draw attention to social problems."
+        },
+        {
+          "id": "C",
+          "text": "His novels are well-known now."
+        },
+        {
+          "id": "D",
+          "text": "He was consulted on a number of social issues."
+        },
+        {
+          "id": "E",
+          "text": "His reputation has changed in recent times."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "What are Cathy and Graham’s TWO reasons for choosing the novelist Charles Dickens?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T02-S03-Q23",
+          "number": 23,
+          "text": "What are Cathy and Graham’s TWO reasons for choosing the novelist Charles Dickens?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S03-Q24",
+          "number": 24,
+          "text": "What are Cathy and Graham’s TWO reasons for choosing the novelist Charles Dickens?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T02-S03-G03",
+      "type": "matching",
+      "instruction": "What topic do Cathy and Graham choose to illustrate with each novel? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.",
+      "questionNumbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "poverty"
+        },
+        {
+          "id": "B",
+          "text": "education"
+        },
+        {
+          "id": "C",
+          "text": "Dickens's travels"
+        },
+        {
+          "id": "D",
+          "text": "entertainment"
+        },
+        {
+          "id": "E",
+          "text": "crime and the law"
+        },
+        {
+          "id": "F",
+          "text": "wealth"
+        },
+        {
+          "id": "G",
+          "text": "medicine"
+        },
+        {
+          "id": "H",
+          "text": "a woman’s life"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Topics"
+        },
+        {
+          "type": "heading",
+          "text": "Novels by Dickens"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T02-S03-Q25",
+          "number": 25,
+          "text": "The Pickwick Papers",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S03-Q26",
+          "number": 26,
+          "text": "Oliver Twist",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S03-Q27",
+          "number": 27,
+          "text": "Nicholas Nickleby",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S03-Q28",
+          "number": 28,
+          "text": "Martin Chuzzlewit",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S03-Q29",
+          "number": 29,
+          "text": "Bleak House",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM15-T02-S03-Q30",
+          "number": 30,
+          "text": "Little Dorrit",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}
