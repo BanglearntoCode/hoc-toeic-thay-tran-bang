@@ -64,10 +64,11 @@ function showStart(existing, stale) {
   const types = [...new Set(lesson.questionGroups.map((g) => typeLabel(g.type)))];
   const prev = S.attemptsFor(profile, lesson.id, 'full');
   const mode = (m) => el('label', { class: 'ie-mode' },
-    el('input', { type: 'radio', name: 'ie-mode', value: m, checked: m === 'practice' }),
+    el('input', { type: 'radio', name: 'ie-mode', value: m, checked: m === (param('m') === 'test' ? 'test' : 'practice') }),
     el('span', { class: 'ie-mode-body' },
       el('strong', {}, m === 'practice' ? 'Luyện tập (Practice)' : 'Thi thử (Test)'),
       el('span', {}, m === 'practice' ? 'Đồng hồ đếm xuôi, có thể tạm dừng và tiếp tục.' : `Đếm ngược ${mins} phút, không tạm dừng. Hết giờ bài tự nộp.`)));
+  let vocabBox = null;
   const startBtn = el('button', { class: 'btn btn-lg', type: 'button', onclick: async () => {
     if (existing) {
       const ok = await modal({ title: 'Bỏ bài đang làm?', body: el('p', {}, 'Em đang có một bài làm dở cho bài này. Làm mới sẽ xóa bài làm dở đó (các lần đã nộp vẫn giữ nguyên).'),
@@ -95,8 +96,26 @@ function showStart(existing, stale) {
       existing ? el('p', { class: 'ie-alert ie-alert-warn' }, 'Em đang có bài làm dở (' + (existing.mode === 'test' ? 'Thi thử' : 'Luyện tập') + '). ',
         el('a', { href: selfHref() }, 'Tiếp tục bài đó')) : null,
       el('fieldset', { class: 'ie-modes' }, el('legend', {}, 'Chọn chế độ'), mode('practice'), mode('test')),
+      vocabBox = el('div', { class: 'ie-vocab-pre', hidden: true }),
       el('div', { class: 'ie-btn-row' }, startBtn, prev.length ? el('a', { class: 'btn btn-ghost', href: selfHref('&view=review') }, 'Xem lần nộp trước') : null,
         el('a', { class: 'btn btn-ghost', href: listHref }, 'Về danh sách bài')))));
+  // Trước khi đọc (không bắt buộc): chỉ hiện liên kết, không có nghĩa từ hay đáp án; đồng hồ chưa chạy.
+  vocabIds().then((ids) => {
+    if (!ids.has(lesson.id) || !vocabBox || !vocabBox.isConnected) return;
+    const v = (mode) => 'vocab.html?l=' + encodeURIComponent(lesson.id) + (mode ? '&mode=' + mode : '');
+    vocabBox.replaceChildren(el('p', { class: 'ie-label' }, 'Trước khi đọc (không bắt buộc)'),
+      el('div', { class: 'ie-btn-row' }, el('a', { class: 'btn btn-sm btn-outline', href: v('learn') + '&kind=quick' }, 'Học nhanh 20 từ'),
+        el('a', { class: 'btn btn-sm btn-outline', href: v('quiz') }, 'Quiz từ vựng'), el('a', { class: 'btn btn-sm btn-ghost', href: v('flash') }, 'Flashcard'), el('a', { class: 'btn btn-sm btn-ghost', href: v() }, 'Tổng quan từ vựng')),
+      el('p', { class: 'ie-muted ie-small' }, 'Học từ không tính giờ và không ảnh hưởng điểm Reading. Em có thể bắt đầu đọc ngay.'));
+    vocabBox.hidden = false;
+  });
+}
+
+// Vocabulary v3 (tải động; dữ liệu từ vựng lỗi thì Reading vẫn chạy bình thường).
+let vocabIdsP = null;
+function vocabIds() {
+  if (!vocabIdsP) vocabIdsP = import('./vocab/hooks.js').then((V) => V.vocabLessonIds()).catch(() => new Set());
+  return vocabIdsP;
 }
 
 function newDraft(mode, extra) {
@@ -453,7 +472,7 @@ class Review {
     active = this;
     this.app = app;
     this.pv = new PassageView(this.passagePane, lesson, { highlights: a.highlights || [], editable: false });
-    this.tabs = [['overview', 'Tổng quan'], ['review', 'Chữa bài'], ['vocab', 'Từ vựng'], ['retry', 'Làm lại câu sai']];
+    this.tabs = [['overview', 'Tổng quan'], ['review', 'Chữa bài'], ['vocab', 'Cụm từ trong đáp án'], ['words', 'Ôn từ vựng'], ['retry', 'Làm lại câu sai']];
     this.tabBar = el('div', { class: 'ie-rtabs', role: 'tablist', 'aria-label': 'Kết quả' }, this.tabs.map(([id, label]) =>
       el('button', { type: 'button', role: 'tab', class: 'ie-rtab', 'data-rtab': id, id: 'ie-rtab-' + id, 'aria-controls': 'ie-rpanel', onclick: () => this.show(id) }, label)));
     this.panel = el('div', { class: 'ie-rpanel', id: 'ie-rpanel', role: 'tabpanel' });
@@ -468,6 +487,14 @@ class Review {
     this.off.push(() => this.unsub());
     const retryDraft = S.draftsFor(ctx.profile, lesson.id).find((x) => x.d.mode === 'retry' && x.d.parentAttemptId === a.attemptId);
     this.show(retryDraft ? 'retry' : 'overview');
+    // Mở từ phần ôn từ vựng: tô đúng vị trí từ trong đoạn (vp = paragraphId, vo = vị trí ký tự, vn = độ dài).
+    const vp = param('vp'), vo = Number(param('vo')), vn = Number(param('vn'));
+    const para = vp && lesson.paragraphs.find((x) => x.id === vp);
+    if (para && Number.isInteger(vo) && Number.isInteger(vn) && vn > 0 && vn < 80) {
+      const tabs = $('.ie-mtabs', app);
+      if (tabs && getComputedStyle(tabs).display !== 'none') $('.ie-mtab[data-tab="passage"]', app).click();
+      this.pv.showEvidence({ paragraphId: vp, quote: para.text.slice(vo, vo + vn), start: vo, role: 'proof' });
+    }
   }
 
   show(id) {
@@ -559,6 +586,20 @@ class Review {
       el('tbody', {}, v.map((w) => el('tr', {},
         el('th', { scope: 'row', lang: 'en' }, w.term), el('td', { lang: 'en' }, w.meaningEn), el('td', {}, w.meaningVi),
         el('td', {}, w.question ? el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => { this.filter = 'all'; this.show('review'); const t = $('#ie-r-' + w.question, this.app); if (t) { t.scrollIntoView({ block: 'center' }); t.classList.add('is-flash'); } } }, 'Câu ' + w.question) : ''))))));
+  }
+
+  tab_words() {
+    const a = this.a, lid = ctx.lesson.id;
+    const box = el('div', { class: 'ie-vocab-post' }, el('p', { class: 'ie-muted' }, 'Đang kiểm tra bộ từ vựng…'));
+    vocabIds().then((ids) => {
+      if (!ids.has(lid)) { box.replaceChildren(el('p', { class: 'ie-muted' }, 'Bài này chưa có bộ từ vựng. Danh sách cụm từ dùng trong đáp án nằm ở tab “Cụm từ trong đáp án”.')); return; }
+      const v = (extra) => 'vocab.html?l=' + encodeURIComponent(lid) + extra;
+      box.replaceChildren(
+        el('p', {}, 'Ôn 20 từ của bài theo lần nộp này, ưu tiên từ liên quan tới câu sai hoặc bỏ trống: điền đúng dạng trong câu gốc, chọn nghĩa, chọn cách diễn đạt gần nghĩa và gõ từ gốc. Kết quả lưu riêng, không đổi điểm Reading.'),
+        el('div', { class: 'ie-btn-row' }, el('a', { class: 'btn', href: v('&mode=review&a=' + encodeURIComponent(a.attemptId)) }, 'Ôn từ theo lần nộp này'),
+          el('a', { class: 'btn btn-ghost', href: v('&mode=flash') }, 'Flashcard'), el('a', { class: 'btn btn-ghost', href: v('') }, 'Tổng quan từ vựng')));
+    });
+    return box;
   }
 
   tab_retry() {

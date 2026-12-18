@@ -189,7 +189,7 @@ export class PassageView {
     if (prev) this.paint(prev);
     const text = this.textById[ev.paragraphId];
     if (text == null) return false;
-    const start = text.indexOf(ev.quote);
+    const start = Number.isInteger(ev.start) && text.startsWith(ev.quote, ev.start) ? ev.start : text.indexOf(ev.quote);
     if (start < 0) return false;
     this.evidence = { pid: ev.paragraphId, start, end: start + ev.quote.length, role: ev.role };
     this.paint(ev.paragraphId);

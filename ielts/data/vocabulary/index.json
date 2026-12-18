@@ -1,0 +1,64 @@
+{
+  "version": 3,
+  "readingSchemaVersion": 2,
+  "dictionary": "dictionary.json",
+  "lessons": [
+    {
+      "lessonId": "ielts-r-p1-01",
+      "title": "The Impact of the Potato",
+      "topic": "Food and agriculture",
+      "lesson": "lessons/lesson-01.json",
+      "quiz": "quizzes/lesson-01.json"
+    },
+    {
+      "lessonId": "ielts-r-p1-02",
+      "title": "The Thames Tunnel",
+      "topic": "Transport and engineering",
+      "lesson": "lessons/lesson-02.json",
+      "quiz": "quizzes/lesson-02.json"
+    },
+    {
+      "lessonId": "ielts-r-p1-03",
+      "title": "Sydney Opera House",
+      "topic": "Arts and architecture",
+      "lesson": "lessons/lesson-03.json",
+      "quiz": "quizzes/lesson-03.json"
+    },
+    {
+      "lessonId": "ielts-r-p1-04",
+      "title": "How Popcorn Came to the Cinema",
+      "topic": "Media and business",
+      "lesson": "lessons/lesson-04.json",
+      "quiz": "quizzes/lesson-04.json"
+    },
+    {
+      "lessonId": "ielts-r-p1-05",
+      "title": "The Tea Clipper Races",
+      "topic": "Trade and shipping",
+      "lesson": "lessons/lesson-05.json",
+      "quiz": "quizzes/lesson-05.json"
+    },
+    {
+      "lessonId": "ielts-r-p1-06",
+      "title": "The Whale Goes to Court",
+      "topic": "Law and science",
+      "lesson": "lessons/lesson-06.json",
+      "quiz": "quizzes/lesson-06.json"
+    },
+    {
+      "lessonId": "ielts-r-p1-07",
+      "title": "The Lord Howe Island Stick Insect",
+      "topic": "Wildlife conservation",
+      "lesson": "lessons/lesson-07.json",
+      "quiz": "quizzes/lesson-07.json"
+    },
+    {
+      "lessonId": "ielts-r-p1-08",
+      "title": "Carnivorous Plants",
+      "topic": "Biology and environment",
+      "lesson": "lessons/lesson-08.json",
+      "quiz": "quizzes/lesson-08.json"
+    }
+  ],
+  "config": "config.json"
+}

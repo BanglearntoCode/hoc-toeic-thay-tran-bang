@@ -39,6 +39,19 @@ async function hub() {
         el('p', { class: 'ie-muted ie-small' }, `${n} phần đang mở · ${course.track || ''}`),
         el('a', { class: 'btn ie-tile-go', href }, 'Vào luyện ', el('span', { class: 'ie-sr' }, s.title), icon('arrow')));
     })));
+  vocabTile();
+}
+
+// Kho từ vựng (Vocabulary v3): tải động, lỗi thì bỏ qua để trang IELTS chạy như cũ.
+async function vocabTile() {
+  let V; try { V = await import('./vocab/hooks.js'); await V.vocabLessonIds(); } catch (e) { return; }
+  const p = S.activeProfile();
+  const due = el('p', { class: 'ie-muted ie-small ie-vocab-due' }, p ? 'Đang đếm thẻ đến hạn…' : 'Chọn học sinh để xem số thẻ đến hạn.');
+  root.append(el('section', { class: 'ie-card ie-vocab-entry', 'aria-labelledby': 'ie-vocab-h' },
+    el('h2', { id: 'ie-vocab-h', class: 'ie-h3' }, 'Kho từ vựng của tôi'),
+    el('p', { class: 'ie-muted' }, 'Từ vựng của các bài Reading: học thẻ, flashcard ôn theo lịch, quiz trước khi đọc.'), due,
+    el('a', { class: 'btn btn-sm', href: 'vocab.html' }, 'Mở kho từ vựng')));
+  if (p) V.dueCount(p.id).then((n) => { due.textContent = n ? `${n} thẻ đến hạn ôn` : 'Chưa có thẻ nào đến hạn ôn.'; }).catch(() => { due.textContent = 'Không đọc được tiến độ từ vựng trên thiết bị.'; });
 }
 
 // ---------- Reading: các Passage + thống kê ----------
@@ -75,6 +88,7 @@ async function reading() {
           : el('p', { class: 'ie-muted' }, 'Chọn hoặc nhập học sinh để xem thống kê.'),
         el('p', { class: 'ie-muted ie-small' }, 'Chỉ tính các lần nộp bài đầy đủ; không tính bài làm dở và lần luyện lại câu sai. Độ chính xác = tổng câu đúng / tổng câu đã chấm.'),
         profilesTable(allLessonIds)));
+    vocabTile();
   };
   render();
 }
@@ -105,6 +119,8 @@ async function passage() {
   const crumb = document.getElementById('ie-crumb-current'); if (crumb) crumb.textContent = meta.title;
   const lessonHref = (l, extra) => `lesson.html?p=${encodeURIComponent(pid)}&l=${encodeURIComponent(l.id)}${extra || ''}`;
 
+  let vocabIds = new Set();
+  import('./vocab/hooks.js').then((V) => V.vocabLessonIds()).then((ids) => { vocabIds = ids; render(); }).catch(() => {});
   const render = () => {
     const p = S.activeProfile();
     root.replaceChildren(profileBar(render), el('ol', { class: 'ie-lessons' }, lessons.map((l, i) => {
@@ -132,6 +148,7 @@ async function passage() {
             : el('a', { class: 'btn btn-sm', href: lessonHref(l, atts.length ? '&start=1' : '') }, atts.length ? 'Làm lại' : 'Làm bài', el('span', { class: 'ie-sr' }, ' ' + l.title)),
           atts.length ? el('a', { class: 'btn btn-sm btn-outline', href: lessonHref(l, '&view=review') }, 'Xem lại', el('span', { class: 'ie-sr' }, ' ' + l.title)) : null,
           hasDraft && atts.length ? el('a', { class: 'btn btn-sm btn-ghost', href: lessonHref(l, '&start=1') }, 'Làm lại', el('span', { class: 'ie-sr' }, ' ' + l.title)) : null,
+          vocabIds.has(l.id) ? el('a', { class: 'btn btn-sm btn-ghost ie-vocab-link', href: 'vocab.html?l=' + encodeURIComponent(l.id) }, 'Từ vựng', el('span', { class: 'ie-sr' }, ' ' + l.title)) : null,
           pick));
     })));
   };

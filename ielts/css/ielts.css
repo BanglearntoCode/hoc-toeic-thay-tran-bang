@@ -214,7 +214,7 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 /* Kết quả */
 .ie-review .ie-pane-questions { padding-top: 0; padding-bottom: 40px; }
 .ie-attempt-pick select { width: auto; max-width: 300px; padding: 7px 8px; font-size: .88rem; }
-.ie-rtabs { position: sticky; top: 0; z-index: 3; display: flex; gap: 4px; background: #fbfbfc; padding: 12px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; }
+.ie-rtabs { position: sticky; top: 0; z-index: 3; display: flex; gap: 4px; background: #fbfbfc; padding: 12px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; flex-wrap: wrap; }
 .ie-rtab { font: inherit; font-size: .9rem; font-weight: 700; border: 1px solid var(--border); background: #fff; border-radius: 99px; padding: 7px 14px; cursor: pointer; white-space: nowrap; color: var(--text); }
 .ie-rtab[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
 .ie-score { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
