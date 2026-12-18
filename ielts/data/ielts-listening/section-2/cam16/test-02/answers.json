@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM16-T02-S02",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "book",
+      "reference": "Cambridge IELTS 16 Academic, Test 2, Listening Part 2, Questions 11–20, p. 123"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        11
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "C"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        12
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "B"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        13
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        14
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        15
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "C"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        16
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "D"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        17
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        18
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "B"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    },
+    {
+      "questionNumbers": [
+        19,
+        20
+      ],
+      "mode": "unordered_set",
+      "acceptedAnswers": [
+        "B",
+        "C"
+      ],
+      "sourceIds": [
+        "src1"
+      ],
+      "verificationStatus": "official"
+    }
+  ]
+}

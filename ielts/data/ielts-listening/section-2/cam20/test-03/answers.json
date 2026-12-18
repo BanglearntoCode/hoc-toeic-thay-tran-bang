@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "testId": "CAM20-T03-S02",
+  "maxScore": 10,
+  "sources": [
+    {
+      "id": "src1",
+      "kind": "web",
+      "reference": "https://www.band9prep.com/ielts-listening-answers/cambridge-20-test-3"
+    },
+    {
+      "id": "src2",
+      "kind": "web",
+      "reference": "https://ieltsbeacon.com/ielts-answers/listening/cambridge-ielts-20-test-3/"
+    }
+  ],
+  "items": [
+    {
+      "questionNumbers": [
+        11
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "B"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        12
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        13
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        14
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "C"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        15
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "B"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        16
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "C"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        17
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "B"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        18
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        19
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "G"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    },
+    {
+      "questionNumbers": [
+        20
+      ],
+      "mode": "choice",
+      "acceptedAnswers": [
+        "E"
+      ],
+      "sourceIds": [
+        "src1",
+        "src2"
+      ],
+      "verificationStatus": "cross_checked"
+    }
+  ]
+}

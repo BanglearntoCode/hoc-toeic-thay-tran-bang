@@ -8,7 +8,7 @@ export class ScoreError extends Error {}
 export function collectResponses(questions, raw) {
   const out = {};
   for (const g of questions.groups) {
-    if (g.questions.length && g.questions.every((q) => q.inputType === 'checkbox_group')) {
+    if (isSetGroup(g)) {
       if (Array.isArray(raw[g.id])) out[g.id] = raw[g.id].filter((v) => typeof v === 'string');
       continue;
     }
@@ -21,14 +21,54 @@ export function collectResponses(questions, raw) {
 export function answeredNumbers(questions, raw) {
   const set = new Set();
   for (const g of questions.groups) {
-    if (g.questions.length && g.questions.every((q) => q.inputType === 'checkbox_group')) {
-      const k = Array.isArray(raw[g.id]) ? raw[g.id].length : 0;
+    if (isSetGroup(g)) {
+      const k = Array.isArray(raw[g.id]) ? new Set(raw[g.id].filter((v) => typeof v === 'string' && v.trim())).size : 0;
       g.questionNumbers.slice().sort((a, b) => a - b).slice(0, k).forEach((n) => set.add(n));
       continue;
     }
     for (const q of g.questions) if (typeof raw[q.id] === 'string' && raw[q.id].trim()) set.add(q.number);
   }
   return set;
+}
+
+export const isSetGroup = (g) => g.questions.length > 0 && g.questions.every((q) => q.inputType === 'checkbox_group');
+
+/**
+ * Tình trạng điền bài theo đơn vị hiển thị:
+ *   blanks: số câu đơn còn trống; sets: [{ g, nums, picked, need }] cho nhóm chọn nhiều đáp án;
+ *   partial: Set các số câu thuộc nhóm mới chọn một phần (cả cặp cùng hiển thị “một phần”).
+ */
+export function fillStatus(questions, raw) {
+  const blanks = [], sets = [], partial = new Set();
+  for (const g of questions.groups) {
+    if (isSetGroup(g)) {
+      const nums = g.questionNumbers.slice().sort((a, b) => a - b);
+      const need = Number.isInteger(g.constraints && g.constraints.selectCount) ? g.constraints.selectCount : nums.length;
+      const picked = Array.isArray(raw[g.id]) ? new Set(raw[g.id].filter((v) => typeof v === 'string' && v.trim())).size : 0;
+      sets.push({ g, nums, picked, need });
+      if (picked > 0 && picked < need) nums.forEach((n) => partial.add(n));
+      continue;
+    }
+    for (const q of g.questions) if (!(typeof raw[q.id] === 'string' && raw[q.id].trim())) blanks.push(q.number);
+  }
+  return { blanks, sets, partial };
+}
+
+/**
+ * Đếm đúng / sai / bỏ trống từ kết quả scoreTest (README của database):
+ *  - wrongQuestions, unansweredQuestions chỉ gồm câu đơn;
+ *  - mỗi groupResults: bỏ trống += unanswered, sai += missing − unanswered.
+ * Tổng luôn phải bằng maxScore.
+ */
+export function tally(result) {
+  if (!result || result.status !== 'scored') return null;
+  const gr = result.groupResults || [];
+  const correct = result.correctCount;
+  const blank = (result.unansweredQuestions || []).length + gr.reduce((s, g) => s + (g.unanswered || 0), 0);
+  const wrong = (result.wrongQuestions || []).length + gr.reduce((s, g) => s + ((g.missing || 0) - (g.unanswered || 0)), 0);
+  const ok = correct + wrong + blank === result.maxScore;
+  if (!ok) console.warn('[IELTS Listening] Tổng đúng + sai + trống không bằng điểm tối đa', { correct, wrong, blank, max: result.maxScore });
+  return { correct, wrong, blank, ok };
 }
 
 /**

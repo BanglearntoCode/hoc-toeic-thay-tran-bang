@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM16-T03-S02",
+  "fullTestId": "CAM16-T03",
+  "book": 16,
+  "test": 3,
+  "section": 2,
+  "title": "Cambridge 16 - Test 3 - Section 2",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.mp3",
+  "groups": [
+    {
+      "id": "CAM16-T03-S02-G01",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        11,
+        12
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "the active lifestyle"
+        },
+        {
+          "id": "B",
+          "text": "the above-average salaries"
+        },
+        {
+          "id": "C",
+          "text": "the flexible working opportunities"
+        },
+        {
+          "id": "D",
+          "text": "the opportunities for overseas travel"
+        },
+        {
+          "id": "E",
+          "text": "the chance to be in a natural environment"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "According to Megan, what are the TWO main advantages of working in the agriculture and horticulture sectors?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T03-S02-Q11",
+          "number": 11,
+          "text": "According to Megan, what are the TWO main advantages of working in the agriculture and horticulture sectors?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S02-Q12",
+          "number": 12,
+          "text": "According to Megan, what are the TWO main advantages of working in the agriculture and horticulture sectors?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T03-S02-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        13,
+        14
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "the increasing risk of accidents"
+        },
+        {
+          "id": "B",
+          "text": "being in a very quiet location"
+        },
+        {
+          "id": "C",
+          "text": "difficult weather conditions at times"
+        },
+        {
+          "id": "D",
+          "text": "the cost of housing"
+        },
+        {
+          "id": "E",
+          "text": "the level of physical fitness required"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO of the following are likely to be disadvantages for people working outdoors?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T03-S02-Q13",
+          "number": 13,
+          "text": "Which TWO of the following are likely to be disadvantages for people working outdoors?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S02-Q14",
+          "number": 14,
+          "text": "Which TWO of the following are likely to be disadvantages for people working outdoors?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM16-T03-S02-G03",
+      "type": "matching",
+      "instruction": "What information does Megan give about each of the following job opportunities? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.",
+      "questionNumbers": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": false
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "not a permanent job"
+        },
+        {
+          "id": "B",
+          "text": "involves leading a team"
+        },
+        {
+          "id": "C",
+          "text": "experience not essential"
+        },
+        {
+          "id": "D",
+          "text": "intensive work but also fun"
+        },
+        {
+          "id": "E",
+          "text": "chance to earn more through overtime"
+        },
+        {
+          "id": "F",
+          "text": "chance for rapid promotion"
+        },
+        {
+          "id": "G",
+          "text": "accommodation available"
+        },
+        {
+          "id": "H",
+          "text": "local travel involved"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Information"
+        },
+        {
+          "type": "heading",
+          "text": "Job opportunities"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM16-T03-S02-Q15",
+          "number": 15,
+          "text": "Fresh food commercial manager",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S02-Q16",
+          "number": 16,
+          "text": "Agronomist",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S02-Q17",
+          "number": 17,
+          "text": "Fresh produce buyer",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S02-Q18",
+          "number": 18,
+          "text": "Garden centre sales manager",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S02-Q19",
+          "number": 19,
+          "text": "Tree technician",
+          "inputType": "select",
+          "options": []
+        },
+        {
+          "id": "CAM16-T03-S02-Q20",
+          "number": 20,
+          "text": "Farm worker",
+          "inputType": "select",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

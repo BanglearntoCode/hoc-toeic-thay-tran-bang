@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T03-S02",
+  "fullTestId": "CAM15-T03",
+  "book": 15,
+  "test": 3,
+  "section": 2,
+  "title": "Street Play Scheme",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T03-S02-G01",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Street Play Scheme"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T03-S02-Q11",
+          "number": 11,
+          "text": "When did the Street Play Scheme first take place?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "two years ago"
+            },
+            {
+              "id": "B",
+              "text": "three years ago"
+            },
+            {
+              "id": "C",
+              "text": "six years ago"
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T03-S02-Q12",
+          "number": 12,
+          "text": "How often is Beechwood Road closed to traffic now?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "once a week"
+            },
+            {
+              "id": "B",
+              "text": "on Saturdays and Sundays"
+            },
+            {
+              "id": "C",
+              "text": "once a month"
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T03-S02-Q13",
+          "number": 13,
+          "text": "Who is responsible for closing the road?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "a council official"
+            },
+            {
+              "id": "B",
+              "text": "the police"
+            },
+            {
+              "id": "C",
+              "text": "local wardens"
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T03-S02-Q14",
+          "number": 14,
+          "text": "Residents who want to use their cars",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "have to park in another street."
+            },
+            {
+              "id": "B",
+              "text": "must drive very slowly."
+            },
+            {
+              "id": "C",
+              "text": "need permission from a warden."
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T03-S02-Q15",
+          "number": 15,
+          "text": "Alice says that Street Play Schemes are most needed in",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "wealthy areas."
+            },
+            {
+              "id": "B",
+              "text": "quiet suburban areas."
+            },
+            {
+              "id": "C",
+              "text": "areas with heavy traffic."
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T03-S02-Q16",
+          "number": 16,
+          "text": "What has been the reaction of residents who are not parents?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "Many of them were unhappy at first."
+            },
+            {
+              "id": "B",
+              "text": "They like seeing children play in the street."
+            },
+            {
+              "id": "C",
+              "text": "They are surprised by the lack of noise."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T03-S02-G02",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        17,
+        18
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "increased physical activity"
+        },
+        {
+          "id": "B",
+          "text": "increased sense of independence"
+        },
+        {
+          "id": "C",
+          "text": "opportunity to learn new games"
+        },
+        {
+          "id": "D",
+          "text": "opportunity to be part of a community"
+        },
+        {
+          "id": "E",
+          "text": "opportunity to make new friends"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO benefits for children does Alice think are the most important?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T03-S02-Q17",
+          "number": 17,
+          "text": "Which TWO benefits for children does Alice think are the most important?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S02-Q18",
+          "number": 18,
+          "text": "Which TWO benefits for children does Alice think are the most important?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T03-S02-G03",
+      "type": "multiple_choice",
+      "instruction": "Choose TWO letters, A–E.",
+      "questionNumbers": [
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 2,
+        "allowReuse": null
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": "more shoppers"
+        },
+        {
+          "id": "B",
+          "text": "improved safety"
+        },
+        {
+          "id": "C",
+          "text": "less air pollution"
+        },
+        {
+          "id": "D",
+          "text": "more relaxed atmosphere"
+        },
+        {
+          "id": "E",
+          "text": "less noise pollution"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Which TWO results of the King Street experiment surprised Alice?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T03-S02-Q19",
+          "number": 19,
+          "text": "Which TWO results of the King Street experiment surprised Alice?",
+          "inputType": "checkbox_group",
+          "options": []
+        },
+        {
+          "id": "CAM15-T03-S02-Q20",
+          "number": 20,
+          "text": "Which TWO results of the King Street experiment surprised Alice?",
+          "inputType": "checkbox_group",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

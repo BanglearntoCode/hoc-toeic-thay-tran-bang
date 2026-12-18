@@ -73,18 +73,64 @@ function renderGroup(g, ctx) {
   const body = el('div', { class: 'il-group-body', lang: 'en' });
   const isSet = g.questions.length && g.questions.every((q) => q.inputType === 'checkbox_group');
   const opts = Array.isArray(g.options) ? g.options : [];
-  // Danh sách lựa chọn dùng chung (matching / map / plan) hiển thị một lần
-  if (opts.length && !isSet && g.questions.some((q) => q.inputType === 'select')) body.append(optionBox(opts));
-  for (const b of g.blocks || []) { const n = renderBlock(b, gctx); if (n) body.append(n); }
-  if (isSet) body.append(checkboxGroup(g, gctx));
-  else {
-    // Câu chưa xuất hiện trong blocks (vd sentence completion / multiple choice ở Section 2–4): vẽ từ questions[].
-    // Câu đã có {{n}} trong blocks thì KHÔNG vẽ thêm questions[].text.
-    const rest = g.questions.filter((q) => !placed.has(q.number));
-    if (rest.length) body.append(el('div', { class: 'il-qlist' }, rest.map((q) => questionRow(q, gctx))));
+  const blocks = Array.isArray(g.blocks) ? g.blocks : [];
+  const hasSelect = !isSet && g.questions.some((q) => q.inputType === 'select');
+  // Bản đồ / sơ đồ: chỉ là ký hiệu chữ cái trên ảnh (text trùng id) → không cần hộp liệt kê lại
+  const lettersOnly = opts.length > 0 && opts.every((o) => !o.text || String(o.text).trim() === o.id);
+  const isMap = hasSelect && blocks.some((b) => b && b.type === 'image');
+  gctx.dupCheck = hasSelect && g.constraints && g.constraints.allowReuse === false && ctx.mode !== 'review' ? () => checkDuplicates(g, gctx) : null;
+  // Danh sách lựa chọn dùng chung (matching / map / plan) hiển thị một lần.
+  // Matching có hai heading: heading đầu là tên hộp lựa chọn, heading sau là tên danh sách câu.
+  const headings = blocks.filter((b) => b && b.type === 'heading');
+  const box = opts.length && hasSelect && !(isMap && lettersOnly) ? optionBox(opts) : null;
+  const boxAfter = box && !isMap && headings.length >= 2 ? headings[0] : null;
+  if (box && !boxAfter && !isMap) body.append(box);
+  const rest = () => g.questions.filter((q) => !placed.has(q.number));
+  if (isMap) {
+    // Ảnh bên trái, danh sách câu bên phải (desktop) / bên dưới (điện thoại). Không vẽ ô giả lên ảnh.
+    const fig = [];
+    for (const b of blocks) {
+      const n = renderBlock(b, gctx);
+      if (!n) continue;
+      if (b.type === 'image') fig.push(n); else body.append(n);
+    }
+    const range = opts.length ? `${opts[0].id}–${opts[opts.length - 1].id}` : '';
+    const panel = el('div', { class: 'il-map-panel' },
+      range ? el('p', { class: 'il-map-hint', lang: 'vi' }, `Chọn chữ cái ${range} trên ${fig.length ? 'hình' : 'đề'} cho mỗi câu.`) : null,
+      box,
+      el('div', { class: 'il-qlist' }, rest().map((q) => questionRow(q, gctx))));
+    body.append(el('div', { class: 'il-map' }, el('div', { class: 'il-map-fig' }, fig), panel));
+  } else {
+    for (const b of blocks) {
+      const n = renderBlock(b, gctx);
+      if (n) body.append(n);
+      if (b === boxAfter) body.append(box);
+    }
+    if (isSet) body.append(checkboxGroup(g, gctx));
+    else {
+      // Câu chưa xuất hiện trong blocks (single choice, matching, sentence completion…): vẽ từ questions[].
+      // Câu đã có {{n}} trong blocks thì KHÔNG vẽ thêm questions[].text.
+      const r = rest();
+      if (r.length) body.append(el('div', { class: 'il-qlist' }, r.map((q) => questionRow(q, gctx))));
+    }
   }
   sec.append(body);
+  if (gctx.dupCheck) gctx.dupCheck();
   return sec;
+}
+
+/** allowReuse = false: nhắc khi một chữ cái được chọn cho nhiều câu. Chỉ cảnh báo, không tự xóa câu khác. */
+function checkDuplicates(g, c) {
+  const sels = g.questions.map((q) => ({ q, s: c.targets.get(q.number) })).filter((x) => x.s && x.s.tagName === 'SELECT');
+  for (const { q, s } of sels) {
+    const w = document.getElementById('il-dup-' + q.number);
+    if (!w) continue;
+    const others = s.value ? sels.filter((x) => x.s !== s && x.s.value === s.value).map((x) => x.q.number) : [];
+    w.hidden = !others.length;
+    s.classList.toggle('is-dup', others.length > 0);
+    if (others.length) { w.textContent = `Chữ ${s.value} cũng đang chọn cho câu ${others.join(', ')}. Mỗi chữ cái thường chỉ dùng một lần.`; s.setAttribute('aria-describedby', w.id); }
+    else s.removeAttribute('aria-describedby');
+  }
 }
 
 // ---------- Blocks ----------
@@ -99,7 +145,13 @@ function renderBlock(b, c) {
     case 'table': return renderTable(b, c);
     case 'image': {
       if (!safeRelative(b.src) || !c.baseUrl) return null;
-      return el('figure', { class: 'il-b-figure' }, el('img', { src: String(new URL(b.src, c.baseUrl)), alt: b.alt || '', loading: 'lazy', decoding: 'async' }), b.alt ? el('figcaption', { class: 'ie-sr' }, b.alt) : null);
+      const src = String(new URL(b.src, c.baseUrl));
+      const img = el('img', { src, alt: b.alt || '', loading: 'lazy', decoding: 'async' });
+      const zoomBtn = el('button', { type: 'button', class: 'btn btn-sm btn-outline il-zoom-btn', lang: 'vi' }, 'Phóng to hình', el('span', { class: 'ie-sr' }, b.alt ? ': ' + b.alt : ''));
+      const open = () => openZoom(src, b.alt || '', zoomBtn);
+      zoomBtn.addEventListener('click', open);
+      img.addEventListener('click', open);
+      return el('figure', { class: 'il-b-figure' }, img, el('figcaption', { class: 'il-fig-cap' }, zoomBtn));
     }
     default: return null;
   }
@@ -205,16 +257,19 @@ function optionBox(opts) {
   return el('dl', { class: 'il-optbox' }, opts.map((o) => el('div', {}, el('dt', {}, o.id), el('dd', {}, o.text))));
 }
 
-function selectGap(q, c) {
+function selectGap(q, c, text) {
   const n = q.number;
   c.placed.add(n);
   if (c.mode === 'review') return reviewGap(q, c);
   const val = typeof c.responses[q.id] === 'string' ? c.responses[q.id] : '';
-  const sel = el('select', { id: 'il-q-' + n, class: 'il-select', 'data-q': n, 'aria-label': `Câu ${n}` },
-    el('option', { value: '' }, '—'), optsOf(q, c.g).map((o) => el('option', { value: o.id, selected: o.id === val }, o.id)));
-  sel.addEventListener('change', () => c.onInput && c.onInput(q.id, sel.value, n));
+  const optLabel = (o) => (o.text && String(o.text).trim() !== o.id ? `${o.id} – ${o.text}` : o.id);
+  const sel = el('select', { id: 'il-q-' + n, class: 'il-select', 'data-q': n, 'data-qid': q.id, 'aria-label': `Câu ${n}${text ? ': ' + text : ''}` },
+    el('option', { value: '' }, '— chọn —'), optsOf(q, c.g).map((o) => el('option', { value: o.id, selected: o.id === val }, optLabel(o))));
+  sel.addEventListener('change', () => { c.onInput && c.onInput(q.id, sel.value, n); c.dupCheck && c.dupCheck(); });
   sel.addEventListener('focus', () => c.onFocusQuestion && c.onFocusQuestion(n));
-  const wrap = el('span', { class: 'il-gap' + (val ? ' is-answered' : ''), 'data-q': n }, el('label', { class: 'il-qnum', for: sel.id }, String(n)), sel);
+  const dup = c.dupCheck ? el('span', { class: 'il-warn il-dup', id: 'il-dup-' + n, role: 'status', hidden: true }) : null;
+  const wrap = el('span', { class: 'il-gap' + (text ? ' il-gap-sel' : '') + (val ? ' is-answered' : ''), 'data-q': n },
+    el('label', { class: 'il-qnum', for: sel.id }, String(n)), text ? el('label', { class: 'il-qtext', for: sel.id }, text) : null, sel, dup);
   c.targets.set(n, sel); c.gaps.set(n, wrap);
   return wrap;
 }
@@ -224,21 +279,38 @@ function questionRow(q, c) {
   if (q.inputType === 'radio') {
     const opts = optsOf(q, c.g);
     if (c.mode === 'review') {
-      return el('div', { class: 'il-qrow', 'data-gaps': String(n) }, el('p', { class: 'il-qtext' }, qnum(n), ' ', q.text), reviewGap(q, c));
+      const raw = c.responses[q.id];
+      const mine = typeof raw === 'string' ? raw.trim().toUpperCase() : '';
+      const keys = (c.review && c.review.keyOf(n)) || [];
+      c.placed.add(n);
+      return el('div', { class: 'il-qrow il-choice is-review', 'data-gaps': String(n) },
+        el('p', { class: 'il-qtext' }, qnum(n), ' ', q.text),
+        el('ul', { class: 'il-optlist' }, opts.map((o) => optMark(o, mine === o.id, keys.includes(o.id)))),
+        reviewGap(q, c));
     }
     const val = typeof c.responses[q.id] === 'string' ? c.responses[q.id] : '';
+    let clearBtn;
     const radios = opts.map((o, i) => {
       const r = el('input', { type: 'radio', name: 'il-r-' + q.id, value: o.id, id: `il-q-${n}-${i}`, checked: o.id === val, 'data-q': n });
-      r.addEventListener('change', () => { if (r.checked) c.onInput && c.onInput(q.id, r.value, n); });
+      r.addEventListener('change', () => { if (r.checked) { clearBtn.hidden = false; c.onInput && c.onInput(q.id, r.value, n); } });
       r.addEventListener('focus', () => c.onFocusQuestion && c.onFocusQuestion(n));
       return el('label', { class: 'il-opt', for: r.id }, r, el('span', { class: 'il-opt-id' }, o.id), el('span', {}, o.text));
     });
-    const fs = el('fieldset', { class: 'il-qrow il-choice', 'data-q': n, 'data-gaps': String(n) }, el('legend', {}, qnum(n), ' ', q.text), radios);
+    clearBtn = el('button', { type: 'button', class: 'il-clear', lang: 'vi', hidden: !val, 'aria-label': `Bỏ chọn câu ${n}` }, 'Bỏ chọn');
+    clearBtn.addEventListener('click', () => {
+      for (const l of radios) l.querySelector('input').checked = false;
+      clearBtn.hidden = true;
+      c.onInput && c.onInput(q.id, '', n);
+      const first = radios[0] && radios[0].querySelector('input'); if (first) first.focus();
+    });
+    const fs = el('fieldset', { class: 'il-qrow il-choice', 'data-q': n, 'data-gaps': String(n) }, el('legend', {}, qnum(n), ' ', q.text), radios, clearBtn);
     c.targets.set(n, radios[0] ? radios[0].querySelector('input') : fs); c.gaps.set(n, fs); c.placed.add(n);
     return fs;
   }
   if (q.inputType === 'select') {
-    return el('div', { class: 'il-qrow', 'data-gaps': String(n) }, el('span', { class: 'il-qtext' }, String(q.text).replace(PH_RE, '').trim()), ' ', selectGap(q, c));
+    const text = String(q.text).replace(PH_RE, '').trim();
+    if (c.mode === 'review') return el('div', { class: 'il-qrow il-qrow-sel', 'data-gaps': String(n) }, el('span', { class: 'il-qtext' }, text), ' ', selectGap(q, c));
+    return el('div', { class: 'il-qrow il-qrow-sel', 'data-gaps': String(n) }, selectGap(q, c, text));
   }
   // text
   const hasPh = gapsIn(q.text).includes(n);
@@ -254,30 +326,88 @@ function checkboxGroup(g, c) {
   const label = nums.length > 1 ? `${nums[0]}–${nums[nums.length - 1]}` : String(nums[0]);
   if (c.mode === 'review') {
     const keys = (c.review && c.review.keyOf(nums[0])) || [];
-    const box = el('div', { class: 'il-qrow il-choice is-review', id: 'il-q-' + nums[0], tabindex: -1, 'data-gaps': nums.join(',') },
-      el('p', {}, qnum(label)),
-      el('ul', { class: 'il-optlist' }, (g.options || []).map((o) => {
-        const chosen = picked.includes(o.id), right = keys.includes(o.id);
-        return el('li', { class: (chosen ? 'is-chosen ' : '') + (right ? 'is-key' : '') }, el('span', { class: 'il-opt-id' }, o.id), ' ', o.text,
-          chosen ? el('em', {}, right ? ' (em chọn · đúng)' : ' (em chọn · sai)') : right ? el('em', {}, ' (đáp án)') : null);
-      })));
+    const gr = c.review && c.review.groupOf ? c.review.groupOf(g.id) : null;
+    const mine = [...new Set(picked.map((v) => String(v).trim().toUpperCase()).filter(Boolean))];
+    const missing = keys.filter((k) => !mine.includes(k));
+    const got = gr ? gr.correctCount : null;
+    const st = got == null ? 'unknown' : got === nums.length ? 'correct' : mine.length === 0 ? 'blank' : got === 0 ? 'wrong' : 'partial';
+    const LB = { correct: 'Đúng cả hai', wrong: 'Sai', blank: 'Bỏ trống', partial: 'Đúng một phần', unknown: 'Chưa chấm' };
+    const box = el('div', { class: `il-qrow il-choice is-review il-rset is-${st}` + (st !== 'correct' && st !== 'unknown' ? ' is-bad' : ''), id: 'il-q-' + nums[0], tabindex: -1, 'data-gaps': nums.join(',') },
+      el('p', { class: 'il-rset-head' }, qnum(label), ' ', el('strong', { lang: 'vi' }, got == null ? LB.unknown : `${got}/${nums.length} · ${LB[st]}`)),
+      el('ul', { class: 'il-optlist' }, (g.options || []).map((o) => optMark(o, mine.includes(o.id), keys.includes(o.id)))),
+      el('dl', { class: 'il-rset-sum', lang: 'vi' },
+        el('div', {}, el('dt', {}, 'Em chọn'), el('dd', {}, mine.length ? mine.join(', ') : '(bỏ trống)')),
+        keys.length ? el('div', {}, el('dt', {}, 'Bộ đáp án đúng'), el('dd', {}, keys.join(', '), el('span', { class: 'il-variants' }, ' (không phân biệt thứ tự)'))) : null,
+        missing.length && got !== nums.length ? el('div', {}, el('dt', {}, 'Lựa chọn còn thiếu'), el('dd', {}, missing.join(', '))) : null));
     nums.forEach((n) => { c.targets.set(n, box); c.gaps.set(n, box); c.placed.add(n); });
     return box;
   }
+  const counter = el('p', { class: 'il-pick-count', lang: 'vi', 'aria-live': 'polite' });
+  const note = el('p', { class: 'il-warn il-pick-note', lang: 'vi', role: 'status', hidden: true });
+  const update = (vals) => {
+    counter.textContent = `Đã chọn ${vals.length}/${limit}` + (vals.length ? ': ' + vals.slice().sort().join(', ') : '');
+    counter.classList.toggle('is-partial', vals.length > 0 && vals.length < limit);
+    counter.classList.toggle('is-full', vals.length >= limit);
+  };
   const boxes = (g.options || []).map((o, i) => {
-    const cb = el('input', { type: 'checkbox', value: o.id, id: `il-q-${g.id}-${i}`, checked: picked.includes(o.id), 'data-q': nums[0] });
+    const cb = el('input', { type: 'checkbox', value: o.id, id: `il-q-${g.id}-${i}`, checked: picked.includes(o.id), 'data-q': nums[0], 'data-group': g.id });
     cb.addEventListener('change', () => {
       const all = [...fs.querySelectorAll('input[type=checkbox]')];
       let vals = all.filter((x) => x.checked).map((x) => x.value);
-      if (vals.length > limit) { cb.checked = false; vals = vals.filter((v) => v !== cb.value); }   // chặn chọn quá selectCount
+      if (vals.length > limit) {   // chặn chọn quá selectCount; luôn cho bỏ chọn
+        cb.checked = false; vals = vals.filter((v) => v !== cb.value);
+        note.textContent = `Chỉ được chọn ${limit} đáp án. Em bỏ một lựa chọn trước khi chọn đáp án khác.`;
+        note.hidden = false;
+        return;
+      }
+      note.hidden = true;
+      update(vals);
       c.onInput && c.onInput(g.id, vals, nums[0]);
     });
     cb.addEventListener('focus', () => c.onFocusQuestion && c.onFocusQuestion(nums[0]));
     return el('label', { class: 'il-opt', for: cb.id }, cb, el('span', { class: 'il-opt-id' }, o.id), el('span', {}, o.text));
   });
-  const fs = el('fieldset', { class: 'il-qrow il-choice', 'data-gaps': nums.join(',') }, el('legend', {}, qnum(label), ` Chọn ${limit} đáp án`), boxes);
+  const fs = el('fieldset', { class: 'il-qrow il-choice il-set', 'data-gaps': nums.join(','), 'data-group': g.id },
+    el('legend', {}, qnum(label), el('span', { lang: 'vi' }, ` Chọn ${limit} đáp án (mỗi đáp án đúng được 1 điểm)`)), boxes, counter, note);
+  update(picked.filter((v) => typeof v === 'string'));
   nums.forEach((n) => { c.targets.set(n, boxes[0] ? boxes[0].querySelector('input') : fs); c.gaps.set(n, fs); c.placed.add(n); });
   return fs;
+}
+
+/** Một lựa chọn khi xem lại: ghi rõ bằng chữ (không chỉ dùng màu). */
+function optMark(o, chosen, right) {
+  return el('li', { class: (chosen ? 'is-chosen ' : '') + (right ? 'is-key' : '') }, el('span', { class: 'il-opt-id' }, o.id), ' ', o.text,
+    chosen ? el('em', { lang: 'vi' }, right ? ' (em chọn · đúng)' : ' (em chọn · sai)') : right ? el('em', { lang: 'vi' }, ' (đáp án đúng)') : null);
+}
+
+// ---------- Phóng to hình (bản đồ / sơ đồ) ----------
+// Hộp thoại riêng, không đụng tới đề, ô trả lời hay audio. Đóng xong trả focus về nút đã mở.
+function openZoom(src, alt, returnTo) {
+  let scale = 1;
+  const img = el('img', { src, alt, class: 'il-zoom-img', draggable: 'false' });
+  const view = el('div', { class: 'il-zoom-view', tabindex: 0, role: 'region', 'aria-label': 'Hình phóng to (kéo hoặc cuộn để xem)' }, img);
+  const pct = el('span', { class: 'il-zoom-pct', 'aria-live': 'polite' }, '100%');
+  const set = (k) => { scale = Math.max(1, Math.min(4, Math.round(k * 4) / 4)); img.style.width = (scale * 100) + '%'; pct.textContent = Math.round(scale * 100) + '%'; };
+  const btn = (label, fn, cls = '') => el('button', { type: 'button', class: 'btn btn-sm btn-outline ' + cls, onclick: fn }, label);
+  const dlg = el('dialog', { class: 'il-zoom', 'aria-label': 'Phóng to hình' + (alt ? ': ' + alt : ''), lang: 'vi' },
+    el('div', { class: 'il-zoom-bar' },
+      btn('−', () => set(scale - 0.5), 'il-zoom-out'), pct, btn('+', () => set(scale + 0.5), 'il-zoom-in'), btn('Vừa khung', () => set(1)),
+      el('button', { type: 'button', class: 'btn btn-sm il-zoom-close', onclick: () => dlg.close() }, 'Đóng')),
+    view);
+  dlg.querySelector('.il-zoom-out').setAttribute('aria-label', 'Thu nhỏ');
+  dlg.querySelector('.il-zoom-in').setAttribute('aria-label', 'Phóng to');
+  // Kéo để xem bằng chuột (điện thoại dùng thao tác vuốt sẵn có của trình duyệt)
+  let drag = null;
+  view.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || scale === 1) return; drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; view.setPointerCapture(e.pointerId); view.classList.add('is-drag'); });
+  view.addEventListener('pointermove', (e) => { if (!drag) return; view.scrollLeft = drag.l - (e.clientX - drag.x); view.scrollTop = drag.t - (e.clientY - drag.y); });
+  const stop = () => { drag = null; view.classList.remove('is-drag'); };
+  view.addEventListener('pointerup', stop); view.addEventListener('pointercancel', stop);
+  view.addEventListener('dblclick', () => set(scale > 1 ? 1 : 2));
+  dlg.addEventListener('close', () => { dlg.remove(); if (returnTo && returnTo.isConnected) returnTo.focus({ preventScroll: true }); });
+  document.body.append(dlg);
+  dlg.showModal();
+  set(1);
+  dlg.querySelector('.il-zoom-in').focus();
 }
 
 export { placeholdersOf };

@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CAM15-T01-S02",
+  "fullTestId": "CAM15-T01",
+  "book": 15,
+  "test": 1,
+  "section": 2,
+  "title": "Matthews Island Holidays",
+  "questionRange": [
+    11,
+    20
+  ],
+  "questionCount": 10,
+  "audio": "audio.m4a",
+  "groups": [
+    {
+      "id": "CAM15-T01-S02-G01",
+      "type": "single_choice",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "questionNumbers": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "constraints": {
+        "maxWords": null,
+        "maxNumbers": null,
+        "selectCount": 1,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Matthews Island Holidays"
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T01-S02-Q11",
+          "number": 11,
+          "text": "According to the speaker, the company",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "has been in business for longer than most of its competitors."
+            },
+            {
+              "id": "B",
+              "text": "arranges holidays to more destinations than its competitors."
+            },
+            {
+              "id": "C",
+              "text": "has more customers than its competitors."
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T01-S02-Q12",
+          "number": 12,
+          "text": "Where can customers meet the tour manager before travelling to the Isle of Man?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "Liverpool"
+            },
+            {
+              "id": "B",
+              "text": "Heysham"
+            },
+            {
+              "id": "C",
+              "text": "Luton"
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T01-S02-Q13",
+          "number": 13,
+          "text": "How many lunches are included in the price of the holiday?",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "three"
+            },
+            {
+              "id": "B",
+              "text": "four"
+            },
+            {
+              "id": "C",
+              "text": "five"
+            }
+          ]
+        },
+        {
+          "id": "CAM15-T01-S02-Q14",
+          "number": 14,
+          "text": "Customers have to pay extra for",
+          "inputType": "radio",
+          "options": [
+            {
+              "id": "A",
+              "text": "guaranteeing themselves a larger room."
+            },
+            {
+              "id": "B",
+              "text": "booking at short notice."
+            },
+            {
+              "id": "C",
+              "text": "transferring to another date."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CAM15-T01-S02-G02",
+      "type": "table_completion",
+      "instruction": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questionNumbers": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "constraints": {
+        "maxWords": 1,
+        "maxNumbers": 1,
+        "selectCount": null,
+        "allowReuse": null
+      },
+      "options": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Timetable for Isle of Man holiday"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "text": "",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Activity",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              },
+              {
+                "text": "Notes",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": true
+              }
+            ],
+            [
+              {
+                "text": "Day 1",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Arrive",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Introduction by manager\nHotel dining room has view of the {{15}}",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Day 2",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Tynwald Exhibition and Peel",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Tynwald may have been founded in {{16}} not 979.",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Day 3",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Trip to Snaefell",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Travel along promenade in a tram; train to Laxey; train to the {{17}} of Snaefell",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Day 4",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Free day",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Company provides a {{18}} for local transport and heritage sites.",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Day 5",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Take the {{19}} railway train from Douglas to Port Erin",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Free time, then coach to Castletown – former {{20}} has old castle.",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ],
+            [
+              {
+                "text": "Day 6",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Leave",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              },
+              {
+                "text": "Leave the island by ferry or plane",
+                "rowSpan": 1,
+                "colSpan": 1,
+                "header": false
+              }
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "CAM15-T01-S02-Q15",
+          "number": 15,
+          "text": "Introduction by manager\nHotel dining room has view of the {{15}}",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S02-Q16",
+          "number": 16,
+          "text": "Tynwald may have been founded in {{16}} not 979.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S02-Q17",
+          "number": 17,
+          "text": "Travel along promenade in a tram; train to Laxey; train to the {{17}} of Snaefell",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S02-Q18",
+          "number": 18,
+          "text": "Company provides a {{18}} for local transport and heritage sites.",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S02-Q19",
+          "number": 19,
+          "text": "Take the {{19}} railway train from Douglas to Port Erin",
+          "inputType": "text",
+          "options": []
+        },
+        {
+          "id": "CAM15-T01-S02-Q20",
+          "number": 20,
+          "text": "Free time, then coach to Castletown – former {{20}} has old castle.",
+          "inputType": "text",
+          "options": []
+        }
+      ]
+    }
+  ]
+}
