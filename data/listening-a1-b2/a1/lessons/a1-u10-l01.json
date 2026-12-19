@@ -1,0 +1,125 @@
+{
+  "id": "a1-u10-l01",
+  "titleVi": "Lịch trình du lịch",
+  "topicId": "a1-u10-t1",
+  "activity": 2,
+  "audio": "audio/2-18.mp3",
+  "durationSec": 72.504,
+  "mappingStatus": "provisional",
+  "itemCount": 7,
+  "file": "lessons/a1-u10-l01.json",
+  "level": "A1",
+  "topic": "Going on holiday",
+  "bookPages": [
+    "pages/38.webp"
+  ],
+  "transcriptPages": [
+    "pages/76.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "The {{blank}} will pick us up at {{blank}} o’clock.",
+      "questions": [
+        {
+          "id": "a1-u10-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u10-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Xác định hoạt động theo thứ tự",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u10-l01-g2-q01",
+          "number": 1,
+          "options": [
+            "go to a restaurant",
+            "go shopping",
+            "visit a museum or art gallery",
+            "go sightseeing"
+          ]
+        },
+        {
+          "id": "a1-u10-l01-g2-q02",
+          "number": 2,
+          "options": [
+            "go sightseeing",
+            "go shopping",
+            "go to a nightclub",
+            "go to a restaurant"
+          ]
+        },
+        {
+          "id": "a1-u10-l01-g2-q03",
+          "number": 3,
+          "options": [
+            "go shopping",
+            "visit a museum or art gallery",
+            "go to a restaurant",
+            "go sightseeing"
+          ]
+        },
+        {
+          "id": "a1-u10-l01-g2-q04",
+          "number": 4,
+          "options": [
+            "go to a restaurant",
+            "go to a nightclub",
+            "go sightseeing",
+            "visit a museum or art gallery"
+          ]
+        },
+        {
+          "id": "a1-u10-l01-g2-q05",
+          "number": 5,
+          "options": [
+            "go to a nightclub",
+            "visit a museum or art gallery",
+            "go shopping",
+            "go to a restaurant"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u10-l01-g1-q01": [
+      "bus"
+    ],
+    "a1-u10-l01-g1-q02": [
+      "nine",
+      "9"
+    ],
+    "a1-u10-l01-g2-q01": [
+      "go sightseeing"
+    ],
+    "a1-u10-l01-g2-q02": [
+      "go to a nightclub"
+    ],
+    "a1-u10-l01-g2-q03": [
+      "go to a restaurant"
+    ],
+    "a1-u10-l01-g2-q04": [
+      "visit a museum or art gallery"
+    ],
+    "a1-u10-l01-g2-q05": [
+      "go shopping"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

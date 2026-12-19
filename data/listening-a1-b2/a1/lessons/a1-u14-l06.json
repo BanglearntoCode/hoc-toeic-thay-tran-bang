@@ -1,0 +1,150 @@
+{
+  "id": "a1-u14-l06",
+  "titleVi": "Thứ tự làm việc nhà",
+  "topicId": "a1-u14-t1",
+  "activity": 7,
+  "audio": "audio/2-53.mp3",
+  "durationSec": 50.364,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u14-l06.json",
+  "level": "A1",
+  "topic": "Instructions",
+  "bookPages": [
+    "pages/57.webp"
+  ],
+  "transcriptPages": [
+    "pages/83.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "You can make the {{blank}} after you finish ironing the {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u14-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u14-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn việc phải thực hiện trước trong mỗi cặp",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u14-l06-g2-q01",
+          "number": 1,
+          "options": [
+            "cut up the meat",
+            "clean the cooker",
+            "iron the clothes",
+            "wash the dishes"
+          ]
+        },
+        {
+          "id": "a1-u14-l06-g2-q02",
+          "number": 2,
+          "options": [
+            "clean the windows",
+            "clean the cooker",
+            "iron the clothes",
+            "wash the dishes"
+          ]
+        },
+        {
+          "id": "a1-u14-l06-g2-q03",
+          "number": 3,
+          "options": [
+            "tidy the bedrooms",
+            "iron the clothes",
+            "wash the dishes",
+            "clean the cooker"
+          ]
+        },
+        {
+          "id": "a1-u14-l06-g2-q04",
+          "number": 4,
+          "options": [
+            "wash the dishes",
+            "cut up the meat",
+            "clean the windows",
+            "clean the cooker"
+          ]
+        },
+        {
+          "id": "a1-u14-l06-g2-q05",
+          "number": 5,
+          "options": [
+            "cut up the meat",
+            "wash the dishes",
+            "polish the table",
+            "clean the windows"
+          ]
+        },
+        {
+          "id": "a1-u14-l06-g2-q06",
+          "number": 6,
+          "options": [
+            "clean the windows",
+            "tidy the bedrooms",
+            "polish the table",
+            "iron the clothes"
+          ]
+        },
+        {
+          "id": "a1-u14-l06-g2-q07",
+          "number": 7,
+          "options": [
+            "wash the dishes",
+            "clean the cooker",
+            "polish the table",
+            "tidy the bedrooms"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u14-l06-g1-q01": [
+      "beds"
+    ],
+    "a1-u14-l06-g1-q02": [
+      "clothes"
+    ],
+    "a1-u14-l06-g2-q01": [
+      "iron the clothes"
+    ],
+    "a1-u14-l06-g2-q02": [
+      "wash the dishes"
+    ],
+    "a1-u14-l06-g2-q03": [
+      "clean the cooker"
+    ],
+    "a1-u14-l06-g2-q04": [
+      "cut up the meat"
+    ],
+    "a1-u14-l06-g2-q05": [
+      "clean the windows"
+    ],
+    "a1-u14-l06-g2-q06": [
+      "polish the table"
+    ],
+    "a1-u14-l06-g2-q07": [
+      "tidy the bedrooms"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

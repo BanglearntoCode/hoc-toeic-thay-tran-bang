@@ -1,0 +1,151 @@
+{
+  "id": "a1-u12-l04",
+  "titleVi": "Công việc trước đây và hiện tại",
+  "topicId": "a1-u12-t1",
+  "activity": 4,
+  "audio": "audio/2-34.mp3",
+  "durationSec": 88.848,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u12-l04.json",
+  "level": "A1",
+  "topic": "Jobs",
+  "bookPages": [
+    "pages/46.webp"
+  ],
+  "transcriptPages": [
+    "pages/79.webp"
+  ],
+  "keyPages": [
+    "pages/92.webp",
+    "pages/93.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I find it’s more interesting being a {{blank}} than a social {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u12-l04-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u12-l04-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn nghề hiện tại của từng người",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u12-l04-g2-q01",
+          "number": 1,
+          "options": [
+            "shop assistant",
+            "receptionist",
+            "nurse",
+            "mechanic"
+          ]
+        },
+        {
+          "id": "a1-u12-l04-g2-q02",
+          "number": 2,
+          "options": [
+            "mechanic",
+            "receptionist",
+            "nurse",
+            "shop assistant"
+          ]
+        },
+        {
+          "id": "a1-u12-l04-g2-q03",
+          "number": 3,
+          "options": [
+            "mechanic",
+            "bank clerk",
+            "tour guide",
+            "office manager"
+          ]
+        },
+        {
+          "id": "a1-u12-l04-g2-q04",
+          "number": 4,
+          "options": [
+            "mechanic",
+            "tour guide",
+            "bank clerk",
+            "receptionist"
+          ]
+        },
+        {
+          "id": "a1-u12-l04-g2-q05",
+          "number": 5,
+          "options": [
+            "office manager",
+            "nurse",
+            "tour guide",
+            "bank clerk"
+          ]
+        },
+        {
+          "id": "a1-u12-l04-g2-q06",
+          "number": 6,
+          "options": [
+            "mechanic",
+            "bank clerk",
+            "shop assistant",
+            "receptionist"
+          ]
+        },
+        {
+          "id": "a1-u12-l04-g2-q07",
+          "number": 7,
+          "options": [
+            "shop assistant",
+            "office manager",
+            "mechanic",
+            "nurse"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u12-l04-g1-q01": [
+      "nurse"
+    ],
+    "a1-u12-l04-g1-q02": [
+      "worker"
+    ],
+    "a1-u12-l04-g2-q01": [
+      "nurse"
+    ],
+    "a1-u12-l04-g2-q02": [
+      "shop assistant"
+    ],
+    "a1-u12-l04-g2-q03": [
+      "tour guide"
+    ],
+    "a1-u12-l04-g2-q04": [
+      "receptionist"
+    ],
+    "a1-u12-l04-g2-q05": [
+      "bank clerk"
+    ],
+    "a1-u12-l04-g2-q06": [
+      "mechanic"
+    ],
+    "a1-u12-l04-g2-q07": [
+      "office manager"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

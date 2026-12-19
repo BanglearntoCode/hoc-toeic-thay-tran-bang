@@ -1,0 +1,109 @@
+{
+  "id": "a1-u11-l03",
+  "titleVi": "Tuyến xe và tần suất",
+  "topicId": "a1-u11-t1",
+  "activity": 4,
+  "audio": "audio/2-26.mp3",
+  "durationSec": 103.716,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u11-l03.json",
+  "level": "A1",
+  "topic": "Transport",
+  "bookPages": [
+    "pages/43.webp"
+  ],
+  "transcriptPages": [
+    "pages/77.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp",
+    "pages/92.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "What bus can I take to get to the {{blank}}, please? Either a {{blank}} or a 24.",
+      "questions": [
+        {
+          "id": "a1-u11-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "dictation",
+      "instructionVi": "Ghi số phút giữa hai chuyến xe theo thứ tự zoo, airport, museum, university, hospital, library.",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u11-l03-g2-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l03-g2-q02",
+          "number": 2,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l03-g2-q03",
+          "number": 3,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l03-g2-q04",
+          "number": 4,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l03-g2-q05",
+          "number": 5,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l03-g2-q06",
+          "number": 6,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u11-l03-g1-q01": [
+      "zoo"
+    ],
+    "a1-u11-l03-g1-q02": [
+      "17",
+      "seventeen"
+    ],
+    "a1-u11-l03-g2-q01": [
+      "20"
+    ],
+    "a1-u11-l03-g2-q02": [
+      "5"
+    ],
+    "a1-u11-l03-g2-q03": [
+      "60"
+    ],
+    "a1-u11-l03-g2-q04": [
+      "20"
+    ],
+    "a1-u11-l03-g2-q05": [
+      "45"
+    ],
+    "a1-u11-l03-g2-q06": [
+      "15"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

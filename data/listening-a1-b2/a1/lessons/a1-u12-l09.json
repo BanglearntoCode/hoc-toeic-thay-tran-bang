@@ -1,0 +1,53 @@
+{
+  "id": "a1-u12-l09",
+  "titleVi": "Kinh nghiệm và học vấn",
+  "topicId": "a1-u12-t3",
+  "activity": 1,
+  "audio": "audio/2-39.mp3",
+  "durationSec": 110.304,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u12-l09.json",
+  "level": "A1",
+  "topic": "Job interviews",
+  "bookPages": [
+    "pages/48.webp"
+  ],
+  "transcriptPages": [
+    "pages/80.webp"
+  ],
+  "keyPages": [
+    "pages/92.webp",
+    "pages/93.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "And did you go to {{blank}}? No, just {{blank}} school.",
+      "questions": [
+        {
+          "id": "a1-u12-l09-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u12-l09-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u12-l09-g1-q01": [
+      "college"
+    ],
+    "a1-u12-l09-g1-q02": [
+      "secondary"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

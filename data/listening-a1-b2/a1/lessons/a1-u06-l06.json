@@ -1,0 +1,88 @@
+{
+  "id": "a1-u06-l06",
+  "titleVi": "Xác định phương thức thanh toán",
+  "topicId": "a1-u06-t2",
+  "activity": 1,
+  "audio": "audio/1-51.mp3",
+  "durationSec": 75.888,
+  "mappingStatus": "provisional",
+  "itemCount": 4,
+  "file": "lessons/a1-u06-l06.json",
+  "level": "A1",
+  "topic": "Paying",
+  "bookPages": [
+    "pages/24.webp"
+  ],
+  "transcriptPages": [
+    "pages/71.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "Xác định phương thức thanh toán",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u06-l06-g1-q01",
+          "number": 1,
+          "options": [
+            "Barclaycard",
+            "personal cheque",
+            "credit card",
+            "Access"
+          ]
+        },
+        {
+          "id": "a1-u06-l06-g1-q02",
+          "number": 2,
+          "options": [
+            "credit card",
+            "Access",
+            "personal cheque",
+            "Barclaycard"
+          ]
+        },
+        {
+          "id": "a1-u06-l06-g1-q03",
+          "number": 3,
+          "options": [
+            "Access",
+            "personal cheque",
+            "Barclaycard",
+            "cash"
+          ]
+        },
+        {
+          "id": "a1-u06-l06-g1-q04",
+          "number": 4,
+          "options": [
+            "Barclaycard",
+            "personal cheque",
+            "credit card",
+            "Access"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l06-g1-q01": [
+      "personal cheque"
+    ],
+    "a1-u06-l06-g1-q02": [
+      "Barclaycard"
+    ],
+    "a1-u06-l06-g1-q03": [
+      "cash"
+    ],
+    "a1-u06-l06-g1-q04": [
+      "Access"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

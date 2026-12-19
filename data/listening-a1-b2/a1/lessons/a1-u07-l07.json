@@ -1,0 +1,54 @@
+{
+  "id": "a1-u07-l07",
+  "titleVi": "Thói quen tập thể dục",
+  "topicId": "a1-u07-t2",
+  "activity": 1,
+  "audio": null,
+  "durationSec": null,
+  "mappingStatus": "unassigned",
+  "itemCount": 2,
+  "file": "lessons/a1-u07-l07.json",
+  "level": "A1",
+  "topic": "Exercise",
+  "bookPages": [
+    "pages/29.webp"
+  ],
+  "transcriptPages": [
+    "pages/73.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp",
+    "pages/89.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I go to the {{blank}} at least {{blank}} times a week.",
+      "questions": [
+        {
+          "id": "a1-u07-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u07-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u07-l07-g1-q01": [
+      "pool"
+    ],
+    "a1-u07-l07-g1-q02": [
+      "three",
+      "3"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

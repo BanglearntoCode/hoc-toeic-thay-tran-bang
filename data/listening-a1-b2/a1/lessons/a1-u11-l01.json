@@ -1,0 +1,53 @@
+{
+  "id": "a1-u11-l01",
+  "titleVi": "Nhận diện phương tiện",
+  "topicId": "a1-u11-t1",
+  "activity": 2,
+  "audio": "audio/2-24.mp3",
+  "durationSec": 67.248,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u11-l01.json",
+  "level": "A1",
+  "topic": "Transport",
+  "bookPages": [
+    "pages/41.webp"
+  ],
+  "transcriptPages": [
+    "pages/77.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp",
+    "pages/92.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I'll be riding a {{blank}} moped. I’ve just bought myself a {{blank}} sports car.",
+      "questions": [
+        {
+          "id": "a1-u11-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u11-l01-g1-q01": [
+      "blue"
+    ],
+    "a1-u11-l01-g1-q02": [
+      "gold"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

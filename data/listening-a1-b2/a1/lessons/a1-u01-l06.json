@@ -1,0 +1,85 @@
+{
+  "id": "a1-u01-l06",
+  "titleVi": "Hỏi tổng đài theo thứ tự, chỉ nhập số",
+  "topicId": "a1-u01-t2",
+  "activity": 4,
+  "audio": "audio/1-06.mp3",
+  "durationSec": 140.472,
+  "mappingStatus": "provisional",
+  "itemCount": 6,
+  "file": "lessons/a1-u01-l06.json",
+  "level": "A1",
+  "topic": "Telephone numbers",
+  "bookPages": [
+    "pages/02.webp"
+  ],
+  "transcriptPages": [
+    "pages/62.webp",
+    "pages/63.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp"
+  ],
+  "groups": [
+    {
+      "type": "dictation",
+      "instructionVi": "Hỏi tổng đài theo thứ tự, chỉ nhập số. Nhập lần lượt theo thứ tự nghe.",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u01-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l06-g1-q02",
+          "number": 2,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l06-g1-q03",
+          "number": 3,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l06-g1-q04",
+          "number": 4,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l06-g1-q05",
+          "number": 5,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l06-g1-q06",
+          "number": 6,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u01-l06-g1-q01": [
+      "64711"
+    ],
+    "a1-u01-l06-g1-q02": [
+      "0219302738"
+    ],
+    "a1-u01-l06-g1-q03": [
+      "0614394576"
+    ],
+    "a1-u01-l06-g1-q04": [
+      "013880542"
+    ],
+    "a1-u01-l06-g1-q05": [
+      "88070"
+    ],
+    "a1-u01-l06-g1-q06": [
+      "0318974567"
+    ]
+  },
+  "normalizer": "phone",
+  "requiresBookPage": false,
+  "segments": []
+}

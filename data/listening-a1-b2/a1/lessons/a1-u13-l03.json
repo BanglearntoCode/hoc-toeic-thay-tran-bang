@@ -1,0 +1,53 @@
+{
+  "id": "a1-u13-l03",
+  "titleVi": "Đoán hoạt động sắp diễn ra",
+  "topicId": "a1-u13-t1",
+  "activity": 4,
+  "audio": "audio/2-43.mp3",
+  "durationSec": 63.072,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u13-l03.json",
+  "level": "A1",
+  "topic": "Leisure activities",
+  "bookPages": [
+    "pages/52.webp"
+  ],
+  "transcriptPages": [
+    "pages/81.webp"
+  ],
+  "keyPages": [
+    "pages/93.webp",
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "It’s a {{blank}} day and it’s not very {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u13-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u13-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u13-l03-g1-q01": [
+      "nice"
+    ],
+    "a1-u13-l03-g1-q02": [
+      "windy"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

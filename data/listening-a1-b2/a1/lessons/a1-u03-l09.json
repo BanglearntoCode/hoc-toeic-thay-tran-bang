@@ -1,0 +1,139 @@
+{
+  "id": "a1-u03-l09",
+  "titleVi": "Ngày đến và ngày đi",
+  "topicId": "a1-u03-t2",
+  "activity": 5,
+  "audio": "audio/1-29.mp3",
+  "durationSec": 87.192,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u03-l09.json",
+  "level": "A1",
+  "topic": "Dates",
+  "bookPages": [
+    "pages/13.webp"
+  ],
+  "transcriptPages": [
+    "pages/67.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "We arrived on the {{blank}}, and we're staying until the {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u03-l09-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u03-l09-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn cặp ngày đến và ngày đi",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u03-l09-g2-q01",
+          "number": 1,
+          "options": [
+            "5–19",
+            "4–20",
+            "1–20",
+            "10–20"
+          ]
+        },
+        {
+          "id": "a1-u03-l09-g2-q02",
+          "number": 2,
+          "options": [
+            "4–20",
+            "5–19",
+            "10–22",
+            "6–25"
+          ]
+        },
+        {
+          "id": "a1-u03-l09-g2-q03",
+          "number": 3,
+          "options": [
+            "10–22",
+            "5–19",
+            "10–20",
+            "1–20"
+          ]
+        },
+        {
+          "id": "a1-u03-l09-g2-q04",
+          "number": 4,
+          "options": [
+            "6–25",
+            "10–20",
+            "10–22",
+            "4–20"
+          ]
+        },
+        {
+          "id": "a1-u03-l09-g2-q05",
+          "number": 5,
+          "options": [
+            "6–25",
+            "1–20",
+            "10–20",
+            "4–20"
+          ]
+        },
+        {
+          "id": "a1-u03-l09-g2-q06",
+          "number": 6,
+          "options": [
+            "4–20",
+            "5–19",
+            "1–20",
+            "10–22"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u03-l09-g1-q01": [
+      "4th",
+      "fourth"
+    ],
+    "a1-u03-l09-g1-q02": [
+      "20th",
+      "twentieth"
+    ],
+    "a1-u03-l09-g2-q01": [
+      "4–20"
+    ],
+    "a1-u03-l09-g2-q02": [
+      "10–22"
+    ],
+    "a1-u03-l09-g2-q03": [
+      "5–19"
+    ],
+    "a1-u03-l09-g2-q04": [
+      "10–20"
+    ],
+    "a1-u03-l09-g2-q05": [
+      "6–25"
+    ],
+    "a1-u03-l09-g2-q06": [
+      "1–20"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

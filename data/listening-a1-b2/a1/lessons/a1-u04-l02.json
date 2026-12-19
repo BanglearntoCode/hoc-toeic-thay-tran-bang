@@ -1,0 +1,137 @@
+{
+  "id": "a1-u04-l02",
+  "titleVi": "Phân biệt âm trong tên thực phẩm",
+  "topicId": "a1-u04-t1",
+  "activity": 2,
+  "audio": "audio/1-32.mp3",
+  "durationSec": 48.024,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u04-l02.json",
+  "level": "A1",
+  "topic": "Food",
+  "bookPages": [
+    "pages/14.webp"
+  ],
+  "transcriptPages": [
+    "pages/67.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp",
+    "pages/87.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Could you pass me the {{blank}}? Did you buy a {{blank}}?",
+      "questions": [
+        {
+          "id": "a1-u04-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u04-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn mạo từ được đọc",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u04-l02-g2-q01",
+          "number": 1,
+          "options": [
+            "the",
+            "a"
+          ]
+        },
+        {
+          "id": "a1-u04-l02-g2-q02",
+          "number": 2,
+          "options": [
+            "the",
+            "a"
+          ]
+        },
+        {
+          "id": "a1-u04-l02-g2-q03",
+          "number": 3,
+          "options": [
+            "the",
+            "a"
+          ]
+        },
+        {
+          "id": "a1-u04-l02-g2-q04",
+          "number": 4,
+          "options": [
+            "a",
+            "the"
+          ]
+        },
+        {
+          "id": "a1-u04-l02-g2-q05",
+          "number": 5,
+          "options": [
+            "the",
+            "a"
+          ]
+        },
+        {
+          "id": "a1-u04-l02-g2-q06",
+          "number": 6,
+          "options": [
+            "a",
+            "the"
+          ]
+        },
+        {
+          "id": "a1-u04-l02-g2-q07",
+          "number": 7,
+          "options": [
+            "the",
+            "a"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u04-l02-g1-q01": [
+      "cauliflower"
+    ],
+    "a1-u04-l02-g1-q02": [
+      "grapefruit"
+    ],
+    "a1-u04-l02-g2-q01": [
+      "the"
+    ],
+    "a1-u04-l02-g2-q02": [
+      "a"
+    ],
+    "a1-u04-l02-g2-q03": [
+      "the"
+    ],
+    "a1-u04-l02-g2-q04": [
+      "a"
+    ],
+    "a1-u04-l02-g2-q05": [
+      "a"
+    ],
+    "a1-u04-l02-g2-q06": [
+      "the"
+    ],
+    "a1-u04-l02-g2-q07": [
+      "a"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

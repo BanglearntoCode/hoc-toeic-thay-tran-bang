@@ -1,0 +1,52 @@
+{
+  "id": "a1-u10-l03",
+  "titleVi": "Gợi ý hoạt động du lịch",
+  "topicId": "a1-u10-t1",
+  "activity": 4,
+  "audio": "audio/2-20.mp3",
+  "durationSec": 93.312,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u10-l03.json",
+  "level": "A1",
+  "topic": "Going on holiday",
+  "bookPages": [
+    "pages/39.webp"
+  ],
+  "transcriptPages": [
+    "pages/76.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "It’s not really the best place to {{blank}}. {{blank}} are too high there nowadays.",
+      "questions": [
+        {
+          "id": "a1-u10-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u10-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u10-l03-g1-q01": [
+      "shop"
+    ],
+    "a1-u10-l03-g1-q02": [
+      "Prices"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

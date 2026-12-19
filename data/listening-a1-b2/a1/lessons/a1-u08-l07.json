@@ -1,0 +1,148 @@
+{
+  "id": "a1-u08-l07",
+  "titleVi": "Ngữ điệu câu kể và câu hỏi",
+  "topicId": "a1-u08-t2",
+  "activity": 3,
+  "audio": "audio/2-10.mp3",
+  "durationSec": 76.86,
+  "mappingStatus": "provisional",
+  "itemCount": 10,
+  "file": "lessons/a1-u08-l07.json",
+  "level": "A1",
+  "topic": "Describing people",
+  "bookPages": [
+    "pages/34.webp"
+  ],
+  "transcriptPages": [
+    "pages/74.webp"
+  ],
+  "keyPages": [
+    "pages/89.webp",
+    "pages/90.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "She’s wearing a {{blank}} {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u08-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u08-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Phân biệt câu kể và câu hỏi sau ví dụ",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u08-l07-g2-q01",
+          "number": 1,
+          "options": [
+            "statement",
+            "question"
+          ]
+        },
+        {
+          "id": "a1-u08-l07-g2-q02",
+          "number": 2,
+          "options": [
+            "question",
+            "statement"
+          ]
+        },
+        {
+          "id": "a1-u08-l07-g2-q03",
+          "number": 3,
+          "options": [
+            "question",
+            "statement"
+          ]
+        },
+        {
+          "id": "a1-u08-l07-g2-q04",
+          "number": 4,
+          "options": [
+            "statement",
+            "question"
+          ]
+        },
+        {
+          "id": "a1-u08-l07-g2-q05",
+          "number": 5,
+          "options": [
+            "statement",
+            "question"
+          ]
+        },
+        {
+          "id": "a1-u08-l07-g2-q06",
+          "number": 6,
+          "options": [
+            "statement",
+            "question"
+          ]
+        },
+        {
+          "id": "a1-u08-l07-g2-q07",
+          "number": 7,
+          "options": [
+            "question",
+            "statement"
+          ]
+        },
+        {
+          "id": "a1-u08-l07-g2-q08",
+          "number": 8,
+          "options": [
+            "question",
+            "statement"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u08-l07-g1-q01": [
+      "green"
+    ],
+    "a1-u08-l07-g1-q02": [
+      "blouse"
+    ],
+    "a1-u08-l07-g2-q01": [
+      "statement"
+    ],
+    "a1-u08-l07-g2-q02": [
+      "question"
+    ],
+    "a1-u08-l07-g2-q03": [
+      "question"
+    ],
+    "a1-u08-l07-g2-q04": [
+      "statement"
+    ],
+    "a1-u08-l07-g2-q05": [
+      "question"
+    ],
+    "a1-u08-l07-g2-q06": [
+      "statement"
+    ],
+    "a1-u08-l07-g2-q07": [
+      "question"
+    ],
+    "a1-u08-l07-g2-q08": [
+      "statement"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

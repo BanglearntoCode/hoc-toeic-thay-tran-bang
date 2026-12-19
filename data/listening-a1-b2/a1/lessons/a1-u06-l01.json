@@ -1,0 +1,52 @@
+{
+  "id": "a1-u06-l01",
+  "titleVi": "Đọc giá tiền",
+  "topicId": "a1-u06-t1",
+  "activity": 1,
+  "audio": "audio/1-46.mp3",
+  "durationSec": 79.74,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u06-l01.json",
+  "level": "A1",
+  "topic": "Prices",
+  "bookPages": [
+    "pages/22.webp"
+  ],
+  "transcriptPages": [
+    "pages/70.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "forty {{blank}} {{blank}}",
+      "questions": [
+        {
+          "id": "a1-u06-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l01-g1-q01": [
+      "pounds"
+    ],
+    "a1-u06-l01-g1-q02": [
+      "nineteen"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

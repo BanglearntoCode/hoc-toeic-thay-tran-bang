@@ -1,0 +1,164 @@
+{
+  "id": "a1-u14-l04",
+  "titleVi": "Đọc hiểu hướng dẫn bảo quản",
+  "topicId": "a1-u14-t1",
+  "activity": 5,
+  "audio": "audio/2-51.mp3",
+  "durationSec": 86.148,
+  "mappingStatus": "provisional",
+  "itemCount": 10,
+  "file": "lessons/a1-u14-l04.json",
+  "level": "A1",
+  "topic": "Instructions",
+  "bookPages": [
+    "pages/55.webp"
+  ],
+  "transcriptPages": [
+    "pages/82.webp",
+    "pages/83.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "You should {{blank}} these by {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u14-l04-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u14-l04-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn hướng dẫn bảo quản",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u14-l04-g2-q01",
+          "number": 1,
+          "options": [
+            "wash by hand",
+            "machine wash only",
+            "handwash only",
+            "do not iron"
+          ]
+        },
+        {
+          "id": "a1-u14-l04-g2-q02",
+          "number": 2,
+          "options": [
+            "clean with oil",
+            "machine wash only",
+            "do not iron",
+            "wash in warm water"
+          ]
+        },
+        {
+          "id": "a1-u14-l04-g2-q03",
+          "number": 3,
+          "options": [
+            "handwash only",
+            "machine wash only",
+            "clean with oil",
+            "wash in warm water"
+          ]
+        },
+        {
+          "id": "a1-u14-l04-g2-q04",
+          "number": 4,
+          "options": [
+            "do not iron",
+            "wash in warm water",
+            "do not dry clean",
+            "wash in washing machine"
+          ]
+        },
+        {
+          "id": "a1-u14-l04-g2-q05",
+          "number": 5,
+          "options": [
+            "do not iron",
+            "wash in warm water",
+            "do not dry clean",
+            "wash by hand"
+          ]
+        },
+        {
+          "id": "a1-u14-l04-g2-q06",
+          "number": 6,
+          "options": [
+            "do not iron",
+            "do not dry clean",
+            "machine wash only",
+            "clean with oil"
+          ]
+        },
+        {
+          "id": "a1-u14-l04-g2-q07",
+          "number": 7,
+          "options": [
+            "machine wash only",
+            "wash in washing machine",
+            "handwash only",
+            "do not iron"
+          ]
+        },
+        {
+          "id": "a1-u14-l04-g2-q08",
+          "number": 8,
+          "options": [
+            "wash in washing machine",
+            "wash by hand",
+            "handwash only",
+            "wash in warm water"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u14-l04-g1-q01": [
+      "wash"
+    ],
+    "a1-u14-l04-g1-q02": [
+      "hand"
+    ],
+    "a1-u14-l04-g2-q01": [
+      "handwash only"
+    ],
+    "a1-u14-l04-g2-q02": [
+      "machine wash only"
+    ],
+    "a1-u14-l04-g2-q03": [
+      "wash in warm water"
+    ],
+    "a1-u14-l04-g2-q04": [
+      "do not dry clean"
+    ],
+    "a1-u14-l04-g2-q05": [
+      "do not iron"
+    ],
+    "a1-u14-l04-g2-q06": [
+      "clean with oil"
+    ],
+    "a1-u14-l04-g2-q07": [
+      "wash in washing machine"
+    ],
+    "a1-u14-l04-g2-q08": [
+      "wash by hand"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

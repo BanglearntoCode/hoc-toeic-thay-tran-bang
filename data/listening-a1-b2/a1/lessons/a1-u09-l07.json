@@ -1,0 +1,152 @@
+{
+  "id": "a1-u09-l07",
+  "titleVi": "Chọn quà tặng",
+  "topicId": "a1-u09-t1",
+  "activity": 7,
+  "audio": "audio/2-17.mp3",
+  "durationSec": 134.28,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u09-l07.json",
+  "level": "A1",
+  "topic": "Shops and shopping",
+  "bookPages": [
+    "pages/37.webp"
+  ],
+  "transcriptPages": [
+    "pages/75.webp",
+    "pages/76.webp"
+  ],
+  "keyPages": [
+    "pages/90.webp",
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I gave her a {{blank}} last {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u09-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u09-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn món quà cuối cùng người nói quyết định mua",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u09-l07-g2-q01",
+          "number": 1,
+          "options": [
+            "perfume",
+            "necklace",
+            "plate",
+            "soap"
+          ]
+        },
+        {
+          "id": "a1-u09-l07-g2-q02",
+          "number": 2,
+          "options": [
+            "necklace",
+            "soap",
+            "red blouse",
+            "sweater"
+          ]
+        },
+        {
+          "id": "a1-u09-l07-g2-q03",
+          "number": 3,
+          "options": [
+            "toy lorry",
+            "perfume",
+            "red blouse",
+            "plate"
+          ]
+        },
+        {
+          "id": "a1-u09-l07-g2-q04",
+          "number": 4,
+          "options": [
+            "necklace",
+            "plate",
+            "toy lorry",
+            "sweater"
+          ]
+        },
+        {
+          "id": "a1-u09-l07-g2-q05",
+          "number": 5,
+          "options": [
+            "necklace",
+            "plate",
+            "sweater",
+            "soap"
+          ]
+        },
+        {
+          "id": "a1-u09-l07-g2-q06",
+          "number": 6,
+          "options": [
+            "red blouse",
+            "sweater",
+            "necklace",
+            "toy lorry"
+          ]
+        },
+        {
+          "id": "a1-u09-l07-g2-q07",
+          "number": 7,
+          "options": [
+            "plate",
+            "toy lorry",
+            "soap",
+            "necklace"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u09-l07-g1-q01": [
+      "record"
+    ],
+    "a1-u09-l07-g1-q02": [
+      "year"
+    ],
+    "a1-u09-l07-g2-q01": [
+      "perfume"
+    ],
+    "a1-u09-l07-g2-q02": [
+      "sweater"
+    ],
+    "a1-u09-l07-g2-q03": [
+      "red blouse"
+    ],
+    "a1-u09-l07-g2-q04": [
+      "toy lorry"
+    ],
+    "a1-u09-l07-g2-q05": [
+      "plate"
+    ],
+    "a1-u09-l07-g2-q06": [
+      "necklace"
+    ],
+    "a1-u09-l07-g2-q07": [
+      "soap"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

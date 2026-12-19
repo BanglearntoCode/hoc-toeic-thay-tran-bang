@@ -1,0 +1,53 @@
+{
+  "id": "a1-u05-l07",
+  "titleVi": "Đoán lời nhờ vả",
+  "topicId": "a1-u05-t2",
+  "activity": 3,
+  "audio": "audio/1-45.mp3",
+  "durationSec": 44.28,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u05-l07.json",
+  "level": "A1",
+  "topic": "At home",
+  "bookPages": [
+    "pages/21.webp"
+  ],
+  "transcriptPages": [
+    "pages/70.webp"
+  ],
+  "keyPages": [
+    "pages/87.webp",
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I'd like to {{blank}} the {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u05-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u05-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u05-l07-g1-q01": [
+      "watch"
+    ],
+    "a1-u05-l07-g1-q02": [
+      "news"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

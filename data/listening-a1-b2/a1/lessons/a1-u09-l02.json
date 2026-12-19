@@ -1,0 +1,53 @@
+{
+  "id": "a1-u09-l02",
+  "titleVi": "Kế hoạch đi mua sắm",
+  "topicId": "a1-u09-t1",
+  "activity": 2,
+  "audio": "audio/2-12.mp3",
+  "durationSec": 35.568,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u09-l02.json",
+  "level": "A1",
+  "topic": "Shops and shopping",
+  "bookPages": [
+    "pages/35.webp"
+  ],
+  "transcriptPages": [
+    "pages/74.webp"
+  ],
+  "keyPages": [
+    "pages/90.webp",
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "The {{blank}} thing we should do is {{blank}} these …",
+      "questions": [
+        {
+          "id": "a1-u09-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u09-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u09-l02-g1-q01": [
+      "first"
+    ],
+    "a1-u09-l02-g1-q02": [
+      "post"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

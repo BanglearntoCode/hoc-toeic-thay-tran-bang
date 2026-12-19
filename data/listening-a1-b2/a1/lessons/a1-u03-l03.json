@@ -1,0 +1,90 @@
+{
+  "id": "a1-u03-l03",
+  "titleVi": "Giờ trở lại văn phòng",
+  "topicId": "a1-u03-t1",
+  "activity": 4,
+  "audio": "audio/1-23.mp3",
+  "durationSec": 93.492,
+  "mappingStatus": "provisional",
+  "itemCount": 6,
+  "file": "lessons/a1-u03-l03.json",
+  "level": "A1",
+  "topic": "Times",
+  "bookPages": [
+    "pages/11.webp"
+  ],
+  "transcriptPages": [
+    "pages/66.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "dictation",
+      "instructionVi": "Giờ trở lại văn phòng. Nhập lần lượt theo thứ tự nghe.",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u03-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u03-l03-g1-q02",
+          "number": 2,
+          "options": []
+        },
+        {
+          "id": "a1-u03-l03-g1-q03",
+          "number": 3,
+          "options": []
+        },
+        {
+          "id": "a1-u03-l03-g1-q04",
+          "number": 4,
+          "options": []
+        },
+        {
+          "id": "a1-u03-l03-g1-q05",
+          "number": 5,
+          "options": []
+        },
+        {
+          "id": "a1-u03-l03-g1-q06",
+          "number": 6,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u03-l03-g1-q01": [
+      "11:00",
+      "11.00"
+    ],
+    "a1-u03-l03-g1-q02": [
+      "10:15",
+      "10.15"
+    ],
+    "a1-u03-l03-g1-q03": [
+      "11:00",
+      "11.00"
+    ],
+    "a1-u03-l03-g1-q04": [
+      "11:30",
+      "11.30"
+    ],
+    "a1-u03-l03-g1-q05": [
+      "10:45",
+      "10.45"
+    ],
+    "a1-u03-l03-g1-q06": [
+      "10:40",
+      "10.40"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

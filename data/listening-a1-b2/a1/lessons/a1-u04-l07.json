@@ -1,0 +1,151 @@
+{
+  "id": "a1-u04-l07",
+  "titleVi": "Nhận xét món ăn",
+  "topicId": "a1-u04-t3",
+  "activity": 3,
+  "audio": "audio/1-37.mp3",
+  "durationSec": 56.304,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u04-l07.json",
+  "level": "A1",
+  "topic": "In a restaurant",
+  "bookPages": [
+    "pages/16.webp"
+  ],
+  "transcriptPages": [
+    "pages/68.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp",
+    "pages/87.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Could you {{blank}} this up for me? This has been cooked too {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u04-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u04-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn vấn đề của từng món ăn",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u04-l07-g2-q01",
+          "number": 1,
+          "options": [
+            "not hot enough",
+            "too much sugar",
+            "not salty enough",
+            "overcooked"
+          ]
+        },
+        {
+          "id": "a1-u04-l07-g2-q02",
+          "number": 2,
+          "options": [
+            "not salty enough",
+            "too spicy",
+            "overcooked",
+            "too tough"
+          ]
+        },
+        {
+          "id": "a1-u04-l07-g2-q03",
+          "number": 3,
+          "options": [
+            "not hot enough",
+            "too spicy",
+            "not salty enough",
+            "overcooked"
+          ]
+        },
+        {
+          "id": "a1-u04-l07-g2-q04",
+          "number": 4,
+          "options": [
+            "too much sugar",
+            "undercooked",
+            "too tough",
+            "overcooked"
+          ]
+        },
+        {
+          "id": "a1-u04-l07-g2-q05",
+          "number": 5,
+          "options": [
+            "not hot enough",
+            "undercooked",
+            "not salty enough",
+            "overcooked"
+          ]
+        },
+        {
+          "id": "a1-u04-l07-g2-q06",
+          "number": 6,
+          "options": [
+            "too tough",
+            "not hot enough",
+            "too spicy",
+            "not salty enough"
+          ]
+        },
+        {
+          "id": "a1-u04-l07-g2-q07",
+          "number": 7,
+          "options": [
+            "too tough",
+            "too spicy",
+            "not salty enough",
+            "too much sugar"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u04-l07-g1-q01": [
+      "heat"
+    ],
+    "a1-u04-l07-g1-q02": [
+      "long"
+    ],
+    "a1-u04-l07-g2-q01": [
+      "not hot enough"
+    ],
+    "a1-u04-l07-g2-q02": [
+      "overcooked"
+    ],
+    "a1-u04-l07-g2-q03": [
+      "not salty enough"
+    ],
+    "a1-u04-l07-g2-q04": [
+      "too tough"
+    ],
+    "a1-u04-l07-g2-q05": [
+      "undercooked"
+    ],
+    "a1-u04-l07-g2-q06": [
+      "too spicy"
+    ],
+    "a1-u04-l07-g2-q07": [
+      "too much sugar"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

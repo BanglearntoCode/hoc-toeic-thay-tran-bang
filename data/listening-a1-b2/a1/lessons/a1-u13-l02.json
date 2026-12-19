@@ -1,0 +1,53 @@
+{
+  "id": "a1-u13-l02",
+  "titleVi": "Sở thích lúc rảnh",
+  "topicId": "a1-u13-t1",
+  "activity": 3,
+  "audio": "audio/2-42.mp3",
+  "durationSec": 78.48,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u13-l02.json",
+  "level": "A1",
+  "topic": "Leisure activities",
+  "bookPages": [
+    "pages/51.webp"
+  ],
+  "transcriptPages": [
+    "pages/81.webp"
+  ],
+  "keyPages": [
+    "pages/93.webp",
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I don’t mind {{blank}} {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u13-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u13-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u13-l02-g1-q01": [
+      "playing"
+    ],
+    "a1-u13-l02-g1-q02": [
+      "cards"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

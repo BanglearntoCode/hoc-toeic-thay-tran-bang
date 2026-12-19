@@ -1,0 +1,132 @@
+{
+  "id": "a1-u04-l06",
+  "titleVi": "Mức độ yêu thích món ăn",
+  "topicId": "a1-u04-t3",
+  "activity": 2,
+  "audio": "audio/1-36.mp3",
+  "durationSec": 75.816,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u04-l06.json",
+  "level": "A1",
+  "topic": "In a restaurant",
+  "bookPages": [
+    "pages/16.webp"
+  ],
+  "transcriptPages": [
+    "pages/68.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp",
+    "pages/87.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "How was it? Mm. Very {{blank}}. Did you enjoy your {{blank}}?",
+      "questions": [
+        {
+          "id": "a1-u04-l06-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u04-l06-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Mức độ hài lòng của từng người",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u04-l06-g2-q01",
+          "number": 1,
+          "options": [
+            "not at all",
+            "a lot",
+            "quite"
+          ]
+        },
+        {
+          "id": "a1-u04-l06-g2-q02",
+          "number": 2,
+          "options": [
+            "not at all",
+            "a lot",
+            "quite"
+          ]
+        },
+        {
+          "id": "a1-u04-l06-g2-q03",
+          "number": 3,
+          "options": [
+            "not at all",
+            "a lot",
+            "quite"
+          ]
+        },
+        {
+          "id": "a1-u04-l06-g2-q04",
+          "number": 4,
+          "options": [
+            "a lot",
+            "quite",
+            "not at all"
+          ]
+        },
+        {
+          "id": "a1-u04-l06-g2-q05",
+          "number": 5,
+          "options": [
+            "not at all",
+            "a lot",
+            "quite"
+          ]
+        },
+        {
+          "id": "a1-u04-l06-g2-q06",
+          "number": 6,
+          "options": [
+            "not at all",
+            "a lot",
+            "quite"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u04-l06-g1-q01": [
+      "nice"
+    ],
+    "a1-u04-l06-g1-q02": [
+      "meal"
+    ],
+    "a1-u04-l06-g2-q01": [
+      "a lot"
+    ],
+    "a1-u04-l06-g2-q02": [
+      "quite"
+    ],
+    "a1-u04-l06-g2-q03": [
+      "not at all"
+    ],
+    "a1-u04-l06-g2-q04": [
+      "not at all"
+    ],
+    "a1-u04-l06-g2-q05": [
+      "a lot"
+    ],
+    "a1-u04-l06-g2-q06": [
+      "quite"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

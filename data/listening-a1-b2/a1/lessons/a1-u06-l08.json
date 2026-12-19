@@ -1,0 +1,131 @@
+{
+  "id": "a1-u06-l08",
+  "titleVi": "Quyết định mua sắm",
+  "topicId": "a1-u06-t2",
+  "activity": 3,
+  "audio": "audio/1-53.mp3",
+  "durationSec": 109.116,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u06-l08.json",
+  "level": "A1",
+  "topic": "Paying",
+  "bookPages": [
+    "pages/25.webp"
+  ],
+  "transcriptPages": [
+    "pages/71.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I'd really love to buy that {{blank}}. … Perhaps I'll get the {{blank}} instead.",
+      "questions": [
+        {
+          "id": "a1-u06-l08-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u06-l08-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Người nói sẽ quyết định thế nào?",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u06-l08-g2-q01",
+          "number": 1,
+          "options": [
+            "buy it",
+            "buy something else",
+            "buy nothing"
+          ]
+        },
+        {
+          "id": "a1-u06-l08-g2-q02",
+          "number": 2,
+          "options": [
+            "buy it",
+            "buy nothing",
+            "buy something else"
+          ]
+        },
+        {
+          "id": "a1-u06-l08-g2-q03",
+          "number": 3,
+          "options": [
+            "buy something else",
+            "buy it",
+            "buy nothing"
+          ]
+        },
+        {
+          "id": "a1-u06-l08-g2-q04",
+          "number": 4,
+          "options": [
+            "buy nothing",
+            "buy it",
+            "buy something else"
+          ]
+        },
+        {
+          "id": "a1-u06-l08-g2-q05",
+          "number": 5,
+          "options": [
+            "buy it",
+            "buy something else",
+            "buy nothing"
+          ]
+        },
+        {
+          "id": "a1-u06-l08-g2-q06",
+          "number": 6,
+          "options": [
+            "buy something else",
+            "buy nothing",
+            "buy it"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u06-l08-g1-q01": [
+      "sofa"
+    ],
+    "a1-u06-l08-g1-q02": [
+      "chairs"
+    ],
+    "a1-u06-l08-g2-q01": [
+      "buy something else"
+    ],
+    "a1-u06-l08-g2-q02": [
+      "buy it"
+    ],
+    "a1-u06-l08-g2-q03": [
+      "buy nothing"
+    ],
+    "a1-u06-l08-g2-q04": [
+      "buy it"
+    ],
+    "a1-u06-l08-g2-q05": [
+      "buy nothing"
+    ],
+    "a1-u06-l08-g2-q06": [
+      "buy something else"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

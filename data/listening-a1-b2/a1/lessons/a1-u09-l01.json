@@ -1,0 +1,154 @@
+{
+  "id": "a1-u09-l01",
+  "titleVi": "Nghe tên hàng hóa",
+  "topicId": "a1-u09-t1",
+  "activity": 1,
+  "audio": "audio/2-11.mp3",
+  "durationSec": 37.368,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u09-l01.json",
+  "level": "A1",
+  "topic": "Shops and shopping",
+  "bookPages": [
+    "pages/35.webp"
+  ],
+  "transcriptPages": [
+    "pages/74.webp"
+  ],
+  "keyPages": [
+    "pages/90.webp",
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "Nghe tên hàng hóa",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u09-l01-g1-q01",
+          "number": 1,
+          "options": [
+            "tennis shoes",
+            "photography magazine",
+            "ladder",
+            "paperback"
+          ]
+        },
+        {
+          "id": "a1-u09-l01-g1-q02",
+          "number": 2,
+          "options": [
+            "garden tools",
+            "photography magazine",
+            "coffee table",
+            "weekend groceries"
+          ]
+        },
+        {
+          "id": "a1-u09-l01-g1-q03",
+          "number": 3,
+          "options": [
+            "weekend groceries",
+            "frying pan",
+            "tennis shoes",
+            "garden tools"
+          ]
+        },
+        {
+          "id": "a1-u09-l01-g1-q04",
+          "number": 4,
+          "options": [
+            "weekend groceries",
+            "garden tools",
+            "coffee table",
+            "ladder"
+          ]
+        },
+        {
+          "id": "a1-u09-l01-g1-q05",
+          "number": 5,
+          "options": [
+            "garden tools",
+            "tennis shoes",
+            "newspaper",
+            "ladder"
+          ]
+        },
+        {
+          "id": "a1-u09-l01-g1-q06",
+          "number": 6,
+          "options": [
+            "tennis shoes",
+            "weekend groceries",
+            "coffee table",
+            "paperback"
+          ]
+        },
+        {
+          "id": "a1-u09-l01-g1-q07",
+          "number": 7,
+          "options": [
+            "tennis shoes",
+            "paperback",
+            "garden tools",
+            "weekend groceries"
+          ]
+        },
+        {
+          "id": "a1-u09-l01-g1-q08",
+          "number": 8,
+          "options": [
+            "paperback",
+            "ladder",
+            "frying pan",
+            "photography magazine"
+          ]
+        },
+        {
+          "id": "a1-u09-l01-g1-q09",
+          "number": 9,
+          "options": [
+            "frying pan",
+            "garden tools",
+            "newspaper",
+            "coffee table"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u09-l01-g1-q01": [
+      "paperback"
+    ],
+    "a1-u09-l01-g1-q02": [
+      "weekend groceries"
+    ],
+    "a1-u09-l01-g1-q03": [
+      "frying pan"
+    ],
+    "a1-u09-l01-g1-q04": [
+      "ladder"
+    ],
+    "a1-u09-l01-g1-q05": [
+      "garden tools"
+    ],
+    "a1-u09-l01-g1-q06": [
+      "coffee table"
+    ],
+    "a1-u09-l01-g1-q07": [
+      "tennis shoes"
+    ],
+    "a1-u09-l01-g1-q08": [
+      "photography magazine"
+    ],
+    "a1-u09-l01-g1-q09": [
+      "newspaper"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

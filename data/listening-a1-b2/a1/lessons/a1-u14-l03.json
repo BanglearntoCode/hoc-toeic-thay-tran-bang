@@ -1,0 +1,52 @@
+{
+  "id": "a1-u14-l03",
+  "titleVi": "Cách vệ sinh đồ vật",
+  "topicId": "a1-u14-t1",
+  "activity": 4,
+  "audio": "audio/2-50.mp3",
+  "durationSec": 77.436,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u14-l03.json",
+  "level": "A1",
+  "topic": "Instructions",
+  "bookPages": [
+    "pages/55.webp"
+  ],
+  "transcriptPages": [
+    "pages/82.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "You can clean it with a {{blank}} {{blank}}, of course.",
+      "questions": [
+        {
+          "id": "a1-u14-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u14-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u14-l03-g1-q01": [
+      "vacuum"
+    ],
+    "a1-u14-l03-g1-q02": [
+      "cleaner"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

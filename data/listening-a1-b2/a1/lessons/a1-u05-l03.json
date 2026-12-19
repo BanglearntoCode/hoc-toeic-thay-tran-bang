@@ -1,0 +1,53 @@
+{
+  "id": "a1-u05-l03",
+  "titleVi": "Vị trí đồ vật trong phòng khách sạn",
+  "topicId": "a1-u05-t1",
+  "activity": 4,
+  "audio": "audio/1-41.mp3",
+  "durationSec": 56.52,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u05-l03.json",
+  "level": "A1",
+  "topic": "Furniture and rooms",
+  "bookPages": [
+    "pages/18.webp"
+  ],
+  "transcriptPages": [
+    "pages/69.webp"
+  ],
+  "keyPages": [
+    "pages/87.webp",
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "The light switch for the bathroom is to the {{blank}} of the {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u05-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u05-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u05-l03-g1-q01": [
+      "right"
+    ],
+    "a1-u05-l03-g1-q02": [
+      "door"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

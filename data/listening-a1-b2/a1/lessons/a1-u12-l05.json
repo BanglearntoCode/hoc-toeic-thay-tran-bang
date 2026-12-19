@@ -1,0 +1,126 @@
+{
+  "id": "a1-u12-l05",
+  "titleVi": "Sắp xếp nhiệm vụ văn phòng",
+  "topicId": "a1-u12-t1",
+  "activity": 5,
+  "audio": "audio/2-35.mp3",
+  "durationSec": 66.492,
+  "mappingStatus": "provisional",
+  "itemCount": 7,
+  "file": "lessons/a1-u12-l05.json",
+  "level": "A1",
+  "topic": "Jobs",
+  "bookPages": [
+    "pages/46.webp"
+  ],
+  "transcriptPages": [
+    "pages/79.webp"
+  ],
+  "keyPages": [
+    "pages/92.webp",
+    "pages/93.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I'd like to meet him on {{blank}} at {{blank}} a.m.",
+      "questions": [
+        {
+          "id": "a1-u12-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u12-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn nhiệm vụ theo thứ tự được giao",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u12-l05-g2-q01",
+          "number": 1,
+          "options": [
+            "post a package",
+            "arrange a meeting",
+            "type a report",
+            "cancel an appointment"
+          ]
+        },
+        {
+          "id": "a1-u12-l05-g2-q02",
+          "number": 2,
+          "options": [
+            "make travel arrangements",
+            "type a report",
+            "post a package",
+            "cancel an appointment"
+          ]
+        },
+        {
+          "id": "a1-u12-l05-g2-q03",
+          "number": 3,
+          "options": [
+            "cancel an appointment",
+            "post a package",
+            "arrange a meeting",
+            "make travel arrangements"
+          ]
+        },
+        {
+          "id": "a1-u12-l05-g2-q04",
+          "number": 4,
+          "options": [
+            "arrange a meeting",
+            "type a report",
+            "make travel arrangements",
+            "cancel an appointment"
+          ]
+        },
+        {
+          "id": "a1-u12-l05-g2-q05",
+          "number": 5,
+          "options": [
+            "post a package",
+            "type a report",
+            "cancel an appointment",
+            "arrange a meeting"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u12-l05-g1-q01": [
+      "Friday"
+    ],
+    "a1-u12-l05-g1-q02": [
+      "10",
+      "ten"
+    ],
+    "a1-u12-l05-g2-q01": [
+      "arrange a meeting"
+    ],
+    "a1-u12-l05-g2-q02": [
+      "type a report"
+    ],
+    "a1-u12-l05-g2-q03": [
+      "post a package"
+    ],
+    "a1-u12-l05-g2-q04": [
+      "make travel arrangements"
+    ],
+    "a1-u12-l05-g2-q05": [
+      "cancel an appointment"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

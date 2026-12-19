@@ -1,0 +1,53 @@
+{
+  "id": "a1-u05-l02",
+  "titleVi": "Nghe mô tả căn hộ cho thuê",
+  "topicId": "a1-u05-t1",
+  "activity": 3,
+  "audio": "audio/1-40.mp3",
+  "durationSec": 68.436,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u05-l02.json",
+  "level": "A1",
+  "topic": "Furniture and rooms",
+  "bookPages": [
+    "pages/17.webp"
+  ],
+  "transcriptPages": [
+    "pages/69.webp"
+  ],
+  "keyPages": [
+    "pages/87.webp",
+    "pages/88.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "And what's the {{blank}} room like? Quite {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u05-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u05-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u05-l02-g1-q01": [
+      "living"
+    ],
+    "a1-u05-l02-g1-q02": [
+      "big"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

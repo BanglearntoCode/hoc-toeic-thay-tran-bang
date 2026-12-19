@@ -1,0 +1,84 @@
+{
+  "id": "a1-u01-l08",
+  "titleVi": "Nghe số nhà trên từng con đường",
+  "topicId": "a1-u01-t3",
+  "activity": 1,
+  "audio": "audio/1-08.mp3",
+  "durationSec": 79.02,
+  "mappingStatus": "provisional",
+  "itemCount": 6,
+  "file": "lessons/a1-u01-l08.json",
+  "level": "A1",
+  "topic": "Addresses",
+  "bookPages": [
+    "pages/03.webp"
+  ],
+  "transcriptPages": [
+    "pages/63.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp"
+  ],
+  "groups": [
+    {
+      "type": "dictation",
+      "instructionVi": "Nghe số nhà trên từng con đường. Nhập lần lượt theo thứ tự nghe.",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u01-l08-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l08-g1-q02",
+          "number": 2,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l08-g1-q03",
+          "number": 3,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l08-g1-q04",
+          "number": 4,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l08-g1-q05",
+          "number": 5,
+          "options": []
+        },
+        {
+          "id": "a1-u01-l08-g1-q06",
+          "number": 6,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u01-l08-g1-q01": [
+      "89"
+    ],
+    "a1-u01-l08-g1-q02": [
+      "103"
+    ],
+    "a1-u01-l08-g1-q03": [
+      "623"
+    ],
+    "a1-u01-l08-g1-q04": [
+      "2"
+    ],
+    "a1-u01-l08-g1-q05": [
+      "193"
+    ],
+    "a1-u01-l08-g1-q06": [
+      "256"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

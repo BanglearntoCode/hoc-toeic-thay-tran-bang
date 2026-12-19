@@ -1,0 +1,190 @@
+{
+  "id": "a1-u02-l11",
+  "titleVi": "Giới thiệu quê quán",
+  "topicId": "a1-u02-t3",
+  "activity": 4,
+  "audio": "audio/1-20.mp3",
+  "durationSec": 68.832,
+  "mappingStatus": "provisional",
+  "itemCount": 12,
+  "file": "lessons/a1-u02-l11.json",
+  "level": "A1",
+  "topic": "Places",
+  "bookPages": [
+    "pages/09.webp"
+  ],
+  "transcriptPages": [
+    "pages/65.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp",
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I’m Claude, from {{blank}}. I’m Azizah. I come from {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u02-l11-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u02-l11-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn nơi xuất thân theo thứ tự giới thiệu",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u02-l11-g2-q01",
+          "number": 1,
+          "options": [
+            "Hawaii",
+            "Malaysia",
+            "Holland",
+            "Argentina"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q02",
+          "number": 2,
+          "options": [
+            "Thailand",
+            "Kenya",
+            "Saudi Arabia",
+            "Malaysia"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q03",
+          "number": 3,
+          "options": [
+            "Argentina",
+            "Hawaii",
+            "Switzerland",
+            "Holland"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q04",
+          "number": 4,
+          "options": [
+            "Argentina",
+            "Malaysia",
+            "Hawaii",
+            "Tanzania"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q05",
+          "number": 5,
+          "options": [
+            "Kenya",
+            "Holland",
+            "Malaysia",
+            "Thailand"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q06",
+          "number": 6,
+          "options": [
+            "Saudi Arabia",
+            "Thailand",
+            "Taiwan",
+            "Malaysia"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q07",
+          "number": 7,
+          "options": [
+            "Holland",
+            "Switzerland",
+            "Hawaii",
+            "Tanzania"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q08",
+          "number": 8,
+          "options": [
+            "Switzerland",
+            "Holland",
+            "Thailand",
+            "Saudi Arabia"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q09",
+          "number": 9,
+          "options": [
+            "Argentina",
+            "Taiwan",
+            "Kenya",
+            "Malaysia"
+          ]
+        },
+        {
+          "id": "a1-u02-l11-g2-q10",
+          "number": 10,
+          "options": [
+            "Taiwan",
+            "Hawaii",
+            "Holland",
+            "Malaysia"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u02-l11-g1-q01": [
+      "Hawaii"
+    ],
+    "a1-u02-l11-g1-q02": [
+      "Malaysia"
+    ],
+    "a1-u02-l11-g2-q01": [
+      "Hawaii"
+    ],
+    "a1-u02-l11-g2-q02": [
+      "Malaysia"
+    ],
+    "a1-u02-l11-g2-q03": [
+      "Argentina"
+    ],
+    "a1-u02-l11-g2-q04": [
+      "Tanzania"
+    ],
+    "a1-u02-l11-g2-q05": [
+      "Holland"
+    ],
+    "a1-u02-l11-g2-q06": [
+      "Saudi Arabia"
+    ],
+    "a1-u02-l11-g2-q07": [
+      "Switzerland"
+    ],
+    "a1-u02-l11-g2-q08": [
+      "Thailand"
+    ],
+    "a1-u02-l11-g2-q09": [
+      "Kenya"
+    ],
+    "a1-u02-l11-g2-q10": [
+      "Taiwan"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

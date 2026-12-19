@@ -1,0 +1,164 @@
+{
+  "id": "a1-u07-l03",
+  "titleVi": "Nhận biết triệu chứng",
+  "topicId": "a1-u07-t1",
+  "activity": 4,
+  "audio": "audio/1-57.mp3",
+  "durationSec": 83.916,
+  "mappingStatus": "provisional",
+  "itemCount": 10,
+  "file": "lessons/a1-u07-l03.json",
+  "level": "A1",
+  "topic": "Health",
+  "bookPages": [
+    "pages/27.webp"
+  ],
+  "transcriptPages": [
+    "pages/72.webp"
+  ],
+  "keyPages": [
+    "pages/88.webp",
+    "pages/89.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I feel {{blank}} and {{blank}}, and my nose is running.",
+      "questions": [
+        {
+          "id": "a1-u07-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u07-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn vấn đề sức khỏe theo thứ tự nghe",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u07-l03-g2-q01",
+          "number": 1,
+          "options": [
+            "earache",
+            "a cold",
+            "a sore throat",
+            "a headache"
+          ]
+        },
+        {
+          "id": "a1-u07-l03-g2-q02",
+          "number": 2,
+          "options": [
+            "a sore foot",
+            "earache",
+            "a sore throat",
+            "a headache"
+          ]
+        },
+        {
+          "id": "a1-u07-l03-g2-q03",
+          "number": 3,
+          "options": [
+            "a headache",
+            "a sore throat",
+            "a stiff neck",
+            "a cold"
+          ]
+        },
+        {
+          "id": "a1-u07-l03-g2-q04",
+          "number": 4,
+          "options": [
+            "toothache",
+            "earache",
+            "a sore finger",
+            "a stiff neck"
+          ]
+        },
+        {
+          "id": "a1-u07-l03-g2-q05",
+          "number": 5,
+          "options": [
+            "earache",
+            "a cold",
+            "a sore finger",
+            "toothache"
+          ]
+        },
+        {
+          "id": "a1-u07-l03-g2-q06",
+          "number": 6,
+          "options": [
+            "a sore foot",
+            "earache",
+            "a stiff neck",
+            "a sore throat"
+          ]
+        },
+        {
+          "id": "a1-u07-l03-g2-q07",
+          "number": 7,
+          "options": [
+            "a stiff neck",
+            "a headache",
+            "a sore foot",
+            "a sore throat"
+          ]
+        },
+        {
+          "id": "a1-u07-l03-g2-q08",
+          "number": 8,
+          "options": [
+            "a stiff neck",
+            "a headache",
+            "earache",
+            "a cold"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u07-l03-g1-q01": [
+      "hot"
+    ],
+    "a1-u07-l03-g1-q02": [
+      "tired"
+    ],
+    "a1-u07-l03-g2-q01": [
+      "a cold"
+    ],
+    "a1-u07-l03-g2-q02": [
+      "a headache"
+    ],
+    "a1-u07-l03-g2-q03": [
+      "a stiff neck"
+    ],
+    "a1-u07-l03-g2-q04": [
+      "a sore finger"
+    ],
+    "a1-u07-l03-g2-q05": [
+      "toothache"
+    ],
+    "a1-u07-l03-g2-q06": [
+      "a sore foot"
+    ],
+    "a1-u07-l03-g2-q07": [
+      "a sore throat"
+    ],
+    "a1-u07-l03-g2-q08": [
+      "earache"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

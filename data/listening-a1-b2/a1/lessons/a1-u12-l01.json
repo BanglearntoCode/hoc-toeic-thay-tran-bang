@@ -1,0 +1,53 @@
+{
+  "id": "a1-u12-l01",
+  "titleVi": "Nhận biết hai nghề bắt đầu bằng chữ A ở đầu danh sách",
+  "topicId": "a1-u12-t1",
+  "activity": 1,
+  "audio": "audio/2-31.mp3",
+  "durationSec": 82.224,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u12-l01.json",
+  "level": "A1",
+  "topic": "Jobs",
+  "bookPages": [
+    "pages/45.webp"
+  ],
+  "transcriptPages": [
+    "pages/78.webp"
+  ],
+  "keyPages": [
+    "pages/92.webp",
+    "pages/93.webp"
+  ],
+  "groups": [
+    {
+      "type": "dictation",
+      "instructionVi": "Nhận biết hai nghề bắt đầu bằng chữ A ở đầu danh sách. Nhập lần lượt theo thứ tự nghe.",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u12-l01-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u12-l01-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u12-l01-g1-q01": [
+      "accountant"
+    ],
+    "a1-u12-l01-g1-q02": [
+      "architect"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

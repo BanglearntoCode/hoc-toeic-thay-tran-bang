@@ -1,0 +1,54 @@
+{
+  "id": "a1-u02-l07",
+  "titleVi": "Chọn lời đáp khi gặp mặt",
+  "topicId": "a1-u02-t2",
+  "activity": 2,
+  "audio": "audio/1-16.mp3",
+  "durationSec": 39.456,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u02-l07.json",
+  "level": "A1",
+  "topic": "Meeting people",
+  "bookPages": [
+    "pages/08.webp"
+  ],
+  "transcriptPages": [
+    "pages/64.webp",
+    "pages/65.webp"
+  ],
+  "keyPages": [
+    "pages/85.webp",
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "How have you {{blank}}? Nice to {{blank}} you.",
+      "questions": [
+        {
+          "id": "a1-u02-l07-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u02-l07-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u02-l07-g1-q01": [
+      "been"
+    ],
+    "a1-u02-l07-g1-q02": [
+      "meet"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

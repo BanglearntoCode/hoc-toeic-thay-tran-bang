@@ -1,0 +1,138 @@
+{
+  "id": "a1-u12-l03",
+  "titleVi": "Đoán nghề nghiệp",
+  "topicId": "a1-u12-t1",
+  "activity": 3,
+  "audio": "audio/2-33.mp3",
+  "durationSec": 85.752,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u12-l03.json",
+  "level": "A1",
+  "topic": "Jobs",
+  "bookPages": [
+    "pages/46.webp"
+  ],
+  "transcriptPages": [
+    "pages/79.webp"
+  ],
+  "keyPages": [
+    "pages/92.webp",
+    "pages/93.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "It’s a {{blank}} job. I like {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u12-l03-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u12-l03-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Đoán nghề nghiệp của từng người",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u12-l03-g2-q01",
+          "number": 1,
+          "options": [
+            "university lecturer",
+            "typist",
+            "hotel receptionist",
+            "nurse"
+          ]
+        },
+        {
+          "id": "a1-u12-l03-g2-q02",
+          "number": 2,
+          "options": [
+            "hotel receptionist",
+            "university lecturer",
+            "nurse",
+            "mechanic"
+          ]
+        },
+        {
+          "id": "a1-u12-l03-g2-q03",
+          "number": 3,
+          "options": [
+            "hotel receptionist",
+            "actor",
+            "typist",
+            "mechanic"
+          ]
+        },
+        {
+          "id": "a1-u12-l03-g2-q04",
+          "number": 4,
+          "options": [
+            "hotel receptionist",
+            "typist",
+            "mechanic",
+            "actor"
+          ]
+        },
+        {
+          "id": "a1-u12-l03-g2-q05",
+          "number": 5,
+          "options": [
+            "hotel receptionist",
+            "mechanic",
+            "nurse",
+            "typist"
+          ]
+        },
+        {
+          "id": "a1-u12-l03-g2-q06",
+          "number": 6,
+          "options": [
+            "mechanic",
+            "nurse",
+            "typist",
+            "actor"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u12-l03-g1-q01": [
+      "wonderful"
+    ],
+    "a1-u12-l03-g1-q02": [
+      "teaching"
+    ],
+    "a1-u12-l03-g2-q01": [
+      "university lecturer"
+    ],
+    "a1-u12-l03-g2-q02": [
+      "nurse"
+    ],
+    "a1-u12-l03-g2-q03": [
+      "hotel receptionist"
+    ],
+    "a1-u12-l03-g2-q04": [
+      "mechanic"
+    ],
+    "a1-u12-l03-g2-q05": [
+      "typist"
+    ],
+    "a1-u12-l03-g2-q06": [
+      "actor"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

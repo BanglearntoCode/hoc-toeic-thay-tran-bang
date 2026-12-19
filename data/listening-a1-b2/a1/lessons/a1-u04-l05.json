@@ -1,0 +1,73 @@
+{
+  "id": "a1-u04-l05",
+  "titleVi": "Gọi món chính cho ba người",
+  "topicId": "a1-u04-t3",
+  "activity": 1,
+  "audio": "audio/1-35.mp3",
+  "durationSec": 88.02,
+  "mappingStatus": "provisional",
+  "itemCount": 3,
+  "file": "lessons/a1-u04-l05.json",
+  "level": "A1",
+  "topic": "In a restaurant",
+  "bookPages": [
+    "pages/15.webp"
+  ],
+  "transcriptPages": [
+    "pages/68.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp",
+    "pages/87.webp"
+  ],
+  "groups": [
+    {
+      "type": "single_choice",
+      "instructionVi": "Gọi món chính cho ba người",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u04-l05-g1-q01",
+          "number": 1,
+          "options": [
+            "beef",
+            "fish",
+            "chicken"
+          ]
+        },
+        {
+          "id": "a1-u04-l05-g1-q02",
+          "number": 2,
+          "options": [
+            "beef",
+            "chicken",
+            "fish"
+          ]
+        },
+        {
+          "id": "a1-u04-l05-g1-q03",
+          "number": 3,
+          "options": [
+            "chicken",
+            "beef",
+            "fish"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u04-l05-g1-q01": [
+      "chicken"
+    ],
+    "a1-u04-l05-g1-q02": [
+      "beef"
+    ],
+    "a1-u04-l05-g1-q03": [
+      "fish"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

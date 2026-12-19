@@ -1,0 +1,138 @@
+{
+  "id": "a1-u15-l02",
+  "titleVi": "Thông báo tìm hành khách",
+  "topicId": "a1-u15-t1",
+  "activity": 3,
+  "audio": "audio/2-56.mp3",
+  "durationSec": 78.984,
+  "mappingStatus": "provisional",
+  "itemCount": 8,
+  "file": "lessons/a1-u15-l02.json",
+  "level": "A1",
+  "topic": "Airports",
+  "bookPages": [
+    "pages/59.webp"
+  ],
+  "transcriptPages": [
+    "pages/83.webp"
+  ],
+  "keyPages": [
+    "pages/94.webp",
+    "pages/95.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "Calling Fiona {{blank}}. … Please go to the meeting {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u15-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u15-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn nơi hành khách cần đến theo thứ tự thông báo",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u15-l02-g2-q01",
+          "number": 1,
+          "options": [
+            "meeting point",
+            "Air France desk",
+            "Singapore Airlines desk",
+            "information desk"
+          ]
+        },
+        {
+          "id": "a1-u15-l02-g2-q02",
+          "number": 2,
+          "options": [
+            "information desk",
+            "Cathay Pacific check-in",
+            "Air France desk",
+            "meeting point"
+          ]
+        },
+        {
+          "id": "a1-u15-l02-g2-q03",
+          "number": 3,
+          "options": [
+            "Singapore Airlines desk",
+            "Japan Airlines ticket counter",
+            "Cathay Pacific check-in",
+            "information desk"
+          ]
+        },
+        {
+          "id": "a1-u15-l02-g2-q04",
+          "number": 4,
+          "options": [
+            "meeting point",
+            "Cathay Pacific check-in",
+            "information desk",
+            "Singapore Airlines desk"
+          ]
+        },
+        {
+          "id": "a1-u15-l02-g2-q05",
+          "number": 5,
+          "options": [
+            "information desk",
+            "Air France desk",
+            "Cathay Pacific check-in",
+            "Japan Airlines ticket counter"
+          ]
+        },
+        {
+          "id": "a1-u15-l02-g2-q06",
+          "number": 6,
+          "options": [
+            "Japan Airlines ticket counter",
+            "information desk",
+            "Air France desk",
+            "meeting point"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u15-l02-g1-q01": [
+      "Johnson"
+    ],
+    "a1-u15-l02-g1-q02": [
+      "point"
+    ],
+    "a1-u15-l02-g2-q01": [
+      "meeting point"
+    ],
+    "a1-u15-l02-g2-q02": [
+      "Cathay Pacific check-in"
+    ],
+    "a1-u15-l02-g2-q03": [
+      "Japan Airlines ticket counter"
+    ],
+    "a1-u15-l02-g2-q04": [
+      "Singapore Airlines desk"
+    ],
+    "a1-u15-l02-g2-q05": [
+      "Air France desk"
+    ],
+    "a1-u15-l02-g2-q06": [
+      "information desk"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

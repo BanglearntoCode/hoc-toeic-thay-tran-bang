@@ -1,0 +1,2279 @@
+{
+  "id": "a1",
+  "title": "Listen Carefully",
+  "level": "A1",
+  "version": "1.0.0",
+  "source": "Jack C. Richards • Listen Carefully • Oxford University Press",
+  "units": [
+    {
+      "id": "a1-u01",
+      "number": 1,
+      "title": "Số đếm · Số điện thoại · Địa chỉ",
+      "topics": [
+        {
+          "id": "a1-u01-t1",
+          "title": "Numbers",
+          "titleVi": "Số đếm",
+          "vocabulary": [
+            {
+              "word": "number",
+              "meaningVi": "số"
+            },
+            {
+              "word": "hundred",
+              "meaningVi": "trăm"
+            },
+            {
+              "word": "thousand",
+              "meaningVi": "nghìn"
+            },
+            {
+              "word": "prize",
+              "meaningVi": "giải thưởng"
+            },
+            {
+              "word": "ticket",
+              "meaningVi": "vé"
+            }
+          ]
+        },
+        {
+          "id": "a1-u01-t2",
+          "title": "Telephone numbers",
+          "titleVi": "Số điện thoại",
+          "vocabulary": [
+            {
+              "word": "double",
+              "meaningVi": "hai chữ số giống nhau"
+            },
+            {
+              "word": "call",
+              "meaningVi": "gọi điện"
+            },
+            {
+              "word": "directory",
+              "meaningVi": "danh bạ"
+            },
+            {
+              "word": "dial",
+              "meaningVi": "quay số"
+            },
+            {
+              "word": "wrong",
+              "meaningVi": "sai"
+            }
+          ]
+        },
+        {
+          "id": "a1-u01-t3",
+          "title": "Addresses",
+          "titleVi": "Địa chỉ",
+          "vocabulary": [
+            {
+              "word": "street",
+              "meaningVi": "phố"
+            },
+            {
+              "word": "road",
+              "meaningVi": "đường"
+            },
+            {
+              "word": "flat",
+              "meaningVi": "căn hộ"
+            },
+            {
+              "word": "avenue",
+              "meaningVi": "đại lộ"
+            },
+            {
+              "word": "address",
+              "meaningVi": "địa chỉ"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u01-l01",
+          "titleVi": "Đọc dãy số",
+          "topicId": "a1-u01-t1",
+          "activity": 1,
+          "audio": "audio/1-01.mp3",
+          "durationSec": 133.164,
+          "mappingStatus": "provisional",
+          "itemCount": 26,
+          "file": "lessons/a1-u01-l01.json"
+        },
+        {
+          "id": "a1-u01-l02",
+          "titleVi": "Phân biệt số dễ nhầm",
+          "topicId": "a1-u01-t1",
+          "activity": 2,
+          "audio": "audio/1-02.mp3",
+          "durationSec": 44.928,
+          "mappingStatus": "provisional",
+          "itemCount": 7,
+          "file": "lessons/a1-u01-l02.json"
+        },
+        {
+          "id": "a1-u01-l03",
+          "titleVi": "Kết quả xổ số từ giải bảy đến giải nhất",
+          "topicId": "a1-u01-t1",
+          "activity": 3,
+          "audio": "audio/1-03.mp3",
+          "durationSec": 105.3,
+          "mappingStatus": "provisional",
+          "itemCount": 7,
+          "file": "lessons/a1-u01-l03.json"
+        },
+        {
+          "id": "a1-u01-l04",
+          "titleVi": "Đọc số điện thoại",
+          "topicId": "a1-u01-t2",
+          "activity": 1,
+          "audio": "audio/1-04.mp3",
+          "durationSec": 79.056,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u01-l04.json"
+        },
+        {
+          "id": "a1-u01-l05",
+          "titleVi": "Ghi số điện thoại",
+          "topicId": "a1-u01-t2",
+          "activity": 2,
+          "audio": "audio/1-05.mp3",
+          "durationSec": 93.42,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u01-l05.json"
+        },
+        {
+          "id": "a1-u01-l06",
+          "titleVi": "Hỏi tổng đài theo thứ tự, chỉ nhập số",
+          "topicId": "a1-u01-t2",
+          "activity": 4,
+          "audio": "audio/1-06.mp3",
+          "durationSec": 140.472,
+          "mappingStatus": "provisional",
+          "itemCount": 6,
+          "file": "lessons/a1-u01-l06.json"
+        },
+        {
+          "id": "a1-u01-l07",
+          "titleVi": "Kiểm tra số đã quay theo sáu biển hiệu trên trang 3",
+          "topicId": "a1-u01-t2",
+          "activity": 5,
+          "audio": "audio/1-07.mp3",
+          "durationSec": 86.184,
+          "mappingStatus": "provisional",
+          "itemCount": 6,
+          "file": "lessons/a1-u01-l07.json"
+        },
+        {
+          "id": "a1-u01-l08",
+          "titleVi": "Nghe số nhà trên từng con đường",
+          "topicId": "a1-u01-t3",
+          "activity": 1,
+          "audio": "audio/1-08.mp3",
+          "durationSec": 79.02,
+          "mappingStatus": "provisional",
+          "itemCount": 6,
+          "file": "lessons/a1-u01-l08.json"
+        },
+        {
+          "id": "a1-u01-l09",
+          "titleVi": "Ghi số nhà và số căn hộ (ngăn bằng dấu /)",
+          "topicId": "a1-u01-t3",
+          "activity": 2,
+          "audio": "audio/1-09.mp3",
+          "durationSec": 61.848,
+          "mappingStatus": "provisional",
+          "itemCount": 5,
+          "file": "lessons/a1-u01-l09.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u02",
+      "number": 2,
+      "title": "Họ tên · Gặp gỡ · Địa danh",
+      "topics": [
+        {
+          "id": "a1-u02-t1",
+          "title": "Names",
+          "titleVi": "Họ tên",
+          "vocabulary": [
+            {
+              "word": "surname",
+              "meaningVi": "họ"
+            },
+            {
+              "word": "spell",
+              "meaningVi": "đánh vần"
+            },
+            {
+              "word": "guest",
+              "meaningVi": "khách"
+            },
+            {
+              "word": "account",
+              "meaningVi": "tài khoản"
+            },
+            {
+              "word": "first name",
+              "meaningVi": "tên riêng"
+            }
+          ]
+        },
+        {
+          "id": "a1-u02-t2",
+          "title": "Meeting people",
+          "titleVi": "Gặp gỡ",
+          "vocabulary": [
+            {
+              "word": "weekend",
+              "meaningVi": "cuối tuần"
+            },
+            {
+              "word": "meet",
+              "meaningVi": "gặp"
+            },
+            {
+              "word": "lovely",
+              "meaningVi": "tuyệt"
+            },
+            {
+              "word": "reply",
+              "meaningVi": "đáp lời"
+            },
+            {
+              "word": "fine",
+              "meaningVi": "ổn"
+            }
+          ]
+        },
+        {
+          "id": "a1-u02-t3",
+          "title": "Places",
+          "titleVi": "Địa danh",
+          "vocabulary": [
+            {
+              "word": "county",
+              "meaningVi": "hạt"
+            },
+            {
+              "word": "state",
+              "meaningVi": "bang"
+            },
+            {
+              "word": "move",
+              "meaningVi": "chuyển nhà"
+            },
+            {
+              "word": "country",
+              "meaningVi": "quốc gia"
+            },
+            {
+              "word": "come from",
+              "meaningVi": "đến từ"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u02-l01",
+          "titleVi": "Luyện đọc họ tiếng Anh",
+          "topicId": "a1-u02-t1",
+          "activity": 1,
+          "audio": "audio/1-10.mp3",
+          "durationSec": 68.076,
+          "mappingStatus": "provisional",
+          "itemCount": 20,
+          "file": "lessons/a1-u02-l01.json"
+        },
+        {
+          "id": "a1-u02-l02",
+          "titleVi": "Ghi họ theo lời giới thiệu",
+          "topicId": "a1-u02-t1",
+          "activity": 2,
+          "audio": "audio/1-11.mp3",
+          "durationSec": 57.528,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u02-l02.json"
+        },
+        {
+          "id": "a1-u02-l03",
+          "titleVi": "Mở tài khoản ngân hàng, ghi tên riêng",
+          "topicId": "a1-u02-t1",
+          "activity": 5,
+          "audio": "audio/1-12.mp3",
+          "durationSec": 211.788,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u02-l03.json"
+        },
+        {
+          "id": "a1-u02-l04",
+          "titleVi": "Kiểm tra họ tên",
+          "topicId": "a1-u02-t1",
+          "activity": 6,
+          "audio": "audio/1-13.mp3",
+          "durationSec": 168.192,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u02-l04.json"
+        },
+        {
+          "id": "a1-u02-l05",
+          "titleVi": "Danh xưng khi đăng ký khách sạn",
+          "topicId": "a1-u02-t1",
+          "activity": 7,
+          "audio": "audio/1-14.mp3",
+          "durationSec": 101.988,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u02-l05.json"
+        },
+        {
+          "id": "a1-u02-l06",
+          "titleVi": "Chào hỏi hằng ngày",
+          "topicId": "a1-u02-t2",
+          "activity": 1,
+          "audio": "audio/1-15.mp3",
+          "durationSec": 81.54,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u02-l06.json"
+        },
+        {
+          "id": "a1-u02-l07",
+          "titleVi": "Chọn lời đáp khi gặp mặt",
+          "topicId": "a1-u02-t2",
+          "activity": 2,
+          "audio": "audio/1-16.mp3",
+          "durationSec": 39.456,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u02-l07.json"
+        },
+        {
+          "id": "a1-u02-l08",
+          "titleVi": "Nhận biết địa danh ở Anh",
+          "topicId": "a1-u02-t3",
+          "activity": 1,
+          "audio": "audio/1-17.mp3",
+          "durationSec": 48.492,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u02-l08.json"
+        },
+        {
+          "id": "a1-u02-l09",
+          "titleVi": "Xác định các bang của Mỹ",
+          "topicId": "a1-u02-t3",
+          "activity": 2,
+          "audio": "audio/1-18.mp3",
+          "durationSec": 94.284,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u02-l09.json"
+        },
+        {
+          "id": "a1-u02-l10",
+          "titleVi": "Nơi ở hiện tại",
+          "topicId": "a1-u02-t3",
+          "activity": 3,
+          "audio": "audio/1-19.mp3",
+          "durationSec": 68.364,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u02-l10.json"
+        },
+        {
+          "id": "a1-u02-l11",
+          "titleVi": "Giới thiệu quê quán",
+          "topicId": "a1-u02-t3",
+          "activity": 4,
+          "audio": "audio/1-20.mp3",
+          "durationSec": 68.832,
+          "mappingStatus": "provisional",
+          "itemCount": 12,
+          "file": "lessons/a1-u02-l11.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u03",
+      "number": 3,
+      "title": "Giờ giấc · Ngày tháng",
+      "topics": [
+        {
+          "id": "a1-u03-t1",
+          "title": "Times",
+          "titleVi": "Giờ giấc",
+          "vocabulary": [
+            {
+              "word": "quarter",
+              "meaningVi": "mười lăm phút"
+            },
+            {
+              "word": "past",
+              "meaningVi": "qua"
+            },
+            {
+              "word": "half",
+              "meaningVi": "một nửa"
+            },
+            {
+              "word": "arrive",
+              "meaningVi": "đến"
+            },
+            {
+              "word": "return",
+              "meaningVi": "trở lại"
+            }
+          ]
+        },
+        {
+          "id": "a1-u03-t2",
+          "title": "Dates",
+          "titleVi": "Ngày tháng",
+          "vocabulary": [
+            {
+              "word": "year",
+              "meaningVi": "năm"
+            },
+            {
+              "word": "born",
+              "meaningVi": "được sinh ra"
+            },
+            {
+              "word": "leave",
+              "meaningVi": "rời đi"
+            },
+            {
+              "word": "stay",
+              "meaningVi": "ở lại"
+            },
+            {
+              "word": "week",
+              "meaningVi": "tuần"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u03-l01",
+          "titleVi": "Ghi giờ theo dạng 12 giờ, ví dụ 2:05",
+          "topicId": "a1-u03-t1",
+          "activity": 1,
+          "audio": "audio/1-21.mp3",
+          "durationSec": 52.848,
+          "mappingStatus": "provisional",
+          "itemCount": 12,
+          "file": "lessons/a1-u03-l01.json"
+        },
+        {
+          "id": "a1-u03-l02",
+          "titleVi": "Giờ máy bay đến theo đồng hồ 24 giờ",
+          "topicId": "a1-u03-t1",
+          "activity": 3,
+          "audio": "audio/1-22.mp3",
+          "durationSec": 103.248,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u03-l02.json"
+        },
+        {
+          "id": "a1-u03-l03",
+          "titleVi": "Giờ trở lại văn phòng",
+          "topicId": "a1-u03-t1",
+          "activity": 4,
+          "audio": "audio/1-23.mp3",
+          "durationSec": 93.492,
+          "mappingStatus": "provisional",
+          "itemCount": 6,
+          "file": "lessons/a1-u03-l03.json"
+        },
+        {
+          "id": "a1-u03-l04",
+          "titleVi": "Tính chênh lệch múi giờ",
+          "topicId": "a1-u03-t1",
+          "activity": 5,
+          "audio": "audio/1-24.mp3",
+          "durationSec": 147.672,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u03-l04.json"
+        },
+        {
+          "id": "a1-u03-l05",
+          "titleVi": "Ghi năm theo thứ tự nghe",
+          "topicId": "a1-u03-t2",
+          "activity": 1,
+          "audio": "audio/1-25.mp3",
+          "durationSec": 66.06,
+          "mappingStatus": "provisional",
+          "itemCount": 14,
+          "file": "lessons/a1-u03-l05.json"
+        },
+        {
+          "id": "a1-u03-l06",
+          "titleVi": "Năm sinh và năm mất của sáu nhà văn, ghi lần lượt từng cặp",
+          "topicId": "a1-u03-t2",
+          "activity": 2,
+          "audio": "audio/1-26.mp3",
+          "durationSec": 95.148,
+          "mappingStatus": "provisional",
+          "itemCount": 12,
+          "file": "lessons/a1-u03-l06.json"
+        },
+        {
+          "id": "a1-u03-l07",
+          "titleVi": "Nghe ngày tháng",
+          "topicId": "a1-u03-t2",
+          "activity": 3,
+          "audio": "audio/1-27.mp3",
+          "durationSec": 63.54,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u03-l07.json"
+        },
+        {
+          "id": "a1-u03-l08",
+          "titleVi": "Ghi ngày sinh theo mẫu ngày/tháng/năm, ví dụ 28/7/53",
+          "topicId": "a1-u03-t2",
+          "activity": 4,
+          "audio": "audio/1-28.mp3",
+          "durationSec": 81.072,
+          "mappingStatus": "provisional",
+          "itemCount": 6,
+          "file": "lessons/a1-u03-l08.json"
+        },
+        {
+          "id": "a1-u03-l09",
+          "titleVi": "Ngày đến và ngày đi",
+          "topicId": "a1-u03-t2",
+          "activity": 5,
+          "audio": "audio/1-29.mp3",
+          "durationSec": 87.192,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u03-l09.json"
+        },
+        {
+          "id": "a1-u03-l10",
+          "titleVi": "Thời gian lưu trú",
+          "topicId": "a1-u03-t2",
+          "activity": 6,
+          "audio": "audio/1-30.mp3",
+          "durationSec": 88.884,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u03-l10.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u04",
+      "number": 4,
+      "title": "Thực phẩm · Công thức nấu ăn · Ở nhà hàng",
+      "topics": [
+        {
+          "id": "a1-u04-t1",
+          "title": "Food",
+          "titleVi": "Thực phẩm",
+          "vocabulary": [
+            {
+              "word": "cabbage",
+              "meaningVi": "bắp cải"
+            },
+            {
+              "word": "broccoli",
+              "meaningVi": "súp lơ xanh"
+            },
+            {
+              "word": "beef",
+              "meaningVi": "thịt bò"
+            },
+            {
+              "word": "tuna",
+              "meaningVi": "cá ngừ"
+            },
+            {
+              "word": "grapefruit",
+              "meaningVi": "bưởi chùm"
+            }
+          ]
+        },
+        {
+          "id": "a1-u04-t2",
+          "title": "Recipes",
+          "titleVi": "Công thức nấu ăn",
+          "vocabulary": [
+            {
+              "word": "ingredient",
+              "meaningVi": "nguyên liệu"
+            },
+            {
+              "word": "onion",
+              "meaningVi": "hành tây"
+            },
+            {
+              "word": "salt",
+              "meaningVi": "muối"
+            },
+            {
+              "word": "pepper",
+              "meaningVi": "hạt tiêu"
+            },
+            {
+              "word": "flour",
+              "meaningVi": "bột mì"
+            }
+          ]
+        },
+        {
+          "id": "a1-u04-t3",
+          "title": "In a restaurant",
+          "titleVi": "Ở nhà hàng",
+          "vocabulary": [
+            {
+              "word": "meal",
+              "meaningVi": "bữa ăn"
+            },
+            {
+              "word": "order",
+              "meaningVi": "gọi món"
+            },
+            {
+              "word": "waiter",
+              "meaningVi": "nhân viên phục vụ nam"
+            },
+            {
+              "word": "spicy",
+              "meaningVi": "cay"
+            },
+            {
+              "word": "sauce",
+              "meaningVi": "nước xốt"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u04-l01",
+          "titleVi": "Nghe từ chỉ trái cây và thịt gà",
+          "topicId": "a1-u04-t1",
+          "activity": 1,
+          "audio": "audio/1-31.mp3",
+          "durationSec": 47.664,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u04-l01.json"
+        },
+        {
+          "id": "a1-u04-l02",
+          "titleVi": "Phân biệt âm trong tên thực phẩm",
+          "topicId": "a1-u04-t1",
+          "activity": 2,
+          "audio": "audio/1-32.mp3",
+          "durationSec": 48.024,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u04-l02.json"
+        },
+        {
+          "id": "a1-u04-l03",
+          "titleVi": "Danh sách đi siêu thị",
+          "topicId": "a1-u04-t1",
+          "activity": 3,
+          "audio": "audio/1-33.mp3",
+          "durationSec": 51.264,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u04-l03.json"
+        },
+        {
+          "id": "a1-u04-l04",
+          "titleVi": "Định lượng nguyên liệu",
+          "topicId": "a1-u04-t2",
+          "activity": 1,
+          "audio": "audio/1-34.mp3",
+          "durationSec": 119.412,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u04-l04.json"
+        },
+        {
+          "id": "a1-u04-l05",
+          "titleVi": "Gọi món chính cho ba người",
+          "topicId": "a1-u04-t3",
+          "activity": 1,
+          "audio": "audio/1-35.mp3",
+          "durationSec": 88.02,
+          "mappingStatus": "provisional",
+          "itemCount": 3,
+          "file": "lessons/a1-u04-l05.json"
+        },
+        {
+          "id": "a1-u04-l06",
+          "titleVi": "Mức độ yêu thích món ăn",
+          "topicId": "a1-u04-t3",
+          "activity": 2,
+          "audio": "audio/1-36.mp3",
+          "durationSec": 75.816,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u04-l06.json"
+        },
+        {
+          "id": "a1-u04-l07",
+          "titleVi": "Nhận xét món ăn",
+          "topicId": "a1-u04-t3",
+          "activity": 3,
+          "audio": "audio/1-37.mp3",
+          "durationSec": 56.304,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u04-l07.json"
+        },
+        {
+          "id": "a1-u04-l08",
+          "titleVi": "Trả lời nhân viên phục vụ",
+          "topicId": "a1-u04-t3",
+          "activity": 4,
+          "audio": "audio/1-38.mp3",
+          "durationSec": 44.424,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u04-l08.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u05",
+      "number": 5,
+      "title": "Nội thất và phòng ở · Ở nhà",
+      "topics": [
+        {
+          "id": "a1-u05-t1",
+          "title": "Furniture and rooms",
+          "titleVi": "Nội thất và phòng ở",
+          "vocabulary": [
+            {
+              "word": "wardrobe",
+              "meaningVi": "tủ quần áo"
+            },
+            {
+              "word": "rent",
+              "meaningVi": "thuê"
+            },
+            {
+              "word": "drawer",
+              "meaningVi": "ngăn kéo"
+            },
+            {
+              "word": "shower",
+              "meaningVi": "vòi sen"
+            },
+            {
+              "word": "garden",
+              "meaningVi": "vườn"
+            }
+          ]
+        },
+        {
+          "id": "a1-u05-t2",
+          "title": "At home",
+          "titleVi": "Ở nhà",
+          "vocabulary": [
+            {
+              "word": "rubbish",
+              "meaningVi": "rác"
+            },
+            {
+              "word": "clean",
+              "meaningVi": "lau dọn"
+            },
+            {
+              "word": "fridge",
+              "meaningVi": "tủ lạnh"
+            },
+            {
+              "word": "carpet",
+              "meaningVi": "thảm"
+            },
+            {
+              "word": "garage",
+              "meaningVi": "nhà để xe"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u05-l01",
+          "titleVi": "Trọng âm của đồ gia dụng",
+          "topicId": "a1-u05-t1",
+          "activity": 2,
+          "audio": "audio/1-39.mp3",
+          "durationSec": 57.744,
+          "mappingStatus": "provisional",
+          "itemCount": 10,
+          "file": "lessons/a1-u05-l01.json"
+        },
+        {
+          "id": "a1-u05-l02",
+          "titleVi": "Nghe mô tả căn hộ cho thuê",
+          "topicId": "a1-u05-t1",
+          "activity": 3,
+          "audio": "audio/1-40.mp3",
+          "durationSec": 68.436,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u05-l02.json"
+        },
+        {
+          "id": "a1-u05-l03",
+          "titleVi": "Vị trí đồ vật trong phòng khách sạn",
+          "topicId": "a1-u05-t1",
+          "activity": 4,
+          "audio": "audio/1-41.mp3",
+          "durationSec": 56.52,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u05-l03.json"
+        },
+        {
+          "id": "a1-u05-l04",
+          "titleVi": "Nhận diện ngôi nhà",
+          "topicId": "a1-u05-t1",
+          "activity": 5,
+          "audio": "audio/1-42.mp3",
+          "durationSec": 90.144,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u05-l04.json"
+        },
+        {
+          "id": "a1-u05-l05",
+          "titleVi": "Người nhà đang ở đâu",
+          "topicId": "a1-u05-t2",
+          "activity": 1,
+          "audio": "audio/1-43.mp3",
+          "durationSec": 74.772,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u05-l05.json"
+        },
+        {
+          "id": "a1-u05-l06",
+          "titleVi": "Phân công việc nhà",
+          "topicId": "a1-u05-t2",
+          "activity": 2,
+          "audio": "audio/1-44.mp3",
+          "durationSec": 58.824,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u05-l06.json"
+        },
+        {
+          "id": "a1-u05-l07",
+          "titleVi": "Đoán lời nhờ vả",
+          "topicId": "a1-u05-t2",
+          "activity": 3,
+          "audio": "audio/1-45.mp3",
+          "durationSec": 44.28,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u05-l07.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u06",
+      "number": 6,
+      "title": "Giá cả · Thanh toán",
+      "topics": [
+        {
+          "id": "a1-u06-t1",
+          "title": "Prices",
+          "titleVi": "Giá cả",
+          "vocabulary": [
+            {
+              "word": "pound",
+              "meaningVi": "bảng Anh"
+            },
+            {
+              "word": "cost",
+              "meaningVi": "có giá"
+            },
+            {
+              "word": "expensive",
+              "meaningVi": "đắt"
+            },
+            {
+              "word": "cheap",
+              "meaningVi": "rẻ"
+            },
+            {
+              "word": "bill",
+              "meaningVi": "hóa đơn"
+            }
+          ]
+        },
+        {
+          "id": "a1-u06-t2",
+          "title": "Paying",
+          "titleVi": "Thanh toán",
+          "vocabulary": [
+            {
+              "word": "cash",
+              "meaningVi": "tiền mặt"
+            },
+            {
+              "word": "cheque",
+              "meaningVi": "séc"
+            },
+            {
+              "word": "change",
+              "meaningVi": "đổi tiền"
+            },
+            {
+              "word": "spend",
+              "meaningVi": "chi tiêu"
+            },
+            {
+              "word": "buy",
+              "meaningVi": "mua"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u06-l01",
+          "titleVi": "Đọc giá tiền",
+          "topicId": "a1-u06-t1",
+          "activity": 1,
+          "audio": "audio/1-46.mp3",
+          "durationSec": 79.74,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u06-l01.json"
+        },
+        {
+          "id": "a1-u06-l02",
+          "titleVi": "Nghe giá bằng bảng Anh, dùng dấu chấm thập phân",
+          "topicId": "a1-u06-t1",
+          "activity": 2,
+          "audio": "audio/1-47.mp3",
+          "durationSec": 84.42,
+          "mappingStatus": "provisional",
+          "itemCount": 10,
+          "file": "lessons/a1-u06-l02.json"
+        },
+        {
+          "id": "a1-u06-l03",
+          "titleVi": "Kiểm tra hóa đơn nhà hàng",
+          "topicId": "a1-u06-t1",
+          "activity": 3,
+          "audio": "audio/1-48.mp3",
+          "durationSec": 74.556,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u06-l03.json"
+        },
+        {
+          "id": "a1-u06-l04",
+          "titleVi": "Khai giá trị hàng hóa",
+          "topicId": "a1-u06-t1",
+          "activity": 4,
+          "audio": "audio/1-49.mp3",
+          "durationSec": 118.584,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u06-l04.json"
+        },
+        {
+          "id": "a1-u06-l05",
+          "titleVi": "So sánh giá bánh mì từ cao đến thấp",
+          "topicId": "a1-u06-t1",
+          "activity": 5,
+          "audio": "audio/1-50.mp3",
+          "durationSec": 77.76,
+          "mappingStatus": "provisional",
+          "itemCount": 3,
+          "file": "lessons/a1-u06-l05.json"
+        },
+        {
+          "id": "a1-u06-l06",
+          "titleVi": "Xác định phương thức thanh toán",
+          "topicId": "a1-u06-t2",
+          "activity": 1,
+          "audio": "audio/1-51.mp3",
+          "durationSec": 75.888,
+          "mappingStatus": "provisional",
+          "itemCount": 4,
+          "file": "lessons/a1-u06-l06.json"
+        },
+        {
+          "id": "a1-u06-l07",
+          "titleVi": "Đổi séc du lịch",
+          "topicId": "a1-u06-t2",
+          "activity": 2,
+          "audio": "audio/1-52.mp3",
+          "durationSec": 109.872,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u06-l07.json"
+        },
+        {
+          "id": "a1-u06-l08",
+          "titleVi": "Quyết định mua sắm",
+          "topicId": "a1-u06-t2",
+          "activity": 3,
+          "audio": "audio/1-53.mp3",
+          "durationSec": 109.116,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u06-l08.json"
+        },
+        {
+          "id": "a1-u06-l09",
+          "titleVi": "Hỏi giá và trả giá",
+          "topicId": "a1-u06-t2",
+          "activity": 4,
+          "audio": "audio/1-54.mp3",
+          "durationSec": 63.756,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u06-l09.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u07",
+      "number": 7,
+      "title": "Sức khỏe · Vận động",
+      "topics": [
+        {
+          "id": "a1-u07-t1",
+          "title": "Health",
+          "titleVi": "Sức khỏe",
+          "vocabulary": [
+            {
+              "word": "sore",
+              "meaningVi": "đau nhức"
+            },
+            {
+              "word": "shoulder",
+              "meaningVi": "vai"
+            },
+            {
+              "word": "medicine",
+              "meaningVi": "thuốc"
+            },
+            {
+              "word": "hurt",
+              "meaningVi": "làm đau"
+            },
+            {
+              "word": "headache",
+              "meaningVi": "đau đầu"
+            }
+          ]
+        },
+        {
+          "id": "a1-u07-t2",
+          "title": "Exercise",
+          "titleVi": "Vận động",
+          "vocabulary": [
+            {
+              "word": "swim",
+              "meaningVi": "bơi"
+            },
+            {
+              "word": "pool",
+              "meaningVi": "bể bơi"
+            },
+            {
+              "word": "cycle",
+              "meaningVi": "đạp xe"
+            },
+            {
+              "word": "gym",
+              "meaningVi": "phòng tập"
+            },
+            {
+              "word": "keep fit",
+              "meaningVi": "giữ dáng"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u07-l01",
+          "titleVi": "Phân biệt tên bộ phận cơ thể",
+          "topicId": "a1-u07-t1",
+          "activity": 2,
+          "audio": "audio/1-55.mp3",
+          "durationSec": 70.2,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u07-l01.json"
+        },
+        {
+          "id": "a1-u07-l02",
+          "titleVi": "Xác định vị trí đau",
+          "topicId": "a1-u07-t1",
+          "activity": 3,
+          "audio": "audio/1-56.mp3",
+          "durationSec": 47.664,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u07-l02.json"
+        },
+        {
+          "id": "a1-u07-l03",
+          "titleVi": "Nhận biết triệu chứng",
+          "topicId": "a1-u07-t1",
+          "activity": 4,
+          "audio": "audio/1-57.mp3",
+          "durationSec": 83.916,
+          "mappingStatus": "provisional",
+          "itemCount": 10,
+          "file": "lessons/a1-u07-l03.json"
+        },
+        {
+          "id": "a1-u07-l04",
+          "titleVi": "Nghe lời dặn của bác sĩ",
+          "topicId": "a1-u07-t1",
+          "activity": 5,
+          "audio": "audio/2-01.mp3",
+          "durationSec": 78.264,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u07-l04.json"
+        },
+        {
+          "id": "a1-u07-l05",
+          "titleVi": "Tai nạn trong sinh hoạt",
+          "topicId": "a1-u07-t1",
+          "activity": 6,
+          "audio": "audio/2-02.mp3",
+          "durationSec": 91.8,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u07-l05.json"
+        },
+        {
+          "id": "a1-u07-l06",
+          "titleVi": "Phản hồi khi hỏi thăm sức khỏe",
+          "topicId": "a1-u07-t1",
+          "activity": 7,
+          "audio": "audio/2-03.mp3",
+          "durationSec": 57.24,
+          "mappingStatus": "review",
+          "itemCount": 2,
+          "file": "lessons/a1-u07-l06.json"
+        },
+        {
+          "id": "a1-u07-l07",
+          "titleVi": "Thói quen tập thể dục",
+          "topicId": "a1-u07-t2",
+          "activity": 1,
+          "audio": null,
+          "durationSec": null,
+          "mappingStatus": "unassigned",
+          "itemCount": 2,
+          "file": "lessons/a1-u07-l07.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u08",
+      "number": 8,
+      "title": "Miêu tả đồ vật · Miêu tả người",
+      "topics": [
+        {
+          "id": "a1-u08-t1",
+          "title": "Describing objects",
+          "titleVi": "Miêu tả đồ vật",
+          "vocabulary": [
+            {
+              "word": "suitcase",
+              "meaningVi": "va li"
+            },
+            {
+              "word": "strap",
+              "meaningVi": "dây đeo"
+            },
+            {
+              "word": "wide",
+              "meaningVi": "rộng"
+            },
+            {
+              "word": "comfortable",
+              "meaningVi": "thoải mái"
+            },
+            {
+              "word": "size",
+              "meaningVi": "kích cỡ"
+            }
+          ]
+        },
+        {
+          "id": "a1-u08-t2",
+          "title": "Describing people",
+          "titleVi": "Miêu tả người",
+          "vocabulary": [
+            {
+              "word": "curly",
+              "meaningVi": "xoăn"
+            },
+            {
+              "word": "glasses",
+              "meaningVi": "kính mắt"
+            },
+            {
+              "word": "wear",
+              "meaningVi": "mặc"
+            },
+            {
+              "word": "blouse",
+              "meaningVi": "áo kiểu nữ"
+            },
+            {
+              "word": "hair",
+              "meaningVi": "tóc"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u08-l01",
+          "titleVi": "Phân biệt số ít và số nhiều",
+          "topicId": "a1-u08-t1",
+          "activity": 2,
+          "audio": "audio/2-04.mp3",
+          "durationSec": 44.856,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u08-l01.json"
+        },
+        {
+          "id": "a1-u08-l02",
+          "titleVi": "Đoán đồ vật qua mô tả",
+          "topicId": "a1-u08-t1",
+          "activity": 3,
+          "audio": "audio/2-05.mp3",
+          "durationSec": 77.76,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u08-l02.json"
+        },
+        {
+          "id": "a1-u08-l03",
+          "titleVi": "Tìm đồ thất lạc",
+          "topicId": "a1-u08-t1",
+          "activity": 4,
+          "audio": "audio/2-06.mp3",
+          "durationSec": 63.72,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u08-l03.json"
+        },
+        {
+          "id": "a1-u08-l04",
+          "titleVi": "Đổi trả hàng",
+          "topicId": "a1-u08-t1",
+          "activity": 5,
+          "audio": "audio/2-07.mp3",
+          "durationSec": 89.892,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u08-l04.json"
+        },
+        {
+          "id": "a1-u08-l05",
+          "titleVi": "Nhận diện khách dự tiệc",
+          "topicId": "a1-u08-t2",
+          "activity": 1,
+          "audio": "audio/2-08.mp3",
+          "durationSec": 91.512,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u08-l05.json"
+        },
+        {
+          "id": "a1-u08-l06",
+          "titleVi": "Nhận diện thành viên gia đình",
+          "topicId": "a1-u08-t2",
+          "activity": 2,
+          "audio": "audio/2-09.mp3",
+          "durationSec": 72.108,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u08-l06.json"
+        },
+        {
+          "id": "a1-u08-l07",
+          "titleVi": "Ngữ điệu câu kể và câu hỏi",
+          "topicId": "a1-u08-t2",
+          "activity": 3,
+          "audio": "audio/2-10.mp3",
+          "durationSec": 76.86,
+          "mappingStatus": "provisional",
+          "itemCount": 10,
+          "file": "lessons/a1-u08-l07.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u09",
+      "number": 9,
+      "title": "Mua sắm",
+      "topics": [
+        {
+          "id": "a1-u09-t1",
+          "title": "Shops and shopping",
+          "titleVi": "Mua sắm",
+          "vocabulary": [
+            {
+              "word": "shop",
+              "meaningVi": "cửa hàng"
+            },
+            {
+              "word": "groceries",
+              "meaningVi": "hàng tạp hóa"
+            },
+            {
+              "word": "slice",
+              "meaningVi": "lát"
+            },
+            {
+              "word": "present",
+              "meaningVi": "quà"
+            },
+            {
+              "word": "section",
+              "meaningVi": "khu vực"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u09-l01",
+          "titleVi": "Nghe tên hàng hóa",
+          "topicId": "a1-u09-t1",
+          "activity": 1,
+          "audio": "audio/2-11.mp3",
+          "durationSec": 37.368,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u09-l01.json"
+        },
+        {
+          "id": "a1-u09-l02",
+          "titleVi": "Kế hoạch đi mua sắm",
+          "topicId": "a1-u09-t1",
+          "activity": 2,
+          "audio": "audio/2-12.mp3",
+          "durationSec": 35.568,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u09-l02.json"
+        },
+        {
+          "id": "a1-u09-l03",
+          "titleVi": "Kiểm tra thực phẩm còn lại",
+          "topicId": "a1-u09-t1",
+          "activity": 3,
+          "audio": "audio/2-13.mp3",
+          "durationSec": 56.052,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u09-l03.json"
+        },
+        {
+          "id": "a1-u09-l04",
+          "titleVi": "Chọn cửa hàng phù hợp",
+          "topicId": "a1-u09-t1",
+          "activity": 4,
+          "audio": "audio/2-14.mp3",
+          "durationSec": 115.128,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u09-l04.json"
+        },
+        {
+          "id": "a1-u09-l05",
+          "titleVi": "Hỏi về đồ cũ",
+          "topicId": "a1-u09-t1",
+          "activity": 5,
+          "audio": "audio/2-15.mp3",
+          "durationSec": 131.544,
+          "mappingStatus": "provisional",
+          "itemCount": 10,
+          "file": "lessons/a1-u09-l05.json"
+        },
+        {
+          "id": "a1-u09-l06",
+          "titleVi": "Tìm quầy hàng",
+          "topicId": "a1-u09-t1",
+          "activity": 6,
+          "audio": "audio/2-16.mp3",
+          "durationSec": 92.412,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u09-l06.json"
+        },
+        {
+          "id": "a1-u09-l07",
+          "titleVi": "Chọn quà tặng",
+          "topicId": "a1-u09-t1",
+          "activity": 7,
+          "audio": "audio/2-17.mp3",
+          "durationSec": 134.28,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u09-l07.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u10",
+      "number": 10,
+      "title": "Đi nghỉ",
+      "topics": [
+        {
+          "id": "a1-u10-t1",
+          "title": "Going on holiday",
+          "titleVi": "Đi nghỉ",
+          "vocabulary": [
+            {
+              "word": "trip",
+              "meaningVi": "chuyến đi"
+            },
+            {
+              "word": "holiday",
+              "meaningVi": "kỳ nghỉ"
+            },
+            {
+              "word": "visit",
+              "meaningVi": "ghé thăm"
+            },
+            {
+              "word": "museum",
+              "meaningVi": "bảo tàng"
+            },
+            {
+              "word": "pack",
+              "meaningVi": "đóng hành lý"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u10-l01",
+          "titleVi": "Lịch trình du lịch",
+          "topicId": "a1-u10-t1",
+          "activity": 2,
+          "audio": "audio/2-18.mp3",
+          "durationSec": 72.504,
+          "mappingStatus": "provisional",
+          "itemCount": 7,
+          "file": "lessons/a1-u10-l01.json"
+        },
+        {
+          "id": "a1-u10-l02",
+          "titleVi": "Những nơi đã đến",
+          "topicId": "a1-u10-t1",
+          "activity": 3,
+          "audio": "audio/2-19.mp3",
+          "durationSec": 47.736,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u10-l02.json"
+        },
+        {
+          "id": "a1-u10-l03",
+          "titleVi": "Gợi ý hoạt động du lịch",
+          "topicId": "a1-u10-t1",
+          "activity": 4,
+          "audio": "audio/2-20.mp3",
+          "durationSec": 93.312,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u10-l03.json"
+        },
+        {
+          "id": "a1-u10-l04",
+          "titleVi": "Chuẩn bị hành lý",
+          "topicId": "a1-u10-t1",
+          "activity": 5,
+          "audio": "audio/2-21.mp3",
+          "durationSec": 49.752,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u10-l04.json"
+        },
+        {
+          "id": "a1-u10-l05",
+          "titleVi": "Cảm nhận về kỳ nghỉ",
+          "topicId": "a1-u10-t1",
+          "activity": 6,
+          "audio": "audio/2-22.mp3",
+          "durationSec": 97.524,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u10-l05.json"
+        },
+        {
+          "id": "a1-u10-l06",
+          "titleVi": "Hỏi đáp sau chuyến đi",
+          "topicId": "a1-u10-t1",
+          "activity": 7,
+          "audio": "audio/2-23.mp3",
+          "durationSec": 53.424,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u10-l06.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u11",
+      "number": 11,
+      "title": "Phương tiện · Chỉ đường",
+      "topics": [
+        {
+          "id": "a1-u11-t1",
+          "title": "Transport",
+          "titleVi": "Phương tiện",
+          "vocabulary": [
+            {
+              "word": "moped",
+              "meaningVi": "xe máy nhỏ"
+            },
+            {
+              "word": "bus",
+              "meaningVi": "xe buýt"
+            },
+            {
+              "word": "drive",
+              "meaningVi": "lái xe"
+            },
+            {
+              "word": "flight",
+              "meaningVi": "chuyến bay"
+            },
+            {
+              "word": "ride",
+              "meaningVi": "đi xe"
+            }
+          ]
+        },
+        {
+          "id": "a1-u11-t2",
+          "title": "Street directions",
+          "titleVi": "Chỉ đường",
+          "vocabulary": [
+            {
+              "word": "corner",
+              "meaningVi": "góc phố"
+            },
+            {
+              "word": "turn",
+              "meaningVi": "rẽ"
+            },
+            {
+              "word": "near",
+              "meaningVi": "gần"
+            },
+            {
+              "word": "opposite",
+              "meaningVi": "đối diện"
+            },
+            {
+              "word": "straight",
+              "meaningVi": "thẳng"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u11-l01",
+          "titleVi": "Nhận diện phương tiện",
+          "topicId": "a1-u11-t1",
+          "activity": 2,
+          "audio": "audio/2-24.mp3",
+          "durationSec": 67.248,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u11-l01.json"
+        },
+        {
+          "id": "a1-u11-l02",
+          "titleVi": "Mô tả phương tiện",
+          "topicId": "a1-u11-t1",
+          "activity": 3,
+          "audio": "audio/2-25.mp3",
+          "durationSec": 46.152,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u11-l02.json"
+        },
+        {
+          "id": "a1-u11-l03",
+          "titleVi": "Tuyến xe và tần suất",
+          "topicId": "a1-u11-t1",
+          "activity": 4,
+          "audio": "audio/2-26.mp3",
+          "durationSec": 103.716,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u11-l03.json"
+        },
+        {
+          "id": "a1-u11-l04",
+          "titleVi": "Đoán điểm đến của hành khách",
+          "topicId": "a1-u11-t1",
+          "activity": 5,
+          "audio": "audio/2-27.mp3",
+          "durationSec": 83.376,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u11-l04.json"
+        },
+        {
+          "id": "a1-u11-l05",
+          "titleVi": "Xác định địa điểm gần hơn",
+          "topicId": "a1-u11-t2",
+          "activity": 1,
+          "audio": "audio/2-28.mp3",
+          "durationSec": 135.504,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u11-l05.json"
+        },
+        {
+          "id": "a1-u11-l06",
+          "titleVi": "Tìm địa điểm trên bản đồ",
+          "topicId": "a1-u11-t2",
+          "activity": 2,
+          "audio": "audio/2-29.mp3",
+          "durationSec": 61.452,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u11-l06.json"
+        },
+        {
+          "id": "a1-u11-l07",
+          "titleVi": "Đi theo lời chỉ đường",
+          "topicId": "a1-u11-t2",
+          "activity": 3,
+          "audio": "audio/2-30.mp3",
+          "durationSec": 65.988,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u11-l07.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u12",
+      "number": 12,
+      "title": "Nghề nghiệp · Để lại lời nhắn · Phỏng vấn",
+      "topics": [
+        {
+          "id": "a1-u12-t1",
+          "title": "Jobs",
+          "titleVi": "Nghề nghiệp",
+          "vocabulary": [
+            {
+              "word": "nurse",
+              "meaningVi": "y tá"
+            },
+            {
+              "word": "office",
+              "meaningVi": "văn phòng"
+            },
+            {
+              "word": "report",
+              "meaningVi": "báo cáo"
+            },
+            {
+              "word": "meeting",
+              "meaningVi": "cuộc họp"
+            },
+            {
+              "word": "floor",
+              "meaningVi": "tầng"
+            }
+          ]
+        },
+        {
+          "id": "a1-u12-t2",
+          "title": "Leaving messages",
+          "titleVi": "Để lại lời nhắn",
+          "vocabulary": [
+            {
+              "word": "message",
+              "meaningVi": "lời nhắn"
+            },
+            {
+              "word": "busy",
+              "meaningVi": "bận"
+            },
+            {
+              "word": "wait",
+              "meaningVi": "chờ"
+            },
+            {
+              "word": "call back",
+              "meaningVi": "gọi lại"
+            },
+            {
+              "word": "appointment",
+              "meaningVi": "cuộc hẹn"
+            }
+          ]
+        },
+        {
+          "id": "a1-u12-t3",
+          "title": "Job interviews",
+          "titleVi": "Phỏng vấn",
+          "vocabulary": [
+            {
+              "word": "interview",
+              "meaningVi": "phỏng vấn"
+            },
+            {
+              "word": "experience",
+              "meaningVi": "kinh nghiệm"
+            },
+            {
+              "word": "college",
+              "meaningVi": "trường cao đẳng"
+            },
+            {
+              "word": "licence",
+              "meaningVi": "giấy phép"
+            },
+            {
+              "word": "job",
+              "meaningVi": "việc làm"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u12-l01",
+          "titleVi": "Nhận biết hai nghề bắt đầu bằng chữ A ở đầu danh sách",
+          "topicId": "a1-u12-t1",
+          "activity": 1,
+          "audio": "audio/2-31.mp3",
+          "durationSec": 82.224,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u12-l01.json"
+        },
+        {
+          "id": "a1-u12-l02",
+          "titleVi": "Nhiệm vụ trong công việc",
+          "topicId": "a1-u12-t1",
+          "activity": 2,
+          "audio": "audio/2-32.mp3",
+          "durationSec": 107.64,
+          "mappingStatus": "provisional",
+          "itemCount": 10,
+          "file": "lessons/a1-u12-l02.json"
+        },
+        {
+          "id": "a1-u12-l03",
+          "titleVi": "Đoán nghề nghiệp",
+          "topicId": "a1-u12-t1",
+          "activity": 3,
+          "audio": "audio/2-33.mp3",
+          "durationSec": 85.752,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u12-l03.json"
+        },
+        {
+          "id": "a1-u12-l04",
+          "titleVi": "Công việc trước đây và hiện tại",
+          "topicId": "a1-u12-t1",
+          "activity": 4,
+          "audio": "audio/2-34.mp3",
+          "durationSec": 88.848,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u12-l04.json"
+        },
+        {
+          "id": "a1-u12-l05",
+          "titleVi": "Sắp xếp nhiệm vụ văn phòng",
+          "topicId": "a1-u12-t1",
+          "activity": 5,
+          "audio": "audio/2-35.mp3",
+          "durationSec": 66.492,
+          "mappingStatus": "provisional",
+          "itemCount": 7,
+          "file": "lessons/a1-u12-l05.json"
+        },
+        {
+          "id": "a1-u12-l06",
+          "titleVi": "Vị trí văn phòng phẩm",
+          "topicId": "a1-u12-t1",
+          "activity": 6,
+          "audio": "audio/2-36.mp3",
+          "durationSec": 44.424,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u12-l06.json"
+        },
+        {
+          "id": "a1-u12-l07",
+          "titleVi": "Tìm phòng trong tòa nhà",
+          "topicId": "a1-u12-t1",
+          "activity": 7,
+          "audio": "audio/2-37.mp3",
+          "durationSec": 108.54,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u12-l07.json"
+        },
+        {
+          "id": "a1-u12-l08",
+          "titleVi": "Để lại lời nhắn",
+          "topicId": "a1-u12-t2",
+          "activity": 1,
+          "audio": "audio/2-38.mp3",
+          "durationSec": 114.84,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u12-l08.json"
+        },
+        {
+          "id": "a1-u12-l09",
+          "titleVi": "Kinh nghiệm và học vấn",
+          "topicId": "a1-u12-t3",
+          "activity": 1,
+          "audio": "audio/2-39.mp3",
+          "durationSec": 110.304,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u12-l09.json"
+        },
+        {
+          "id": "a1-u12-l10",
+          "titleVi": "Câu hỏi phỏng vấn",
+          "topicId": "a1-u12-t3",
+          "activity": 2,
+          "audio": "audio/2-40.mp3",
+          "durationSec": 62.064,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u12-l10.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u13",
+      "number": 13,
+      "title": "Hoạt động giải trí · Lời mời và cuộc hẹn",
+      "topics": [
+        {
+          "id": "a1-u13-t1",
+          "title": "Leisure activities",
+          "titleVi": "Hoạt động giải trí",
+          "vocabulary": [
+            {
+              "word": "spare time",
+              "meaningVi": "thời gian rảnh"
+            },
+            {
+              "word": "film",
+              "meaningVi": "phim"
+            },
+            {
+              "word": "enjoy",
+              "meaningVi": "thích"
+            },
+            {
+              "word": "music",
+              "meaningVi": "âm nhạc"
+            },
+            {
+              "word": "cards",
+              "meaningVi": "bài tây"
+            }
+          ]
+        },
+        {
+          "id": "a1-u13-t2",
+          "title": "Invitations and arrangements",
+          "titleVi": "Lời mời và cuộc hẹn",
+          "vocabulary": [
+            {
+              "word": "invite",
+              "meaningVi": "mời"
+            },
+            {
+              "word": "tonight",
+              "meaningVi": "tối nay"
+            },
+            {
+              "word": "free",
+              "meaningVi": "rảnh"
+            },
+            {
+              "word": "party",
+              "meaningVi": "bữa tiệc"
+            },
+            {
+              "word": "picnic",
+              "meaningVi": "dã ngoại"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u13-l01",
+          "titleVi": "Đang làm gì khi điện thoại reo",
+          "topicId": "a1-u13-t1",
+          "activity": 2,
+          "audio": "audio/2-41.mp3",
+          "durationSec": 104.724,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u13-l01.json"
+        },
+        {
+          "id": "a1-u13-l02",
+          "titleVi": "Sở thích lúc rảnh",
+          "topicId": "a1-u13-t1",
+          "activity": 3,
+          "audio": "audio/2-42.mp3",
+          "durationSec": 78.48,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u13-l02.json"
+        },
+        {
+          "id": "a1-u13-l03",
+          "titleVi": "Đoán hoạt động sắp diễn ra",
+          "topicId": "a1-u13-t1",
+          "activity": 4,
+          "audio": "audio/2-43.mp3",
+          "durationSec": 63.072,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u13-l03.json"
+        },
+        {
+          "id": "a1-u13-l04",
+          "titleVi": "Đánh giá hoạt động giải trí",
+          "topicId": "a1-u13-t1",
+          "activity": 5,
+          "audio": "audio/2-44.mp3",
+          "durationSec": 95.832,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u13-l04.json"
+        },
+        {
+          "id": "a1-u13-l05",
+          "titleVi": "Nhận lời hoặc từ chối",
+          "topicId": "a1-u13-t2",
+          "activity": 1,
+          "audio": "audio/2-45.mp3",
+          "durationSec": 82.692,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u13-l05.json"
+        },
+        {
+          "id": "a1-u13-l06",
+          "titleVi": "Hẹn ngày và giờ",
+          "topicId": "a1-u13-t2",
+          "activity": 2,
+          "audio": "audio/2-46.mp3",
+          "durationSec": 90.576,
+          "mappingStatus": "provisional",
+          "itemCount": 6,
+          "file": "lessons/a1-u13-l06.json"
+        },
+        {
+          "id": "a1-u13-l07",
+          "titleVi": "Phản hồi lời mời",
+          "topicId": "a1-u13-t2",
+          "activity": 3,
+          "audio": "audio/2-47.mp3",
+          "durationSec": 51.048,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u13-l07.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u14",
+      "number": 14,
+      "title": "Hướng dẫn",
+      "topics": [
+        {
+          "id": "a1-u14-t1",
+          "title": "Instructions",
+          "titleVi": "Hướng dẫn",
+          "vocabulary": [
+            {
+              "word": "cut up",
+              "meaningVi": "cắt nhỏ"
+            },
+            {
+              "word": "garlic",
+              "meaningVi": "tỏi"
+            },
+            {
+              "word": "wash",
+              "meaningVi": "rửa hoặc giặt"
+            },
+            {
+              "word": "iron",
+              "meaningVi": "là quần áo"
+            },
+            {
+              "word": "move",
+              "meaningVi": "di chuyển"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u14-l01",
+          "titleVi": "Hướng dẫn sử dụng thiết bị",
+          "topicId": "a1-u14-t1",
+          "activity": 2,
+          "audio": "audio/2-48.mp3",
+          "durationSec": 85.356,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u14-l01.json"
+        },
+        {
+          "id": "a1-u14-l02",
+          "titleVi": "Các bước nấu ăn",
+          "topicId": "a1-u14-t1",
+          "activity": 3,
+          "audio": "audio/2-49.mp3",
+          "durationSec": 60.876,
+          "mappingStatus": "provisional",
+          "itemCount": 10,
+          "file": "lessons/a1-u14-l02.json"
+        },
+        {
+          "id": "a1-u14-l03",
+          "titleVi": "Cách vệ sinh đồ vật",
+          "topicId": "a1-u14-t1",
+          "activity": 4,
+          "audio": "audio/2-50.mp3",
+          "durationSec": 77.436,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u14-l03.json"
+        },
+        {
+          "id": "a1-u14-l04",
+          "titleVi": "Đọc hiểu hướng dẫn bảo quản",
+          "topicId": "a1-u14-t1",
+          "activity": 5,
+          "audio": "audio/2-51.mp3",
+          "durationSec": 86.148,
+          "mappingStatus": "provisional",
+          "itemCount": 10,
+          "file": "lessons/a1-u14-l04.json"
+        },
+        {
+          "id": "a1-u14-l05",
+          "titleVi": "Yêu cầu khi sử dụng dịch vụ",
+          "topicId": "a1-u14-t1",
+          "activity": 6,
+          "audio": "audio/2-52.mp3",
+          "durationSec": 57.636,
+          "mappingStatus": "provisional",
+          "itemCount": 11,
+          "file": "lessons/a1-u14-l05.json"
+        },
+        {
+          "id": "a1-u14-l06",
+          "titleVi": "Thứ tự làm việc nhà",
+          "topicId": "a1-u14-t1",
+          "activity": 7,
+          "audio": "audio/2-53.mp3",
+          "durationSec": 50.364,
+          "mappingStatus": "provisional",
+          "itemCount": 9,
+          "file": "lessons/a1-u14-l06.json"
+        },
+        {
+          "id": "a1-u14-l07",
+          "titleVi": "Sắp xếp lại phòng",
+          "topicId": "a1-u14-t1",
+          "activity": 8,
+          "audio": "audio/2-54.mp3",
+          "durationSec": 61.488,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u14-l07.json"
+        }
+      ]
+    },
+    {
+      "id": "a1-u15",
+      "number": 15,
+      "title": "Sân bay · Nhập cảnh",
+      "topics": [
+        {
+          "id": "a1-u15-t1",
+          "title": "Airports",
+          "titleVi": "Sân bay",
+          "vocabulary": [
+            {
+              "word": "gate",
+              "meaningVi": "cửa ra máy bay"
+            },
+            {
+              "word": "departure",
+              "meaningVi": "khởi hành"
+            },
+            {
+              "word": "announcement",
+              "meaningVi": "thông báo"
+            },
+            {
+              "word": "passenger",
+              "meaningVi": "hành khách"
+            },
+            {
+              "word": "reservation",
+              "meaningVi": "đặt chỗ"
+            }
+          ]
+        },
+        {
+          "id": "a1-u15-t2",
+          "title": "Immigration",
+          "titleVi": "Nhập cảnh",
+          "vocabulary": [
+            {
+              "word": "passport",
+              "meaningVi": "hộ chiếu"
+            },
+            {
+              "word": "customs",
+              "meaningVi": "hải quan"
+            },
+            {
+              "word": "purpose",
+              "meaningVi": "mục đích"
+            },
+            {
+              "word": "visit",
+              "meaningVi": "chuyến thăm"
+            },
+            {
+              "word": "alone",
+              "meaningVi": "một mình"
+            }
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a1-u15-l01",
+          "titleVi": "Nhận biết khu vực sân bay",
+          "topicId": "a1-u15-t1",
+          "activity": 2,
+          "audio": "audio/2-55.mp3",
+          "durationSec": 50.364,
+          "mappingStatus": "provisional",
+          "itemCount": 2,
+          "file": "lessons/a1-u15-l01.json"
+        },
+        {
+          "id": "a1-u15-l02",
+          "titleVi": "Thông báo tìm hành khách",
+          "topicId": "a1-u15-t1",
+          "activity": 3,
+          "audio": "audio/2-56.mp3",
+          "durationSec": 78.984,
+          "mappingStatus": "provisional",
+          "itemCount": 8,
+          "file": "lessons/a1-u15-l02.json"
+        },
+        {
+          "id": "a1-u15-l03",
+          "titleVi": "Ghi thông tin chuyến bay",
+          "topicId": "a1-u15-t1",
+          "activity": 4,
+          "audio": "audio/2-57.mp3",
+          "durationSec": 138.024,
+          "mappingStatus": "review",
+          "itemCount": 9,
+          "file": "lessons/a1-u15-l03.json"
+        },
+        {
+          "id": "a1-u15-l04",
+          "titleVi": "Chọn khách sạn",
+          "topicId": "a1-u15-t1",
+          "activity": 5,
+          "audio": "audio/2-58.mp3",
+          "durationSec": 105.732,
+          "mappingStatus": "review",
+          "itemCount": 8,
+          "file": "lessons/a1-u15-l04.json"
+        },
+        {
+          "id": "a1-u15-l05",
+          "titleVi": "Tin nhắn từ sân bay",
+          "topicId": "a1-u15-t1",
+          "activity": 6,
+          "audio": "audio/2-59.mp3",
+          "durationSec": 88.884,
+          "mappingStatus": "review",
+          "itemCount": 8,
+          "file": "lessons/a1-u15-l05.json"
+        },
+        {
+          "id": "a1-u15-l06",
+          "titleVi": "Trả lời nhân viên nhập cảnh",
+          "topicId": "a1-u15-t2",
+          "activity": 1,
+          "audio": null,
+          "durationSec": null,
+          "mappingStatus": "unassigned",
+          "itemCount": 10,
+          "file": "lessons/a1-u15-l06.json"
+        }
+      ]
+    }
+  ]
+}

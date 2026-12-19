@@ -1,0 +1,53 @@
+{
+  "id": "a1-u11-l02",
+  "titleVi": "Mô tả phương tiện",
+  "topicId": "a1-u11-t1",
+  "activity": 3,
+  "audio": "audio/2-25.mp3",
+  "durationSec": 46.152,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u11-l02.json",
+  "level": "A1",
+  "topic": "Transport",
+  "bookPages": [
+    "pages/42.webp"
+  ],
+  "transcriptPages": [
+    "pages/77.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp",
+    "pages/92.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "I’ve got one of those big old {{blank}} cars. It’s {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u11-l02-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u11-l02-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u11-l02-g1-q01": [
+      "American"
+    ],
+    "a1-u11-l02-g1-q02": [
+      "huge"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

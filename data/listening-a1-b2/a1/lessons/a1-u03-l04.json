@@ -1,0 +1,52 @@
+{
+  "id": "a1-u03-l04",
+  "titleVi": "Tính chênh lệch múi giờ",
+  "topicId": "a1-u03-t1",
+  "activity": 5,
+  "audio": "audio/1-24.mp3",
+  "durationSec": 147.672,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u03-l04.json",
+  "level": "A1",
+  "topic": "Times",
+  "bookPages": [
+    "pages/11.webp"
+  ],
+  "transcriptPages": [
+    "pages/66.webp"
+  ],
+  "keyPages": [
+    "pages/86.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "The time in {{blank}} is four hours {{blank}}.",
+      "questions": [
+        {
+          "id": "a1-u03-l04-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u03-l04-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u03-l04-g1-q01": [
+      "Bolivia"
+    ],
+    "a1-u03-l04-g1-q02": [
+      "behind"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

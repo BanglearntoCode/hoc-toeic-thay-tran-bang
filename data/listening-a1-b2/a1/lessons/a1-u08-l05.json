@@ -1,0 +1,53 @@
+{
+  "id": "a1-u08-l05",
+  "titleVi": "Nhận diện khách dự tiệc",
+  "topicId": "a1-u08-t2",
+  "activity": 1,
+  "audio": "audio/2-08.mp3",
+  "durationSec": 91.512,
+  "mappingStatus": "provisional",
+  "itemCount": 2,
+  "file": "lessons/a1-u08-l05.json",
+  "level": "A1",
+  "topic": "Describing people",
+  "bookPages": [
+    "pages/33.webp"
+  ],
+  "transcriptPages": [
+    "pages/73.webp"
+  ],
+  "keyPages": [
+    "pages/89.webp",
+    "pages/90.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "She’s the one in {{blank}} with short {{blank}} hair.",
+      "questions": [
+        {
+          "id": "a1-u08-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u08-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u08-l05-g1-q01": [
+      "jeans"
+    ],
+    "a1-u08-l05-g1-q02": [
+      "curly"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}

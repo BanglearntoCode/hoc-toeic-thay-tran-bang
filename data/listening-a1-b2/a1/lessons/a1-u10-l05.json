@@ -1,0 +1,143 @@
+{
+  "id": "a1-u10-l05",
+  "titleVi": "Cảm nhận về kỳ nghỉ",
+  "topicId": "a1-u10-t1",
+  "activity": 6,
+  "audio": "audio/2-22.mp3",
+  "durationSec": 97.524,
+  "mappingStatus": "provisional",
+  "itemCount": 9,
+  "file": "lessons/a1-u10-l05.json",
+  "level": "A1",
+  "topic": "Going on holiday",
+  "bookPages": [
+    "pages/40.webp"
+  ],
+  "transcriptPages": [
+    "pages/76.webp"
+  ],
+  "keyPages": [
+    "pages/91.webp"
+  ],
+  "groups": [
+    {
+      "type": "cloze",
+      "instructionVi": "Nghe và điền từ hoặc số vào từng ô theo thứ tự.",
+      "template": "The people were very {{blank}} and the {{blank}} was great.",
+      "questions": [
+        {
+          "id": "a1-u10-l05-g1-q01",
+          "number": 1,
+          "options": []
+        },
+        {
+          "id": "a1-u10-l05-g1-q02",
+          "number": 2,
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "instructionVi": "Chọn mức độ hài lòng với kỳ nghỉ",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u10-l05-g2-q01",
+          "number": 1,
+          "options": [
+            "did not like anything",
+            "liked some things",
+            "liked everything"
+          ]
+        },
+        {
+          "id": "a1-u10-l05-g2-q02",
+          "number": 2,
+          "options": [
+            "did not like anything",
+            "liked everything",
+            "liked some things"
+          ]
+        },
+        {
+          "id": "a1-u10-l05-g2-q03",
+          "number": 3,
+          "options": [
+            "liked everything",
+            "did not like anything",
+            "liked some things"
+          ]
+        },
+        {
+          "id": "a1-u10-l05-g2-q04",
+          "number": 4,
+          "options": [
+            "did not like anything",
+            "liked everything",
+            "liked some things"
+          ]
+        },
+        {
+          "id": "a1-u10-l05-g2-q05",
+          "number": 5,
+          "options": [
+            "liked some things",
+            "did not like anything",
+            "liked everything"
+          ]
+        },
+        {
+          "id": "a1-u10-l05-g2-q06",
+          "number": 6,
+          "options": [
+            "liked some things",
+            "did not like anything",
+            "liked everything"
+          ]
+        },
+        {
+          "id": "a1-u10-l05-g2-q07",
+          "number": 7,
+          "options": [
+            "did not like anything",
+            "liked everything",
+            "liked some things"
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "a1-u10-l05-g1-q01": [
+      "friendly"
+    ],
+    "a1-u10-l05-g1-q02": [
+      "hotel"
+    ],
+    "a1-u10-l05-g2-q01": [
+      "liked everything"
+    ],
+    "a1-u10-l05-g2-q02": [
+      "liked some things"
+    ],
+    "a1-u10-l05-g2-q03": [
+      "liked some things"
+    ],
+    "a1-u10-l05-g2-q04": [
+      "did not like anything"
+    ],
+    "a1-u10-l05-g2-q05": [
+      "liked everything"
+    ],
+    "a1-u10-l05-g2-q06": [
+      "liked some things"
+    ],
+    "a1-u10-l05-g2-q07": [
+      "liked everything"
+    ]
+  },
+  "normalizer": "text",
+  "requiresBookPage": false,
+  "segments": []
+}
