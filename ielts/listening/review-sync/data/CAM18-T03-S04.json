@@ -1,0 +1,490 @@
+{
+  "id": "CAM18-T03-S04",
+  "book": 18,
+  "test": 3,
+  "section": 4,
+  "questionRange": [
+    31,
+    40
+  ],
+  "schemaVersion": 4,
+  "status": "pending_listening_review",
+  "sourcePage": 91,
+  "sourceNote": "check_ocr",
+  "audio": {
+    "path": "ielts-listening/section-4/cam18/test-03/audio.mp3",
+    "durationMs": 459711,
+    "sha256": "c92a622f8c8988f5a7d45d466dbecb9ff7bf9960db4b0083b9a09bf0a287bb34"
+  },
+  "segments": [
+    {
+      "id": "s001",
+      "startMs": 74290,
+      "endMs": 79950,
+      "speaker": "",
+      "text": "In today's astronomy lecture, I'm going to talk about the need for a system to manage the"
+    },
+    {
+      "id": "s002",
+      "startMs": 79960,
+      "endMs": 87740,
+      "speaker": "",
+      "text": "movement of satellites and other objects in orbit around the Earth. In other words, a Space"
+    },
+    {
+      "id": "s003",
+      "startMs": 87750,
+      "endMs": 94130,
+      "speaker": "",
+      "text": "Traffic Management system. We already have effective Air Traffic Control systems that are"
+    },
+    {
+      "id": "s004",
+      "startMs": 94140,
+      "endMs": 101160,
+      "speaker": "",
+      "text": "used internationally to ensure that planes navigate our skies safely. Well, Space Traffic"
+    },
+    {
+      "id": "s005",
+      "startMs": 101170,
+      "endMs": 106510,
+      "speaker": "",
+      "text": "Management is a similar concept, but focusing on the control of satellites."
+    },
+    {
+      "id": "s006",
+      "startMs": 107600,
+      "endMs": 113880,
+      "speaker": "",
+      "text": "The aim of such a system would be to prevent the danger of collisions in space between the"
+    },
+    {
+      "id": "s007",
+      "startMs": 113890,
+      "endMs": 121350,
+      "speaker": "",
+      "text": "objects in orbit around the Earth. In order to do this, we'd need to have a set of legal measures"
+    },
+    {
+      "id": "s008",
+      "startMs": 121770,
+      "endMs": 128290,
+      "speaker": "",
+      "text": "and we'd also have to develop the technical systems to enable us to prevent such accidents."
+    },
+    {
+      "id": "s009",
+      "startMs": 129250,
+      "endMs": 135540,
+      "speaker": "",
+      "text": "But unfortunately, at present we don't actually have a Space Traffic Management system that"
+    },
+    {
+      "id": "s010",
+      "startMs": 135550,
+      "endMs": 142220,
+      "speaker": "",
+      "text": "works. So why not? What are the problems in developing such a system?"
+    },
+    {
+      "id": "s011",
+      "startMs": 143010,
+      "endMs": 149310,
+      "speaker": "",
+      "text": "Well, for one thing, satellites are relatively cheap these days, compared with how they were inthe"
+    },
+    {
+      "id": "s012",
+      "startMs": 149320,
+      "endMs": 156050,
+      "speaker": "",
+      "text": "past, meaning that more people can afford to put them into space. So there's a lot more of them"
+    },
+    {
+      "id": "s013",
+      "startMs": 156060,
+      "endMs": 163880,
+      "speaker": "",
+      "text": "out there, and people aren't just launching single satellites but whole constellations. consisting of"
+    },
+    {
+      "id": "s014",
+      "startMs": 163890,
+      "endMs": 170670,
+      "speaker": "",
+      "text": "thousands of them designed to work together. So space is getting more crowded every day."
+    },
+    {
+      "id": "s015",
+      "startMs": 172080,
+      "endMs": 178750,
+      "speaker": "",
+      "text": "But in spite of this, one thing you may be surprised to learn is that you can launch a satellite"
+    },
+    {
+      "id": "s016",
+      "startMs": 178760,
+      "endMs": 185480,
+      "speaker": "",
+      "text": "into space and, once it's out there, it doesn't have to send back any information to Earth to"
+    },
+    {
+      "id": "s017",
+      "startMs": 185490,
+      "endMs": 192430,
+      "speaker": "",
+      "text": "allow its identification. So while we have international systems for ensuring we know where"
+    },
+    {
+      "id": "s018",
+      "startMs": 192440,
+      "endMs": 198350,
+      "speaker": "",
+      "text": "the planes in our skies are, and to prevent them from colliding with one another, when it"
+    },
+    {
+      "id": "s019",
+      "startMs": 198360,
+      "endMs": 204850,
+      "speaker": "",
+      "text": "comes to the safety of satellites, at present we don't have anything like enough proper ways"
+    },
+    {
+      "id": "s020",
+      "startMs": 204860,
+      "endMs": 205770,
+      "speaker": "",
+      "text": "of tracking them."
+    },
+    {
+      "id": "s021",
+      "startMs": 206830,
+      "endMs": 213600,
+      "speaker": "",
+      "text": "And it isn't just entire satellites that we need to consider. A greater threat is the huge amount"
+    },
+    {
+      "id": "s022",
+      "startMs": 213610,
+      "endMs": 220210,
+      "speaker": "",
+      "text": "of space debris in orbit around the Earth — broken bits of satellite and junk from space"
+    },
+    {
+      "id": "s023",
+      "startMs": 220220,
+      "endMs": 227810,
+      "speaker": "",
+      "text": "stations and so on. And some of these are so small that they can be very hard to identify, but"
+    },
+    {
+      "id": "s024",
+      "startMs": 227820,
+      "endMs": 230020,
+      "speaker": "",
+      "text": "they can still be very dangerous."
+    },
+    {
+      "id": "s025",
+      "startMs": 231050,
+      "endMs": 237210,
+      "speaker": "",
+      "text": "In addition, some operators may be unwilling to share information about the satellites they've"
+    },
+    {
+      "id": "s026",
+      "startMs": 237220,
+      "endMs": 244100,
+      "speaker": "",
+      "text": "launched. For example, a satellite may be designed for military purposes, or it may have"
+    },
+    {
+      "id": "s027",
+      "startMs": 244110,
+      "endMs": 249130,
+      "speaker": "",
+      "text": "been launched for commercial reasons, and the operators don't want competitors to have"
+    },
+    {
+      "id": "s028",
+      "startMs": 249140,
+      "endMs": 250440,
+      "speaker": "",
+      "text": "information about it."
+    },
+    {
+      "id": "s029",
+      "startMs": 251590,
+      "endMs": 259470,
+      "speaker": "",
+      "text": "And even if the operators are willing to provide it, the information isn't easy to collect. Details are"
+    },
+    {
+      "id": "s030",
+      "startMs": 259480,
+      "endMs": 266950,
+      "speaker": "",
+      "text": "needed about the object itself, as well as about its location at a particular time — and remember"
+    },
+    {
+      "id": "s031",
+      "startMs": 266960,
+      "endMs": 273680,
+      "speaker": "",
+      "text": "that a satellite isn't very big, and it's likely to be moving at thousands of kilometres an hour."
+    },
+    {
+      "id": "s032",
+      "startMs": 274460,
+      "endMs": 281670,
+      "speaker": "",
+      "text": "We don't have any sensors that can constantly follow something moving so fast, so all that the"
+    },
+    {
+      "id": "s033",
+      "startMs": 281680,
+      "endMs": 288320,
+      "speaker": "",
+      "text": "scientists can do is to put forward a prediction concerning where the satellite is heading next."
+    },
+    {
+      "id": "s034",
+      "startMs": 293680,
+      "endMs": 300620,
+      "speaker": "",
+      "text": "So those are some of the problems that we're facing. Let's consider now some of the solutions"
+    },
+    {
+      "id": "s035",
+      "startMs": 300630,
+      "endMs": 308170,
+      "speaker": "",
+      "text": "that have been suggested. One key issue is the way in which information is dealt with. We"
+    },
+    {
+      "id": "s036",
+      "startMs": 308180,
+      "endMs": 315400,
+      "speaker": "",
+      "text": "need more information, but it also needs to be accessible at a global level, so we need to"
+    },
+    {
+      "id": "s037",
+      "startMs": 315410,
+      "endMs": 321490,
+      "speaker": "",
+      "text": "establish shared standards that we can all agree on for the way in which this information is"
+    },
+    {
+      "id": "s038",
+      "startMs": 321500,
+      "endMs": 329190,
+      "speaker": "",
+      "text": "presented. We already do this in other areas of science, so although this is a challenge, it's"
+    },
+    {
+      "id": "s039",
+      "startMs": 329200,
+      "endMs": 336820,
+      "speaker": "",
+      "text": "not an impossible task. Then, as all this information's collected, it needs to be put together so"
+    },
+    {
+      "id": "s040",
+      "startMs": 336830,
+      "endMs": 343520,
+      "speaker": "",
+      "text": "it can be used, and that will involve creating a single database on which it can be entered."
+    },
+    {
+      "id": "s041",
+      "startMs": 344700,
+      "endMs": 350960,
+      "speaker": "",
+      "text": "As we continue to push forward new developments, congestion of the space environment is only"
+    },
+    {
+      "id": "s042",
+      "startMs": 350970,
+      "endMs": 357740,
+      "speaker": "",
+      "text": "going to increase. To cope with this, we need to develop a system like the one I've described to"
+    },
+    {
+      "id": "s043",
+      "startMs": 357750,
+      "endMs": 364530,
+      "speaker": "",
+      "text": "coordinate the work of the numerous spacecraft operators, but it's also essential that this system"
+    },
+    {
+      "id": "s044",
+      "startMs": 364540,
+      "endMs": 371430,
+      "speaker": "",
+      "text": "is one that establishes trust in the people that use it, both nationally and at a global level."
+    },
+    {
+      "id": "s045",
+      "startMs": 372280,
+      "endMs": 374340,
+      "speaker": "",
+      "text": "One interesting development ..."
+    }
+  ],
+  "cues": [
+    {
+      "number": 31,
+      "group": [
+        31
+      ],
+      "anchorId": "s008",
+      "startMs": 116770,
+      "endMs": 135290,
+      "segmentIds": [
+        "s007",
+        "s008",
+        "s009"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 32,
+      "group": [
+        32
+      ],
+      "anchorId": "s011",
+      "startMs": 138010,
+      "endMs": 156310,
+      "segmentIds": [
+        "s010",
+        "s011",
+        "s012",
+        "s013"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 33,
+      "group": [
+        33
+      ],
+      "anchorId": "s014",
+      "startMs": 158890,
+      "endMs": 177670,
+      "segmentIds": [
+        "s013",
+        "s014",
+        "s015"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 34,
+      "group": [
+        34
+      ],
+      "anchorId": "s017",
+      "startMs": 180490,
+      "endMs": 199430,
+      "segmentIds": [
+        "s016",
+        "s017",
+        "s018",
+        "s019"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 35,
+      "group": [
+        35
+      ],
+      "anchorId": "s020",
+      "startMs": 199860,
+      "endMs": 212770,
+      "segmentIds": [
+        "s019",
+        "s020",
+        "s021"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 36,
+      "group": [
+        36
+      ],
+      "anchorId": "s026",
+      "startMs": 232220,
+      "endMs": 251100,
+      "segmentIds": [
+        "s025",
+        "s026",
+        "s027",
+        "s028"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 37,
+      "group": [
+        37
+      ],
+      "anchorId": "s030",
+      "startMs": 254480,
+      "endMs": 273950,
+      "segmentIds": [
+        "s029",
+        "s030",
+        "s031"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 38,
+      "group": [
+        38
+      ],
+      "anchorId": "s033",
+      "startMs": 276680,
+      "endMs": 288720,
+      "segmentIds": [
+        "s032",
+        "s033"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 39,
+      "group": [
+        39
+      ],
+      "anchorId": "s040",
+      "startMs": 331830,
+      "endMs": 350520,
+      "segmentIds": [
+        "s039",
+        "s040",
+        "s041"
+      ],
+      "flag": "candidate"
+    },
+    {
+      "number": 40,
+      "group": [
+        40
+      ],
+      "anchorId": "s044",
+      "startMs": 359540,
+      "endMs": 374500,
+      "segmentIds": [
+        "s043",
+        "s044",
+        "s045"
+      ],
+      "flag": "candidate"
+    }
+  ]
+}
