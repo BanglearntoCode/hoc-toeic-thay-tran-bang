@@ -25,13 +25,13 @@ function soonCard(title, desc, label) {
 // ---------- IELTS: Listening / Reading / Writing ----------
 async function hub() {
   const course = await loadCourse();
-  const DESC = { listening: 'Luyện nghe theo từng Section với audio gốc Cambridge, chấm và chữa bài chi tiết.', reading: 'Academic Reading: luyện từng Passage, chấm và chữa bài chi tiết.', writing: 'Luyện viết Task 1 và Task 2.' };
+  const DESC = { listening: 'Luyện nghe theo từng Section với audio gốc Cambridge, chấm và chữa bài chi tiết.', reading: 'Academic Reading: luyện từng Passage, chấm và chữa bài chi tiết.', writing: 'Writing Task 2: 20 đề mở sẵn, tự lưu bài, xem bài tham khảo, nộp bài cho giáo viên và viết lại.' };
   root.replaceChildren(
     el('ul', { class: 'ie-tiles', 'aria-label': 'Các kỹ năng IELTS' }, course.skills.map((s) => {
       if (s.status !== 'available') return soonCard(s.title, DESC[s.id], soonLabel(course));
-      const href = s.id === 'reading' ? 'reading.html' : s.id === 'listening' ? 'listening/index.html' : null;
+      const href = s.id === 'reading' ? 'reading.html' : s.id === 'listening' ? 'listening/index.html' : s.id === 'writing' ? 'writing/index.html' : null;
       if (!href) return soonCard(s.title, DESC[s.id], soonLabel(course));
-      const n = (s.passages || s.sections || []).filter((p) => p.status === 'available').length;
+      const n = (s.passages || s.sections || s.tasks || []).filter((p) => p.status === 'available').length;
       return el('li', { class: 'ie-tile' },
         el('div', { class: 'ie-tile-top' }, el('span', { class: 'ie-badge is-open' }, 'Đang mở')),
         el('h3', { class: 'ie-tile-title' }, s.title),

@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "track": "Academic",
+  "tasks": [
+    {
+      "id": "task-1",
+      "status": "coming_soon",
+      "lessons": []
+    },
+    {
+      "id": "task-2",
+      "status": "available",
+      "targetWords": 250,
+      "lessons": [
+        {
+          "id": "wt2-01",
+          "number": 1,
+          "title": "Online learning",
+          "topic": "Education",
+          "type": "Opinion",
+          "prompt": "Some people think that traditional classrooms are no longer necessary because online learning is becoming more popular. To what extent do you agree or disagree?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Education has changed greatly in recent years. It is often argued that online learning will soon replace traditional classrooms completely. While I agree that technology has brought many advantages, I still believe that face-to-face education plays an essential role.",
+              "On the one hand, online learning brings many advantages. Not only does online learning save time, but it also gives students the chance to study from anywhere. For example, recorded lectures can be replayed many times, thereby helping learners understand difficult parts better. In addition, without digital platforms, education during the pandemic would have stopped entirely. Rarely do people deny that online tools have transformed the way students access information.",
+              "On the other hand, classroom learning offers unique benefits. It is essential that schools provide students with real interaction because group discussions and teamwork develop social skills. The more students engage in activities, the more confident they become in communication. In fact, if schools had embraced digital tools earlier, blended learning would have been smoother during the pandemic, which is widely considered a lesson for future education. Moreover, not only does classroom teaching give knowledge, but it also builds character through discipline and cooperation.",
+              "In conclusion, both online and traditional education have strengths. Without a balanced combination of the two, students cannot reach their full potential. Therefore, I believe online platforms should support, rather than replace, classrooms, as each form complements the other."
+            ],
+            "words": 232,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-02",
+          "number": 2,
+          "title": "Academic subjects and practical skills",
+          "topic": "Education",
+          "type": "Discuss both views",
+          "prompt": "Some people think that students should focus on academic subjects, while others believe that they should also learn practical skills. Discuss both views and give your opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Education has always been a central topic in society. It is often argued that schools should mainly teach academic subjects such as mathematics and science. Others, however, believe that practical skills like cooking or fixing things are also important, and I agree with the latter view.",
+              "Supporters of academic subjects claim that these fields provide the foundation for future careers. Not only does academic knowledge prepare students for university, but it also helps them develop logical thinking. For example, science experiments can train learners to think critically, thereby improving their problem-solving ability. Rarely do people deny that literacy and numeracy are essential for personal development. In addition, without strong academic skills, students may struggle to enter higher education or professional jobs.",
+              "On the other hand, practical skills bring real-life benefits. It is essential that young people learn basic life skills to become independent adults. The more they practice these skills, the more confident they become in daily situations. For instance, knowing how to cook healthy meals, which is widely considered a useful ability, improves both health and independence. Furthermore, if schools had included more practical lessons in the past, many students would have been better prepared for adulthood. Not only does practical training build independence, but it also reduces overreliance on parents or technology.",
+              "In conclusion, both academic knowledge and practical skills are necessary. Without a balance between the two, students may lack either intellectual strength or life experience. Therefore, schools should combine both approaches to prepare young people for future success."
+            ],
+            "words": 252,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-03",
+          "number": 3,
+          "title": "Teacher shortages",
+          "topic": "Education",
+          "type": "Causes & solutions",
+          "prompt": "In many countries, fewer and fewer people want to become teachers. Why is this? What can be done to solve this problem?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Teaching is one of the most important professions in society, yet fewer young people are choosing it as a career. It is often argued that this decline is caused by low salaries and heavy workloads. In my opinion, governments and schools need to take action to make teaching more attractive.",
+              "There are several reasons why people avoid becoming teachers. First, not only does teaching require great effort, but it also brings relatively low income compared to other professions. In many countries, teachers must prepare lessons at night, thereby leaving them with little time for family or rest. Rarely do people deny that such conditions reduce job satisfaction. Moreover, without strong social respect for teachers, young graduates may see this job as less desirable. If governments had raised teachers’ pay earlier, the profession would have been more appealing, which is widely considered a missed opportunity.",
+              "To solve this issue, several measures should be taken. It is essential that governments increase teachers’ salaries so that the job becomes competitive in the labor market. At the same time, schools should reduce unnecessary paperwork because the more teachers focus on actual teaching, the more motivated they feel. In addition, training programs can support teachers with modern teaching methods. Not only does this improve their skills, but it also raises their confidence in the classroom.",
+              "In conclusion, the decline in teaching careers is mainly due to low pay and heavy pressure. Without urgent reforms, fewer people will enter the profession in the future. Therefore, improving working conditions and offering better rewards are key to solving this problem."
+            ],
+            "words": 262,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-04",
+          "number": 4,
+          "title": "Global warming",
+          "topic": "Environment",
+          "type": "Discuss both views",
+          "prompt": "Some people think that global warming is the most serious environmental issue, while others believe there are more important problems. Discuss both views and give your opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Environmental issues are among the biggest challenges facing humanity today. It is often argued that global warming is the most urgent problem. Others, however, claim that issues like pollution or deforestation are even more pressing. In my view, while climate change is serious, other environmental problems also require equal attention.",
+              "Supporters of the first view believe that climate change threatens the entire planet. Not only does global warming raise sea levels, but it also causes extreme weather, thereby putting millions of lives at risk. Rarely do people deny that rising temperatures are linked to disasters such as floods and wildfires. Moreover, without immediate international cooperation, the problem will only get worse. If nations had taken stronger action earlier, the current situation would have been less severe, which is widely considered a failure of global leadership.",
+              "On the other hand, some argue that other issues are equally important. For example, air and water pollution directly harm human health. It is essential that governments control industrial waste to protect citizens. The more forests are cut down, the more species go extinct, leading to biodiversity loss. In fact, not only does deforestation destroy habitats, but it also contributes to climate change. These examples show that global warming is not the only threat to our environment.",
+              "In conclusion, global warming is indeed a critical challenge, but without solving problems like pollution and deforestation, environmental protection will not be successful. Therefore, I believe governments should deal with all major environmental issues at the same time rather than focusing on only one."
+            ],
+            "words": 256,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-05",
+          "number": 5,
+          "title": "Growth and poverty",
+          "topic": "Environment",
+          "type": "Discuss both views",
+          "prompt": "Some people believe that economic growth is the best way to reduce poverty and hunger. Others argue that economic growth damages the environment. Discuss both views and give your opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Economic development is often seen as the main driver of progress in modern societies. It is often argued that growth is the best solution to poverty and hunger, while others claim it creates serious environmental damage. I believe that although economic progress can improve living standards, it must be balanced with environmental protection.",
+              "On the one hand, growth brings clear social benefits. Not only does a strong economy create more jobs, but it also raises income levels, thereby lifting millions of people out of poverty. Rarely do people deny that countries with higher GDP usually have better healthcare and education. Furthermore, without economic development, governments cannot collect enough taxes to fund welfare programs. For example, if developing nations had invested more in industries earlier, poverty would have been reduced more quickly, which is widely considered a missed chance for many regions.",
+              "On the other hand, rapid growth often harms the environment. Factories and transport systems produce huge amounts of emissions. It is essential that governments control these activities to prevent global warming. The more natural resources are exploited, the more ecosystems are destroyed. In fact, not only does economic expansion consume energy, but it also generates pollution that affects human health. These examples show that unlimited growth can be dangerous if it is not sustainable.",
+              "In conclusion, economic development is necessary to fight poverty, but without strong environmental policies, the costs will be too high. Therefore, I believe the best solution is “green growth,” which combines progress with protection of the planet."
+            ],
+            "words": 252,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-06",
+          "number": 6,
+          "title": "Artificial intelligence",
+          "topic": "Technology",
+          "type": "Opinion",
+          "prompt": "Some people think that the development of artificial intelligence will bring more benefits than drawbacks. To what extent do you agree or disagree?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Artificial intelligence (AI) has become a popular topic worldwide. It is often argued that its development will create more benefits than drawbacks. I agree with this idea, although I believe that risks also need to be carefully managed.",
+              "AI clearly offers many advantages. Not only does it improve efficiency in industries, but it also reduces human error, thereby saving time and resources. Rarely do people deny that AI has transformed daily life through smart assistants and online services. For example, hospitals now use AI to detect diseases earlier, which is widely considered a breakthrough in healthcare. Furthermore, without advanced AI, self-driving cars or modern language translation would not exist. If companies had invested in AI earlier, these technologies would have been available much sooner.",
+              "On the other hand, AI may cause certain problems. It is essential that governments regulate its use to protect privacy and jobs. The more AI replaces workers, the more unemployment may rise, especially in low-skilled sectors. In addition, not only does AI raise ethical questions about decision-making, but it also creates risks if machines become too powerful. These concerns show that although AI has great potential, it must be controlled responsibly.",
+              "In conclusion, I believe AI will bring more benefits than drawbacks, but without strong rules and careful monitoring, it could cause serious issues. Therefore, humans should develop AI wisely so that society enjoys its advantages while minimizing risks."
+            ],
+            "words": 233,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-07",
+          "number": 7,
+          "title": "Social connections",
+          "topic": "Technology",
+          "type": "Discuss both views",
+          "prompt": "Some people believe that the internet has brought people closer together, while others think it has made them more isolated. Discuss both views and give your opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "The Internet has transformed the way people communicate. It is often argued that it helps people connect more easily, while others believe it makes individuals more isolated. In my opinion, the Internet can both unite and divide people, depending on how it is used.",
+              "On the one hand, the Internet can strengthen relationships. Not only does it allow people to stay in touch across long distances, but it also enables new forms of social interaction, thereby creating closer connections. Rarely do people deny that social media has helped friends and families maintain contact. For example, video calls, which are widely considered one of the greatest inventions of our age, allow people to see loved ones instantly. Furthermore, without the Internet, international cooperation in business, education, and culture would be almost impossible.",
+              "On the other hand, critics argue that the Internet sometimes makes people feel lonely. It is essential that users manage their time online carefully, as too much virtual interaction can reduce face-to-face communication. The more people rely on social media for approval, the more they may feel disconnected from real life. In fact, not only does excessive screen time harm mental health, but it also weakens family bonds. If individuals had spent more time in real social activities, they would have been less dependent on the Internet for companionship.",
+              "In conclusion, the Internet has both positive and negative impacts on human relationships. I believe it brings people closer together overall, but without self-control and balance, it can also create isolation. Therefore, society should use this tool wisely to maximize its benefits."
+            ],
+            "words": 262,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-08",
+          "number": 8,
+          "title": "Prevention and treatment",
+          "topic": "Health",
+          "type": "Opinion",
+          "prompt": "Prevention is better than cure. To what extent do you agree or disagree?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Health is one of the most valuable assets in human life. It is often argued that preventing illness is more effective than treating it after people get sick. I completely agree with this view because prevention saves both lives and resources.",
+              "First, preventive measures reduce the risk of serious diseases. Not only does a healthy lifestyle lower the chance of heart problems, but it also improves mental well-being, thereby allowing people to live longer and happier lives. Rarely do people deny that exercise and a balanced diet are essential for health. In fact, vaccinations, which are widely considered one of the greatest medical achievements, protect millions from deadly viruses. Furthermore, without prevention strategies, hospitals would be overwhelmed by avoidable illnesses.",
+              "Second, focusing on prevention is more cost-effective. It is essential that governments invest in health education and awareness campaigns. The more people understand the importance of hygiene and nutrition, the more they can avoid costly treatments. For example, if citizens had adopted healthier diets earlier, many cases of obesity and diabetes would have been prevented. In addition, not only does prevention reduce medical expenses, but it also allows health systems to concentrate on unavoidable conditions.",
+              "In conclusion, prevention is clearly better than cure, and I strongly agree with this idea. Without preventive action, society will face higher medical costs and poorer public health. Therefore, governments and individuals should work together to prioritize prevention as the main approach to healthcare."
+            ],
+            "words": 239,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-09",
+          "number": 9,
+          "title": "Obesity",
+          "topic": "Health",
+          "type": "Causes & solutions",
+          "prompt": "Obesity is becoming a serious issue in many countries. What are the main causes of this problem and what measures can be taken to solve it?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Obesity has become one of the most common health problems around the world. It is often argued that this issue is mainly caused by unhealthy lifestyles and a lack of awareness. In my opinion, both governments and individuals need to take action to address it.",
+              "There are several reasons why obesity is increasing. Not only does fast food contain high calories, but it also encourages overeating, thereby leading to weight gain. Rarely do people deny that modern diets are less healthy than in the past. Moreover, without enough physical activity, people are more likely to become overweight. For example, if young people had spent more time exercising instead of playing video games, the obesity rate would have been much lower, which is widely considered an important lesson for future generations.",
+              "To solve this problem, a number of measures can be taken. It is essential that governments run health campaigns to raise awareness of proper diets. The more citizens learn about nutrition, the more likely they are to make healthier choices. Schools should also provide regular physical education classes. In addition, not only does limiting the advertisement of junk food protect children, but it also encourages food companies to create healthier products.",
+              "In conclusion, the rise of obesity is mainly caused by poor diets and inactive lifestyles. Without immediate action, this issue will become even more serious. Therefore, both individuals and governments should work together to promote healthier eating and regular exercise."
+            ],
+            "words": 241,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-10",
+          "number": 10,
+          "title": "Job satisfaction and security",
+          "topic": "Work & Career",
+          "type": "Outweigh",
+          "prompt": "Some people believe that job satisfaction is more important than job security. Do the advantages outweigh the disadvantages?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Work plays a central role in everyone’s life. It is often argued that job satisfaction is more important than job security. While there are some risks to this view, I believe the advantages are greater.",
+              "The main benefit of job satisfaction is personal happiness. Not only does enjoying one’s work improve motivation, but it also increases productivity, thereby helping both workers and companies. Rarely do people deny that satisfied employees are more loyal and creative. For instance, teaching is a profession which is widely considered demanding but rewarding, as teachers often find joy in helping students. Furthermore, without satisfaction, even secure jobs can feel stressful and tiring. If workers had always chosen only stable jobs in the past, many new ideas and innovations would have been lost, and this is widely considered a disadvantage for society.",
+              "On the other hand, job security should not be ignored. It is essential that people have stable employment to support their families. The more unpredictable the economy becomes, the more people value steady income. In fact, not only does job security provide financial stability, but it also reduces anxiety about the future. For example, during economic crises, government jobs offer protection that many private-sector jobs cannot provide.",
+              "In conclusion, job security has clear benefits, but I believe job satisfaction outweighs them. Without passion for their work, employees cannot perform at their best, even if their position is safe. Therefore, people should aim for careers that give both satisfaction and stability whenever possible."
+            ],
+            "words": 248,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null,
+          "teacherReview": "Cần rà lại cách nêu đối tượng so sánh lợi và hại trong câu hỏi."
+        },
+        {
+          "id": "wt2-11",
+          "number": 11,
+          "title": "Working abroad",
+          "topic": "Work & Career",
+          "type": "Two-part question",
+          "prompt": "Some people work abroad. Why do many people do this? Do the advantages of this trend outweigh the disadvantages?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "In recent years, working abroad has become a common trend. It is often argued that people choose this option mainly for better job opportunities and higher incomes. In my opinion, although there are some drawbacks, the advantages are more significant.",
+              "There are several reasons why people move overseas for work. Not only does working abroad provide higher salaries, but it also offers better living conditions, thereby improving people’s quality of life. Rarely do people deny that international experience makes workers more competitive in the global job market. Moreover, without such opportunities, many skilled employees in developing countries would remain underpaid. For instance, if professionals had stayed only in their home countries, their careers would have been limited, which is widely considered a waste of talent.",
+              "However, working abroad also brings challenges. It is essential that migrants adapt to new cultures and languages, which can be stressful. The more time they spend away, the more likely they are to feel homesick and disconnected from their families. In addition, not only does migration sometimes create “brain drain” in home countries, but it also causes social issues such as family separation. These disadvantages show that the decision to move abroad is not always easy.",
+              "In conclusion, working overseas has both pros and cons, but I believe the benefits outweigh the drawbacks. Without international work opportunities, individuals would miss chances for personal and professional growth. Therefore, this trend should be encouraged, provided that governments support workers and minimize its negative impacts."
+            ],
+            "words": 247,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-12",
+          "number": 12,
+          "title": "Traditional values",
+          "topic": "Culture & Tourism",
+          "type": "Discuss both views",
+          "prompt": "Some people think that traditional values are being lost as societies modernize. Others believe that traditions still play an important role today. Discuss both views and give your own opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "As societies develop, the role of traditional values is often debated. It is often argued that modernization is replacing customs and beliefs, while others believe traditions continue to guide people’s lives. In my opinion, although some traditions are fading, many still remain important.",
+              "On the one hand, modernization weakens traditional practices. Not only does globalization spread new lifestyles, but it also reduces respect for local customs, thereby changing people’s behavior. Rarely do people deny that young generations prefer modern technology to traditional ways of life. For example, family meals, which are widely considered a key cultural value, are becoming less common in busy cities. Furthermore, without strong cultural preservation, traditional festivals and ceremonies may disappear. If communities had protected their customs more carefully in the past, fewer traditions would have been lost today.",
+              "On the other hand, many traditions still play a vital role in society. It is essential that cultural practices be maintained because they provide identity and stability. The more people celebrate traditions, the more they feel connected to their communities. In fact, not only does culture shape people’s moral values, but it also promotes unity. For instance, celebrating national holidays strengthens social bonds and reminds citizens of their shared history.",
+              "In conclusion, modernization has indeed led to the loss of some customs, but many traditions remain valuable. Without cultural values, societies would lack identity and harmony. Therefore, I believe traditions and modernization should exist together to ensure balanced development."
+            ],
+            "words": 242,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-13",
+          "number": 13,
+          "title": "Cultural tourism",
+          "topic": "Culture & Tourism",
+          "type": "Discuss both views",
+          "prompt": "Some people believe that cultural traditions are being destroyed when they are used as money-making attractions for tourists. Others think it is the only way to save these traditions. Discuss both views and give your opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Cultural traditions are closely linked to national identity, and their relationship with tourism has caused much debate. It is often argued that turning traditions into tourist attractions damages their authenticity, while others believe this is the only way to preserve them. In my opinion, tourism can protect traditions if it is managed carefully.",
+              "On the one hand, some people worry that commercialization harms traditions. Not only does overexposure reduce their cultural meaning, but it also turns them into simple entertainment, thereby weakening their value. Rarely do people deny that many traditional dances or rituals are performed differently just to attract visitors. For example, some festivals, which are widely considered sacred, are now organized mainly for profit. Furthermore, without strict regulations, local communities may lose control of their cultural heritage. If authorities had monitored tourism more carefully, some traditions would have been better preserved today.",
+              "On the other hand, tourism can also help maintain cultural practices. It is essential that governments and local communities use tourism as a source of funding for preservation. The more tourists spend on cultural events, the more resources are available to restore historic sites and maintain customs. In addition, not only does cultural tourism raise global awareness, but it also provides income for local people. Without this financial support, many traditions might disappear completely.",
+              "In conclusion, tourism may harm traditions if it focuses only on profit, but it can also save them if managed responsibly. Without careful planning, cultural heritage could be lost, but with the right approach, traditions can survive and even thrive in modern times."
+            ],
+            "words": 261,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-14",
+          "number": 14,
+          "title": "Strict punishments",
+          "topic": "Crime",
+          "type": "Discuss both views",
+          "prompt": "Some people believe that strict punishments are the best way to reduce crime, while others think there are more effective methods. Discuss both views and give your opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Crime is a problem faced by almost every society. It is often argued that strict punishments are the most effective solution, while others believe alternative methods can bring better results. In my opinion, both approaches should be combined to reduce crime effectively.",
+              "On the one hand, tough penalties can discourage people from committing crimes. Not only does a severe sentence make criminals think twice, but it also sends a strong message to society, thereby reducing the chance of repeat offenses. Rarely do people deny that harsh punishments such as long prison terms can deter violent crimes. For instance, capital punishment, which is widely considered controversial, has been used in some countries to discourage serious offenses. Furthermore, without strict laws, organized crime would spread rapidly. If governments had introduced tougher penalties earlier, certain types of crime would have been less common today.",
+              "On the other hand, many argue that other methods can be more effective in the long run. It is essential that governments focus on education and rehabilitation to address the root causes of crime. The more people have access to jobs and training, the more they are likely to stay away from illegal activities. In fact, not only does rehabilitation help offenders return to society, but it also reduces the cost of keeping people in prison. Community service, for example, allows offenders to make positive contributions instead of wasting time behind bars.",
+              "In conclusion, strict punishments can prevent crimes, but other methods such as education and rehabilitation are also necessary. Without a balanced approach, societies cannot deal with crime effectively. Therefore, I believe that combining both punishment and preventive measures is the best solution."
+            ],
+            "words": 275,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": {
+            "source": "17-12 CRIME.docx",
+            "vocabulary": [
+              "commit a crime — phạm tội",
+              "deter someone from doing something — ngăn ai làm gì bằng cách răn đe",
+              "rehabilitation — phục hồi, hỗ trợ tái hòa nhập",
+              "offender — người phạm tội"
+            ],
+            "ideas": [
+              {
+                "label": "Strict punishments",
+                "points": "Discourage people from committing crimes.\nMake criminals think twice.\nSend a strong message to society (v) gửi 1 thông điệp mạnh mẽ tới xã hội\nDeter violent crimes. (v) răn đe các tội phạm nguy hiểm\nNếu không có các hình phạt nặng => tội phạm có tổ chức sẽ lây lan nhanh chóng. (organized crime would spread rapidly)"
+              },
+              {
+                "label": "Other methods (Chính phủ)",
+                "points": "Education \nRehabilitation (n) tái hòa nhập cộng đồng\nProvide jobs and training => less likely to commit crimes.\nStay away from illegal activities.\nRehabilitation => help offenders return to society. \nNaidasdif"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wt2-15",
+          "number": 15,
+          "title": "Youth crime",
+          "topic": "Crime",
+          "type": "Causes & solutions",
+          "prompt": "Many young people are involved in crime. What are the reasons for this and how can it be solved?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Youth crime has become a worrying issue in many societies. It is often argued that young offenders are mainly influenced by social and economic factors. In my view, this problem can be reduced with proper education and community support.",
+              "There are several reasons why young people commit crimes. Not only does poverty push teenagers towards illegal activities, but it also limits their access to education, thereby reducing their future opportunities. Rarely do people deny that unemployment among the youth is linked to higher crime rates. Moreover, peer pressure is another key factor. For example, gangs, which are widely considered dangerous social groups, often attract young people seeking acceptance. In addition, without strong parental guidance, teenagers may easily fall into bad habits. If families had given more attention to their children’s upbringing, many cases of youth crime would have been prevented.",
+              "To tackle this issue, multiple solutions are needed. It is essential that governments provide better education and vocational training for young people. The more opportunities they have for stable jobs, the more likely they are to avoid crime. Schools and communities can also play a role by offering sports and cultural activities. In fact, not only does participation in positive activities keep teenagers busy, but it also helps them build discipline and social skills. Rehabilitation programs, which are widely considered effective, can also support young offenders to reintegrate into society.",
+              "In conclusion, youth crime is mainly caused by poverty, lack of education, and peer influence. Without urgent action, this problem will continue to grow. Therefore, a combination of education, job opportunities, and community programs is the best way to address it."
+            ],
+            "words": 271,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": {
+            "source": "17-12 CRIME.docx",
+            "vocabulary": [
+              "commit a crime — phạm tội",
+              "deter someone from doing something — ngăn ai làm gì bằng cách răn đe",
+              "rehabilitation — phục hồi, hỗ trợ tái hòa nhập",
+              "offender — người phạm tội"
+            ],
+            "ideas": [
+              {
+                "label": "Lý do",
+                "points": "Poverty and hunger push young people towards illegal activities.\nLimited access to high-quality education -> reduce their future opportunities. \nUnemployment => Employment among the youth is linked to higher crime rates.\nPeer pressure is another key factor => Seek acceptance and approval from (Xấu) friends.\nThiếu hướng dẫn từ bố mẹ\nWithout strong parental guidance, teenagers may easily fall into bad habits. => Bố mẹ nên pay more attention to their children’s upbringing."
+              },
+              {
+                "label": "Giải pháp",
+                "points": "CHính phủ: Đầu tư cho giáo dục và chiến dịch nhận thức nhằm cảnh cáo những tên tội phạm trẻ tiềm năng. \nIntroduce stricter laws \nProvide jobs and vocational training. \nViết thêm (lấy giải pháp cho lý do tương ứng)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "wt2-16",
+          "number": 16,
+          "title": "Advertising",
+          "topic": "Advertising",
+          "type": "Discuss both views",
+          "prompt": "Some people think advertisements are useful for consumers, while others believe they cause harm to society. Discuss both views and give your opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Advertising has become a major part of modern life. It is often argued that it helps consumers make better choices, while others believe it negatively affects society. In my opinion, although advertisements can be useful, their harmful effects are often stronger.",
+              "On the one hand, advertising provides several benefits for consumers. Not only does it inform people about new products, but it also helps them compare prices, thereby allowing them to make smarter decisions. Rarely do people deny that advertisements raise awareness about useful goods and services. For instance, health campaigns, which are widely considered successful forms of advertising, have educated people about the dangers of smoking. Furthermore, without advertisements, small businesses would struggle to reach customers. If companies had not used online advertising in recent years, many products would have been unknown to the public.",
+              "On the other hand, many argue that advertising harms society. It is essential that regulations be placed on advertisements because some companies use false or exaggerated claims. The more people are exposed to such messages, the more they may develop unrealistic desires. In fact, not only does advertising encourage unnecessary consumption, but it also creates pressure, especially among young people, to follow certain lifestyles. For example, luxury brand ads often promote materialism, thereby shaping social values in a negative way.",
+              "In conclusion, advertisements can bring useful information to consumers, but they also cause serious harm if not controlled. Without stricter rules and responsible practices, advertising will continue to damage society. Therefore, I believe its disadvantages outweigh its advantages."
+            ],
+            "words": 254,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-17",
+          "number": 17,
+          "title": "Free public transport",
+          "topic": "Transport & Urban Life",
+          "type": "Outweigh",
+          "prompt": "Some people think that free public transport should be provided in cities. Do the advantages of this outweigh the disadvantages?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Public transport plays a vital role in urban life. It is often argued that making buses and trains free would benefit both individuals and society. Although there are some drawbacks, I believe the advantages are more significant.",
+              "The main benefit of free public transport is reducing traffic and pollution. Not only does free travel encourage people to use buses instead of cars, but it also lowers carbon emissions, thereby improving air quality. Rarely do people deny that fewer cars on the road mean less congestion and cleaner cities. For example, free metro services, which are widely considered successful in some European cities, have attracted large numbers of passengers. Furthermore, without affordable transport, low-income families may struggle to move around the city. If governments had introduced free buses earlier, many urban problems would have been reduced.",
+              "On the other hand, offering free transport also has disadvantages. It is essential that governments consider the financial burden because running transport systems is costly. The more passengers use free services, the more money the government must spend on maintenance. In fact, not only does this require higher taxes, but it also risks reducing funds for other public services such as healthcare or education. Some people may also misuse free transport, leading to overcrowding.",
+              "In conclusion, free public transport has both benefits and challenges. However, I believe the advantages outweigh the disadvantages because it supports sustainable cities and social equality. Without such measures, traffic and pollution will continue to worsen in the future."
+            ],
+            "words": 248,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-18",
+          "number": 18,
+          "title": "Traffic congestion",
+          "topic": "Transport & Urban Life",
+          "type": "Causes & solutions",
+          "prompt": "Traffic congestion is becoming a major problem in many cities. What are the causes of this problem and what solutions can you suggest?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Traffic jams are one of the most pressing issues in modern cities. It is often argued that this problem is mainly caused by the overuse of private vehicles and poor urban planning. In my opinion, governments need to implement stronger measures to solve this issue.",
+              "There are several reasons why congestion is increasing. Not only does rapid urbanization lead to more cars on the road, but it also creates pressure on outdated infrastructure, thereby making traffic worse. Rarely do people deny that the growing number of private cars is the main cause of road congestion. Moreover, without efficient public transport, many commuters have no choice but to drive. For example, if cities had invested in metro systems earlier, traffic jams would have been less serious today, which is widely considered a missed opportunity.",
+              "To address this problem, multiple solutions are required. It is essential that governments improve public transport by expanding bus and train networks. The more reliable and affordable these systems are, the more people will use them instead of private cars. In addition, not only does building bicycle lanes encourage eco-friendly travel, but it also reduces pressure on roads. Congestion charges in city centers, which are widely considered effective in places like London, can also reduce unnecessary car use.",
+              "In conclusion, traffic congestion is mainly caused by overdependence on private vehicles and weak public transport. Without immediate action, the situation will only get worse. Therefore, a combination of investment in public transport and smart traffic policies is the best solution."
+            ],
+            "words": 252,
+            "status": "reference"
+          },
+          "tags": [],
+          "guide": null
+        },
+        {
+          "id": "wt2-19",
+          "number": 19,
+          "title": "Space exploration",
+          "topic": "Science & Space",
+          "type": "Discuss both views",
+          "prompt": "Some people think that governments should spend money on space exploration, while others believe this money should be used to solve problems on Earth. Discuss both views and give your opinion.",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Government spending has always been a controversial issue. It is often argued that investing in space exploration is essential, while others believe money should be directed toward solving urgent problems on Earth. In my opinion, although exploring space has benefits, tackling issues on our planet should be the priority.",
+              "On the one hand, supporters of space projects point out their long-term value. Not only does space research expand human knowledge, but it also produces technologies that can be applied in daily life, thereby improving society. Rarely do people deny that satellites developed for space programs now provide global communication and weather forecasting. For example, space travel, which is widely considered a scientific milestone, inspires young people to study science and engineering. Furthermore, without investment in space, humanity would not be prepared for threats such as asteroids. If countries had not invested in space technology decades ago, many modern devices would have been impossible today.",
+              "On the other hand, many argue that funds should focus on Earth’s urgent problems. It is essential that governments reduce poverty and improve healthcare first. The more resources are spent on basic needs, the more citizens will benefit directly. In fact, not only does Earth face climate change and hunger, but it also suffers from inequality that requires immediate attention. Building rockets may inspire people, but it does little to feed the poor or protect the environment.",
+              "In conclusion, space exploration can bring long-term benefits, but solving global issues on Earth is more urgent. Without strong action against poverty, disease, and environmental damage, investing in space will not make sense. Therefore, I believe governments should prioritize solving Earth’s problems while continuing limited space research."
+            ],
+            "words": 278,
+            "status": "reference"
+          },
+          "tags": [
+            "government-spending"
+          ],
+          "guide": null
+        },
+        {
+          "id": "wt2-20",
+          "number": 20,
+          "title": "Funding the arts",
+          "topic": "Arts & Public Services",
+          "type": "Opinion",
+          "prompt": "Some people think that spending money on the arts is a waste of resources and that it should be spent on public services instead. To what extent do you agree or disagree?",
+          "source": "Topic.docx",
+          "model": {
+            "paragraphs": [
+              "Government budgets are often limited, and how to use them best is a matter of debate. It is often argued that money for the arts is wasted and should be used for public services instead. While I agree that essential services should come first, I believe the arts also deserve support.",
+              "Those who criticize spending on the arts often point to more urgent needs. Not only does investment in healthcare and education save lives, but it also improves social equality, thereby creating a stronger nation. Rarely do people deny that building hospitals and schools is more practical than building theaters or museums. For example, in poor countries, free medical care, which is widely considered a basic human right, should be prioritized over art galleries. Furthermore, without proper public services, people cannot enjoy cultural activities. If governments had focused only on art in the past, many citizens would have been left without essential support.",
+              "On the other hand, cutting all funds for the arts would be a mistake. It is essential that societies preserve culture because it strengthens identity and pride. The more people enjoy music, literature, and paintings, the more they appreciate their heritage. In addition, not only does art provide entertainment, but it also educates and inspires creativity. Cultural festivals, which are widely considered important traditions, bring communities together and attract tourists. Without financial support, many of these events could disappear.",
+              "In conclusion, public services should receive the largest share of funding, but the arts should not be ignored. In my opinion, governments should strike a balance, ensuring that people’s basic needs are met while also investing in cultural life."
+            ],
+            "words": 271,
+            "status": "reference"
+          },
+          "tags": [
+            "government-spending"
+          ],
+          "guide": null
+        }
+      ]
+    }
+  ]
+}

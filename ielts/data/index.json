@@ -80,7 +80,20 @@
     {
       "id": "writing",
       "title": "Writing · Viết",
-      "status": "coming_soon"
+      "status": "available",
+      "tasks": [
+        {
+          "id": "task-1",
+          "title": "Task 1",
+          "status": "coming_soon"
+        },
+        {
+          "id": "task-2",
+          "title": "Task 2",
+          "status": "available",
+          "index": "../writing/data/catalog.json"
+        }
+      ]
     }
   ],
   "labels": {
