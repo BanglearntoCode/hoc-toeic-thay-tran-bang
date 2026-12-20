@@ -14,9 +14,14 @@ import * as L from './logic.js';
 import * as SP from './speech.js';
 import * as VS from './vsync.js';
 import * as S from '../store.js';
-import { loadCourse, findSkill, loadPassage, loadLesson, lessonPage, PDF_SCHEMA_VERSION } from '../catalog.js';
+import * as C from '../catalog.js?v=20261220p2';
 import { chooseProfile, profileBar } from '../profile.js';
 import { el, $, $$, modal, toast, errorCard, param, fmtDate, fmtDuration } from '../ui.js';
+const { loadCourse, findSkill, loadPassage, loadLesson } = C;
+// catalog.js có ?v= để lấy bản mới sau mỗi lần sửa; import namespace để nếu trình duyệt còn giữ catalog.js cũ trong cache (thiếu export mới)
+// thì trang vẫn chạy, không trắng màn hình.
+const PDF_SCHEMA_VERSION = C.PDF_SCHEMA_VERSION ?? 3;
+const lessonPage = C.lessonPage ?? ((v) => (v === 3 ? 'reading-pdf.html' : 'lesson.html'));
 
 const root = document.getElementById('ie-root');
 const LID = param('l');

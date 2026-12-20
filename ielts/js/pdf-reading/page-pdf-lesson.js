@@ -7,7 +7,7 @@
 // Lưu trữ dùng chung store.js của IELTS Reading (khóa theo hồ sơ, lớp, bài, revision, chế độ, attemptId).
 import * as X from './logic.mjs';
 import { openPdf, PdfPane, PdfLoadError } from './pdf-viewer.js';
-import { loadLesson, DataError } from '../catalog.js';
+import { loadLesson, DataError } from '../catalog.js?v=20261220p2';
 import * as S from '../store.js';
 import * as Sync from '../sync.js';
 import { chooseProfile } from '../profile.js';
