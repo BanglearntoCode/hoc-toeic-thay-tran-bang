@@ -84,7 +84,7 @@ Sửa các cờ sau thành `true` rồi đưa website lên (merge/push lên nhá
 | IELTS Listening | `ielts/listening/js/config.js` | `SYNC: { ENABLED: true, … }` |
 | Luyện nghe A1–B2 | `luyen-nghe/js/config.js` | `SYNC_ENABLED: true` |
 
-Có thể bật từng module một. Nếu `SITE_CONFIG.APPS_SCRIPT_URL` trống thì cả ba tự tắt gửi. Khi sửa `luyen-nghe/js/config.js`, nếu muốn trình duyệt tải ngay bản mới thì đổi đồng loạt chuỗi `?v=20261220s` trong thư mục `luyen-nghe/` (mọi import phải cùng một giá trị).
+Có thể bật từng module một. Nếu `SITE_CONFIG.APPS_SCRIPT_URL` trống thì cả ba tự tắt gửi. Khi sửa `luyen-nghe/js/config.js`, nếu muốn trình duyệt tải ngay bản mới thì đổi đồng loạt chuỗi `?v=20261220t` trong thư mục `luyen-nghe/` (mọi import phải cùng một giá trị).
 
 ## Học sinh thấy gì
 - "Đã lưu trên thiết bị": cờ tắt, hoặc lần nộp trước khi bật.

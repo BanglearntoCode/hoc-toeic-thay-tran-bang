@@ -19,14 +19,14 @@
 export const LN_CONFIG = Object.freeze({
   MANIFEST_URL: new URL('../../data/listening-a1-b2/manifest.json', import.meta.url).href,
   STORAGE_PREFIX: 'listening-a1-b2',
-  SYNC_ENABLED: false,
+  SYNC_ENABLED: true,
   SYNC_TIMEOUT_MS: 20000,
   SYNC_MAX_TRIES: 5,
   SYNC_BACKOFF_MS: 15000,
   RATES: Object.freeze([0.5, 0.75, 1, 1.25, 1.5]),
   SEEK_STEP: 5,
   REVIEW_BELOW: 8,              // điểm cao nhất (thang 10) dưới mức này → "Cần ôn"
-  ASSET_VERSION: '20261220s',   // đổi khi sửa JS/CSS hoặc grade.mjs (chống cache trình duyệt)
+  ASSET_VERSION: '20261220t',   // đổi khi sửa JS/CSS hoặc grade.mjs (chống cache trình duyệt)
   NAME_MAX: 60,
   CLASS_MAX: 40,
 });

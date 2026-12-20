@@ -2,12 +2,12 @@
 // - Render groups đúng thứ tự trong JSON; single_choice lưu chuỗi phương án nguyên văn; dictation/cloze lưu chuỗi người học nhập.
 // - Trước khi nộp KHÔNG hiển thị đáp án, transcript hay khóa (chỉ ảnh trang sách khi requiresBookPage).
 // - Chấm bằng grade(lesson, responses[, wrongIds]) của grade.mjs; luyện câu sai không ghi đè điểm toàn bài.
-import * as S from './store.js?v=20261220s';
-import { lessonAccess } from './config.js?v=20261220s';
-import { resolveAsset } from './data.js?v=20261220s';
-import { createPlayer, stopActivePlayer } from './player.js?v=20261220s';
-import { el, icon, mmss, fmtDuration, fmtDate, fmtScore, pct, modal, toast, pageThumb } from './dom.js?v=20261220s';
-import * as Sync from './sync.js?v=20261220s';
+import * as S from './store.js?v=20261220t';
+import { lessonAccess } from './config.js?v=20261220t';
+import { resolveAsset } from './data.js?v=20261220t';
+import { createPlayer, stopActivePlayer } from './player.js?v=20261220t';
+import { el, icon, mmss, fmtDuration, fmtDate, fmtScore, pct, modal, toast, pageThumb } from './dom.js?v=20261220t';
+import * as Sync from './sync.js?v=20261220t';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 
