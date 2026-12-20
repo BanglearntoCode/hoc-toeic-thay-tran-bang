@@ -26,7 +26,7 @@ export const LN_CONFIG = Object.freeze({
   RATES: Object.freeze([0.5, 0.75, 1, 1.25, 1.5]),
   SEEK_STEP: 5,
   REVIEW_BELOW: 8,              // điểm cao nhất (thang 10) dưới mức này → "Cần ôn"
-  ASSET_VERSION: '20261220t',   // đổi khi sửa JS/CSS hoặc grade.mjs (chống cache trình duyệt)
+  ASSET_VERSION: '20261220u',   // đổi khi sửa JS/CSS hoặc grade.mjs (chống cache trình duyệt)
   NAME_MAX: 60,
   CLASS_MAX: 40,
 });

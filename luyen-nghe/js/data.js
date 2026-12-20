@@ -3,7 +3,7 @@
 //  - level.course giải quyết bằng new URL(level.course, URL của manifest).
 //  - lesson.file, audio, bookPages, keyPages, transcriptPages giải quyết tương đối với URL của course.json
 //    (kể cả các trường đọc từ JSON bài, không lấy thư mục lessons/ làm gốc).
-import { LN_CONFIG } from './config.js?v=20261220t';
+import { LN_CONFIG } from './config.js?v=20261220u';
 
 const cache = new Map();
 

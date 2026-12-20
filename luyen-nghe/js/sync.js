@@ -6,8 +6,8 @@
 // - Mỗi lần nộp (cả bài "full" hoặc luyện câu sai "wrong") có submissionId riêng = một dòng; gửi lại giữ nguyên id.
 // - Lỗi mạng không chặn học sinh xem điểm; tự thử lại có giới hạn; có nút Gửi lại.
 // - Không gửi câu trả lời, transcript, audio: chỉ số đúng/tổng và nhãn câu sai / bỏ trống (giống giao diện).
-import { LN_CONFIG as CFG, syncConfigured, lessonAccess } from './config.js?v=20261220t';
-import * as S from './store.js?v=20261220t';
+import { LN_CONFIG as CFG, syncConfigured, lessonAccess } from './config.js?v=20261220u';
+import * as S from './store.js?v=20261220u';
 import { createResultQueue, queueLabel } from '../../assets/js/result-queue.mjs';
 
 const queue = createResultQueue({

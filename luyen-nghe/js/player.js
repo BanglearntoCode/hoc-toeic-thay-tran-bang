@@ -1,7 +1,7 @@
 // Thanh audio gọn, dính đáy màn hình. Chỉ một player trên trang; không tự phát; chỉ tải audio của bài đang mở.
 // destroy(): dừng phát, gỡ mọi listener (AbortController), bỏ src để trình duyệt ngừng tải.
-import { LN_CONFIG as CFG } from './config.js?v=20261220t';
-import { el, icon, mmss } from './dom.js?v=20261220t';
+import { LN_CONFIG as CFG } from './config.js?v=20261220u';
+import { el, icon, mmss } from './dom.js?v=20261220u';
 
 let active = null;
 export function stopActivePlayer() { if (active) active.destroy(); }

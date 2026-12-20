@@ -8,7 +8,7 @@
 //  listening-a1-b2:<version>:<studentId>:vocab:<topicId>     từ khó / từ đã thuộc của một chủ đề
 //  listening-a1-b2:syncq:<submissionId>                      hàng đợi gửi điểm (chỉ khi đã bật gửi điểm)
 // <version> là version của course cấp độ (a1/course.json), dự phòng bằng version của manifest.
-import { LN_CONFIG } from './config.js?v=20261220t';
+import { LN_CONFIG } from './config.js?v=20261220u';
 
 const P = LN_CONFIG.STORAGE_PREFIX;
 const enc = (s) => encodeURIComponent(String(s ?? '')).replace(/:/g, '%3A');
