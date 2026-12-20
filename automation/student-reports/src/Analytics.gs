@@ -203,7 +203,7 @@ function srBuildClassModel_(input) {
     var stats = srStudentStats_(recs, input.mode, input.tz);
     var missing = scope.length ? srMissingAssignments_(allGroup.byStudent[s.student_id] || [], scope, input.to) : [];
     var status = srStudentStatus_(stats, scope, missing);
-    var row = { stt: i + 1, student: s, stats: stats, status: status, note: '' };
+    var row = { stt: i + 1, student: s, stats: stats, status: status, note: '', records: recs };
     if (status.kind === 'INCOMPLETE') row.note = 'Còn thiếu: ' + missing.map(function (a) { return a.assignment_name || (a.course_id + ' ' + a.test_id); }).join(', ');
     if (stats.pending_questions) row.note = (row.note ? row.note + '. ' : '') + stats.pending_questions + ' câu chờ giáo viên chấm.';
     if (prevGroup) {
