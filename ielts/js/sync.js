@@ -31,6 +31,8 @@ export function buildPayload(attempt) {
     name: attempt.name, classCode: attempt.classCode,
     skill: 'reading', status: 'scored',
     passage: passageNo(attempt.passageId), lessonId: attempt.lessonId, lessonTitle: attempt.lessonTitle,
+    // Passage 2/3 (đề Cambridge) có Book/Test; Passage 1 không có nên payload giữ nguyên như cũ.
+    ...(Number.isInteger(attempt.book) ? { book: attempt.book } : {}), ...(Number.isInteger(attempt.test) ? { test: attempt.test } : {}),
     mode: attempt.kind === 'retry' ? 'retry' : attempt.mode, attemptNo: attempt.attemptNo || null,
     correct: attempt.result.correct, total: attempt.result.total, durationSec: Math.max(0, Math.round(attempt.durationSec || 0)),
     wrongNumbers: nums((r) => r.status === 'incorrect' || r.status === 'over_limit'),

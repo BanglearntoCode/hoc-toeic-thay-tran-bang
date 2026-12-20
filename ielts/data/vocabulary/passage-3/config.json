@@ -1,0 +1,18 @@
+{
+  "setSize": 10,
+  "quickCount": 20,
+  "preQuizPerType": 5,
+  "reviewCount": 20,
+  "intervalMinutes": [
+    1,
+    10,
+    1440,
+    4320,
+    10080,
+    20160,
+    43200,
+    86400
+  ],
+  "syncEnabled": false,
+  "endpoint": ""
+}

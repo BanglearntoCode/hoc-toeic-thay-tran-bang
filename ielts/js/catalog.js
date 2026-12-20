@@ -2,6 +2,8 @@
 // Tham số trên URL chỉ dùng để TRA id trong danh mục, không bao giờ ghép thành đường dẫn.
 
 export const SCHEMA_VERSION = 2;
+// Passage 2 / Passage 3: đề dạng PDF (renderMode "pdf"), schemaVersion 3, kiểm tra riêng trong pdf-reading/logic.mjs.
+export const PDF_SCHEMA_VERSION = 3;
 const ROOT_URL = new URL('../data/index.json', import.meta.url);
 
 export class DataError extends Error {}
@@ -39,20 +41,30 @@ export async function loadPassage(passageId) {
   if (meta.status !== 'available' || !meta.index) throw new DataError(`${meta.title} chưa mở.`);
   const indexUrl = new URL(meta.index, course.url);
   const idx = await getJson(indexUrl);
-  need(idx && idx.schemaVersion === SCHEMA_VERSION, `schemaVersion của ${meta.title} phải là ${SCHEMA_VERSION}.`);
+  const schemaVersion = idx && idx.schemaVersion;
+  need(schemaVersion === SCHEMA_VERSION || schemaVersion === PDF_SCHEMA_VERSION, `schemaVersion của ${meta.title} phải là ${SCHEMA_VERSION} hoặc ${PDF_SCHEMA_VERSION}.`);
   need(Array.isArray(idx.lessons), 'thiếu lessons.');
   const lessons = idx.lessons.filter((l) => l && l.id && l.file && l.status !== 'draft')
     .map((l) => ({ ...l, url: new URL(l.file, indexUrl) }));
-  return { course, passage: meta, lessons, indexUrl };
+  return { course, passage: meta, lessons, indexUrl, schemaVersion };
 }
 
+/** Trang làm bài theo loại dữ liệu: Passage 1 (v2) → lesson.html, Passage 2/3 (v3, PDF) → reading-pdf.html. */
+export const lessonPage = (schemaVersion) => (schemaVersion === PDF_SCHEMA_VERSION ? 'reading-pdf.html' : 'lesson.html');
+
 export async function loadLesson(passageId, lessonId) {
-  const { course, passage, lessons } = await loadPassage(passageId);
+  const { course, passage, lessons, indexUrl, schemaVersion } = await loadPassage(passageId);
   const meta = lessons.find((l) => l.id === lessonId);
   if (!meta) throw new DataError('Không tìm thấy bài học này trong danh mục.');
   const lesson = await getJson(meta.url);
+  if (schemaVersion === PDF_SCHEMA_VERSION) {
+    const { validatePdfLesson } = await import('./pdf-reading/logic.mjs');
+    try { validatePdfLesson(lesson, meta); } catch (e) { throw new DataError(e.message); }
+    // Đường dẫn PDF tính tương đối với URL index.json của chính nhánh (không hardcode gốc site).
+    return { course, passage, meta, lesson, lessons, schemaVersion, pdfUrl: new URL(lesson.pdf, indexUrl) };
+  }
   validateLesson(lesson, meta);
-  return { course, passage, meta, lesson, lessons };
+  return { course, passage, meta, lesson, lessons, schemaVersion };
 }
 
 export function validateLesson(d, meta) {

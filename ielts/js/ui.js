@@ -33,6 +33,16 @@ export const TYPE_LABELS = {
   note_completion: 'Note completion',
   flowchart_completion: 'Flow-chart completion',
   table_completion: 'Table completion',
+  // Passage 2 / Passage 3
+  matching_information: 'Matching information',
+  matching_headings: 'Matching headings',
+  matching_features: 'Matching features',
+  matching_endings: 'Matching sentence endings',
+  multiple_choice: 'Multiple choice',
+  choose_two: 'Choose TWO letters',
+  yes_no_not_given: 'Yes / No / Not Given',
+  summary_word_bank: 'Summary completion (word bank)',
+  completion_word_or_number: 'Completion (words/number)',
 };
 export const typeLabel = (t) => TYPE_LABELS[t] || String(t).replace(/_/g, ' ');
 

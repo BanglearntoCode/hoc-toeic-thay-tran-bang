@@ -1,0 +1,896 @@
+{
+  "lessonId": "ielts-r-p3-c19-t3",
+  "items": [
+    {
+      "wordId": "artificial-adj",
+      "paragraphId": "p1",
+      "offset": 14,
+      "surfaceForm": "artificial",
+      "sourceSentence": "Is the era of artificial speech translation upon us?",
+      "linkedQuestionIds": [],
+      "exampleEn": "artificial intelligence",
+      "exampleVi": "nhân tạo",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Is the era of ____ speech translation upon us?",
+        "answer": "artificial"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "science-n",
+      "paragraphId": "p2",
+      "offset": 18,
+      "surfaceForm": "science",
+      "sourceSentence": "Once the stuff of science fiction, technology that enables people to talk using different languages is now here.",
+      "linkedQuestionIds": [],
+      "exampleEn": "applied science",
+      "exampleVi": "khoa học",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Once the stuff of ____ fiction, technology that enables people to talk using different languages is now here.",
+        "answer": "science"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "technology-n",
+      "paragraphId": "p2",
+      "offset": 35,
+      "surfaceForm": "technology",
+      "sourceSentence": "Once the stuff of science fiction, technology that enables people to talk using different languages is now here.",
+      "linkedQuestionIds": [],
+      "exampleEn": "New technology helps drivers recognise hazards.",
+      "exampleVi": "Công nghệ mới giúp tài xế nhận ra nguy hiểm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Once the stuff of science fiction, ____ that enables people to talk using different languages is now here.",
+        "answer": "technology"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "enable-v",
+      "paragraphId": "p2",
+      "offset": 51,
+      "surfaceForm": "enables",
+      "sourceSentence": "Once the stuff of science fiction, technology that enables people to talk using different languages is now here.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Thick coats enable animals to survive harsh winters.",
+      "exampleVi": "Bộ lông dày giúp động vật sống qua mùa đông khắc nghiệt.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Once the stuff of science fiction, technology that ____ people to talk using different languages is now here.",
+        "answer": "enables"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "different-adj",
+      "paragraphId": "p2",
+      "offset": 80,
+      "surfaceForm": "different",
+      "sourceSentence": "Once the stuff of science fiction, technology that enables people to talk using different languages is now here.",
+      "linkedQuestionIds": [],
+      "exampleEn": "different perspectives",
+      "exampleVi": "khác biệt",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Once the stuff of science fiction, technology that enables people to talk using ____ languages is now here.",
+        "answer": "different"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "language-n",
+      "paragraphId": "p2",
+      "offset": 90,
+      "surfaceForm": "languages",
+      "sourceSentence": "Once the stuff of science fiction, technology that enables people to talk using different languages is now here.",
+      "linkedQuestionIds": [],
+      "exampleEn": "language skills",
+      "exampleVi": "ngôn ngữ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Once the stuff of science fiction, technology that enables people to talk using different ____ is now here.",
+        "answer": "languages"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "effective-adj",
+      "paragraphId": "p2",
+      "offset": 121,
+      "surfaceForm": "effective",
+      "sourceSentence": "But how effective is it?",
+      "linkedQuestionIds": [],
+      "exampleEn": "effective action",
+      "exampleVi": "hiệu quả",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But how ____ is it?",
+        "answer": "effective"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "challenge-n",
+      "paragraphId": "p3",
+      "offset": 49,
+      "surfaceForm": "challenges",
+      "sourceSentence": "Noise, Alex Waibel tells me, is one of the major challenges that artificial speech translation",
+      "linkedQuestionIds": [],
+      "exampleEn": "The challenge is to overcome poverty.",
+      "exampleVi": "Thách thức là vượt qua đói nghèo.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Noise, Alex Waibel tells me, is one of the major ____ that artificial speech translation",
+        "answer": "challenges"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "device-n",
+      "paragraphId": "p4",
+      "offset": 15,
+      "surfaceForm": "device",
+      "sourceSentence": "A device may be able to recognise speech in a laboratory, or a meeting room, but will struggle to cope with the kind of background noise I can hear in my office surrounding Professor Waibel as he speaks to me from Kyoto station in Japan.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q31"
+      ],
+      "exampleEn": "Students can invent a useful device.",
+      "exampleVi": "Học sinh có thể phát minh một thiết bị hữu ích.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "A ____ may be able to recognise speech in a laboratory, or a meeting room, but will struggle to cope with the kind of background noise I can hear in my office surrounding Professor Waibel as he speaks to me from Kyoto station in Japan.",
+        "answer": "device"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "recognise-v",
+      "paragraphId": "p4",
+      "offset": 37,
+      "surfaceForm": "recognise",
+      "sourceSentence": "A device may be able to recognise speech in a laboratory, or a meeting room, but will struggle to cope with the kind of background noise I can hear in my office surrounding Professor Waibel as he speaks to me from Kyoto station in Japan.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q31"
+      ],
+      "exampleEn": "New technology helps drivers recognise hazards.",
+      "exampleVi": "Công nghệ mới giúp tài xế nhận ra nguy hiểm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "A device may be able to ____ speech in a laboratory, or a meeting room, but will struggle to cope with the kind of background noise I can hear in my office surrounding Professor Waibel as he speaks to me from Kyoto station in Japan.",
+        "answer": "recognise"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "background-n",
+      "paragraphId": "p4",
+      "offset": 133,
+      "surfaceForm": "background",
+      "sourceSentence": "A device may be able to recognise speech in a laboratory, or a meeting room, but will struggle to cope with the kind of background noise I can hear in my office surrounding Professor Waibel as he speaks to me from Kyoto station in Japan.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q31"
+      ],
+      "exampleEn": "Her cultural background is a source of inspiration.",
+      "exampleVi": "Nền tảng văn hóa là nguồn cảm hứng của cô ấy.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "A device may be able to recognise speech in a laboratory, or a meeting room, but will struggle to cope with the kind of ____ noise I can hear in my office surrounding Professor Waibel as he speaks to me from Kyoto station in Japan.",
+        "answer": "background"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "distance-n",
+      "paragraphId": "p4",
+      "offset": 376,
+      "surfaceForm": "distance",
+      "sourceSentence": "I’m struggling to follow him in English, on a scratchy line that reminds me we are nearly 10,000 kilometres apart — and that distance is still an obstacle to communication even if you’re speaking the same language, as we are, We haven’t reached the future yet.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a long distance",
+      "exampleVi": "khoảng cách",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "I’m struggling to follow him in English, on a scratchy line that reminds me we are nearly 10,000 kilometres apart — and that ____ is still an obstacle to communication even if you’re speaking the same language, as we are, We haven’t reached the future yet.",
+        "answer": "distance"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "communication-n",
+      "paragraphId": "p4",
+      "offset": 409,
+      "surfaceForm": "communication",
+      "sourceSentence": "I’m struggling to follow him in English, on a scratchy line that reminds me we are nearly 10,000 kilometres apart — and that distance is still an obstacle to communication even if you’re speaking the same language, as we are, We haven’t reached the future yet.",
+      "linkedQuestionIds": [],
+      "exampleEn": "effective communication",
+      "exampleVi": "giao tiếp",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "I’m struggling to follow him in English, on a scratchy line that reminds me we are nearly 10,000 kilometres apart — and that distance is still an obstacle to ____ even if you’re speaking the same language, as we are, We haven’t reached the future yet.",
+        "answer": "communication"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "student-n",
+      "paragraphId": "p5",
+      "offset": 152,
+      "surfaceForm": "students",
+      "sourceSentence": "At Karlsruhe Institute of Technology, where he is a professor of computer science, Waibel and his colleagues already give lectures in German that their students can follow in English via an electronic translator.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q28"
+      ],
+      "exampleEn": "student performance",
+      "exampleVi": "học sinh",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "At Karlsruhe Institute of Technology, where he is a professor of computer science, Waibel and his colleagues already give lectures in German that their ____ can follow in English via an electronic translator.",
+        "answer": "students"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "system-n",
+      "paragraphId": "p5",
+      "offset": 217,
+      "surfaceForm": "system",
+      "sourceSentence": "The system generates text that students can read on their laptops or phones, so the process is somewhat similar to subtitling.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a complex system",
+      "exampleVi": "hệ thống",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The ____ generates text that students can read on their laptops or phones, so the process is somewhat similar to subtitling.",
+        "answer": "system"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "lecturer-n",
+      "paragraphId": "p5",
+      "offset": 354,
+      "surfaceForm": "lecturers",
+      "sourceSentence": "It helps that lecturers speak clearly, don’t have to compete with background chatter, and say much the same thing each year.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our lecturer has extensive knowledge of law.",
+      "exampleVi": "Giảng viên của chúng tôi có kiến thức sâu rộng về luật.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "It helps that ____ speak clearly, don’t have to compete with background chatter, and say much the same thing each year.",
+        "answer": "lecturers"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "understand-v",
+      "paragraphId": "p6",
+      "offset": 268,
+      "surfaceForm": "understand",
+      "sourceSentence": "Douglas Adams’ science fiction novel, The Hitchhiker s Guide to the Galaxy, published in 1979, featured a life form called the ‘Babel fish’ which, when placed in the ear, enabled a listener to understand any language in the universe.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q29"
+      ],
+      "exampleEn": "understand the reasons",
+      "exampleVi": "hiểu",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Douglas Adams’ science fiction novel, The Hitchhiker s Guide to the Galaxy, published in 1979, featured a life form called the ‘Babel fish’ which, when placed in the ear, enabled a listener to ____ any language in the universe.",
+        "answer": "understand"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "represent-v",
+      "paragraphId": "p6",
+      "offset": 320,
+      "surfaceForm": "represent",
+      "sourceSentence": "It came to represent one of those devices that technology enthusiasts dream of long before they become practically realisable, like TVs flat enough to hang on walls: objects that",
+      "linkedQuestionIds": [],
+      "exampleEn": "The issues we encounter represent a wider problem.",
+      "exampleVi": "Những khó khăn chúng ta gặp phản ánh một vấn đề lớn hơn.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "It came to ____ one of those devices that technology enthusiasts dream of long before they become practically realisable, like TVs flat enough to hang on walls: objects that",
+        "answer": "represent"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "recognition-n",
+      "paragraphId": "p7",
+      "offset": 199,
+      "surfaceForm": "recognition",
+      "sourceSentence": "Now devices that look like prototype Babel fish have started to appear, riding a wave of advances in artificial translation and voice recognition.",
+      "linkedQuestionIds": [],
+      "exampleEn": "gain recognition",
+      "exampleVi": "sự công nhận",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Now devices that look like prototype Babel fish have started to appear, riding a wave of advances in artificial translation and voice ____.",
+        "answer": "recognition"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "regard-v",
+      "paragraphId": "p8",
+      "offset": 40,
+      "surfaceForm": "regarded",
+      "sourceSentence": "At this stage, however, they seem to be regarded as eye-catching novelties rather than steps towards what Waibel calls ‘making a language-transparent society’.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Many families regard livestock as an investment.",
+      "exampleVi": "Nhiều gia đình coi vật nuôi là một khoản đầu tư.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "At this stage, however, they seem to be ____ as eye-catching novelties rather than steps towards what Waibel calls ‘making a language-transparent society’.",
+        "answer": "regarded"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "provide-v",
+      "paragraphId": "p8",
+      "offset": 252,
+      "surfaceForm": "providing",
+      "sourceSentence": "They tend to be domestic devices or applications suitable for hotel check-ins, for example, providing a practical alternative to speaking traveller’s English.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Schools provide support after exam failure.",
+      "exampleVi": "Trường hỗ trợ học sinh sau khi thi trượt.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "They tend to be domestic devices or applications suitable for hotel check-ins, for example, ____ a practical alternative to speaking traveller’s English.",
+        "answer": "providing"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "important-adj",
+      "paragraphId": "p8",
+      "offset": 360,
+      "surfaceForm": "important",
+      "sourceSentence": "The efficiency of the translator is less important than the social function.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q40"
+      ],
+      "exampleEn": "an important role",
+      "exampleVi": "quan trọng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The efficiency of the translator is less ____ than the social function.",
+        "answer": "important"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "social-adj",
+      "paragraphId": "p8",
+      "offset": 379,
+      "surfaceForm": "social",
+      "sourceSentence": "The efficiency of the translator is less important than the social function.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q40"
+      ],
+      "exampleEn": "social change",
+      "exampleVi": "thuộc xã hội",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The efficiency of the translator is less important than the ____ function.",
+        "answer": "social"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "function-n",
+      "paragraphId": "p8",
+      "offset": 386,
+      "surfaceForm": "function",
+      "sourceSentence": "The efficiency of the translator is less important than the social function.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q40"
+      ],
+      "exampleEn": "a vital function",
+      "exampleVi": "chức năng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The efficiency of the translator is less important than the social ____.",
+        "answer": "function"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "observe-v",
+      "paragraphId": "p8",
+      "offset": 519,
+      "surfaceForm": "observes",
+      "sourceSentence": "However, ‘Professionals are less inclined to be patient in a conversation,’ founder and CEO at Waverly Labs, Andrew Ochoa, observes.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q27",
+        "ielts-r-p3-c19-t3-q35"
+      ],
+      "exampleEn": "We observe the response to light.",
+      "exampleVi": "Chúng tôi quan sát phản ứng với ánh sáng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "However, ‘Professionals are less inclined to be patient in a conversation,’ founder and CEO at Waverly Labs, Andrew Ochoa, ____.",
+        "answer": "observes"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "performance-n",
+      "paragraphId": "p8",
+      "offset": 628,
+      "surfaceForm": "performance",
+      "sourceSentence": "To redress this, Waverly is now preparing a new model for professional applications, which entails performance improvements in speech recognition, translation accuracy and the time it takes to deliver the translated speech,",
+      "linkedQuestionIds": [],
+      "exampleEn": "improve performance",
+      "exampleVi": "hiệu suất",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "To redress this, Waverly is now preparing a new model for professional applications, which entails ____ improvements in speech recognition, translation accuracy and the time it takes to deliver the translated speech,",
+        "answer": "performance"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "deliver-v",
+      "paragraphId": "p8",
+      "offset": 722,
+      "surfaceForm": "deliver",
+      "sourceSentence": "To redress this, Waverly is now preparing a new model for professional applications, which entails performance improvements in speech recognition, translation accuracy and the time it takes to deliver the translated speech,",
+      "linkedQuestionIds": [],
+      "exampleEn": "deliver services",
+      "exampleVi": "chuyển giao",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "To redress this, Waverly is now preparing a new model for professional applications, which entails performance improvements in speech recognition, translation accuracy and the time it takes to ____ the translated speech,",
+        "answer": "deliver"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "need-n",
+      "paragraphId": "p9",
+      "offset": 34,
+      "surfaceForm": "need",
+      "sourceSentence": "For a conversation, both speakers need to have devices called Pilots (translator earpieces) in their ears.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q30"
+      ],
+      "exampleEn": "a basic need",
+      "exampleVi": "nhu cầu",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "For a conversation, both speakers ____ to have devices called Pilots (translator earpieces) in their ears.",
+        "answer": "need"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "significance-n",
+      "paragraphId": "p11",
+      "offset": 22,
+      "surfaceForm": "significance",
+      "sourceSentence": "Waibel highlights the significance of certain Asian nations, noting that voice translation has",
+      "linkedQuestionIds": [],
+      "exampleEn": "historical significance",
+      "exampleVi": "ý nghĩa",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Waibel highlights the ____ of certain Asian nations, noting that voice translation has",
+        "answer": "significance"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "situation-n",
+      "paragraphId": "p12",
+      "offset": 405,
+      "surfaceForm": "situations",
+      "sourceSentence": "It needs to work offline, for situations where internet access isn’t possible, and to address apprehensions about the amount of private speech data accumulating in the cloud, having been sent to servers for processing.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a difficult situation",
+      "exampleVi": "tình huống",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "It needs to work offline, for ____ where internet access isn’t possible, and to address apprehensions about the amount of private speech data accumulating in the cloud, having been sent to servers for processing.",
+        "answer": "situations"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "access-n",
+      "paragraphId": "p12",
+      "offset": 431,
+      "surfaceForm": "access",
+      "sourceSentence": "It needs to work offline, for situations where internet access isn’t possible, and to address apprehensions about the amount of private speech data accumulating in the cloud, having been sent to servers for processing.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The enterprise needs access to credit.",
+      "exampleVi": "Doanh nghiệp cần được tiếp cận tín dụng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "It needs to work offline, for situations where internet ____ isn’t possible, and to address apprehensions about the amount of private speech data accumulating in the cloud, having been sent to servers for processing.",
+        "answer": "access"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "possible-adj",
+      "paragraphId": "p12",
+      "offset": 444,
+      "surfaceForm": "possible",
+      "sourceSentence": "It needs to work offline, for situations where internet access isn’t possible, and to address apprehensions about the amount of private speech data accumulating in the cloud, having been sent to servers for processing.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a possible cause",
+      "exampleVi": "có thể xảy ra",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "It needs to work offline, for situations where internet access isn’t ____, and to address apprehensions about the amount of private speech data accumulating in the cloud, having been sent to servers for processing.",
+        "answer": "possible"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "private-a",
+      "paragraphId": "p12",
+      "offset": 503,
+      "surfaceForm": "private",
+      "sourceSentence": "It needs to work offline, for situations where internet access isn’t possible, and to address apprehensions about the amount of private speech data accumulating in the cloud, having been sent to servers for processing.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The noise became intolerable even in private rooms.",
+      "exampleVi": "Tiếng ồn đến mức không chịu nổi ngay trong phòng riêng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "It needs to work offline, for situations where internet access isn’t possible, and to address apprehensions about the amount of ____ speech data accumulating in the cloud, having been sent to servers for processing.",
+        "answer": "private"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "physical-adj",
+      "paragraphId": "p13",
+      "offset": 35,
+      "surfaceForm": "physical",
+      "sourceSentence": "Systems not only need to cope with physical challenges such as noise, they will also need to be socially aware by addressing people in the right way.",
+      "linkedQuestionIds": [],
+      "exampleEn": "physical activity",
+      "exampleVi": "thuộc thể chất",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Systems not only need to cope with ____ challenges such as noise, they will also need to be socially aware by addressing people in the right way.",
+        "answer": "physical"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "demand-v",
+      "paragraphId": "p13",
+      "offset": 175,
+      "surfaceForm": "demand",
+      "sourceSentence": "Some cultural traditions demand solemn respect for academic status, for example, and it is only polite to respect this.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Prominent artists demand fair pay.",
+      "exampleVi": "Nghệ sĩ tên tuổi yêu cầu thù lao công bằng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Some cultural traditions ____ solemn respect for academic status, for example, and it is only polite to respect this.",
+        "answer": "demand"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "sensitive-a",
+      "paragraphId": "p13",
+      "offset": 280,
+      "surfaceForm": "sensitive",
+      "sourceSentence": "Etiquette-sensitive artificial translators could relieve people of the need to know these differing cultural norms.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Corals are sensitive to environmental changes.",
+      "exampleVi": "San hô nhạy cảm với thay đổi môi trường.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Etiquette-____ artificial translators could relieve people of the need to know these differing cultural norms.",
+        "answer": "sensitive"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "preserve-v",
+      "paragraphId": "p13",
+      "offset": 423,
+      "surfaceForm": "preserve",
+      "sourceSentence": "At the same time, they might help to preserve local customs, slowing the spread of habits associated with international English, such as its readiness to get on first-name terms.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q34"
+      ],
+      "exampleEn": "Cold storage helps preserve fruit.",
+      "exampleVi": "Bảo quản lạnh giúp giữ trái cây tươi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "At the same time, they might help to ____ local customs, slowing the spread of habits associated with international English, such as its readiness to get on first-name terms.",
+        "answer": "preserve"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "spread-v",
+      "paragraphId": "p13",
+      "offset": 459,
+      "surfaceForm": "spread",
+      "sourceSentence": "At the same time, they might help to preserve local customs, slowing the spread of habits associated with international English, such as its readiness to get on first-name terms.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q34"
+      ],
+      "exampleEn": "The popularity of cycling helped the idea spread.",
+      "exampleVi": "Việc đạp xe được ưa chuộng giúp ý tưởng lan rộng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "At the same time, they might help to preserve local customs, slowing the ____ of habits associated with international English, such as its readiness to get on first-name terms.",
+        "answer": "spread"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "associate-v",
+      "paragraphId": "p13",
+      "offset": 476,
+      "surfaceForm": "associated",
+      "sourceSentence": "At the same time, they might help to preserve local customs, slowing the spread of habits associated with international English, such as its readiness to get on first-name terms.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q34"
+      ],
+      "exampleEn": "associate risk with cost",
+      "exampleVi": "liên hệ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "At the same time, they might help to preserve local customs, slowing the spread of habits ____ with international English, such as its readiness to get on first-name terms.",
+        "answer": "associated"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "international-a",
+      "paragraphId": "p13",
+      "offset": 492,
+      "surfaceForm": "international",
+      "sourceSentence": "At the same time, they might help to preserve local customs, slowing the spread of habits associated with international English, such as its readiness to get on first-name terms.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q34"
+      ],
+      "exampleEn": "Sport can intensify international rivalry.",
+      "exampleVi": "Thể thao có thể làm tăng ganh đua quốc tế.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "At the same time, they might help to preserve local customs, slowing the spread of habits associated with ____ English, such as its readiness to get on first-name terms.",
+        "answer": "international"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "value-n",
+      "paragraphId": "p14",
+      "offset": 198,
+      "surfaceForm": "value",
+      "sourceSentence": "Professors and other professionals will not outsource language awareness to software, though, If the technology matures into seamless, ubiquitous artificial speech translation, it will actually add value to language skills.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Accuracy is a core scientific value.",
+      "exampleVi": "Tính chính xác là giá trị khoa học cốt lõi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Professors and other professionals will not outsource language awareness to software, though, If the technology matures into seamless, ubiquitous artificial speech translation, it will actually add ____ to language skills.",
+        "answer": "value"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "relationship-n",
+      "paragraphId": "p14",
+      "offset": 282,
+      "surfaceForm": "relationships",
+      "sourceSentence": "Whether it will help people conduct their family lives or relationships is open to question — though one noteworthy possibility is that it could overcome the language barriers that often arise between generations after migration, leaving children and their grandparents without a shared language.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q36"
+      ],
+      "exampleEn": "a close relationship",
+      "exampleVi": "mối quan hệ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Whether it will help people conduct their family lives or ____ is open to question — though one noteworthy possibility is that it could overcome the language barriers that often arise between generations after migration, leaving children and their grandparents without a shared language.",
+        "answer": "relationships"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "possibility-n",
+      "paragraphId": "p14",
+      "offset": 340,
+      "surfaceForm": "possibility",
+      "sourceSentence": "Whether it will help people conduct their family lives or relationships is open to question — though one noteworthy possibility is that it could overcome the language barriers that often arise between generations after migration, leaving children and their grandparents without a shared language.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q36"
+      ],
+      "exampleEn": "a real possibility",
+      "exampleVi": "khả năng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Whether it will help people conduct their family lives or relationships is open to question — though one noteworthy ____ is that it could overcome the language barriers that often arise between generations after migration, leaving children and their grandparents without a shared language.",
+        "answer": "possibility"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "overcome-v",
+      "paragraphId": "p14",
+      "offset": 369,
+      "surfaceForm": "overcome",
+      "sourceSentence": "Whether it will help people conduct their family lives or relationships is open to question — though one noteworthy possibility is that it could overcome the language barriers that often arise between generations after migration, leaving children and their grandparents without a shared language.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q36"
+      ],
+      "exampleEn": "The challenge is to overcome poverty.",
+      "exampleVi": "Thách thức là vượt qua đói nghèo.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Whether it will help people conduct their family lives or relationships is open to question — though one noteworthy possibility is that it could ____ the language barriers that often arise between generations after migration, leaving children and their grandparents without a shared language.",
+        "answer": "overcome"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "generation-n",
+      "paragraphId": "p14",
+      "offset": 425,
+      "surfaceForm": "generations",
+      "sourceSentence": "Whether it will help people conduct their family lives or relationships is open to question — though one noteworthy possibility is that it could overcome the language barriers that often arise between generations after migration, leaving children and their grandparents without a shared language.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q36"
+      ],
+      "exampleEn": "The next generation will manage these resources.",
+      "exampleVi": "Thế hệ sau sẽ quản lý những tài nguyên này.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Whether it will help people conduct their family lives or relationships is open to question — though one noteworthy possibility is that it could overcome the language barriers that often arise between ____ after migration, leaving children and their grandparents without a shared language.",
+        "answer": "generations"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "learning-n",
+      "paragraphId": "p16",
+      "offset": 124,
+      "surfaceForm": "learning",
+      "sourceSentence": "The contrast will underline the value of shared languages, and the value of learning them.",
+      "linkedQuestionIds": [],
+      "exampleEn": "lifelong learning",
+      "exampleVi": "việc học",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The contrast will underline the value of shared languages, and the value of ____ them.",
+        "answer": "learning"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "community-n",
+      "paragraphId": "p16",
+      "offset": 195,
+      "surfaceForm": "community",
+      "sourceSentence": "Sharing a language can promote a sense of belonging and community, as with the international scientists who use English as a lingua franca, where their predecessors used Latin.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q39"
+      ],
+      "exampleEn": "Only a privileged community enjoyed these benefits.",
+      "exampleVi": "Chỉ một cộng đồng có đặc quyền được hưởng những lợi ích này.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Sharing a language can promote a sense of belonging and ____, as with the international scientists who use English as a lingua franca, where their predecessors used Latin.",
+        "answer": "community"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "scientist-n",
+      "paragraphId": "p16",
+      "offset": 232,
+      "surfaceForm": "scientists",
+      "sourceSentence": "Sharing a language can promote a sense of belonging and community, as with the international scientists who use English as a lingua franca, where their predecessors used Latin.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c19-t3-q39"
+      ],
+      "exampleEn": "leading scientist",
+      "exampleVi": "nhà khoa học",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Sharing a language can promote a sense of belonging and community, as with the international ____ who use English as a lingua franca, where their predecessors used Latin.",
+        "answer": "scientists"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "understanding-n",
+      "paragraphId": "p16",
+      "offset": 490,
+      "surfaceForm": "understanding",
+      "sourceSentence": "And software will never be a substitute for the subtle but vital understanding that comes with knowledge of a language.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a deeper understanding",
+      "exampleVi": "sự hiểu biết",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "And software will never be a substitute for the subtle but vital ____ that comes with knowledge of a language.",
+        "answer": "understanding"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "knowledge-n",
+      "paragraphId": "p16",
+      "offset": 520,
+      "surfaceForm": "knowledge",
+      "sourceSentence": "And software will never be a substitute for the subtle but vital understanding that comes with knowledge of a language.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our lecturer has extensive knowledge of law.",
+      "exampleVi": "Giảng viên của chúng tôi có kiến thức sâu rộng về luật.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "And software will never be a substitute for the subtle but vital understanding that comes with ____ of a language.",
+        "answer": "knowledge"
+      },
+      "quick": false,
+      "set": 5
+    }
+  ]
+}

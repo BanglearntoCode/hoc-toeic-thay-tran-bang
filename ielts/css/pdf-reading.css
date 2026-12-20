@@ -1,0 +1,111 @@
+/* IELTS Reading Passage 2 / Passage 3 – đề dạng PDF (reading-pdf.html). Mọi quy tắc có tiền tố .pr- ;
+   dùng lại biến và lớp .ie- của css/ielts.css, không sửa file đó. */
+.pr-app { display: flex; flex-direction: column; }
+.pr-app > .ie-topbar, .pr-app > .ie-warn-bar, .pr-app > .ie-mtabs { flex: none; }
+.pr-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+.pr-col { min-height: 0; min-width: 0; display: flex; flex-direction: column; background: #f3f4f6; }
+.pr-col-read { grid-column: 1; grid-row: 1 / span 2; border-right: 1px solid var(--border); }
+.pr-col-q { grid-column: 2; grid-row: 1; }
+.pr-tray { grid-column: 2; grid-row: 2; }
+.pr-body-review { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); grid-template-rows: minmax(0, 1fr); }
+.pr-col-result { grid-column: 2; grid-row: 1; overflow-y: auto; overscroll-behavior: contain; background: #fbfbfc; padding: 14px 18px 48px; }
+
+/* ---------- Khung PDF ---------- */
+.pr-viewer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 10px; background: #fff; border-bottom: 1px solid var(--border); font-size: .9rem; }
+.pr-viewer-label { color: var(--ie-blue); }
+.pr-pagebtns { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.pr-pagebtn { font: inherit; font-size: .85rem; font-weight: 700; padding: 4px 8px; min-height: 32px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); cursor: pointer; }
+.pr-pagebtn[aria-current="true"] { border-color: var(--ie-blue); color: var(--ie-blue); background: var(--ie-blue-soft); }
+.pr-zoom { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.pr-zbtn { min-width: 34px; height: 34px; padding: 0 6px; }
+.pr-zoom-val { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+.pr-open { font-weight: 700; color: var(--ie-blue); white-space: nowrap; }
+.pr-scroll { position: relative; flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 10px; }
+.pr-page { position: relative; width: calc(100% * var(--pr-zoom, 1)); max-width: none; margin: 0 auto 14px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.pr-canvas { display: block; width: 100%; height: auto; }
+.pr-page-no { position: absolute; top: 4px; left: 6px; z-index: 1; font-size: .72rem; font-weight: 700; background: rgba(255,255,255,.85); color: var(--muted); padding: 0 6px; border-radius: 6px; }
+.pr-page-wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: .9rem; padding: 12px; }
+.pr-page-wait.is-error { color: var(--ie-bad); }
+
+/* ---------- Phiếu trả lời ---------- */
+.pr-tray { display: flex; flex-direction: column; min-height: 0; max-height: 42vh; background: #fff; border-top: 2px solid var(--ie-blue); box-shadow: 0 -4px 12px rgba(0,0,0,.06); }
+.pr-tray.is-closed { max-height: none; }
+.pr-tray.is-closed .pr-tray-body { display: none; }
+.pr-tray-head { flex: none; padding: 6px 10px 4px; border-bottom: 1px solid var(--border); }
+.pr-tray-toggle { display: flex; align-items: center; gap: 6px; width: 100%; font: inherit; border: 0; background: none; padding: 4px 0; cursor: pointer; color: var(--text); text-align: left; }
+.pr-tray-title { font-weight: 800; }
+.pr-tray-count { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.pr-tray-arrow { margin-left: auto; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--muted); }
+.pr-tray.is-closed .pr-tray-arrow { transform: rotate(180deg); }
+.pr-qnav { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0 2px; }
+.pr-qnav .ie-qbtn { min-width: 36px; height: 36px; }
+.pr-tray-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 12px 14px; }
+.pr-group { padding: 8px 0 10px; border-bottom: 1px dashed var(--border); }
+.pr-group:last-of-type { border-bottom: 0; }
+.pr-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pr-group-title { font-size: .98rem; margin: 0; color: var(--ie-blue); }
+.pr-group-type { color: var(--muted); font-weight: 600; font-size: .85rem; }
+.pr-see { padding: 2px 8px; min-height: 30px; }
+.pr-hint { margin: 4px 0 6px; font-size: .86rem; color: #7a3d00; background: var(--warn-soft); border-radius: 6px; padding: 4px 8px; }
+.pr-q { display: flex; align-items: center; gap: 8px; padding: 5px 0; flex-wrap: nowrap; scroll-margin: 8px; }
+.pr-q > .pr-chips, .pr-q > .pr-pair-wrap { flex: 1 1 auto; min-width: 0; }
+.pr-q .ie-qnum { flex: none; }
+.pr-q .ie-flag { margin-left: auto; }
+.pr-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.pr-chip { position: relative; display: inline-flex; }
+.pr-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pr-chip span { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 36px; padding: 2px 9px; border: 1px solid var(--border); border-radius: 9px; background: #fff; font-weight: 700; font-size: .92rem; cursor: pointer; }
+.pr-chip input:checked + span { background: var(--ie-blue); border-color: var(--ie-blue); color: #fff; }
+.pr-chip input:focus-visible + span { outline: 3px solid var(--ie-blue); outline-offset: 2px; }
+.pr-chip input:disabled + span { cursor: default; opacity: .7; }
+.pr-clear { font: inherit; border: 0; background: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; min-width: 32px; min-height: 32px; }
+.pr-select { min-width: 8em; max-width: 100%; }
+.pr-text { flex: 1 1 12em; max-width: 22em; min-height: 38px; }
+.pr-pair-wrap { display: flex; flex-direction: column; gap: 3px; }
+.pr-pair-status { font-size: .85rem; color: var(--muted); }
+.pr-flags { display: inline-flex; gap: 4px; margin-left: auto; }
+.pr-anchor { display: none; }
+.pr-tray-end { justify-content: flex-end; margin-top: 8px; }
+
+/* ---------- Chữa bài ---------- */
+.pr-ritem-page { margin-left: auto; font-size: .88rem; }
+.pr-pair-codes { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 8px; }
+.pr-pair-codes li { border-left: 4px solid var(--border); padding: 4px 10px; background: #fff; border-radius: 6px; }
+.pr-pair-codes li.is-ok { border-left-color: var(--ok); }
+.pr-pair-codes li.is-miss { border-left-color: var(--ie-bad); }
+.pr-pair-codes p { margin: 2px 0; }
+.pr-kw { border: 0; cursor: pointer; font: inherit; }
+.pr-hits { padding-left: 1.2em; display: grid; gap: 8px; }
+.pr-hits li { line-height: 1.5; }
+.pr-hits mark { background: var(--ie-hl-yellow); }
+#pr-search { width: 100%; max-width: 420px; margin: 4px 0 6px; }
+
+/* ---------- Danh sách bài theo sách / Test (passage.html) ---------- */
+.pr-books { display: grid; gap: 18px; }
+.pr-book h2 { font-size: 1.1rem; margin: 0 0 8px; color: var(--ie-blue); }
+.pr-book .ie-lessons { margin: 0; }
+.pr-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; border: 0; padding: 0; }
+
+@media (max-width: 900px) {
+  .pr-body, .pr-body-review { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .pr-col-read, .pr-col-q, .pr-col-result { grid-column: 1; grid-row: 1; border-right: 0; }
+  .pr-tray { grid-column: 1; grid-row: 2; max-height: 40vh; }
+  .pr-qnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+  .pr-tray-head { padding: 4px 8px 2px; }
+  .pr-tray-body { padding: 4px 10px 12px; }
+  .pr-app[data-tab="read"] .pr-col-q, .pr-app[data-tab="read"] .pr-col-result, .pr-app[data-tab="q"] .pr-col-read { display: none; }
+  .pr-scroll { padding: 6px; }
+  .pr-viewer-bar { padding: 4px 6px; gap: 4px 6px; }
+  .pr-viewer-label { display: none; }
+  .pr-col-result { padding: 12px 12px 40px; }
+}
+@media (max-width: 480px) {
+  .pr-open { font-size: .85rem; }
+  .pr-tray { max-height: 38vh; }
+  .pr-group-type { display: none; }
+  .pr-chip span { min-width: 32px; min-height: 34px; padding: 2px 6px; }
+  .pr-chips { gap: 4px; }
+  .pr-q { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .pr-tray-arrow { transition: none; } }
+@media print { .pr-tray, .pr-viewer-bar { display: none; } .pr-body { display: block; } .pr-scroll { overflow: visible; } }

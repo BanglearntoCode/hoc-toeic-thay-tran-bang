@@ -1,9 +1,17 @@
-// Tải dữ liệu Vocabulary v3. Điểm vào duy nhất: ../../data/vocabulary/index.json (tính từ URL của module này).
-// Mọi đường dẫn trong index tính tương đối với chính index. Join theo lessonId, không theo tên bài.
-// Chỉ tải tài nguyên khi cần: dictionary + config dùng chung, bài và quiz tải theo từng bài.
+// Tải dữ liệu Vocabulary v3. Các nhánh (mỗi nhánh một index.json, tính từ URL của module này):
+//   Passage 1: ../../data/vocabulary/index.json   Passage 2/3: ../../data/vocabulary/passage-N/index.json
+// Mọi đường dẫn (lesson, quiz, dictionary, config) tính tương đối với index.json của CHÍNH nhánh đó.
+// Nhánh nào thiếu hoặc lỗi thì bỏ qua (các nhánh còn lại vẫn chạy). Join theo lessonId, không theo tên bài.
+// Kho từ gộp theo wordId (các dictionary không mâu thuẫn: cùng wordId = cùng nghĩa, cùng từ loại).
+// Chỉ tải tài nguyên khi cần: dictionary + config, bài và quiz tải theo từng bài.
 
 export const VOCAB_VERSION = 3;
 export const INDEX_URL = new URL('../../data/vocabulary/index.json', import.meta.url);
+export const BRANCH_URLS = [
+  INDEX_URL,
+  new URL('../../data/vocabulary/passage-2/index.json', import.meta.url),
+  new URL('../../data/vocabulary/passage-3/index.json', import.meta.url),
+];
 
 export class VocabError extends Error {}
 
@@ -22,23 +30,42 @@ function once(key, fn) {
   return memo.get(key);
 }
 
+async function loadBranch(url) {
+  const idx = await getJson(url);
+  need(idx && idx.version === VOCAB_VERSION, `version của index phải là ${VOCAB_VERSION}.`);
+  need(Array.isArray(idx.lessons) && idx.dictionary && idx.config, 'thiếu lessons, dictionary hoặc config.');
+  const dictionaryUrl = new URL(idx.dictionary, url), configUrl = new URL(idx.config, url);
+  const lessons = idx.lessons.filter((l) => l && l.lessonId && l.lesson && l.quiz)
+    .map((l) => ({ ...l, lessonUrl: new URL(l.lesson, url), quizUrl: new URL(l.quiz, url), dictionaryUrl, configUrl }));
+  return { ...idx, url, lessons, dictionaryUrl, configUrl };
+}
+
 export function loadIndex() {
   return once('index', async () => {
-    const idx = await getJson(INDEX_URL);
-    need(idx && idx.version === VOCAB_VERSION, `version của index phải là ${VOCAB_VERSION}.`);
-    need(Array.isArray(idx.lessons) && idx.dictionary && idx.config, 'thiếu lessons, dictionary hoặc config.');
-    const lessons = idx.lessons.filter((l) => l && l.lessonId && l.lesson && l.quiz)
-      .map((l) => ({ ...l, lessonUrl: new URL(l.lesson, INDEX_URL), quizUrl: new URL(l.quiz, INDEX_URL) }));
-    return { ...idx, lessons, dictionaryUrl: new URL(idx.dictionary, INDEX_URL), configUrl: new URL(idx.config, INDEX_URL) };
+    const settled = await Promise.allSettled(BRANCH_URLS.map(loadBranch));
+    const ok = settled.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+    if (!ok.length) throw settled[0].reason instanceof VocabError ? settled[0].reason : new VocabError('Không tải được dữ liệu từ vựng.');
+    const seen = new Set(), lessons = [];
+    for (const b of ok) for (const l of b.lessons) if (!seen.has(l.lessonId)) { seen.add(l.lessonId); lessons.push(l); }
+    const first = ok[0];
+    return { ...first, lessons, branches: ok, failedBranches: settled.filter((r) => r.status === 'rejected').length,
+      dictionaryUrl: first.dictionaryUrl, configUrl: first.configUrl };
   });
 }
 
 export function loadDictionary() {
   return once('dict', async () => {
     const idx = await loadIndex();
-    const d = await getJson(idx.dictionaryUrl);
-    need(d && typeof d === 'object' && !Array.isArray(d), 'dictionary phải là object khóa wordId.');
-    return d;
+    const urls = [...new Set(idx.branches.map((b) => b.dictionaryUrl.href))];
+    const parts = await Promise.allSettled(urls.map((u) => getJson(new URL(u))));
+    const good = parts.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+    if (!good.length) throw parts[0].reason;
+    const out = {};
+    for (const d of good) {
+      need(d && typeof d === 'object' && !Array.isArray(d), 'dictionary phải là object khóa wordId.');
+      for (const [k, v] of Object.entries(d)) if (!out[k]) out[k] = v; // cùng wordId = cùng nghĩa → giữ một mục
+    }
+    return out;
   });
 }
 
@@ -78,8 +105,11 @@ export function loadQuiz(lessonId) {
   });
 }
 
-/** Mọi bài có từ vựng (dùng cho Kho từ vựng và Flashcard "Tất cả"). */
+/** Mọi bài có từ vựng (dùng cho Kho từ vựng và Flashcard "Tất cả"). Bài nào lỗi tải thì bỏ qua. */
 export async function loadAllLessons() {
   const idx = await loadIndex();
-  return Promise.all(idx.lessons.map((l) => loadLessonVocab(l.lessonId)));
+  const r = await Promise.allSettled(idx.lessons.map((l) => loadLessonVocab(l.lessonId)));
+  const ok = r.filter((x) => x.status === 'fulfilled').map((x) => x.value);
+  if (!ok.length && r.length) throw r[0].reason;
+  return ok;
 }

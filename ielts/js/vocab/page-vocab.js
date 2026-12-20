@@ -14,7 +14,7 @@ import * as L from './logic.js';
 import * as SP from './speech.js';
 import * as VS from './vsync.js';
 import * as S from '../store.js';
-import { loadCourse, findSkill, loadPassage, loadLesson } from '../catalog.js';
+import { loadCourse, findSkill, loadPassage, loadLesson, lessonPage, PDF_SCHEMA_VERSION } from '../catalog.js';
 import { chooseProfile, profileBar } from '../profile.js';
 import { el, $, $$, modal, toast, errorCard, param, fmtDate, fmtDuration } from '../ui.js';
 
@@ -63,26 +63,39 @@ async function markQuiz(w, ok, lessonId) {
 const statesOf = (ids) => Object.fromEntries(ids.filter((w) => cards.has(w)).map((w) => [w, cards.get(w)]));
 
 // ---------- Tham chiếu Reading ----------
-async function readingRef(lessonId) {
-  const course = await loadCourse();
-  const reading = findSkill(course, 'reading');
-  for (const p of (reading && reading.passages) || []) {
-    if (p.status !== 'available' || !p.index) continue;
-    const { lessons } = await loadPassage(p.id);
-    const meta = lessons.find((l) => l.id === lessonId);
-    if (meta) return { passageId: p.id, passageTitle: p.title, meta };
+// Bảng lessonId → { passageId, passageTitle, meta, schemaVersion } của mọi Passage đang mở (tải một lần).
+// Passage lỗi tải thì bỏ qua: phần từ vựng vẫn dùng được, chỉ thiếu liên kết sang Reading.
+let refsP = null;
+function readingRefs() {
+  if (!refsP) {
+    refsP = (async () => {
+      const course = await loadCourse();
+      const reading = findSkill(course, 'reading');
+      const open = ((reading && reading.passages) || []).filter((p) => p.status === 'available' && p.index);
+      const loaded = await Promise.allSettled(open.map((p) => loadPassage(p.id)));
+      const map = new Map();
+      loaded.forEach((r, i) => {
+        if (r.status !== 'fulfilled') return;
+        for (const meta of r.value.lessons) map.set(meta.id, { passageId: open[i].id, passageTitle: open[i].title, meta, schemaVersion: r.value.schemaVersion });
+      });
+      return map;
+    })().catch((e) => { refsP = null; throw e; });
   }
-  return null;
+  return refsP;
 }
-const lessonHref = (ref, lid, extra = '') => `lesson.html?p=${encodeURIComponent(ref.passageId)}&l=${encodeURIComponent(lid)}${extra}`;
-const contextHref = (ref, lid, attemptId, item) => lessonHref(ref, lid, `&view=review&a=${encodeURIComponent(attemptId)}&vp=${encodeURIComponent(item.paragraphId)}&vo=${item.offset}&vn=${item.surfaceForm.length}`);
+async function readingRef(lessonId) { return (await readingRefs()).get(lessonId) || null; }
+// Passage 1 → lesson.html; Passage 2/3 (đề PDF) → reading-pdf.html.
+const lessonHref = (ref, lid, extra = '') => `${lessonPage(ref.schemaVersion)}?p=${encodeURIComponent(ref.passageId)}&l=${encodeURIComponent(lid)}${extra}`;
+// Đề PDF: chỉ định vị GẦN ĐÚNG theo trang của đoạn (vp); Passage 1: tô đúng từ theo offset như cũ.
+const contextHref = (ref, lid, attemptId, item) => lessonHref(ref, lid, `&view=review&a=${encodeURIComponent(attemptId)}&vp=${encodeURIComponent(item.paragraphId)}`
+  + (ref.schemaVersion === PDF_SCHEMA_VERSION ? '' : `&vo=${item.offset}&vn=${item.surfaceForm.length}`));
 
 // ---------- Khởi động ----------
 async function boot() {
   root.replaceChildren(el('div', { class: 'ie-card ie-loading', role: 'status' }, 'Đang tải từ vựng…'));
   try { [dict, cfg] = await Promise.all([D.loadDictionary(), D.loadConfig()]); }
   catch (e) {
-    const back = LID ? el('p', {}, 'Phần Reading vẫn dùng bình thường: ', el('a', { href: 'passage.html?p=passage-1' }, 'về danh sách bài Reading'), '.') : el('p', {}, el('a', { href: 'reading.html' }, 'Về IELTS Reading'));
+    const back = LID ? el('p', {}, 'Phần Reading vẫn dùng bình thường: ', el('a', { href: 'reading.html' }, 'về IELTS Reading'), '.') : el('p', {}, el('a', { href: 'reading.html' }, 'Về IELTS Reading'));
     return root.replaceChildren(errorCard(e instanceof D.VocabError ? e.message : 'Lỗi không xác định khi tải từ vựng.', boot), back);
   }
   profile = S.activeProfile();
@@ -140,7 +153,8 @@ function wordDetails(w, item, { lessons } = {}) {
     row('Cụm từ', w.collocations && w.collocations.length ? w.collocations.map((c) => el('span', { class: 'ie-chip', lang: 'en' }, c)) : null),
     row('Họ từ', w.wordFamily && w.wordFamily.length ? el('span', { lang: 'en' }, w.wordFamily.join(', ')) : null),
     row('Trái nghĩa', w.antonyms && w.antonyms.length ? el('span', { lang: 'en' }, w.antonyms.join(', ')) : null),
-    item ? row('Ví dụ', el('span', {}, el('span', { lang: 'en', class: 'iv-ex-en' }, item.exampleEn), el('br'), el('span', { class: 'ie-muted' }, item.exampleVi))) : null,
+    // exampleKind "phrase": ví dụ là cụm từ chứa từ đích (kèm nghĩa), không phải câu.
+    item ? row(item.exampleKind === 'phrase' ? 'Cụm từ ví dụ' : 'Ví dụ', el('span', {}, el('span', { lang: 'en', class: 'iv-ex-en' }, item.exampleEn), el('br'), el('span', { class: 'ie-muted' }, item.exampleVi))) : null,
     lessons && lessons.length ? row('Có trong bài', lessons.join(' · ')) : null);
 }
 function favBtn(w, lessonId, onChange) {
@@ -686,9 +700,9 @@ async function viewBank() {
   const titleOf = Object.fromEntries(idx.lessons.map((l) => [l.lessonId, l.title]));
   const occ = new Map(); let total = 0;
   for (const l of lessons) for (const item of l.items) { total++; (occ.get(item.wordId) || occ.set(item.wordId, []).get(item.wordId)).push({ lessonId: l.meta.lessonId, item }); }
-  const ids = Object.keys(dict);
+  const ids = [...occ.keys()]; // đếm từ dữ liệu bài thực tế đã tải (gộp theo wordId)
   const st = L.summarize(ids, cards);
-  const ref = await readingRef(idx.lessons[0].lessonId).catch(() => null); // Passage chứa các bài (dùng để mở ngữ cảnh)
+  const refs = await readingRefs().catch(() => new Map()); // mỗi bài thuộc Passage riêng (dùng để mở ngữ cảnh)
   const lastAtt = (lid) => { const a = S.attemptsFor(profile, lid, 'full'); return a[a.length - 1] || null; };
   let filter = 'all', q = '';
   const list = el('div');
@@ -710,7 +724,7 @@ async function viewBank() {
             el('th', { scope: 'row' }, el('span', { lang: 'en' }, d.lemma), ' ', el('span', { class: 'ie-muted ie-small' }, d.pos), c && c.fav ? el('span', { class: 'iv-star', 'aria-label': 'yêu thích' }, ' ★') : null),
             el('td', {}, d.meaningVi), el('td', {}, status), el('td', {}, c && c.dueAt ? fmtDate(new Date(c.dueAt).toISOString()) : '–'),
             el('td', {}, (occ.get(w) || []).map(({ lessonId, item }) => {
-              const a = ref && lastAtt(lessonId);
+              const ref = refs.get(lessonId), a = ref && lastAtt(lessonId);
               return el('span', { class: 'iv-rel' }, el('a', { href: overviewHref(lessonId) }, titleOf[lessonId]),
                 a ? [' (', el('a', { href: contextHref(ref, lessonId, a.attemptId, item) }, 'ngữ cảnh'), ')'] : el('span', { class: 'ie-muted ie-small' }, ' (ngữ cảnh mở sau khi nộp)'));
             })));
