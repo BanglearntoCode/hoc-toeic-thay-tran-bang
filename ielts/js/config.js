@@ -18,7 +18,7 @@
  */
 export const IELTS_CONFIG = Object.freeze({
   CLASSES: Object.freeze(['IELTS K1', 'IELTS K2', 'IELTS K3', 'IELTS K4', 'IELTS K5']),
-  SYNC_ENABLED: false,
+  SYNC_ENABLED: true,
   SYNC_TIMEOUT_MS: 20000,
   SYNC_MAX_TRIES: 5,          // số lần gửi tối đa cho một lần nộp (kể cả lần đầu)
   SYNC_BACKOFF_MS: 15000,     // khoảng nghỉ cơ sở, nhân đôi sau mỗi lần lỗi

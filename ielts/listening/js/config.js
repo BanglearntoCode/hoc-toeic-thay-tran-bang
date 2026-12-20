@@ -19,7 +19,7 @@ export const LISTENING_CONFIG = Object.freeze({
   AUDIO_RATES: Object.freeze([0.75, 0.85, 1, 1.15, 1.25, 1.5]),
   SUPPORTED_DB_MAJOR: 1,          // schemaVersion "1.x.x" của database Listening
   SYNC: Object.freeze({
-    ENABLED: false,
+    ENABLED: true,
     TIMEOUT_MS: 20000,
     MAX_TRIES: 5,                 // số lần gửi tối đa cho một lần nộp (kể cả lần đầu)
     BACKOFF_MS: 15000,            // khoảng nghỉ cơ sở, nhân đôi sau mỗi lần lỗi
