@@ -6,15 +6,15 @@
 //  #/<level>/bai/<lessonId>/luyen-sai chỉ luyện câu sai của lần nộp gần nhất
 //  #/<level>/bai/<lessonId>/ket-qua   kết quả + chữa bài của lần nộp gần nhất
 // Mọi ID trên URL chỉ dùng để TRA trong dữ liệu, không bao giờ ghép thành đường dẫn tệp.
-import { LN_CONFIG as CFG, lessonAccess, isSupplement } from './config.js?v=20261220t';
-import { loadManifest, loadCourse, loadLesson, loadGrader, levelOpen } from './data.js?v=20261220t';
-import * as S from './store.js?v=20261220t';
-import { ensureProfile, profileBar } from './profile.js?v=20261220t';
-import { renderWork, renderResult, renderLocked } from './lesson.js?v=20261220t';
-import { renderVocab } from './vocab.js?v=20261220t';
-import { stopActivePlayer } from './player.js?v=20261220t';
-import { startSync } from './sync.js?v=20261220t';
-import { el, icon, mmss, fmtScore, errorCard, sessGet, sessSet, closeModals } from './dom.js?v=20261220t';
+import { LN_CONFIG as CFG, lessonAccess, isSupplement } from './config.js?v=20261220u';
+import { loadManifest, loadCourse, loadLesson, loadGrader, levelOpen } from './data.js?v=20261220u';
+import * as S from './store.js?v=20261220u';
+import { ensureProfile, profileBar } from './profile.js?v=20261220u';
+import { renderWork, renderResult, renderLocked } from './lesson.js?v=20261220u';
+import { renderVocab } from './vocab.js?v=20261220u';
+import { stopActivePlayer } from './player.js?v=20261220u';
+import { startSync } from './sync.js?v=20261220u';
+import { el, icon, mmss, fmtScore, errorCard, sessGet, sessSet, closeModals } from './dom.js?v=20261220u';
 
 const root = document.getElementById('ln-root');
 const main = document.getElementById('ln-main');

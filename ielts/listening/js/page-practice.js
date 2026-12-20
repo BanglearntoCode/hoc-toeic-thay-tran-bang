@@ -294,6 +294,7 @@ async function page() {
     window.removeEventListener('beforeunload', saveNow);
     if (saved.ok) { location.replace(resultHref(sid, meta.id, attempt.attemptId)); return; }
     // Không lưu được lịch sử: vẫn hiển thị kết quả ngay trên trang này
+    if (!pending) Sync.flushNow();   // ở lại trang này nên gửi ngay tại đây
     player.destroy();
     document.body.classList.remove('il-body-app');
     root.replaceChildren(el('div', { class: 'ie-page il-result-page' }, renderResult({

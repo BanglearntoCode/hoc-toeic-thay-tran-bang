@@ -41,6 +41,13 @@ export function createResultQueue(opts) {
   const emit = (id, st) => listeners.forEach((fn) => { try { fn(id, st); } catch (e) { /* bỏ qua */ } });
   const read = (k) => (memory.has(k) ? memory.get(k) : readJSON(k));
   const save = (k, item) => { if (memory.has(k) || !writeJSON(k, item)) { memory.set(k, item); return false; } return true; };
+  // Trang đang được rời đi (chuyển sang trang kết quả, đóng tab…): request đang bay sẽ bị trình duyệt hủy.
+  // Lỗi do hủy KHÔNG phải lỗi mạng thật → không tính lượt, không đặt khoảng nghỉ; trang sau gửi lại ngay.
+  let leaving = false;
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('pagehide', () => { leaving = true; });
+    window.addEventListener('pageshow', () => { leaving = false; });
+  }
 
   /** true khi cờ bật VÀ có URL /exec dùng chung hợp lệ. */
   async function active() {
@@ -55,8 +62,10 @@ export function createResultQueue(opts) {
    * Đưa MỘT lần nộp mới vào hàng đợi rồi gửi ngay (không chặn giao diện).
    * Phải `await` trước khi chuyển trang: mục được ghi vào localStorage trước khi hàm trả về.
    * Trả về {state:'off'} khi cờ tắt hoặc URL dùng chung trống.
+   * send:false – chỉ ghi hàng đợi, KHÔNG gửi ngay (dùng khi sắp chuyển trang: trang sau gọi start() để gửi,
+   * tránh request bị hủy giữa chừng rồi hiện "Chưa gửi được").
    */
-  async function enqueue(payload) {
+  async function enqueue(payload, { send = true } = {}) {
     const id = payload && payload[idField];
     if (!id || !(await active())) return { state: 'off' };
     const k = key(id);
@@ -65,7 +74,7 @@ export function createResultQueue(opts) {
     const item = { state: 'pending', tries: 0, nextAt: 0, createdAt: new Date().toISOString(), payload };
     item.savedLocal = save(k, item);
     emit(id, item);
-    setTimeout(() => { flush(); }, 0);
+    if (send) setTimeout(() => { flush(); }, 0);
     return item;
   }
 
@@ -125,6 +134,11 @@ export function createResultQueue(opts) {
     } catch (e) { err = e && e.name === 'AbortError' ? 'Hết thời gian chờ' : 'Không kết nối được máy chủ'; }
     finally { clearTimeout(t); }
 
+    if (err && leaving) {
+      // Request bị hủy vì trang đang chuyển: trả mục về "chờ gửi", hoàn lượt, gửi lại ngay ở trang sau.
+      Object.assign(item, { state: 'pending', tries: Math.max(0, item.tries - 1), nextAt: 0 });
+      save(k, item); return;
+    }
     if (!err && data.ok === true && data[idField] === id) {
       Object.assign(item, { state: 'confirmed', confirmedAt: new Date().toISOString(), duplicate: !!data.duplicate, lastError: '', nextAt: 0 });
     } else {

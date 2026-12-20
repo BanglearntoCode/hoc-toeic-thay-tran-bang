@@ -20,6 +20,8 @@ export const syncFlagOn = flagOn;
 export const syncActive = () => queue.active();
 export const onSyncChange = (fn) => queue.onChange(fn);
 export const startSync = () => queue.start();
+/** Gửi ngay các mục đang chờ (dùng khi ở lại trang, không chuyển sang trang kết quả). */
+export const flushNow = () => queue.flush();
 export const retryNow = (id) => queue.retryNow(id);
 
 /**
@@ -56,13 +58,14 @@ export function buildPayload(attempt, learner, questions) {
  * Đưa lần nộp vừa chấm vào hàng đợi. PHẢI await trước location.replace.
  * Trả về trạng thái: {state:'guest'|'off'|'not_scored'|'invalid'} hoặc mục hàng đợi.
  */
-export async function enqueueAttempt(attempt, learner, questions) {
+export async function enqueueAttempt(attempt, learner, questions, { send = false } = {}) {
   if (!attempt || attempt.status !== 'scored') return { state: 'not_scored' };
   if (!learner || learner.guest || !learner.name || !learner.classCode) return { state: 'guest' };
   if (!flagOn()) return { state: 'off' };
   const payload = buildPayload(attempt, learner, questions);
   if (!payload) return { state: 'invalid' };
-  try { return await queue.enqueue(payload); }
+  // Trang làm bài chuyển ngay sang trang kết quả: chỉ ghi hàng đợi, trang kết quả (startSync) mới gửi.
+  try { return await queue.enqueue(payload, { send: !!send }); }
   catch (e) { return { state: 'off' }; }
 }
 
