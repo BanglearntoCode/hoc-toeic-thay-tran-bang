@@ -1,6 +1,6 @@
 // Trang xem trước cho giáo viên: chọn bài + chọn track nguồn bất kỳ để đối chiếu. Chỉ đọc, không sửa mapping.
-import { loadManifest, loadCourse, loadLesson, levelOpen, resolveAsset } from './data.js?v=20261220a';
-import { el, mmss, pageThumb, errorCard } from './dom.js?v=20261220a';
+import { loadManifest, loadCourse, loadLesson, levelOpen, resolveAsset } from './data.js?v=20261220s';
+import { el, mmss, pageThumb, errorCard } from './dom.js?v=20261220s';
 
 const host = document.getElementById('ln-teacher');
 let segStop = null;

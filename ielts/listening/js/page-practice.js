@@ -7,7 +7,8 @@ import { createTimer } from './timer.js';
 import * as PS from './progress-storage.js';
 import { gradeAttempt, answeredNumbers, fillStatus, ScoreError } from './scoring.js';
 import { renderResult } from './result-renderer.js';
-import { buildPayload, submitIeltsListeningResult } from './result-sync.js';
+import * as Sync from './result-sync.js';
+import { chooseProfile } from '../../js/profile.js';
 import { LISTENING_CONFIG as CFG } from './config.js';
 import { guard, qp, sectionHref, resultHref, bookLabel } from './common.js';
 
@@ -19,8 +20,16 @@ async function page() {
   const T = await loadTest(sid, tid);          // chỉ cho phép bài có trong index.json
   const { meta, questions, section } = T;
   document.title = `${bookLabel(meta.book)} Test ${meta.test} – IELTS Listening ${section.title}`;
-  const learner = PS.currentLearner();
+  let learner = PS.currentLearner();
   const canStore = PS.storageAvailable();
+  Sync.startSync();   // gửi tiếp các lần nộp còn chờ (của IELTS Listening) – listener gắn một lần
+
+  // Bài có theo dõi (đã bật gửi kết quả): thiếu hồ sơ thì cho nhập trước khi bắt đầu; đã có hồ sơ hợp lệ thì không hỏi lại.
+  // Khách đang có bài làm dở giữ nguyên chế độ khách (không làm mất bản nháp). Hủy → làm ở chế độ khách, chỉ lưu tại máy.
+  if (learner.guest && canStore && !PS.getDraft(learner, meta.id) && await Sync.syncActive()) {
+    const p = await chooseProfile({ reason: 'Nhập họ tên và chọn lớp IELTS để giáo viên nhận kết quả bài này. Bấm Hủy nếu muốn làm ở chế độ khách (kết quả chỉ lưu trên máy này, không gửi cho giáo viên).' });
+    if (p) learner = PS.currentLearner();
+  }
 
   // ---------- Bản nháp ----------
   let draft = PS.getDraft(learner, meta.id);
@@ -99,8 +108,10 @@ async function page() {
         el('li', {}, el('i', { class: 'is-flagged' }), 'Đánh dấu')),
       el('button', { type: 'button', class: 'btn il-nav-submit' }, 'Nộp bài')));
 
-  const banner = canStore ? null : el('p', { class: 'ie-alert ie-alert-warn il-banner', role: 'status' },
-    'Trình duyệt đang chặn lưu dữ liệu trên máy, nên bài làm sẽ không được lưu khi tải lại trang. Em vẫn làm bài và xem điểm bình thường.');
+  const banner = canStore ? (learner.guest && Sync.syncFlagOn() ? el('p', { class: 'ie-alert il-banner', role: 'status' },
+    'Em đang làm ở chế độ khách: kết quả chỉ lưu trên máy này, không gửi cho giáo viên. Muốn giáo viên nhận kết quả, em chọn hồ sơ ở trang danh sách đề trước khi làm bài.') : null)
+    : el('p', { class: 'ie-alert ie-alert-warn il-banner', role: 'status' },
+      'Trình duyệt đang chặn lưu dữ liệu trên máy, nên bài làm sẽ không được lưu khi tải lại trang. Em vẫn làm bài và xem điểm bình thường.');
 
   const app = el('div', { class: 'il-app' },
     top,
@@ -261,8 +272,9 @@ async function page() {
       await modal({ title: 'Dữ liệu trả lời không hợp lệ', body: el('p', {}, 'Một số câu có số lựa chọn vượt quá quy định. Em kiểm tra lại các câu chọn nhiều đáp án rồi nộp lại.') });
       return;
     }
+    const prevScored = PS.getHistory(learner, meta.id).filter((a) => a.status === 'scored').length;
     const attempt = {
-      attemptId: PS.newId(), testId: meta.id, book: meta.book, test: meta.test, section: meta.section, sectionId: section.id, title: meta.title,
+      attemptId: PS.newId(), attemptNo: prevScored + 1, testId: meta.id, book: meta.book, test: meta.test, section: meta.section, sectionId: section.id, title: meta.title,
       submittedAt: new Date().toISOString(), startedAt: st.startedAt, durationSeconds: timer.seconds,
       status: result.status, correctCount: result.correctCount, maxScore: result.maxScore,
       percentage: result.percentage == null ? null : Math.round(result.percentage * 10) / 10,
@@ -274,8 +286,10 @@ async function page() {
     const pending = attempt.status !== 'scored';
     const saved = pending ? { ok: false, reason: 'needs_review' } : canStore ? PS.addAttempt(learner, attempt) : { ok: false, reason: 'denied' };
     if (saved.ok) PS.clearDraft(learner, meta.id);
-    // Gửi Google Sheets: chuẩn bị sẵn, mặc định TẮT (không tạo request).
-    if (attempt.status === 'scored') submitIeltsListeningResult(buildPayload(attempt, learner)).catch(() => {});
+    // Gửi Google Sheets (chỉ lượt đã chấm, chỉ khi bật): ghi hàng đợi TRƯỚC khi chuyển trang; việc gửi/thử lại
+    // tiếp tục ở trang kết quả. Không dựa vào fetch bỏ ngỏ khi trang đã chuyển.
+    let syncSt = { state: 'local' };
+    if (!pending) syncSt = await Sync.enqueueAttempt(attempt, learner, questions);
     window.removeEventListener('pagehide', saveNow);
     window.removeEventListener('beforeunload', saveNow);
     if (saved.ok) { location.replace(resultHref(sid, meta.id, attempt.attemptId)); return; }
@@ -284,14 +298,28 @@ async function page() {
     document.body.classList.remove('il-body-app');
     root.replaceChildren(el('div', { class: 'ie-page il-result-page' }, renderResult({
       sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history: [attempt],
-      notice: el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, pending
+      notice: el('div', {}, el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, pending
         ? 'Bài này chưa đủ dữ liệu đáp án để chấm nên không có điểm và lượt này không được lưu vào lịch sử. Bài làm của em vẫn được giữ trên máy để làm tiếp.'
         : 'Trình duyệt không cho lưu dữ liệu nên kết quả này chỉ xem được bây giờ (không có trong lịch sử).'),
+      pending ? null : syncStatusEl(attempt.attemptId, learner, syncSt)),
     })));
     window.scrollTo(0, 0);
   }
 
   refresh();
+}
+
+/** Dòng trạng thái gửi kết quả (dùng khi không lưu được lịch sử và kết quả hiện ngay trên trang này). */
+function syncStatusEl(attemptId, learner, first) {
+  const p = el('p', { class: 'ie-sync', role: 'status' });
+  const paint = (st) => {
+    const lab = Sync.syncLabel(st && st.state && st.state !== 'off' && st.state !== 'not_scored' && st.state !== 'invalid' ? st : Sync.syncState(attemptId, learner));
+    p.className = 'ie-sync ' + lab.cls;
+    p.textContent = lab.text;
+  };
+  paint(first);
+  Sync.onSyncChange((id, st) => { if (id === attemptId) paint(st); });
+  return p;
 }
 
 /** Hỏi tiếp tục hay làm lại khi có bài chưa hoàn thành. Trả về 'resume' | 'restart'. */

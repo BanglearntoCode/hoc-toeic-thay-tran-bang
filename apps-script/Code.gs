@@ -14,6 +14,8 @@
  *    Ghi MỘT dòng vào TONG_HOP (không tạo sheet riêng cho từng bài), gồm mã câu sai, bài dịch chờ chấm
  *    và danh sách câu đã bốc. Trả về kết quả chấm của CHÍNH bài vừa nộp sau khi đã ghi thành công.
  *  - action "submit": trang làm bài cũ (topic.html#grammar-XX), giữ nguyên như trước.
+ *  - action "submit_toeic" (Toeic.gs), "ielts_submit" (Ielts.gs, tab K1–K5),
+ *    "listening_a1_b2_submit" (ListeningA1B2.gs, tab LISTENING A1-B2): kết quả luyện tập do website tự chấm.
  *
  * Cấu hình (Project Settings → Script Properties):
  *   SPREADSHEET_ID   ID của Google Spreadsheet của giáo viên.
@@ -91,6 +93,8 @@ function doPost(e) {
   }
   if (payload && payload.action === 'submit_lesson') return handleLessonSubmit_(payload);
   if (payload && payload.action === 'submit_toeic') return handleToeicSubmit_(payload);
+  if (payload && payload.action === 'ielts_submit') return handleIeltsSubmit_(payload);
+  if (payload && payload.action === 'listening_a1_b2_submit') return handleListeningA1B2Submit_(payload);
 
   var input;
   try {

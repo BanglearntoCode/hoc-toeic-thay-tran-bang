@@ -4,6 +4,7 @@ import { loadTest, loadAnswers, DataError } from './data-loader.js';
 import * as PS from './progress-storage.js';
 import { renderResult } from './result-renderer.js';
 import { guard, qp, sectionHref, practiceHref, bookLabel } from './common.js';
+import * as Sync from './result-sync.js';
 
 const root = document.getElementById('il-root');
 
@@ -26,8 +27,24 @@ async function page() {
     return;
   }
   const answers = await loadAnswers(meta);    // đáp án chỉ tải khi xem kết quả
-  root.replaceChildren(renderResult({ sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history }));
+  Sync.startSync();                           // tiếp tục gửi lần nộp vừa xếp hàng ở trang làm bài (nếu đã bật)
+  const notice = attempt.status === 'scored' ? syncStatusEl(attempt.attemptId, learner) : null;
+  root.replaceChildren(renderResult({ sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history, notice }));
   if (location.hash === '#il-review') document.getElementById('il-review')?.scrollIntoView();
+}
+
+/** Trạng thái gửi kết quả của lần nộp đang xem: đã gửi / đang chờ / chỉ lưu máy / lỗi (có nút Gửi lại). */
+function syncStatusEl(attemptId, learner) {
+  const p = el('p', { class: 'ie-sync', role: 'status' });
+  const paint = () => {
+    const st = Sync.syncState(attemptId, learner), lab = Sync.syncLabel(st);
+    p.className = 'ie-sync ' + lab.cls;
+    p.replaceChildren(lab.text, st.state === 'failed' || st.state === 'error'
+      ? el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => Sync.retryNow(attemptId) }, ' Gửi lại') : '');
+  };
+  paint();
+  Sync.onSyncChange((id) => { if (id === attemptId) paint(); });
+  return p;
 }
 
 guard(root, page);

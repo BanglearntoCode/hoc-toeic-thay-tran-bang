@@ -1,108 +1,84 @@
-// Bộ gửi điểm của khóa Luyện nghe, TÁCH khỏi việc chấm (chấm luôn chạy trên trình duyệt bằng grade.mjs).
-// - Tắt mặc định. Chỉ gửi khi config.js có SYNC_ENABLED = true + SYNC_ENDPOINT riêng VÀ bài có officialScoring === true, mappingStatus "verified".
-// - Chưa cấu hình → chỉ lưu trên thiết bị, không gọi endpoint của khóa khác.
-// - Mỗi lần nộp có submissionId duy nhất; hàng đợi theo submissionId để chống gửi trùng, máy chủ cũng nên chống trùng theo id này.
-// - Lỗi mạng không chặn học sinh xem điểm; tự thử lại có giới hạn.
-import { LN_CONFIG as CFG, syncConfigured } from './config.js?v=20261220a';
-import * as S from './store.js?v=20261220a';
+// Bộ gửi kết quả của khóa Luyện nghe, TÁCH khỏi việc chấm (chấm luôn chạy trên trình duyệt bằng grade.mjs).
+// - Tắt mặc định (LN_CONFIG.SYNC_ENABLED). Gửi bằng action listening_a1_b2_submit tới CÙNG Web App /exec của website
+//   (URL chỉ đọc từ assets/js/config.js). Cờ tắt hoặc URL trống → chỉ lưu trên thiết bị, không tạo request.
+// - Quyền gửi NHẬT KÝ LUYỆN TẬP: mọi bài đang được phép làm (lessonAccess().playable: practiceEnabled + có audio),
+//   gồm auto_matched và supplement. Không đòi officialScoring/verified; hai cờ đó chỉ quyết định cột "Loại điểm".
+// - Mỗi lần nộp (cả bài "full" hoặc luyện câu sai "wrong") có submissionId riêng = một dòng; gửi lại giữ nguyên id.
+// - Lỗi mạng không chặn học sinh xem điểm; tự thử lại có giới hạn; có nút Gửi lại.
+// - Không gửi câu trả lời, transcript, audio: chỉ số đúng/tổng và nhãn câu sai / bỏ trống (giống giao diện).
+import { LN_CONFIG as CFG, syncConfigured, lessonAccess } from './config.js?v=20261220s';
+import * as S from './store.js?v=20261220s';
+import { createResultQueue, queueLabel } from '../../assets/js/result-queue.mjs';
 
-const qkey = (id) => S.SYNC_PREFIX + id;
+const queue = createResultQueue({
+  prefix: S.SYNC_PREFIX, idField: 'submissionId', flagOn: syncConfigured,
+  timeoutMs: CFG.SYNC_TIMEOUT_MS, maxTries: CFG.SYNC_MAX_TRIES, backoffMs: CFG.SYNC_BACKOFF_MS,
+});
 
-// Chỉ bài đã được giáo viên duyệt cho chấm chính thức: officialScoring === true VÀ mappingStatus === "verified".
-export const canSend = (lessonMeta) => syncConfigured() && !!lessonMeta && lessonMeta.officialScoring === true && lessonMeta.mappingStatus === 'verified';
+/** Bài này có được GỬI kết quả luyện tập không (cờ bật + bài đang được phép làm). Chưa xét URL. */
+export const canSend = (lessonMeta) => syncConfigured() && !!lessonMeta && lessonAccess(lessonMeta).playable === true;
 
-export function buildPayload(a) {
+const pad2 = (n) => String(n).padStart(2, '0');
+/** Nhãn câu giống giao diện: "3" khi bài một phần; "G2-Q03" (Phần 2 · Câu 3) khi bài nhiều phần. */
+export function itemLabels(lesson) {
+  const many = lesson.groups.length > 1;
+  const map = new Map();
+  lesson.groups.forEach((g, gi) => g.questions.forEach((q) => { map.set(q.id, many ? `G${gi + 1}-Q${pad2(q.number)}` : String(q.number)); }));
+  return map;
+}
+
+/**
+ * Payload listening_a1_b2_submit. a = lần nộp đã lưu (chụp họ tên + lớp TẠI THỜI ĐIỂM NỘP).
+ * ctx = { lesson, meta, unit }. Câu bỏ trống KHÔNG tính hai lần: wrongLabels chỉ gồm câu có trả lời nhưng sai.
+ */
+export function buildPayload(a, ctx) {
+  const labels = itemLabels(ctx.lesson);
+  const blankSet = new Set(a.blankIds || []);
+  const lab = (id) => labels.get(id) || null;
+  const wrongLabels = (a.wrongIds || []).filter((id) => !blankSet.has(id)).map(lab);
+  const blankLabels = (a.blankIds || []).filter((id) => (a.wrongIds || []).includes(id)).map(lab);
+  if (wrongLabels.includes(null) || blankLabels.includes(null)) return null;
+  const meta = ctx.meta || {};
   return {
-    action: 'listening_a1_b2_submit',
+    action: 'listening_a1_b2_submit', v: 2,
     submissionId: a.submissionId, submittedAt: a.submittedAt,
     name: a.name, classCode: a.classCode,
-    level: a.level, unitId: a.unitId, lessonId: a.lessonId, version: a.version,
-    attempt: a.attemptNo, correct: a.correct, total: a.total, score: a.score,
-    wrongIds: a.wrongIds, durationSec: a.durationSec, playCount: a.playCount, mode: a.mode,
+    level: a.level, unitId: a.unitId, unitNumber: ctx.unit && Number.isInteger(ctx.unit.number) ? ctx.unit.number : null,
+    lessonId: a.lessonId, lessonTitle: ctx.lesson.titleVi || meta.titleVi || '', version: a.version,
+    mode: a.mode, attempt: a.attemptNo,
+    correct: a.correct, total: a.total,
+    wrongLabels, blankLabels,
+    durationSec: a.durationSec, playCount: a.playCount,
+    mappingStatus: meta.mappingStatus || a.mappingStatus || '', officialScoring: meta.officialScoring === true,
   };
 }
 
 /** Trạng thái hiển thị dưới bảng điểm. */
 export function syncState(submissionId, lessonMeta) {
-  if (!syncConfigured()) return { state: 'off' };
-  if (!canSend(lessonMeta)) return { state: 'practice' };
-  return S.readJSON(qkey(submissionId)) || { state: 'local' };
+  if (!canSend(lessonMeta)) return { state: 'off' };
+  const st = queue.state(submissionId);
+  return st.state === 'none' ? { state: 'local' } : st;
 }
 
-export function enqueue(attempt, lessonMeta) {
-  if (!canSend(lessonMeta)) return syncState(attempt.submissionId, lessonMeta);
-  if (S.readJSON(qkey(attempt.submissionId))) return S.readJSON(qkey(attempt.submissionId)); // đã có: không thêm lần nữa
-  const item = { state: 'pending', tries: 0, nextAt: 0, payload: buildPayload(attempt) };
-  S.writeJSON(qkey(attempt.submissionId), item);
-  setTimeout(flush, 0);
-  return item;
+/** Đưa lần nộp vừa chấm vào hàng đợi (PHẢI await trước khi chuyển màn hình). */
+export async function enqueue(attempt, ctx) {
+  if (!ctx || !canSend(ctx.meta)) return { state: 'off' };
+  const payload = buildPayload(attempt, ctx);
+  if (!payload) return { state: 'local' };
+  try { return await queue.enqueue(payload); }
+  catch (e) { return { state: 'local' }; }
 }
 
-const listeners = new Set();
-export const onSync = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
-const emit = (id, st) => listeners.forEach((fn) => { try { fn(id, st); } catch (e) { /* bỏ qua */ } });
-
-let flushing = false, timer = 0;
-export async function flush() {
-  if (!syncConfigured() || flushing) return;
-  flushing = true;
-  try {
-    await S.withLock('sync', async () => {
-      for (const k of S.keys(S.SYNC_PREFIX)) {
-        const item = S.readJSON(k);
-        if (!item || item.state === 'confirmed' || item.state === 'failed') continue;
-        if (item.nextAt && Date.now() < item.nextAt) continue;
-        if (navigator.onLine === false) { item.state = 'error'; item.lastError = 'Đang ngoại tuyến'; S.writeJSON(k, item); emit(item.payload.submissionId, item); continue; }
-        await sendOne(k, item);
-      }
-    });
-  } finally { flushing = false; schedule(); }
-}
-
-async function sendOne(k, item) {
-  const id = item.payload.submissionId;
-  item.state = 'sending'; item.tries += 1; S.writeJSON(k, item); emit(id, item);
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), CFG.SYNC_TIMEOUT_MS);
-  let data = null, err = '';
-  try {
-    const res = await fetch(CFG.SYNC_ENDPOINT, { method: 'POST', mode: 'cors', credentials: 'omit', redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item.payload), signal: ctrl.signal });
-    if (!res.ok) err = 'Máy chủ trả về lỗi ' + res.status;
-    else { try { data = await res.json(); } catch (e) { err = 'Phản hồi không phải JSON'; } }
-  } catch (e) { err = e.name === 'AbortError' ? 'Hết thời gian chờ' : 'Không kết nối được máy chủ'; }
-  finally { clearTimeout(t); }
-  if (!err && data && data.ok === true && data.submissionId === id) {
-    Object.assign(item, { state: 'confirmed', confirmedAt: new Date().toISOString(), duplicate: !!data.duplicate, lastError: '' });
-  } else {
-    item.lastError = err || (data && data.error ? String(data.error).slice(0, 80) : 'Máy chủ chưa xác nhận');
-    const permanent = data && data.ok === false && data.retry === false;
-    if (permanent || item.tries >= CFG.SYNC_MAX_TRIES) item.state = 'failed';
-    else { item.state = 'error'; item.nextAt = Date.now() + CFG.SYNC_BACKOFF_MS * 2 ** (item.tries - 1); }
-  }
-  S.writeJSON(k, item); emit(id, item);
-}
-
-function schedule() {
-  clearTimeout(timer);
-  const due = S.keys(S.SYNC_PREFIX).map((k) => S.readJSON(k)).filter((x) => x && x.state === 'error').map((x) => x.nextAt || 0);
-  if (due.length) timer = setTimeout(flush, Math.max(1000, Math.min(...due) - Date.now()));
-}
-
-export function startSync() {
-  if (!syncConfigured()) return;
-  window.addEventListener('online', () => flush());
-  flush();
-}
+export const onSync = (fn) => queue.onChange(fn);
+export const flush = () => queue.flush();
+export const retryNow = (id) => queue.retryNow(id);
+/** Gửi tiếp các lần nộp còn chờ; listener 'online' chỉ gắn một lần. */
+export const startSync = () => queue.start();
 
 export function syncLabel(st) {
   switch (st.state) {
     case 'off': return 'Đã lưu trên máy này. Khóa này chưa bật gửi điểm cho giáo viên.';
-    case 'practice': return 'Đã lưu trên máy này. Đây là bài luyện tập (chưa được giáo viên duyệt cho chấm chính thức) nên không gửi điểm.';
-    case 'pending': case 'sending': return 'Đã lưu trên máy này · Đang gửi điểm cho giáo viên…';
-    case 'confirmed': return 'Đã lưu trên máy này · Giáo viên đã nhận điểm' + (st.duplicate ? ' (đã có từ trước)' : '') + '.';
-    case 'error': return 'Đã lưu trên máy này · Chưa gửi được (' + (st.lastError || 'lỗi') + '), sẽ tự thử lại.';
-    case 'failed': return 'Đã lưu trên máy này · Gửi điểm thất bại (' + (st.lastError || 'lỗi') + ').';
-    default: return 'Đã lưu trên máy này.';
+    case 'local': return 'Đã lưu trên máy này.';
+    default: return queueLabel(st).text + '.';
   }
 }

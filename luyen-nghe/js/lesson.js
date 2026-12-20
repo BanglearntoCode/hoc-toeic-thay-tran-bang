@@ -2,12 +2,12 @@
 // - Render groups đúng thứ tự trong JSON; single_choice lưu chuỗi phương án nguyên văn; dictation/cloze lưu chuỗi người học nhập.
 // - Trước khi nộp KHÔNG hiển thị đáp án, transcript hay khóa (chỉ ảnh trang sách khi requiresBookPage).
 // - Chấm bằng grade(lesson, responses[, wrongIds]) của grade.mjs; luyện câu sai không ghi đè điểm toàn bài.
-import * as S from './store.js?v=20261220a';
-import { lessonAccess } from './config.js?v=20261220a';
-import { resolveAsset } from './data.js?v=20261220a';
-import { createPlayer, stopActivePlayer } from './player.js?v=20261220a';
-import { el, icon, mmss, fmtDuration, fmtDate, fmtScore, pct, modal, toast, pageThumb } from './dom.js?v=20261220a';
-import * as Sync from './sync.js?v=20261220a';
+import * as S from './store.js?v=20261220s';
+import { lessonAccess } from './config.js?v=20261220s';
+import { resolveAsset } from './data.js?v=20261220s';
+import { createPlayer, stopActivePlayer } from './player.js?v=20261220s';
+import { el, icon, mmss, fmtDuration, fmtDate, fmtScore, pct, modal, toast, pageThumb } from './dom.js?v=20261220s';
+import * as Sync from './sync.js?v=20261220s';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -295,7 +295,8 @@ export function renderWork(ctx, mode = 'full') {
         };
         const w = S.addAttempt(version, sid, lesson.id, attempt);
         if (!w.ok) toast('Không lưu được lịch sử trên máy này, nhưng em vẫn xem được kết quả.');
-        Sync.enqueue(attempt, entry.meta);
+        // Ghi hàng đợi gửi kết quả (nếu đã bật) TRƯỚC khi chuyển sang trang kết quả; gửi/thử lại chạy nền.
+        await Sync.enqueue(attempt, { lesson, meta: entry.meta, unit: entry.unit });
         S.clearDraft(version, sid, draftId);
         dirty = false; clearTimeout(saveTimer);
         ctx.afterSubmit = true;
@@ -333,8 +334,14 @@ export function renderResult(ctx) {
   const root = el('div', { class: 'ln-result' });
   const labelList = (ids) => ids.length ? ids.map((id) => (info.get(id) || { label: id }).label).join(', ') : 'Không có';
 
-  const syncP = el('p', { class: 'ln-muted ln-small ln-sync' }, Sync.syncLabel(Sync.syncState(a.submissionId, entry.meta)));
-  const off = Sync.onSync((id) => { if (id === a.submissionId) syncP.textContent = Sync.syncLabel(Sync.syncState(a.submissionId, entry.meta)); });
+  const syncP = el('p', { class: 'ln-muted ln-small ln-sync', role: 'status' });
+  const paintSync = () => {
+    const st = Sync.syncState(a.submissionId, entry.meta);
+    syncP.replaceChildren(Sync.syncLabel(st), st.state === 'failed' || st.state === 'error'
+      ? el('button', { type: 'button', class: 'ln-linkbtn', onclick: () => Sync.retryNow(a.submissionId) }, ' Gửi lại') : '');
+  };
+  paintSync();
+  const off = Sync.onSync((id) => { if (id === a.submissionId) paintSync(); });
 
   root.append(lessonHeader(ctx),
     el('section', { class: 'ln-card ln-scorecard', 'aria-labelledby': 'ln-score-h' },
@@ -349,7 +356,7 @@ export function renderResult(ctx) {
       el('p', {}, el('strong', {}, `Bỏ trống (${blanks.length}): `), labelList(blanks)),
       el('p', {}, el('strong', {}, `Sai (${wrongNotBlank.length}): `), labelList(wrongNotBlank)),
       a.mode === 'wrong' ? el('p', { class: 'ln-muted ln-small' }, 'Lần luyện câu sai chỉ chấm các mục đã sai, không thay đổi điểm toàn bài.') : null,
-      el('p', { class: 'ln-muted ln-small' }, 'Bài luyện tập: đề và audio được đối chiếu tự động bằng máy, chưa được giáo viên duyệt cho thi; điểm chỉ dùng để tự luyện.'),
+      el('p', { class: 'ln-muted ln-small' }, lessonAccess(entry.meta).official ? 'Bài đã được giáo viên duyệt cho chấm chính thức.' : 'Bài luyện tập: đề và audio được đối chiếu tự động bằng máy, chưa được giáo viên duyệt cho thi; điểm dùng để tự luyện và để giáo viên theo dõi, không phải điểm thi.'),
       syncP,
       el('div', { class: 'ln-actions' },
         el('a', { class: 'btn', href: `#/${level.id}/bai/${lesson.id}`, onclick: () => S.clearDraft(version, profile.id, lesson.id) }, icon('retry'), ' Làm lại cả bài'),

@@ -7,16 +7,17 @@
  *          assets/js/config.js (CLASSES) và apps-script/Code.gs (ALLOWED_CLASSES) của website.
  *          Để trống [] thì học sinh tự nhập mã lớp (chữ, số, khoảng trắng, dấu - _ .; tối đa 40 ký tự).
  *
- * SYNC_ENDPOINT  URL Web App Apps Script RIÊNG cho IELTS (https://script.google.com/macros/s/…/exec).
- *          Không dùng lại URL của khóa ngữ pháp/TOEIC. Để trống = chỉ lưu trên thiết bị.
- * SYNC_ENABLED   true để gửi kết quả mới lên Google Sheets. Cần cả hai: SYNC_ENABLED = true và SYNC_ENDPOINT.
- *          Lịch sử đã lưu trước khi bật KHÔNG được tự gửi.
+ * SYNC_ENABLED   true để gửi kết quả IELTS (Reading + Listening dùng chung tab lớp K1–K5) lên Google Sheets.
+ *          Gửi qua CÙNG Web App /exec của website: URL được ĐỌC từ SITE_CONFIG.APPS_SCRIPT_URL trong
+ *          assets/js/config.js (assets/js/shared-endpoint.mjs). Không đặt URL riêng ở đây, không đoán URL mới.
+ *          URL dùng chung trống → tắt gửi (chỉ lưu trên thiết bị). Cờ này CHỈ điều khiển IELTS Reading;
+ *          IELTS Listening có cờ riêng LISTENING_CONFIG.SYNC.ENABLED, Luyện nghe A1–B2 có LN_CONFIG.SYNC_ENABLED.
+ *          Lịch sử đã lưu trước khi bật KHÔNG được tự gửi. Muốn quay lui: đặt lại false.
  *
  * Không đặt Spreadsheet ID, mật khẩu hay token ở đây: file này công khai.
  */
 export const IELTS_CONFIG = Object.freeze({
   CLASSES: Object.freeze(['IELTS K1', 'IELTS K2', 'IELTS K3', 'IELTS K4', 'IELTS K5']),
-  SYNC_ENDPOINT: '',
   SYNC_ENABLED: false,
   SYNC_TIMEOUT_MS: 20000,
   SYNC_MAX_TRIES: 5,          // số lần gửi tối đa cho một lần nộp (kể cả lần đầu)
@@ -25,6 +26,5 @@ export const IELTS_CONFIG = Object.freeze({
   CLASS_MAX: 40,
 });
 
-export const syncConfigured = () =>
-  IELTS_CONFIG.SYNC_ENABLED === true && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(IELTS_CONFIG.SYNC_ENDPOINT)
-  || (IELTS_CONFIG.SYNC_ENABLED === true && /^\/[\w./-]+$/.test(IELTS_CONFIG.SYNC_ENDPOINT)); // proxy cùng nguồn (đường dẫn tuyệt đối trên cùng tên miền)
+/** Cờ bật/tắt của IELTS Reading (đồng bộ). Có gửi thật hay không còn phụ thuộc URL dùng chung (xem sync.js). */
+export const syncFlagOn = () => IELTS_CONFIG.SYNC_ENABLED === true;
