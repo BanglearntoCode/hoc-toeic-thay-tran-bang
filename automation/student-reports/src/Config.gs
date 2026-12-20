@@ -130,6 +130,12 @@ function srConfig_() {
   if (SR_CONFIG_CACHE_) return SR_CONFIG_CACHE_;
   var cfg = {};
   SR_CONFIG_DEFAULTS.forEach(function (r) { cfg[r[0]] = r[1]; });
+  // Cache 10 phút để trigger mỗi phút không đọc spreadsheet liên tục (sửa CONFIG có hiệu lực tối đa sau 10 phút,
+  // hoặc ngay khi chạy một hàm quản trị bất kỳ từ menu).
+  try {
+    var cached = CacheService.getScriptCache().get('SR_CONFIG_V1');
+    if (cached) { SR_CONFIG_CACHE_ = JSON.parse(cached); return SR_CONFIG_CACHE_; }
+  } catch (e) {}
   try {
     var sheet = srAdminSheet_(SR.SHEETS.CONFIG);
     if (sheet && sheet.getLastRow() > 1) {
@@ -142,10 +148,14 @@ function srConfig_() {
     // Chưa setup: dùng mặc định (DRY_RUN = TRUE, EMAIL_ENABLED = FALSE, AI_ENABLED = FALSE).
   }
   SR_CONFIG_CACHE_ = cfg;
+  try { CacheService.getScriptCache().put('SR_CONFIG_V1', JSON.stringify(cfg), 600); } catch (e) {}
   return cfg;
 }
 
-function srResetConfigCache_() { SR_CONFIG_CACHE_ = null; }
+function srResetConfigCache_() {
+  SR_CONFIG_CACHE_ = null;
+  try { CacheService.getScriptCache().remove('SR_CONFIG_V1'); } catch (e) {}
+}
 
 function srCfgBool_(key) {
   var v = String(srConfig_()[key] || '').trim().toUpperCase();

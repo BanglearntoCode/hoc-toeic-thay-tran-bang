@@ -96,9 +96,18 @@ function setupReportingSystem() {
     try { ss = SpreadsheetApp.openById(id); report.push('Spreadsheet quản trị đã có: giữ nguyên.'); } catch (e) { ss = null; }
   }
   if (!ss) {
-    ss = SpreadsheetApp.create(SR.ADMIN_SS_NAME);
+    // Cách khuyến nghị: script gắn với spreadsheet quản trị (Tiện ích mở rộng → Apps Script) để có menu.
+    // Nếu chạy như project độc lập thì tạo spreadsheet quản trị mới (không có menu – chạy hàm trong trình soạn thảo).
+    var bound = srBoundSpreadsheet_();
+    if (bound) {
+      ss = bound;
+      if (!/STUDENT REPORT/i.test(ss.getName())) { try { ss.rename(SR.ADMIN_SS_NAME); } catch (e) {} }
+      report.push('Dùng spreadsheet đang gắn script làm spreadsheet quản trị: ' + ss.getUrl());
+    } else {
+      ss = SpreadsheetApp.create(SR.ADMIN_SS_NAME);
+      report.push('Đã tạo spreadsheet quản trị: ' + ss.getUrl() + ' (project độc lập: không có menu, chạy hàm trong trình soạn thảo Apps Script).');
+    }
     props.setProperty(SR.PROP.ADMIN_SS_ID, ss.getId());
-    report.push('Đã tạo spreadsheet quản trị: ' + ss.getUrl());
   }
   SR_ADMIN_SS_ = ss;
   try { ss.setSpreadsheetTimeZone('Asia/Ho_Chi_Minh'); } catch (e) {}
@@ -129,7 +138,7 @@ function setupReportingSystem() {
   srSetConfigValueIfEmpty_(ss, 'REPORT_FOLDER_ID', folder.getId());
   report.push('Thư mục báo cáo: ' + folder.getUrl());
 
-  srInstallMenuTrigger_(ss);
+  if (srBoundSpreadsheet_()) report.push('Menu "' + SR.MENU_NAME + '" sẽ hiện khi mở lại spreadsheet quản trị.');
   srResetConfigCache_();
   var msg = report.join('\n');
   Logger.log(msg);
@@ -284,12 +293,15 @@ function srApplyValidation_(ss) {
 }
 
 /** Menu quản trị: script độc lập dùng trigger onOpen cài đặt cho spreadsheet quản trị. */
-function srInstallMenuTrigger_(ss) {
-  var exists = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'srOnAdminOpen'; });
-  if (!exists) ScriptApp.newTrigger('srOnAdminOpen').forSpreadsheet(ss).onOpen().create();
+/**
+ * Simple trigger onOpen: chỉ chạy khi project GẮN với spreadsheet quản trị
+ * (Google chỉ cho script gắn với file tạo menu – https://developers.google.com/apps-script/guides/menus).
+ */
+function onOpen() {
+  try { srOnAdminOpen(); } catch (e) {}
 }
 
-/** Handler của trigger onOpen – tạo menu "TRẦN BẰNG – REPORTS". */
+/** Tạo menu "TRẦN BẰNG – REPORTS". */
 function srOnAdminOpen() {
   SpreadsheetApp.getUi().createMenu(SR.MENU_NAME)
     .addItem('Kiểm tra kết nối', 'testSourceConnection')

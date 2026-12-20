@@ -9,8 +9,14 @@ function srAdminSs_() {
   if (SR_ADMIN_SS_) return SR_ADMIN_SS_;
   var id = PropertiesService.getScriptProperties().getProperty(SR.PROP.ADMIN_SS_ID);
   if (!id) throw srError_('NOT_SETUP', 'Chưa chạy setupReportingSystem(): chưa có spreadsheet quản trị.');
-  SR_ADMIN_SS_ = SpreadsheetApp.openById(id);
+  var bound = srBoundSpreadsheet_();
+  SR_ADMIN_SS_ = bound && bound.getId() === id ? bound : SpreadsheetApp.openById(id);
   return SR_ADMIN_SS_;
+}
+
+/** Spreadsheet chứa script (khi project gắn với spreadsheet quản trị) hoặc null (project độc lập). */
+function srBoundSpreadsheet_() {
+  try { return SpreadsheetApp.getActive() || null; } catch (e) { return null; }
 }
 
 function srAdminSheet_(name) {
