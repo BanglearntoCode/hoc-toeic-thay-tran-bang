@@ -4,9 +4,9 @@
 // - Chỉ coi là đã gửi khi đọc được JSON {ok:true, attemptId:<đúng id>} (không no-cors).
 // - Gửi lại dùng CÙNG attemptId (máy chủ chống ghi trùng), không tạo lần làm mới.
 // - Payload KHÔNG gồm dàn ý, bài mẫu, bản nháp hay lịch sử cũ. Chế độ khách không gửi.
-import { WRITING_CONFIG as CFG, writingSyncOn } from './config.js';
-import { NS } from './store.js';
-import { countWords } from './words.mjs';
+import { WRITING_CONFIG as CFG, writingSyncOn } from './config.js?v=20261220w3';
+import { NS } from './store.js?v=20261220w3';
+import { countWords } from './words.mjs?v=20261220w3';
 import { createResultQueue } from '../../../assets/js/result-queue.mjs';
 
 const queue = createResultQueue({

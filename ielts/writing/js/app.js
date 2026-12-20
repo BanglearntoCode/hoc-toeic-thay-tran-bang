@@ -2,11 +2,11 @@
 // Một trang (writing/index.html), điều hướng bằng hash: #task-2, #wt2-14, #wt2-14/lich-su.
 // Mã bài trên URL chỉ dùng để TRA trong danh mục đã kiểm tra, không bao giờ ghép thành đường dẫn file.
 // Mọi nội dung (đề, bài mẫu, bài viết học sinh) được chèn bằng textContent qua el(), không dùng innerHTML.
-import { WRITING_CONFIG as CFG, writingSyncOn } from './config.js';
-import { loadCatalog, loadStructures, usableGuide, modelOk, MODEL_LABELS, TASK_ID, DataError } from './data.js';
-import * as W from './store.js';
-import * as Sync from './sync.js';
-import { countWords } from './words.mjs';
+import { WRITING_CONFIG as CFG, writingSyncOn } from './config.js?v=20261220w3';
+import { loadCatalog, loadStructures, usableGuide, modelOk, MODEL_LABELS, TASK_ID, DataError } from './data.js?v=20261220w3';
+import * as W from './store.js?v=20261220w3';
+import * as Sync from './sync.js?v=20261220w3';
+import { countWords } from './words.mjs?v=20261220w3';
 import * as P from '../../js/store.js';
 import { chooseProfile, profileBar } from '../../js/profile.js';
 import { el, modal, toast, icon, fmtDate, fmtDuration, fmtClock, errorCard } from '../../js/ui.js';

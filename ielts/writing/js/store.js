@@ -7,7 +7,7 @@
 //  sessionStorage ielts:writing:v1:list-ui                                bộ lọc + vị trí cuộn của danh sách
 //
 // <hồ sơ> = id hồ sơ IELTS ổn định (ttb:ielts:v2:profiles) hoặc "khach" ở chế độ khách.
-import { WRITING_CONFIG as CFG } from './config.js';
+import { WRITING_CONFIG as CFG } from './config.js?v=20261220w3';
 
 export const NS = CFG.STORAGE_NS;
 const enc = (s) => encodeURIComponent(String(s ?? '')).replace(/:/g, '%3A');
