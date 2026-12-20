@@ -1,0 +1,600 @@
+{
+  "id": "ielts-r-p2-c19-t2",
+  "title": "Athletes and stress",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 2,
+  "book": 19,
+  "test": 2,
+  "status": "published",
+  "types": [
+    "matching_information",
+    "sentence_completion",
+    "choose_two"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "It isn’t easy being a professional athlete. Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition. This is something that British tennis player Emma Raducanu wrote about on social media following her withdrawal from the 2021 Wimbledon tournament. Though the young player had been doing well in the tournament, she began having difficulty regulating her breathing and heart rate during a match, which she later attributed to ‘the accumulation of the excitement and the buzz’."
+    },
+    {
+      "id": "p2",
+      "label": "B",
+      "text": "For athletes, some level of performance stress is almost unavoidable. But there are many different factors that dictate just how people’s minds and bodies respond to stressful events. Typically, stress is the result of an exchange between two factors: demands and resources. An athlete may feel stressed about an event if they feel the demands on them are greater than they can handle. These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury. Resources, on the other hand, are a person's ability to cope with these demands. These include factors such as the competitor’s degree of confidence, how much they believe they can control the situation’s outcome, and whether they're looking forward to the event or not."
+    },
+    {
+      "id": "p3",
+      "label": "C",
+      "text": "Each new demand or change in circumstances affects whether a person responds positively or negatively to stress. Typically, the more resources a person feels they have in handling the situation, the more positive their stress response. This positive stress response is called a challenge state. But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response — known as a threat state. Research shows that the challenge states lead to good performance, while threat states lead to poorer performance. So, in Emma Raducanu's case, a much larger audience, higher expectations and facing a more skilful opponent, may all have led her to feel there were greater demands being placed on her at Wimbledon — but she didn’t have the resources to tackle them. This led to her experiencing a threat response."
+    },
+    {
+      "id": "p4",
+      "label": "D",
+      "text": "Our challenge and threat responses essentially influence how our body responds to stressful situations, as both affect the production of adrenaline and cortisol — also known as ‘stress hormones’. During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain. This increase of blood and decrease of pressure in the blood vessels has been consistently related to superior sport performance in everything from cricket batting, to golf putting and football penalty taking. But during a threat state, cortisol inhibits the positive effect of adrenaline, resulting in tighter blood vessels, higher blood pressure, slower psychological responses, and a faster heart rate. In short, a threat state makes people more anxious — they make worse decisions and perform more poorly. In tennis players, cortisol has been associated with more unsuccessful serves and greater anxiety."
+    },
+    {
+      "id": "p5",
+      "label": "E",
+      "text": "That said, anxiety is also a common experience for athletes when they're under pressure. Anxiety can increase heart rate and perspiration, cause heart palpitations, muscle tremors and shortness of breath, as well as headaches, nausea, stomach pain, weakness and a desire to escape in more extreme cases. Anxiety can also reduce concentration and self-control and cause overthinking. The intensity with which a person experiences anxiety depends on the demands and resources they have. Anxiety may also manifest itself in the form of excitement or nervousness depending on the stress response. Negative stress responses can be damaging to both physical and mental health — and repeated episodes of anxiety coupled with negative responses can increase risk of heart disease and depression."
+    },
+    {
+      "id": "p6",
+      "label": "F",
+      "text": "But there are many ways athletes can ensure they respond positively under pressure. Positive stress responses can be promoted through the language that they and others — such as coaches or parents — use. Psychologists can also help athletes change how they see their physiological responses — such as helping them see a higher heart rate as excitement, rather than nerves. Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat. Visualisation may involve the athlete recreating a mental picture of a time when they performed well, or picturing themselves doing well in the future. This can help create a feeling of control over the stressful event. Recreating competitive pressure during training can also help athletes learn how to deal with stress. An example of this might be scoring athletes against their peers to create a sense of competition. This would increase the demands which players experience compared to a normal training session, while still allowing them to practise coping with stress."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p2-c19-t2-g14",
+      "type": "matching_information",
+      "range": [
+        14,
+        18
+      ],
+      "instruction": "Which section contains the following information? Choose the correct letter. You may use a letter more than once.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c19-t2-q14",
+          "number": 14,
+          "prompt": "reference to two chemical compounds which impact on performance",
+          "acceptedAnswers": [
+            "D"
+          ],
+          "keywords": [
+            "cortisol"
+          ],
+          "explanationVi": "Hai chất được so sánh qua tác động đến thành tích.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Our challenge and threat responses essentially influence how our body responds to stressful situations, as both affect the production of adrenaline and cortisol — also known as ‘stress hormones’.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "influence",
+              "equivalent": "power to affect"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q15",
+          "number": 15,
+          "prompt": "examples of strategies for minimising the effects of stress",
+          "acceptedAnswers": [
+            "F"
+          ],
+          "keywords": [
+            "visualisation"
+          ],
+          "explanationVi": "Đoạn cuối trình bày cách giảm tác động của áp lực.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "decrease",
+              "equivalent": "lower"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q16",
+          "number": 16,
+          "prompt": "how a sportsperson accounted for their own experience of stress",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "Raducanu"
+          ],
+          "explanationVi": "Vận động viên tự kể lại tình trạng của mình.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "This is something that British tennis player Emma Raducanu wrote about on social media following her withdrawal from the 2021 Wimbledon tournament.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "social",
+              "equivalent": "relating to society"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q17",
+          "number": 17,
+          "prompt": "study results indicating links between stress responses and performance",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "research"
+          ],
+          "explanationVi": "Nghiên cứu liên hệ phản ứng căng thẳng với kết quả thi đấu.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "Research shows that the challenge states lead to good performance, while threat states lead to poorer performance.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "Research",
+              "equivalent": "systematic investigation"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q18",
+          "number": 18,
+          "prompt": "mention of people who can influence how athletes perceive their stress responses",
+          "acceptedAnswers": [
+            "F"
+          ],
+          "keywords": [
+            "coaches"
+          ],
+          "explanationVi": "Người xung quanh có thể thay đổi cách nhìn nhận áp lực.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Positive stress responses can be promoted through the language that they and others — such as coaches or parents — use.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "language",
+              "equivalent": "system of communication"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Section A",
+        "B": "Section B",
+        "C": "Section C",
+        "D": "Section D",
+        "E": "Section E",
+        "F": "Section F"
+      },
+      "sections": [
+        {
+          "title": "Athletes and stress",
+          "numbers": [
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c19-t2-g19",
+      "type": "sentence_completion",
+      "range": [
+        19,
+        22
+      ],
+      "instruction": "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.",
+      "options": [],
+      "maxWords": 1,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c19-t2-q19",
+          "number": 19,
+          "prompt": "Performance stress involves many demands on the athlete, for example, coping with the possible risk of ____.",
+          "acceptedAnswers": [
+            "injury"
+          ],
+          "keywords": [
+            "injury"
+          ],
+          "explanationVi": "Vận động viên phải đối diện nguy cơ chấn thương.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "difficulty",
+              "equivalent": "obstacle"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q20",
+          "number": 20,
+          "prompt": "Cortisol can cause tennis players to produce fewer good ____.",
+          "acceptedAnswers": [
+            "serves"
+          ],
+          "keywords": [
+            "serves"
+          ],
+          "explanationVi": "Cortisol làm giảm số cú giao bóng tốt.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "In tennis players, cortisol has been associated with more unsuccessful serves and greater anxiety.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "unsuccessful",
+              "equivalent": "not effective"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q21",
+          "number": 21,
+          "prompt": "Psychologists can help athletes to view their physiological responses as the effect of a positive feeling such as ____.",
+          "acceptedAnswers": [
+            "excitement"
+          ],
+          "keywords": [
+            "excitement"
+          ],
+          "explanationVi": "Có thể diễn giải phản ứng cơ thể thành cảm giác hào hứng.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Psychologists can also help athletes change how they see their physiological responses — such as helping them see a higher heart rate as excitement, rather than nerves.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "change",
+              "equivalent": "a shift"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q22",
+          "number": 22,
+          "prompt": "____ is an example of a psychological technique which can reduce an athlete’s stress responses.",
+          "acceptedAnswers": [
+            "visualisation",
+            "visualization"
+          ],
+          "keywords": [
+            "visualisation"
+          ],
+          "explanationVi": "Hình dung tình huống là kỹ thuật chuẩn bị tâm lý.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "decrease",
+              "equivalent": "lower"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Athletes and stress",
+          "numbers": [
+            19,
+            20,
+            21,
+            22
+          ]
+        }
+      ],
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      }
+    },
+    {
+      "id": "ielts-r-p2-c19-t2-g23",
+      "type": "choose_two",
+      "range": [
+        23,
+        24
+      ],
+      "instruction": "Choose TWO letters, A–E, in either order.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [
+        "B",
+        "D"
+      ],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c19-t2-q23",
+          "number": 23,
+          "prompt": "Which TWO facts about Emma Raducanu’s withdrawal from the Wimbledon tournament are mentioned in the text?",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "breathing"
+          ],
+          "explanationVi": "Bài mô tả triệu chứng cơ thể khi thi đấu.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "Though the young player had been doing well in the tournament, she began having difficulty regulating her breathing and heart rate during a match, which she later attributed to ‘the accumulation of the excitement and the buzz’.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "difficulty",
+              "equivalent": "obstacle"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q24",
+          "number": 24,
+          "prompt": "Which TWO facts about Emma Raducanu’s withdrawal from the Wimbledon tournament are mentioned in the text?",
+          "acceptedAnswers": [
+            "D"
+          ],
+          "keywords": [
+            "Wimbledon"
+          ],
+          "explanationVi": "Bài chỉ ra yếu tố của giải đấu làm tăng áp lực.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "This is something that British tennis player Emma Raducanu wrote about on social media following her withdrawal from the 2021 Wimbledon tournament.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "social",
+              "equivalent": "relating to society"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "the stage at which she dropped out of the tournament",
+        "B": "symptoms of her performance stress at the tournament",
+        "C": "measures which she had taken to manage her stress levels",
+        "D": "aspects of the Wimbledon tournament which increased her stress levels",
+        "E": "reactions to her social media posts about her experience at Wimbledon"
+      },
+      "stem": "Which TWO facts about Emma Raducanu’s withdrawal from the Wimbledon tournament are mentioned in the text?",
+      "sections": [
+        {
+          "title": "Athletes and stress",
+          "numbers": [
+            23,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c19-t2-g25",
+      "type": "choose_two",
+      "range": [
+        25,
+        26
+      ],
+      "instruction": "Choose TWO letters, A–E, in either order.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [
+        "A",
+        "E"
+      ],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c19-t2-q25",
+          "number": 25,
+          "prompt": "Which TWO facts about anxiety are mentioned in Paragraph E of the text?",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "intensity"
+          ],
+          "explanationVi": "Đoạn E nêu các yếu tố chi phối mức độ lo âu.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "The intensity with which a person experiences anxiety depends on the demands and resources they have.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "person",
+              "equivalent": "individual"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c19-t2-q26",
+          "number": 26,
+          "prompt": "Which TWO facts about anxiety are mentioned in Paragraph E of the text?",
+          "acceptedAnswers": [
+            "E"
+          ],
+          "keywords": [
+            "damaging"
+          ],
+          "explanationVi": "Lo lắng quá thường xuyên có thể gây hại lâu dài.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "Negative stress responses can be damaging to both physical and mental health — and repeated episodes of anxiety coupled with negative responses can increase risk of heart disease and depression.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "Negative",
+              "equivalent": "unfavourable"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "the factors which determine how severe it may be",
+        "B": "how long it takes for its effects to become apparent",
+        "C": "which of its symptoms is most frequently encountered",
+        "D": "the types of athletes who are most likely to suffer from it",
+        "E": "the harm that can result if athletes experience it too often"
+      },
+      "stem": "Which TWO facts about anxiety are mentioned in Paragraph E of the text?",
+      "sections": [
+        {
+          "title": "Athletes and stress",
+          "numbers": [
+            25,
+            26
+          ]
+        }
+      ]
+    }
+  ],
+  "answerSource": "https://wiseenglish.edu.vn/sach-giai-de-ielts-cambridge-19",
+  "vocabulary": [
+    {
+      "term": "influence",
+      "meaningEn": "power to affect",
+      "meaningVi": "ảnh hưởng",
+      "question": 14
+    },
+    {
+      "term": "decrease",
+      "meaningEn": "lower",
+      "meaningVi": "giảm",
+      "question": 15
+    },
+    {
+      "term": "social",
+      "meaningEn": "relating to society",
+      "meaningVi": "thuộc xã hội",
+      "question": 16
+    },
+    {
+      "term": "Research",
+      "meaningEn": "systematic investigation",
+      "meaningVi": "nghiên cứu",
+      "question": 17
+    },
+    {
+      "term": "language",
+      "meaningEn": "system of communication",
+      "meaningVi": "ngôn ngữ",
+      "question": 18
+    },
+    {
+      "term": "difficulty",
+      "meaningEn": "obstacle",
+      "meaningVi": "khó khăn",
+      "question": 19
+    },
+    {
+      "term": "unsuccessful",
+      "meaningEn": "not effective",
+      "meaningVi": "không thành công",
+      "question": 20
+    },
+    {
+      "term": "change",
+      "meaningEn": "a shift",
+      "meaningVi": "sự thay đổi",
+      "question": 21
+    },
+    {
+      "term": "decrease",
+      "meaningEn": "lower",
+      "meaningVi": "giảm",
+      "question": 22
+    },
+    {
+      "term": "difficulty",
+      "meaningEn": "obstacle",
+      "meaningVi": "khó khăn",
+      "question": 23
+    },
+    {
+      "term": "social",
+      "meaningEn": "relating to society",
+      "meaningVi": "thuộc xã hội",
+      "question": 24
+    },
+    {
+      "term": "person",
+      "meaningEn": "individual",
+      "meaningVi": "cá nhân",
+      "question": 25
+    },
+    {
+      "term": "Negative",
+      "meaningEn": "unfavourable",
+      "meaningVi": "tiêu cực",
+      "question": 26
+    }
+  ]
+}

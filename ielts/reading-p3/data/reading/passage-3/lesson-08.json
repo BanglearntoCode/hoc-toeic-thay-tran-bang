@@ -1,0 +1,636 @@
+{
+  "id": "ielts-r-p3-c16-t4",
+  "title": "Attitudes towards Artificial Intelligence",
+  "questionCount": 14,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 3,
+  "book": 16,
+  "test": 4,
+  "status": "published",
+  "types": [
+    "matching_headings",
+    "multiple_choice",
+    "yes_no_not_given"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "Artificial intelligence (AI) can already predict the future. Police forces are using it to map when and where crime is likely to occur. Doctors can use it to predict when a patient is most likely to have a heart attack or stroke. Researchers are even trying to give AI imagination so it can plan for unexpected consequences."
+    },
+    {
+      "id": "p2",
+      "label": "",
+      "text": "Many decisions in our lives require a good forecast, and AI is almost always better at forecasting than we are. Yet for all these technological advances, we still seem to deeply lack confidence in AI predictions. Recent cases show that people don’t like relying on AI and prefer to trust human experts, even if these experts are wrong."
+    },
+    {
+      "id": "p3",
+      "label": "",
+      "text": "If we want AI to really benefit people, we need to find a way to get people to trust it. To do that, we need to understand why people are so reluctant to trust AI in the first place."
+    },
+    {
+      "id": "p4",
+      "label": "B",
+      "text": "Take the case of Watson for Oncology, one of technology giant IBM’s supercomputer programs. Their attempt to promote this program to cancer doctors was a PR disaster. The AI promised to deliver top-quality recommendations on the treatment of 12 cancers that accounted for 80% of the world’s cases. But when doctors first interacted with Watson, they found themselves in a rather difficult situation. On the one hand, if Watson provided guidance about a treatment that coincided with their own opinions, physicians did not see much point in Watson’s recommendations. The supercomputer was simply telling them what they already knew, and these recommendations did not change the actual treatment."
+    },
+    {
+      "id": "p5",
+      "label": "C",
+      "text": "On the other hand, if Watson generated a recommendation that contradicted the experts’ opinion, doctors would typically conclude that Watson wasn’t competent. And the machine wouldn’t be able to explain why its treatment was plausible because its machine-learning algorithms were simply too complex to be fully understood by humans. Consequently, this has caused even more suspicion and disbelief, leading many doctors to ignore the seemingly outlandish AI recommendations and stick to their own expertise."
+    },
+    {
+      "id": "p6",
+      "label": "",
+      "text": "This is just one example of people’s lack of confidence in AI and their reluctance to accept what AI has to offer. Trust in other people is often based on our understanding of how others think and having experience of their reliability. This helps create a psychological feeling of safety. AI, on the other hand, is still fairly new and unfamiliar to most people. Even if it can be technically explained (and that’s not always the case), AI’s decision-making process is usually too difficult for most people to comprehend. And interacting with something we don’t understand can cause anxiety and give us a sense that we’re losing control."
+    },
+    {
+      "id": "p7",
+      "label": "",
+      "text": "Many people are also simply not familiar with many instances of AI actually working, because it often happens in the background. Instead, they are acutely aware of instances where AI goes wrong. Embarrassing AI failures receive a disproportionate amount of media attention, emphasising the message that we cannot rely on technology. Machine learning is not foolproof, in part because the humans who design it aren’t."
+    },
+    {
+      "id": "p8",
+      "label": "D",
+      "text": "Feelings about AI run deep. In a recent experiment, people from a range of backgrounds were given various sci-fi films about AI to watch and then asked questions about automation in everyday life. It was found that, regardless of whether the film they watched depicted AI in a positive or negative light, simply watching a cinematic vision of our technological future polarised the participants’ attitudes. Optimists became more extreme in their enthusiasm for AI and sceptics became even more guarded."
+    },
+    {
+      "id": "p9",
+      "label": "",
+      "text": "This suggests people use relevant evidence about AI in a biased manner to support their existing attitudes, a deep-rooted human tendency known as “confirmation bias”. As AI is represented more and more in media and entertainment, it could lead to a society split between those who benefit from AI and those who reject it. More pertinently, refusing to accept the advantages offered by AI could place a large group of people at a serious disadvantage."
+    },
+    {
+      "id": "p10",
+      "label": "E",
+      "text": "Fortunately, we already have some ideas about how to improve trust in AI. Simply having previous experience with AI can significantly improve people’s opinions about the technology, as was found in the study mentioned above. Evidence also suggests the more you use other technologies such as the internet, the more you trust them."
+    },
+    {
+      "id": "p11",
+      "label": "",
+      "text": "Another solution may be to reveal more about the algorithms which AI uses and the purposes they serve. Several high-profile social media companies and online marketplaces already release transparency reports about government requests and surveillance disclosures. A similar practice for AI could help people have a better understanding of the way algorithmic decisions are made."
+    },
+    {
+      "id": "p12",
+      "label": "F",
+      "text": "Research suggests that allowing people some control over AI decision-making could also improve trust and enable AI to learn from human experience. For example, one study showed that when people were allowed the freedom to slightly modify an algorithm, they felt more satisfied with its decisions, more likely to believe it was superior and more likely to use it in the future."
+    },
+    {
+      "id": "p13",
+      "label": "",
+      "text": "We don’t need to understand the intricate inner workings of AI systems, but if people are given a degree of responsibility for how they are implemented, they will be more willing to accept AI into their lives."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p3-c16-t4-g27",
+      "type": "matching_headings",
+      "range": [
+        27,
+        32
+      ],
+      "instruction": "Choose the correct heading for each section from the list below.",
+      "options": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi",
+        "vii",
+        "viii"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c16-t4-q27",
+          "number": 27,
+          "prompt": "Section A",
+          "acceptedAnswers": [
+            "iii"
+          ],
+          "keywords": [
+            "predict"
+          ],
+          "explanationVi": "Máy dự báo chính xác hơn con người trong nhiều nhiệm vụ.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "Artificial intelligence (AI) can already predict the future.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "predict",
+              "equivalent": "forecast"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q28",
+          "number": 28,
+          "prompt": "Section B",
+          "acceptedAnswers": [
+            "vi"
+          ],
+          "keywords": [
+            "Watson"
+          ],
+          "explanationVi": "Công nghệ mới gặp sự thiếu tin tưởng rộng rãi.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Take the case of Watson for Oncology, one of technology giant IBM’s supercomputer programs.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "technology",
+              "equivalent": "applied science"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q29",
+          "number": 29,
+          "prompt": "Section C",
+          "acceptedAnswers": [
+            "ii"
+          ],
+          "keywords": [
+            "trust"
+          ],
+          "explanationVi": "Đoạn lý giải vì sao người ta tin phán đoán con người hơn.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Trust in other people is often based on our understanding of how others think and having experience of their reliability.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "understanding",
+              "equivalent": "comprehension"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q30",
+          "number": 30,
+          "prompt": "Section D",
+          "acceptedAnswers": [
+            "i"
+          ],
+          "keywords": [
+            "experiment"
+          ],
+          "explanationVi": "Thí nghiệm cho thấy quan điểm về AI phân hóa mạnh hơn.",
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "In a recent experiment, people from a range of backgrounds were given various sci-fi films about AI to watch and then asked questions about automation in everyday life.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "experiment",
+              "equivalent": "scientific test"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q31",
+          "number": 31,
+          "prompt": "Section E",
+          "acceptedAnswers": [
+            "vii"
+          ],
+          "keywords": [
+            "Fortunately"
+          ],
+          "explanationVi": "Cần minh bạch cách máy hoạt động.",
+          "evidence": {
+            "paragraphId": "p10",
+            "quote": "Fortunately, we already have some ideas about how to improve trust in AI.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "trust",
+              "equivalent": "confidence"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q32",
+          "number": 32,
+          "prompt": "Section F",
+          "acceptedAnswers": [
+            "v"
+          ],
+          "keywords": [
+            "control"
+          ],
+          "explanationVi": "Người dùng dễ chấp nhận AI nếu được tham gia điều chỉnh.",
+          "evidence": {
+            "paragraphId": "p12",
+            "quote": "Research suggests that allowing people some control over AI decision-making could also improve trust and enable AI to learn from human experience.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "control",
+              "equivalent": "power to direct"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "i": "An increasing divergence of attitudes towards AI",
+        "ii": "Reasons why we have more faith in human judgement than in AI",
+        "iii": "The superiority of AI projections over those made by humans",
+        "iv": "The process by which AI can help us make good decisions",
+        "v": "The advantages of involving users in AI processes",
+        "vi": "Widespread distrust of an AI innovation",
+        "vii": "Encouraging openness about how AI functions",
+        "viii": "A surprisingly successful AI application"
+      },
+      "sections": [
+        {
+          "title": "Attitudes towards Artificial Intelligence",
+          "numbers": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p3-c16-t4-g33",
+      "type": "multiple_choice",
+      "range": [
+        33,
+        35
+      ],
+      "instruction": "Choose the correct letter, A, B, C or D.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c16-t4-q33",
+          "number": 33,
+          "prompt": "What is the writer doing in Section A?",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "people"
+          ],
+          "explanationVi": "Đặt khả năng cao cạnh mức chấp nhận thấp để nêu vấn đề.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "Recent cases show that people don’t like relying on AI and prefer to trust human experts, even if these experts are wrong.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "options": {
+            "A": "providing a solution to a concern",
+            "B": "justifying an opinion about an issue",
+            "C": "highlighting the existence of a problem",
+            "D": "explaining the reasons for a phenomenon"
+          },
+          "paraphrases": [
+            {
+              "text": "prefer",
+              "equivalent": "favour"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q34",
+          "number": 34,
+          "prompt": "According to Section C, why might some people be reluctant to accept AI?",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "complex"
+          ],
+          "explanationVi": "Sự phức tạp khiến người dùng thấy mình ở thế bất lợi.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "And the machine wouldn’t be able to explain why its treatment was plausible because its machine-learning algorithms were simply too complex to be fully understood by humans.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "options": {
+            "A": "They are afraid it will replace humans in decision-making jobs.",
+            "B": "Its complexity makes them feel that they are at a disadvantage.",
+            "C": "They would rather wait for the technology to be tested over a period of time.",
+            "D": "Misunderstandings about how it works make it seem more challenging than it is."
+          },
+          "paraphrases": [
+            {
+              "text": "complex",
+              "equivalent": "complicated"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q35",
+          "number": 35,
+          "prompt": "What does the writer say about the media in Section C of the text?",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "humans"
+          ],
+          "explanationVi": "Máy cũng sai vì người thiết kế không hoàn hảo.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "And the machine wouldn’t be able to explain why its treatment was plausible because its machine-learning algorithms were simply too complex to be fully understood by humans.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "options": {
+            "A": "It leads the public to be mistrustful of AI.",
+            "B": "It devotes an excessive amount of attention to AI.",
+            "C": "Its reports of incidents involving AI are often inaccurate.",
+            "D": "It gives the impression that AI failures are due to designer error."
+          },
+          "paraphrases": [
+            {
+              "text": "learning",
+              "equivalent": "acquisition of knowledge"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Attitudes towards Artificial Intelligence",
+          "numbers": [
+            33,
+            34,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p3-c16-t4-g36",
+      "type": "yes_no_not_given",
+      "range": [
+        36,
+        40
+      ],
+      "instruction": "Do the statements agree with the claims of the writer? Choose YES, NO or NOT GIVEN.",
+      "options": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c16-t4-q36",
+          "number": 36,
+          "prompt": "Subjective depictions of AI in sci-fi films make people change their opinions about automation.",
+          "acceptedAnswers": [
+            "NO"
+          ],
+          "keywords": [
+            "films"
+          ],
+          "explanationVi": "Cùng phim có thể củng cố các quan điểm trái ngược chứ không chỉ gây lo.",
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "In a recent experiment, people from a range of backgrounds were given various sci-fi films about AI to watch and then asked questions about automation in everyday life.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "experiment",
+              "equivalent": "scientific test"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q37",
+          "number": 37,
+          "prompt": "Portrayals of AI in media and entertainment are likely to become more positive.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "keywords": [
+            "media"
+          ],
+          "explanationVi": "Không có dự đoán rõ về cách truyền thông mô tả AI trong tương lai.",
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "As AI is represented more and more in media and entertainment, it could lead to a society split between those who benefit from AI and those who reject it.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "society",
+              "equivalent": "organised community"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q38",
+          "number": 38,
+          "prompt": "Rejection of the possibilities of AI may have a negative effect on many people’s lives.",
+          "acceptedAnswers": [
+            "YES"
+          ],
+          "keywords": [
+            "people"
+          ],
+          "explanationVi": "Từ chối sử dụng AI có thể khiến con người bỏ lỡ lợi ích.",
+          "evidence": {
+            "paragraphId": "p13",
+            "quote": "We don’t need to understand the intricate inner workings of AI systems, but if people are given a degree of responsibility for how they are implemented, they will be more willing to accept AI into their lives.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "responsibility",
+              "equivalent": "duty"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q39",
+          "number": 39,
+          "prompt": "Familiarity with AI has very little impact on people’s attitudes to the technology.",
+          "acceptedAnswers": [
+            "NO"
+          ],
+          "keywords": [
+            "familiar"
+          ],
+          "explanationVi": "Khi hiểu máy hơn, mức tin tưởng có thể thay đổi đáng kể.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "AI, on the other hand, is still fairly new and unfamiliar to most people.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "new",
+              "equivalent": "recently introduced"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t4-q40",
+          "number": 40,
+          "prompt": "AI applications which users are able to modify are more likely to gain consumer approval.",
+          "acceptedAnswers": [
+            "YES"
+          ],
+          "keywords": [
+            "modify"
+          ],
+          "explanationVi": "Quyền sửa kết quả tăng khả năng người dùng chấp nhận.",
+          "evidence": {
+            "paragraphId": "p12",
+            "quote": "For example, one study showed that when people were allowed the freedom to slightly modify an algorithm, they felt more satisfied with its decisions, more likely to believe it was superior and more likely to use it in the future.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "believe",
+              "equivalent": "accept as true"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Attitudes towards Artificial Intelligence",
+          "numbers": [
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ]
+    }
+  ],
+  "answerSource": "https://www.nextbandielts.com/ielts-reading-answers/cambridge-16-test-4",
+  "vocabulary": [
+    {
+      "term": "predict",
+      "meaningEn": "forecast",
+      "meaningVi": "dự đoán",
+      "question": 27
+    },
+    {
+      "term": "technology",
+      "meaningEn": "applied science",
+      "meaningVi": "công nghệ",
+      "question": 28
+    },
+    {
+      "term": "understanding",
+      "meaningEn": "comprehension",
+      "meaningVi": "sự hiểu biết",
+      "question": 29
+    },
+    {
+      "term": "experiment",
+      "meaningEn": "scientific test",
+      "meaningVi": "thí nghiệm",
+      "question": 30
+    },
+    {
+      "term": "trust",
+      "meaningEn": "confidence",
+      "meaningVi": "sự tin tưởng",
+      "question": 31
+    },
+    {
+      "term": "control",
+      "meaningEn": "power to direct",
+      "meaningVi": "sự kiểm soát",
+      "question": 32
+    },
+    {
+      "term": "prefer",
+      "meaningEn": "favour",
+      "meaningVi": "ưa thích hơn",
+      "question": 33
+    },
+    {
+      "term": "complex",
+      "meaningEn": "complicated",
+      "meaningVi": "phức tạp",
+      "question": 34
+    },
+    {
+      "term": "learning",
+      "meaningEn": "acquisition of knowledge",
+      "meaningVi": "việc học",
+      "question": 35
+    },
+    {
+      "term": "experiment",
+      "meaningEn": "scientific test",
+      "meaningVi": "thí nghiệm",
+      "question": 36
+    },
+    {
+      "term": "society",
+      "meaningEn": "organised community",
+      "meaningVi": "xã hội",
+      "question": 37
+    },
+    {
+      "term": "responsibility",
+      "meaningEn": "duty",
+      "meaningVi": "trách nhiệm",
+      "question": 38
+    },
+    {
+      "term": "new",
+      "meaningEn": "recently introduced",
+      "meaningVi": "mới",
+      "question": 39
+    },
+    {
+      "term": "believe",
+      "meaningEn": "accept as true",
+      "meaningVi": "tin rằng",
+      "question": 40
+    }
+  ]
+}

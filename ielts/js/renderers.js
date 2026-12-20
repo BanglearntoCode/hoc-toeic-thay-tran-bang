@@ -10,7 +10,7 @@ export function renderGroups(lesson, ctx) {
   return lesson.questionGroups.map((g) => {
     const qs = g.questions.filter((q) => !ctx.include || ctx.include.has(q.id));
     if (!qs.length) return null;
-    const fn = RENDERERS[g.type] || (g.options ? renderChoice : renderSentences);
+    const fn = RENDERERS[g.type] || (g.options && g.options.length ? renderChoice : renderSentences);
     const nums = qs.map((q) => q.number);
     const range = ctx.include ? (nums.length > 1 ? `Câu ${nums.join(', ')}` : `Câu ${nums[0]}`)
       : (g.range && g.range[0] !== g.range[1] ? `Questions ${g.range[0]}–${g.range[1]}` : `Question ${g.range ? g.range[0] : nums[0]}`);
@@ -107,7 +107,118 @@ function renderTable(g, qs, ctx) {
         el('td', {}, blankLine(q, ctx))))))));
 }
 
+// ---------- Passage 2 / Passage 3 ----------
+const hasBlank = (q) => String(q.prompt).split('____').length === 2;
+
+/** Bảng phương án chung của nhóm (hiển thị một lần): mã + nội dung từ g.optionLabels. */
+function optionBank(g) {
+  const labels = g.optionLabels || {};
+  const codes = (g.options || []).filter((c) => labels[c] != null);
+  if (!codes.length) return null;
+  return el('dl', { class: 'ie-bank', 'aria-label': 'Danh sách phương án' }, codes.map((c) => el('div', { class: 'ie-bank-row' },
+    el('dt', { class: 'ie-bank-code' }, c), el('dd', { lang: 'en' }, labels[c]))));
+}
+
+/** Ô chọn mã (A, B, … hoặc i, ii, …) cho một câu. Chọn lại cùng một mã ở nhiều câu vẫn được. */
+function codeSelect(g, q, ctx) {
+  const sel = el('select', { class: 'ie-code-select', 'data-qid': q.id, id: 'ie-in-' + q.id, 'aria-label': `Câu ${q.number}`, disabled: ctx.locked },
+    el('option', { value: '' }, '—'), (g.options || []).map((c) => el('option', { value: c }, c)));
+  sel.value = ctx.answers[q.id] || '';
+  sel.addEventListener('change', () => ctx.onAnswer(q.id, sel.value));
+  return el('span', { class: 'ie-blank ie-blank-select' }, el('label', { class: 'ie-blank-num', for: 'ie-in-' + q.id, 'aria-hidden': 'true' }, String(q.number)), sel);
+}
+
+/** matching_features / matching_endings / matching_headings / matching_information / summary_word_bank. */
+function renderMatching(g, qs, ctx) {
+  const bank = g.type === 'matching_information' ? null : optionBank(g);
+  const line = (q) => {
+    const parts = String(q.prompt).split('____');
+    const body = hasBlank(q) ? [parts[0], codeSelect(g, q, ctx), parts[1]] : [el('span', { class: 'ie-qtext', lang: 'en' }, q.prompt), ' ', codeSelect(g, q, ctx)];
+    return el('p', { class: 'ie-q ie-q-match', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number }, ...body, ' ', flagBtn(q, ctx));
+  };
+  const list = g.type === 'summary_word_bank'
+    ? sectionsOf(g, qs).map((s) => el('div', { class: 'ie-sec' }, s.title ? el('h4', { class: 'ie-sec-title' }, s.title) : null,
+      el('div', { class: 'ie-summary-text' }, s.items.map(line))))
+    : el('div', { class: 'ie-match-list' }, qs.map(line));
+  return [bank, list];
+}
+
+/** multiple_choice: chữ cái và toàn bộ nội dung q.options[code]. */
+function renderMultipleChoice(g, qs, ctx) {
+  return el('div', { class: 'ie-choice-list' }, qs.map((q) => {
+    const name = 'ie-r-' + q.id, opts = q.options || {};
+    const codes = (g.options || []).filter((c) => opts[c] != null);
+    return el('fieldset', { class: 'ie-q ie-q-choice ie-q-mc', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number },
+      el('legend', {}, el('span', { class: 'ie-qnum' }, String(q.number)), el('span', { class: 'ie-qtext', lang: 'en' }, q.prompt)),
+      el('div', { class: 'ie-mc-options' }, codes.map((c) => {
+        const input = el('input', { type: 'radio', name, value: c, 'data-qid': q.id, disabled: ctx.locked });
+        input.checked = ctx.answers[q.id] === c;
+        input.addEventListener('change', () => { if (input.checked) ctx.onAnswer(q.id, c); });
+        return el('label', { class: 'ie-mc-option' }, input, el('span', { class: 'ie-mc-code' }, c), el('span', { lang: 'en' }, opts[c]));
+      })), flagBtn(q, ctx));
+  }));
+}
+
+/**
+ * choose_two: g.stem một lần, các checkbox theo g.optionLabels, tối đa số câu của nhóm (thường 2) mã khác nhau.
+ * Mã đã chọn được ghi lần lượt vào id của từng câu (theo thứ tự số câu, mã xếp theo bảng chữ cái).
+ * Khi chỉ luyện lại một câu của cặp (ctx.include), chỉ được chọn một mã cho câu đó.
+ */
+function renderChooseTwo(g, qs, ctx) {
+  const slots = qs.slice().sort((a, b) => a.number - b.number);
+  const max = slots.length;
+  const picked = () => slots.map((q) => ctx.answers[q.id]).filter((v) => v && String(v).trim());
+  const boxes = [];
+  const note = el('p', { class: 'ie-muted ie-small ie-pair-note', 'aria-live': 'polite' });
+  const refresh = () => {
+    const cur = picked();
+    boxes.forEach((b) => { b.checked = cur.includes(b.value); b.disabled = ctx.locked || (!b.checked && cur.length >= max); });
+    note.textContent = `Đã chọn ${cur.length}/${max}` + (cur.length >= max ? '. Bỏ chọn một phương án nếu muốn đổi.' : '.');
+  };
+  const write = (codes) => {
+    const sorted = [...new Set(codes)].sort();
+    slots.forEach((q, i) => ctx.onAnswer(q.id, sorted[i] || ''));
+    refresh();
+  };
+  const labels = g.optionLabels || {};
+  const fs = el('fieldset', { class: 'ie-q ie-q-pair', 'data-qid': slots[0].id, 'data-number': slots[0].number, id: 'ie-q-' + slots[0].number, 'data-pair': g.id },
+    el('legend', {}, el('span', { class: 'ie-qnum' }, slots.map((q) => q.number).join('–')), el('span', { class: 'ie-qtext', lang: 'en' }, g.stem || slots[0].prompt)),
+    slots.slice(1).map((q) => el('span', { class: 'ie-anchor', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number })),
+    el('div', { class: 'ie-mc-options' }, (g.options || []).filter((c) => labels[c] != null).map((c) => {
+      const cb = el('input', { type: 'checkbox', value: c, 'data-pair': g.id, disabled: ctx.locked });
+      boxes.push(cb);
+      cb.addEventListener('change', () => {
+        const cur = picked();
+        write(cb.checked ? (cur.length >= max ? cur : [...cur, c]) : cur.filter((x) => x !== c));
+      });
+      return el('label', { class: 'ie-mc-option' }, cb, el('span', { class: 'ie-mc-code' }, c), el('span', { lang: 'en' }, labels[c]));
+    })),
+    note, el('span', { class: 'ie-pair-flags' }, slots.map((q) => flagBtn(q, ctx))));
+  fs._refresh = refresh;
+  refresh();
+  return fs;
+}
+
+/** Đồng bộ lại các ô trả lời từ ctx.answers (khi tab khác sửa cùng bài). */
+export function syncInputs(host, answers) {
+  host.querySelectorAll('input[data-qid], select[data-qid]').forEach((i) => {
+    const v = answers[i.dataset.qid] || '';
+    if (i.type === 'radio') i.checked = v === i.value;
+    else if (document.activeElement !== i) i.value = v;
+  });
+  host.querySelectorAll('.ie-q-pair').forEach((f) => { if (f._refresh) f._refresh(); });
+}
+
 export const RENDERERS = {
+  yes_no_not_given: renderChoice,
+  multiple_choice: renderMultipleChoice,
+  choose_two: renderChooseTwo,
+  matching_information: renderMatching,
+  matching_headings: renderMatching,
+  matching_features: renderMatching,
+  matching_endings: renderMatching,
+  summary_word_bank: renderMatching,
+  completion_word_or_number: renderSentences,
   true_false_not_given: renderChoice,
   sentence_completion: renderSentences,
   summary_completion: renderSummary,

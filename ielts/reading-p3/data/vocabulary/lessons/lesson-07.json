@@ -1,0 +1,863 @@
+{
+  "lessonId": "ielts-r-p3-c16-t3",
+  "items": [
+    {
+      "wordId": "international-a",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 3,
+      "surfaceForm": "international",
+      "sourceSentence": "An international team of scientists led by the University of Cambridge has discovered that the ‘thermometer’ molecule in plants enables them to develop according to seasonal temperature changes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Sport can intensify international rivalry.",
+      "exampleVi": "Thể thao có thể làm tăng ganh đua quốc tế.",
+      "review": {
+        "prompt": "An ____ team of scientists led by the University of Cambridge has discovered that the ‘thermometer’ molecule in plants enables them to develop according to seasonal temperature changes.",
+        "answer": "international"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "university-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 47,
+      "surfaceForm": "University",
+      "sourceSentence": "An international team of scientists led by the University of Cambridge has discovered that the ‘thermometer’ molecule in plants enables them to develop according to seasonal temperature changes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The university offers courses that deepen our understanding of history.",
+      "exampleVi": "Trường đại học có các khóa học giúp ta hiểu sâu hơn về lịch sử.",
+      "review": {
+        "prompt": "An international team of scientists led by the ____ of Cambridge has discovered that the ‘thermometer’ molecule in plants enables them to develop according to seasonal temperature changes.",
+        "answer": "University"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "develop-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 144,
+      "surfaceForm": "develop",
+      "sourceSentence": "An international team of scientists led by the University of Cambridge has discovered that the ‘thermometer’ molecule in plants enables them to develop according to seasonal temperature changes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "review": {
+        "prompt": "An international team of scientists led by the University of Cambridge has discovered that the ‘thermometer’ molecule in plants enables them to ____ according to seasonal temperature changes.",
+        "answer": "develop"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "reveal-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 212,
+      "surfaceForm": "revealed",
+      "sourceSentence": "Researchers have revealed that molecules called phytochromes — used by plants to detect light during the day — actually change their function in darkness to become cellular temperature gauges that measure the heat of the night.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q32"
+      ],
+      "exampleEn": "New equipment can reveal tiny cracks.",
+      "exampleVi": "Thiết bị mới có thể phát hiện vết nứt nhỏ.",
+      "review": {
+        "prompt": "Researchers have ____ that molecules called phytochromes — used by plants to detect light during the day — actually change their function in darkness to become cellular temperature gauges that measure the heat of the night.",
+        "answer": "revealed"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "detect-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 276,
+      "surfaceForm": "detect",
+      "sourceSentence": "Researchers have revealed that molecules called phytochromes — used by plants to detect light during the day — actually change their function in darkness to become cellular temperature gauges that measure the heat of the night.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q32"
+      ],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "review": {
+        "prompt": "Researchers have revealed that molecules called phytochromes — used by plants to ____ light during the day — actually change their function in darkness to become cellular temperature gauges that measure the heat of the night.",
+        "answer": "detect"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "function-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 328,
+      "surfaceForm": "function",
+      "sourceSentence": "Researchers have revealed that molecules called phytochromes — used by plants to detect light during the day — actually change their function in darkness to become cellular temperature gauges that measure the heat of the night.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q32"
+      ],
+      "exampleEn": "The form of a tool often reflects its function.",
+      "exampleVi": "Hình dạng của một công cụ thường phản ánh chức năng của nó.",
+      "review": {
+        "prompt": "Researchers have revealed that molecules called phytochromes — used by plants to detect light during the day — actually change their ____ in darkness to become cellular temperature gauges that measure the heat of the night.",
+        "answer": "function"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "science-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 43,
+      "surfaceForm": "Science",
+      "sourceSentence": "The new findings, published in the journal Science, show that phytochromes control genetic switches in response to temperature as well as light to dictate plant development.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q37"
+      ],
+      "exampleEn": "This advance in science could change the way we learn.",
+      "exampleVi": "Bước tiến khoa học này có thể thay đổi cách chúng ta học.",
+      "review": {
+        "prompt": "The new findings, published in the journal ____, show that phytochromes control genetic switches in response to temperature as well as light to dictate plant development.",
+        "answer": "Science"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "control-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 75,
+      "surfaceForm": "control",
+      "sourceSentence": "The new findings, published in the journal Science, show that phytochromes control genetic switches in response to temperature as well as light to dictate plant development.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q37"
+      ],
+      "exampleEn": "We must consider the considerable cost of flood control.",
+      "exampleVi": "Chúng ta phải cân nhắc chi phí đáng kể của việc kiểm soát lũ.",
+      "review": {
+        "prompt": "The new findings, published in the journal Science, show that phytochromes ____ genetic switches in response to temperature as well as light to dictate plant development.",
+        "answer": "control"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "response-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 103,
+      "surfaceForm": "response",
+      "sourceSentence": "The new findings, published in the journal Science, show that phytochromes control genetic switches in response to temperature as well as light to dictate plant development.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q37"
+      ],
+      "exampleEn": "We observe the response to light.",
+      "exampleVi": "Chúng tôi quan sát phản ứng với ánh sáng.",
+      "review": {
+        "prompt": "The new findings, published in the journal Science, show that phytochromes control genetic switches in ____ to temperature as well as light to dictate plant development.",
+        "answer": "response"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "development-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 161,
+      "surfaceForm": "development",
+      "sourceSentence": "The new findings, published in the journal Science, show that phytochromes control genetic switches in response to temperature as well as light to dictate plant development.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q37"
+      ],
+      "exampleEn": "Urban development requires a long-term solution.",
+      "exampleVi": "Phát triển đô thị đòi hỏi giải pháp dài hạn.",
+      "review": {
+        "prompt": "The new findings, published in the journal Science, show that phytochromes control genetic switches in response to temperature as well as light to dictate plant ____.",
+        "answer": "development"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "compare-v",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 138,
+      "surfaceForm": "compare",
+      "sourceSentence": "At night, these molecules change states, and the pace at which they change is “directly proportional to temperature’, say scientists, who compare phytochromes to mercury in a thermometer.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We compare each specimen with a photograph.",
+      "exampleVi": "Chúng tôi so sánh từng mẫu vật với một bức ảnh.",
+      "review": {
+        "prompt": "At night, these molecules change states, and the pace at which they change is “directly proportional to temperature’, say scientists, who ____ phytochromes to mercury in a thermometer.",
+        "answer": "compare"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "stimulate-v",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 240,
+      "surfaceForm": "stimulating",
+      "sourceSentence": "The warmer it is, the faster the molecular change — stimulating plant growth.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Exercise can stimulate muscle tissue.",
+      "exampleVi": "Tập thể dục có thể kích thích mô cơ.",
+      "review": {
+        "prompt": "The warmer it is, the faster the molecular change — ____ plant growth.",
+        "answer": "stimulating"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "growth-n",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 258,
+      "surfaceForm": "growth",
+      "sourceSentence": "The warmer it is, the faster the molecular change — stimulating plant growth.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The group recorded a high rate of growth.",
+      "exampleVi": "Nhóm ghi nhận tốc độ tăng trưởng cao.",
+      "review": {
+        "prompt": "The warmer it is, the faster the molecular change — stimulating plant ____.",
+        "answer": "growth"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "predict-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 188,
+      "surfaceForm": "predict",
+      "sourceSentence": "Farmers and gardeners have known for hundreds of years how responsive plants are to temperature: warm winters cause many trees and flowers to bud early, something humans have long used to predict weather and harvest times for the coming year.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q36",
+        "ielts-r-p3-c16-t3-q38"
+      ],
+      "exampleEn": "Is it possible to predict the result?",
+      "exampleVi": "Có thể dự đoán kết quả không?",
+      "review": {
+        "prompt": "Farmers and gardeners have known for hundreds of years how responsive plants are to temperature: warm winters cause many trees and flowers to bud early, something humans have long used to ____ weather and harvest times for the coming year.",
+        "answer": "predict"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "harvest-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 208,
+      "surfaceForm": "harvest",
+      "sourceSentence": "Farmers and gardeners have known for hundreds of years how responsive plants are to temperature: warm winters cause many trees and flowers to bud early, something humans have long used to predict weather and harvest times for the coming year.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q36",
+        "ielts-r-p3-c16-t3-q38"
+      ],
+      "exampleEn": "The harvest follows a seasonal pattern.",
+      "exampleVi": "Vụ thu hoạch diễn ra theo quy luật mùa vụ.",
+      "review": {
+        "prompt": "Farmers and gardeners have known for hundreds of years how responsive plants are to temperature: warm winters cause many trees and flowers to bud early, something humans have long used to predict weather and ____ times for the coming year.",
+        "answer": "harvest"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "long-adj",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 392,
+      "surfaceForm": "long",
+      "sourceSentence": "The latest research pinpoints for the first time a molecular mechanism in plants that reacts to temperature — often triggering the buds of spring we long to see at the end of winter.",
+      "linkedQuestionIds": [],
+      "exampleEn": "This idea has a long history.",
+      "exampleVi": "Ý tưởng này có lịch sử lâu đời.",
+      "review": {
+        "prompt": "The latest research pinpoints for the first time a molecular mechanism in plants that reacts to temperature — often triggering the buds of spring we ____ to see at the end of winter.",
+        "answer": "long"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "estimate-v",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 254,
+      "surfaceForm": "estimated",
+      "sourceSentence": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q28"
+      ],
+      "exampleEn": "We estimate the number of species.",
+      "exampleVi": "Chúng tôi ước tính số lượng loài.",
+      "review": {
+        "prompt": "‘It is ____ that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+        "answer": "estimated"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "yield-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 282,
+      "surfaceForm": "yields",
+      "sourceSentence": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q28"
+      ],
+      "exampleEn": "A higher yield can feed a growing population.",
+      "exampleVi": "Sản lượng cao hơn có thể nuôi dân số đang tăng.",
+      "review": {
+        "prompt": "‘It is estimated that agricultural ____ will need to double by 2050, but climate change is a major threat to achieving this.",
+        "answer": "yields"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "climate-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 322,
+      "surfaceForm": "climate",
+      "sourceSentence": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q28"
+      ],
+      "exampleEn": "Every climate requires a different cooling solution.",
+      "exampleVi": "Mỗi kiểu khí hậu cần một giải pháp làm mát khác nhau.",
+      "review": {
+        "prompt": "‘It is estimated that agricultural yields will need to double by 2050, but ____ change is a major threat to achieving this.",
+        "answer": "climate"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "change-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 330,
+      "surfaceForm": "change",
+      "sourceSentence": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q28"
+      ],
+      "exampleEn": "This advance in science could change the way we learn.",
+      "exampleVi": "Bước tiến khoa học này có thể thay đổi cách chúng ta học.",
+      "review": {
+        "prompt": "‘It is estimated that agricultural yields will need to double by 2050, but climate ____ is a major threat to achieving this.",
+        "answer": "change"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "major-adj",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 342,
+      "surfaceForm": "major",
+      "sourceSentence": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q28"
+      ],
+      "exampleEn": "Fear is a major factor in this decision.",
+      "exampleVi": "Nỗi sợ là yếu tố chính trong quyết định này.",
+      "review": {
+        "prompt": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a ____ threat to achieving this.",
+        "answer": "major"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "threat-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 348,
+      "surfaceForm": "threat",
+      "sourceSentence": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q28"
+      ],
+      "exampleEn": "This type of pollution poses a threat to wildlife.",
+      "exampleVi": "Loại ô nhiễm này đe dọa động vật hoang dã.",
+      "review": {
+        "prompt": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major ____ to achieving this.",
+        "answer": "threat"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "achieve-v",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 358,
+      "surfaceForm": "achieving",
+      "sourceSentence": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q28"
+      ],
+      "exampleEn": "The campaign helped achieve widespread support.",
+      "exampleVi": "Chiến dịch giúp giành được sự ủng hộ rộng rãi.",
+      "review": {
+        "prompt": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to ____ this.",
+        "answer": "achieving"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "sensitive-a",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 411,
+      "surfaceForm": "sensitive",
+      "sourceSentence": "Key crops such as wheat and rice are sensitive to high temperatures.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q29"
+      ],
+      "exampleEn": "Corals are sensitive to environmental changes.",
+      "exampleVi": "San hô nhạy cảm với thay đổi môi trường.",
+      "review": {
+        "prompt": "Key crops such as wheat and rice are ____ to high temperatures.",
+        "answer": "sensitive"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "increase-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 513,
+      "surfaceForm": "increase",
+      "sourceSentence": "Thermal stress reduces crop yields by around 10% for every one degree increase in temperature,’ says lead researcher Dr Philip Wigge from Cambridge’s Sainsbury Laboratory.",
+      "linkedQuestionIds": [],
+      "exampleEn": "More practice can increase reading speed.",
+      "exampleVi": "Luyện tập nhiều hơn có thể tăng tốc độ đọc.",
+      "review": {
+        "prompt": "Thermal stress reduces crop yields by around 10% for every one degree ____ in temperature,’ says lead researcher Dr Philip Wigge from Cambridge’s Sainsbury Laboratory.",
+        "answer": "increase"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "researcher-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 549,
+      "surfaceForm": "researcher",
+      "sourceSentence": "Thermal stress reduces crop yields by around 10% for every one degree increase in temperature,’ says lead researcher Dr Philip Wigge from Cambridge’s Sainsbury Laboratory.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A researcher in this field must find reliable data.",
+      "exampleVi": "Một nhà nghiên cứu trong lĩnh vực này phải tìm dữ liệu đáng tin cậy.",
+      "review": {
+        "prompt": "Thermal stress reduces crop yields by around 10% for every one degree increase in temperature,’ says lead ____ Dr Philip Wigge from Cambridge’s Sainsbury Laboratory.",
+        "answer": "researcher"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "discover-v",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 616,
+      "surfaceForm": "Discovering",
+      "sourceSentence": "‘Discovering the molecules that allow plants to sense temperature has the potential to accelerate the breeding of crops resilient to thermal stress and climate change.’",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q34"
+      ],
+      "exampleEn": "Museums introduce visitors to art they might never discover.",
+      "exampleVi": "Bảo tàng giới thiệu những tác phẩm du khách có thể chẳng bao giờ tìm thấy.",
+      "review": {
+        "prompt": "‘____ the molecules that allow plants to sense temperature has the potential to accelerate the breeding of crops resilient to thermal stress and climate change.’",
+        "answer": "Discovering"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "allow-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 647,
+      "surfaceForm": "allow",
+      "sourceSentence": "‘Discovering the molecules that allow plants to sense temperature has the potential to accelerate the breeding of crops resilient to thermal stress and climate change.’",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q34"
+      ],
+      "exampleEn": "Allow the sugar to dissolve.",
+      "exampleVi": "Hãy để đường tan.",
+      "review": {
+        "prompt": "‘Discovering the molecules that ____ plants to sense temperature has the potential to accelerate the breeding of crops resilient to thermal stress and climate change.’",
+        "answer": "allow"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "potential-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 689,
+      "surfaceForm": "potential",
+      "sourceSentence": "‘Discovering the molecules that allow plants to sense temperature has the potential to accelerate the breeding of crops resilient to thermal stress and climate change.’",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q34"
+      ],
+      "exampleEn": "The report explores the potential for beneficial change.",
+      "exampleVi": "Báo cáo xem xét tiềm năng tạo ra thay đổi có lợi.",
+      "review": {
+        "prompt": "‘Discovering the molecules that allow plants to sense temperature has the ____ to accelerate the breeding of crops resilient to thermal stress and climate change.’",
+        "answer": "potential"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "breeding-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 717,
+      "surfaceForm": "breeding",
+      "sourceSentence": "‘Discovering the molecules that allow plants to sense temperature has the potential to accelerate the breeding of crops resilient to thermal stress and climate change.’",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q34"
+      ],
+      "exampleEn": "A breeding programme restored the population.",
+      "exampleVi": "Chương trình nhân giống giúp phục hồi quần thể.",
+      "review": {
+        "prompt": "‘Discovering the molecules that allow plants to sense temperature has the potential to accelerate the ____ of crops resilient to thermal stress and climate change.’",
+        "answer": "breeding"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "active-a",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 9,
+      "surfaceForm": "active",
+      "sourceSentence": "In their active state, phytochrome molecules bind themselves to DNA to restrict plant growth.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Otters are active where fish are abundant.",
+      "exampleVi": "Rái cá hoạt động ở nơi nguồn cá dồi dào.",
+      "review": {
+        "prompt": "In their ____ state, phytochrome molecules bind themselves to DNA to restrict plant growth.",
+        "answer": "active"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "state-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 16,
+      "surfaceForm": "state",
+      "sourceSentence": "In their active state, phytochrome molecules bind themselves to DNA to restrict plant growth.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The state provides financial support for each student.",
+      "exampleVi": "Nhà nước hỗ trợ tài chính cho từng sinh viên.",
+      "review": {
+        "prompt": "In their active ____, phytochrome molecules bind themselves to DNA to restrict plant growth.",
+        "answer": "state"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "enable-v",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 238,
+      "surfaceForm": "enabling",
+      "sourceSentence": "If a plant finds itself in shade, phytochromes are quickly inactivated — enabling it to grow faster to find sunlight again.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q31"
+      ],
+      "exampleEn": "Thick coats enable animals to survive harsh winters.",
+      "exampleVi": "Bộ lông dày giúp động vật sống qua mùa đông khắc nghiệt.",
+      "review": {
+        "prompt": "If a plant finds itself in shade, phytochromes are quickly inactivated — ____ it to grow faster to find sunlight again.",
+        "answer": "enabling"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "escape-v",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 319,
+      "surfaceForm": "escape",
+      "sourceSentence": "This is how plants compete to escape each other’s shade.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Animals escape danger at the expense of feeding time.",
+      "exampleVi": "Động vật thoát hiểm nhưng phải đánh đổi thời gian kiếm ăn.",
+      "review": {
+        "prompt": "This is how plants compete to ____ each other’s shade.",
+        "answer": "escape"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "activity-n",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 383,
+      "surfaceForm": "activity",
+      "sourceSentence": "‘Light-driven changes to phytochrome activity occur very fast, in less than a second,’ says Wigge.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Human activity can affect the climate.",
+      "exampleVi": "Hoạt động của con người có thể ảnh hưởng khí hậu.",
+      "review": {
+        "prompt": "‘Light-driven changes to phytochrome ____ occur very fast, in less than a second,’ says Wigge.",
+        "answer": "activity"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "different-adj",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 26,
+      "surfaceForm": "different",
+      "sourceSentence": "At night, however, it’s a different story.",
+      "linkedQuestionIds": [],
+      "exampleEn": "It is difficult to judge distance in different weather conditions.",
+      "exampleVi": "Rất khó ước lượng khoảng cách trong các điều kiện thời tiết khác nhau.",
+      "review": {
+        "prompt": "At night, however, it’s a ____ story.",
+        "answer": "different"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "network-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 516,
+      "surfaceForm": "network",
+      "sourceSentence": "Warm temperatures accelerate dark reversion, so that phytochromes rapidly reach an inactive state and detach themselves from the plant’s DNA — allowing genes to be expressed and plant growth to resume.’ Wigge believes phytochrome thermo-sensing evolved at a later stage, and co-opted the biological network already used for light-based growth during the downtime of night.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The city needs an accessible transport network.",
+      "exampleVi": "Thành phố cần mạng lưới giao thông dễ tiếp cận.",
+      "review": {
+        "prompt": "Warm temperatures accelerate dark reversion, so that phytochromes rapidly reach an inactive state and detach themselves from the plant’s DNA — allowing genes to be expressed and plant growth to resume.’ Wigge believes phytochrome thermo-sensing evolved at a later stage, and co-opted the biological ____ already used for light-based growth during the downtime of night.",
+        "answer": "network"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "species-n",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 71,
+      "surfaceForm": "species",
+      "sourceSentence": "Other species, such as daffodils, have considerable temperature sensitivity, and can flower months in advance during a warm winter.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The origin of this species remains unknown.",
+      "exampleVi": "Nguồn gốc loài này vẫn chưa được biết.",
+      "review": {
+        "prompt": "Other ____, such as daffodils, have considerable temperature sensitivity, and can flower months in advance during a warm winter.",
+        "answer": "species"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "considerable-adj",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 104,
+      "surfaceForm": "considerable",
+      "sourceSentence": "Other species, such as daffodils, have considerable temperature sensitivity, and can flower months in advance during a warm winter.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We must consider the considerable cost of flood control.",
+      "exampleVi": "Chúng ta phải cân nhắc chi phí đáng kể của việc kiểm soát lũ.",
+      "review": {
+        "prompt": "Other species, such as daffodils, have ____ temperature sensitivity, and can flower months in advance during a warm winter.",
+        "answer": "considerable"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "advance-n",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 167,
+      "surfaceForm": "advance",
+      "sourceSentence": "Other species, such as daffodils, have considerable temperature sensitivity, and can flower months in advance during a warm winter.",
+      "linkedQuestionIds": [],
+      "exampleEn": "This advance in science could change the way we learn.",
+      "exampleVi": "Bước tiến khoa học này có thể thay đổi cách chúng ta học.",
+      "review": {
+        "prompt": "Other species, such as daffodils, have considerable temperature sensitivity, and can flower months in ____ during a warm winter.",
+        "answer": "advance"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "provide-v",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 253,
+      "surfaceForm": "provides",
+      "sourceSentence": "In fact, the discovery of the dual role of phytochromes provides the science behind a well-known rhyme long used to predict the coming season: oak before ash we’ll have a splash, ash before oak we’re in for a soak.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q35"
+      ],
+      "exampleEn": "Schools provide support after exam failure.",
+      "exampleVi": "Trường hỗ trợ học sinh sau khi thi trượt.",
+      "review": {
+        "prompt": "In fact, the discovery of the dual role of phytochromes ____ the science behind a well-known rhyme long used to predict the coming season: oak before ash we’ll have a splash, ash before oak we’re in for a soak.",
+        "answer": "provides"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "research-n",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 56,
+      "surfaceForm": "research",
+      "sourceSentence": "The new findings are the culmination of twelve years of research involving scientists from Germany, Argentina and the US, as well as the Cambridge team.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q33"
+      ],
+      "exampleEn": "The scientist received international recognition for her research.",
+      "exampleVi": "Nhà khoa học được quốc tế công nhận nhờ nghiên cứu của bà.",
+      "review": {
+        "prompt": "The new findings are the culmination of twelve years of ____ involving scientists from Germany, Argentina and the US, as well as the Cambridge team.",
+        "answer": "research"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "involve-v",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 65,
+      "surfaceForm": "involving",
+      "sourceSentence": "The new findings are the culmination of twelve years of research involving scientists from Germany, Argentina and the US, as well as the Cambridge team.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q33"
+      ],
+      "exampleEn": "Controversial decisions often involve financial risks.",
+      "exampleVi": "Quyết định gây tranh cãi thường kéo theo rủi ro tài chính.",
+      "review": {
+        "prompt": "The new findings are the culmination of twelve years of research ____ scientists from Germany, Argentina and the US, as well as the Cambridge team.",
+        "answer": "involving"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "scientist-n",
+      "quick": true,
+      "paragraphId": "p11",
+      "offset": 75,
+      "surfaceForm": "scientists",
+      "sourceSentence": "The new findings are the culmination of twelve years of research involving scientists from Germany, Argentina and the US, as well as the Cambridge team.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q33"
+      ],
+      "exampleEn": "The scientist received international recognition for her research.",
+      "exampleVi": "Nhà khoa học được quốc tế công nhận nhờ nghiên cứu của bà.",
+      "review": {
+        "prompt": "The new findings are the culmination of twelve years of research involving ____ from Germany, Argentina and the US, as well as the Cambridge team.",
+        "answer": "scientists"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "system-n",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 182,
+      "surfaceForm": "system",
+      "sourceSentence": "The work was done in a model system, using a mustard plant called Arabidopsis, but Wigge says the phytochrome genes necessary for temperature sensing are found in crop plants as well.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q40"
+      ],
+      "exampleEn": "An effective system requires effort from every person.",
+      "exampleVi": "Một hệ thống hiệu quả đòi hỏi nỗ lực của mỗi người.",
+      "review": {
+        "prompt": "The work was done in a model ____, using a mustard plant called Arabidopsis, but Wigge says the phytochrome genes necessary for temperature sensing are found in crop plants as well.",
+        "answer": "system"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "necessary-a",
+      "quick": true,
+      "paragraphId": "p11",
+      "offset": 269,
+      "surfaceForm": "necessary",
+      "sourceSentence": "The work was done in a model system, using a mustard plant called Arabidopsis, but Wigge says the phytochrome genes necessary for temperature sensing are found in crop plants as well.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c16-t3-q40"
+      ],
+      "exampleEn": "Experts disagree about which measures are necessary.",
+      "exampleVi": "Chuyên gia bất đồng về những biện pháp cần thiết.",
+      "review": {
+        "prompt": "The work was done in a model system, using a mustard plant called Arabidopsis, but Wigge says the phytochrome genes ____ for temperature sensing are found in crop plants as well.",
+        "answer": "necessary"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "recent-a",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 338,
+      "surfaceForm": "Recent",
+      "sourceSentence": "‘Recent advances in plant genetics now mean that scientists are able to rapidly identify the genes controlling these processes in crop plants, and even alter their activity using precise molecular “scalpels”, adds Wigge.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A recent survey examined food prices.",
+      "exampleVi": "Một khảo sát gần đây xem xét giá thực phẩm.",
+      "review": {
+        "prompt": "‘____ advances in plant genetics now mean that scientists are able to rapidly identify the genes controlling these processes in crop plants, and even alter their activity using precise molecular “scalpels”, adds Wigge.",
+        "answer": "Recent"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "identify-v",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 417,
+      "surfaceForm": "identify",
+      "sourceSentence": "‘Recent advances in plant genetics now mean that scientists are able to rapidly identify the genes controlling these processes in crop plants, and even alter their activity using precise molecular “scalpels”, adds Wigge.",
+      "linkedQuestionIds": [],
+      "exampleEn": "First, identify the most important point in the text.",
+      "exampleVi": "Trước tiên, hãy xác định ý quan trọng nhất trong văn bản.",
+      "review": {
+        "prompt": "‘Recent advances in plant genetics now mean that scientists are able to rapidly ____ the genes controlling these processes in crop plants, and even alter their activity using precise molecular “scalpels”, adds Wigge.",
+        "answer": "identify"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "outstanding-a",
+      "quick": true,
+      "paragraphId": "p11",
+      "offset": 636,
+      "surfaceForm": "outstanding",
+      "sourceSentence": "‘Cambridge is uniquely well-positioned to do this kind of research as we have outstanding collaborators nearby who work on more applied aspects of plant biology, and can help us transfer this new knowledge into the field.’",
+      "linkedQuestionIds": [],
+      "exampleEn": "Even outstanding applicants may reject the offer.",
+      "exampleVi": "Ngay cả ứng viên xuất sắc cũng có thể từ chối đề nghị.",
+      "review": {
+        "prompt": "‘Cambridge is uniquely well-positioned to do this kind of research as we have ____ collaborators nearby who work on more applied aspects of plant biology, and can help us transfer this new knowledge into the field.’",
+        "answer": "outstanding"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "knowledge-n",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 754,
+      "surfaceForm": "knowledge",
+      "sourceSentence": "‘Cambridge is uniquely well-positioned to do this kind of research as we have outstanding collaborators nearby who work on more applied aspects of plant biology, and can help us transfer this new knowledge into the field.’",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our lecturer has extensive knowledge of law.",
+      "exampleVi": "Giảng viên của chúng tôi có kiến thức sâu rộng về luật.",
+      "review": {
+        "prompt": "‘Cambridge is uniquely well-positioned to do this kind of research as we have outstanding collaborators nearby who work on more applied aspects of plant biology, and can help us transfer this new ____ into the field.’",
+        "answer": "knowledge"
+      },
+      "set": 5
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "id": "ielts-r-p3-c20-t4",
+  "title": "A new role for livestock guard dogs",
+  "questionCount": 14,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 3,
+  "book": 20,
+  "test": 4,
+  "status": "published",
+  "types": [
+    "matching_information",
+    "matching_features",
+    "summary_completion"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "For thousands of years, livestock guard dogs worked alongside shepherds to protect their sheep, goats and cattle from predators such as wolves and bears. But in the 19th and 20th centuries, when such predators were largely exterminated, most guard dogs lost their jobs. In recent years, however, as increased efforts have been made to protect wild animals, predators have become more widespread again. As a result, farmers once more need to protect their livestock, and guard dogs are enjoying an unexpected revival."
+    },
+    {
+      "id": "p2",
+      "label": "B",
+      "text": "Today there are around 50 breeds of guard dogs on duty in vai the world. These dogs are raised from an early age with the animals they will be watching and eventually these animals become the dog's family. The dogs will place themselves between the livestock and any threat, barking loudly. If necessary, they will chase away predators, but often their mere presence is sufficient. 'Their initial training is to make them understand that livestock is going to be their life,' says Dan Macon, a shepherd with three guard dogs. 'A fluffy white puppy is fun to be around, but too much human affection makes it a great dog for guarding the front porch, rather than a great livestock guard dog.'"
+    },
+    {
+      "id": "p3",
+      "label": "C",
+      "text": "The evidence indicates that guard dogs are highly effective. For example, in Portugal, biologist Silvia Ribeiro has found that more than 90 per cent of the farmers participating in a programme to train and use guard dogs to protect their herds against attack from wolves rate the performance of the dogs as very good or excellent. In a study carried out in Australia by Linda van Bommel and Chris Johnson at the University of Tasmania, more than 65 per cent of herders reported that predation stopped completely after they got the dogs, and almost all the rest saw a decrease in attacks. 'If they are managed and used properly, livestock guard dogs are the most efficient control method that we have in terms of the amount of livestock that they save from predation,' says van Bommel."
+    },
+    {
+      "id": "p4",
+      "label": "D",
+      "text": "But today's guard dogs also have a new role - to help preserve the predators. It is hoped that reductions in livestock losses can make farmers more tolerant of predators and less likely to kill them. In Namibia, more than 90 per cent of cheetahs live outside protected areas, close to humans raising livestock. As a result, the cheetahs are often held responsible for animal losses, and large numbers have been killed by farmers. When guard dogs were introduced, more than 90 per cent of farmers reported a dramatic reduction in livestock losses, and said that as a result they were less likely to kill predators. Julie Young, at Utah State University in the US, believes this result applies widely. 'There is common ground from the livestock perspective and from the conservation perspective,' she says. 'If ranchers don't have a dead cow, they will not make a call to apply for a permit to kill a wolf.'"
+    },
+    {
+      "id": "p5",
+      "label": "E",
+      "text": "Looking at all the published evidence, Bethany Smith at Nottingham Trent University in the UK found that up to 88 per cent of farmers said they no longer killed predators after using dogs - but warned that such self-reported results must be taken with a pinch of salt. What's more, it is possible that livestock guard dogs merely displace predators to unprotected neighbouring properties, where their fate isn't recorded. 'In some regions, we work with almost every farmer, but in others only one or two have dogs,' says Ribeiro. 'If we are not working with everybody, we are transferring the wolf pressure to the neighbour's herd and he can use poison and kill an entire pack of wolves.'"
+    },
+    {
+      "id": "p6",
+      "label": "F",
+      "text": "Another concern is whether there may be unintended ecological effects of using guard dogs. Studies suggest that reducing deaths of one type of predator may have a negative impact on other species. The extent of this problem isn't known, but the consequences are clear in Namibia. Cheetahs aren't the only species that cause sheep and goat losses there: other predators also attack livestock. In 2015, researchers reported that in spite of the impact farmers obtaining guard dogs had on cheetahs, the number of jackals killed by dogs and people actually increased. Guard dogs have other ecological impacts too. They have been found to spread diseases to wild animals, including endangered Ethiopian wolves. They may also compete with other carnivores for food. And by creating a 'landscape of fear', their mere presence can influence the behaviour of prey animals."
+    },
+    {
+      "id": "p7",
+      "label": "G",
+      "text": "The evidence so far, however, indicates that these consequences aren't always negative. Guard dogs can deliver unexpected benefits by protecting vulnerable wildlife from predators. For example, their presence has been found to protect birds which build their nests on the ground in fields, where foxes would normally raid them. Indeed, Australian researchers are now using dogs to enhance biodiversity and create refuges for species threatened by predation. So if we can get this right, there may be a bright future for guard dogs in promoting harmonious coexistence between humans and wildlife."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p3-c20-t4-g27",
+      "type": "matching_information",
+      "range": [
+        27,
+        31
+      ],
+      "instruction": "Which section contains the following information? Choose the correct letter. You may use a letter more than once.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c20-t4-q27",
+          "number": 27,
+          "prompt": "an example of how one predator has been protected by the introduction of livestock guard dogs",
+          "acceptedAnswers": [
+            "D"
+          ],
+          "keywords": [
+            "predators"
+          ],
+          "explanationVi": "Đoạn này nêu một loài săn mồi được bảo vệ nhờ dùng chó.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "When guard dogs were introduced, more than 90 per cent of farmers reported a dramatic reduction in livestock losses, and said that as a result they were less likely to kill predators.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "livestock",
+              "equivalent": "farm animals"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q28",
+          "number": 28,
+          "prompt": "an optimistic suggestion about the possible positive developments in the use of livestock guard dogs",
+          "acceptedAnswers": [
+            "G"
+          ],
+          "keywords": [
+            "future"
+          ],
+          "explanationVi": "Đoạn kết nêu triển vọng tích cực cho việc sử dụng chó bảo vệ.",
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "So if we can get this right, there may be a bright future for guard dogs in promoting harmonious coexistence between humans and wildlife.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "future",
+              "equivalent": "time ahead"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q29",
+          "number": 29,
+          "prompt": "a description of how the methods used by livestock guard dogs help to keep predators away",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "dogs"
+          ],
+          "explanationVi": "Đoạn mô tả hành vi chó dùng để xua thú săn mồi.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "If necessary, they will chase away predators, but often their mere presence is sufficient. 'Their initial training is to make them understand that livestock is going to be their life,' says Dan Macon, a shepherd with three guard dogs. 'A fluffy white puppy is fun to be around, but too much human affection makes it a great dog for guarding the front porch, rather than a great livestock guard dog.'",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "understand",
+              "equivalent": "comprehend"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q30",
+          "number": 30,
+          "prompt": "claims by different academics that the use of livestock guard dogs is a successful way of protecting farmers' herds",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "farmers"
+          ],
+          "explanationVi": "Nhiều nghiên cứu ghi nhận mức giảm thiệt hại vật nuôi.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "For example, in Portugal, biologist Silvia Ribeiro has found that more than 90 per cent of the farmers participating in a programme to train and use guard dogs to protect their herds against attack from wolves rate the performance of the dogs as very good or excellent.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "performance",
+              "equivalent": "how well something works"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q31",
+          "number": 31,
+          "prompt": "a reference to how livestock guard dogs gain their skills",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "training"
+          ],
+          "explanationVi": "Chó học nhiệm vụ nhờ sống cùng đàn từ nhỏ.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "If necessary, they will chase away predators, but often their mere presence is sufficient. 'Their initial training is to make them understand that livestock is going to be their life,' says Dan Macon, a shepherd with three guard dogs. 'A fluffy white puppy is fun to be around, but too much human affection makes it a great dog for guarding the front porch, rather than a great livestock guard dog.'",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "training",
+              "equivalent": "instruction"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Section A",
+        "B": "Section B",
+        "C": "Section C",
+        "D": "Section D",
+        "E": "Section E",
+        "F": "Section F",
+        "G": "Section G"
+      },
+      "sections": [
+        {
+          "title": "A new role for livestock guard dogs",
+          "numbers": [
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p3-c20-t4-g32",
+      "type": "matching_features",
+      "range": [
+        32,
+        36
+      ],
+      "instruction": "Match each statement with the correct entry in the list. Choose the corresponding letter.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c20-t4-q32",
+          "number": 32,
+          "prompt": "The use of guard dogs may save the lives of both livestock and wild animals.",
+          "acceptedAnswers": [
+            "D"
+          ],
+          "keywords": [
+            "Young"
+          ],
+          "explanationVi": "Young nhấn mạnh khả năng cứu cả gia súc lẫn thú săn mồi.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Julie Young, at Utah State University in the US, believes this result applies widely. 'There is common ground from the livestock perspective and from the conservation perspective,' she says. 'If ranchers don't have a dead cow, they will not make a call to apply for a permit to kill a wolf.'",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "University",
+              "equivalent": "higher education institution"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q33",
+          "number": 33,
+          "prompt": "Claims of a change in behaviour from those using livestock guard dogs may not be totally accurate.",
+          "acceptedAnswers": [
+            "E"
+          ],
+          "keywords": [
+            "Smith"
+          ],
+          "explanationVi": "Smith lưu ý lời tự báo cáo hành vi có thể thiếu chính xác.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "Looking at all the published evidence, Bethany Smith at Nottingham Trent University in the UK found that up to 88 per cent of farmers said they no longer killed predators after using dogs - but warned that such self-reported results must be taken with a pinch of salt.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "University",
+              "equivalent": "higher education institution"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q34",
+          "number": 34,
+          "prompt": "There may be negative results if the use of livestock guard dogs is not sufficiently widespread.",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "Ribeiro"
+          ],
+          "explanationVi": "Ribeiro cảnh báo rủi ro chuyển sang đàn khác nếu chỉ một số hộ dùng chó.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "For example, in Portugal, biologist Silvia Ribeiro has found that more than 90 per cent of the farmers participating in a programme to train and use guard dogs to protect their herds against attack from wolves rate the performance of the dogs as very good or excellent.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "performance",
+              "equivalent": "how well something works"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q35",
+          "number": 35,
+          "prompt": "Livestock guard dogs are the best way of protecting farm animals, as long as the dogs are appropriately handled.",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "Bommel"
+          ],
+          "explanationVi": "Van Bommel nhấn mạnh hiệu quả khi quản lý chó đúng cách.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "In a study carried out in Australia by Linda van Bommel and Chris Johnson at the University of Tasmania, more than 65 per cent of herders reported that predation stopped completely after they got the dogs, and almost all the rest saw a decrease in attacks. 'If they are managed and used properly, livestock guard dogs are the most efficient control method that we have in terms of the amount of livestock that they save from predation,' says van Bommel.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "University",
+              "equivalent": "higher education institution"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q36",
+          "number": 36,
+          "prompt": "Teaching a livestock guard dog how to do its work needs a different focus from teaching a house guard dog.",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "Macon"
+          ],
+          "explanationVi": "Macon phân biệt mục tiêu huấn luyện chó giữ nhà và giữ đàn.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "If necessary, they will chase away predators, but often their mere presence is sufficient. 'Their initial training is to make them understand that livestock is going to be their life,' says Dan Macon, a shepherd with three guard dogs. 'A fluffy white puppy is fun to be around, but too much human affection makes it a great dog for guarding the front porch, rather than a great livestock guard dog.'",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "understand",
+              "equivalent": "comprehend"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Dan Macon",
+        "B": "Silvia Ribeiro",
+        "C": "Linda van Bommel",
+        "D": "Julie Young",
+        "E": "Bethany Smith"
+      },
+      "sections": [
+        {
+          "title": "A new role for livestock guard dogs",
+          "numbers": [
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p3-c20-t4-g37",
+      "type": "summary_completion",
+      "range": [
+        37,
+        40
+      ],
+      "instruction": "Complete the summary. Choose ONE WORD ONLY from the passage for each answer.",
+      "options": [],
+      "maxWords": 1,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c20-t4-q37",
+          "number": 37,
+          "prompt": "In Namibia, the use of livestock guard dogs has led to a rise in the deaths of other predators, particularly ____.",
+          "acceptedAnswers": [
+            "jackals"
+          ],
+          "keywords": [
+            "jackals"
+          ],
+          "explanationVi": "Số chó rừng chết tăng sau khi triển khai chó bảo vệ.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "In 2015, researchers reported that in spite of the impact farmers obtaining guard dogs had on cheetahs, the number of jackals killed by dogs and people actually increased.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "impact",
+              "equivalent": "effect"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q38",
+          "number": 38,
+          "prompt": "It has been suggested that the dogs could have ____, which may affect other species.",
+          "acceptedAnswers": [
+            "diseases"
+          ],
+          "keywords": [
+            "diseases"
+          ],
+          "explanationVi": "Chó có thể mang bệnh lây sang loài khác.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "They have been found to spread diseases to wild animals, including endangered Ethiopian wolves.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "spread",
+              "equivalent": "extend across places"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q39",
+          "number": 39,
+          "prompt": "They may reduce the amount of ____ available to certain wild animals.",
+          "acceptedAnswers": [
+            "food"
+          ],
+          "keywords": [
+            "food"
+          ],
+          "explanationVi": "Chúng có thể làm giảm nguồn thức ăn cho động vật hoang dã.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "They may also compete with other carnivores for food.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "compete",
+              "equivalent": "vie for the same resource"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c20-t4-q40",
+          "number": 40,
+          "prompt": "The dogs may protect birds’ nests that might otherwise be threatened by predators such as ____.",
+          "acceptedAnswers": [
+            "foxes"
+          ],
+          "keywords": [
+            "foxes"
+          ],
+          "explanationVi": "Cáo là ví dụ loài có thể đe dọa tổ chim.",
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "For example, their presence has been found to protect birds which build their nests on the ground in fields, where foxes would normally raid them.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "protect",
+              "equivalent": "safeguard"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "A new role for livestock guard dogs",
+          "numbers": [
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ],
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      }
+    }
+  ],
+  "answerSource": "https://voxcel.org/wp-content/uploads/2025/08/ANSWERS-ACADEMIC-BOOK-20-TEST-4.pdf#page=1",
+  "vocabulary": [
+    {
+      "term": "livestock",
+      "meaningEn": "farm animals",
+      "meaningVi": "vật nuôi",
+      "question": 27
+    },
+    {
+      "term": "future",
+      "meaningEn": "time ahead",
+      "meaningVi": "tương lai",
+      "question": 28
+    },
+    {
+      "term": "understand",
+      "meaningEn": "comprehend",
+      "meaningVi": "hiểu",
+      "question": 29
+    },
+    {
+      "term": "performance",
+      "meaningEn": "how well something works",
+      "meaningVi": "hiệu suất",
+      "question": 30
+    },
+    {
+      "term": "training",
+      "meaningEn": "instruction",
+      "meaningVi": "đào tạo",
+      "question": 31
+    },
+    {
+      "term": "University",
+      "meaningEn": "higher education institution",
+      "meaningVi": "trường đại học",
+      "question": 32
+    },
+    {
+      "term": "University",
+      "meaningEn": "higher education institution",
+      "meaningVi": "trường đại học",
+      "question": 33
+    },
+    {
+      "term": "performance",
+      "meaningEn": "how well something works",
+      "meaningVi": "hiệu suất",
+      "question": 34
+    },
+    {
+      "term": "University",
+      "meaningEn": "higher education institution",
+      "meaningVi": "trường đại học",
+      "question": 35
+    },
+    {
+      "term": "understand",
+      "meaningEn": "comprehend",
+      "meaningVi": "hiểu",
+      "question": 36
+    },
+    {
+      "term": "impact",
+      "meaningEn": "effect",
+      "meaningVi": "tác động",
+      "question": 37
+    },
+    {
+      "term": "spread",
+      "meaningEn": "extend across places",
+      "meaningVi": "lan rộng",
+      "question": 38
+    },
+    {
+      "term": "compete",
+      "meaningEn": "vie for the same resource",
+      "meaningVi": "cạnh tranh",
+      "question": 39
+    },
+    {
+      "term": "protect",
+      "meaningEn": "safeguard",
+      "meaningVi": "bảo vệ",
+      "question": 40
+    }
+  ]
+}

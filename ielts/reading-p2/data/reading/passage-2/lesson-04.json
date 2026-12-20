@@ -1,0 +1,524 @@
+{
+  "id": "ielts-r-p2-c15-t4",
+  "title": "Silbo Gomero – the whistle ‘language’ of the Canary Islands",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 2,
+  "book": 15,
+  "test": 4,
+  "status": "published",
+  "types": [
+    "true_false_not_given",
+    "note_completion"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "",
+      "text": "La Gomera is one of the Canary Islands situated in the Atlantic Ocean off the northwest coast of Africa. This small volcanic island is mountainous, with steep rocky slopes and deep, wooded ravines, rising to 1,487 metres at its highest peak. It is also home to the best known of the world’s whistle ‘languages’, a means of transmitting information over long distances which is perfectly adapted to the extreme terrain of the island."
+    },
+    {
+      "id": "p2",
+      "label": "",
+      "text": "This ‘language’, known as ‘Silbo’ or ‘Silbo Gomero’ — from the Spanish word for ‘whistle’ — is now shedding light on the language-processing abilities of the human brain, according to scientists. Researchers say that Silbo activates parts of the brain normally associated with spoken language, suggesting that the brain is remarkably flexible in its ability to interpret sounds as language."
+    },
+    {
+      "id": "p3",
+      "label": "",
+      "text": "‘Science has developed the idea of brain areas that are dedicated to language, and we are starting to understand the scope of signals that can be recognised as language,’ says David Corina, co-author of a recent study and associate professor of psychology at the University of Washington in Seattle."
+    },
+    {
+      "id": "p4",
+      "label": "",
+      "text": "Silbo is a substitute for Spanish, with individual words recoded into whistles which have high- and low-frequency tones. A whistler — or silbador — puts a finger in his or her mouth to increase the whistle’s pitch, while the other hand can be cupped to adjust the direction of the sound. “There is much more ambiguity in the whistled signal than in the spoken signal,’ explains lead researcher Manuel Carreiras, psychology professor at the University of La Laguna on the Canary island of Tenerife. Because whistled ‘words’ can be hard to distinguish, silbadores rely on repetition, as well as awareness of context, to make themselves understood."
+    },
+    {
+      "id": "p5",
+      "label": "",
+      "text": "The silbadores of Gomera are traditionally shepherds and other isolated mountain folk, and their novel means of staying in touch allows them to communicate over distances of up to 10 kilometres. Carreiras explains that silbadores are able to pass a surprising amount of information via their whistles. ‘In daily life they use whistles to communicate short commands, but any Spanish sentence could be whistled.’ Silbo has proved particularly useful when fires have occurred on the island and rapid communication across large areas has been vital."
+    },
+    {
+      "id": "p6",
+      "label": "",
+      "text": "The study team used neuroimaging equipment to contrast the brain activity of silbadores while listening to whistled and spoken Spanish. Results showed the left temporal lobe of the brain, which is usually associated with spoken language, was engaged during the processing of Silbo. The researchers found that other key regions in the brain’s frontal lobe also responded to the whistles, including those activated in response to sign language among deaf people. When the experiments were repeated with non-whistlers, however, activation was observed in all areas of the brain."
+    },
+    {
+      "id": "p7",
+      "label": "",
+      "text": "“Our results provide more evidence about the flexibility of human capacity for language in a variety of forms,’ Corina says. ‘These data suggest that left-hemisphere language regions are uniquely adapted for communicative purposes, independent of the modality of signal. The non- Silbo speakers were not recognising Silbo as a language. They had nothing to grab onto, so multiple areas of their brains were activated.’"
+    },
+    {
+      "id": "p8",
+      "label": "",
+      "text": "Carreiras says the origins of Silbo Gomero remain obscure, but that indigenous Canary Islanders, who were of North African origin, already had a whistled language when Spain conquered the volcanic islands in the 15th century. Whistled languages survive-today in Papua New Guinea, Mexico, Vietnam, Guyana, China, Nepal, Senegal, and a few mountainous pockets in southern Europe. There are thought to be as many as 70 whistled languages still in use, though only 12 have been described and studied scientifically. This form of communication is an adaptation found among cultures where people are often isolated from each other, according to Julien Meyer, a researcher at the Institute of Human Sciences in Lyon, France. ‘They are mostly used in mountains or dense forests,’ he says. ‘Whistled languages are quite clearly defined and represent an original adaptation of the spoken language for the needs of isolated human groups.’"
+    },
+    {
+      "id": "p9",
+      "label": "",
+      "text": "But with modern communication technology now widely available, researchers say whistled languages like Silbo are threatened with extinction. With dwindling numbers of Gomera islanders still fluent in the language, Canaries’ authorities are taking steps to try to ensure its survival. Since 1999, Silbo Gomero has been taught in all of the island’s elementary schools. In addition, locals are seeking assistance from the United Nations Educational, Scientific and Cultural Organization (UNESCO). ‘The local authorities are trying to get an award from the organisation to declare [Silbo Gomero] as something that should be preserved for humanity,’ Carreiras adds."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p2-c15-t4-g14",
+      "type": "true_false_not_given",
+      "range": [
+        14,
+        19
+      ],
+      "instruction": "Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c15-t4-q14",
+          "number": 14,
+          "prompt": "La Gomera is the most mountainous of all the Canary Islands.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "keywords": [
+            "mountainous"
+          ],
+          "explanationVi": "Bài mô tả núi cao nhưng không xếp đảo này đứng đầu quần đảo.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "This small volcanic island is mountainous, with steep rocky slopes and deep, wooded ravines, rising to 1,487 metres at its highest peak.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "small",
+              "equivalent": "limited in size"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q15",
+          "number": 15,
+          "prompt": "Silbo is only appropriate for short and simple messages.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "short"
+          ],
+          "explanationVi": "Khả năng truyền tin vượt xa các thông điệp ngắn đơn giản.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "‘In daily life they use whistles to communicate short commands, but any Spanish sentence could be whistled.’ Silbo has proved particularly useful when fires have occurred on the island and rapid communication across large areas has been vital.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "communication",
+              "equivalent": "exchange of information"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q16",
+          "number": 16,
+          "prompt": "In the brain-activity study, silbadores and non-whistlers produced different results.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "keywords": [
+            "brain"
+          ],
+          "explanationVi": "Hai nhóm có phản ứng não khác nhau khi nghe tiếng huýt.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "The study team used neuroimaging equipment to contrast the brain activity of silbadores while listening to whistled and spoken Spanish.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "brain",
+              "equivalent": "organ of thought"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q17",
+          "number": 17,
+          "prompt": "The Spanish introduced Silbo to the islands in the 15th century.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "Spanish"
+          ],
+          "explanationVi": "Hình thức giao tiếp này đã có trước khi người Tây Ban Nha đến.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "This ‘language’, known as ‘Silbo’ or ‘Silbo Gomero’ — from the Spanish word for ‘whistle’ — is now shedding light on the language-processing abilities of the human brain, according to scientists.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "language",
+              "equivalent": "system of communication"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q18",
+          "number": 18,
+          "prompt": "There is precise data available regarding all of the whistle languages in existence today.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "languages"
+          ],
+          "explanationVi": "Số ngôn ngữ huýt hiện còn chưa xác định chính xác.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "It is also home to the best known of the world’s whistle ‘languages’, a means of transmitting information over long distances which is perfectly adapted to the extreme terrain of the island.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "information",
+              "equivalent": "facts and details"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q19",
+          "number": 19,
+          "prompt": "The children of Gomera now learn Silbo.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "keywords": [
+            "schools"
+          ],
+          "explanationVi": "Trẻ em được học Silbo trong trường.",
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "Since 1999, Silbo Gomero has been taught in all of the island’s elementary schools.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "elementary schools",
+              "equivalent": "primary schools"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Silbo Gomero – the whistle ‘language’ of the Canary Islands",
+          "numbers": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c15-t4-g20",
+      "type": "note_completion",
+      "range": [
+        20,
+        26
+      ],
+      "instruction": "Complete the notes. Choose ONE WORD ONLY from the passage for each answer.",
+      "options": [],
+      "maxWords": 1,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c15-t4-q20",
+          "number": 20,
+          "prompt": "High- and low-frequency tones represent different sounds in Spanish ____.",
+          "acceptedAnswers": [
+            "words"
+          ],
+          "keywords": [
+            "words"
+          ],
+          "explanationVi": "Âm huýt mã hóa các từ trong ngôn ngữ nói.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Silbo is a substitute for Spanish, with individual words recoded into whistles which have high- and low-frequency tones.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "individual",
+              "equivalent": "single organism"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q21",
+          "number": 21,
+          "prompt": "Pitch of whistle is controlled using silbador’s ____.",
+          "acceptedAnswers": [
+            "finger"
+          ],
+          "keywords": [
+            "finger"
+          ],
+          "explanationVi": "Ngón tay giúp thay đổi cao độ.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "A whistler — or silbador — puts a finger in his or her mouth to increase the whistle’s pitch, while the other hand can be cupped to adjust the direction of the sound.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "increase",
+              "equivalent": "grow or raise"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q22",
+          "number": 22,
+          "prompt": "____ is changed with a cupped hand.",
+          "acceptedAnswers": [
+            "direction"
+          ],
+          "keywords": [
+            "direction"
+          ],
+          "explanationVi": "Bàn tay khum điều chỉnh hướng truyền âm.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "A whistler — or silbador — puts a finger in his or her mouth to increase the whistle’s pitch, while the other hand can be cupped to adjust the direction of the sound.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "increase",
+              "equivalent": "grow or raise"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q23",
+          "number": 23,
+          "prompt": "In everyday use for the transmission of brief ____.",
+          "acceptedAnswers": [
+            "commands"
+          ],
+          "keywords": [
+            "commands"
+          ],
+          "explanationVi": "Người dân thường dùng để truyền lệnh ngắn.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "‘In daily life they use whistles to communicate short commands, but any Spanish sentence could be whistled.’ Silbo has proved particularly useful when fires have occurred on the island and rapid communication across large areas has been vital.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "communication",
+              "equivalent": "exchange of information"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q24",
+          "number": 24,
+          "prompt": "Can relay essential information quickly, e.g. to inform people about ____.",
+          "acceptedAnswers": [
+            "fires"
+          ],
+          "keywords": [
+            "fires"
+          ],
+          "explanationVi": "Lửa là ví dụ về nguy hiểm cần báo nhanh.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "‘In daily life they use whistles to communicate short commands, but any Spanish sentence could be whistled.’ Silbo has proved particularly useful when fires have occurred on the island and rapid communication across large areas has been vital.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "communication",
+              "equivalent": "exchange of information"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q25",
+          "number": 25,
+          "prompt": "Future under threat because of new ____.",
+          "acceptedAnswers": [
+            "technology"
+          ],
+          "keywords": [
+            "technology"
+          ],
+          "explanationVi": "Công nghệ mới làm giảm nhu cầu huýt tin.",
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "But with modern communication technology now widely available, researchers say whistled languages like Silbo are threatened with extinction.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "technology",
+              "equivalent": "applied science"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t4-q26",
+          "number": 26,
+          "prompt": "Canaries’ authorities hoping to receive a UNESCO ____ to help preserve it.",
+          "acceptedAnswers": [
+            "award"
+          ],
+          "keywords": [
+            "award"
+          ],
+          "explanationVi": "Sự công nhận từ UNESCO giúp bảo tồn di sản.",
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "‘The local authorities are trying to get an award from the organisation to declare [Silbo Gomero] as something that should be preserved for humanity,’ Carreiras adds.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "declare",
+              "equivalent": "announce officially"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Silbo Gomero – the whistle ‘language’ of the Canary Islands",
+          "numbers": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      ],
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      }
+    }
+  ],
+  "answerSource": "https://can-ada.net/wp-content/uploads/2022/07/Cambridge-IELTS-15-Academic-Cambridge-Assessment-English.pdf#page=128",
+  "vocabulary": [
+    {
+      "term": "small",
+      "meaningEn": "limited in size",
+      "meaningVi": "nhỏ",
+      "question": 14
+    },
+    {
+      "term": "communication",
+      "meaningEn": "exchange of information",
+      "meaningVi": "giao tiếp",
+      "question": 15
+    },
+    {
+      "term": "brain",
+      "meaningEn": "organ of thought",
+      "meaningVi": "não bộ",
+      "question": 16
+    },
+    {
+      "term": "language",
+      "meaningEn": "system of communication",
+      "meaningVi": "ngôn ngữ",
+      "question": 17
+    },
+    {
+      "term": "information",
+      "meaningEn": "facts and details",
+      "meaningVi": "thông tin",
+      "question": 18
+    },
+    {
+      "term": "elementary schools",
+      "meaningEn": "primary schools",
+      "meaningVi": "trường tiểu học",
+      "question": 19
+    },
+    {
+      "term": "individual",
+      "meaningEn": "single organism",
+      "meaningVi": "cá thể",
+      "question": 20
+    },
+    {
+      "term": "increase",
+      "meaningEn": "grow or raise",
+      "meaningVi": "tăng",
+      "question": 21
+    },
+    {
+      "term": "increase",
+      "meaningEn": "grow or raise",
+      "meaningVi": "tăng",
+      "question": 22
+    },
+    {
+      "term": "communication",
+      "meaningEn": "exchange of information",
+      "meaningVi": "giao tiếp",
+      "question": 23
+    },
+    {
+      "term": "communication",
+      "meaningEn": "exchange of information",
+      "meaningVi": "giao tiếp",
+      "question": 24
+    },
+    {
+      "term": "technology",
+      "meaningEn": "applied science",
+      "meaningVi": "công nghệ",
+      "question": 25
+    },
+    {
+      "term": "declare",
+      "meaningEn": "announce officially",
+      "meaningVi": "tuyên bố",
+      "question": 26
+    }
+  ]
+}

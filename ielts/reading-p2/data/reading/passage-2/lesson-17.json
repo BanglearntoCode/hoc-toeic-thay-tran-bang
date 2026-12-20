@@ -1,0 +1,569 @@
+{
+  "id": "ielts-r-p2-c20-t1",
+  "title": "Bring elms to Britain",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 2,
+  "book": 20,
+  "test": 1,
+  "status": "published",
+  "types": [
+    "matching_information",
+    "matching_features",
+    "summary_completion"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "Around 25 million elms, accounting for 90% of all elm trees in the UK, died during the 1960s and '70s of Dutch elm disease. In the aftermath, the elm, once so dominant in the British landscape, was largely forgotten. However, there's now hope the elm may be reintroduced to the countryside of central and southern England. Any reintroduction will start from a very low base. 'The impact of the disease is difficult to picture if you hadn't seen what was there before,' says Matt Elliot of the Woodland Trust. 'You look at old photographs from the 1960s and it's only then that you realise the impact [elms had] ... They were significant, large trees... then they were gone.'"
+    },
+    {
+      "id": "p2",
+      "label": "B",
+      "text": "The disease is caused by a fungus that blocks the elms' vascular (water, nutrient and food transport) system, causing branches to wilt and die. A first epidemic, which occurred in the 1920s, gradually died down, but in the '70s a second epidemic was triggered by shipments of elm from Canada. The wood came in the form of logs destined for boat building and its intact bark was perfect for the elm bark beetles that spread the deadly fungus. This time, the beetles carried a much more virulent strain that destroyed the vast majority of British elms."
+    },
+    {
+      "id": "p3",
+      "label": "C",
+      "text": "Today, elms still exist in the southern English countryside but mostly only in low hedgerows between fields. 'We have millions of small elms in hedgerows but they get targeted by the beetle as soon as they reach a certain size,' says Karen Russell, co-author of the report 'Where we are with elm'. Once the trunk of the elm reaches 10-15 centimetres or so in diameter, it becomes a perfect size for beetles to lay eggs and for the fungus to take hold. Yet mature specimens have been identified, in counties such as Cambridgeshire, that are hundreds of years old, and have mysteriously escaped the epidemic."
+    },
+    {
+      "id": "p4",
+      "label": "",
+      "text": "The key, Russell says, is to identify and study those trees that have survived and work out why they stood tall when millions of others succumbed. Nevertheless, opportunities are limited as the number of these mature survivors is relatively small. 'What are the reasons for their survival?' asks Russell. 'Avoidance, tolerance, resistance? We don't know where the balance lies between the three. I don't see how it can be entirely down to luck.'"
+    },
+    {
+      "id": "p5",
+      "label": "D",
+      "text": "For centuries, elm ran a close second to oak as the hardwood tree of choice in Britain and was in many instances the most prominent tree in the landscape. Not only was elm common in European forests, it became a key component of birch, ash and hazel woodlands. The use of elm is thought to go back to the Bronze Age, when it was widely used for tools. Elm was also the preferred material for shields and early swords. In the 18th century, it was planted more widely and its wood was used for items such as storage crates and flooring. It was also suitable for items that experienced high levels of impact and was used to build the keel of the 19th-century sailing ship Cutty Sark as well as mining equipment."
+    },
+    {
+      "id": "p6",
+      "label": "E",
+      "text": "Given how ingrained elm is in British culture, it's unsurprising the tree has many advocates. Amongst them is Peter Bourne of the National Elm Collection in Brighton. 'I saw Dutch elm disease unfold as a small boy,' he says. 'The elm seemed to be part of rural England, but I remember watching trees just lose their leaves and that really stayed with me.' Today, the city of Brighton's elms total about 17,000. Local factors appear to have contributed to their survival. Strong winds from the sea make it difficult for the determined elm bark beetle to attack this coastal city's elm population. However, the situation is precarious. 'The beetles can just march in if we're not careful, as the threat is right on our doorstep,' says Bourne."
+    },
+    {
+      "id": "p7",
+      "label": "F",
+      "text": "Any prospect of the elm returning relies heavily on trees being either resistant to, or tolerant of, the disease. This means a widespread reintroduction would involve existing or new hybrid strains derived from resistant, generally non-native elm species. A new generation of seedlings have been bred and tested to see if they can withstand the fungus by cutting a small slit on the bark and injecting a tiny amount of the pathogen. 'The effects are very quick,' says Russell. 'You return in four to six weeks and trees that are resistant show no symptoms, whereas those that are susceptible show leaf loss and may even have died completely.'"
+    },
+    {
+      "id": "p8",
+      "label": "G",
+      "text": "All of this raises questions of social acceptance, acknowledges Russell. 'If we're putting elm back into the landscape, a small element of it is not native are we bothered about that?' For her, the environmental case for reintroducing elm is strong. 'They will host wildlife, which is a good thing.' Others are more wary. 'On the face of it, it seems like a good idea,' says Elliot. The problem, he suggests, is that, 'You're replacing a native species with a horticultural analogue*. You're effectively cloning.' There's also the risk of introducing new diseases. Rather than plant new elms, the Woodland Trust emphasises providing space to those elms that have survived independently. 'Sometimes the best thing you can do is just give nature time to recover over time, you might get resistance,' says Elliot."
+    },
+    {
+      "id": "p9",
+      "label": "",
+      "text": "* horticultural analogue: a cultivated plant species that is genetically similar to an existing species"
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p2-c20-t1-g14",
+      "type": "matching_information",
+      "range": [
+        14,
+        18
+      ],
+      "instruction": "Which section contains the following information? Choose the correct letter. You may use a letter more than once.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t1-q14",
+          "number": 14,
+          "prompt": "reference to the research problems that arise from there being only a few surviving large elms",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "countryside"
+          ],
+          "explanationVi": "Quá ít cây trưởng thành sống sót gây khó cho nghiên cứu.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "Today, elms still exist in the southern English countryside but mostly only in low hedgerows between fields. 'We have millions of small elms in hedgerows but they get targeted by the beetle as soon as they reach a certain size,' says Karen Russell, co-author of the report 'Where we are with elm'.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "certain",
+              "equivalent": "particular"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q15",
+          "number": 15,
+          "prompt": "details of a difference of opinion about the value of reintroducing elms to Britain",
+          "acceptedAnswers": [
+            "G"
+          ],
+          "keywords": [
+            "reintroducing"
+          ],
+          "explanationVi": "Đoạn kết trình bày các quan điểm trái chiều về tái trồng.",
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "All of this raises questions of social acceptance, acknowledges Russell. 'If we're putting elm back into the landscape, a small element of it is not native are we bothered about that?' For her, the environmental case for reintroducing elm is strong. 'They will host wildlife, which is a good thing.' Others are more wary. 'On the face of it, it seems like a good idea,' says Elliot.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "environmental",
+              "equivalent": "related to nature"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q16",
+          "number": 16,
+          "prompt": "reference to how Dutch elm disease was brought into Britain",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "disease"
+          ],
+          "explanationVi": "Gỗ nhập khẩu là đường lây bệnh vào Anh.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "The disease is caused by a fungus that blocks the elms' vascular (water, nutrient and food transport) system, causing branches to wilt and die.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "transport",
+              "equivalent": "move goods"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q17",
+          "number": 17,
+          "prompt": "a description of the conditions that have enabled a location in Britain to escape Dutch elm disease",
+          "acceptedAnswers": [
+            "E"
+          ],
+          "keywords": [
+            "strong winds"
+          ],
+          "explanationVi": "Đặc điểm địa lý bảo vệ một khu vực khỏi dịch.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Strong winds from the sea make it difficult for the determined elm bark beetle to attack this coastal city's elm population.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "population",
+              "equivalent": "inhabitants"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q18",
+          "number": 18,
+          "prompt": "reference to the stage at which young elms become vulnerable to Dutch elm disease",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "beetles"
+          ],
+          "explanationVi": "Ở một kích thước nhất định cây non bắt đầu dễ bị tấn công.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "Once the trunk of the elm reaches 10-15 centimetres or so in diameter, it becomes a perfect size for beetles to lay eggs and for the fungus to take hold.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "trunk",
+              "equivalent": "main stem of a tree"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Section A",
+        "B": "Section B",
+        "C": "Section C",
+        "D": "Section D",
+        "E": "Section E",
+        "F": "Section F",
+        "G": "Section G"
+      },
+      "sections": [
+        {
+          "title": "Bring elms to Britain",
+          "numbers": [
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c20-t1-g19",
+      "type": "matching_features",
+      "range": [
+        19,
+        23
+      ],
+      "instruction": "Match each statement with the correct entry in the list. Choose the corresponding letter.",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t1-q19",
+          "number": 19,
+          "prompt": "If a tree gets infected with Dutch elm disease, the damage rapidly becomes visible.",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "Russell"
+          ],
+          "explanationVi": "Russell nói về dấu hiệu nhiễm bệnh có thể nhận biết.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "Today, elms still exist in the southern English countryside but mostly only in low hedgerows between fields. 'We have millions of small elms in hedgerows but they get targeted by the beetle as soon as they reach a certain size,' says Karen Russell, co-author of the report 'Where we are with elm'.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "certain",
+              "equivalent": "particular"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q20",
+          "number": 20,
+          "prompt": "It may be better to wait and see if the mature elms that have survived continue to flourish.",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "Elliot"
+          ],
+          "explanationVi": "Elliot đề nghị theo dõi cây trưởng thành còn sống trước khi can thiệp.",
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "Rather than plant new elms, the Woodland Trust emphasises providing space to those elms that have survived independently. 'Sometimes the best thing you can do is just give nature time to recover over time, you might get resistance,' says Elliot.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "nature",
+              "equivalent": "essential character or natural world"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q21",
+          "number": 21,
+          "prompt": "There must be an explanation for the survival of some mature elms.",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "Russell"
+          ],
+          "explanationVi": "Russell cho rằng cần tìm lý do cây trưởng thành sống sót.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Nevertheless, opportunities are limited as the number of these mature survivors is relatively small. 'What are the reasons for their survival?' asks Russell. 'Avoidance, tolerance, resistance?",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "survival",
+              "equivalent": "continued existence"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q22",
+          "number": 22,
+          "prompt": "We need to be aware that insects carrying Dutch elm disease are not very far away.",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "doorstep"
+          ],
+          "explanationVi": "Bourne nhắc bọ mang bệnh vẫn ở gần.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "However, the situation is precarious. 'The beetles can just march in if we're not careful, as the threat is right on our doorstep,' says Bourne.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "situation",
+              "equivalent": "set of circumstances"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q23",
+          "number": 23,
+          "prompt": "You understand the effect Dutch elm disease has had when you see evidence of how prominent the tree once was.",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "Elliot"
+          ],
+          "explanationVi": "Ảnh xưa giúp Elliot thấy quy mô thiệt hại.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "Any reintroduction will start from a very low base. 'The impact of the disease is difficult to picture if you hadn't seen what was there before,' says Matt Elliot of the Woodland Trust. 'You look at old photographs from the 1960s and it's only then that you realise the impact [elms had] ...",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "difficult",
+              "equivalent": "not easy"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Matt Elliot",
+        "B": "Karen Russell",
+        "C": "Peter Bourne"
+      },
+      "sections": [
+        {
+          "title": "Bring elms to Britain",
+          "numbers": [
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c20-t1-g24",
+      "type": "summary_completion",
+      "range": [
+        24,
+        26
+      ],
+      "instruction": "Complete the summary. Choose ONE WORD ONLY from the passage for each answer.",
+      "options": [],
+      "maxWords": 1,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t1-q24",
+          "number": 24,
+          "prompt": "For hundreds of years, the only tree that was more popular in Britain than elm was ____.",
+          "acceptedAnswers": [
+            "oak"
+          ],
+          "keywords": [
+            "oak"
+          ],
+          "explanationVi": "Chỉ cây sồi từng phổ biến hơn du.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "For centuries, elm ran a close second to oak as the hardwood tree of choice in Britain and was in many instances the most prominent tree in the landscape.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "prominent",
+              "equivalent": "well known"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q25",
+          "number": 25,
+          "prompt": "In the 18th century, elm was grown to provide wood for boxes and ____.",
+          "acceptedAnswers": [
+            "flooring"
+          ],
+          "keywords": [
+            "flooring"
+          ],
+          "explanationVi": "Gỗ du làm hộp và vật liệu lát sàn.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "In the 18th century, it was planted more widely and its wood was used for items such as storage crates and flooring.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "century",
+              "equivalent": "a hundred years"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t1-q26",
+          "number": 26,
+          "prompt": "The Cutty Sark’s ____ was also constructed from elm.",
+          "acceptedAnswers": [
+            "keel"
+          ],
+          "keywords": [
+            "keel"
+          ],
+          "explanationVi": "Phần sống tàu Cutty Sark được làm từ gỗ du.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "It was also suitable for items that experienced high levels of impact and was used to build the keel of the 19th-century sailing ship Cutty Sark as well as mining equipment.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "equipment",
+              "equivalent": "tools for a task"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Bring elms to Britain",
+          "numbers": [
+            24,
+            25,
+            26
+          ]
+        }
+      ],
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      }
+    }
+  ],
+  "answerSource": "https://voxcel.org/wp-content/uploads/2025/08/ANSWERS-ACADEMIC-BOOK-20-TEST-1.pdf#page=1",
+  "vocabulary": [
+    {
+      "term": "certain",
+      "meaningEn": "particular",
+      "meaningVi": "nhất định",
+      "question": 14
+    },
+    {
+      "term": "environmental",
+      "meaningEn": "related to nature",
+      "meaningVi": "thuộc môi trường",
+      "question": 15
+    },
+    {
+      "term": "transport",
+      "meaningEn": "move goods",
+      "meaningVi": "vận chuyển",
+      "question": 16
+    },
+    {
+      "term": "population",
+      "meaningEn": "inhabitants",
+      "meaningVi": "dân số",
+      "question": 17
+    },
+    {
+      "term": "trunk",
+      "meaningEn": "main stem of a tree",
+      "meaningVi": "thân cây",
+      "question": 18
+    },
+    {
+      "term": "certain",
+      "meaningEn": "particular",
+      "meaningVi": "nhất định",
+      "question": 19
+    },
+    {
+      "term": "nature",
+      "meaningEn": "essential character or natural world",
+      "meaningVi": "bản chất hoặc tự nhiên",
+      "question": 20
+    },
+    {
+      "term": "survival",
+      "meaningEn": "continued existence",
+      "meaningVi": "sự sống sót",
+      "question": 21
+    },
+    {
+      "term": "situation",
+      "meaningEn": "set of circumstances",
+      "meaningVi": "tình huống",
+      "question": 22
+    },
+    {
+      "term": "difficult",
+      "meaningEn": "not easy",
+      "meaningVi": "khó khăn",
+      "question": 23
+    },
+    {
+      "term": "prominent",
+      "meaningEn": "well known",
+      "meaningVi": "nổi bật",
+      "question": 24
+    },
+    {
+      "term": "century",
+      "meaningEn": "a hundred years",
+      "meaningVi": "thế kỷ",
+      "question": 25
+    },
+    {
+      "term": "equipment",
+      "meaningEn": "tools for a task",
+      "meaningVi": "trang thiết bị",
+      "question": 26
+    }
+  ]
+}

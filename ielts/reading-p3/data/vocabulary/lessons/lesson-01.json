@@ -1,0 +1,869 @@
+{
+  "lessonId": "ielts-r-p3-c15-t1",
+  "items": [
+    {
+      "wordId": "discover-v",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 36,
+      "surfaceForm": "discover",
+      "sourceSentence": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Museums introduce visitors to art they might never discover.",
+      "exampleVi": "Bảo tàng giới thiệu những tác phẩm du khách có thể chẳng bao giờ tìm thấy.",
+      "review": {
+        "prompt": "Our desire to ____, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+        "answer": "discover"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "new-adj",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 66,
+      "surfaceForm": "new",
+      "sourceSentence": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our new approach to artificial intelligence puts human needs first.",
+      "exampleVi": "Cách tiếp cận mới của chúng tôi về trí tuệ nhân tạo đặt nhu cầu con người lên trước.",
+      "review": {
+        "prompt": "Our desire to discover, and then share that ____-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+        "answer": "new"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "knowledge-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 76,
+      "surfaceForm": "knowledge",
+      "sourceSentence": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our lecturer has extensive knowledge of law.",
+      "exampleVi": "Giảng viên của chúng tôi có kiến thức sâu rộng về luật.",
+      "review": {
+        "prompt": "Our desire to discover, and then share that new-found ____, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+        "answer": "knowledge"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "part-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 90,
+      "surfaceForm": "part",
+      "sourceSentence": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Each part of the engine has a specific role.",
+      "exampleVi": "Mỗi bộ phận của động cơ có một vai trò cụ thể.",
+      "review": {
+        "prompt": "Our desire to discover, and then share that new-found knowledge, is ____ of what makes us human — indeed, this has played an important ____ in our success as a species.",
+        "answer": "part"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "human-adj",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 112,
+      "surfaceForm": "human",
+      "sourceSentence": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our new approach to artificial intelligence puts human needs first.",
+      "exampleVi": "Cách tiếp cận mới của chúng tôi về trí tuệ nhân tạo đặt nhu cầu con người lên trước.",
+      "review": {
+        "prompt": "Our desire to discover, and then share that new-found knowledge, is part of what makes us ____ — indeed, this has played an important part in our success as a species.",
+        "answer": "human"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "important-adj",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 147,
+      "surfaceForm": "important",
+      "sourceSentence": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "First, identify the most important point in the text.",
+      "exampleVi": "Trước tiên, hãy xác định ý quan trọng nhất trong văn bản.",
+      "review": {
+        "prompt": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an ____ part in our success as a species.",
+        "answer": "important"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "success-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 169,
+      "surfaceForm": "success",
+      "sourceSentence": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The expectation of success can influence behaviour.",
+      "exampleVi": "Kỳ vọng thành công có thể ảnh hưởng đến hành vi.",
+      "review": {
+        "prompt": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our ____ as a species.",
+        "answer": "success"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "species-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 182,
+      "surfaceForm": "species",
+      "sourceSentence": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a species.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The origin of this species remains unknown.",
+      "exampleVi": "Nguồn gốc loài này vẫn chưa được biết.",
+      "review": {
+        "prompt": "Our desire to discover, and then share that new-found knowledge, is part of what makes us human — indeed, this has played an important part in our success as a ____.",
+        "answer": "species"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "value-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 346,
+      "surfaceForm": "value",
+      "sourceSentence": "Long before the first caveman slumped down beside the fire and grunted news that there were plenty of wildebeest over yonder, our ancestors had learnt the value of sending out scouts to investigate the unknown.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Accuracy is a core scientific value.",
+      "exampleVi": "Tính chính xác là giá trị khoa học cốt lõi.",
+      "review": {
+        "prompt": "Long before the first caveman slumped down beside the fire and grunted news that there were plenty of wildebeest over yonder, our ancestors had learnt the ____ of sending out scouts to investigate the unknown.",
+        "answer": "value"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "spread-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 462,
+      "surfaceForm": "spread",
+      "sourceSentence": "This questing nature of ours undoubtedly helped our species spread around the globe, just as it nowadays no doubt helps the last nomadic Penan maintain their existence in the depleted forests of Borneo, and a visitor negotiate the subways of New York.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The popularity of cycling helped the idea spread.",
+      "exampleVi": "Việc đạp xe được ưa chuộng giúp ý tưởng lan rộng.",
+      "review": {
+        "prompt": "This questing nature of ours undoubtedly helped our species ____ around the globe, just as it nowadays no doubt helps the last nomadic Penan maintain their existence in the depleted forests of Borneo, and a visitor negotiate the subways of New York.",
+        "answer": "spread"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "think-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 30,
+      "surfaceForm": "think",
+      "sourceSentence": "Over the years, we’ve come to think of explorers as a peculiar breed — different from the rest of us, different from those of us who are merely ‘well travelled’, even; and perhaps there is a type of person more suited to seeking out the new, a type of caveman more inclined to risk venturing out.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q28"
+      ],
+      "exampleEn": "What do you think of this theory?",
+      "exampleVi": "Bạn nghĩ gì về lý thuyết này?",
+      "review": {
+        "prompt": "Over the years, we’ve come to ____ of explorers as a peculiar breed — different from the rest of us, different from those of us who are merely ‘well travelled’, even; and perhaps there is a type of person more suited to seeking out the new, a type of caveman more inclined to risk venturing out.",
+        "answer": "think"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "person-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 199,
+      "surfaceForm": "person",
+      "sourceSentence": "Over the years, we’ve come to think of explorers as a peculiar breed — different from the rest of us, different from those of us who are merely ‘well travelled’, even; and perhaps there is a type of person more suited to seeking out the new, a type of caveman more inclined to risk venturing out.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q28"
+      ],
+      "exampleEn": "An effective system requires effort from every person.",
+      "exampleVi": "Một hệ thống hiệu quả đòi hỏi nỗ lực của mỗi người.",
+      "review": {
+        "prompt": "Over the years, we’ve come to think of explorers as a peculiar breed — different from the rest of us, different from those of us who are merely ‘well travelled’, even; and perhaps there is a type of ____ more suited to seeking out the new, a type of caveman more inclined to risk venturing out.",
+        "answer": "person"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "land-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 85,
+      "surfaceForm": "land",
+      "sourceSentence": "Thomas Hardy set some of his novels in Egdon Heath, a fictional area of uncultivated land, and used the landscape to suggest the desires and fears of his characters.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q29"
+      ],
+      "exampleEn": "The land is suitable for farming.",
+      "exampleVi": "Vùng đất này thích hợp cho nông nghiệp.",
+      "review": {
+        "prompt": "Thomas Hardy set some of his novels in Egdon Heath, a fictional area of uncultivated ____, and used the landscape to suggest the desires and fears of his characters.",
+        "answer": "land"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "suggest-v",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 117,
+      "surfaceForm": "suggest",
+      "sourceSentence": "Thomas Hardy set some of his novels in Egdon Heath, a fictional area of uncultivated land, and used the landscape to suggest the desires and fears of his characters.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q29"
+      ],
+      "exampleEn": "The findings suggest a link between sleep and learning.",
+      "exampleVi": "Các phát hiện gợi ý mối liên hệ giữa giấc ngủ và việc học.",
+      "review": {
+        "prompt": "Thomas Hardy set some of his novels in Egdon Heath, a fictional area of uncultivated land, and used the landscape to ____ the desires and fears of his characters.",
+        "answer": "suggest"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "fear-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 141,
+      "surfaceForm": "fears",
+      "sourceSentence": "Thomas Hardy set some of his novels in Egdon Heath, a fictional area of uncultivated land, and used the landscape to suggest the desires and fears of his characters.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q29"
+      ],
+      "exampleEn": "Fear is a major factor in this decision.",
+      "exampleVi": "Nỗi sợ là yếu tố chính trong quyết định này.",
+      "review": {
+        "prompt": "Thomas Hardy set some of his novels in Egdon Heath, a fictional area of uncultivated land, and used the landscape to suggest the desires and ____ of his characters.",
+        "answer": "fears"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "matter-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 185,
+      "surfaceForm": "matters",
+      "sourceSentence": "He is delving into matters we all recognise because they are common to humanity.",
+      "linkedQuestionIds": [],
+      "exampleEn": "What does this word mean in a legal matter?",
+      "exampleVi": "Từ này có nghĩa gì trong một vấn đề pháp lý?",
+      "review": {
+        "prompt": "He is delving into ____ we all recognise because they are common to humanity.",
+        "answer": "matters"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "recognise-v",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 200,
+      "surfaceForm": "recognise",
+      "sourceSentence": "He is delving into matters we all recognise because they are common to humanity.",
+      "linkedQuestionIds": [],
+      "exampleEn": "New technology helps drivers recognise hazards.",
+      "exampleVi": "Công nghệ mới giúp tài xế nhận ra nguy hiểm.",
+      "review": {
+        "prompt": "He is delving into matters we all ____ because they are common to humanity.",
+        "answer": "recognise"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "common-adj",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 227,
+      "surfaceForm": "common",
+      "sourceSentence": "He is delving into matters we all recognise because they are common to humanity.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Clear communication is a common goal for the whole team.",
+      "exampleVi": "Giao tiếp rõ ràng là mục tiêu chung của cả nhóm.",
+      "review": {
+        "prompt": "He is delving into matters we all recognise because they are ____ to humanity.",
+        "answer": "common"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "remote-a",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 305,
+      "surfaceForm": "remote",
+      "sourceSentence": "This is surely an act of exploration, and into a world as remote as the author chooses.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The birds live in a remote habitat.",
+      "exampleVi": "Những con chim sống ở một sinh cảnh xa xôi.",
+      "review": {
+        "prompt": "This is surely an act of exploration, and into a world as ____ as the author chooses.",
+        "answer": "remote"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "author-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 319,
+      "surfaceForm": "author",
+      "sourceSentence": "This is surely an act of exploration, and into a world as remote as the author chooses.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The author offers an unusual explanation.",
+      "exampleVi": "Tác giả đưa ra một cách giải thích khác thường.",
+      "review": {
+        "prompt": "This is surely an act of exploration, and into a world as remote as the ____ chooses.",
+        "answer": "author"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "existence-n",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 429,
+      "surfaceForm": "existence",
+      "sourceSentence": "Explorer and travel writer Peter Fleming talks of the moment when the explorer returns to the existence he has left behind with his loved ones.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q34"
+      ],
+      "exampleEn": "Researchers confirmed the existence of a colony.",
+      "exampleVi": "Các nhà nghiên cứu xác nhận có một quần thể.",
+      "review": {
+        "prompt": "Explorer and travel writer Peter Fleming talks of the moment when the explorer returns to the ____ he has left behind with his loved ones.",
+        "answer": "existence"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "background-n",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 639,
+      "surfaceForm": "background",
+      "sourceSentence": "The traveller ‘who has for weeks or months seen himself only as a puny and irrelevant alien crawling laboriously over a country in which he has no roots and no background, suddenly encounters his other self, a relatively solid figure, with a place in the minds of certain people’.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Her cultural background is a source of inspiration.",
+      "exampleVi": "Nền tảng văn hóa là nguồn cảm hứng của cô ấy.",
+      "review": {
+        "prompt": "The traveller ‘who has for weeks or months seen himself only as a puny and irrelevant alien crawling laboriously over a country in which he has no roots and no ____, suddenly encounters his other self, a relatively solid figure, with a place in the minds of certain people’.",
+        "answer": "background"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "encounter-v",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 660,
+      "surfaceForm": "encounters",
+      "sourceSentence": "The traveller ‘who has for weeks or months seen himself only as a puny and irrelevant alien crawling laboriously over a country in which he has no roots and no background, suddenly encounters his other self, a relatively solid figure, with a place in the minds of certain people’.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The issues we encounter represent a wider problem.",
+      "exampleVi": "Những khó khăn chúng ta gặp phản ánh một vấn đề lớn hơn.",
+      "review": {
+        "prompt": "The traveller ‘who has for weeks or months seen himself only as a puny and irrelevant alien crawling laboriously over a country in which he has no roots and no background, suddenly ____ his other self, a relatively solid figure, with a place in the minds of certain people’.",
+        "answer": "encounters"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "certain-adj",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 743,
+      "surfaceForm": "certain",
+      "sourceSentence": "The traveller ‘who has for weeks or months seen himself only as a puny and irrelevant alien crawling laboriously over a country in which he has no roots and no background, suddenly encounters his other self, a relatively solid figure, with a place in the minds of certain people’.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Are you certain that you want to choose this course?",
+      "exampleVi": "Bạn có chắc mình muốn chọn khóa học này không?",
+      "review": {
+        "prompt": "The traveller ‘who has for weeks or months seen himself only as a puny and irrelevant alien crawling laboriously over a country in which he has no roots and no background, suddenly encounters his other self, a relatively solid figure, with a place in the minds of ____ people’.",
+        "answer": "certain"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "aim-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 128,
+      "surfaceForm": "aimed",
+      "sourceSentence": "In this book about the exploration of the earth’s surface, I have confined myself to those whose travels were real and who also aimed at more than personal discovery.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q40"
+      ],
+      "exampleEn": "Teams that aim to win depend on cooperation.",
+      "exampleVi": "Đội muốn thắng phụ thuộc vào sự hợp tác.",
+      "review": {
+        "prompt": "In this book about the exploration of the earth’s surface, I have confined myself to those whose travels were real and who also ____ at more than personal discovery.",
+        "answer": "aimed"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "personal-adj",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 147,
+      "surfaceForm": "personal",
+      "sourceSentence": "In this book about the exploration of the earth’s surface, I have confined myself to those whose travels were real and who also aimed at more than personal discovery.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q40"
+      ],
+      "exampleEn": "Personal experience may explain this extreme reaction.",
+      "exampleVi": "Trải nghiệm cá nhân có thể giải thích phản ứng cực đoan này.",
+      "review": {
+        "prompt": "In this book about the exploration of the earth’s surface, I have confined myself to those whose travels were real and who also aimed at more than ____ discovery.",
+        "answer": "personal"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "problem-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 203,
+      "surfaceForm": "problem",
+      "sourceSentence": "But that still left me with another problem: the word ‘explorer’ has become associated with a past era.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The first step in the process is to define the problem.",
+      "exampleVi": "Bước đầu tiên trong quy trình là xác định vấn đề.",
+      "review": {
+        "prompt": "But that still left me with another ____: the word ‘explorer’ has become associated with a past era.",
+        "answer": "problem"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "associate-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 243,
+      "surfaceForm": "associated",
+      "sourceSentence": "But that still left me with another problem: the word ‘explorer’ has become associated with a past era.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Many students associate exams with stress.",
+      "exampleVi": "Nhiều học sinh liên hệ các kỳ thi với sự căng thẳng.",
+      "review": {
+        "prompt": "But that still left me with another problem: the word ‘explorer’ has become ____ with a past era.",
+        "answer": "associated"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "century-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 347,
+      "surfaceForm": "century",
+      "sourceSentence": "We think back to a golden age, as if exploration peaked somehow in the 19th century — as if the process of discovery is now on the decline, though the truth is that we have named only one and a half million of this planet’s species, and there may be more than 10 million — and that’s not including bacteria.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q30"
+      ],
+      "exampleEn": "The central library opened a century ago.",
+      "exampleVi": "Thư viện trung tâm mở cửa cách đây một thế kỷ.",
+      "review": {
+        "prompt": "We think back to a golden age, as if exploration peaked somehow in the 19th ____ — as if the process of discovery is now on the decline, though the truth is that we have named only one and a half million of this planet’s species, and there may be more than 10 million — and that’s not including bacteria.",
+        "answer": "century"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "process-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 367,
+      "surfaceForm": "process",
+      "sourceSentence": "We think back to a golden age, as if exploration peaked somehow in the 19th century — as if the process of discovery is now on the decline, though the truth is that we have named only one and a half million of this planet’s species, and there may be more than 10 million — and that’s not including bacteria.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q30"
+      ],
+      "exampleEn": "The first step in the process is to define the problem.",
+      "exampleVi": "Bước đầu tiên trong quy trình là xác định vấn đề.",
+      "review": {
+        "prompt": "We think back to a golden age, as if exploration peaked somehow in the 19th century — as if the ____ of discovery is now on the decline, though the truth is that we have named only one and a half million of this planet’s species, and there may be more than 10 million — and that’s not including bacteria.",
+        "answer": "process"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "include-v",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 559,
+      "surfaceForm": "including",
+      "sourceSentence": "We think back to a golden age, as if exploration peaked somehow in the 19th century — as if the process of discovery is now on the decline, though the truth is that we have named only one and a half million of this planet’s species, and there may be more than 10 million — and that’s not including bacteria.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q30"
+      ],
+      "exampleEn": "Competitive markets often include small firms.",
+      "exampleVi": "Thị trường cạnh tranh thường có cả công ty nhỏ.",
+      "review": {
+        "prompt": "We think back to a golden age, as if exploration peaked somehow in the 19th century — as if the process of discovery is now on the decline, though the truth is that we have named only one and a half million of this planet’s species, and there may be more than 10 million — and that’s not ____ bacteria.",
+        "answer": "including"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "understand-v",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 722,
+      "surfaceForm": "understand",
+      "sourceSentence": "We have scarcely mapped the ocean floors, and know even less about ourselves; we fully understand the workings of only 10 per cent of our brains.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We need to understand how these machines work.",
+      "exampleVi": "Chúng ta cần hiểu cách các máy này hoạt động.",
+      "review": {
+        "prompt": "We have scarcely mapped the ocean floors, and know even less about ourselves; we fully ____ the workings of only 10 per cent of our brains.",
+        "answer": "understand"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "useful-adj",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 233,
+      "surfaceForm": "useful",
+      "sourceSentence": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q27",
+        "ielts-r-p3-c15-t1-q33",
+        "ielts-r-p3-c15-t1-q35",
+        "ielts-r-p3-c15-t1-q36",
+        "ielts-r-p3-c15-t1-q37"
+      ],
+      "exampleEn": "Logical reasoning is a useful skill.",
+      "exampleVi": "Tư duy logic là một kỹ năng hữu ích.",
+      "review": {
+        "prompt": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically ____.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.",
+        "answer": "useful"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "information-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 524,
+      "surfaceForm": "information",
+      "sourceSentence": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q27",
+        "ielts-r-p3-c15-t1-q33",
+        "ielts-r-p3-c15-t1-q35",
+        "ielts-r-p3-c15-t1-q36",
+        "ielts-r-p3-c15-t1-q37"
+      ],
+      "exampleEn": "Pay attention to the information available on the map.",
+      "exampleVi": "Hãy chú ý đến thông tin có trên bản đồ.",
+      "review": {
+        "prompt": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records ____ about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back ____ from a remote place regardless of any great self-discovery.",
+        "answer": "information"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "report-v",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 566,
+      "surfaceForm": "reports",
+      "sourceSentence": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q27",
+        "ielts-r-p3-c15-t1-q33",
+        "ielts-r-p3-c15-t1-q35",
+        "ielts-r-p3-c15-t1-q36",
+        "ielts-r-p3-c15-t1-q37"
+      ],
+      "exampleEn": "One inhabitant agreed to report the incident.",
+      "exampleVi": "Một cư dân đồng ý báo cáo sự việc.",
+      "review": {
+        "prompt": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and ____ back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.",
+        "answer": "reports"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "change-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 596,
+      "surfaceForm": "changes",
+      "sourceSentence": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q27",
+        "ielts-r-p3-c15-t1-q33",
+        "ielts-r-p3-c15-t1-q35",
+        "ielts-r-p3-c15-t1-q36",
+        "ielts-r-p3-c15-t1-q37"
+      ],
+      "exampleEn": "This advance in science could change the way we learn.",
+      "exampleVi": "Bước tiến khoa học này có thể thay đổi cách chúng ta học.",
+      "review": {
+        "prompt": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer ____ the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.",
+        "answer": "changes"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "place-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 915,
+      "surfaceForm": "place",
+      "sourceSentence": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q27",
+        "ielts-r-p3-c15-t1-q33",
+        "ielts-r-p3-c15-t1-q35",
+        "ielts-r-p3-c15-t1-q36",
+        "ielts-r-p3-c15-t1-q37"
+      ],
+      "exampleEn": "The park is a popular place to exercise.",
+      "exampleVi": "Công viên là địa điểm tập thể dục được nhiều người ưa thích.",
+      "review": {
+        "prompt": "Ran Fiennes, dubbed the ‘greatest living explorer’, said, ‘An explorer is someone who has done something that no human has done before — and also done something scientifically useful.’ Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: ‘You have to have gone somewhere new,’ Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called ‘tribal’ peoples, said, ‘A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.’ Wilfred Thesiger, who crossed Arabia’s Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, ‘If I’d gone across by camel when I could have gone by car, it would have been a stunt.’ To him, exploration meant bringing back information from a remote ____ regardless of any great self-discovery.",
+        "answer": "place"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "different-adj",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 28,
+      "surfaceForm": "different",
+      "sourceSentence": "Each definition is slightly different — and tends to reflect the field of endeavour of each pioneer.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q31"
+      ],
+      "exampleEn": "It is difficult to judge distance in different weather conditions.",
+      "exampleVi": "Rất khó ước lượng khoảng cách trong các điều kiện thời tiết khác nhau.",
+      "review": {
+        "prompt": "Each definition is slightly ____ — and tends to reflect the field of endeavour of each pioneer.",
+        "answer": "different"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "field-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 65,
+      "surfaceForm": "field",
+      "sourceSentence": "Each definition is slightly different — and tends to reflect the field of endeavour of each pioneer.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q31"
+      ],
+      "exampleEn": "A researcher in this field must find reliable data.",
+      "exampleVi": "Một nhà nghiên cứu trong lĩnh vực này phải tìm dữ liệu đáng tin cậy.",
+      "review": {
+        "prompt": "Each definition is slightly different — and tends to reflect the ____ of endeavour of each pioneer.",
+        "answer": "field"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "pioneer-v",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 92,
+      "surfaceForm": "pioneer",
+      "sourceSentence": "Each definition is slightly different — and tends to reflect the field of endeavour of each pioneer.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q31"
+      ],
+      "exampleEn": "Reliable data help scientists pioneer new methods.",
+      "exampleVi": "Dữ liệu tin cậy giúp nhà khoa học đi đầu trong phương pháp mới.",
+      "review": {
+        "prompt": "Each definition is slightly different — and tends to reflect the field of endeavour of each ____.",
+        "answer": "pioneer"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "prominent-a",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 138,
+      "surfaceForm": "prominent",
+      "sourceSentence": "It was the same whoever I asked: the prominent historian would say exploration was a thing of the past, the cutting-edge scientist would say it was of the present.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The renowned artist became a prominent activist.",
+      "exampleVi": "Nghệ sĩ nổi tiếng trở thành nhà hoạt động nổi bật.",
+      "review": {
+        "prompt": "It was the same whoever I asked: the ____ historian would say exploration was a thing of the past, the cutting-edge scientist would say it was of the present.",
+        "answer": "prominent"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "scientist-n",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 222,
+      "surfaceForm": "scientist",
+      "sourceSentence": "It was the same whoever I asked: the prominent historian would say exploration was a thing of the past, the cutting-edge scientist would say it was of the present.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The scientist received international recognition for her research.",
+      "exampleVi": "Nhà khoa học được quốc tế công nhận nhờ nghiên cứu của bà.",
+      "review": {
+        "prompt": "It was the same whoever I asked: the prominent historian would say exploration was a thing of the past, the cutting-edge ____ would say it was of the present.",
+        "answer": "scientist"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "particular-a",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 300,
+      "surfaceForm": "particular",
+      "sourceSentence": "They each set their own particular criteria; the common factor in their approach being that they all had, unlike many of us who simply enjoy travel or discovering new things, both a very definite objective from the outset and also a desire to record their findings.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Chefs combine ingredients in a particular order.",
+      "exampleVi": "Đầu bếp kết hợp nguyên liệu theo thứ tự cụ thể.",
+      "review": {
+        "prompt": "They each set their own ____ criteria; the common factor in their approach being that they all had, unlike many of us who simply enjoy travel or discovering new things, both a very definite objective from the outset and also a desire to record their findings.",
+        "answer": "particular"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "factor-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 332,
+      "surfaceForm": "factor",
+      "sourceSentence": "They each set their own particular criteria; the common factor in their approach being that they all had, unlike many of us who simply enjoy travel or discovering new things, both a very definite objective from the outset and also a desire to record their findings.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Fear is a major factor in this decision.",
+      "exampleVi": "Nỗi sợ là yếu tố chính trong quyết định này.",
+      "review": {
+        "prompt": "They each set their own particular criteria; the common ____ in their approach being that they all had, unlike many of us who simply enjoy travel or discovering new things, both a very definite objective from the outset and also a desire to record their findings.",
+        "answer": "factor"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "approach-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 348,
+      "surfaceForm": "approach",
+      "sourceSentence": "They each set their own particular criteria; the common factor in their approach being that they all had, unlike many of us who simply enjoy travel or discovering new things, both a very definite objective from the outset and also a desire to record their findings.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our new approach to artificial intelligence puts human needs first.",
+      "exampleVi": "Cách tiếp cận mới của chúng tôi về trí tuệ nhân tạo đặt nhu cầu con người lên trước.",
+      "review": {
+        "prompt": "They each set their own particular criteria; the common factor in their ____ being that they all had, unlike many of us who simply enjoy travel or discovering new things, both a very definite objective from the outset and also a desire to record their findings.",
+        "answer": "approach"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "declare-v",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 9,
+      "surfaceForm": "declare",
+      "sourceSentence": "I'd best declare my own bias.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Officials must declare any funding for scientific work.",
+      "exampleVi": "Giới chức phải công bố mọi tài trợ cho công trình khoa học.",
+      "review": {
+        "prompt": "I'd best ____ my own bias.",
+        "answer": "declare"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "unique-a",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 139,
+      "surfaceForm": "unique",
+      "sourceSentence": "I’ve done a great many expeditions and each one was unique.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q38"
+      ],
+      "exampleEn": "The unique design helps eliminate noise.",
+      "exampleVi": "Thiết kế độc đáo giúp loại bỏ tiếng ồn.",
+      "review": {
+        "prompt": "I’ve done a great many expeditions and each one was ____.",
+        "answer": "unique"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "group-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 189,
+      "surfaceForm": "groups",
+      "sourceSentence": "I’ve lived for months alone with isolated groups of people all around the world, even two ‘uncontacted tribes’.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q39"
+      ],
+      "exampleEn": "The group recorded a high rate of growth.",
+      "exampleVi": "Nhóm ghi nhận tốc độ tăng trưởng cao.",
+      "review": {
+        "prompt": "I’ve lived for months alone with isolated ____ of people all around the world, even two ‘uncontacted tribes’.",
+        "answer": "groups"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "world-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 221,
+      "surfaceForm": "world",
+      "sourceSentence": "I’ve lived for months alone with isolated groups of people all around the world, even two ‘uncontacted tribes’.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c15-t1-q39"
+      ],
+      "exampleEn": "These birds live in various parts of the world.",
+      "exampleVi": "Những loài chim này sống ở nhiều nơi trên thế giới.",
+      "review": {
+        "prompt": "I’ve lived for months alone with isolated groups of people all around the ____, even two ‘uncontacted tribes’.",
+        "answer": "world"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "behaviour-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 698,
+      "surfaceForm": "behaviour",
+      "sourceSentence": "We know how the land surface of our planet lies; exploration of it is now down to the details — the habits of microbes, say, or the grazing behaviour of buffalo.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A change in behaviour can become a habit.",
+      "exampleVi": "Một thay đổi trong hành vi có thể trở thành thói quen.",
+      "review": {
+        "prompt": "We know how the land surface of our planet lies; exploration of it is now down to the details — the habits of microbes, say, or the grazing ____ of buffalo.",
+        "answer": "behaviour"
+      },
+      "set": 5
+    }
+  ]
+}

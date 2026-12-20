@@ -183,6 +183,35 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 .ie-flow-box p { margin: 0; line-height: 2; }
 .ie-flow-box .ie-sec-title { line-height: 1.4; margin: 0 0 2px; }
 .ie-flow-arrow { font-size: 1.3em; color: var(--muted); line-height: 1.4; }
+/* Passage 2/3: bảng phương án chung, ô chọn mã, trắc nghiệm có nội dung, chọn hai */
+.ie-bank { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; display: grid; gap: 4px; }
+.ie-bank-row { display: grid; grid-template-columns: 2.6em 1fr; gap: 8px; align-items: baseline; }
+.ie-bank-code { font-weight: 800; color: var(--ie-blue); text-align: right; }
+.ie-bank dd { margin: 0; }
+.ie-match-list .ie-q-match { margin: 0; padding: 8px 0; border-top: 1px solid var(--border); line-height: 1.9; }
+.ie-match-list .ie-q-match:first-child { border-top: 0; }
+.ie-q-match .ie-qtext { margin-right: 4px; }
+.ie-blank-select { white-space: nowrap; }
+.ie-code-select { font: inherit; font-size: .95em; height: 30px; min-width: 4.2em; padding: 0 6px; border: 1px solid #9aa3af; border-left: 0; border-radius: 0 8px 8px 0; background: #fff; color: var(--text); font-weight: 700; }
+.ie-code-select:focus { border-color: var(--red); outline: 2px solid rgba(204, 0, 16, .35); }
+.ie-mc-options { display: grid; gap: 6px; }
+.ie-mc-option { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; align-items: start; border: 1px solid #cfd4dc; border-radius: 10px; padding: 7px 10px; background: #fff; cursor: pointer; }
+.ie-mc-option:has(input:checked) { border-color: var(--red); background: var(--red-soft); }
+.ie-mc-option:has(input:disabled:not(:checked)) { opacity: .55; cursor: not-allowed; }
+.ie-mc-option:has(input:focus-visible) { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: 2px; }
+.ie-mc-option input { accent-color: var(--red); width: 16px; height: 16px; margin: 3px 0 0; }
+.ie-mc-code { font-weight: 800; min-width: 1.2em; }
+.ie-q-mc .ie-flag, .ie-pair-flags { margin-top: 6px; }
+.ie-q-pair { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ie-q-pair legend { display: flex; gap: 8px; padding: 0; margin-bottom: 8px; float: left; width: 100%; }
+.ie-q-pair legend + * { clear: both; }
+.ie-q-pair .ie-qnum { min-width: 48px; }
+.ie-pair-note { margin: 6px 0 0; }
+.ie-pair-flags { display: inline-flex; gap: 6px; }
+.ie-anchor { display: block; height: 0; scroll-margin: 24px; }
+.ie-pair-explain { border-top: 1px dashed var(--border); padding-top: 6px; margin-top: 6px; }
+.ie-book { margin-bottom: 18px; }
+.ie-book-title { font-size: 1.1em; margin: 14px 0 8px; color: var(--ie-blue); }
 .ie-table { border-collapse: collapse; width: 100%; font-size: .95em; }
 .ie-table caption { text-align: left; font-weight: 700; color: var(--ie-blue); padding-bottom: 6px; }
 .ie-table th, .ie-table td { border: 1px solid #d6d9de; padding: 8px 10px; text-align: left; vertical-align: top; line-height: 2; }

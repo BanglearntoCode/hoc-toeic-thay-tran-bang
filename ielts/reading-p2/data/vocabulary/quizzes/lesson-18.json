@@ -1,0 +1,5005 @@
+{
+  "lessonId": "ielts-r-p2-c20-t2",
+  "questions": [
+    {
+      "id": "ielts-r-p2-c20-t2-necessary-a-en_vi",
+      "wordId": "necessary-a",
+      "type": "en_vi",
+      "prompt": "necessary",
+      "options": [
+        {
+          "id": "necessary-a",
+          "text": "cần thiết"
+        },
+        {
+          "id": "expert-a",
+          "text": "thành thạo"
+        },
+        {
+          "id": "competitive-a",
+          "text": "có tính cạnh tranh"
+        },
+        {
+          "id": "unusual-a",
+          "text": "khác thường"
+        }
+      ],
+      "answerId": "necessary-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-necessary-a-vi_en",
+      "wordId": "necessary-a",
+      "type": "vi_en",
+      "prompt": "cần thiết",
+      "options": [
+        {
+          "id": "necessary-a",
+          "text": "necessary"
+        },
+        {
+          "id": "long-adj",
+          "text": "long"
+        },
+        {
+          "id": "environmental-a",
+          "text": "environmental"
+        },
+        {
+          "id": "beneficial-a",
+          "text": "beneficial"
+        }
+      ],
+      "answerId": "necessary-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-necessary-a-paraphrase",
+      "wordId": "necessary-a",
+      "type": "paraphrase",
+      "prompt": "necessary",
+      "options": [
+        {
+          "id": "negative-adj",
+          "text": "unfavourable"
+        },
+        {
+          "id": "traditional-a",
+          "text": "long established"
+        },
+        {
+          "id": "necessary-a",
+          "text": "essential"
+        },
+        {
+          "id": "annual-a",
+          "text": "yearly"
+        }
+      ],
+      "answerId": "necessary-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-necessary-a-context",
+      "wordId": "necessary-a",
+      "type": "context",
+      "prompt": "Experts disagree about which measures are ____. (cần thiết)",
+      "options": [
+        {
+          "id": "necessary-a",
+          "text": "necessary"
+        },
+        {
+          "id": "silent-a",
+          "text": "silent"
+        },
+        {
+          "id": "extinct-a",
+          "text": "extinct"
+        },
+        {
+          "id": "reliable-a",
+          "text": "reliable"
+        }
+      ],
+      "answerId": "necessary-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-activity-n-en_vi",
+      "wordId": "activity-n",
+      "type": "en_vi",
+      "prompt": "activity",
+      "options": [
+        {
+          "id": "product-n",
+          "text": "sản phẩm"
+        },
+        {
+          "id": "activity-n",
+          "text": "hoạt động"
+        },
+        {
+          "id": "performance-n",
+          "text": "hiệu suất"
+        },
+        {
+          "id": "response-n",
+          "text": "phản ứng"
+        }
+      ],
+      "answerId": "activity-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-activity-n-vi_en",
+      "wordId": "activity-n",
+      "type": "vi_en",
+      "prompt": "hoạt động",
+      "options": [
+        {
+          "id": "activity-n",
+          "text": "activity"
+        },
+        {
+          "id": "consumption-n",
+          "text": "consumption"
+        },
+        {
+          "id": "climate-n",
+          "text": "climate"
+        },
+        {
+          "id": "ability-n",
+          "text": "ability"
+        }
+      ],
+      "answerId": "activity-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-activity-n-paraphrase",
+      "wordId": "activity-n",
+      "type": "paraphrase",
+      "prompt": "activity",
+      "options": [
+        {
+          "id": "creature-n",
+          "text": "living being"
+        },
+        {
+          "id": "reasoning-n",
+          "text": "use of logical thought"
+        },
+        {
+          "id": "value-n",
+          "text": "guiding belief"
+        },
+        {
+          "id": "activity-n",
+          "text": "action or process"
+        }
+      ],
+      "answerId": "activity-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-activity-n-context",
+      "wordId": "activity-n",
+      "type": "context",
+      "prompt": "Human ____ can affect the climate. (hoạt động)",
+      "options": [
+        {
+          "id": "activity-n",
+          "text": "activity"
+        },
+        {
+          "id": "world-n",
+          "text": "world"
+        },
+        {
+          "id": "department-n",
+          "text": "department"
+        },
+        {
+          "id": "relationship-n",
+          "text": "relationship"
+        }
+      ],
+      "answerId": "activity-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-research-n-en_vi",
+      "wordId": "research-n",
+      "type": "en_vi",
+      "prompt": "research",
+      "options": [
+        {
+          "id": "construction-n",
+          "text": "sự xây dựng"
+        },
+        {
+          "id": "characteristic-n",
+          "text": "đặc điểm"
+        },
+        {
+          "id": "research-n",
+          "text": "nghiên cứu"
+        },
+        {
+          "id": "technique-n",
+          "text": "kỹ thuật"
+        }
+      ],
+      "answerId": "research-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-research-n-vi_en",
+      "wordId": "research-n",
+      "type": "vi_en",
+      "prompt": "nghiên cứu",
+      "options": [
+        {
+          "id": "research-n",
+          "text": "research"
+        },
+        {
+          "id": "inhabitant-n",
+          "text": "inhabitant"
+        },
+        {
+          "id": "criticism-n",
+          "text": "criticism"
+        },
+        {
+          "id": "enthusiasm-n",
+          "text": "enthusiasm"
+        }
+      ],
+      "answerId": "research-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-research-n-paraphrase",
+      "wordId": "research-n",
+      "type": "paraphrase",
+      "prompt": "research",
+      "options": [
+        {
+          "id": "potential-n",
+          "text": "capacity for growth"
+        },
+        {
+          "id": "situation-n",
+          "text": "set of circumstances"
+        },
+        {
+          "id": "research-n",
+          "text": "systematic investigation"
+        },
+        {
+          "id": "work-n",
+          "text": "labour or activity"
+        }
+      ],
+      "answerId": "research-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-research-n-context",
+      "wordId": "research-n",
+      "type": "context",
+      "prompt": "The scientist received international recognition for her ____. (nghiên cứu)",
+      "options": [
+        {
+          "id": "student-n",
+          "text": "student"
+        },
+        {
+          "id": "research-n",
+          "text": "research"
+        },
+        {
+          "id": "impact-n",
+          "text": "impact"
+        },
+        {
+          "id": "place-n",
+          "text": "place"
+        }
+      ],
+      "answerId": "research-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-problem-n-en_vi",
+      "wordId": "problem-n",
+      "type": "en_vi",
+      "prompt": "problem",
+      "options": [
+        {
+          "id": "model-n",
+          "text": "mô hình"
+        },
+        {
+          "id": "product-n",
+          "text": "sản phẩm"
+        },
+        {
+          "id": "problem-n",
+          "text": "vấn đề"
+        },
+        {
+          "id": "argument-n",
+          "text": "lập luận"
+        }
+      ],
+      "answerId": "problem-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-problem-n-vi_en",
+      "wordId": "problem-n",
+      "type": "vi_en",
+      "prompt": "vấn đề",
+      "options": [
+        {
+          "id": "problem-n",
+          "text": "problem"
+        },
+        {
+          "id": "challenge-n",
+          "text": "challenge"
+        },
+        {
+          "id": "climate-n",
+          "text": "climate"
+        },
+        {
+          "id": "machine-n",
+          "text": "machine"
+        }
+      ],
+      "answerId": "problem-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-problem-n-paraphrase",
+      "wordId": "problem-n",
+      "type": "paraphrase",
+      "prompt": "problem",
+      "options": [
+        {
+          "id": "scientist-n",
+          "text": "researcher in science"
+        },
+        {
+          "id": "problem-n",
+          "text": "difficulty to solve"
+        },
+        {
+          "id": "animal-n",
+          "text": "living creature"
+        },
+        {
+          "id": "development-n",
+          "text": "process of growth"
+        }
+      ],
+      "answerId": "problem-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-problem-n-context",
+      "wordId": "problem-n",
+      "type": "context",
+      "prompt": "The first step in the process is to define the ____. (vấn đề)",
+      "options": [
+        {
+          "id": "potential-n",
+          "text": "potential"
+        },
+        {
+          "id": "problem-n",
+          "text": "problem"
+        },
+        {
+          "id": "behaviour-n",
+          "text": "behaviour"
+        },
+        {
+          "id": "responsibility-n",
+          "text": "responsibility"
+        }
+      ],
+      "answerId": "problem-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-popular-adj-en_vi",
+      "wordId": "popular-adj",
+      "type": "en_vi",
+      "prompt": "popular",
+      "options": [
+        {
+          "id": "prominent-a",
+          "text": "nổi bật"
+        },
+        {
+          "id": "natural-adj",
+          "text": "tự nhiên"
+        },
+        {
+          "id": "modern-adj",
+          "text": "hiện đại"
+        },
+        {
+          "id": "popular-adj",
+          "text": "được ưa chuộng"
+        }
+      ],
+      "answerId": "popular-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-popular-adj-vi_en",
+      "wordId": "popular-adj",
+      "type": "vi_en",
+      "prompt": "được ưa chuộng",
+      "options": [
+        {
+          "id": "high-adj",
+          "text": "high"
+        },
+        {
+          "id": "popular-adj",
+          "text": "popular"
+        },
+        {
+          "id": "possible-adj",
+          "text": "possible"
+        },
+        {
+          "id": "artificial-adj",
+          "text": "artificial"
+        }
+      ],
+      "answerId": "popular-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-popular-adj-paraphrase",
+      "wordId": "popular-adj",
+      "type": "paraphrase",
+      "prompt": "popular",
+      "options": [
+        {
+          "id": "extinct-a",
+          "text": "no longer existing"
+        },
+        {
+          "id": "popular-adj",
+          "text": "widely liked"
+        },
+        {
+          "id": "favourable-a",
+          "text": "advantageous"
+        },
+        {
+          "id": "necessary-a",
+          "text": "essential"
+        }
+      ],
+      "answerId": "popular-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-popular-adj-context",
+      "wordId": "popular-adj",
+      "type": "context",
+      "prompt": "The park is a ____ place to exercise. (được ưa chuộng)",
+      "options": [
+        {
+          "id": "popular-adj",
+          "text": "popular"
+        },
+        {
+          "id": "general-adj",
+          "text": "general"
+        },
+        {
+          "id": "ancient-a",
+          "text": "ancient"
+        },
+        {
+          "id": "long-adj",
+          "text": "long"
+        }
+      ],
+      "answerId": "popular-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-management-n-en_vi",
+      "wordId": "management-n",
+      "type": "en_vi",
+      "prompt": "management",
+      "options": [
+        {
+          "id": "action-n",
+          "text": "hành động"
+        },
+        {
+          "id": "volume-n",
+          "text": "thể tích"
+        },
+        {
+          "id": "state-n",
+          "text": "trạng thái"
+        },
+        {
+          "id": "management-n",
+          "text": "sự quản lý"
+        }
+      ],
+      "answerId": "management-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-management-n-vi_en",
+      "wordId": "management-n",
+      "type": "vi_en",
+      "prompt": "sự quản lý",
+      "options": [
+        {
+          "id": "management-n",
+          "text": "management"
+        },
+        {
+          "id": "person-n",
+          "text": "person"
+        },
+        {
+          "id": "adult-n",
+          "text": "adult"
+        },
+        {
+          "id": "survival-n",
+          "text": "survival"
+        }
+      ],
+      "answerId": "management-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-management-n-paraphrase",
+      "wordId": "management-n",
+      "type": "paraphrase",
+      "prompt": "management",
+      "options": [
+        {
+          "id": "learning-n",
+          "text": "acquisition of knowledge"
+        },
+        {
+          "id": "system-n",
+          "text": "connected set of parts"
+        },
+        {
+          "id": "language-n",
+          "text": "system of communication"
+        },
+        {
+          "id": "management-n",
+          "text": "organisation and control"
+        }
+      ],
+      "answerId": "management-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-management-n-context",
+      "wordId": "management-n",
+      "type": "context",
+      "prompt": "Modern ____ techniques help us make better decisions. (sự quản lý)",
+      "options": [
+        {
+          "id": "value-n",
+          "text": "value"
+        },
+        {
+          "id": "place-n",
+          "text": "place"
+        },
+        {
+          "id": "design-n",
+          "text": "design"
+        },
+        {
+          "id": "management-n",
+          "text": "management"
+        }
+      ],
+      "answerId": "management-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-scientific-a-en_vi",
+      "wordId": "scientific-a",
+      "type": "en_vi",
+      "prompt": "scientific",
+      "options": [
+        {
+          "id": "scientific-a",
+          "text": "thuộc khoa học"
+        },
+        {
+          "id": "primitive-a",
+          "text": "thô sơ"
+        },
+        {
+          "id": "previous-a",
+          "text": "trước đó"
+        },
+        {
+          "id": "small-adj",
+          "text": "nhỏ"
+        }
+      ],
+      "answerId": "scientific-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-scientific-a-vi_en",
+      "wordId": "scientific-a",
+      "type": "vi_en",
+      "prompt": "thuộc khoa học",
+      "options": [
+        {
+          "id": "widespread-a",
+          "text": "widespread"
+        },
+        {
+          "id": "long-adj",
+          "text": "long"
+        },
+        {
+          "id": "scientific-a",
+          "text": "scientific"
+        },
+        {
+          "id": "independent-a",
+          "text": "independent"
+        }
+      ],
+      "answerId": "scientific-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-scientific-a-paraphrase",
+      "wordId": "scientific-a",
+      "type": "paraphrase",
+      "prompt": "scientific",
+      "options": [
+        {
+          "id": "difficult-adj",
+          "text": "not easy"
+        },
+        {
+          "id": "scientific-a",
+          "text": "based on science"
+        },
+        {
+          "id": "effective-adj",
+          "text": "producing the intended result"
+        },
+        {
+          "id": "remote-a",
+          "text": "distant"
+        }
+      ],
+      "answerId": "scientific-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-scientific-a-context",
+      "wordId": "scientific-a",
+      "type": "context",
+      "prompt": "Officials must declare any funding for ____ work. (thuộc khoa học)",
+      "options": [
+        {
+          "id": "limited-adj",
+          "text": "limited"
+        },
+        {
+          "id": "scientific-a",
+          "text": "scientific"
+        },
+        {
+          "id": "narrow-a",
+          "text": "narrow"
+        },
+        {
+          "id": "extreme-adj",
+          "text": "extreme"
+        }
+      ],
+      "answerId": "scientific-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-consider-v-en_vi",
+      "wordId": "consider-v",
+      "type": "en_vi",
+      "prompt": "consider",
+      "options": [
+        {
+          "id": "consider-v",
+          "text": "cân nhắc"
+        },
+        {
+          "id": "create-v",
+          "text": "tạo ra"
+        },
+        {
+          "id": "load-v",
+          "text": "chất hàng"
+        },
+        {
+          "id": "achieve-v",
+          "text": "đạt được"
+        }
+      ],
+      "answerId": "consider-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-consider-v-vi_en",
+      "wordId": "consider-v",
+      "type": "vi_en",
+      "prompt": "cân nhắc",
+      "options": [
+        {
+          "id": "create-v",
+          "text": "create"
+        },
+        {
+          "id": "enable-v",
+          "text": "enable"
+        },
+        {
+          "id": "consider-v",
+          "text": "consider"
+        },
+        {
+          "id": "reach-v",
+          "text": "reach"
+        }
+      ],
+      "answerId": "consider-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-consider-v-paraphrase",
+      "wordId": "consider-v",
+      "type": "paraphrase",
+      "prompt": "consider",
+      "options": [
+        {
+          "id": "enable-v",
+          "text": "make possible"
+        },
+        {
+          "id": "consider-v",
+          "text": "think carefully about"
+        },
+        {
+          "id": "estimate-v",
+          "text": "calculate roughly"
+        },
+        {
+          "id": "differ-v",
+          "text": "vary"
+        }
+      ],
+      "answerId": "consider-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-consider-v-context",
+      "wordId": "consider-v",
+      "type": "context",
+      "prompt": "We must ____ the considerable cost of flood control. (cân nhắc)",
+      "options": [
+        {
+          "id": "create-v",
+          "text": "create"
+        },
+        {
+          "id": "expand-v",
+          "text": "expand"
+        },
+        {
+          "id": "manufacture-v",
+          "text": "manufacture"
+        },
+        {
+          "id": "consider-v",
+          "text": "consider"
+        }
+      ],
+      "answerId": "consider-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-think-v-en_vi",
+      "wordId": "think-v",
+      "type": "en_vi",
+      "prompt": "think",
+      "options": [
+        {
+          "id": "think-v",
+          "text": "suy nghĩ"
+        },
+        {
+          "id": "support-v",
+          "text": "hỗ trợ"
+        },
+        {
+          "id": "lack-v",
+          "text": "thiếu"
+        },
+        {
+          "id": "gather-v",
+          "text": "tụ tập"
+        }
+      ],
+      "answerId": "think-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-think-v-vi_en",
+      "wordId": "think-v",
+      "type": "vi_en",
+      "prompt": "suy nghĩ",
+      "options": [
+        {
+          "id": "think-v",
+          "text": "think"
+        },
+        {
+          "id": "expect-v",
+          "text": "expect"
+        },
+        {
+          "id": "consider-v",
+          "text": "consider"
+        },
+        {
+          "id": "produce-v",
+          "text": "produce"
+        }
+      ],
+      "answerId": "think-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-think-v-paraphrase",
+      "wordId": "think-v",
+      "type": "paraphrase",
+      "prompt": "think",
+      "options": [
+        {
+          "id": "think-v",
+          "text": "consider"
+        },
+        {
+          "id": "understand-v",
+          "text": "comprehend"
+        },
+        {
+          "id": "prevent-v",
+          "text": "stop"
+        },
+        {
+          "id": "preserve-v",
+          "text": "keep intact"
+        }
+      ],
+      "answerId": "think-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-think-v-context",
+      "wordId": "think-v",
+      "type": "context",
+      "prompt": "What do you ____ of this theory? (suy nghĩ)",
+      "options": [
+        {
+          "id": "pioneer-v",
+          "text": "pioneer"
+        },
+        {
+          "id": "think-v",
+          "text": "think"
+        },
+        {
+          "id": "discover-v",
+          "text": "discover"
+        },
+        {
+          "id": "acknowledge-v",
+          "text": "acknowledge"
+        }
+      ],
+      "answerId": "think-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-threaten-v-en_vi",
+      "wordId": "threaten-v",
+      "type": "en_vi",
+      "prompt": "threaten",
+      "options": [
+        {
+          "id": "reward-v",
+          "text": "thưởng"
+        },
+        {
+          "id": "threaten-v",
+          "text": "đe dọa"
+        },
+        {
+          "id": "launch-v",
+          "text": "hạ thủy"
+        },
+        {
+          "id": "afford-v",
+          "text": "có đủ khả năng chi trả"
+        }
+      ],
+      "answerId": "threaten-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-threaten-v-vi_en",
+      "wordId": "threaten-v",
+      "type": "vi_en",
+      "prompt": "đe dọa",
+      "options": [
+        {
+          "id": "threaten-v",
+          "text": "threaten"
+        },
+        {
+          "id": "benefit-v",
+          "text": "benefit"
+        },
+        {
+          "id": "store-v",
+          "text": "store"
+        },
+        {
+          "id": "adapt-v",
+          "text": "adapt"
+        }
+      ],
+      "answerId": "threaten-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-threaten-v-paraphrase",
+      "wordId": "threaten-v",
+      "type": "paraphrase",
+      "prompt": "threaten",
+      "options": [
+        {
+          "id": "cause-v",
+          "text": "bring about"
+        },
+        {
+          "id": "threaten-v",
+          "text": "endanger"
+        },
+        {
+          "id": "lease-v",
+          "text": "rent out"
+        },
+        {
+          "id": "acknowledge-v",
+          "text": "admit"
+        }
+      ],
+      "answerId": "threaten-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-threaten-v-context",
+      "wordId": "threaten-v",
+      "type": "context",
+      "prompt": "Floods can overload drains and ____ homes. (đe dọa)",
+      "options": [
+        {
+          "id": "differ-v",
+          "text": "differ"
+        },
+        {
+          "id": "reward-v",
+          "text": "reward"
+        },
+        {
+          "id": "prevent-v",
+          "text": "prevent"
+        },
+        {
+          "id": "threaten-v",
+          "text": "threaten"
+        }
+      ],
+      "answerId": "threaten-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-sense-n-en_vi",
+      "wordId": "sense-n",
+      "type": "en_vi",
+      "prompt": "sense",
+      "options": [
+        {
+          "id": "advantage-n",
+          "text": "lợi thế"
+        },
+        {
+          "id": "condition-n",
+          "text": "điều kiện"
+        },
+        {
+          "id": "profit-n",
+          "text": "lợi nhuận"
+        },
+        {
+          "id": "sense-n",
+          "text": "cảm nhận"
+        }
+      ],
+      "answerId": "sense-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-sense-n-vi_en",
+      "wordId": "sense-n",
+      "type": "vi_en",
+      "prompt": "cảm nhận",
+      "options": [
+        {
+          "id": "solution-n",
+          "text": "solution"
+        },
+        {
+          "id": "evidence-n",
+          "text": "evidence"
+        },
+        {
+          "id": "advance-n",
+          "text": "advance"
+        },
+        {
+          "id": "sense-n",
+          "text": "sense"
+        }
+      ],
+      "answerId": "sense-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-sense-n-paraphrase",
+      "wordId": "sense-n",
+      "type": "paraphrase",
+      "prompt": "sense",
+      "options": [
+        {
+          "id": "consumption-n",
+          "text": "use of resources"
+        },
+        {
+          "id": "sense-n",
+          "text": "feeling or awareness"
+        },
+        {
+          "id": "population-n",
+          "text": "inhabitants"
+        },
+        {
+          "id": "response-n",
+          "text": "reaction"
+        }
+      ],
+      "answerId": "sense-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-sense-n-context",
+      "wordId": "sense-n",
+      "type": "context",
+      "prompt": "Children develop a ____ of belonging at school. (cảm nhận)",
+      "options": [
+        {
+          "id": "power-n",
+          "text": "power"
+        },
+        {
+          "id": "enthusiasm-n",
+          "text": "enthusiasm"
+        },
+        {
+          "id": "sense-n",
+          "text": "sense"
+        },
+        {
+          "id": "competition-n",
+          "text": "competition"
+        }
+      ],
+      "answerId": "sense-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-make-v-en_vi",
+      "wordId": "make-v",
+      "type": "en_vi",
+      "prompt": "make",
+      "options": [
+        {
+          "id": "manage-v",
+          "text": "quản lý"
+        },
+        {
+          "id": "make-v",
+          "text": "tạo ra"
+        },
+        {
+          "id": "represent-v",
+          "text": "đại diện cho"
+        },
+        {
+          "id": "exceed-v",
+          "text": "vượt quá"
+        }
+      ],
+      "answerId": "make-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-make-v-vi_en",
+      "wordId": "make-v",
+      "type": "vi_en",
+      "prompt": "tạo ra",
+      "options": [
+        {
+          "id": "associate-v",
+          "text": "associate"
+        },
+        {
+          "id": "lack-v",
+          "text": "lack"
+        },
+        {
+          "id": "make-v",
+          "text": "make"
+        },
+        {
+          "id": "require-v",
+          "text": "require"
+        }
+      ],
+      "answerId": "make-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-make-v-paraphrase",
+      "wordId": "make-v",
+      "type": "paraphrase",
+      "prompt": "make",
+      "options": [
+        {
+          "id": "find-v",
+          "text": "discover"
+        },
+        {
+          "id": "aim-v",
+          "text": "intend"
+        },
+        {
+          "id": "establish-v",
+          "text": "set up"
+        },
+        {
+          "id": "make-v",
+          "text": "create"
+        }
+      ],
+      "answerId": "make-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-make-v-context",
+      "wordId": "make-v",
+      "type": "context",
+      "prompt": "Modern management techniques help us ____ better decisions. (tạo ra)",
+      "options": [
+        {
+          "id": "make-v",
+          "text": "make"
+        },
+        {
+          "id": "deliver-v",
+          "text": "deliver"
+        },
+        {
+          "id": "announce-v",
+          "text": "announce"
+        },
+        {
+          "id": "launch-v",
+          "text": "launch"
+        }
+      ],
+      "answerId": "make-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-likely-adj-en_vi",
+      "wordId": "likely-adj",
+      "type": "en_vi",
+      "prompt": "likely",
+      "options": [
+        {
+          "id": "likely-adj",
+          "text": "có khả năng xảy ra"
+        },
+        {
+          "id": "necessary-a",
+          "text": "cần thiết"
+        },
+        {
+          "id": "abundant-a",
+          "text": "dồi dào"
+        },
+        {
+          "id": "exotic-a",
+          "text": "ngoại lai"
+        }
+      ],
+      "answerId": "likely-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-likely-adj-vi_en",
+      "wordId": "likely-adj",
+      "type": "vi_en",
+      "prompt": "có khả năng xảy ra",
+      "options": [
+        {
+          "id": "modern-adj",
+          "text": "modern"
+        },
+        {
+          "id": "abundant-a",
+          "text": "abundant"
+        },
+        {
+          "id": "likely-adj",
+          "text": "likely"
+        },
+        {
+          "id": "long-adj",
+          "text": "long"
+        }
+      ],
+      "answerId": "likely-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-likely-adj-paraphrase",
+      "wordId": "likely-adj",
+      "type": "paraphrase",
+      "prompt": "likely",
+      "options": [
+        {
+          "id": "long-adj",
+          "text": "extended"
+        },
+        {
+          "id": "likely-adj",
+          "text": "probable"
+        },
+        {
+          "id": "innovative-a",
+          "text": "introducing new ideas"
+        },
+        {
+          "id": "recent-a",
+          "text": "not long ago"
+        }
+      ],
+      "answerId": "likely-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-likely-adj-context",
+      "wordId": "likely-adj",
+      "type": "context",
+      "prompt": "The noise level is ____ to exceed the legal limit. (có khả năng xảy ra)",
+      "options": [
+        {
+          "id": "significant-a",
+          "text": "significant"
+        },
+        {
+          "id": "likely-adj",
+          "text": "likely"
+        },
+        {
+          "id": "general-adj",
+          "text": "general"
+        },
+        {
+          "id": "available-adj",
+          "text": "available"
+        }
+      ],
+      "answerId": "likely-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-involve-v-en_vi",
+      "wordId": "involve-v",
+      "type": "en_vi",
+      "prompt": "involve",
+      "options": [
+        {
+          "id": "include-v",
+          "text": "bao gồm"
+        },
+        {
+          "id": "exchange-v",
+          "text": "trao đổi"
+        },
+        {
+          "id": "pioneer-v",
+          "text": "tiên phong trong"
+        },
+        {
+          "id": "involve-v",
+          "text": "liên quan đến"
+        }
+      ],
+      "answerId": "involve-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-involve-v-vi_en",
+      "wordId": "involve-v",
+      "type": "vi_en",
+      "prompt": "liên quan đến",
+      "options": [
+        {
+          "id": "involve-v",
+          "text": "involve"
+        },
+        {
+          "id": "suggest-v",
+          "text": "suggest"
+        },
+        {
+          "id": "provide-v",
+          "text": "provide"
+        },
+        {
+          "id": "represent-v",
+          "text": "represent"
+        }
+      ],
+      "answerId": "involve-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-involve-v-paraphrase",
+      "wordId": "involve-v",
+      "type": "paraphrase",
+      "prompt": "involve",
+      "options": [
+        {
+          "id": "involve-v",
+          "text": "entail"
+        },
+        {
+          "id": "collapse-v",
+          "text": "fall inward"
+        },
+        {
+          "id": "pioneer-v",
+          "text": "introduce for the first time"
+        },
+        {
+          "id": "benefit-v",
+          "text": "gain"
+        }
+      ],
+      "answerId": "involve-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-involve-v-context",
+      "wordId": "involve-v",
+      "type": "context",
+      "prompt": "Controversial decisions often ____ financial risks. (liên quan đến)",
+      "options": [
+        {
+          "id": "involve-v",
+          "text": "involve"
+        },
+        {
+          "id": "understand-v",
+          "text": "understand"
+        },
+        {
+          "id": "sacrifice-v",
+          "text": "sacrifice"
+        },
+        {
+          "id": "announce-v",
+          "text": "announce"
+        }
+      ],
+      "answerId": "involve-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-brain-n-en_vi",
+      "wordId": "brain-n",
+      "type": "en_vi",
+      "prompt": "brain",
+      "options": [
+        {
+          "id": "approach-n",
+          "text": "cách tiếp cận"
+        },
+        {
+          "id": "device-n",
+          "text": "thiết bị"
+        },
+        {
+          "id": "brain-n",
+          "text": "não bộ"
+        },
+        {
+          "id": "decision-n",
+          "text": "quyết định"
+        }
+      ],
+      "answerId": "brain-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-brain-n-vi_en",
+      "wordId": "brain-n",
+      "type": "vi_en",
+      "prompt": "não bộ",
+      "options": [
+        {
+          "id": "criticism-n",
+          "text": "criticism"
+        },
+        {
+          "id": "limit-n",
+          "text": "limit"
+        },
+        {
+          "id": "quality-n",
+          "text": "quality"
+        },
+        {
+          "id": "brain-n",
+          "text": "brain"
+        }
+      ],
+      "answerId": "brain-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-brain-n-paraphrase",
+      "wordId": "brain-n",
+      "type": "paraphrase",
+      "prompt": "brain",
+      "options": [
+        {
+          "id": "variety-n",
+          "text": "distinct type"
+        },
+        {
+          "id": "vision-n",
+          "text": "idea of the future"
+        },
+        {
+          "id": "brain-n",
+          "text": "organ of thought"
+        },
+        {
+          "id": "competition-n",
+          "text": "contest"
+        }
+      ],
+      "answerId": "brain-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-brain-n-context",
+      "wordId": "brain-n",
+      "type": "context",
+      "prompt": "Scientists believe that sleep helps the ____ form memories. (não bộ)",
+      "options": [
+        {
+          "id": "breeding-n",
+          "text": "breeding"
+        },
+        {
+          "id": "brain-n",
+          "text": "brain"
+        },
+        {
+          "id": "origin-n",
+          "text": "origin"
+        },
+        {
+          "id": "author-n",
+          "text": "author"
+        }
+      ],
+      "answerId": "brain-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-threat-n-en_vi",
+      "wordId": "threat-n",
+      "type": "en_vi",
+      "prompt": "threat",
+      "options": [
+        {
+          "id": "power-n",
+          "text": "quyền lực hoặc năng lượng"
+        },
+        {
+          "id": "threat-n",
+          "text": "mối đe dọa"
+        },
+        {
+          "id": "species-n",
+          "text": "loài"
+        },
+        {
+          "id": "approach-n",
+          "text": "cách tiếp cận"
+        }
+      ],
+      "answerId": "threat-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-threat-n-vi_en",
+      "wordId": "threat-n",
+      "type": "vi_en",
+      "prompt": "mối đe dọa",
+      "options": [
+        {
+          "id": "threat-n",
+          "text": "threat"
+        },
+        {
+          "id": "design-n",
+          "text": "design"
+        },
+        {
+          "id": "effort-n",
+          "text": "effort"
+        },
+        {
+          "id": "control-n",
+          "text": "control"
+        }
+      ],
+      "answerId": "threat-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-threat-n-paraphrase",
+      "wordId": "threat-n",
+      "type": "paraphrase",
+      "prompt": "threat",
+      "options": [
+        {
+          "id": "industry-n",
+          "text": "business sector"
+        },
+        {
+          "id": "threat-n",
+          "text": "source of danger"
+        },
+        {
+          "id": "approach-n",
+          "text": "way of dealing with something"
+        },
+        {
+          "id": "harvest-n",
+          "text": "crop gathered"
+        }
+      ],
+      "answerId": "threat-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-threat-n-context",
+      "wordId": "threat-n",
+      "type": "context",
+      "prompt": "This type of pollution poses a ____ to wildlife. (mối đe dọa)",
+      "options": [
+        {
+          "id": "solution-n",
+          "text": "solution"
+        },
+        {
+          "id": "function-n",
+          "text": "function"
+        },
+        {
+          "id": "sample-n",
+          "text": "sample"
+        },
+        {
+          "id": "threat-n",
+          "text": "threat"
+        }
+      ],
+      "answerId": "threat-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-different-adj-en_vi",
+      "wordId": "different-adj",
+      "type": "en_vi",
+      "prompt": "different",
+      "options": [
+        {
+          "id": "different-adj",
+          "text": "khác biệt"
+        },
+        {
+          "id": "exotic-a",
+          "text": "ngoại lai"
+        },
+        {
+          "id": "annual-a",
+          "text": "hằng năm"
+        },
+        {
+          "id": "industrial-a",
+          "text": "thuộc công nghiệp"
+        }
+      ],
+      "answerId": "different-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-different-adj-vi_en",
+      "wordId": "different-adj",
+      "type": "vi_en",
+      "prompt": "khác biệt",
+      "options": [
+        {
+          "id": "favourable-a",
+          "text": "favourable"
+        },
+        {
+          "id": "recent-a",
+          "text": "recent"
+        },
+        {
+          "id": "different-adj",
+          "text": "different"
+        },
+        {
+          "id": "enormous-a",
+          "text": "enormous"
+        }
+      ],
+      "answerId": "different-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-different-adj-paraphrase",
+      "wordId": "different-adj",
+      "type": "paraphrase",
+      "prompt": "different",
+      "options": [
+        {
+          "id": "small-adj",
+          "text": "limited in size"
+        },
+        {
+          "id": "active-a",
+          "text": "physically busy"
+        },
+        {
+          "id": "different-adj",
+          "text": "unlike another"
+        },
+        {
+          "id": "original-a",
+          "text": "initial"
+        }
+      ],
+      "answerId": "different-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-different-adj-context",
+      "wordId": "different-adj",
+      "type": "context",
+      "prompt": "It is difficult to judge distance in ____ weather conditions. (khác biệt)",
+      "options": [
+        {
+          "id": "different-adj",
+          "text": "different"
+        },
+        {
+          "id": "threatened-a",
+          "text": "threatened"
+        },
+        {
+          "id": "positive-adj",
+          "text": "positive"
+        },
+        {
+          "id": "incredible-a",
+          "text": "incredible"
+        }
+      ],
+      "answerId": "different-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-compare-v-en_vi",
+      "wordId": "compare-v",
+      "type": "en_vi",
+      "prompt": "compare",
+      "options": [
+        {
+          "id": "exchange-v",
+          "text": "trao đổi"
+        },
+        {
+          "id": "compare-v",
+          "text": "so sánh"
+        },
+        {
+          "id": "allow-v",
+          "text": "cho phép"
+        },
+        {
+          "id": "consider-v",
+          "text": "cân nhắc"
+        }
+      ],
+      "answerId": "compare-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-compare-v-vi_en",
+      "wordId": "compare-v",
+      "type": "vi_en",
+      "prompt": "so sánh",
+      "options": [
+        {
+          "id": "recognise-v",
+          "text": "recognise"
+        },
+        {
+          "id": "compare-v",
+          "text": "compare"
+        },
+        {
+          "id": "debate-v",
+          "text": "debate"
+        },
+        {
+          "id": "vary-v",
+          "text": "vary"
+        }
+      ],
+      "answerId": "compare-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-compare-v-paraphrase",
+      "wordId": "compare-v",
+      "type": "paraphrase",
+      "prompt": "compare",
+      "options": [
+        {
+          "id": "compare-v",
+          "text": "examine side by side"
+        },
+        {
+          "id": "require-v",
+          "text": "need"
+        },
+        {
+          "id": "debate-v",
+          "text": "discuss opposing views"
+        },
+        {
+          "id": "expect-v",
+          "text": "anticipate"
+        }
+      ],
+      "answerId": "compare-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-compare-v-context",
+      "wordId": "compare-v",
+      "type": "context",
+      "prompt": "We ____ each specimen with a photograph. (so sánh)",
+      "options": [
+        {
+          "id": "survive-v",
+          "text": "survive"
+        },
+        {
+          "id": "eliminate-v",
+          "text": "eliminate"
+        },
+        {
+          "id": "find-v",
+          "text": "find"
+        },
+        {
+          "id": "compare-v",
+          "text": "compare"
+        }
+      ],
+      "answerId": "compare-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-load-v-en_vi",
+      "wordId": "load-v",
+      "type": "en_vi",
+      "prompt": "load",
+      "options": [
+        {
+          "id": "ensure-v",
+          "text": "đảm bảo"
+        },
+        {
+          "id": "load-v",
+          "text": "chất hàng"
+        },
+        {
+          "id": "represent-v",
+          "text": "đại diện cho"
+        },
+        {
+          "id": "support-v",
+          "text": "hỗ trợ"
+        }
+      ],
+      "answerId": "load-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-load-v-vi_en",
+      "wordId": "load-v",
+      "type": "vi_en",
+      "prompt": "chất hàng",
+      "options": [
+        {
+          "id": "ignore-v",
+          "text": "ignore"
+        },
+        {
+          "id": "aim-v",
+          "text": "aim"
+        },
+        {
+          "id": "pioneer-v",
+          "text": "pioneer"
+        },
+        {
+          "id": "load-v",
+          "text": "load"
+        }
+      ],
+      "answerId": "load-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-load-v-paraphrase",
+      "wordId": "load-v",
+      "type": "paraphrase",
+      "prompt": "load",
+      "options": [
+        {
+          "id": "transport-v",
+          "text": "move goods"
+        },
+        {
+          "id": "survive-v",
+          "text": "live through"
+        },
+        {
+          "id": "load-v",
+          "text": "put goods on board"
+        },
+        {
+          "id": "reveal-v",
+          "text": "bring to light"
+        }
+      ],
+      "answerId": "load-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-load-v-context",
+      "wordId": "load-v",
+      "type": "context",
+      "prompt": "Workers ____ boxes after official approval. (chất hàng)",
+      "options": [
+        {
+          "id": "load-v",
+          "text": "load"
+        },
+        {
+          "id": "cause-v",
+          "text": "cause"
+        },
+        {
+          "id": "evolve-v",
+          "text": "evolve"
+        },
+        {
+          "id": "encounter-v",
+          "text": "encounter"
+        }
+      ],
+      "answerId": "load-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-difficult-adj-en_vi",
+      "wordId": "difficult-adj",
+      "type": "en_vi",
+      "prompt": "difficult",
+      "options": [
+        {
+          "id": "general-adj",
+          "text": "chung"
+        },
+        {
+          "id": "difficult-adj",
+          "text": "khó khăn"
+        },
+        {
+          "id": "international-a",
+          "text": "quốc tế"
+        },
+        {
+          "id": "temporary-a",
+          "text": "tạm thời"
+        }
+      ],
+      "answerId": "difficult-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-difficult-adj-vi_en",
+      "wordId": "difficult-adj",
+      "type": "vi_en",
+      "prompt": "khó khăn",
+      "options": [
+        {
+          "id": "difficult-adj",
+          "text": "difficult"
+        },
+        {
+          "id": "original-a",
+          "text": "original"
+        },
+        {
+          "id": "extreme-adj",
+          "text": "extreme"
+        },
+        {
+          "id": "abundant-a",
+          "text": "abundant"
+        }
+      ],
+      "answerId": "difficult-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-difficult-adj-paraphrase",
+      "wordId": "difficult-adj",
+      "type": "paraphrase",
+      "prompt": "difficult",
+      "options": [
+        {
+          "id": "difficult-adj",
+          "text": "not easy"
+        },
+        {
+          "id": "human-adj",
+          "text": "relating to people"
+        },
+        {
+          "id": "abundant-a",
+          "text": "plentiful"
+        },
+        {
+          "id": "available-adj",
+          "text": "accessible"
+        }
+      ],
+      "answerId": "difficult-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-difficult-adj-context",
+      "wordId": "difficult-adj",
+      "type": "context",
+      "prompt": "It is ____ to judge distance in different weather conditions. (khó khăn)",
+      "options": [
+        {
+          "id": "artificial-adj",
+          "text": "artificial"
+        },
+        {
+          "id": "difficult-adj",
+          "text": "difficult"
+        },
+        {
+          "id": "annual-a",
+          "text": "annual"
+        },
+        {
+          "id": "unusual-a",
+          "text": "unusual"
+        }
+      ],
+      "answerId": "difficult-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-report-v-en_vi",
+      "wordId": "report-v",
+      "type": "en_vi",
+      "prompt": "report",
+      "options": [
+        {
+          "id": "contain-v",
+          "text": "chứa"
+        },
+        {
+          "id": "report-v",
+          "text": "báo cáo"
+        },
+        {
+          "id": "cultivate-v",
+          "text": "canh tác"
+        },
+        {
+          "id": "classify-v",
+          "text": "phân loại"
+        }
+      ],
+      "answerId": "report-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-report-v-vi_en",
+      "wordId": "report-v",
+      "type": "vi_en",
+      "prompt": "báo cáo",
+      "options": [
+        {
+          "id": "reject-v",
+          "text": "reject"
+        },
+        {
+          "id": "report-v",
+          "text": "report"
+        },
+        {
+          "id": "eliminate-v",
+          "text": "eliminate"
+        },
+        {
+          "id": "remain-v",
+          "text": "remain"
+        }
+      ],
+      "answerId": "report-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-report-v-paraphrase",
+      "wordId": "report-v",
+      "type": "paraphrase",
+      "prompt": "report",
+      "options": [
+        {
+          "id": "depend-v",
+          "text": "rely"
+        },
+        {
+          "id": "compare-v",
+          "text": "examine side by side"
+        },
+        {
+          "id": "recognise-v",
+          "text": "identify"
+        },
+        {
+          "id": "report-v",
+          "text": "give an account of"
+        }
+      ],
+      "answerId": "report-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-report-v-context",
+      "wordId": "report-v",
+      "type": "context",
+      "prompt": "One inhabitant agreed to ____ the incident. (báo cáo)",
+      "options": [
+        {
+          "id": "report-v",
+          "text": "report"
+        },
+        {
+          "id": "prevent-v",
+          "text": "prevent"
+        },
+        {
+          "id": "manage-v",
+          "text": "manage"
+        },
+        {
+          "id": "decrease-v",
+          "text": "decrease"
+        }
+      ],
+      "answerId": "report-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-associate-v-en_vi",
+      "wordId": "associate-v",
+      "type": "en_vi",
+      "prompt": "associate",
+      "options": [
+        {
+          "id": "remain-v",
+          "text": "vẫn còn"
+        },
+        {
+          "id": "associate-v",
+          "text": "liên hệ"
+        },
+        {
+          "id": "store-v",
+          "text": "lưu trữ"
+        },
+        {
+          "id": "intend-v",
+          "text": "dự định"
+        }
+      ],
+      "answerId": "associate-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-associate-v-vi_en",
+      "wordId": "associate-v",
+      "type": "vi_en",
+      "prompt": "liên hệ",
+      "options": [
+        {
+          "id": "last-v",
+          "text": "last"
+        },
+        {
+          "id": "estimate-v",
+          "text": "estimate"
+        },
+        {
+          "id": "suggest-v",
+          "text": "suggest"
+        },
+        {
+          "id": "associate-v",
+          "text": "associate"
+        }
+      ],
+      "answerId": "associate-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-associate-v-paraphrase",
+      "wordId": "associate-v",
+      "type": "paraphrase",
+      "prompt": "associate",
+      "options": [
+        {
+          "id": "spread-v",
+          "text": "extend across places"
+        },
+        {
+          "id": "build-v",
+          "text": "construct"
+        },
+        {
+          "id": "manage-v",
+          "text": "oversee"
+        },
+        {
+          "id": "associate-v",
+          "text": "connect in thought"
+        }
+      ],
+      "answerId": "associate-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-associate-v-context",
+      "wordId": "associate-v",
+      "type": "context",
+      "prompt": "Many students ____ exams with stress. (liên hệ)",
+      "options": [
+        {
+          "id": "associate-v",
+          "text": "associate"
+        },
+        {
+          "id": "claim-v",
+          "text": "claim"
+        },
+        {
+          "id": "differ-v",
+          "text": "differ"
+        },
+        {
+          "id": "develop-v",
+          "text": "develop"
+        }
+      ],
+      "answerId": "associate-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-reward-v-en_vi",
+      "wordId": "reward-v",
+      "type": "en_vi",
+      "prompt": "reward",
+      "options": [
+        {
+          "id": "reward-v",
+          "text": "thưởng"
+        },
+        {
+          "id": "aim-v",
+          "text": "hướng tới"
+        },
+        {
+          "id": "lack-v",
+          "text": "thiếu"
+        },
+        {
+          "id": "gather-v",
+          "text": "tụ tập"
+        }
+      ],
+      "answerId": "reward-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-reward-v-vi_en",
+      "wordId": "reward-v",
+      "type": "vi_en",
+      "prompt": "thưởng",
+      "options": [
+        {
+          "id": "ensure-v",
+          "text": "ensure"
+        },
+        {
+          "id": "reward-v",
+          "text": "reward"
+        },
+        {
+          "id": "reach-v",
+          "text": "reach"
+        },
+        {
+          "id": "introduce-v",
+          "text": "introduce"
+        }
+      ],
+      "answerId": "reward-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-reward-v-paraphrase",
+      "wordId": "reward-v",
+      "type": "paraphrase",
+      "prompt": "reward",
+      "options": [
+        {
+          "id": "reward-v",
+          "text": "give a benefit to"
+        },
+        {
+          "id": "preserve-v",
+          "text": "keep intact"
+        },
+        {
+          "id": "last-v",
+          "text": "continue for"
+        },
+        {
+          "id": "prevent-v",
+          "text": "stop"
+        }
+      ],
+      "answerId": "reward-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-reward-v-context",
+      "wordId": "reward-v",
+      "type": "context",
+      "prompt": "A price premium can ____ careful producers. (thưởng)",
+      "options": [
+        {
+          "id": "claim-v",
+          "text": "claim"
+        },
+        {
+          "id": "prevent-v",
+          "text": "prevent"
+        },
+        {
+          "id": "reward-v",
+          "text": "reward"
+        },
+        {
+          "id": "decrease-v",
+          "text": "decrease"
+        }
+      ],
+      "answerId": "reward-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-condition-n-en_vi",
+      "wordId": "condition-n",
+      "type": "en_vi",
+      "prompt": "condition",
+      "options": [
+        {
+          "id": "threat-n",
+          "text": "mối đe dọa"
+        },
+        {
+          "id": "facility-n",
+          "text": "cơ sở chuyên dụng"
+        },
+        {
+          "id": "development-n",
+          "text": "sự phát triển"
+        },
+        {
+          "id": "condition-n",
+          "text": "điều kiện"
+        }
+      ],
+      "answerId": "condition-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-condition-n-vi_en",
+      "wordId": "condition-n",
+      "type": "vi_en",
+      "prompt": "điều kiện",
+      "options": [
+        {
+          "id": "device-n",
+          "text": "device"
+        },
+        {
+          "id": "condition-n",
+          "text": "condition"
+        },
+        {
+          "id": "generation-n",
+          "text": "generation"
+        },
+        {
+          "id": "amount-n",
+          "text": "amount"
+        }
+      ],
+      "answerId": "condition-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-condition-n-paraphrase",
+      "wordId": "condition-n",
+      "type": "paraphrase",
+      "prompt": "condition",
+      "options": [
+        {
+          "id": "industry-n",
+          "text": "business sector"
+        },
+        {
+          "id": "condition-n",
+          "text": "circumstance"
+        },
+        {
+          "id": "specimen-n",
+          "text": "biological sample"
+        },
+        {
+          "id": "operation-n",
+          "text": "business activity"
+        }
+      ],
+      "answerId": "condition-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-condition-n-context",
+      "wordId": "condition-n",
+      "type": "context",
+      "prompt": "Low humidity is a favourable ____ for storage. (điều kiện)",
+      "options": [
+        {
+          "id": "vessel-n",
+          "text": "vessel"
+        },
+        {
+          "id": "principle-n",
+          "text": "principle"
+        },
+        {
+          "id": "condition-n",
+          "text": "condition"
+        },
+        {
+          "id": "supply-n",
+          "text": "supply"
+        }
+      ],
+      "answerId": "condition-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-effective-adj-en_vi",
+      "wordId": "effective-adj",
+      "type": "en_vi",
+      "prompt": "effective",
+      "options": [
+        {
+          "id": "primitive-a",
+          "text": "thô sơ"
+        },
+        {
+          "id": "clear-adj",
+          "text": "rõ ràng"
+        },
+        {
+          "id": "international-a",
+          "text": "quốc tế"
+        },
+        {
+          "id": "effective-adj",
+          "text": "hiệu quả"
+        }
+      ],
+      "answerId": "effective-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-effective-adj-vi_en",
+      "wordId": "effective-adj",
+      "type": "vi_en",
+      "prompt": "hiệu quả",
+      "options": [
+        {
+          "id": "competitive-a",
+          "text": "competitive"
+        },
+        {
+          "id": "effective-adj",
+          "text": "effective"
+        },
+        {
+          "id": "prominent-a",
+          "text": "prominent"
+        },
+        {
+          "id": "similar-adj",
+          "text": "similar"
+        }
+      ],
+      "answerId": "effective-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-effective-adj-paraphrase",
+      "wordId": "effective-adj",
+      "type": "paraphrase",
+      "prompt": "effective",
+      "options": [
+        {
+          "id": "effective-adj",
+          "text": "producing the intended result"
+        },
+        {
+          "id": "likely-adj",
+          "text": "probable"
+        },
+        {
+          "id": "international-a",
+          "text": "involving several countries"
+        },
+        {
+          "id": "favourable-a",
+          "text": "advantageous"
+        }
+      ],
+      "answerId": "effective-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-effective-adj-context",
+      "wordId": "effective-adj",
+      "type": "context",
+      "prompt": "An ____ system requires effort from every person. (hiệu quả)",
+      "options": [
+        {
+          "id": "effective-adj",
+          "text": "effective"
+        },
+        {
+          "id": "useful-adj",
+          "text": "useful"
+        },
+        {
+          "id": "prominent-a",
+          "text": "prominent"
+        },
+        {
+          "id": "excessive-a",
+          "text": "excessive"
+        }
+      ],
+      "answerId": "effective-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-temporary-a-en_vi",
+      "wordId": "temporary-a",
+      "type": "en_vi",
+      "prompt": "temporary",
+      "options": [
+        {
+          "id": "significant-a",
+          "text": "đáng kể"
+        },
+        {
+          "id": "temporary-a",
+          "text": "tạm thời"
+        },
+        {
+          "id": "spectacular-a",
+          "text": "ngoạn mục"
+        },
+        {
+          "id": "international-a",
+          "text": "quốc tế"
+        }
+      ],
+      "answerId": "temporary-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-temporary-a-vi_en",
+      "wordId": "temporary-a",
+      "type": "vi_en",
+      "prompt": "tạm thời",
+      "options": [
+        {
+          "id": "original-a",
+          "text": "original"
+        },
+        {
+          "id": "temporary-a",
+          "text": "temporary"
+        },
+        {
+          "id": "popular-adj",
+          "text": "popular"
+        },
+        {
+          "id": "useful-adj",
+          "text": "useful"
+        }
+      ],
+      "answerId": "temporary-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-temporary-a-paraphrase",
+      "wordId": "temporary-a",
+      "type": "paraphrase",
+      "prompt": "temporary",
+      "options": [
+        {
+          "id": "abundant-a",
+          "text": "plentiful"
+        },
+        {
+          "id": "important-adj",
+          "text": "of great value"
+        },
+        {
+          "id": "temporary-a",
+          "text": "short term"
+        },
+        {
+          "id": "recent-a",
+          "text": "not long ago"
+        }
+      ],
+      "answerId": "temporary-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-temporary-a-context",
+      "wordId": "temporary-a",
+      "type": "context",
+      "prompt": "Schools expand capacity with ____ classrooms. (tạm thời)",
+      "options": [
+        {
+          "id": "difficult-adj",
+          "text": "difficult"
+        },
+        {
+          "id": "abundant-a",
+          "text": "abundant"
+        },
+        {
+          "id": "temporary-a",
+          "text": "temporary"
+        },
+        {
+          "id": "limited-adj",
+          "text": "limited"
+        }
+      ],
+      "answerId": "temporary-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-increase-v-en_vi",
+      "wordId": "increase-v",
+      "type": "en_vi",
+      "prompt": "increase",
+      "options": [
+        {
+          "id": "threaten-v",
+          "text": "đe dọa"
+        },
+        {
+          "id": "launch-v",
+          "text": "hạ thủy"
+        },
+        {
+          "id": "ensure-v",
+          "text": "đảm bảo"
+        },
+        {
+          "id": "increase-v",
+          "text": "tăng"
+        }
+      ],
+      "answerId": "increase-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-increase-v-vi_en",
+      "wordId": "increase-v",
+      "type": "vi_en",
+      "prompt": "tăng",
+      "options": [
+        {
+          "id": "depend-v",
+          "text": "depend"
+        },
+        {
+          "id": "increase-v",
+          "text": "increase"
+        },
+        {
+          "id": "declare-v",
+          "text": "declare"
+        },
+        {
+          "id": "escape-v",
+          "text": "escape"
+        }
+      ],
+      "answerId": "increase-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-increase-v-paraphrase",
+      "wordId": "increase-v",
+      "type": "paraphrase",
+      "prompt": "increase",
+      "options": [
+        {
+          "id": "observe-v",
+          "text": "watch closely"
+        },
+        {
+          "id": "shape-v",
+          "text": "influence"
+        },
+        {
+          "id": "load-v",
+          "text": "put goods on board"
+        },
+        {
+          "id": "increase-v",
+          "text": "grow or raise"
+        }
+      ],
+      "answerId": "increase-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-increase-v-context",
+      "wordId": "increase-v",
+      "type": "context",
+      "prompt": "More practice can ____ reading speed. (tăng)",
+      "options": [
+        {
+          "id": "create-v",
+          "text": "create"
+        },
+        {
+          "id": "increase-v",
+          "text": "increase"
+        },
+        {
+          "id": "collapse-v",
+          "text": "collapse"
+        },
+        {
+          "id": "support-v",
+          "text": "support"
+        }
+      ],
+      "answerId": "increase-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-negative-adj-en_vi",
+      "wordId": "negative-adj",
+      "type": "en_vi",
+      "prompt": "negative",
+      "options": [
+        {
+          "id": "exotic-a",
+          "text": "ngoại lai"
+        },
+        {
+          "id": "negative-adj",
+          "text": "tiêu cực"
+        },
+        {
+          "id": "independent-a",
+          "text": "độc lập"
+        },
+        {
+          "id": "modern-adj",
+          "text": "hiện đại"
+        }
+      ],
+      "answerId": "negative-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-negative-adj-vi_en",
+      "wordId": "negative-adj",
+      "type": "vi_en",
+      "prompt": "tiêu cực",
+      "options": [
+        {
+          "id": "negative-adj",
+          "text": "negative"
+        },
+        {
+          "id": "renowned-a",
+          "text": "renowned"
+        },
+        {
+          "id": "extreme-adj",
+          "text": "extreme"
+        },
+        {
+          "id": "spectacular-a",
+          "text": "spectacular"
+        }
+      ],
+      "answerId": "negative-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-negative-adj-paraphrase",
+      "wordId": "negative-adj",
+      "type": "paraphrase",
+      "prompt": "negative",
+      "options": [
+        {
+          "id": "negative-adj",
+          "text": "unfavourable"
+        },
+        {
+          "id": "renowned-a",
+          "text": "celebrated"
+        },
+        {
+          "id": "useful-adj",
+          "text": "helpful"
+        },
+        {
+          "id": "difficult-adj",
+          "text": "not easy"
+        }
+      ],
+      "answerId": "negative-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-negative-adj-context",
+      "wordId": "negative-adj",
+      "type": "context",
+      "prompt": "A ____ opinion can affect sales. (tiêu cực)",
+      "options": [
+        {
+          "id": "modern-adj",
+          "text": "modern"
+        },
+        {
+          "id": "incredible-a",
+          "text": "incredible"
+        },
+        {
+          "id": "negative-adj",
+          "text": "negative"
+        },
+        {
+          "id": "international-a",
+          "text": "international"
+        }
+      ],
+      "answerId": "negative-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-impact-n-en_vi",
+      "wordId": "impact-n",
+      "type": "en_vi",
+      "prompt": "impact",
+      "options": [
+        {
+          "id": "technique-n",
+          "text": "kỹ thuật"
+        },
+        {
+          "id": "enthusiasm-n",
+          "text": "sự nhiệt tình"
+        },
+        {
+          "id": "requirement-n",
+          "text": "yêu cầu"
+        },
+        {
+          "id": "impact-n",
+          "text": "tác động"
+        }
+      ],
+      "answerId": "impact-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-impact-n-vi_en",
+      "wordId": "impact-n",
+      "type": "vi_en",
+      "prompt": "tác động",
+      "options": [
+        {
+          "id": "possibility-n",
+          "text": "possibility"
+        },
+        {
+          "id": "impact-n",
+          "text": "impact"
+        },
+        {
+          "id": "trade-n",
+          "text": "trade"
+        },
+        {
+          "id": "language-n",
+          "text": "language"
+        }
+      ],
+      "answerId": "impact-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-impact-n-paraphrase",
+      "wordId": "impact-n",
+      "type": "paraphrase",
+      "prompt": "impact",
+      "options": [
+        {
+          "id": "impact-n",
+          "text": "effect"
+        },
+        {
+          "id": "vision-n",
+          "text": "idea of the future"
+        },
+        {
+          "id": "connection-n",
+          "text": "link"
+        },
+        {
+          "id": "advance-n",
+          "text": "progress"
+        }
+      ],
+      "answerId": "impact-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-impact-n-context",
+      "wordId": "impact-n",
+      "type": "context",
+      "prompt": "The shortage had an ____ on prices. (tác động)",
+      "options": [
+        {
+          "id": "sample-n",
+          "text": "sample"
+        },
+        {
+          "id": "impact-n",
+          "text": "impact"
+        },
+        {
+          "id": "structure-n",
+          "text": "structure"
+        },
+        {
+          "id": "model-n",
+          "text": "model"
+        }
+      ],
+      "answerId": "impact-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-student-n-en_vi",
+      "wordId": "student-n",
+      "type": "en_vi",
+      "prompt": "student",
+      "options": [
+        {
+          "id": "student-n",
+          "text": "học sinh"
+        },
+        {
+          "id": "potential-n",
+          "text": "tiềm năng"
+        },
+        {
+          "id": "breeding-n",
+          "text": "sự nhân giống"
+        },
+        {
+          "id": "amount-n",
+          "text": "lượng"
+        }
+      ],
+      "answerId": "student-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-student-n-vi_en",
+      "wordId": "student-n",
+      "type": "vi_en",
+      "prompt": "học sinh",
+      "options": [
+        {
+          "id": "student-n",
+          "text": "student"
+        },
+        {
+          "id": "impression-n",
+          "text": "impression"
+        },
+        {
+          "id": "vessel-n",
+          "text": "vessel"
+        },
+        {
+          "id": "generation-n",
+          "text": "generation"
+        }
+      ],
+      "answerId": "student-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-student-n-paraphrase",
+      "wordId": "student-n",
+      "type": "paraphrase",
+      "prompt": "student",
+      "options": [
+        {
+          "id": "arrangement-n",
+          "text": "agreed plan"
+        },
+        {
+          "id": "volume-n",
+          "text": "space occupied"
+        },
+        {
+          "id": "student-n",
+          "text": "learner"
+        },
+        {
+          "id": "rate-n",
+          "text": "measure per unit"
+        }
+      ],
+      "answerId": "student-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-student-n-context",
+      "wordId": "student-n",
+      "type": "context",
+      "prompt": "The state provides financial support for each ____. (học sinh)",
+      "options": [
+        {
+          "id": "science-n",
+          "text": "science"
+        },
+        {
+          "id": "student-n",
+          "text": "student"
+        },
+        {
+          "id": "rate-n",
+          "text": "rate"
+        },
+        {
+          "id": "cell-n",
+          "text": "cell"
+        }
+      ],
+      "answerId": "student-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-performance-n-en_vi",
+      "wordId": "performance-n",
+      "type": "en_vi",
+      "prompt": "performance",
+      "options": [
+        {
+          "id": "performance-n",
+          "text": "hiệu suất"
+        },
+        {
+          "id": "argument-n",
+          "text": "lập luận"
+        },
+        {
+          "id": "impression-n",
+          "text": "ấn tượng"
+        },
+        {
+          "id": "audience-n",
+          "text": "khán giả"
+        }
+      ],
+      "answerId": "performance-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-performance-n-vi_en",
+      "wordId": "performance-n",
+      "type": "vi_en",
+      "prompt": "hiệu suất",
+      "options": [
+        {
+          "id": "expansion-n",
+          "text": "expansion"
+        },
+        {
+          "id": "adult-n",
+          "text": "adult"
+        },
+        {
+          "id": "value-n",
+          "text": "value"
+        },
+        {
+          "id": "performance-n",
+          "text": "performance"
+        }
+      ],
+      "answerId": "performance-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-performance-n-paraphrase",
+      "wordId": "performance-n",
+      "type": "paraphrase",
+      "prompt": "performance",
+      "options": [
+        {
+          "id": "challenge-n",
+          "text": "difficult task"
+        },
+        {
+          "id": "performance-n",
+          "text": "how well something works"
+        },
+        {
+          "id": "implication-n",
+          "text": "possible consequence"
+        },
+        {
+          "id": "threat-n",
+          "text": "source of danger"
+        }
+      ],
+      "answerId": "performance-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-performance-n-context",
+      "wordId": "performance-n",
+      "type": "context",
+      "prompt": "The training had a positive effect on ____. (hiệu suất)",
+      "options": [
+        {
+          "id": "performance-n",
+          "text": "performance"
+        },
+        {
+          "id": "university-n",
+          "text": "university"
+        },
+        {
+          "id": "industry-n",
+          "text": "industry"
+        },
+        {
+          "id": "majority-n",
+          "text": "majority"
+        }
+      ],
+      "answerId": "performance-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-study-n-en_vi",
+      "wordId": "study-n",
+      "type": "en_vi",
+      "prompt": "study",
+      "options": [
+        {
+          "id": "limit-n",
+          "text": "giới hạn"
+        },
+        {
+          "id": "funding-n",
+          "text": "nguồn kinh phí"
+        },
+        {
+          "id": "study-n",
+          "text": "nghiên cứu"
+        },
+        {
+          "id": "person-n",
+          "text": "cá nhân"
+        }
+      ],
+      "answerId": "study-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-study-n-vi_en",
+      "wordId": "study-n",
+      "type": "vi_en",
+      "prompt": "nghiên cứu",
+      "options": [
+        {
+          "id": "agriculture-n",
+          "text": "agriculture"
+        },
+        {
+          "id": "effort-n",
+          "text": "effort"
+        },
+        {
+          "id": "technique-n",
+          "text": "technique"
+        },
+        {
+          "id": "study-n",
+          "text": "study"
+        }
+      ],
+      "answerId": "study-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-study-n-paraphrase",
+      "wordId": "study-n",
+      "type": "paraphrase",
+      "prompt": "study",
+      "options": [
+        {
+          "id": "forest-n",
+          "text": "woodland"
+        },
+        {
+          "id": "equipment-n",
+          "text": "tools for a task"
+        },
+        {
+          "id": "study-n",
+          "text": "research project"
+        },
+        {
+          "id": "survival-n",
+          "text": "continued existence"
+        }
+      ],
+      "answerId": "study-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-study-n-context",
+      "wordId": "study-n",
+      "type": "context",
+      "prompt": "The ____ offers a possible explanation. (nghiên cứu)",
+      "options": [
+        {
+          "id": "situation-n",
+          "text": "situation"
+        },
+        {
+          "id": "merchant-n",
+          "text": "merchant"
+        },
+        {
+          "id": "expectation-n",
+          "text": "expectation"
+        },
+        {
+          "id": "study-n",
+          "text": "study"
+        }
+      ],
+      "answerId": "study-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-behaviour-n-en_vi",
+      "wordId": "behaviour-n",
+      "type": "en_vi",
+      "prompt": "behaviour",
+      "options": [
+        {
+          "id": "audience-n",
+          "text": "khán giả"
+        },
+        {
+          "id": "group-n",
+          "text": "nhóm"
+        },
+        {
+          "id": "idea-n",
+          "text": "ý tưởng"
+        },
+        {
+          "id": "behaviour-n",
+          "text": "hành vi"
+        }
+      ],
+      "answerId": "behaviour-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-behaviour-n-vi_en",
+      "wordId": "behaviour-n",
+      "type": "vi_en",
+      "prompt": "hành vi",
+      "options": [
+        {
+          "id": "implication-n",
+          "text": "implication"
+        },
+        {
+          "id": "behaviour-n",
+          "text": "behaviour"
+        },
+        {
+          "id": "sample-n",
+          "text": "sample"
+        },
+        {
+          "id": "generation-n",
+          "text": "generation"
+        }
+      ],
+      "answerId": "behaviour-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-behaviour-n-paraphrase",
+      "wordId": "behaviour-n",
+      "type": "paraphrase",
+      "prompt": "behaviour",
+      "options": [
+        {
+          "id": "energy-n",
+          "text": "power for work"
+        },
+        {
+          "id": "group-n",
+          "text": "collection of people or things"
+        },
+        {
+          "id": "behaviour-n",
+          "text": "way of acting"
+        },
+        {
+          "id": "priority-n",
+          "text": "leading concern"
+        }
+      ],
+      "answerId": "behaviour-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-behaviour-n-context",
+      "wordId": "behaviour-n",
+      "type": "context",
+      "prompt": "A change in ____ can become a habit. (hành vi)",
+      "options": [
+        {
+          "id": "storage-n",
+          "text": "storage"
+        },
+        {
+          "id": "problem-n",
+          "text": "problem"
+        },
+        {
+          "id": "behaviour-n",
+          "text": "behaviour"
+        },
+        {
+          "id": "pressure-n",
+          "text": "pressure"
+        }
+      ],
+      "answerId": "behaviour-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-average-a-en_vi",
+      "wordId": "average-a",
+      "type": "en_vi",
+      "prompt": "average",
+      "options": [
+        {
+          "id": "average-a",
+          "text": "trung bình"
+        },
+        {
+          "id": "limited-adj",
+          "text": "hạn chế"
+        },
+        {
+          "id": "mature-a",
+          "text": "trưởng thành"
+        },
+        {
+          "id": "independent-a",
+          "text": "độc lập"
+        }
+      ],
+      "answerId": "average-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-average-a-vi_en",
+      "wordId": "average-a",
+      "type": "vi_en",
+      "prompt": "trung bình",
+      "options": [
+        {
+          "id": "average-a",
+          "text": "average"
+        },
+        {
+          "id": "natural-adj",
+          "text": "natural"
+        },
+        {
+          "id": "threatened-a",
+          "text": "threatened"
+        },
+        {
+          "id": "traditional-a",
+          "text": "traditional"
+        }
+      ],
+      "answerId": "average-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-average-a-paraphrase",
+      "wordId": "average-a",
+      "type": "paraphrase",
+      "prompt": "average",
+      "options": [
+        {
+          "id": "harsh-a",
+          "text": "severe"
+        },
+        {
+          "id": "necessary-a",
+          "text": "essential"
+        },
+        {
+          "id": "average-a",
+          "text": "typical"
+        },
+        {
+          "id": "available-adj",
+          "text": "accessible"
+        }
+      ],
+      "answerId": "average-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-average-a-context",
+      "wordId": "average-a",
+      "type": "context",
+      "prompt": "An ____ bus can carry forty passengers. (trung bình)",
+      "options": [
+        {
+          "id": "high-adj",
+          "text": "high"
+        },
+        {
+          "id": "clear-adj",
+          "text": "clear"
+        },
+        {
+          "id": "average-a",
+          "text": "average"
+        },
+        {
+          "id": "incredible-a",
+          "text": "incredible"
+        }
+      ],
+      "answerId": "average-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-survey-n-en_vi",
+      "wordId": "survey-n",
+      "type": "en_vi",
+      "prompt": "survey",
+      "options": [
+        {
+          "id": "pattern-n",
+          "text": "quy luật"
+        },
+        {
+          "id": "indication-n",
+          "text": "dấu hiệu"
+        },
+        {
+          "id": "building-n",
+          "text": "tòa nhà"
+        },
+        {
+          "id": "survey-n",
+          "text": "cuộc khảo sát"
+        }
+      ],
+      "answerId": "survey-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-survey-n-vi_en",
+      "wordId": "survey-n",
+      "type": "vi_en",
+      "prompt": "cuộc khảo sát",
+      "options": [
+        {
+          "id": "survey-n",
+          "text": "survey"
+        },
+        {
+          "id": "point-n",
+          "text": "point"
+        },
+        {
+          "id": "strategy-n",
+          "text": "strategy"
+        },
+        {
+          "id": "demand-n",
+          "text": "demand"
+        }
+      ],
+      "answerId": "survey-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-survey-n-paraphrase",
+      "wordId": "survey-n",
+      "type": "paraphrase",
+      "prompt": "survey",
+      "options": [
+        {
+          "id": "survey-n",
+          "text": "systematic investigation"
+        },
+        {
+          "id": "dispute-n",
+          "text": "disagreement"
+        },
+        {
+          "id": "expectation-n",
+          "text": "belief about what will happen"
+        },
+        {
+          "id": "attention-n",
+          "text": "mental focus"
+        }
+      ],
+      "answerId": "survey-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-survey-n-context",
+      "wordId": "survey-n",
+      "type": "context",
+      "prompt": "A recent ____ examined food prices. (cuộc khảo sát)",
+      "options": [
+        {
+          "id": "animal-n",
+          "text": "animal"
+        },
+        {
+          "id": "survey-n",
+          "text": "survey"
+        },
+        {
+          "id": "shipment-n",
+          "text": "shipment"
+        },
+        {
+          "id": "audience-n",
+          "text": "audience"
+        }
+      ],
+      "answerId": "survey-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-annual-a-en_vi",
+      "wordId": "annual-a",
+      "type": "en_vi",
+      "prompt": "annual",
+      "options": [
+        {
+          "id": "annual-a",
+          "text": "hằng năm"
+        },
+        {
+          "id": "certain-adj",
+          "text": "nhất định"
+        },
+        {
+          "id": "silent-a",
+          "text": "không có tiếng"
+        },
+        {
+          "id": "physical-adj",
+          "text": "thuộc thể chất"
+        }
+      ],
+      "answerId": "annual-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-annual-a-vi_en",
+      "wordId": "annual-a",
+      "type": "vi_en",
+      "prompt": "hằng năm",
+      "options": [
+        {
+          "id": "prominent-a",
+          "text": "prominent"
+        },
+        {
+          "id": "silent-a",
+          "text": "silent"
+        },
+        {
+          "id": "reliable-a",
+          "text": "reliable"
+        },
+        {
+          "id": "annual-a",
+          "text": "annual"
+        }
+      ],
+      "answerId": "annual-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-annual-a-paraphrase",
+      "wordId": "annual-a",
+      "type": "paraphrase",
+      "prompt": "annual",
+      "options": [
+        {
+          "id": "considerable-adj",
+          "text": "substantial"
+        },
+        {
+          "id": "annual-a",
+          "text": "yearly"
+        },
+        {
+          "id": "competitive-a",
+          "text": "involving rivalry"
+        },
+        {
+          "id": "reliable-a",
+          "text": "dependable"
+        }
+      ],
+      "answerId": "annual-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-annual-a-context",
+      "wordId": "annual-a",
+      "type": "context",
+      "prompt": "____ income varies by occupation. (hằng năm)",
+      "options": [
+        {
+          "id": "certain-adj",
+          "text": "certain"
+        },
+        {
+          "id": "annual-a",
+          "text": "annual"
+        },
+        {
+          "id": "artificial-adj",
+          "text": "artificial"
+        },
+        {
+          "id": "unique-a",
+          "text": "unique"
+        }
+      ],
+      "answerId": "annual-a"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-income-n-en_vi",
+      "wordId": "income-n",
+      "type": "en_vi",
+      "prompt": "income",
+      "options": [
+        {
+          "id": "impact-n",
+          "text": "tác động"
+        },
+        {
+          "id": "income-n",
+          "text": "thu nhập"
+        },
+        {
+          "id": "strategy-n",
+          "text": "chiến lược"
+        },
+        {
+          "id": "environment-n",
+          "text": "môi trường"
+        }
+      ],
+      "answerId": "income-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-income-n-vi_en",
+      "wordId": "income-n",
+      "type": "vi_en",
+      "prompt": "thu nhập",
+      "options": [
+        {
+          "id": "ability-n",
+          "text": "ability"
+        },
+        {
+          "id": "construction-n",
+          "text": "construction"
+        },
+        {
+          "id": "community-n",
+          "text": "community"
+        },
+        {
+          "id": "income-n",
+          "text": "income"
+        }
+      ],
+      "answerId": "income-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-income-n-paraphrase",
+      "wordId": "income-n",
+      "type": "paraphrase",
+      "prompt": "income",
+      "options": [
+        {
+          "id": "point-n",
+          "text": "specific idea or position"
+        },
+        {
+          "id": "university-n",
+          "text": "higher education institution"
+        },
+        {
+          "id": "knowledge-n",
+          "text": "understanding of a subject"
+        },
+        {
+          "id": "income-n",
+          "text": "earnings"
+        }
+      ],
+      "answerId": "income-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-income-n-context",
+      "wordId": "income-n",
+      "type": "context",
+      "prompt": "Annual ____ varies by occupation. (thu nhập)",
+      "options": [
+        {
+          "id": "existence-n",
+          "text": "existence"
+        },
+        {
+          "id": "creature-n",
+          "text": "creature"
+        },
+        {
+          "id": "income-n",
+          "text": "income"
+        },
+        {
+          "id": "traffic-n",
+          "text": "traffic"
+        }
+      ],
+      "answerId": "income-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-decrease-v-en_vi",
+      "wordId": "decrease-v",
+      "type": "en_vi",
+      "prompt": "decrease",
+      "options": [
+        {
+          "id": "make-v",
+          "text": "tạo ra"
+        },
+        {
+          "id": "pioneer-v",
+          "text": "tiên phong trong"
+        },
+        {
+          "id": "contribute-v",
+          "text": "đóng góp"
+        },
+        {
+          "id": "decrease-v",
+          "text": "giảm"
+        }
+      ],
+      "answerId": "decrease-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-decrease-v-vi_en",
+      "wordId": "decrease-v",
+      "type": "vi_en",
+      "prompt": "giảm",
+      "options": [
+        {
+          "id": "decrease-v",
+          "text": "decrease"
+        },
+        {
+          "id": "debate-v",
+          "text": "debate"
+        },
+        {
+          "id": "support-v",
+          "text": "support"
+        },
+        {
+          "id": "absorb-v",
+          "text": "absorb"
+        }
+      ],
+      "answerId": "decrease-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-decrease-v-paraphrase",
+      "wordId": "decrease-v",
+      "type": "paraphrase",
+      "prompt": "decrease",
+      "options": [
+        {
+          "id": "afford-v",
+          "text": "have enough money for"
+        },
+        {
+          "id": "discover-v",
+          "text": "find"
+        },
+        {
+          "id": "exchange-v",
+          "text": "swap"
+        },
+        {
+          "id": "decrease-v",
+          "text": "lower"
+        }
+      ],
+      "answerId": "decrease-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-decrease-v-context",
+      "wordId": "decrease-v",
+      "type": "context",
+      "prompt": "Investment in rail can ____ congestion. (giảm)",
+      "options": [
+        {
+          "id": "decrease-v",
+          "text": "decrease"
+        },
+        {
+          "id": "gather-v",
+          "text": "gather"
+        },
+        {
+          "id": "intend-v",
+          "text": "intend"
+        },
+        {
+          "id": "exceed-v",
+          "text": "exceed"
+        }
+      ],
+      "answerId": "decrease-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-include-v-en_vi",
+      "wordId": "include-v",
+      "type": "en_vi",
+      "prompt": "include",
+      "options": [
+        {
+          "id": "gather-v",
+          "text": "tụ tập"
+        },
+        {
+          "id": "associate-v",
+          "text": "liên hệ"
+        },
+        {
+          "id": "include-v",
+          "text": "bao gồm"
+        },
+        {
+          "id": "demand-v",
+          "text": "yêu cầu"
+        }
+      ],
+      "answerId": "include-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-include-v-vi_en",
+      "wordId": "include-v",
+      "type": "vi_en",
+      "prompt": "bao gồm",
+      "options": [
+        {
+          "id": "include-v",
+          "text": "include"
+        },
+        {
+          "id": "spread-v",
+          "text": "spread"
+        },
+        {
+          "id": "manufacture-v",
+          "text": "manufacture"
+        },
+        {
+          "id": "estimate-v",
+          "text": "estimate"
+        }
+      ],
+      "answerId": "include-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-include-v-paraphrase",
+      "wordId": "include-v",
+      "type": "paraphrase",
+      "prompt": "include",
+      "options": [
+        {
+          "id": "evolve-v",
+          "text": "develop gradually"
+        },
+        {
+          "id": "include-v",
+          "text": "contain"
+        },
+        {
+          "id": "load-v",
+          "text": "put goods on board"
+        },
+        {
+          "id": "manage-v",
+          "text": "oversee"
+        }
+      ],
+      "answerId": "include-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-include-v-context",
+      "wordId": "include-v",
+      "type": "context",
+      "prompt": "Competitive markets often ____ small firms. (bao gồm)",
+      "options": [
+        {
+          "id": "make-v",
+          "text": "make"
+        },
+        {
+          "id": "include-v",
+          "text": "include"
+        },
+        {
+          "id": "lease-v",
+          "text": "lease"
+        },
+        {
+          "id": "require-v",
+          "text": "require"
+        }
+      ],
+      "answerId": "include-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-issue-v-en_vi",
+      "wordId": "issue-v",
+      "type": "en_vi",
+      "prompt": "issue",
+      "options": [
+        {
+          "id": "issue-v",
+          "text": "ban hành"
+        },
+        {
+          "id": "store-v",
+          "text": "lưu trữ"
+        },
+        {
+          "id": "establish-v",
+          "text": "thiết lập"
+        },
+        {
+          "id": "make-v",
+          "text": "tạo ra"
+        }
+      ],
+      "answerId": "issue-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-issue-v-vi_en",
+      "wordId": "issue-v",
+      "type": "vi_en",
+      "prompt": "ban hành",
+      "options": [
+        {
+          "id": "issue-v",
+          "text": "issue"
+        },
+        {
+          "id": "examine-v",
+          "text": "examine"
+        },
+        {
+          "id": "produce-v",
+          "text": "produce"
+        },
+        {
+          "id": "enable-v",
+          "text": "enable"
+        }
+      ],
+      "answerId": "issue-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-issue-v-paraphrase",
+      "wordId": "issue-v",
+      "type": "paraphrase",
+      "prompt": "issue",
+      "options": [
+        {
+          "id": "issue-v",
+          "text": "release officially"
+        },
+        {
+          "id": "mean-v",
+          "text": "signify"
+        },
+        {
+          "id": "compare-v",
+          "text": "examine side by side"
+        },
+        {
+          "id": "benefit-v",
+          "text": "gain"
+        }
+      ],
+      "answerId": "issue-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-issue-v-context",
+      "wordId": "issue-v",
+      "type": "context",
+      "prompt": "Officials ____ warnings when new risks emerge. (ban hành)",
+      "options": [
+        {
+          "id": "observe-v",
+          "text": "observe"
+        },
+        {
+          "id": "debate-v",
+          "text": "debate"
+        },
+        {
+          "id": "issue-v",
+          "text": "issue"
+        },
+        {
+          "id": "preserve-v",
+          "text": "preserve"
+        }
+      ],
+      "answerId": "issue-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-experience-n-en_vi",
+      "wordId": "experience-n",
+      "type": "en_vi",
+      "prompt": "experience",
+      "options": [
+        {
+          "id": "experience-n",
+          "text": "trải nghiệm"
+        },
+        {
+          "id": "policy-n",
+          "text": "chính sách"
+        },
+        {
+          "id": "approach-n",
+          "text": "cách tiếp cận"
+        },
+        {
+          "id": "creature-n",
+          "text": "sinh vật"
+        }
+      ],
+      "answerId": "experience-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-experience-n-vi_en",
+      "wordId": "experience-n",
+      "type": "vi_en",
+      "prompt": "trải nghiệm",
+      "options": [
+        {
+          "id": "skill-n",
+          "text": "skill"
+        },
+        {
+          "id": "policy-n",
+          "text": "policy"
+        },
+        {
+          "id": "approach-n",
+          "text": "approach"
+        },
+        {
+          "id": "experience-n",
+          "text": "experience"
+        }
+      ],
+      "answerId": "experience-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-experience-n-paraphrase",
+      "wordId": "experience-n",
+      "type": "paraphrase",
+      "prompt": "experience",
+      "options": [
+        {
+          "id": "experience-n",
+          "text": "something lived through"
+        },
+        {
+          "id": "system-n",
+          "text": "connected set of parts"
+        },
+        {
+          "id": "century-n",
+          "text": "a hundred years"
+        },
+        {
+          "id": "specimen-n",
+          "text": "biological sample"
+        }
+      ],
+      "answerId": "experience-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-experience-n-context",
+      "wordId": "experience-n",
+      "type": "context",
+      "prompt": "Personal ____ may explain this extreme reaction. (trải nghiệm)",
+      "options": [
+        {
+          "id": "architecture-n",
+          "text": "architecture"
+        },
+        {
+          "id": "experience-n",
+          "text": "experience"
+        },
+        {
+          "id": "income-n",
+          "text": "income"
+        },
+        {
+          "id": "competition-n",
+          "text": "competition"
+        }
+      ],
+      "answerId": "experience-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-stress-n-en_vi",
+      "wordId": "stress-n",
+      "type": "en_vi",
+      "prompt": "stress",
+      "options": [
+        {
+          "id": "stress-n",
+          "text": "căng thẳng"
+        },
+        {
+          "id": "history-n",
+          "text": "lịch sử"
+        },
+        {
+          "id": "rate-n",
+          "text": "tỷ lệ"
+        },
+        {
+          "id": "research-n",
+          "text": "nghiên cứu"
+        }
+      ],
+      "answerId": "stress-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-stress-n-vi_en",
+      "wordId": "stress-n",
+      "type": "vi_en",
+      "prompt": "căng thẳng",
+      "options": [
+        {
+          "id": "stress-n",
+          "text": "stress"
+        },
+        {
+          "id": "community-n",
+          "text": "community"
+        },
+        {
+          "id": "survival-n",
+          "text": "survival"
+        },
+        {
+          "id": "shipment-n",
+          "text": "shipment"
+        }
+      ],
+      "answerId": "stress-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-stress-n-paraphrase",
+      "wordId": "stress-n",
+      "type": "paraphrase",
+      "prompt": "stress",
+      "options": [
+        {
+          "id": "device-n",
+          "text": "piece of equipment"
+        },
+        {
+          "id": "stress-n",
+          "text": "mental or physical strain"
+        },
+        {
+          "id": "goal-n",
+          "text": "aim"
+        },
+        {
+          "id": "mobility-n",
+          "text": "ability to move"
+        }
+      ],
+      "answerId": "stress-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-stress-n-context",
+      "wordId": "stress-n",
+      "type": "context",
+      "prompt": "Many students associate exams with ____. (căng thẳng)",
+      "options": [
+        {
+          "id": "architect-n",
+          "text": "architect"
+        },
+        {
+          "id": "audience-n",
+          "text": "audience"
+        },
+        {
+          "id": "department-n",
+          "text": "department"
+        },
+        {
+          "id": "stress-n",
+          "text": "stress"
+        }
+      ],
+      "answerId": "stress-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-quality-n-en_vi",
+      "wordId": "quality-n",
+      "type": "en_vi",
+      "prompt": "quality",
+      "options": [
+        {
+          "id": "level-n",
+          "text": "mức độ"
+        },
+        {
+          "id": "quality-n",
+          "text": "chất lượng"
+        },
+        {
+          "id": "breeding-n",
+          "text": "sự nhân giống"
+        },
+        {
+          "id": "vision-n",
+          "text": "tầm nhìn"
+        }
+      ],
+      "answerId": "quality-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-quality-n-vi_en",
+      "wordId": "quality-n",
+      "type": "vi_en",
+      "prompt": "chất lượng",
+      "options": [
+        {
+          "id": "management-n",
+          "text": "management"
+        },
+        {
+          "id": "variety-n",
+          "text": "variety"
+        },
+        {
+          "id": "quality-n",
+          "text": "quality"
+        },
+        {
+          "id": "demand-n",
+          "text": "demand"
+        }
+      ],
+      "answerId": "quality-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-quality-n-paraphrase",
+      "wordId": "quality-n",
+      "type": "paraphrase",
+      "prompt": "quality",
+      "options": [
+        {
+          "id": "reasoning-n",
+          "text": "use of logical thought"
+        },
+        {
+          "id": "approach-n",
+          "text": "way of dealing with something"
+        },
+        {
+          "id": "quality-n",
+          "text": "standard of excellence"
+        },
+        {
+          "id": "hazard-n",
+          "text": "danger"
+        }
+      ],
+      "answerId": "quality-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-quality-n-context",
+      "wordId": "quality-n",
+      "type": "context",
+      "prompt": "____ checks helped prevent an accident. (chất lượng)",
+      "options": [
+        {
+          "id": "quality-n",
+          "text": "quality"
+        },
+        {
+          "id": "reasoning-n",
+          "text": "reasoning"
+        },
+        {
+          "id": "yield-n",
+          "text": "yield"
+        },
+        {
+          "id": "design-n",
+          "text": "design"
+        }
+      ],
+      "answerId": "quality-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-manage-v-en_vi",
+      "wordId": "manage-v",
+      "type": "en_vi",
+      "prompt": "manage",
+      "options": [
+        {
+          "id": "represent-v",
+          "text": "đại diện cho"
+        },
+        {
+          "id": "manage-v",
+          "text": "quản lý"
+        },
+        {
+          "id": "differ-v",
+          "text": "khác nhau"
+        },
+        {
+          "id": "report-v",
+          "text": "báo cáo"
+        }
+      ],
+      "answerId": "manage-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-manage-v-vi_en",
+      "wordId": "manage-v",
+      "type": "vi_en",
+      "prompt": "quản lý",
+      "options": [
+        {
+          "id": "manage-v",
+          "text": "manage"
+        },
+        {
+          "id": "declare-v",
+          "text": "declare"
+        },
+        {
+          "id": "introduce-v",
+          "text": "introduce"
+        },
+        {
+          "id": "ensure-v",
+          "text": "ensure"
+        }
+      ],
+      "answerId": "manage-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-manage-v-paraphrase",
+      "wordId": "manage-v",
+      "type": "paraphrase",
+      "prompt": "manage",
+      "options": [
+        {
+          "id": "reduce-v",
+          "text": "make smaller"
+        },
+        {
+          "id": "build-v",
+          "text": "construct"
+        },
+        {
+          "id": "declare-v",
+          "text": "announce officially"
+        },
+        {
+          "id": "manage-v",
+          "text": "oversee"
+        }
+      ],
+      "answerId": "manage-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-manage-v-context",
+      "wordId": "manage-v",
+      "type": "context",
+      "prompt": "The next generation will ____ these resources. (quản lý)",
+      "options": [
+        {
+          "id": "collapse-v",
+          "text": "collapse"
+        },
+        {
+          "id": "examine-v",
+          "text": "examine"
+        },
+        {
+          "id": "contain-v",
+          "text": "contain"
+        },
+        {
+          "id": "manage-v",
+          "text": "manage"
+        }
+      ],
+      "answerId": "manage-v"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-important-adj-en_vi",
+      "wordId": "important-adj",
+      "type": "en_vi",
+      "prompt": "important",
+      "options": [
+        {
+          "id": "similar-adj",
+          "text": "tương tự"
+        },
+        {
+          "id": "important-adj",
+          "text": "quan trọng"
+        },
+        {
+          "id": "small-adj",
+          "text": "nhỏ"
+        },
+        {
+          "id": "ambitious-a",
+          "text": "đầy tham vọng"
+        }
+      ],
+      "answerId": "important-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-important-adj-vi_en",
+      "wordId": "important-adj",
+      "type": "vi_en",
+      "prompt": "quan trọng",
+      "options": [
+        {
+          "id": "expert-a",
+          "text": "expert"
+        },
+        {
+          "id": "important-adj",
+          "text": "important"
+        },
+        {
+          "id": "extreme-adj",
+          "text": "extreme"
+        },
+        {
+          "id": "silent-a",
+          "text": "silent"
+        }
+      ],
+      "answerId": "important-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-important-adj-paraphrase",
+      "wordId": "important-adj",
+      "type": "paraphrase",
+      "prompt": "important",
+      "options": [
+        {
+          "id": "certain-adj",
+          "text": "particular"
+        },
+        {
+          "id": "popular-adj",
+          "text": "widely liked"
+        },
+        {
+          "id": "important-adj",
+          "text": "of great value"
+        },
+        {
+          "id": "possible-adj",
+          "text": "able to happen"
+        }
+      ],
+      "answerId": "important-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-important-adj-context",
+      "wordId": "important-adj",
+      "type": "context",
+      "prompt": "First, identify the most ____ point in the text. (quan trọng)",
+      "options": [
+        {
+          "id": "important-adj",
+          "text": "important"
+        },
+        {
+          "id": "silent-a",
+          "text": "silent"
+        },
+        {
+          "id": "human-adj",
+          "text": "human"
+        },
+        {
+          "id": "renowned-a",
+          "text": "renowned"
+        }
+      ],
+      "answerId": "important-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-environment-n-en_vi",
+      "wordId": "environment-n",
+      "type": "en_vi",
+      "prompt": "environment",
+      "options": [
+        {
+          "id": "habitat-n",
+          "text": "môi trường sống"
+        },
+        {
+          "id": "competitor-n",
+          "text": "đối thủ cạnh tranh"
+        },
+        {
+          "id": "advance-n",
+          "text": "bước tiến"
+        },
+        {
+          "id": "environment-n",
+          "text": "môi trường"
+        }
+      ],
+      "answerId": "environment-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-environment-n-vi_en",
+      "wordId": "environment-n",
+      "type": "vi_en",
+      "prompt": "môi trường",
+      "options": [
+        {
+          "id": "industry-n",
+          "text": "industry"
+        },
+        {
+          "id": "environment-n",
+          "text": "environment"
+        },
+        {
+          "id": "form-n",
+          "text": "form"
+        },
+        {
+          "id": "possibility-n",
+          "text": "possibility"
+        }
+      ],
+      "answerId": "environment-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-environment-n-paraphrase",
+      "wordId": "environment-n",
+      "type": "paraphrase",
+      "prompt": "environment",
+      "options": [
+        {
+          "id": "expansion-n",
+          "text": "growth"
+        },
+        {
+          "id": "brain-n",
+          "text": "organ of thought"
+        },
+        {
+          "id": "creature-n",
+          "text": "living being"
+        },
+        {
+          "id": "environment-n",
+          "text": "surroundings"
+        }
+      ],
+      "answerId": "environment-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-environment-n-context",
+      "wordId": "environment-n",
+      "type": "context",
+      "prompt": "The department monitors the local ____. (môi trường)",
+      "options": [
+        {
+          "id": "environment-n",
+          "text": "environment"
+        },
+        {
+          "id": "situation-n",
+          "text": "situation"
+        },
+        {
+          "id": "effort-n",
+          "text": "effort"
+        },
+        {
+          "id": "history-n",
+          "text": "history"
+        }
+      ],
+      "answerId": "environment-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-evidence-n-en_vi",
+      "wordId": "evidence-n",
+      "type": "en_vi",
+      "prompt": "evidence",
+      "options": [
+        {
+          "id": "evidence-n",
+          "text": "bằng chứng"
+        },
+        {
+          "id": "stress-n",
+          "text": "căng thẳng"
+        },
+        {
+          "id": "research-n",
+          "text": "nghiên cứu"
+        },
+        {
+          "id": "work-n",
+          "text": "công việc"
+        }
+      ],
+      "answerId": "evidence-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-evidence-n-vi_en",
+      "wordId": "evidence-n",
+      "type": "vi_en",
+      "prompt": "bằng chứng",
+      "options": [
+        {
+          "id": "management-n",
+          "text": "management"
+        },
+        {
+          "id": "problem-n",
+          "text": "problem"
+        },
+        {
+          "id": "implication-n",
+          "text": "implication"
+        },
+        {
+          "id": "evidence-n",
+          "text": "evidence"
+        }
+      ],
+      "answerId": "evidence-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-evidence-n-paraphrase",
+      "wordId": "evidence-n",
+      "type": "paraphrase",
+      "prompt": "evidence",
+      "options": [
+        {
+          "id": "agriculture-n",
+          "text": "farming"
+        },
+        {
+          "id": "evidence-n",
+          "text": "supporting facts"
+        },
+        {
+          "id": "work-n",
+          "text": "labour or activity"
+        },
+        {
+          "id": "author-n",
+          "text": "writer"
+        }
+      ],
+      "answerId": "evidence-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-evidence-n-context",
+      "wordId": "evidence-n",
+      "type": "context",
+      "prompt": "We need more ____ before we decide. (bằng chứng)",
+      "options": [
+        {
+          "id": "environment-n",
+          "text": "environment"
+        },
+        {
+          "id": "evidence-n",
+          "text": "evidence"
+        },
+        {
+          "id": "harvest-n",
+          "text": "harvest"
+        },
+        {
+          "id": "facility-n",
+          "text": "facility"
+        }
+      ],
+      "answerId": "evidence-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-strategy-n-en_vi",
+      "wordId": "strategy-n",
+      "type": "en_vi",
+      "prompt": "strategy",
+      "options": [
+        {
+          "id": "strategy-n",
+          "text": "chiến lược"
+        },
+        {
+          "id": "field-n",
+          "text": "lĩnh vực"
+        },
+        {
+          "id": "consumption-n",
+          "text": "sự tiêu thụ"
+        },
+        {
+          "id": "model-n",
+          "text": "mô hình"
+        }
+      ],
+      "answerId": "strategy-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-strategy-n-vi_en",
+      "wordId": "strategy-n",
+      "type": "vi_en",
+      "prompt": "chiến lược",
+      "options": [
+        {
+          "id": "learning-n",
+          "text": "learning"
+        },
+        {
+          "id": "strategy-n",
+          "text": "strategy"
+        },
+        {
+          "id": "storage-n",
+          "text": "storage"
+        },
+        {
+          "id": "environment-n",
+          "text": "environment"
+        }
+      ],
+      "answerId": "strategy-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-strategy-n-paraphrase",
+      "wordId": "strategy-n",
+      "type": "paraphrase",
+      "prompt": "strategy",
+      "options": [
+        {
+          "id": "strategy-n",
+          "text": "plan of action"
+        },
+        {
+          "id": "community-n",
+          "text": "group with shared interests"
+        },
+        {
+          "id": "city-n",
+          "text": "large urban area"
+        },
+        {
+          "id": "failure-n",
+          "text": "lack of success"
+        }
+      ],
+      "answerId": "strategy-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-strategy-n-context",
+      "wordId": "strategy-n",
+      "type": "context",
+      "prompt": "This creature has a unique hunting ____. (chiến lược)",
+      "options": [
+        {
+          "id": "attempt-n",
+          "text": "attempt"
+        },
+        {
+          "id": "arrangement-n",
+          "text": "arrangement"
+        },
+        {
+          "id": "strategy-n",
+          "text": "strategy"
+        },
+        {
+          "id": "situation-n",
+          "text": "situation"
+        }
+      ],
+      "answerId": "strategy-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-distraction-n-en_vi",
+      "wordId": "distraction-n",
+      "type": "en_vi",
+      "prompt": "distraction",
+      "options": [
+        {
+          "id": "situation-n",
+          "text": "tình huống"
+        },
+        {
+          "id": "distraction-n",
+          "text": "yếu tố gây mất tập trung"
+        },
+        {
+          "id": "evidence-n",
+          "text": "bằng chứng"
+        },
+        {
+          "id": "survival-n",
+          "text": "sự sống sót"
+        }
+      ],
+      "answerId": "distraction-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-distraction-n-vi_en",
+      "wordId": "distraction-n",
+      "type": "vi_en",
+      "prompt": "yếu tố gây mất tập trung",
+      "options": [
+        {
+          "id": "water-n",
+          "text": "water"
+        },
+        {
+          "id": "distraction-n",
+          "text": "distraction"
+        },
+        {
+          "id": "habitat-n",
+          "text": "habitat"
+        },
+        {
+          "id": "specimen-n",
+          "text": "specimen"
+        }
+      ],
+      "answerId": "distraction-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-distraction-n-paraphrase",
+      "wordId": "distraction-n",
+      "type": "paraphrase",
+      "prompt": "distraction",
+      "options": [
+        {
+          "id": "possibility-n",
+          "text": "something that may happen"
+        },
+        {
+          "id": "science-n",
+          "text": "systematic study of nature"
+        },
+        {
+          "id": "amount-n",
+          "text": "quantity of something"
+        },
+        {
+          "id": "distraction-n",
+          "text": "diversion of attention"
+        }
+      ],
+      "answerId": "distraction-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-distraction-n-context",
+      "wordId": "distraction-n",
+      "type": "context",
+      "prompt": "Phones can be a ____ for the audience. (yếu tố gây mất tập trung)",
+      "options": [
+        {
+          "id": "distraction-n",
+          "text": "distraction"
+        },
+        {
+          "id": "study-n",
+          "text": "study"
+        },
+        {
+          "id": "pollution-n",
+          "text": "pollution"
+        },
+        {
+          "id": "experiment-n",
+          "text": "experiment"
+        }
+      ],
+      "answerId": "distraction-n"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-positive-adj-en_vi",
+      "wordId": "positive-adj",
+      "type": "en_vi",
+      "prompt": "positive",
+      "options": [
+        {
+          "id": "personal-adj",
+          "text": "cá nhân"
+        },
+        {
+          "id": "physical-adj",
+          "text": "thuộc thể chất"
+        },
+        {
+          "id": "necessary-a",
+          "text": "cần thiết"
+        },
+        {
+          "id": "positive-adj",
+          "text": "tích cực"
+        }
+      ],
+      "answerId": "positive-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-positive-adj-vi_en",
+      "wordId": "positive-adj",
+      "type": "vi_en",
+      "prompt": "tích cực",
+      "options": [
+        {
+          "id": "ancient-a",
+          "text": "ancient"
+        },
+        {
+          "id": "effective-adj",
+          "text": "effective"
+        },
+        {
+          "id": "useful-adj",
+          "text": "useful"
+        },
+        {
+          "id": "positive-adj",
+          "text": "positive"
+        }
+      ],
+      "answerId": "positive-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-positive-adj-paraphrase",
+      "wordId": "positive-adj",
+      "type": "paraphrase",
+      "prompt": "positive",
+      "options": [
+        {
+          "id": "silent-a",
+          "text": "without sound"
+        },
+        {
+          "id": "temporary-a",
+          "text": "short term"
+        },
+        {
+          "id": "ambitious-a",
+          "text": "aiming high"
+        },
+        {
+          "id": "positive-adj",
+          "text": "favourable"
+        }
+      ],
+      "answerId": "positive-adj"
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-positive-adj-context",
+      "wordId": "positive-adj",
+      "type": "context",
+      "prompt": "The training had a ____ effect on performance. (tích cực)",
+      "options": [
+        {
+          "id": "abundant-a",
+          "text": "abundant"
+        },
+        {
+          "id": "positive-adj",
+          "text": "positive"
+        },
+        {
+          "id": "considerable-adj",
+          "text": "considerable"
+        },
+        {
+          "id": "beneficial-a",
+          "text": "beneficial"
+        }
+      ],
+      "answerId": "positive-adj"
+    }
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "lessonId": "ielts-r-p2-c18-t4",
+  "items": [
+    {
+      "wordId": "powerful-a",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 25,
+      "surfaceForm": "powerful",
+      "sourceSentence": "Over the past century, a powerful idea has taken root in the educational landscape.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Powerful leaders sometimes resolve to work together.",
+      "exampleVi": "Các lãnh đạo có ảnh hưởng đôi khi quyết tâm hợp tác.",
+      "review": {
+        "prompt": "Over the past century, a ____ idea has taken root in the educational landscape.",
+        "answer": "powerful"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "training-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 221,
+      "surfaceForm": "training",
+      "sourceSentence": "The concept of intelligence as something innate has been supplanted by the idea that intelligence is not fixed, and that, with the right training, we can be the authors of our own cognitive capabilities.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The training had a positive effect on performance.",
+      "exampleVi": "Khóa đào tạo có tác động tích cực đến hiệu suất.",
+      "review": {
+        "prompt": "The concept of intelligence as something innate has been supplanted by the idea that intelligence is not fixed, and that, with the right ____, we can be the authors of our own cognitive capabilities.",
+        "answer": "training"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "author-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 245,
+      "surfaceForm": "authors",
+      "sourceSentence": "The concept of intelligence as something innate has been supplanted by the idea that intelligence is not fixed, and that, with the right training, we can be the authors of our own cognitive capabilities.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The author offers an unusual explanation.",
+      "exampleVi": "Tác giả đưa ra một cách giải thích khác thường.",
+      "review": {
+        "prompt": "The concept of intelligence as something innate has been supplanted by the idea that intelligence is not fixed, and that, with the right training, we can be the ____ of our own cognitive capabilities.",
+        "answer": "authors"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "century-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 383,
+      "surfaceForm": "century",
+      "sourceSentence": "Psychologist Alfred Binet, the developer of the first intelligence tests, was one of many 19th-century scientists who held that earlier view and sought to quantify cognitive ability.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q14",
+        "ielts-r-p2-c18-t4-q19"
+      ],
+      "exampleEn": "The central library opened a century ago.",
+      "exampleVi": "Thư viện trung tâm mở cửa cách đây một thế kỷ.",
+      "review": {
+        "prompt": "Psychologist Alfred Binet, the developer of the first intelligence tests, was one of many 19th-____ scientists who held that earlier view and sought to quantify cognitive ability.",
+        "answer": "century"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "scientist-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 391,
+      "surfaceForm": "scientists",
+      "sourceSentence": "Psychologist Alfred Binet, the developer of the first intelligence tests, was one of many 19th-century scientists who held that earlier view and sought to quantify cognitive ability.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q14",
+        "ielts-r-p2-c18-t4-q19"
+      ],
+      "exampleEn": "The scientist received international recognition for her research.",
+      "exampleVi": "Nhà khoa học được quốc tế công nhận nhờ nghiên cứu của bà.",
+      "review": {
+        "prompt": "Psychologist Alfred Binet, the developer of the first intelligence tests, was one of many 19th-century ____ who held that earlier view and sought to quantify cognitive ability.",
+        "answer": "scientists"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "ability-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 462,
+      "surfaceForm": "ability",
+      "sourceSentence": "Psychologist Alfred Binet, the developer of the first intelligence tests, was one of many 19th-century scientists who held that earlier view and sought to quantify cognitive ability.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q14",
+        "ielts-r-p2-c18-t4-q19"
+      ],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "review": {
+        "prompt": "Psychologist Alfred Binet, the developer of the first intelligence tests, was one of many 19th-century scientists who held that earlier view and sought to quantify cognitive ____.",
+        "answer": "ability"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "develop-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 673,
+      "surfaceForm": "developed",
+      "sourceSentence": "Instead, educators such as John Dewey argued that every child’s intelligence could be developed, given the right environment.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "review": {
+        "prompt": "Instead, educators such as John Dewey argued that every child’s intelligence could be ____, given the right environment.",
+        "answer": "developed"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "environment-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 700,
+      "surfaceForm": "environment",
+      "sourceSentence": "Instead, educators such as John Dewey argued that every child’s intelligence could be developed, given the right environment.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The department monitors the local environment.",
+      "exampleVi": "Phòng này giám sát môi trường địa phương.",
+      "review": {
+        "prompt": "Instead, educators such as John Dewey argued that every child’s intelligence could be developed, given the right ____.",
+        "answer": "environment"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "believe-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 237,
+      "surfaceForm": "believed",
+      "sourceSentence": "In many schools today you will see hallways covered in motivational posters and hear speeches on the mindset of great sporting heroes who simply believed their way to the top.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Scientists believe that sleep helps the brain form memories.",
+      "exampleVi": "Các nhà khoa học tin rằng giấc ngủ giúp não hình thành ký ức.",
+      "review": {
+        "prompt": "In many schools today you will see hallways covered in motivational posters and hear speeches on the mindset of great sporting heroes who simply ____ their way to the top.",
+        "answer": "believed"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "growth-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 289,
+      "surfaceForm": "growth",
+      "sourceSentence": "A major focus of the growth mindset in schools is coaxing students away from seeing failure as an indication of their ability, and towards seeing it as a chance to improve that ability.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q15"
+      ],
+      "exampleEn": "The group recorded a high rate of growth.",
+      "exampleVi": "Nhóm ghi nhận tốc độ tăng trưởng cao.",
+      "review": {
+        "prompt": "A major focus of the ____ mindset in schools is coaxing students away from seeing failure as an indication of their ability, and towards seeing it as a chance to improve that ability.",
+        "answer": "growth"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "failure-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 352,
+      "surfaceForm": "failure",
+      "sourceSentence": "A major focus of the growth mindset in schools is coaxing students away from seeing failure as an indication of their ability, and towards seeing it as a chance to improve that ability.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q15"
+      ],
+      "exampleEn": "Schools provide support after exam failure.",
+      "exampleVi": "Trường hỗ trợ học sinh sau khi thi trượt.",
+      "review": {
+        "prompt": "A major focus of the growth mindset in schools is coaxing students away from seeing ____ as an indication of their ability, and towards seeing it as a chance to improve that ability.",
+        "answer": "failure"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "indication-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 366,
+      "surfaceForm": "indication",
+      "sourceSentence": "A major focus of the growth mindset in schools is coaxing students away from seeing failure as an indication of their ability, and towards seeing it as a chance to improve that ability.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q15"
+      ],
+      "exampleEn": "There is no indication that the species is extinct.",
+      "exampleVi": "Không có dấu hiệu cho thấy loài này đã tuyệt chủng.",
+      "review": {
+        "prompt": "A major focus of the growth mindset in schools is coaxing students away from seeing failure as an ____ of their ability, and towards seeing it as a chance to improve that ability.",
+        "answer": "indication"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "decade-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 498,
+      "surfaceForm": "decades",
+      "sourceSentence": "As educationalist Jeff Howard noted several decades ago: ‘Smart is not something that you just are, smart is something that you can get.’",
+      "linkedQuestionIds": [],
+      "exampleEn": "Survival rates rose over the past decade.",
+      "exampleVi": "Tỷ lệ sống tăng trong thập kỷ qua.",
+      "review": {
+        "prompt": "As educationalist Jeff Howard noted several ____ ago: ‘Smart is not something that you just are, smart is something that you can get.’",
+        "answer": "decades"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "idea-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 4,
+      "surfaceForm": "idea",
+      "sourceSentence": "The idea of the growth mindset is based on the work of psychologist Carol Dweck in California in the 1990s.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q18",
+        "ielts-r-p2-c18-t4-q21",
+        "ielts-r-p2-c18-t4-q23"
+      ],
+      "exampleEn": "This idea has a long history.",
+      "exampleVi": "Ý tưởng này có lịch sử lâu đời.",
+      "review": {
+        "prompt": "The ____ of the growth mindset is based on the work of psychologist Carol Dweck in California in the 1990s.",
+        "answer": "idea"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "work-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 47,
+      "surfaceForm": "work",
+      "sourceSentence": "The idea of the growth mindset is based on the work of psychologist Carol Dweck in California in the 1990s.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q18",
+        "ielts-r-p2-c18-t4-q21",
+        "ielts-r-p2-c18-t4-q23"
+      ],
+      "exampleEn": "We need to understand how these machines work.",
+      "exampleVi": "Chúng ta cần hiểu cách các máy này hoạt động.",
+      "review": {
+        "prompt": "The idea of the growth mindset is based on the ____ of psychologist Carol Dweck in California in the 1990s.",
+        "answer": "work"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "experiment-n",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 119,
+      "surfaceForm": "experiment",
+      "sourceSentence": "In one key experiment, Dweck divided a group of 10- to 12-year-olds into two groups.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The experiment produced incredible results.",
+      "exampleVi": "Thí nghiệm mang lại kết quả khó tin.",
+      "review": {
+        "prompt": "In one key ____, Dweck divided a group of 10- to 12-year-olds into two groups.",
+        "answer": "experiment"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "group-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 147,
+      "surfaceForm": "group",
+      "sourceSentence": "In one key experiment, Dweck divided a group of 10- to 12-year-olds into two groups.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The group recorded a high rate of growth.",
+      "exampleVi": "Nhóm ghi nhận tốc độ tăng trưởng cao.",
+      "review": {
+        "prompt": "In one key experiment, Dweck divided a ____ of 10- to 12-year-olds into two groups.",
+        "answer": "group"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "achieve-v",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 221,
+      "surfaceForm": "achieved",
+      "sourceSentence": "All were told that they had achieved a high score on a test but the first group were praised for their intelligence in achieving this, while the others were praised for their effort.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The campaign helped achieve widespread support.",
+      "exampleVi": "Chiến dịch giúp giành được sự ủng hộ rộng rãi.",
+      "review": {
+        "prompt": "All were told that they had ____ a high score on a test but the first group were praised for their intelligence in achieving this, while the others were praised for their effort.",
+        "answer": "achieved"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "effort-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 368,
+      "surfaceForm": "effort",
+      "sourceSentence": "All were told that they had achieved a high score on a test but the first group were praised for their intelligence in achieving this, while the others were praised for their effort.",
+      "linkedQuestionIds": [],
+      "exampleEn": "An effective system requires effort from every person.",
+      "exampleVi": "Một hệ thống hiệu quả đòi hỏi nỗ lực của mỗi người.",
+      "review": {
+        "prompt": "All were told that they had achieved a high score on a test but the first group were praised for their intelligence in achieving this, while the others were praised for their ____.",
+        "answer": "effort"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "likely-adj",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 477,
+      "surfaceForm": "likely",
+      "sourceSentence": "The second group — those who had been instilled with a ‘growth mindset’ — were subsequently far more likely to put effort into future tasks.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The noise level is likely to exceed the legal limit.",
+      "exampleVi": "Mức tiếng ồn có khả năng vượt giới hạn pháp luật.",
+      "review": {
+        "prompt": "The second group — those who had been instilled with a ‘growth mindset’ — were subsequently far more ____ to put effort into future tasks.",
+        "answer": "likely"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "success-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 635,
+      "surfaceForm": "success",
+      "sourceSentence": "This group had inferred that success or failure is due to innate ability, and this ‘fixed mindset’ had led them to fear of failure and lack of effort.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The expectation of success can influence behaviour.",
+      "exampleVi": "Kỳ vọng thành công có thể ảnh hưởng đến hành vi.",
+      "review": {
+        "prompt": "This group had inferred that ____ or failure is due to innate ability, and this ‘fixed mindset’ had led them to fear of failure and lack of effort.",
+        "answer": "success"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "possible-adj",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 865,
+      "surfaceForm": "possible",
+      "sourceSentence": "Praising ability actually made the students perform worse, while praising effort emphasised that change was possible.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Is it possible to predict the result?",
+      "exampleVi": "Có thể dự đoán kết quả không?",
+      "review": {
+        "prompt": "Praising ability actually made the students perform worse, while praising effort emphasised that change was ____.",
+        "answer": "possible"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "climate-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 159,
+      "surfaceForm": "climate",
+      "sourceSentence": "One of the greatest impediments to successfully implementing a growth mindset, however, is the education system itself: in many parts of the world, the school climate is obsessed with performance in the form of constant testing, analysing and ranking of students — a key characteristic of the fixed mindset.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q16"
+      ],
+      "exampleEn": "Every climate requires a different cooling solution.",
+      "exampleVi": "Mỗi kiểu khí hậu cần một giải pháp làm mát khác nhau.",
+      "review": {
+        "prompt": "One of the greatest impediments to successfully implementing a growth mindset, however, is the education system itself: in many parts of the world, the school ____ is obsessed with performance in the form of constant testing, analysing and ranking of students — a key characteristic of the fixed mindset.",
+        "answer": "climate"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "characteristic-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 271,
+      "surfaceForm": "characteristic",
+      "sourceSentence": "One of the greatest impediments to successfully implementing a growth mindset, however, is the education system itself: in many parts of the world, the school climate is obsessed with performance in the form of constant testing, analysing and ranking of students — a key characteristic of the fixed mindset.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q16"
+      ],
+      "exampleEn": "We classify each plant by one key characteristic.",
+      "exampleVi": "Chúng tôi phân loại từng cây theo một đặc điểm chính.",
+      "review": {
+        "prompt": "One of the greatest impediments to successfully implementing a growth mindset, however, is the education system itself: in many parts of the world, the school climate is obsessed with performance in the form of constant testing, analysing and ranking of students — a key ____ of the fixed mindset.",
+        "answer": "characteristic"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "unusual-a",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 318,
+      "surfaceForm": "unusual",
+      "sourceSentence": "Nor is it unusual for schools to create a certain cognitive dissonance, when they applaud the benefits of a growth mindset but then hand out fixed target grades in lessons based on performance.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The author offers an unusual explanation.",
+      "exampleVi": "Tác giả đưa ra một cách giải thích khác thường.",
+      "review": {
+        "prompt": "Nor is it ____ for schools to create a certain cognitive dissonance, when they applaud the benefits of a growth mindset but then hand out fixed target grades in lessons based on performance.",
+        "answer": "unusual"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "certain-adj",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 350,
+      "surfaceForm": "certain",
+      "sourceSentence": "Nor is it unusual for schools to create a certain cognitive dissonance, when they applaud the benefits of a growth mindset but then hand out fixed target grades in lessons based on performance.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Are you certain that you want to choose this course?",
+      "exampleVi": "Bạn có chắc mình muốn chọn khóa học này không?",
+      "review": {
+        "prompt": "Nor is it unusual for schools to create a ____ cognitive dissonance, when they applaud the benefits of a growth mindset but then hand out fixed target grades in lessons based on performance.",
+        "answer": "certain"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "benefit-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 402,
+      "surfaceForm": "benefits",
+      "sourceSentence": "Nor is it unusual for schools to create a certain cognitive dissonance, when they applaud the benefits of a growth mindset but then hand out fixed target grades in lessons based on performance.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We expect local communities to benefit.",
+      "exampleVi": "Chúng tôi kỳ vọng cộng đồng địa phương được hưởng lợi.",
+      "review": {
+        "prompt": "Nor is it unusual for schools to create a certain cognitive dissonance, when they applaud the ____ of a growth mindset but then hand out fixed target grades in lessons based on performance.",
+        "answer": "benefits"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "performance-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 489,
+      "surfaceForm": "performance",
+      "sourceSentence": "Nor is it unusual for schools to create a certain cognitive dissonance, when they applaud the benefits of a growth mindset but then hand out fixed target grades in lessons based on performance.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The training had a positive effect on performance.",
+      "exampleVi": "Khóa đào tạo có tác động tích cực đến hiệu suất.",
+      "review": {
+        "prompt": "Nor is it unusual for schools to create a certain cognitive dissonance, when they applaud the benefits of a growth mindset but then hand out fixed target grades in lessons based on ____.",
+        "answer": "performance"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "problem-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 30,
+      "surfaceForm": "problem",
+      "sourceSentence": "Aside from the implementation problem, the original growth mindset research has also received harsh criticism.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The first step in the process is to define the problem.",
+      "exampleVi": "Bước đầu tiên trong quy trình là xác định vấn đề.",
+      "review": {
+        "prompt": "Aside from the implementation ____, the original growth mindset research has also received harsh criticism.",
+        "answer": "problem"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "original-a",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 43,
+      "surfaceForm": "original",
+      "sourceSentence": "Aside from the implementation problem, the original growth mindset research has also received harsh criticism.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "review": {
+        "prompt": "Aside from the implementation problem, the ____ growth mindset research has also received harsh criticism.",
+        "answer": "original"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "harsh-a",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 94,
+      "surfaceForm": "harsh",
+      "sourceSentence": "Aside from the implementation problem, the original growth mindset research has also received harsh criticism.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Thick coats enable animals to survive harsh winters.",
+      "exampleVi": "Bộ lông dày giúp động vật sống qua mùa đông khắc nghiệt.",
+      "review": {
+        "prompt": "Aside from the implementation problem, the original growth mindset research has also received ____ criticism.",
+        "answer": "harsh"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "criticism-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 100,
+      "surfaceForm": "criticism",
+      "sourceSentence": "Aside from the implementation problem, the original growth mindset research has also received harsh criticism.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Public criticism can contribute to reform.",
+      "exampleVi": "Chỉ trích từ công chúng có thể góp phần cải cách.",
+      "review": {
+        "prompt": "Aside from the implementation problem, the original growth mindset research has also received harsh ____.",
+        "answer": "criticism"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "research-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 161,
+      "surfaceForm": "research",
+      "sourceSentence": "The statistician Andrew Gelman claims that ‘their research designs have enough degrees of freedom that they could take their data to support just about any theory at all’.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q17"
+      ],
+      "exampleEn": "The scientist received international recognition for her research.",
+      "exampleVi": "Nhà khoa học được quốc tế công nhận nhờ nghiên cứu của bà.",
+      "review": {
+        "prompt": "The statistician Andrew Gelman claims that ‘their ____ designs have enough degrees of freedom that they could take their data to support just about any theory at all’.",
+        "answer": "research"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "design-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 170,
+      "surfaceForm": "designs",
+      "sourceSentence": "The statistician Andrew Gelman claims that ‘their research designs have enough degrees of freedom that they could take their data to support just about any theory at all’.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q17"
+      ],
+      "exampleEn": "One detail in the design makes a big difference.",
+      "exampleVi": "Một chi tiết trong thiết kế tạo nên khác biệt lớn.",
+      "review": {
+        "prompt": "The statistician Andrew Gelman claims that ‘their research ____ have enough degrees of freedom that they could take their data to support just about any theory at all’.",
+        "answer": "designs"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "support-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 244,
+      "surfaceForm": "support",
+      "sourceSentence": "The statistician Andrew Gelman claims that ‘their research designs have enough degrees of freedom that they could take their data to support just about any theory at all’.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q17"
+      ],
+      "exampleEn": "The majority of voters support the proposal.",
+      "exampleVi": "Đa số cử tri ủng hộ đề xuất.",
+      "review": {
+        "prompt": "The statistician Andrew Gelman claims that ‘their research designs have enough degrees of freedom that they could take their data to ____ just about any theory at all’.",
+        "answer": "support"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "theory-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 267,
+      "surfaceForm": "theory",
+      "sourceSentence": "The statistician Andrew Gelman claims that ‘their research designs have enough degrees of freedom that they could take their data to support just about any theory at all’.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q17"
+      ],
+      "exampleEn": "What do you think of this theory?",
+      "exampleVi": "Bạn nghĩ gì về lý thuyết này?",
+      "review": {
+        "prompt": "The statistician Andrew Gelman claims that ‘their research designs have enough degrees of freedom that they could take their data to support just about any ____ at all’.",
+        "answer": "theory"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "result-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 389,
+      "surfaceForm": "results",
+      "sourceSentence": "Professor of Psychology Timothy Bates, who has been trying to replicate Dweck’s work, is finding that the results are repeatedly null.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q22"
+      ],
+      "exampleEn": "Is it possible to predict the result?",
+      "exampleVi": "Có thể dự đoán kết quả không?",
+      "review": {
+        "prompt": "Professor of Psychology Timothy Bates, who has been trying to replicate Dweck’s work, is finding that the ____ are repeatedly null.",
+        "answer": "results"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "study-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 601,
+      "surfaceForm": "study",
+      "sourceSentence": "Kids with the growth mindset aren’t getting better grades, either before or after our intervention study.’",
+      "linkedQuestionIds": [],
+      "exampleEn": "The study offers a possible explanation.",
+      "exampleVi": "Nghiên cứu đưa ra một cách giải thích khả dĩ.",
+      "review": {
+        "prompt": "Kids with the growth mindset aren’t getting better grades, either before or after our intervention ____.’",
+        "answer": "study"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "adapt-v",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 102,
+      "surfaceForm": "adapting",
+      "sourceSentence": "- Much of this criticism is not lost on Dweck, and she deserves great credit for responding to it and adapting her work accordingly.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We observe how birds adapt to noise.",
+      "exampleVi": "Chúng tôi quan sát cách chim thích nghi với tiếng ồn.",
+      "review": {
+        "prompt": "- Much of this criticism is not lost on Dweck, and she deserves great credit for responding to it and ____ her work accordingly.",
+        "answer": "adapting"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "claim-v",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 243,
+      "surfaceForm": "claim",
+      "sourceSentence": "Growth mindset supporters David Yeager and Gregory Walton claim that interventions should be delivered in a subtle way to maximise their effectiveness.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q20"
+      ],
+      "exampleEn": "Both firms claim to run a profitable operation.",
+      "exampleVi": "Cả hai công ty đều tuyên bố kinh doanh có lãi.",
+      "review": {
+        "prompt": "Growth mindset supporters David Yeager and Gregory Walton ____ that interventions should be delivered in a subtle way to maximise their effectiveness.",
+        "answer": "claim"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "deliver-v",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 278,
+      "surfaceForm": "delivered",
+      "sourceSentence": "Growth mindset supporters David Yeager and Gregory Walton claim that interventions should be delivered in a subtle way to maximise their effectiveness.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q20"
+      ],
+      "exampleEn": "The decision will affect how we deliver food.",
+      "exampleVi": "Quyết định này sẽ ảnh hưởng đến cách chúng tôi giao thực phẩm.",
+      "review": {
+        "prompt": "Growth mindset supporters David Yeager and Gregory Walton claim that interventions should be ____ in a subtle way to maximise their effectiveness.",
+        "answer": "delivered"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "intend-v",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 464,
+      "surfaceForm": "intended",
+      "sourceSentence": "They say that if adolescents perceive a teacher’s intervention as conveying that they are in need of help, this could undo its intended effects.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We intend to replace this impractical system.",
+      "exampleVi": "Chúng tôi dự định thay hệ thống thiếu thực tế này.",
+      "review": {
+        "prompt": "They say that if adolescents perceive a teacher’s intervention as conveying that they are in need of help, this could undo its ____ effects.",
+        "answer": "intended"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "evidence-n",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 172,
+      "surfaceForm": "evidence",
+      "sourceSentence": "There is a strong correlation between self-perception and achievement, but there is evidence to suggest that the actual effect of achievement on self-perception is stronger than the other way round.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q24",
+        "ielts-r-p2-c18-t4-q26"
+      ],
+      "exampleEn": "We need more evidence before we decide.",
+      "exampleVi": "Chúng ta cần thêm bằng chứng trước khi quyết định.",
+      "review": {
+        "prompt": "There is a strong correlation between self-perception and achievement, but there is ____ to suggest that the actual effect of achievement on self-perception is stronger than the other way round.",
+        "answer": "evidence"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "suggest-v",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 184,
+      "surfaceForm": "suggest",
+      "sourceSentence": "There is a strong correlation between self-perception and achievement, but there is evidence to suggest that the actual effect of achievement on self-perception is stronger than the other way round.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q24",
+        "ielts-r-p2-c18-t4-q26"
+      ],
+      "exampleEn": "The findings suggest a link between sleep and learning.",
+      "exampleVi": "Các phát hiện gợi ý mối liên hệ giữa giấc ngủ và việc học.",
+      "review": {
+        "prompt": "There is a strong correlation between self-perception and achievement, but there is evidence to ____ that the actual effect of achievement on self-perception is stronger than the other way round.",
+        "answer": "suggest"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "recent-a",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 0,
+      "surfaceForm": "Recent",
+      "sourceSentence": "Recent evidence would suggest that growth mindset interventions are not the elixir of student learning that its proponents claim it to be.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q25"
+      ],
+      "exampleEn": "A recent survey examined food prices.",
+      "exampleVi": "Một khảo sát gần đây xem xét giá thực phẩm.",
+      "review": {
+        "prompt": "____ evidence would suggest that growth mindset interventions are not the elixir of student learning that its proponents claim it to be.",
+        "answer": "Recent"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "student-n",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 86,
+      "surfaceForm": "student",
+      "sourceSentence": "Recent evidence would suggest that growth mindset interventions are not the elixir of student learning that its proponents claim it to be.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q25"
+      ],
+      "exampleEn": "The state provides financial support for each student.",
+      "exampleVi": "Nhà nước hỗ trợ tài chính cho từng sinh viên.",
+      "review": {
+        "prompt": "Recent evidence would suggest that growth mindset interventions are not the elixir of ____ learning that its proponents claim it to be.",
+        "answer": "student"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "learning-n",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 94,
+      "surfaceForm": "learning",
+      "sourceSentence": "Recent evidence would suggest that growth mindset interventions are not the elixir of student learning that its proponents claim it to be.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t4-q25"
+      ],
+      "exampleEn": "Learning a language takes time.",
+      "exampleVi": "Học một ngôn ngữ cần thời gian.",
+      "review": {
+        "prompt": "Recent evidence would suggest that growth mindset interventions are not the elixir of student ____ that its proponents claim it to be.",
+        "answer": "learning"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "dispute-n",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 309,
+      "surfaceForm": "dispute",
+      "sourceSentence": "It is hard to dispute that having faith in the capacity to change is a good attribute for students.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Both sides acknowledge the dispute.",
+      "exampleVi": "Hai bên thừa nhận có tranh chấp.",
+      "review": {
+        "prompt": "It is hard to ____ that having faith in the capacity to change is a good attribute for students.",
+        "answer": "dispute"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "effective-adj",
+      "quick": false,
+      "paragraphId": "p10",
+      "offset": 185,
+      "surfaceForm": "effective",
+      "sourceSentence": "Teaching concrete skills such as how to write an effective introduction to an essay then praising students’ effort in getting there is probably a far better way of improving confidence than telling them how unique they are, or indeed how capable they are of changing their own brains.",
+      "linkedQuestionIds": [],
+      "exampleEn": "An effective system requires effort from every person.",
+      "exampleVi": "Một hệ thống hiệu quả đòi hỏi nỗ lực của mỗi người.",
+      "review": {
+        "prompt": "Teaching concrete skills such as how to write an ____ introduction to an essay then praising students’ effort in getting there is probably a far better way of improving confidence than telling them how unique they are, or indeed how capable they are of changing their own brains.",
+        "answer": "effective"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "unique-a",
+      "quick": false,
+      "paragraphId": "p10",
+      "offset": 343,
+      "surfaceForm": "unique",
+      "sourceSentence": "Teaching concrete skills such as how to write an effective introduction to an essay then praising students’ effort in getting there is probably a far better way of improving confidence than telling them how unique they are, or indeed how capable they are of changing their own brains.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The unique design helps eliminate noise.",
+      "exampleVi": "Thiết kế độc đáo giúp loại bỏ tiếng ồn.",
+      "review": {
+        "prompt": "Teaching concrete skills such as how to write an effective introduction to an essay then praising students’ effort in getting there is probably a far better way of improving confidence than telling them how ____ they are, or indeed how capable they are of changing their own brains.",
+        "answer": "unique"
+      },
+      "set": 5
+    }
+  ]
+}

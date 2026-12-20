@@ -63,10 +63,11 @@ apps-script/Toeic.gs       Nhận kết quả TOEIC (tab TOEIC GEN 1–5), gọi
 apps-script/Ielts.gs       Nhận kết quả IELTS Reading + Listening (tab K1–K5), doPost action = ielts_submit; setupIeltsListeningTabs()
 apps-script/IeltsWriting.gs  Nhận bài IELTS Writing Task 2 (tab K1–K5, cột Writing ở cuối), action = ielts_writing_submit; setupIeltsWritingColumns()
 ielts/writing/             IELTS Writing Task 2: 20 đề (data/catalog.json), tự lưu, nộp, lịch sử, viết lại; kiểm tra dữ liệu: node tools/kiem_tra_writing.mjs
-ielts/reading-pdf.html     IELTS Reading Passage 2 và 3 (20 + 20 bài, Cam 15/16/18/19/20): đề hiển thị nguyên trang PDF (bài đọc trái, câu hỏi phải,
-                           điện thoại có thẻ Đề đọc / Câu hỏi), phiếu trả lời, Luyện tập hoặc Kiểm tra 20 phút, chấm bằng grading.mjs của gói.
-                           Code: ielts/js/pdf-reading/ · dữ liệu: ielts/data/reading/passage-2|3, ielts/data/vocabulary/passage-2|3
-                           · PDF.js cục bộ: ielts/vendor/pdfjs/ (Apache-2.0). Lưu tiến độ và gửi kết quả dùng chung store.js / sync.js của IELTS Reading.
+ielts/reading-p2/data/, ielts/reading-p3/data/  IELTS Reading Passage 2 và 3 (20 + 20 bài, Cam 15/16/18/19/20), cùng giao diện văn bản
+                           với Passage 1 (lesson.html): bài đọc trái, câu hỏi phải, điện thoại chuyển thẻ; Luyện tập hoặc Thi thử 20 phút.
+                           Mỗi gói một thư mục riêng (reading/ + vocabulary/), đường dẫn tính từ index.json của chính gói.
+                           Chấm bằng ielts/js/grading-p23.mjs (bản chép nguyên của tools/grading.mjs trong gói, xử lý cặp chọn hai).
+                           ielts/reading-pdf.html chỉ còn chuyển hướng liên kết cũ sang lesson.html.
 apps-script/ListeningA1B2.gs  Nhận kết quả Luyện nghe A1–B2 (tab LISTENING A1-B2), doPost action = listening_a1_b2_submit
 assets/js/shared-endpoint.mjs, result-queue.mjs  URL /exec dùng chung (chỉ đọc) và hàng đợi gửi kết quả của IELTS / Luyện nghe
 docs/HUONG-DAN-GOOGLE-SHEETS-IELTS-LUYEN-NGHE.md  Triển khai nhận kết quả IELTS và Luyện nghe (cùng Web App, giữ URL)

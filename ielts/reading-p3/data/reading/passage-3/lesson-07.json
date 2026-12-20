@@ -1,0 +1,610 @@
+{
+  "id": "ielts-r-p3-c16-t3",
+  "title": "Plant ‘thermometer’ triggers springtime growth by measuring night-time heat",
+  "questionCount": 14,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 3,
+  "book": 16,
+  "test": 3,
+  "status": "published",
+  "types": [
+    "true_false_not_given",
+    "matching_information",
+    "sentence_completion"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "An international team of scientists led by the University of Cambridge has discovered that the ‘thermometer’ molecule in plants enables them to develop according to seasonal temperature changes. Researchers have revealed that molecules called phytochromes — used by plants to detect light during the day — actually change their function in darkness to become cellular temperature gauges that measure the heat of the night."
+    },
+    {
+      "id": "p2",
+      "label": "",
+      "text": "The new findings, published in the journal Science, show that phytochromes control genetic switches in response to temperature as well as light to dictate plant development."
+    },
+    {
+      "id": "p3",
+      "label": "B",
+      "text": "At night, these molecules change states, and the pace at which they change is “directly proportional to temperature’, say scientists, who compare phytochromes to mercury in a thermometer. The warmer it is, the faster the molecular change — stimulating plant growth."
+    },
+    {
+      "id": "p4",
+      "label": "C",
+      "text": "Farmers and gardeners have known for hundreds of years how responsive plants are to temperature: warm winters cause many trees and flowers to bud early, something humans have long used to predict weather and harvest times for the coming year. The latest research pinpoints for the first time a molecular mechanism in plants that reacts to temperature — often triggering the buds of spring we long to see at the end of winter."
+    },
+    {
+      "id": "p5",
+      "label": "D",
+      "text": "With weather and temperatures set to become ever more unpredictable due to climate change, researchers say the discovery that this light-sensing molecule also functions as the internal thermometer in plant cells could help us breed tougher crops. ‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this. Key crops such as wheat and rice are sensitive to high temperatures. Thermal stress reduces crop yields by around 10% for every one degree increase in temperature,’ says lead researcher Dr Philip Wigge from Cambridge’s Sainsbury Laboratory. ‘Discovering the molecules that allow plants to sense temperature has the potential to accelerate the breeding of crops resilient to thermal stress and climate change.’"
+    },
+    {
+      "id": "p6",
+      "label": "E",
+      "text": "In their active state, phytochrome molecules bind themselves to DNA to restrict plant growth. During the day, sunlight activates the molecules, slowing down growth. If a plant finds itself in shade, phytochromes are quickly inactivated — enabling it to grow faster to find sunlight again. This is how plants compete to escape each other’s shade. ‘Light-driven changes to phytochrome activity occur very fast, in less than a second,’ says Wigge."
+    },
+    {
+      "id": "p7",
+      "label": "",
+      "text": "At night, however, it’s a different story. Instead of a rapid deactivation following sundown, the molecules gradually change from their active to inactive state. This is called ‘dark reversion’. ‘Just as mercury rises in a thermometer, the rate at which phytochromes revert to their inactive state during the night is a direct measure of temperature,’ says Wigge."
+    },
+    {
+      "id": "p8",
+      "label": "F",
+      "text": "‘The lower the temperature, the slower the rate at which phytochromes revert to inactivity, so the molecules spend more time in their active, growth-suppressing state. This is why plants are slower to grow in winter. Warm temperatures accelerate dark reversion, so that phytochromes rapidly reach an inactive state and detach themselves from the plant’s DNA — allowing genes to be expressed and plant growth to resume.’ Wigge believes phytochrome thermo-sensing evolved at a later stage, and co-opted the biological network already used for light-based growth during the downtime of night."
+    },
+    {
+      "id": "p9",
+      "label": "G",
+      "text": "Some plants mainly use day length as an indicator of the season. Other species, such as daffodils, have considerable temperature sensitivity, and can flower months in advance during a warm winter. In fact, the discovery of the dual role of phytochromes provides the science behind a well-known rhyme long used to predict the coming season: oak before ash we’ll have a splash, ash before oak we’re in for a soak."
+    },
+    {
+      "id": "p10",
+      "label": "",
+      "text": "Wigge explains: ‘Oak trees rely much more on temperature, likely using phytochromes as thermometers to dictate development, whereas ash trees rely on measuring day length to determine their seasonal timing. A warmer spring, and consequently a higher likeliness of a hot summer, will result in oak leafing before ash. A cold spring will see the opposite. As the British know only too well, a colder summer is likely to be a rain-soaked one.’"
+    },
+    {
+      "id": "p11",
+      "label": "H",
+      "text": "The new findings are the culmination of twelve years of research involving scientists from Germany, Argentina and the US, as well as the Cambridge team. The work was done in a model system, using a mustard plant called Arabidopsis, but Wigge says the phytochrome genes necessary for temperature sensing are found in crop plants as well. ‘Recent advances in plant genetics now mean that scientists are able to rapidly identify the genes controlling these processes in crop plants, and even alter their activity using precise molecular “scalpels”, adds Wigge. ‘Cambridge is uniquely well-positioned to do this kind of research as we have outstanding collaborators nearby who work on more applied aspects of plant biology, and can help us transfer this new knowledge into the field.’"
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p3-c16-t3-g27",
+      "type": "true_false_not_given",
+      "range": [
+        27,
+        32
+      ],
+      "instruction": "Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c16-t3-q27",
+          "number": 27,
+          "prompt": "The Cambridge scientists’ discovery of the ‘thermometer molecule’ caused surprise among other scientists.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "keywords": [
+            "discovery"
+          ],
+          "explanationVi": "Không có mô tả phản ứng của các nhà khoa học khác trước khám phá.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "With weather and temperatures set to become ever more unpredictable due to climate change, researchers say the discovery that this light-sensing molecule also functions as the internal thermometer in plant cells could help us breed tougher crops.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "climate",
+              "equivalent": "long term weather"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q28",
+          "number": 28,
+          "prompt": "The target for agricultural production by 2050 could be missed.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "keywords": [
+            "2050"
+          ],
+          "explanationVi": "Biến đổi khí hậu đe dọa mục tiêu tăng sản lượng năm 2050.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "‘It is estimated that agricultural yields will need to double by 2050, but climate change is a major threat to achieving this.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "climate",
+              "equivalent": "long term weather"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q29",
+          "number": 29,
+          "prompt": "Wheat and rice suffer from a rise in temperatures.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "keywords": [
+            "wheat"
+          ],
+          "explanationVi": "Nhiệt độ cao làm giảm năng suất lúa mì và lúa gạo.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "Key crops such as wheat and rice are sensitive to high temperatures.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "sensitive",
+              "equivalent": "easily affected"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q30",
+          "number": 30,
+          "prompt": "It may be possible to develop crops that require less water.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "keywords": [
+            "crops"
+          ],
+          "explanationVi": "Cây chịu nhiệt chưa đồng nghĩa với cây cần ít nước hơn.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "With weather and temperatures set to become ever more unpredictable due to climate change, researchers say the discovery that this light-sensing molecule also functions as the internal thermometer in plant cells could help us breed tougher crops.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "climate",
+              "equivalent": "long term weather"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q31",
+          "number": 31,
+          "prompt": "Plants grow faster in sunlight than in shade.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "shade"
+          ],
+          "explanationVi": "Cây vươn nhanh hơn trong bóng râm để tìm ánh sáng.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "If a plant finds itself in shade, phytochromes are quickly inactivated — enabling it to grow faster to find sunlight again.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "find",
+              "equivalent": "discover"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q32",
+          "number": 32,
+          "prompt": "Phytochromes change their state at the same speed day and night.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "night"
+          ],
+          "explanationVi": "Tốc độ chuyển trạng thái khác nhau trong tối và ngoài sáng.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "Researchers have revealed that molecules called phytochromes — used by plants to detect light during the day — actually change their function in darkness to become cellular temperature gauges that measure the heat of the night.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "function",
+              "equivalent": "purpose"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Plant ‘thermometer’ triggers springtime growth by measuring night-time heat",
+          "numbers": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p3-c16-t3-g33",
+      "type": "matching_information",
+      "range": [
+        33,
+        37
+      ],
+      "instruction": "Which section contains the following information? Choose the correct letter. You may use a letter more than once.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c16-t3-q33",
+          "number": 33,
+          "prompt": "mention of specialists who can make use of the research findings",
+          "acceptedAnswers": [
+            "H"
+          ],
+          "keywords": [
+            "findings"
+          ],
+          "explanationVi": "Đoạn cuối nêu chuyên gia lai tạo có thể áp dụng phát hiện.",
+          "evidence": {
+            "paragraphId": "p11",
+            "quote": "The new findings are the culmination of twelve years of research involving scientists from Germany, Argentina and the US, as well as the Cambridge team.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "research",
+              "equivalent": "systematic investigation"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q34",
+          "number": 34,
+          "prompt": "a reference to a potential benefit of the research findings",
+          "acceptedAnswers": [
+            "D"
+          ],
+          "keywords": [
+            "crops"
+          ],
+          "explanationVi": "Ứng dụng tiềm năng là tạo giống chịu nóng.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "‘Discovering the molecules that allow plants to sense temperature has the potential to accelerate the breeding of crops resilient to thermal stress and climate change.’",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "potential",
+              "equivalent": "capacity for growth"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q35",
+          "number": 35,
+          "prompt": "scientific support for a traditional saying",
+          "acceptedAnswers": [
+            "G"
+          ],
+          "keywords": [
+            "oak"
+          ],
+          "explanationVi": "Thời điểm ra lá cung cấp cơ sở khoa học cho tục ngữ.",
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "In fact, the discovery of the dual role of phytochromes provides the science behind a well-known rhyme long used to predict the coming season: oak before ash we’ll have a splash, ash before oak we’re in for a soak.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "predict",
+              "equivalent": "forecast"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q36",
+          "number": 36,
+          "prompt": "a reference to people traditionally making plans based on plant behaviour",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "farmers"
+          ],
+          "explanationVi": "Đoạn mô tả cách căn cứ vào cây để sắp xếp việc mùa vụ.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Farmers and gardeners have known for hundreds of years how responsive plants are to temperature: warm winters cause many trees and flowers to bud early, something humans have long used to predict weather and harvest times for the coming year.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "predict",
+              "equivalent": "forecast"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q37",
+          "number": 37,
+          "prompt": "a reference to where the research has been reported",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "journal"
+          ],
+          "explanationVi": "Tên ấn phẩm cho biết công trình được công bố ở đâu.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "The new findings, published in the journal Science, show that phytochromes control genetic switches in response to temperature as well as light to dictate plant development.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "development",
+              "equivalent": "process of growth"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Section A",
+        "B": "Section B",
+        "C": "Section C",
+        "D": "Section D",
+        "E": "Section E",
+        "F": "Section F",
+        "G": "Section G",
+        "H": "Section H"
+      },
+      "sections": [
+        {
+          "title": "Plant ‘thermometer’ triggers springtime growth by measuring night-time heat",
+          "numbers": [
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p3-c16-t3-g38",
+      "type": "sentence_completion",
+      "range": [
+        38,
+        40
+      ],
+      "instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+      "options": [],
+      "maxWords": 2,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p3-c16-t3-q38",
+          "number": 38,
+          "prompt": "Daffodils are likely to flower early in response to ____ weather.",
+          "acceptedAnswers": [
+            "warm",
+            "warm winter"
+          ],
+          "keywords": [
+            "warm"
+          ],
+          "explanationVi": "Hoa thủy tiên nở sớm khi mùa đông ấm.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Farmers and gardeners have known for hundreds of years how responsive plants are to temperature: warm winters cause many trees and flowers to bud early, something humans have long used to predict weather and harvest times for the coming year.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "predict",
+              "equivalent": "forecast"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q39",
+          "number": 39,
+          "prompt": "If ash trees come into leaf before oak trees, the weather in ____ will probably be wet.",
+          "acceptedAnswers": [
+            "summer"
+          ],
+          "keywords": [
+            "summer"
+          ],
+          "explanationVi": "Trật tự ra lá được liên hệ với độ ẩm mùa hè.",
+          "evidence": {
+            "paragraphId": "p10",
+            "quote": "A warmer spring, and consequently a higher likeliness of a hot summer, will result in oak leafing before ash.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "result",
+              "equivalent": "outcome"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p3-c16-t3-q40",
+          "number": 40,
+          "prompt": "The research was carried out using a particular species of ____.",
+          "acceptedAnswers": [
+            "mustard",
+            "mustard plant",
+            "mustard plants"
+          ],
+          "keywords": [
+            "mustard"
+          ],
+          "explanationVi": "Loài thực nghiệm thuộc nhóm cây mù tạt.",
+          "evidence": {
+            "paragraphId": "p11",
+            "quote": "The work was done in a model system, using a mustard plant called Arabidopsis, but Wigge says the phytochrome genes necessary for temperature sensing are found in crop plants as well.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "necessary",
+              "equivalent": "essential"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Plant ‘thermometer’ triggers springtime growth by measuring night-time heat",
+          "numbers": [
+            38,
+            39,
+            40
+          ]
+        }
+      ],
+      "limits": {
+        "maxWords": 2,
+        "maxNumbers": 0
+      }
+    }
+  ],
+  "answerSource": "https://www.samiielts.com/images/data/Cambridge-IELTS-16-Academic.pdf#page=126",
+  "vocabulary": [
+    {
+      "term": "climate",
+      "meaningEn": "long term weather",
+      "meaningVi": "khí hậu",
+      "question": 27
+    },
+    {
+      "term": "climate",
+      "meaningEn": "long term weather",
+      "meaningVi": "khí hậu",
+      "question": 28
+    },
+    {
+      "term": "sensitive",
+      "meaningEn": "easily affected",
+      "meaningVi": "nhạy cảm",
+      "question": 29
+    },
+    {
+      "term": "climate",
+      "meaningEn": "long term weather",
+      "meaningVi": "khí hậu",
+      "question": 30
+    },
+    {
+      "term": "find",
+      "meaningEn": "discover",
+      "meaningVi": "tìm thấy",
+      "question": 31
+    },
+    {
+      "term": "function",
+      "meaningEn": "purpose",
+      "meaningVi": "chức năng",
+      "question": 32
+    },
+    {
+      "term": "research",
+      "meaningEn": "systematic investigation",
+      "meaningVi": "nghiên cứu",
+      "question": 33
+    },
+    {
+      "term": "potential",
+      "meaningEn": "capacity for growth",
+      "meaningVi": "tiềm năng",
+      "question": 34
+    },
+    {
+      "term": "predict",
+      "meaningEn": "forecast",
+      "meaningVi": "dự đoán",
+      "question": 35
+    },
+    {
+      "term": "predict",
+      "meaningEn": "forecast",
+      "meaningVi": "dự đoán",
+      "question": 36
+    },
+    {
+      "term": "development",
+      "meaningEn": "process of growth",
+      "meaningVi": "sự phát triển",
+      "question": 37
+    },
+    {
+      "term": "predict",
+      "meaningEn": "forecast",
+      "meaningVi": "dự đoán",
+      "question": 38
+    },
+    {
+      "term": "result",
+      "meaningEn": "outcome",
+      "meaningVi": "kết quả",
+      "question": 39
+    },
+    {
+      "term": "necessary",
+      "meaningEn": "essential",
+      "meaningVi": "cần thiết",
+      "question": 40
+    }
+  ]
+}
