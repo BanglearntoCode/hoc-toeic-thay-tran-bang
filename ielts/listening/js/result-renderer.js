@@ -98,6 +98,7 @@ export function renderResult(o) {
     mode: 'review', baseUrl: meta.questionsUrl, responses: attempt.responses || {},
     review: { stateOf: (n) => states.get(n), keyOf: (n) => keys.get(n) || [], groupOf: (gid) => groupRes.get(gid) || null },
   });
+  const paper = el('article', { class: 'il-paper' }, view.el);
   const onlyBad = el('input', { type: 'checkbox', id: 'il-only-bad' });
   const reviewSec = el('section', { class: 'il-review ie-card', id: 'il-review', 'aria-labelledby': 'il-review-h' },
     el('div', { class: 'il-review-head' },
@@ -106,12 +107,21 @@ export function renderResult(o) {
     el('p', { class: 'ie-muted ie-small' }, 'Bài đã nộp không sửa được. Em có thể nghe lại audio để đối chiếu đáp án.'),
     el('div', { class: 'il-review-player', id: 'il-review-player' }),
     meta.transcriptUrl ? el('p', {}, el('a', { href: String(meta.transcriptUrl), target: '_blank', rel: 'noopener' }, 'Xem bản ghi lời thoại (transcript)')) : null,
-    el('article', { class: 'il-paper' }, view.el));
+    paper);
   onlyBad.addEventListener('change', () => applyFilter(view.el, states, onlyBad.checked));
 
   // Audio nghe lại (chỉ tạo khi trang kết quả mở; không tự phát)
   const player = createAudioPlayer({ src: o.audioUrl, durationHint: meta.durationSeconds, title: `${bookLabel(meta.book)} Test ${meta.test}` });
   reviewSec.querySelector('#il-review-player').append(player.el);
+
+  // Lời thoại đồng bộ + nút nghe lại từng câu: chỉ tải SAU khi lần nộp này đã được chấm (đúng bài, có điểm).
+  // Lỗi của phần này không ảnh hưởng kết quả đang hiển thị.
+  if (scoredOk && attempt.attemptId && attempt.testId === meta.id && Number.isFinite(attempt.correctCount)) {
+    const questionNumbers = questions.groups.flatMap((g) => g.questions.map((x) => x.number));
+    import('./review-sync.js?v=20261220R1')
+      .then((m) => m.mountReviewSync({ reviewSec, paper, player, meta, attempt, questionNumbers }))
+      .catch((e) => console.warn('[IELTS Listening] Không bật được lời thoại đồng bộ:', e && e.message));
+  }
 
   // ---------- Lịch sử ----------
   const hist = (o.history || []).slice().reverse();

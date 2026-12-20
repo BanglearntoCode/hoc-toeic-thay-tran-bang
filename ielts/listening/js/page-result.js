@@ -2,7 +2,7 @@
 import { el } from '../../js/ui.js';
 import { loadTest, loadAnswers, DataError } from './data-loader.js';
 import * as PS from './progress-storage.js';
-import { renderResult } from './result-renderer.js';
+import { renderResult } from './result-renderer.js?v=20261220R1';
 import { guard, qp, sectionHref, practiceHref, bookLabel } from './common.js';
 import * as Sync from './result-sync.js';
 
