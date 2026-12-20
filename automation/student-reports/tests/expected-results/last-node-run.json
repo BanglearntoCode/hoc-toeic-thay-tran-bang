@@ -1,8 +1,8 @@
 {
  "note": "Kết quả chạy tests/run-tests.mjs (Node + dịch vụ Google giả lập). Không thay thế chạy thật trên Apps Script.",
  "node": "v22.23.5",
- "passed": 52,
- "total": 52,
+ "passed": 54,
+ "total": 54,
  "results": [
   {
    "id": "1",
@@ -251,6 +251,12 @@
    "note": ""
   },
   {
+   "id": "42",
+   "name": "Cột checkbox kéo tới cuối trang tính (FALSE ở 999 dòng): không đếm thành dòng dữ liệu, dòng mới ghi ngay sau dữ liệu thật",
+   "ok": true,
+   "note": ""
+  },
+  {
    "id": "D1",
    "name": "Cấu hình mặc định: DRY_RUN=TRUE, EMAIL_ENABLED=FALSE, AI_ENABLED=FALSE",
    "ok": true,
@@ -307,6 +313,12 @@
   {
    "id": "X1",
    "name": "Đọc REPORT_QUEUE/CONFIG khi Sheets đã đổi kiểu ô (mô phỏng lần chạy thật lỗi \"ymd.split\")",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "X2",
+   "name": "WRITING_QUEUE có 999 dòng checkbox FALSE: trạng thái hệ thống không đếm dòng trống",
    "ok": true,
    "note": ""
   },

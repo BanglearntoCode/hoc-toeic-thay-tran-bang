@@ -231,6 +231,17 @@ extra('X1', 'Đọc REPORT_QUEUE/CONFIG khi Sheets đã đổi kiểu ô (mô ph
   assert(c.srTodayYmd_() === '2026-12-20', 'MANUAL_REPORT_DATE: ' + c.srTodayYmd_());
   assert(c.srFmt_(p.to, 'yyyy-MM-dd HH:mm', 'Asia/Ho_Chi_Minh') === '2026-12-20 05:40', 'kỳ báo cáo');
 });
+extra('X2', 'WRITING_QUEUE có 999 dòng checkbox FALSE: trạng thái hệ thống không đếm dòng trống', () => {
+  const c = load();
+  const v = [['submission_id', 'processing_status', 'regenerate']];
+  for (let i = 0; i < 7; i++) v.push(['S' + i, 'PENDING', false]);
+  for (let i = 0; i < 992; i++) v.push(['', '', false]);
+  c.__fake = () => ({ getLastRow: () => v.length, getLastColumn: () => 3, getRange: (r, col, nr, nc) => ({ getValues: () => v.slice(r - 1, r - 1 + nr).map((x) => x.slice(col - 1, col - 1 + nc)) }) });
+  vm.runInContext('srAdminSheet_ = function (n) { return __fake(n); };', c);
+  const rows = c.srReadTable_('WRITING_QUEUE');
+  assert(rows.length === 7, 'đọc được ' + rows.length + ' dòng');
+  assert(c.srLastDataRow_(c.__fake()) === 8, 'dòng cuối có dữ liệu');
+});
 extra('40', 'Không có dữ liệu học sinh thật/bí mật trong thư mục automation/student-reports (quét repo)', () => {
   const files = execSync('git ls-files -co --exclude-standard automation/student-reports', { cwd: path.resolve(ROOT, '..', '..') }).toString().trim().split('\n').filter(Boolean);
   const bad = [];

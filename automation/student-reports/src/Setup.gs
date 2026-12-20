@@ -246,7 +246,7 @@ function srSeedTable_(ss, name, keyCol, objs) {
     Object.keys(o).forEach(function (k) { if (map[k]) row[map[k] - 1] = o[k]; });
     return row;
   });
-  sh.getRange(sh.getLastRow() + 1, 1, rows.length, width).setValues(rows);
+  sh.getRange(srLastDataRow_(sh) + 1, 1, rows.length, width).setValues(rows);
   return [name + ': thêm ' + add.length + ' dòng mặc định.'];
 }
 
@@ -320,6 +320,7 @@ function srOnAdminOpen() {
     .addSeparator()
     .addItem('Chạy lại báo cáo lỗi', 'retryFailedReports')
     .addItem('Kiểm tra trạng thái hệ thống', 'getSystemStatus')
+    .addItem('Đánh dấu mọi lỗi cũ là đã xử lý', 'markAllErrorsResolved')
     .addItem('Bật lịch tự động', 'installReportTriggers')
     .addItem('Tắt lịch tự động', 'removeReportTriggers')
     .addToUi();

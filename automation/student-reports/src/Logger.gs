@@ -26,6 +26,26 @@ function srAdminSheet_(name) {
 }
 
 /** Đọc một tab thành mảng đối tượng theo tên cột. Mỗi đối tượng có _row (số dòng 1-based). */
+/**
+ * Ô "trống" theo nghĩa dữ liệu: '', null, hoặc FALSE (ô checkbox chưa tick – cột có checkbox làm mọi dòng
+ * tới cuối trang tính chứa FALSE, khiến getLastRow() = 1000 dù chưa có dữ liệu).
+ */
+function srIsBlankCell_(v) { return v === '' || v === null || v === undefined || v === false; }
+
+/** Dòng cuối cùng có dữ liệu thật (bỏ qua các dòng chỉ có checkbox chưa tick). Hàm thuần trên mảng giá trị. */
+function srLastDataRowFromValues_(values) {
+  for (var i = values.length - 1; i >= 0; i--) {
+    if (values[i].some(function (v) { return !srIsBlankCell_(v); })) return i + 1;
+  }
+  return 0;
+}
+
+function srLastDataRow_(sh) {
+  var last = sh.getLastRow(), cols = sh.getLastColumn();
+  if (last < 1 || cols < 1) return last;
+  return Math.max(1, srLastDataRowFromValues_(sh.getRange(1, 1, last, cols).getValues()));
+}
+
 function srReadTable_(name) {
   var sh = srAdminSheet_(name);
   var last = sh.getLastRow(), lastCol = sh.getLastColumn();
@@ -38,7 +58,7 @@ function srReadTable_(name) {
     for (var c = 0; c < head.length; c++) {
       if (!head[c]) continue;
       obj[head[c]] = r[c];
-      if (r[c] !== '' && r[c] !== null) empty = false;
+      if (!srIsBlankCell_(r[c])) empty = false;
     }
     if (!empty) out.push(srNormRow_(name, obj));
   }
@@ -79,7 +99,7 @@ function srAppendObjects_(name, objs) {
     Object.keys(o).forEach(function (k) { if (map[k]) row[map[k] - 1] = srSafeCell_(o[k]); });
     return row;
   });
-  sh.getRange(sh.getLastRow() + 1, 1, rows.length, width).setValues(rows);
+  sh.getRange(srLastDataRow_(sh) + 1, 1, rows.length, width).setValues(rows);
 }
 
 /** Cập nhật một số cột của một dòng. */

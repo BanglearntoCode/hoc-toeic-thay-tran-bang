@@ -19,6 +19,7 @@ Xem trước: menu → **Trạng thái hệ thống** (`getSystemStatus`), tab `
 | Writing `NEEDS_REVIEW` | Thiếu bài, không tìm thấy đề, kết quả AI không đạt kiểm tra, bài bị sửa sau khi gửi | Đọc `error_message`; đánh dấu cột `regenerate = TRUE` ở dòng đó rồi chạy `regenerateWritingFeedback` |
 | PDF thiếu nhận xét Claude | Chưa có `RESULT_…` lúc tạo PDF | Bình thường: dùng nhận xét theo quy tắc. Có thể `regenerateWeeklyReport` sau khi có kết quả |
 | `Exceeded maximum execution time` | Quá 6 phút | Hệ thống chia lô (`BATCH_SIZE`, `BATCH_TIME_LIMIT_SECONDS`); lượt sau tự chạy tiếp |
+| "Lỗi chưa xử lý" còn đếm lỗi cũ đã khắc phục | Cột `resolved` của ERROR_LOG chưa đánh dấu | Menu → **Đánh dấu mọi lỗi cũ là đã xử lý** (`markAllErrorsResolved`) hoặc gõ TRUE vào cột `resolved` |
 | Muốn dừng toàn bộ | | `removeReportTriggers` |
 
 Giới hạn Google cần biết: thời gian chạy tối đa 6 phút/lần; tổng thời gian trigger/ngày và quota email/ngày theo loại tài khoản; trigger mỗi phút có thể chậm vài phút. Hệ thống không bao giờ gửi **trước** giờ đặt.
