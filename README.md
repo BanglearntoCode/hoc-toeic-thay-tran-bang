@@ -7,7 +7,7 @@ Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) 
 | Khóa 25 chuyên đề ngữ pháp | `grammar` | `KHOA_NGU_PHAP_25_BUOI` | `grammar.html` | `data/KHOA_NGU_PHAP_25_BUOI/` | `DAP_AN` |
 | Luyện tập 12 thì trong tiếng Anh | `tenses` | `KHOA_LUYEN_12_THI` | `tenses.html` | `data/KHOA_LUYEN_12_THI/` | `DAP_AN_12_THI` |
 | Luyện đề TOEIC (theo Part) | `toeic` | `KHOA_LUYEN_DE_TOEIC` | `toeic.html` | `data/KHOA_LUYEN_DE_TOEIC/` | Không có trên Sheets (website tự chấm); kết quả tóm tắt ghi vào tab `TOEIC GEN 1…5` |
-| Luyện nghe A1–B2 | (module riêng) | `listening-a1-b2` | `luyen-nghe/index.html` | `data/listening-a1-b2/` | Không có (website tự chấm bằng `grade.mjs`; gửi điểm mặc định tắt) |
+| Luyện nghe A1–B2 | (module riêng) | `listening-a1-b2` | `luyen-nghe/index.html` | `data/listening-a1-b2/` | Không có (website tự chấm bằng `grade.mjs`); kết quả luyện tập ghi vào tab `LISTENING A1-B2` khi bật `SYNC_ENABLED` |
 
 Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có trang riêng `toeic.html` và `toeic-part.html?part=1..7`. Listening Part 1 đã mở: 10 đề, làm bài với audio chung, chấm và chữa ngay trên trình duyệt (lưu trên máy học sinh, không gửi Google Sheets). Listening Part 2 (Hỏi – Đáp) đã mở: 10 đề × 30 câu (số 11–40), phiếu trả lời A/B/C với audio chung, chấm điểm luyện tập theo đáp án tham khảo từ audio (Test 03, 08, 09 tính trên 29 câu), chữa bài song ngữ và nghe lại từng câu. Listening Part 3 (Hội thoại) đã mở: 10 đề × 10 hội thoại × 3 câu (số 41–70), làm theo từng nhóm, nghe cả đề hoặc từng đoạn, chấm điểm luyện tập theo đáp án tham khảo từ audio và chữa bài có lời thoại A/B. Listening Part 4 (Bài nói) đã mở theo cùng cách làm với Part 3: 10 đề × 10 bài nói × 3 câu (số 71–100). Reading Part 5 (Hoàn thành câu) đã mở: 10 đề × 40 câu (số 101–140), làm bài không audio, có thể đảo câu hoặc đảo phương án, chấm điểm luyện tập khi nộp, chữa bài theo nhóm kiến thức và làm lại câu sai. Reading Part 6 (Hoàn thành đoạn văn) đã mở: 10 đề × 4 đoạn × 3 chỗ trống (số 141–152), làm từng đoạn với chỗ trống đánh số, có thể đảo phương án, chấm điểm luyện tập khi nộp, chữa bài có giải thích tiếng Việt và luyện lại câu sai trong đoạn gốc. Reading Part 7 (Đọc hiểu) đã mở: 10 đề × 48 câu (số 153–200), tài liệu dạng ảnh bên trái (phóng to, toàn màn hình), câu hỏi bên phải, chấm điểm luyện tập theo đáp án tham khảo và kết quả từng nhóm. Cả 7 Part đã mở. Trước khi làm cả đề, học sinh nhập họ tên và chọn lớp (TOEIC GEN 1–5); sau khi nộp, website gửi bản tóm tắt kết quả (đề, số câu đúng, các câu sai) vào tab của lớp trong Google Sheets hiện có – cách cài đặt: [docs/HUONG-DAN-GOOGLE-SHEETS-TOEIC.md](docs/HUONG-DAN-GOOGLE-SHEETS-TOEIC.md). Chi tiết: [docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md](docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md).
 
@@ -60,6 +60,10 @@ data/topics.js             Các khóa "Sắp ra mắt" ở trang chủ (+ dữ l
 tools/dong_bo_hoc_lieu.py  Đồng bộ học liệu + xuất CSV đáp án
 apps-script/Code.gs        Backend Google Apps Script
 apps-script/Toeic.gs       Nhận kết quả TOEIC (tab TOEIC GEN 1–5), gọi từ doPost khi action = submit_toeic
+apps-script/Ielts.gs       Nhận kết quả IELTS Reading + Listening (tab K1–K5), doPost action = ielts_submit; setupIeltsListeningTabs()
+apps-script/ListeningA1B2.gs  Nhận kết quả Luyện nghe A1–B2 (tab LISTENING A1-B2), doPost action = listening_a1_b2_submit
+assets/js/shared-endpoint.mjs, result-queue.mjs  URL /exec dùng chung (chỉ đọc) và hàng đợi gửi kết quả của IELTS / Luyện nghe
+docs/HUONG-DAN-GOOGLE-SHEETS-IELTS-LUYEN-NGHE.md  Triển khai nhận kết quả IELTS và Luyện nghe (cùng Web App, giữ URL)
 docs/HUONG-DAN-GIAO-VIEN.md      Cập nhật học liệu, nhập đáp án, quy tắc chấm
 docs/HUONG-DAN-GOOGLE-SHEETS.md  Kết nối Google Spreadsheet
 docs/HUONG-DAN-GOOGLE-SHEETS-TOEIC.md  Nhận kết quả TOEIC vào tab TOEIC GEN 1–5 (thêm Toeic.gs, giữ URL)

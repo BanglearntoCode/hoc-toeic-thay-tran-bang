@@ -6,7 +6,7 @@ Khóa nằm trong một module riêng, không dùng chung tệp với khóa ng�
 |---|---|
 | Trang học sinh | `luyen-nghe/index.html` (một trang, định tuyến bằng `#/…`) |
 | Trang xem trước cho giáo viên | `luyen-nghe/xem-truoc-giao-vien.html` (không có liên kết từ trang học sinh, `noindex`) |
-| JS (ES module) | `luyen-nghe/js/`: `app.js` định tuyến, `data.js` đọc dữ liệu, `lesson.js` làm/chấm/chữa bài, `player.js` thanh audio, `vocab.js` học từ, `store.js` lưu cục bộ, `profile.js` hồ sơ, `sync.js` gửi điểm, `config.js` cấu hình |
+| JS (ES module) | `luyen-nghe/js/`: `app.js` định tuyến, `data.js` đọc dữ liệu, `lesson.js` làm/chấm/chữa bài, `player.js` thanh audio, `vocab.js` học từ, `store.js` lưu cục bộ, `profile.js` hồ sơ, `sync.js` gửi kết quả (dùng `assets/js/result-queue.mjs`), `config.js` cấu hình |
 | CSS | `luyen-nghe/css/luyen-nghe.css` (mọi lớp có tiền tố `.ln-`) |
 | Dữ liệu | `data/listening-a1-b2/`: `manifest.json`, `grade.mjs`, `a1/` (`course.json`, `lessons/`, `audio/`, `pages/`) |
 | Thẻ trang chủ | `index.html`, thẻ `<article data-course="listening-a1-b2">` trong `#courses` |
@@ -41,7 +41,7 @@ Website quyết định mở luyện **chỉ** theo `practiceEnabled === true` v
 | `mappingStatus` | `auto_matched` (116 bài), `supplement` (2 bài) | Cả hai đều làm, nộp, chấm, chữa, lưu điểm luyện và tính tiến độ. Không tự đổi thành `verified`. |
 | `audioType` | `original` (110), `edited` (6, bản gốc đã cắt ghép: fix-52…fix-57), `synthetic` (2, giọng máy) | `edited`: nhãn "Bản gốc đã cắt ghép". `synthetic`: nhãn "Giọng máy • Bài bổ sung" trước khi nghe, có ô "Ẩn bài bổ sung (giọng máy)" ở danh sách Unit. |
 | `practiceEnabled` | `true` | Mở luyện. `false` hoặc thiếu audio → khóa, không tính tiến độ. |
-| `officialScoring` | `false` | Không gửi điểm. Chỉ gửi khi `officialScoring === true` **và** `mappingStatus === "verified"` **và** đã cấu hình endpoint riêng. |
+| `officialScoring` | `false` | Không ảnh hưởng quyền gửi kết quả luyện tập. Chỉ quyết định cột "Loại điểm": "Chính thức" khi `officialScoring === true` **và** `mappingStatus === "verified"`, còn lại "Luyện tập". |
 | `reviewNoteVi` | ghi chú của bài | Chỉ hiện **sau khi nộp** (có thể lộ đáp án). |
 | `segments` | mốc nghe lại (giây từ đầu MP3) | Sau khi nộp, mỗi câu có nút "Nghe lại đoạn này" theo `question.segmentId`. Mốc là ước lượng; nhiều câu có thể chung một đoạn. `segment.text` (nếu có) hiện như trích đoạn. |
 
@@ -72,31 +72,30 @@ Nếu đổi câu hỏi hay đáp án, tăng `version` trong `course.json` (và 
 
 Nếu `grade.mjs` của cấp mới khác cấp cũ, cần tách theo cấp (hiện tại dùng chung `data/listening-a1-b2/grade.mjs`).
 
-## Gửi điểm cho giáo viên (mặc định tắt)
+## Gửi kết quả cho giáo viên (mặc định tắt)
 
-Chấm điểm và gửi điểm tách rời: học sinh luôn xem được điểm, kể cả khi mất mạng. Khi chưa cấu hình, kết quả chỉ lưu trên máy học sinh và **không gọi endpoint của khóa khác**.
+Chấm điểm và gửi kết quả tách rời: học sinh luôn xem được điểm, kể cả khi mất mạng. Khi cờ tắt, kết quả chỉ lưu trên máy học sinh và không tạo request nào.
 
-Bật gửi điểm:
-1. Tạo một Google Apps Script Web App **riêng** cho khóa này (không dùng lại URL của khóa ngữ pháp, TOEIC hay IELTS). Không sửa Apps Script đang chạy.
-2. Trong `luyen-nghe/js/config.js`: `SYNC_ENDPOINT: 'https://script.google.com/macros/s/…/exec'`, `SYNC_ENABLED: true`. Đổi `?v=` trong `luyen-nghe/index.html`.
-3. Chỉ bài có `officialScoring === true` **và** `mappingStatus === "verified"` mới được gửi. Toàn bộ bài V2 hiện tại là luyện tập (`officialScoring: false`) nên dù bật cũng chưa gửi bài nào.
+- Gửi vào tab **`LISTENING A1-B2`** (mọi lớp, mọi trình độ A1–B2) của **cùng** Spreadsheet và **cùng** Web App `/exec` của website, bằng action `listening_a1_b2_submit`. URL đọc từ `SITE_CONFIG.APPS_SCRIPT_URL` (`assets/js/config.js`), không đặt URL riêng.
+- Bật: `SYNC_ENABLED: true` trong `luyen-nghe/js/config.js`, **sau khi** đã cập nhật Apps Script theo [HUONG-DAN-GOOGLE-SHEETS-IELTS-LUYEN-NGHE.md](HUONG-DAN-GOOGLE-SHEETS-IELTS-LUYEN-NGHE.md).
+- Quyền gửi nhật ký luyện tập tách khỏi điều kiện công nhận chính thức: mọi bài đang được phép làm (`practiceEnabled` + có audio, gồm `auto_matched` và `supplement`) đã chấm đều được gửi. Cột "Loại điểm" ghi "Chính thức" chỉ khi `officialScoring === true` **và** `mappingStatus === "verified"`, còn lại "Luyện tập".
+- Cả bài (`full`) và luyện câu sai (`wrong`) là hai dòng riêng; câu sai và câu bỏ trống ghi tách nhau, không tính trùng.
 
-Website gửi `POST` (Content-Type `text/plain`, thân là JSON) mỗi lần nộp:
+Website gửi `POST` (Content-Type `text/plain;charset=UTF-8`, thân là JSON) mỗi lần nộp, ví dụ:
 
 ```json
 {
-  "action": "listening_a1_b2_submit",
-  "submissionId": "ln-…", "submittedAt": "2026-12-18T09:00:00.000Z",
+  "action": "listening_a1_b2_submit", "v": 2,
+  "submissionId": "ln-mxvd…", "submittedAt": "2026-12-20T09:00:00.000Z",
   "name": "Nguyễn Văn A", "classCode": "6A",
-  "level": "a1", "unitId": "a1-u01", "lessonId": "a1-u01-l04", "version": "2.0.0",
-  "attempt": 1, "correct": 8, "total": 8, "score": 10,
-  "wrongIds": [], "durationSec": 312, "playCount": 2, "mode": "full"
+  "level": "a1", "unitId": "a1-u01", "unitNumber": 1, "lessonId": "a1-u01-l01", "lessonTitle": "Đọc dãy số", "version": "2.0.0",
+  "mode": "full", "attempt": 1, "correct": 20, "total": 26,
+  "wrongLabels": ["3", "7"], "blankLabels": ["24", "25", "26", "1"],
+  "durationSec": 300, "playCount": 2, "mappingStatus": "auto_matched", "officialScoring": false
 }
 ```
 
-`mode` là `full` (cả bài) hoặc `wrong` (luyện câu sai, chỉ chấm tập con). Máy chủ cần trả JSON `{"ok": true, "submissionId": "<đúng id vừa nhận>"}` (thêm `"duplicate": true` nếu đã có) và chống trùng theo `submissionId`. Trả `{"ok": false, "retry": false, "error": "…"}` để báo lỗi dữ liệu không cần gửi lại. Website tự thử lại tối đa 5 lần khi lỗi mạng, cùng `submissionId`.
-
-Không đặt Spreadsheet ID, mật khẩu hay token trong `config.js` (tệp công khai). Không công bố bảng điểm của học sinh.
+Máy chủ trả `{ "ok": true, "submissionId": "<cùng id>" }` (gửi lại cùng id → `duplicate: true`, không ghi thêm). Lỗi dữ liệu `{ok:false, retry:false, code}`, lỗi tạm thời `retry:true`.
 
 ## Lưu trữ trên máy học sinh
 

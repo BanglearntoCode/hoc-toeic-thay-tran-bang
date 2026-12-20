@@ -397,7 +397,8 @@ class Player {
       const w = S.saveAttempt(profile, attempt);
       attempt.savedLocal = w.ok;
       if (w.ok) S.remove(this.key);
-      Sync.enqueue(attempt, lesson);
+      // Chụp hồ sơ tại thời điểm nộp vào hàng đợi (gửi nền, không chặn hiển thị kết quả).
+      Sync.enqueue(attempt);
     });
     this.destroy();
     if (!attempt) { toast('Bài này đã được làm mới ở tab khác.'); return route(); }
@@ -663,15 +664,30 @@ class RetrySession {
     const sub = { ...lesson, questionGroups: lesson.questionGroups.map((g) => ({ ...g, questions: g.questions.filter((q) => d.include.includes(q.id)) })).filter((g) => g.questions.length) };
     const answers = {}; for (const { q } of qs) if (typeof d.answers[q.id] === 'string') answers[q.id] = d.answers[q.id];
     const result = score(sub, answers);
-    const att = { v: 2, kind: 'retry', parentAttemptId: d.parentAttemptId, attemptId: d.attemptId, profileId: profile.id, name: profile.name, classCode: profile.classCode,
+    const retryNo = S.attemptsFor(profile, lesson.id, 'retry').length + 1;
+    const att = { v: 2, kind: 'retry', attemptNo: retryNo, parentAttemptId: d.parentAttemptId, attemptId: d.attemptId, profileId: profile.id, name: profile.name, classCode: profile.classCode,
       passageId: P, lessonId: lesson.id, lessonTitle: lesson.title, revision: d.revision, mode: 'retry', startedAt: d.startedAt, submittedAt: new Date().toISOString(),
       durationSec: Math.round((d.elapsedMs + (Date.now() - (d.runningSince || Date.now()))) / 1000), answers, result };
     S.saveAttempt(profile, att);
     S.remove(this.key);
+    // Lần luyện lại câu sai là một dòng RIÊNG (chế độ "Luyện lại câu sai", mẫu số = số câu luyện lại); không đổi điểm toàn bài.
+    Sync.enqueue(att);
     const rows = Object.fromEntries(result.rows.map((r) => [r.id, r]));
+    // Trạng thái gửi của lần luyện lại (dòng riêng trên Google Sheets)
+    const syncLine = el('p', { class: 'ie-sync', role: 'status' });
+    const paintSync = () => {
+      const st = Sync.syncState(att.attemptId), lab = Sync.syncLabel(st);
+      syncLine.className = 'ie-sync ' + lab.cls;
+      syncLine.replaceChildren(lab.text, (st.state === 'failed' || st.state === 'error')
+        ? el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => Sync.retryNow(att.attemptId) }, ' Gửi lại') : '');
+    };
+    paintSync();
+    const offSync = Sync.onSyncChange((id) => { if (id === att.attemptId) paintSync(); });
+    this.review.off.push(offSync);
     this.review.panel.replaceChildren(
       el('div', { class: 'ie-score' }, el('div', { class: 'ie-score-main' }, el('span', { class: 'ie-score-big' }, `${result.correct}/${result.total}`), el('span', { class: 'ie-score-pct' }, 'câu luyện lại đúng'))),
       el('p', { class: 'ie-muted ie-small' }, 'Kết quả luyện lại không thay điểm của lần nộp gốc và không tính vào điểm tốt nhất.'),
+      syncLine,
       el('ol', { class: 'ie-review-list' }, qs.sort((x, y) => x.q.number - y.q.number).map(({ g, q }) => this.review.reviewItem(g, q, rows[q.id]))),
       el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn btn-ghost', onclick: () => this.review.show('overview') }, 'Về tổng quan')));
     // reviewItem đọc câu trả lời từ lần nộp gốc → thay bằng câu trả lời luyện lại

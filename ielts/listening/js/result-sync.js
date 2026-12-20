@@ -1,55 +1,80 @@
-// Lớp gửi kết quả IELTS Listening lên Google Sheets – CHUẨN BỊ SẴN, MẶC ĐỊNH TẮT.
-// Không dùng endpoint của khóa ngữ pháp, 12 thì hay TOEIC. Khi chưa bật: không tạo bất kỳ request nào.
+// Gửi kết quả IELTS Listening lên Google Sheets (tab lớp K1–K5, chung với IELTS Reading, cột Kỹ năng = Listening).
+// - action ielts_submit, skill listening, CÙNG Web App /exec của website (URL chỉ đọc từ assets/js/config.js).
+// - Cờ riêng LISTENING_CONFIG.SYNC.ENABLED (mặc định tắt). Tắt hoặc URL trống → không tạo request nào.
+// - Chỉ lượt ĐÃ CHẤM (status "scored"); bài needs_review không gửi, không ghi thành 0.
+// - Chế độ khách (chưa có hồ sơ) → chỉ lưu tại máy, không gửi dòng rỗng.
+// - attemptId là chính id sinh lúc nộp; hàng đợi riêng ieltsListening:v1:syncq:<attemptId>, được ghi TRƯỚC khi chuyển trang.
+// - Không gửi câu trả lời, đề, transcript hay audio: chỉ số câu đúng/tổng và số thứ tự câu sai / bỏ trống.
 import { LISTENING_CONFIG as CFG } from './config.js';
+import { questionStates } from './scoring.js';
+import { createResultQueue, queueLabel } from '../../../assets/js/result-queue.mjs';
 
-const ENDPOINT_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+const flagOn = () => CFG.SYNC.ENABLED === true;
+const queue = createResultQueue({
+  prefix: CFG.STORAGE_PREFIX + 'syncq:', idField: 'attemptId', flagOn,
+  timeoutMs: CFG.SYNC.TIMEOUT_MS, maxTries: CFG.SYNC.MAX_TRIES, backoffMs: CFG.SYNC.BACKOFF_MS,
+});
 
-export function syncEnabled(cfg = CFG.SYNC) {
-  return cfg.ENABLED === true && ENDPOINT_RE.test(cfg.ENDPOINT || '');
+export const syncFlagOn = flagOn;
+/** Promise<boolean>: cờ bật VÀ có URL /exec dùng chung. */
+export const syncActive = () => queue.active();
+export const onSyncChange = (fn) => queue.onChange(fn);
+export const startSync = () => queue.start();
+export const retryNow = (id) => queue.retryNow(id);
+
+/**
+ * Số câu sai / bỏ trống theo SỐ CÂU CỦA ĐỀ (Section 2 là 11–20…), suy từ kết quả chấm giống bảng chữa bài.
+ * Nhóm chọn nhiều đáp án: theo số lượng đúng (không phụ thuộc thứ tự), như thanh điều hướng.
+ * Trả về null nếu tổng đúng + sai + trống không khớp điểm tối đa (không gửi số liệu sai).
+ */
+export function numbersOf(questions, attempt) {
+  const st = questionStates(questions, attempt);
+  const wrong = [], blank = [];
+  let correct = 0;
+  for (const [n, s] of st) { if (s === 'wrong') wrong.push(n); else if (s === 'blank') blank.push(n); else if (s === 'correct') correct++; }
+  wrong.sort((a, b) => a - b); blank.sort((a, b) => a - b);
+  if (correct !== attempt.correctCount || correct + wrong.length + blank.length !== attempt.maxScore) return null;
+  return { wrong, blank };
 }
 
-/** Payload dự kiến cho Apps Script (không chứa đáp án của học sinh ngoài số câu sai/bỏ trống). */
-export function buildPayload(attempt, learner) {
+/** Payload ielts_submit (skill listening). learner = hồ sơ TẠI THỜI ĐIỂM NỘP. */
+export function buildPayload(attempt, learner, questions) {
+  const nums = numbersOf(questions, attempt);
+  if (!nums) return null;
   return {
-    studentName: (learner && !learner.guest && learner.name) || '',
-    studentClass: (learner && !learner.guest && learner.classCode) || '',
-    course: 'IELTS',
-    skill: 'Listening',
-    section: attempt.section,
-    book: attempt.book,
-    test: attempt.test,
-    testId: attempt.testId,
-    submittedAt: attempt.submittedAt,
-    correctCount: attempt.correctCount,
-    maxScore: attempt.maxScore,
-    percentage: attempt.percentage,
-    wrongQuestions: (attempt.wrongQuestions || []).slice(),
-    unansweredQuestions: (attempt.unansweredQuestions || []).slice(),
-    durationSeconds: attempt.durationSeconds,
+    action: 'ielts_submit', v: 3,
+    attemptId: attempt.attemptId, submittedAt: attempt.submittedAt,
+    name: learner.name, classCode: learner.classCode,
+    skill: 'listening', status: 'scored', mode: 'practice', attemptNo: attempt.attemptNo || null,
+    testId: attempt.testId, title: attempt.title || '', book: attempt.book, test: attempt.test, section: attempt.section,
+    correct: attempt.correctCount, total: attempt.maxScore, durationSec: Math.max(0, Math.round(attempt.durationSeconds || 0)),
+    wrongNumbers: nums.wrong, blankNumbers: nums.blank,
   };
 }
 
 /**
- * Gửi kết quả. Trả về { sent:false, reason:'disabled' } khi chưa bật (mặc định).
- * opts.config / opts.fetchImpl dùng cho kiểm thử (mock), không cần khi chạy thật.
+ * Đưa lần nộp vừa chấm vào hàng đợi. PHẢI await trước location.replace.
+ * Trả về trạng thái: {state:'guest'|'off'|'not_scored'|'invalid'} hoặc mục hàng đợi.
  */
-export async function submitIeltsListeningResult(payload, opts = {}) {
-  const cfg = opts.config || CFG.SYNC;
-  if (!syncEnabled(cfg)) return { sent: false, reason: 'disabled' };
-  if (!payload || payload.correctCount == null) return { sent: false, reason: 'not_scored' };
-  const f = opts.fetchImpl || fetch;
-  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const t = ctrl ? setTimeout(() => ctrl.abort(), cfg.TIMEOUT_MS || 20000) : 0;
-  try {
-    const res = await f(cfg.ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // tránh preflight CORS của Apps Script
-      body: JSON.stringify({ action: 'submit_ielts_listening', payload }),
-      signal: ctrl ? ctrl.signal : undefined,
-    });
-    if (!res.ok) return { sent: false, reason: 'http_' + res.status };
-    return { sent: true };
-  } catch (e) {
-    return { sent: false, reason: 'network' };
-  } finally { if (t) clearTimeout(t); }
+export async function enqueueAttempt(attempt, learner, questions) {
+  if (!attempt || attempt.status !== 'scored') return { state: 'not_scored' };
+  if (!learner || learner.guest || !learner.name || !learner.classCode) return { state: 'guest' };
+  if (!flagOn()) return { state: 'off' };
+  const payload = buildPayload(attempt, learner, questions);
+  if (!payload) return { state: 'invalid' };
+  try { return await queue.enqueue(payload); }
+  catch (e) { return { state: 'off' }; }
+}
+
+/** Trạng thái hiển thị của một lần nộp đã lưu. */
+export function syncState(attemptId, learner) {
+  const st = queue.state(attemptId);
+  if (st.state !== 'none') return st;
+  if (learner && learner.guest) return { state: 'guest' };
+  return { state: 'local' };
+}
+
+export function syncLabel(st) {
+  if (st.state === 'guest') return { cls: 'is-local', text: 'Chế độ khách: kết quả chỉ lưu trên máy này, không gửi cho giáo viên.' };
+  return queueLabel(st, { off: 'Đã lưu trên thiết bị' });
 }
