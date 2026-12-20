@@ -1,9 +1,14 @@
 // Trang IELTS (index.html), Reading (reading.html) và danh sách bài của một Passage (passage.html?p=…).
 // Mỗi trang gọi đúng một hàm theo data-page trên <body>.
-import { loadCourse, loadPassage, findSkill, DataError, lessonPage, PDF_SCHEMA_VERSION } from './catalog.js';
+import * as C from './catalog.js?v=20261220p2';
 import * as S from './store.js';
 import { profileBar } from './profile.js';
 import { el, errorCard, icon, param, fmtDuration, pct, typeLabel, fmtDate } from './ui.js';
+const { loadCourse, loadPassage, findSkill, DataError } = C;
+// catalog.js có ?v= để lấy bản mới sau mỗi lần sửa; import namespace để nếu trình duyệt còn giữ catalog.js cũ trong cache (thiếu export mới)
+// thì trang vẫn chạy, không trắng màn hình.
+const PDF_SCHEMA_VERSION = C.PDF_SCHEMA_VERSION ?? 3;
+const lessonPage = C.lessonPage ?? ((v) => (v === 3 ? 'reading-pdf.html' : 'lesson.html'));
 
 const root = document.getElementById('ie-root');
 const soonLabel = (course) => (course.labels && course.labels.coming_soon) || 'Coming soon';
