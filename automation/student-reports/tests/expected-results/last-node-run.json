@@ -1,0 +1,308 @@
+{
+ "note": "Kết quả chạy tests/run-tests.mjs (Node + dịch vụ Google giả lập). Không thay thế chạy thật trên Apps Script.",
+ "node": "v22.23.5",
+ "passed": 50,
+ "total": 50,
+ "results": [
+  {
+   "id": "1",
+   "name": "Lớp có đầy đủ học sinh (tất cả xuất hiện, đúng thứ tự danh sách)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "2",
+   "name": "Lớp có học sinh chưa nộp (nhãn CHƯA NỘP BÀI, CHƯA HOÀN THÀNH)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "3",
+   "name": "Lớp không có ai nộp (vẫn liệt kê đủ, không chia cho 0)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "4",
+   "name": "TOEIC GEN 1 chưa có danh sách chính thức (SUBMISSIONS_ONLY)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "5",
+   "name": "Học sinh trùng tên (không tự ghép, đưa vào cần xác minh)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "6",
+   "name": "Học sinh nhập sai tên (ngoài danh sách cần xác minh + gợi ý tên gần giống; alias đã xác minh thì ghép)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "7",
+   "name": "Học sinh học nhiều lớp (bài tính đúng lớp theo sheet nguồn)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "8",
+   "name": "Một bài làm nhiều lần (mặc định tính lần đầu; LAST/BEST cấu hình được; lượt \"làm lại câu sai\" không tính điểm)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "9",
+   "name": "Học sinh đạt 0 điểm (0% là điểm thật, khác ô trống)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "10",
+   "name": "Học sinh làm đúng toàn bộ (100%)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "11",
+   "name": "Tổng số câu bằng 0 (ĐÃ NỘP – CHƯA CHẤM, không chia cho 0)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "12",
+   "name": "Thiếu dữ liệu nguồn (không kết luận cả lớp chưa nộp)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "13",
+   "name": "Sai cấu trúc cột (dừng đọc tab, báo cột thiếu)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "14",
+   "name": "Thời gian nộp khác định dạng (Date, serial, dd/MM/yyyy, yyyy-MM-dd, ISO) + điểm \"8/10\" bị đổi thành ngày",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "15",
+   "name": "Báo cáo chuyển tháng",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "16",
+   "name": "Báo cáo chuyển năm",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "17",
+   "name": "Tháng 2 năm nhuận",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "18",
+   "name": "Ngày 1 trùng Chủ nhật (chạy cả báo cáo tuần và tháng, không bỏ sót)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "19",
+   "name": "Trigger chạy trùng (mốc đã xong không chạy lại; khóa job theo key)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "20",
+   "name": "Trigger chạy muộn (mốc quá giờ vẫn được chạy bù)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "21",
+   "name": "Hết quota email (giữ báo cáo, không gửi thiếu) – kiểm tra đầy đủ bằng tests/run-tests.mjs",
+   "ok": true,
+   "note": "Trên GAS: chỉ kiểm tra cờ DRY_RUN/EMAIL_ENABLED (không gửi email thật trong test)."
+  },
+  {
+   "id": "22",
+   "name": "Hết hạn mức AI (Writing giữ PENDING, báo cáo dùng nhận xét theo quy tắc)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "23",
+   "name": "Google Drive gặp lỗi (thử lại lỗi tạm thời, không thử lại lỗi quyền)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "24",
+   "name": "File vượt giới hạn email (chia nhiều email; file quá lớn chỉ gửi link)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "25",
+   "name": "Tác vụ bị gián đoạn giữa chừng (PROCESSING quá 15 phút được chạy tiếp; FAILED theo lịch thử lại)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "26",
+   "name": "Học sinh nộp Writing duy nhất (không vào PDF trắc nghiệm, nhãn riêng)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "27",
+   "name": "Học sinh nộp nhiều bài Writing (mỗi bài một file, số lần nộp riêng theo đề)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "28",
+   "name": "Nộp lại cùng đề Writing (mã yêu cầu khác, file lần 2 không đè lần 1)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "29",
+   "name": "Writing thiếu đề bài (không bịa đề; ghi rõ trong file)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "30",
+   "name": "Writing thiếu nội dung (không gửi chữa, không tạo file)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "31",
+   "name": "Writing có nhiều lỗi chính tả (giữ nguyên trong mục I và cột 1, tô đỏ cụm lỗi)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "32",
+   "name": "Writing có câu chưa hoàn chỉnh (câu không có dấu chấm cuối vẫn được tách và chữa)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "33",
+   "name": "Writing có nhiều câu đúng (CORRECT vẫn có nhận xét và câu cột 3)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "34",
+   "name": "Writing có dữ liệu xuống dòng phức tạp (CRLF, dòng trống, tab, khoảng trắng)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "35",
+   "name": "Bài tham khảo (mục III) khớp với cột 3",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "36",
+   "name": "Điểm Writing chấm trên bài gốc (assessed_on, dẫn chứng phải có trong bài gốc, Overall do code tính)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "37",
+   "name": "File Word có đầy đủ 4 phần (mỗi phần đúng một lần)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "38",
+   "name": "File Word có bảng đúng 3 cột (30/40/30, mọi câu đều có dòng)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "39",
+   "name": "Writing không xuất hiện trong PDF lớp",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "40",
+   "name": "Không có dữ liệu học sinh thật trong GitHub (dữ liệu test là giả; kiểm tra repo bằng tests/run-tests.mjs)",
+   "ok": true,
+   "note": "Trên GAS: chỉ xác nhận test dùng dữ liệu giả. Việc quét repo chạy trong tests/run-tests.mjs."
+  },
+  {
+   "id": "D1",
+   "name": "Cấu hình mặc định: DRY_RUN=TRUE, EMAIL_ENABLED=FALSE, AI_ENABLED=FALSE",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "D2",
+   "name": "runAllTests không gửi email thật",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "21",
+   "name": "Hết quota email (giả lập quota = 0): không gửi, giữ để gửi lần sau",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "E1",
+   "name": "Chống gửi trùng: gửi lần 2 cùng khóa bị bỏ qua; một người nhận, không CC/BCC",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "E2",
+   "name": "Email bị gián đoạn lúc đang gửi (SENDING) → NEEDS_REVIEW, không tự gửi lại",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "E3",
+   "name": "REPORT_EMAIL nhiều địa chỉ bị từ chối",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "S1",
+   "name": "Dữ liệu học sinh không chèn được HTML/công thức (escape PDF, chặn công thức khi ghi sheet)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "S2",
+   "name": "Yêu cầu chữa Writing gửi AI không chứa tên/lớp học sinh",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "S3",
+   "name": "Dữ liệu phân tích gửi AI chỉ có mã ẩn danh",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "40",
+   "name": "Không có dữ liệu học sinh thật/bí mật trong thư mục automation/student-reports (quét repo)",
+   "ok": true,
+   "note": "58 file đã quét."
+  }
+ ]
+}

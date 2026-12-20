@@ -26,10 +26,10 @@ function scanNewWritingSubmissions() {
       if (m && m.student_id) studentId = m.student_id;
     }
     var topic = catalog[r.topic_id];
-    var status = SR.WRITING_STATUS.PENDING, err = '';
-    if (!String(r.essay || '').trim()) { status = SR.WRITING_STATUS.NEEDS_REVIEW; err = 'Thiếu nội dung bài viết.'; }
-    else if (!topic) { status = SR.WRITING_STATUS.NEEDS_REVIEW; err = 'Thiếu đề bài: không tìm thấy mã đề ' + r.topic_id + ' trong danh sách đề.'; }
-    else if (!r.submitted_at) { status = SR.WRITING_STATUS.NEEDS_REVIEW; err = 'Thời gian nộp không đọc được.'; }
+    var skip = srWritingSkipReason_(r, topic);
+    var status = skip ? SR.WRITING_STATUS.NEEDS_REVIEW : SR.WRITING_STATUS.PENDING;
+    var err = skip === 'EMPTY_ESSAY' ? 'Thiếu nội dung bài viết.' : skip === 'MISSING_TOPIC' ? 'Thiếu đề bài: không tìm thấy mã đề ' + r.topic_id + ' trong danh sách đề.'
+      : skip === 'BAD_TIME' ? 'Thời gian nộp không đọc được.' : '';
     add.push({
       submission_id: sid, student_id: studentId, student_name: r.student_name, class_id: r.class_id || r.class_label, task_type: r.task_type || (topic && topic.task_type) || '2',
       topic_id: r.topic_id, topic_title: topic ? topic.title : r.topic || r.assignment_name, submitted_at: r.submitted_at ? srFmt_(r.submitted_at, 'yyyy-MM-dd HH:mm:ss') : '',
@@ -51,6 +51,14 @@ function srNotifyQuiet_(msg) {
 }
 
 /** Hàm quản trị: hiển thị số bài theo trạng thái và danh sách bài đang chờ. */
+/** Lý do không gửi chữa (hàm thuần): EMPTY_ESSAY | MISSING_TOPIC | BAD_TIME | '' (hợp lệ). */
+function srWritingSkipReason_(r, topic) {
+  if (!String(r.essay || '').trim()) return 'EMPTY_ESSAY';
+  if (arguments.length > 1 && !topic) return 'MISSING_TOPIC';
+  if (arguments.length > 1 && !r.submitted_at) return 'BAD_TIME';
+  return '';
+}
+
 function showPendingWriting() {
   var rows = srReadTable_(SR.SHEETS.WRITING_QUEUE);
   var by = {};

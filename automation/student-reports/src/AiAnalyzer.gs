@@ -110,6 +110,18 @@ function srFindResultFile_(folderParts, requestId) {
     var it = folder.getFilesByName(names[i]);
     if (it.hasNext()) return it.next();
   }
+  // Connector Google Drive của Claude có thể tạo Google Doc ở thư mục gốc "My Drive" (không chọn được thư mục):
+  // tìm đúng tên RESULT_<mã yêu cầu> trong Drive của chính giáo viên rồi chuyển vào thư mục kết quả.
+  for (var j = 0; j < names.length; j++) {
+    var all = DriveApp.getFilesByName(names[j]);
+    while (all.hasNext()) {
+      var f = all.next();
+      if (f.isTrashed()) continue;
+      try { if (f.getOwner() && f.getOwner().getEmail() !== Session.getEffectiveUser().getEmail()) continue; } catch (e) { continue; }
+      try { f.moveTo(folder); } catch (e) {}
+      return f;
+    }
+  }
   return null;
 }
 

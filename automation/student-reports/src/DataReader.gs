@@ -126,7 +126,11 @@ function srReadSource_() {
 
 /** Bản ghi nguồn cho báo cáo: ném lỗi nếu nguồn lỗi (tuyệt đối không coi là "chưa nộp"). */
 function srSourceForReport_() {
-  var src = srReadSource_();
+  return srAssertSourceComplete_(srReadSource_());
+}
+
+/** Nguồn có lỗi → ném SOURCE_INCOMPLETE (tác vụ FAILED, KHÔNG tạo PDF đánh dấu cả lớp "chưa nộp"). Hàm thuần. */
+function srAssertSourceComplete_(src) {
   if (src.errors.length) throw srError_('SOURCE_INCOMPLETE', 'Dữ liệu nguồn không đọc được đầy đủ: ' + src.errors.join(' | '));
   return src;
 }

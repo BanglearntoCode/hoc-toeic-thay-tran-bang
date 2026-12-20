@@ -1,0 +1,567 @@
+{
+  "spreadsheet_name": "TRẦN BẰNG – STUDENT REPORT MANAGEMENT",
+  "note": "Sinh tự động từ SR_SCHEMA (src/Setup.gs). setupReportingSystem() tạo đúng các tab và cột này.",
+  "tab_order": [
+    "HUONG_DAN",
+    "CONFIG",
+    "CLASSES",
+    "STUDENTS",
+    "STUDENT_ALIASES",
+    "STUDENT_REVIEW",
+    "ASSIGNMENTS",
+    "SOURCE_MAPPING",
+    "KNOWLEDGE_MAP",
+    "DAILY_SUMMARY",
+    "WEEKLY_SUMMARY",
+    "MONTHLY_SUMMARY",
+    "REPORT_QUEUE",
+    "REPORT_LOG",
+    "WRITING_QUEUE",
+    "WRITING_LOG",
+    "AI_ANALYSIS_QUEUE",
+    "ERROR_LOG"
+  ],
+  "tabs": {
+    "CONFIG": [
+      "key",
+      "value",
+      "description"
+    ],
+    "CLASSES": [
+      "class_id",
+      "class_name",
+      "course_type",
+      "roster_mode",
+      "active",
+      "roster_confirmed",
+      "start_date",
+      "end_date",
+      "source_labels",
+      "notes"
+    ],
+    "STUDENTS": [
+      "student_id",
+      "full_name",
+      "normalized_name",
+      "class_id",
+      "start_date",
+      "end_date",
+      "active",
+      "display_order",
+      "notes"
+    ],
+    "STUDENT_ALIASES": [
+      "alias_id",
+      "student_id",
+      "class_id",
+      "original_name",
+      "normalized_alias",
+      "verified",
+      "notes"
+    ],
+    "STUDENT_REVIEW": [
+      "review_id",
+      "issue_type",
+      "class_id",
+      "name",
+      "normalized_name",
+      "candidate_student_id",
+      "source",
+      "detail",
+      "resolved",
+      "teacher_note",
+      "detected_at"
+    ],
+    "ASSIGNMENTS": [
+      "assignment_id",
+      "class_id",
+      "course_id",
+      "test_id",
+      "assignment_name",
+      "assigned_at",
+      "deadline",
+      "required",
+      "active",
+      "notes"
+    ],
+    "SOURCE_MAPPING": [
+      "mapping_id",
+      "enabled",
+      "sheet_names",
+      "profile",
+      "record_kind",
+      "class_from",
+      "fixed_class_id",
+      "field_map_json",
+      "status",
+      "notes"
+    ],
+    "KNOWLEDGE_MAP": [
+      "course_id",
+      "test_id",
+      "question",
+      "knowledge_tag",
+      "review_suggestion",
+      "notes"
+    ],
+    "DAILY_SUMMARY": [
+      "period",
+      "class_id",
+      "roster_size",
+      "submitted_students",
+      "not_submitted",
+      "attempts",
+      "submission_rate",
+      "class_average",
+      "max_score",
+      "min_score",
+      "outside_roster",
+      "status",
+      "file_url",
+      "generated_at"
+    ],
+    "WEEKLY_SUMMARY": [
+      "period",
+      "class_id",
+      "roster_size",
+      "submitted_students",
+      "not_submitted",
+      "attempts",
+      "submission_rate",
+      "class_average",
+      "prev_class_average",
+      "improved_students",
+      "support_students",
+      "status",
+      "file_url",
+      "generated_at"
+    ],
+    "MONTHLY_SUMMARY": [
+      "period",
+      "class_id",
+      "roster_size",
+      "submitted_students",
+      "not_submitted",
+      "attempts",
+      "submission_rate",
+      "class_average",
+      "prev_class_average",
+      "improved_students",
+      "support_students",
+      "status",
+      "file_url",
+      "generated_at"
+    ],
+    "REPORT_QUEUE": [
+      "job_key",
+      "report_type",
+      "period",
+      "class_id",
+      "student_id",
+      "status",
+      "retry_count",
+      "next_attempt_at",
+      "file_id",
+      "file_url",
+      "file_size",
+      "created_at",
+      "updated_at",
+      "error_code",
+      "error_message"
+    ],
+    "REPORT_LOG": [
+      "report_id",
+      "report_type",
+      "period",
+      "class_id",
+      "student_id",
+      "created_at",
+      "completed_at",
+      "sent_at",
+      "file_id",
+      "file_url",
+      "status",
+      "retry_count",
+      "error_code",
+      "error_message"
+    ],
+    "WRITING_QUEUE": [
+      "submission_id",
+      "student_id",
+      "student_name",
+      "class_id",
+      "task_type",
+      "topic_id",
+      "topic_title",
+      "submitted_at",
+      "attempt_number",
+      "word_count",
+      "processing_status",
+      "review_status",
+      "tr_or_ta",
+      "cc",
+      "lr",
+      "gra",
+      "overall",
+      "docx_file_id",
+      "docx_url",
+      "email_status",
+      "processed_at",
+      "error_message",
+      "source_sheet",
+      "request_id",
+      "essay_hash",
+      "feedback_file_id",
+      "retry_count",
+      "regenerate"
+    ],
+    "WRITING_LOG": [
+      "logged_at",
+      "submission_id",
+      "action",
+      "status",
+      "detail"
+    ],
+    "AI_ANALYSIS_QUEUE": [
+      "request_id",
+      "report_type",
+      "period",
+      "class_id",
+      "status",
+      "request_file_id",
+      "result_file_id",
+      "exported_at",
+      "imported_at",
+      "error_message"
+    ],
+    "ERROR_LOG": [
+      "logged_at",
+      "where",
+      "error_code",
+      "error_message",
+      "context",
+      "resolved"
+    ]
+  },
+  "default_classes": [
+    [
+      "TOEIC_GEN_1",
+      "TOEIC GEN 1",
+      "TOEIC",
+      "SUBMISSIONS_ONLY",
+      true,
+      false,
+      "",
+      "",
+      "TOEIC GEN 1|GEN 1",
+      "Chưa có danh sách chính thức: tổng hợp theo học sinh đã nộp."
+    ],
+    [
+      "TOEIC_GEN_2",
+      "TOEIC GEN 2",
+      "TOEIC",
+      "OFFICIAL_ROSTER",
+      true,
+      false,
+      "",
+      "",
+      "TOEIC GEN 2|GEN 2",
+      ""
+    ],
+    [
+      "TOEIC_GEN_3",
+      "TOEIC GEN 3",
+      "TOEIC",
+      "OFFICIAL_ROSTER",
+      false,
+      false,
+      "",
+      "",
+      "TOEIC GEN 3|GEN 3",
+      "Bật active khi lớp bắt đầu."
+    ],
+    [
+      "TOEIC_GEN_4",
+      "TOEIC GEN 4",
+      "TOEIC",
+      "OFFICIAL_ROSTER",
+      false,
+      false,
+      "",
+      "",
+      "TOEIC GEN 4|GEN 4",
+      "Bật active khi lớp bắt đầu."
+    ],
+    [
+      "TOEIC_GEN_5",
+      "TOEIC GEN 5",
+      "TOEIC",
+      "OFFICIAL_ROSTER",
+      false,
+      false,
+      "",
+      "",
+      "TOEIC GEN 5|GEN 5",
+      "Bật active khi lớp bắt đầu."
+    ],
+    [
+      "IELTS_K1",
+      "IELTS K1",
+      "IELTS",
+      "OFFICIAL_ROSTER",
+      true,
+      false,
+      "",
+      "",
+      "IELTS K1|K1|LOP K1",
+      ""
+    ],
+    [
+      "IELTS_K2",
+      "IELTS K2",
+      "IELTS",
+      "OFFICIAL_ROSTER",
+      true,
+      false,
+      "",
+      "",
+      "IELTS K2|K2",
+      ""
+    ],
+    [
+      "IELTS_K3",
+      "IELTS K3",
+      "IELTS",
+      "OFFICIAL_ROSTER",
+      true,
+      false,
+      "",
+      "",
+      "IELTS K3|K3",
+      ""
+    ],
+    [
+      "IELTS_K4",
+      "IELTS K4",
+      "IELTS",
+      "OFFICIAL_ROSTER",
+      true,
+      false,
+      "",
+      "",
+      "IELTS K4|K4",
+      ""
+    ],
+    [
+      "IELTS_K5",
+      "IELTS K5",
+      "IELTS",
+      "OFFICIAL_ROSTER",
+      true,
+      false,
+      "",
+      "",
+      "IELTS K5|K5",
+      ""
+    ],
+    [
+      "FOUNDATION",
+      "FOUNDATION",
+      "GRAMMAR",
+      "OFFICIAL_ROSTER",
+      false,
+      false,
+      "",
+      "",
+      "FOUNDATION",
+      "Lớp có trong ô chọn lớp của website."
+    ]
+  ],
+  "config_defaults": [
+    {
+      "key": "TIMEZONE",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "Múi giờ báo cáo (bắt buộc Asia/Ho_Chi_Minh)."
+    },
+    {
+      "key": "REPORT_EMAIL",
+      "value": "",
+      "description": "Email DUY NHẤT nhận báo cáo. Setup tự điền email tài khoản đang chạy script. Không CC/BCC."
+    },
+    {
+      "key": "SOURCE_SPREADSHEET_ID",
+      "value": "",
+      "description": "ID spreadsheet kết quả học sinh (chỉ đọc). Lấy trong URL: /spreadsheets/d/<ID>/edit"
+    },
+    {
+      "key": "ROSTER_SPREADSHEET_ID",
+      "value": "",
+      "description": "ID bản Google Sheets của file \"Danh sách học sinh (1).xlsx\" (chỉ đọc)."
+    },
+    {
+      "key": "REPORT_FOLDER_ID",
+      "value": "",
+      "description": "ID thư mục TRAN_BANG_REPORTS (setup tự tạo và điền)."
+    },
+    {
+      "key": "DAILY_START_TIME",
+      "value": "18:00",
+      "description": "Báo cáo ngày: thống kê từ giờ này của NGÀY HÔM TRƯỚC."
+    },
+    {
+      "key": "DAILY_CUTOFF_TIME",
+      "value": "05:40",
+      "description": "Báo cáo ngày: thống kê đến TRƯỚC giờ này của hôm nay."
+    },
+    {
+      "key": "DAILY_PREPARE_TIME",
+      "value": "05:40",
+      "description": "Giờ bắt đầu chuẩn bị báo cáo ngày."
+    },
+    {
+      "key": "DAILY_SEND_TIME",
+      "value": "06:00",
+      "description": "Giờ gửi báo cáo ngày (không gửi sớm hơn)."
+    },
+    {
+      "key": "WEEKLY_DAY",
+      "value": "SUNDAY",
+      "description": "Ngày gửi báo cáo tuần."
+    },
+    {
+      "key": "WEEKLY_AI_EXPORT_TIME",
+      "value": "06:30",
+      "description": "Giờ xuất dữ liệu ẩn danh cho Claude phân tích tuần (trước giờ Claude chạy)."
+    },
+    {
+      "key": "WEEKLY_AI_START_TIME",
+      "value": "07:00",
+      "description": "Giờ scheduled task Claude được hẹn chạy (chỉ để hiển thị/đối chiếu)."
+    },
+    {
+      "key": "WEEKLY_PREPARE_TIME",
+      "value": "07:30",
+      "description": "Giờ chuẩn bị PDF tuần."
+    },
+    {
+      "key": "WEEKLY_SEND_TIME",
+      "value": "08:00",
+      "description": "Giờ gửi báo cáo tuần."
+    },
+    {
+      "key": "MONTHLY_AI_EXPORT_TIME",
+      "value": "06:30",
+      "description": "Ngày 1: giờ xuất dữ liệu ẩn danh cho Claude phân tích tháng."
+    },
+    {
+      "key": "MONTHLY_AI_START_TIME",
+      "value": "07:00",
+      "description": "Ngày 1: giờ scheduled task Claude được hẹn chạy (hiển thị)."
+    },
+    {
+      "key": "MONTHLY_PREPARE_TIME",
+      "value": "08:00",
+      "description": "Ngày 1: giờ chuẩn bị PDF tháng."
+    },
+    {
+      "key": "MONTHLY_SEND_TIME",
+      "value": "09:00",
+      "description": "Ngày 1: giờ gửi báo cáo tháng."
+    },
+    {
+      "key": "WRITING_SEND_TIME",
+      "value": "06:00",
+      "description": "Giờ gửi email IELTS Writing hằng ngày."
+    },
+    {
+      "key": "WRITING_SCAN_INTERVAL_MINUTES",
+      "value": "30",
+      "description": "Bao lâu quét bài Writing mới một lần."
+    },
+    {
+      "key": "WRITING_ENABLED",
+      "value": "TRUE",
+      "description": "Bật module IELTS Writing."
+    },
+    {
+      "key": "EMAIL_ENABLED",
+      "value": "FALSE",
+      "description": "Bật gửi email thật. Cần cả DRY_RUN = FALSE."
+    },
+    {
+      "key": "AI_ENABLED",
+      "value": "FALSE",
+      "description": "Bật trao đổi dữ liệu với Claude."
+    },
+    {
+      "key": "AI_MODE",
+      "value": "OFF",
+      "description": "OFF | DRIVE_EXCHANGE (Claude Pro scheduled task qua Google Drive) | MANUAL | ANTHROPIC_API (mặc định tắt, có phí)."
+    },
+    {
+      "key": "DRY_RUN",
+      "value": "TRUE",
+      "description": "TRUE: tạo file thử trong TEMP, KHÔNG gửi email."
+    },
+    {
+      "key": "MAX_RETRY",
+      "value": "3",
+      "description": "Số lần thử lại tối đa cho một tác vụ lỗi."
+    },
+    {
+      "key": "BATCH_SIZE",
+      "value": "20",
+      "description": "Số tác vụ tối đa mỗi lượt xử lý hàng đợi."
+    },
+    {
+      "key": "BATCH_TIME_LIMIT_SECONDS",
+      "value": "240",
+      "description": "Thời gian tối đa mỗi lượt (giây). Apps Script giới hạn 6 phút."
+    },
+    {
+      "key": "SCORE_CALCULATION_MODE",
+      "value": "FIRST",
+      "description": "Điểm dùng để phân tích mỗi bài: FIRST (lần đầu) | LAST | BEST."
+    },
+    {
+      "key": "MIN_COMPARABLE_TESTS",
+      "value": "3",
+      "description": "Số bài có thể so sánh tối thiểu mỗi kỳ để đánh giá tiến bộ."
+    },
+    {
+      "key": "DELAY_ALERT_MINUTES",
+      "value": "10",
+      "description": "Chậm quá số phút này thì ghi lỗi và báo giáo viên."
+    },
+    {
+      "key": "MAX_ATTACHMENT_MB",
+      "value": "18",
+      "description": "Tổng dung lượng đính kèm tối đa mỗi email."
+    },
+    {
+      "key": "WRITING_MAX_PER_EXPORT",
+      "value": "10",
+      "description": "Số bài Writing tối đa xuất cho Claude mỗi lượt (bảo vệ hạn mức Claude Pro)."
+    },
+    {
+      "key": "MONTHLY_STUDENT_PDF",
+      "value": "TRUE",
+      "description": "Tạo PDF cá nhân từng học sinh trong báo cáo tháng."
+    },
+    {
+      "key": "MANUAL_REPORT_DATE",
+      "value": "",
+      "description": "Ngày dùng cho các hàm regenerate…/generate… chạy tay (yyyy-MM-dd). Trống = hôm nay."
+    },
+    {
+      "key": "ANTHROPIC_MODEL",
+      "value": "claude-sonnet-5-5",
+      "description": "Chỉ dùng khi AI_MODE = ANTHROPIC_API (mặc định tắt)."
+    },
+    {
+      "key": "WRITING_CATALOG_URL",
+      "value": "https://banglearntocode.github.io/hoc-toeic-thay-tran-bang/ielts/writing/data/catalog.json",
+      "description": "Nguồn đề Writing công khai (dự phòng: bản sao trong mã nguồn)."
+    }
+  ]
+}

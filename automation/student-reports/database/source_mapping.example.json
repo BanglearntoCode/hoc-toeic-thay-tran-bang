@@ -1,0 +1,105 @@
+{
+  "note": "Mapping mặc định cho các sheet nguồn hiện có (sinh từ SR_DEFAULT_MAPPINGS). Chạy inspectSourceSpreadsheet() để kiểm tra với sheet thật.",
+  "mappings": [
+    {
+      "mapping_id": "M_TONG_HOP",
+      "sheet_names": "TONG_HOP",
+      "profile": "TONG_HOP",
+      "record_kind": "SCORED",
+      "class_from": "COLUMN",
+      "field_map": {
+        "submission_id": "Mã kỹ thuật (không sửa)",
+        "short_code": "Mã bài nộp",
+        "submitted_at": "Thời gian nộp",
+        "student_name": "Họ và tên học sinh",
+        "class": "Lớp",
+        "test_id": "Mã chuyên đề",
+        "assignment_name": "Tên chuyên đề",
+        "score_fraction": "Điểm tạm tính (câu chấm tự động)",
+        "pending_count": "Số câu chờ giáo viên chấm",
+        "wrong": "Mã câu sai",
+        "attempt_code": "Mã đề",
+        "course_id": "Mã khóa học",
+        "course_name": "Tên khóa học"
+      },
+      "notes": "Khóa 25 chuyên đề + khóa 12 thì (Code.gs, action submit_lesson). Dòng không có \"Mã khóa học\" = khóa 25 chuyên đề."
+    },
+    {
+      "mapping_id": "M_TOEIC",
+      "sheet_names": "TOEIC GEN 1,TOEIC GEN 2,TOEIC GEN 3,TOEIC GEN 4,TOEIC GEN 5",
+      "profile": "TOEIC_CLASS",
+      "record_kind": "SCORED",
+      "class_from": "COLUMN",
+      "field_map": {
+        "submitted_at": "Thời điểm nộp bài",
+        "student_name": "Họ và tên",
+        "class": "Lớp",
+        "test_label": "Đề đã làm",
+        "score_fraction": "Số câu đúng",
+        "wrong": "Các câu sai",
+        "submission_id": "submissionId"
+      },
+      "notes": "Luyện đề TOEIC Part 1–7 (Toeic.gs). \"Đề đã làm\" dạng \"Part 3 - Test 05\"."
+    },
+    {
+      "mapping_id": "M_IELTS",
+      "sheet_names": "K1,K2,K3,K4,K5",
+      "profile": "IELTS_CLASS",
+      "record_kind": "MIXED",
+      "class_from": "COLUMN",
+      "field_map": {
+        "submitted_at": "Thời điểm nộp",
+        "student_name": "Học sinh",
+        "class": "Lớp",
+        "skill": "Kỹ năng",
+        "assignment_name": "Tên đề/bài",
+        "test_id": "Mã đề/bài",
+        "book": "Book",
+        "test_no": "Test",
+        "section": "Section",
+        "passage": "Passage",
+        "mode": "Chế độ",
+        "attempt": "Lần làm",
+        "correct": "Đúng",
+        "total": "Tổng",
+        "wrong": "Câu sai",
+        "blank": "Câu bỏ trống",
+        "duration_sec": "Thời gian làm (giây)",
+        "status": "Trạng thái",
+        "submission_id": "Mã lần nộp",
+        "task": "Task",
+        "topic": "Chủ đề",
+        "question_type": "Dạng đề",
+        "word_count": "Số từ",
+        "essay": "Bài viết",
+        "parent_submission_id": "Mã lần nộp gốc"
+      },
+      "notes": "IELTS Reading/Listening (Ielts.gs) + IELTS Writing (IeltsWriting.gs, Kỹ năng = Writing, cột 22 trở đi)."
+    },
+    {
+      "mapping_id": "M_LISTENING",
+      "sheet_names": "LISTENING A1-B2",
+      "profile": "LISTENING_A1B2",
+      "record_kind": "SCORED",
+      "class_from": "COLUMN",
+      "field_map": {
+        "submitted_at": "Thời điểm nộp",
+        "student_name": "Học sinh",
+        "class": "Lớp",
+        "level": "Trình độ",
+        "unit": "Unit",
+        "assignment_name": "Tên bài",
+        "test_id": "Mã bài",
+        "mode": "Chế độ",
+        "attempt": "Lần làm",
+        "correct": "Đúng",
+        "total": "Tổng",
+        "wrong": "Câu sai",
+        "blank": "Câu bỏ trống",
+        "duration_sec": "Thời gian làm (giây)",
+        "submission_id": "Mã lần nộp"
+      },
+      "notes": "Luyện nghe A1–B2 (ListeningA1B2.gs). Lớp do học sinh tự nhập."
+    }
+  ]
+}

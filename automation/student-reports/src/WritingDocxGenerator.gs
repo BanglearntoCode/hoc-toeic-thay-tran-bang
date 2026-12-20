@@ -88,7 +88,7 @@ function srTable_(widths, header, rows) {
     }).join('') + '</w:tr>';
   }
   rows.forEach(function (r) {
-    x += '<w:tr>' + r.map(function (c, i) { return srCell_(c.xml !== undefined ? c.xml : c, widths[i], c.fill ? { fill: c.fill } : null); }).join('') + '</w:tr>';
+    x += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + r.map(function (c, i) { return srCell_(c.xml !== undefined ? c.xml : c, widths[i], c.fill ? { fill: c.fill } : null); }).join('') + '</w:tr>';
   });
   return x + '</w:tbl>' + srPara_('', { after: 60 });
 }
@@ -203,7 +203,8 @@ function srBuildDocxParts_(d) {
   sumRows.push([{ xml: srPara_(srRun_('OVERALL BAND SCORE', { bold: true, sz: SR_DOCX.TABLE_SZ }), { style: 'TableText' }), fill: SR_DOCX.LIGHT_FILL },
     { xml: srPara_(srRun_(d.overall_estimated.toFixed(1), { bold: true, color: SR_DOCX.NAVY, sz: SR_DOCX.TABLE_SZ }), { style: 'TableText', align: 'center' }), fill: SR_DOCX.LIGHT_FILL },
     { xml: srPara_(srRun_('Trung bình 4 tiêu chí = ' + d.overall_raw.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '; làm tròn đến 0.5 gần nhất (x.25 → x.5; x.75 → x+1).', { sz: SR_DOCX.TABLE_SZ }), { style: 'TableText' }), fill: SR_DOCX.LIGHT_FILL }]);
-  b += srTable_(sw, ['Tiêu chí', 'Band điểm', 'Nhận xét ngắn'], sumRows);
+  // Giữ tiêu đề + cả bảng tổng hợp trên cùng một trang (keepNext cho mọi đoạn trong bảng).
+  b += srTable_(sw, ['Tiêu chí', 'Band điểm', 'Nhận xét ngắn'], sumRows).split('<w:pStyle w:val="TableText"/>').join('<w:pStyle w:val="TableText"/><w:keepNext/>');
   if (d.general_comment_vi) b += srPara_(srRun_('Lời nhắn của thầy: ', { bold: true, color: SR_DOCX.NAVY }) + srRun_(d.general_comment_vi), {});
   b += srPara_(srRun_(SR.WRITING_SCORE_NOTE + ' Đây là điểm của bài Task ' + task + ' đang xét, không phải điểm IELTS Writing chính thức của cả kỹ năng.', { italic: true, color: SR_DOCX.GREY, sz: 22 }), {});
 

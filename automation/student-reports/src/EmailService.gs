@@ -81,6 +81,21 @@ function srMarkEmailVerified_(key, action) {
   srSetEmailState_(key, action === 'RESET' ? 'RESET' : 'SENT');
 }
 
+/** Đổi trạng thái mọi email đang NEEDS_REVIEW (dùng khi không biết khóa cụ thể). */
+function srResolveStuckEmails_(newState) {
+  var props = PropertiesService.getScriptProperties(), all = props.getProperties(), n = 0;
+  Object.keys(all).forEach(function (k) {
+    if (k.indexOf(SR.PROP.EMAIL_PREFIX) === 0 && String(all[k]).split('|')[0] === 'NEEDS_REVIEW') { props.setProperty(k, newState + '|' + srNowIso_()); n++; }
+  });
+  return n;
+}
+
+/** Thầy ĐÃ nhận đủ email bị báo "gián đoạn": đánh dấu đã gửi, không gửi lại. */
+function markStuckEmailsAsSent() { return srNotify_('Đã đánh dấu ' + srResolveStuckEmails_('SENT') + ' email là ĐÃ GỬI.'); }
+
+/** Thầy CHƯA nhận email bị báo "gián đoạn": cho phép gửi lại ở lượt gửi kế tiếp (sendPendingReports). */
+function allowResendStuckEmails() { return srNotify_('Cho phép gửi lại ' + srResolveStuckEmails_('RESET') + ' email. Chạy sendPendingReports để gửi.'); }
+
 function srEmailShell_(title, inner) {
   return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:680px;margin:0 auto;color:#1b1b1b">' +
     '<div style="background:#1F3864;color:#fff;padding:12px 16px;font-weight:bold">' + srEsc_(SR.BRAND) + '</div>' +
