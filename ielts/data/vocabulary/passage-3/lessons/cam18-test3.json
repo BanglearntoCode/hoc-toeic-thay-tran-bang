@@ -1,0 +1,881 @@
+{
+  "lessonId": "ielts-r-p3-c18-t3",
+  "items": [
+    {
+      "wordId": "student-n",
+      "paragraphId": "p2",
+      "offset": 200,
+      "surfaceForm": "students",
+      "sourceSentence": "He’s given some of the students copies of No Fear Shakespeare, a kid-friendly translation of the original.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q39"
+      ],
+      "exampleEn": "student performance",
+      "exampleVi": "học sinh",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "He’s given some of the ____ copies of No Fear Shakespeare, a kid-friendly translation of the original.",
+        "answer": "students"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "original-a",
+      "paragraphId": "p2",
+      "offset": 274,
+      "surfaceForm": "original",
+      "sourceSentence": "He’s given some of the students copies of No Fear Shakespeare, a kid-friendly translation of the original.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q39"
+      ],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "He’s given some of the students copies of No Fear Shakespeare, a kid-friendly translation of the ____.",
+        "answer": "original"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "demand-v",
+      "paragraphId": "p2",
+      "offset": 324,
+      "surfaceForm": "demands",
+      "sourceSentence": "For three students, even these literacy demands are beyond them.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Prominent artists demand fair pay.",
+      "exampleVi": "Nghệ sĩ tên tuổi yêu cầu thù lao công bằng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "For three students, even these literacy ____ are beyond them.",
+        "answer": "demands"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "identify-v",
+      "paragraphId": "p2",
+      "offset": 468,
+      "surfaceForm": "identify",
+      "sourceSentence": "The teacher can ask the No Fear group to identify the key characters and maybe provide a tentative plot summary.",
+      "linkedQuestionIds": [],
+      "exampleEn": "identify a problem",
+      "exampleVi": "xác định",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The teacher can ask the No Fear group to ____ the key characters and maybe provide a tentative plot summary.",
+        "answer": "identify"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "provide-v",
+      "paragraphId": "p2",
+      "offset": 506,
+      "surfaceForm": "provide",
+      "sourceSentence": "The teacher can ask the No Fear group to identify the key characters and maybe provide a tentative plot summary.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Schools provide support after exam failure.",
+      "exampleVi": "Trường hỗ trợ học sinh sau khi thi trượt.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The teacher can ask the No Fear group to identify the key characters and maybe ____ a tentative plot summary.",
+        "answer": "provide"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "development-n",
+      "paragraphId": "p2",
+      "offset": 585,
+      "surfaceForm": "development",
+      "sourceSentence": "He can ask most of the class about character development, and five of them might be able to support their statements with textual evidence.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Urban development requires a long-term solution.",
+      "exampleVi": "Phát triển đô thị đòi hỏi giải pháp dài hạn.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "He can ask most of the class about character ____, and five of them might be able to support their statements with textual evidence.",
+        "answer": "development"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "support-v",
+      "paragraphId": "p2",
+      "offset": 632,
+      "surfaceForm": "support",
+      "sourceSentence": "He can ask most of the class about character development, and five of them might be able to support their statements with textual evidence.",
+      "linkedQuestionIds": [],
+      "exampleEn": "support a proposal",
+      "exampleVi": "hỗ trợ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "He can ask most of the class about character development, and five of them might be able to ____ their statements with textual evidence.",
+        "answer": "support"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "evidence-n",
+      "paragraphId": "p2",
+      "offset": 670,
+      "surfaceForm": "evidence",
+      "sourceSentence": "He can ask most of the class about character development, and five of them might be able to support their statements with textual evidence.",
+      "linkedQuestionIds": [],
+      "exampleEn": "strong evidence",
+      "exampleVi": "bằng chứng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "He can ask most of the class about character development, and five of them might be able to support their statements with textual ____.",
+        "answer": "evidence"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "involve-v",
+      "paragraphId": "p4",
+      "offset": 44,
+      "surfaceForm": "involves",
+      "sourceSentence": "The practice of ‘streaming’, or ‘tracking’, involves separating students into classes depending on their diagnosed levels of attainment.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q28"
+      ],
+      "exampleEn": "Controversial decisions often involve financial risks.",
+      "exampleVi": "Quyết định gây tranh cãi thường kéo theo rủi ro tài chính.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The practice of ‘streaming’, or ‘tracking’, ____ separating students into classes depending on their diagnosed levels of attainment.",
+        "answer": "involves"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "depend-v",
+      "paragraphId": "p4",
+      "offset": 86,
+      "surfaceForm": "depending",
+      "sourceSentence": "The practice of ‘streaming’, or ‘tracking’, involves separating students into classes depending on their diagnosed levels of attainment.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q28"
+      ],
+      "exampleEn": "Teams that aim to win depend on cooperation.",
+      "exampleVi": "Đội muốn thắng phụ thuộc vào sự hợp tác.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The practice of ‘streaming’, or ‘tracking’, involves separating students into classes ____ on their diagnosed levels of attainment.",
+        "answer": "depending"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "level-n",
+      "paragraphId": "p4",
+      "offset": 115,
+      "surfaceForm": "levels",
+      "sourceSentence": "The practice of ‘streaming’, or ‘tracking’, involves separating students into classes depending on their diagnosed levels of attainment.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q28"
+      ],
+      "exampleEn": "a high level",
+      "exampleVi": "mức độ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The practice of ‘streaming’, or ‘tracking’, involves separating students into classes depending on their diagnosed ____ of attainment.",
+        "answer": "levels"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "require-v",
+      "paragraphId": "p4",
+      "offset": 158,
+      "surfaceForm": "requires",
+      "sourceSentence": "At a macro level, it requires the establishment of academically selective schools for the brightest students, and comprehensive schools for the rest.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q34"
+      ],
+      "exampleEn": "Some jobs require staff to sacrifice weekends.",
+      "exampleVi": "Một số công việc đòi hỏi nhân viên hy sinh cuối tuần.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "At a macro level, it ____ the establishment of academically selective schools for the brightest students, and comprehensive schools for the rest.",
+        "answer": "requires"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "ability-n",
+      "paragraphId": "p4",
+      "offset": 358,
+      "surfaceForm": "ability",
+      "sourceSentence": "Within schools, it means selecting students into a ‘stream’ of general ability, or ‘sets’ of subject- specific ability.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Within schools, it means selecting students into a ‘stream’ of general ____, or ‘sets’ of subject- specific ____.",
+        "answer": "ability"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "frustrating-a",
+      "paragraphId": "p6",
+      "offset": 105,
+      "surfaceForm": "frustrating",
+      "sourceSentence": "This is frustrating, and their enthusiasm wanes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A large portion of the work was frustrating.",
+      "exampleVi": "Phần lớn công việc khiến người làm nản lòng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "This is ____, and their enthusiasm wanes.",
+        "answer": "frustrating"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "enthusiasm-n",
+      "paragraphId": "p6",
+      "offset": 128,
+      "surfaceForm": "enthusiasm",
+      "sourceSentence": "This is frustrating, and their enthusiasm wanes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Even expert musicians can lose enthusiasm.",
+      "exampleVi": "Ngay cả nhạc công giỏi cũng có thể mất nhiệt huyết.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "This is frustrating, and their ____ wanes.",
+        "answer": "enthusiasm"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "individual-n",
+      "paragraphId": "p8",
+      "offset": 135,
+      "surfaceForm": "Individuals",
+      "sourceSentence": "Individuals suffer at the demands of the collective, mediocrity prevails.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Each mature individual weighs ten grams.",
+      "exampleVi": "Mỗi cá thể trưởng thành nặng mười gam.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "____ suffer at the demands of the collective, mediocrity prevails.",
+        "answer": "Individuals"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "learning-n",
+      "paragraphId": "p8",
+      "offset": 216,
+      "surfaceForm": "learning",
+      "sourceSentence": "So: is learning like hiking?",
+      "linkedQuestionIds": [],
+      "exampleEn": "lifelong learning",
+      "exampleVi": "việc học",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "So: is ____ like hiking?",
+        "answer": "learning"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "emerge-v",
+      "paragraphId": "p9",
+      "offset": 75,
+      "surfaceForm": "emerged",
+      "sourceSentence": "The current pedagogical paradigm is arguably that of constructivism, which emerged out of the work of psychologist Lev Vygotsky.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q36"
+      ],
+      "exampleEn": "Officials issue warnings when new risks emerge.",
+      "exampleVi": "Giới chức đưa ra cảnh báo khi rủi ro mới xuất hiện.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The current pedagogical paradigm is arguably that of constructivism, which ____ out of the work of psychologist Lev Vygotsky.",
+        "answer": "emerged"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "importance-n",
+      "paragraphId": "p9",
+      "offset": 167,
+      "surfaceForm": "importance",
+      "sourceSentence": "In the 1930s, Vygotsky emphasised the importance of targeting a student’s specific ‘zone of proximal development’ (ZPD).",
+      "linkedQuestionIds": [],
+      "exampleEn": "great importance",
+      "exampleVi": "tầm quan trọng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "In the 1930s, Vygotsky emphasised the ____ of targeting a student’s specific ‘zone of proximal development’ (ZPD).",
+        "answer": "importance"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "achieve-v",
+      "paragraphId": "p9",
+      "offset": 288,
+      "surfaceForm": "achieve",
+      "sourceSentence": "This is the gap between what they can achieve only with support",
+      "linkedQuestionIds": [],
+      "exampleEn": "The campaign helped achieve widespread support.",
+      "exampleVi": "Chiến dịch giúp giành được sự ủng hộ rộng rãi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "This is the gap between what they can ____ only with support",
+        "answer": "achieve"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "similar-adj",
+      "paragraphId": "p11",
+      "offset": 148,
+      "surfaceForm": "similar",
+      "sourceSentence": "If we accept this model, it follows that streaming students with similar ZPDs would be an efficient and effective solution.",
+      "linkedQuestionIds": [],
+      "exampleEn": "similar features",
+      "exampleVi": "tương tự",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "If we accept this model, it follows that streaming students with ____ ZPDs would be an efficient and effective solution.",
+        "answer": "similar"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "effective-adj",
+      "paragraphId": "p11",
+      "offset": 187,
+      "surfaceForm": "effective",
+      "sourceSentence": "If we accept this model, it follows that streaming students with similar ZPDs would be an efficient and effective solution.",
+      "linkedQuestionIds": [],
+      "exampleEn": "effective action",
+      "exampleVi": "hiệu quả",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "If we accept this model, it follows that streaming students with similar ZPDs would be an efficient and ____ solution.",
+        "answer": "effective"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "solution-n",
+      "paragraphId": "p11",
+      "offset": 197,
+      "surfaceForm": "solution",
+      "sourceSentence": "If we accept this model, it follows that streaming students with similar ZPDs would be an efficient and effective solution.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Every climate requires a different cooling solution.",
+      "exampleVi": "Mỗi kiểu khí hậu cần một giải pháp làm mát khác nhau.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "If we accept this model, it follows that streaming students with similar ZPDs would be an efficient and effective ____.",
+        "answer": "solution"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "limited-adj",
+      "paragraphId": "p12",
+      "offset": 27,
+      "surfaceForm": "limited",
+      "sourceSentence": "Despite all this, there is limited empirical evidence to suggest that streaming results in",
+      "linkedQuestionIds": [],
+      "exampleEn": "limited resources",
+      "exampleVi": "hạn chế",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Despite all this, there is ____ empirical evidence to suggest that streaming results in",
+        "answer": "limited"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "result-n",
+      "paragraphId": "p12",
+      "offset": 80,
+      "surfaceForm": "results",
+      "sourceSentence": "Despite all this, there is limited empirical evidence to suggest that streaming results in",
+      "linkedQuestionIds": [],
+      "exampleEn": "a direct result",
+      "exampleVi": "kết quả",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Despite all this, there is limited empirical evidence to suggest that streaming ____ in",
+        "answer": "results"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "research-n",
+      "paragraphId": "p13",
+      "offset": 89,
+      "surfaceForm": "Research",
+      "sourceSentence": "Professor John Hattie, director of the Melbourne Education Research Institute, notes that ‘tracking has minimal effects on learning outcomes’.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q31"
+      ],
+      "exampleEn": "conduct research",
+      "exampleVi": "nghiên cứu",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Professor John Hattie, director of the Melbourne Education ____ Institute, notes that ‘tracking has minimal effects on learning outcomes’.",
+        "answer": "Research"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "effect-n",
+      "paragraphId": "p13",
+      "offset": 142,
+      "surfaceForm": "effects",
+      "sourceSentence": "Professor John Hattie, director of the Melbourne Education Research Institute, notes that ‘tracking has minimal effects on learning outcomes’.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q31"
+      ],
+      "exampleEn": "long-term effects",
+      "exampleVi": "tác động",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Professor John Hattie, director of the Melbourne Education Research Institute, notes that ‘tracking has minimal ____ on learning outcomes’.",
+        "answer": "effects"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "significant-a",
+      "paragraphId": "p13",
+      "offset": 379,
+      "surfaceForm": "significant",
+      "sourceSentence": "Less significant is the small benefit for those lucky clever students in the higher sets.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The port needs significant expansion.",
+      "exampleVi": "Cảng cần được mở rộng đáng kể.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Less ____ is the small benefit for those lucky clever students in the higher sets.",
+        "answer": "significant"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "benefit-v",
+      "paragraphId": "p13",
+      "offset": 404,
+      "surfaceForm": "benefit",
+      "sourceSentence": "Less significant is the small benefit for those lucky clever students in the higher sets.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We expect local communities to benefit.",
+      "exampleVi": "Chúng tôi kỳ vọng cộng đồng địa phương được hưởng lợi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Less significant is the small ____ for those lucky clever students in the higher sets.",
+        "answer": "benefit"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "social-adj",
+      "paragraphId": "p13",
+      "offset": 561,
+      "surfaceForm": "social",
+      "sourceSentence": "The overall result is that the smart stay smart and the dumb get dumber, further entrenching the social divide.",
+      "linkedQuestionIds": [],
+      "exampleEn": "social change",
+      "exampleVi": "thuộc xã hội",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The overall result is that the smart stay smart and the dumb get dumber, further entrenching the ____ divide.",
+        "answer": "social"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "factor-n",
+      "paragraphId": "p14",
+      "offset": 62,
+      "surfaceForm": "factors",
+      "sourceSentence": "In the latest update of Hattie’s influential meta-analysis of factors influencing",
+      "linkedQuestionIds": [],
+      "exampleEn": "a key factor",
+      "exampleVi": "yếu tố",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "In the latest update of Hattie’s influential meta-analysis of ____ influencing",
+        "answer": "factors"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "estimate-v",
+      "paragraphId": "p15",
+      "offset": 74,
+      "surfaceForm": "estimate",
+      "sourceSentence": "student achievement, one of the most significant factors is the teachers’ estimate",
+      "linkedQuestionIds": [],
+      "exampleEn": "We estimate the number of species.",
+      "exampleVi": "Chúng tôi ước tính số lượng loài.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "student achievement, one of the most significant factors is the teachers’ ____",
+        "answer": "estimate"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "environment-n",
+      "paragraphId": "p16",
+      "offset": 153,
+      "surfaceForm": "environment",
+      "sourceSentence": "Meanwhile, in a mixed environment, teachers’ estimates need to be more diverse and flexible.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The department monitors the local environment.",
+      "exampleVi": "Phòng này giám sát môi trường địa phương.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Meanwhile, in a mixed ____, teachers’ estimates need to be more diverse and flexible.",
+        "answer": "environment"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "knowledge-n",
+      "paragraphId": "p17",
+      "offset": 242,
+      "surfaceForm": "knowledge",
+      "sourceSentence": "A crucial aspect of constructivist theory is the role of the MKO — ‘more- knowledgeable other’ — in knowledge construction.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our lecturer has extensive knowledge of law.",
+      "exampleVi": "Giảng viên của chúng tôi có kiến thức sâu rộng về luật.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "A crucial aspect of constructivist theory is the role of the MKO — ‘more- knowledgeable other’ — in ____ construction.",
+        "answer": "knowledge"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "construction-n",
+      "paragraphId": "p17",
+      "offset": 252,
+      "surfaceForm": "construction",
+      "sourceSentence": "A crucial aspect of constructivist theory is the role of the MKO — ‘more- knowledgeable other’ — in knowledge construction.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Construction can generate excessive noise.",
+      "exampleVi": "Thi công có thể gây tiếng ồn quá mức.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "A crucial aspect of constructivist theory is the role of the MKO — ‘more- knowledgeable other’ — in knowledge ____.",
+        "answer": "construction"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "value-n",
+      "paragraphId": "p18",
+      "offset": 28,
+      "surfaceForm": "value",
+      "sourceSentence": "the MKOs in classrooms, the value of knowledgeable student peers must not go unrecognised either.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Accuracy is a core scientific value.",
+      "exampleVi": "Tính chính xác là giá trị khoa học cốt lõi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "the MKOs in classrooms, the ____ of knowledgeable student peers must not go unrecognised either.",
+        "answer": "value"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "different-adj",
+      "paragraphId": "p19",
+      "offset": 123,
+      "surfaceForm": "different",
+      "sourceSentence": "They operate with different language tools and different social tools from teachers and, having just learnt it themselves, they possess similar cognitive structures to their struggling classmates.",
+      "linkedQuestionIds": [],
+      "exampleEn": "different perspectives",
+      "exampleVi": "khác biệt",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "They operate with ____ language tools and ____ social tools from teachers and, having just learnt it themselves, they possess similar cognitive structures to their struggling classmates.",
+        "answer": "different"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "language-n",
+      "paragraphId": "p19",
+      "offset": 133,
+      "surfaceForm": "language",
+      "sourceSentence": "They operate with different language tools and different social tools from teachers and, having just learnt it themselves, they possess similar cognitive structures to their struggling classmates.",
+      "linkedQuestionIds": [],
+      "exampleEn": "language skills",
+      "exampleVi": "ngôn ngữ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "They operate with different ____ tools and different social tools from teachers and, having just learnt it themselves, they possess similar cognitive structures to their struggling classmates.",
+        "answer": "language"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "structure-n",
+      "paragraphId": "p19",
+      "offset": 259,
+      "surfaceForm": "structures",
+      "sourceSentence": "They operate with different language tools and different social tools from teachers and, having just learnt it themselves, they possess similar cognitive structures to their struggling classmates.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The steel structure became a symbol of hope.",
+      "exampleVi": "Kết cấu thép trở thành biểu tượng hy vọng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "They operate with different language tools and different social tools from teachers and, having just learnt it themselves, they possess similar cognitive ____ to their struggling classmates.",
+        "answer": "structures"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "skill-n",
+      "paragraphId": "p19",
+      "offset": 352,
+      "surfaceForm": "skills",
+      "sourceSentence": "There is also something exciting about passing on skills and knowledge that you yourself have just mastered — a certain pride and zeal, a certain freshness to the interaction between ‘teacher’ and ‘learner’ that is often lost by the expert for whom the steps are obvious and the joy of discovery forgotten.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q38"
+      ],
+      "exampleEn": "practical skills",
+      "exampleVi": "kỹ năng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "There is also something exciting about passing on ____ and knowledge that you yourself have just mastered — a certain pride and zeal, a certain freshness to the interaction between ‘teacher’ and ‘learner’ that is often lost by the expert for whom the steps are obvious and the joy of discovery forgotten.",
+        "answer": "skills"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "certain-adj",
+      "paragraphId": "p19",
+      "offset": 414,
+      "surfaceForm": "certain",
+      "sourceSentence": "There is also something exciting about passing on skills and knowledge that you yourself have just mastered — a certain pride and zeal, a certain freshness to the interaction between ‘teacher’ and ‘learner’ that is often lost by the expert for whom the steps are obvious and the joy of discovery forgotten.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q38"
+      ],
+      "exampleEn": "certain conditions",
+      "exampleVi": "nhất định",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "There is also something exciting about passing on skills and knowledge that you yourself have just mastered — a ____ pride and zeal, a ____ freshness to the interaction between ‘teacher’ and ‘learner’ that is often lost by the expert for whom the steps are obvious and the joy of discovery forgotten.",
+        "answer": "certain"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "expert-a",
+      "paragraphId": "p19",
+      "offset": 535,
+      "surfaceForm": "expert",
+      "sourceSentence": "There is also something exciting about passing on skills and knowledge that you yourself have just mastered — a certain pride and zeal, a certain freshness to the interaction between ‘teacher’ and ‘learner’ that is often lost by the expert for whom the steps are obvious and the joy of discovery forgotten.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q38"
+      ],
+      "exampleEn": "Even expert musicians can lose enthusiasm.",
+      "exampleVi": "Ngay cả nhạc công giỏi cũng có thể mất nhiệt huyết.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "There is also something exciting about passing on skills and knowledge that you yourself have just mastered — a certain pride and zeal, a certain freshness to the interaction between ‘teacher’ and ‘learner’ that is often lost by the ____ for whom the steps are obvious and the joy of discovery forgotten.",
+        "answer": "expert"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "obvious-a",
+      "paragraphId": "p19",
+      "offset": 565,
+      "surfaceForm": "obvious",
+      "sourceSentence": "There is also something exciting about passing on skills and knowledge that you yourself have just mastered — a certain pride and zeal, a certain freshness to the interaction between ‘teacher’ and ‘learner’ that is often lost by the expert for whom the steps are obvious and the joy of discovery forgotten.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c18-t3-q38"
+      ],
+      "exampleEn": "The fundamental problem is obvious.",
+      "exampleVi": "Vấn đề cơ bản đã rõ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "There is also something exciting about passing on skills and knowledge that you yourself have just mastered — a certain pride and zeal, a certain freshness to the interaction between ‘teacher’ and ‘learner’ that is often lost by the expert for whom the steps are ____ and the joy of discovery forgotten.",
+        "answer": "obvious"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "variety-n",
+      "paragraphId": "p20",
+      "offset": 9,
+      "surfaceForm": "variety",
+      "sourceSentence": "Having a variety of different abilities in a collaborative learning environment provides valuable resources for helping students meet their learning needs, not to mention improving their communication and social skills.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Farmers cultivate a new variety of wheat.",
+      "exampleVi": "Nông dân trồng một giống lúa mì mới.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Having a ____ of different abilities in a collaborative learning environment provides valuable resources for helping students meet their learning needs, not to mention improving their communication and social skills.",
+        "answer": "variety"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "resource-n",
+      "paragraphId": "p20",
+      "offset": 98,
+      "surfaceForm": "resources",
+      "sourceSentence": "Having a variety of different abilities in a collaborative learning environment provides valuable resources for helping students meet their learning needs, not to mention improving their communication and social skills.",
+      "linkedQuestionIds": [],
+      "exampleEn": "natural resources",
+      "exampleVi": "nguồn lực",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Having a variety of different abilities in a collaborative learning environment provides valuable ____ for helping students meet their learning needs, not to mention improving their communication and social skills.",
+        "answer": "resources"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "communication-n",
+      "paragraphId": "p20",
+      "offset": 187,
+      "surfaceForm": "communication",
+      "sourceSentence": "Having a variety of different abilities in a collaborative learning environment provides valuable resources for helping students meet their learning needs, not to mention improving their communication and social skills.",
+      "linkedQuestionIds": [],
+      "exampleEn": "effective communication",
+      "exampleVi": "giao tiếp",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Having a variety of different abilities in a collaborative learning environment provides valuable resources for helping students meet their learning needs, not to mention improving their ____ and social skills.",
+        "answer": "communication"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "expense-n",
+      "paragraphId": "p20",
+      "offset": 296,
+      "surfaceForm": "expense",
+      "sourceSentence": "And today, more than ever, we need the many to flourish — not suffer at the expense of a few bright stars.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Animals escape danger at the expense of feeding time.",
+      "exampleVi": "Động vật thoát hiểm nhưng phải đánh đổi thời gian kiếm ăn.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "And today, more than ever, we need the many to flourish — not suffer at the ____ of a few bright stars.",
+        "answer": "expense"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "encourage-v",
+      "paragraphId": "p20",
+      "offset": 458,
+      "surfaceForm": "encourage",
+      "sourceSentence": "The fittest students realise they need to encourage the reluctant.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Tax cuts encourage investment in agriculture.",
+      "exampleVi": "Giảm thuế khuyến khích đầu tư vào nông nghiệp.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The fittest students realise they need to ____ the reluctant.",
+        "answer": "encourage"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "report-v",
+      "paragraphId": "p20",
+      "offset": 506,
+      "surfaceForm": "report",
+      "sourceSentence": "There are lookouts who report back, and extra items to carry for others.",
+      "linkedQuestionIds": [],
+      "exampleEn": "One inhabitant agreed to report the incident.",
+      "exampleVi": "Một cư dân đồng ý báo cáo sự việc.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "There are lookouts who ____ back, and extra items to carry for others.",
+        "answer": "report"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "carry-v",
+      "paragraphId": "p20",
+      "offset": 538,
+      "surfaceForm": "carry",
+      "sourceSentence": "There are lookouts who report back, and extra items to carry for others.",
+      "linkedQuestionIds": [],
+      "exampleEn": "An average bus can carry forty passengers.",
+      "exampleVi": "Xe buýt trung bình chở được bốn mươi khách.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "There are lookouts who report back, and extra items to ____ for others.",
+        "answer": "carry"
+      },
+      "quick": false,
+      "set": 5
+    }
+  ]
+}

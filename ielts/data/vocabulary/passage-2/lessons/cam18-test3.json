@@ -1,0 +1,883 @@
+{
+  "lessonId": "ielts-r-p2-c18-t3",
+  "items": [
+    {
+      "wordId": "success-n",
+      "paragraphId": "p1",
+      "offset": 18,
+      "surfaceForm": "successes",
+      "sourceSentence": "The steam car The successes and failures of the Doble brothers and their steam cars",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q14",
+        "ielts-r-p2-c18-t3-q21",
+        "ielts-r-p2-c18-t3-q22"
+      ],
+      "exampleEn": "achieve success",
+      "exampleVi": "thành công",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The steam car The ____ and failures of the Doble brothers and their steam cars",
+        "answer": "successes"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "failure-n",
+      "paragraphId": "p1",
+      "offset": 32,
+      "surfaceForm": "failures",
+      "sourceSentence": "The steam car The successes and failures of the Doble brothers and their steam cars",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q14",
+        "ielts-r-p2-c18-t3-q21",
+        "ielts-r-p2-c18-t3-q22"
+      ],
+      "exampleEn": "Schools provide support after exam failure.",
+      "exampleVi": "Trường hỗ trợ học sinh sau khi thi trượt.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The steam car The successes and ____ of the Doble brothers and their steam cars",
+        "answer": "failures"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "primitive-a",
+      "paragraphId": "p2",
+      "offset": 5,
+      "surfaceForm": "primitive",
+      "sourceSentence": "When primitive automobiles first began to appear in the 1800s, their engines were based",
+      "linkedQuestionIds": [],
+      "exampleEn": "Land reform helped farmers replace primitive tools.",
+      "exampleVi": "Cải cách ruộng đất giúp nông dân thay dụng cụ thô sơ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "When ____ automobiles first began to appear in the 1800s, their engines were based",
+        "answer": "primitive"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "power-n",
+      "paragraphId": "p3",
+      "offset": 9,
+      "surfaceForm": "power",
+      "sourceSentence": "on steam power.",
+      "linkedQuestionIds": [],
+      "exampleEn": "political power",
+      "exampleVi": "quyền lực hoặc năng lượng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "on steam ____.",
+        "answer": "power"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "natural-adj",
+      "paragraphId": "p4",
+      "offset": 15,
+      "surfaceForm": "natural",
+      "sourceSentence": "so it was only natural that the technology evolved into a miniaturized version which was separate from the trains.",
+      "linkedQuestionIds": [],
+      "exampleEn": "natural resources",
+      "exampleVi": "tự nhiên",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "so it was only ____ that the technology evolved into a miniaturized version which was separate from the trains.",
+        "answer": "natural"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "technology-n",
+      "paragraphId": "p4",
+      "offset": 32,
+      "surfaceForm": "technology",
+      "sourceSentence": "so it was only natural that the technology evolved into a miniaturized version which was separate from the trains.",
+      "linkedQuestionIds": [],
+      "exampleEn": "New technology helps drivers recognise hazards.",
+      "exampleVi": "Công nghệ mới giúp tài xế nhận ra nguy hiểm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "so it was only natural that the ____ evolved into a miniaturized version which was separate from the trains.",
+        "answer": "technology"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "evolve-v",
+      "paragraphId": "p4",
+      "offset": 43,
+      "surfaceForm": "evolved",
+      "sourceSentence": "so it was only natural that the technology evolved into a miniaturized version which was separate from the trains.",
+      "linkedQuestionIds": [],
+      "exampleEn": "evolve over time",
+      "exampleVi": "tiến hóa",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "so it was only natural that the technology ____ into a miniaturized version which was separate from the trains.",
+        "answer": "evolved"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "early-adj",
+      "paragraphId": "p4",
+      "offset": 125,
+      "surfaceForm": "early",
+      "sourceSentence": "But these early cars inherited steam’s weaknesses along with its strengths.",
+      "linkedQuestionIds": [],
+      "exampleEn": "early development",
+      "exampleVi": "sớm",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But these ____ cars inherited steam’s weaknesses along with its strengths.",
+        "answer": "early"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "require-v",
+      "paragraphId": "p4",
+      "offset": 235,
+      "surfaceForm": "required",
+      "sourceSentence": "The boilers had to be lit by hand, and they required about twenty minutes to build up pressure before they could be driven.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Some jobs require staff to sacrifice weekends.",
+      "exampleVi": "Một số công việc đòi hỏi nhân viên hy sinh cuối tuần.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The boilers had to be lit by hand, and they ____ about twenty minutes to build up pressure before they could be driven.",
+        "answer": "required"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "build-v",
+      "paragraphId": "p4",
+      "offset": 268,
+      "surfaceForm": "build",
+      "sourceSentence": "The boilers had to be lit by hand, and they required about twenty minutes to build up pressure before they could be driven.",
+      "linkedQuestionIds": [],
+      "exampleEn": "build infrastructure",
+      "exampleVi": "xây dựng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The boilers had to be lit by hand, and they required about twenty minutes to ____ up pressure before they could be driven.",
+        "answer": "build"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "pressure-n",
+      "paragraphId": "p4",
+      "offset": 277,
+      "surfaceForm": "pressure",
+      "sourceSentence": "The boilers had to be lit by hand, and they required about twenty minutes to build up pressure before they could be driven.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Sophisticated sensors measure air pressure.",
+      "exampleVi": "Cảm biến tinh vi đo áp suất không khí.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The boilers had to be lit by hand, and they required about twenty minutes to build up ____ before they could be driven.",
+        "answer": "pressure"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "last-v",
+      "paragraphId": "p4",
+      "offset": 356,
+      "surfaceForm": "lasted",
+      "sourceSentence": "Furthermore, their water reservoirs only lasted for about thirty miles before needing replenishment.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The merchant expects supplies to last a month.",
+      "exampleVi": "Thương nhân dự kiến hàng đủ dùng một tháng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Furthermore, their water reservoirs only ____ for about thirty miles before needing replenishment.",
+        "answer": "lasted"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "machine-n",
+      "paragraphId": "p4",
+      "offset": 574,
+      "surfaceForm": "machines",
+      "sourceSentence": "Despite such shortcomings, these newly designed self-propelled carriages offered quick transportation, and by the early 1900s it was not uncommon to see such machines shuttling wealthy citizens around town.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a powerful machine",
+      "exampleVi": "máy móc",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Despite such shortcomings, these newly designed self-propelled carriages offered quick transportation, and by the early 1900s it was not uncommon to see such ____ shuttling wealthy citizens around town.",
+        "answer": "machines"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "new-adj",
+      "paragraphId": "p5",
+      "offset": 45,
+      "surfaceForm": "new",
+      "sourceSentence": "A new technology called the Internal Combustion Engine soon appeared, which offered the ability to drive down the road just moments after starting up.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q15"
+      ],
+      "exampleEn": "new technology",
+      "exampleVi": "mới",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "A ____ technology called the Internal Combustion Engine soon appeared, which offered the ability to drive down the road just moments after starting up.",
+        "answer": "new"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "ability-n",
+      "paragraphId": "p5",
+      "offset": 131,
+      "surfaceForm": "ability",
+      "sourceSentence": "A new technology called the Internal Combustion Engine soon appeared, which offered the ability to drive down the road just moments after starting up.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q15"
+      ],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "A new technology called the Internal Combustion Engine soon appeared, which offered the ____ to drive down the road just moments after starting up.",
+        "answer": "ability"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "difficult-adj",
+      "paragraphId": "p5",
+      "offset": 304,
+      "surfaceForm": "difficult",
+      "sourceSentence": "At first, these noisy gasoline cars were unpopular because they were more complicated to operate and they had difficult hand-crank starters, which were known to break arms when the engines backfired.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a difficult decision",
+      "exampleVi": "khó khăn",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "At first, these noisy gasoline cars were unpopular because they were more complicated to operate and they had ____ hand-crank starters, which were known to break arms when the engines backfired.",
+        "answer": "difficult"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "general-adj",
+      "paragraphId": "p5",
+      "offset": 406,
+      "surfaceForm": "General",
+      "sourceSentence": "But in 1912 General Motors introduced the electric starter, and over the following few years steam power was gradually phased out.",
+      "linkedQuestionIds": [],
+      "exampleEn": "general knowledge",
+      "exampleVi": "chung",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But in 1912 ____ Motors introduced the electric starter, and over the following few years steam power was gradually phased out.",
+        "answer": "General"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "introduce-v",
+      "paragraphId": "p5",
+      "offset": 421,
+      "surfaceForm": "introduced",
+      "sourceSentence": "But in 1912 General Motors introduced the electric starter, and over the following few years steam power was gradually phased out.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Libraries plan to introduce a new classification system.",
+      "exampleVi": "Các thư viện dự định đưa vào hệ thống phân loại mới.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "But in 1912 General Motors ____ the electric starter, and over the following few years steam power was gradually phased out.",
+        "answer": "introduced"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "effort-n",
+      "paragraphId": "p6",
+      "offset": 62,
+      "surfaceForm": "effort",
+      "sourceSentence": "Even as the market was declining, four brothers made one last effort to rekindle the technology.",
+      "linkedQuestionIds": [],
+      "exampleEn": "make an effort",
+      "exampleVi": "nỗ lực",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Even as the market was declining, four brothers made one last ____ to rekindle the technology.",
+        "answer": "effort"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "design-n",
+      "paragraphId": "p6",
+      "offset": 351,
+      "surfaceForm": "design",
+      "sourceSentence": "It comprised parts taken from a wrecked early steam car but reconfigured to drive an engine of their own design.",
+      "linkedQuestionIds": [],
+      "exampleEn": "urban design",
+      "exampleVi": "thiết kế",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "It comprised parts taken from a wrecked early steam car but reconfigured to drive an engine of their own ____.",
+        "answer": "design"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "model-n",
+      "paragraphId": "p6",
+      "offset": 530,
+      "surfaceForm": "Model",
+      "sourceSentence": "Though the Doble boys’ third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over previous steam cars.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q16"
+      ],
+      "exampleEn": "economic model",
+      "exampleVi": "mô hình",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Though the Doble boys’ third prototype, nicknamed the ____ B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over previous steam cars.",
+        "answer": "Model"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "lack-v",
+      "paragraphId": "p6",
+      "offset": 545,
+      "surfaceForm": "lacked",
+      "sourceSentence": "Though the Doble boys’ third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over previous steam cars.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q16"
+      ],
+      "exampleEn": "Families who lack savings cannot afford repairs.",
+      "exampleVi": "Gia đình thiếu tiền tiết kiệm không đủ khả năng sửa chữa.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Though the Doble boys’ third prototype, nicknamed the Model B, still ____ the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over previous steam cars.",
+        "answer": "lacked"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "attention-n",
+      "paragraphId": "p6",
+      "offset": 614,
+      "surfaceForm": "attention",
+      "sourceSentence": "Though the Doble boys’ third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over previous steam cars.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q16"
+      ],
+      "exampleEn": "pay attention",
+      "exampleVi": "sự chú ý",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Though the Doble boys’ third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the ____ of automobile trade magazines due to its numerous improvements over previous steam cars.",
+        "answer": "attention"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "trade-n",
+      "paragraphId": "p6",
+      "offset": 638,
+      "surfaceForm": "trade",
+      "sourceSentence": "Though the Doble boys’ third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over previous steam cars.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q16"
+      ],
+      "exampleEn": "A monopoly can restrict free trade.",
+      "exampleVi": "Độc quyền có thể hạn chế tự do thương mại.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Though the Doble boys’ third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile ____ magazines due to its numerous improvements over previous steam cars.",
+        "answer": "trade"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "previous-a",
+      "paragraphId": "p6",
+      "offset": 692,
+      "surfaceForm": "previous",
+      "sourceSentence": "Though the Doble boys’ third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over previous steam cars.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q16"
+      ],
+      "exampleEn": "The previous design used primitive tools.",
+      "exampleVi": "Thiết kế trước dùng công cụ thô sơ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Though the Doble boys’ third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over ____ steam cars.",
+        "answer": "previous"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "investment-n",
+      "paragraphId": "p7",
+      "offset": 96,
+      "surfaceForm": "investment",
+      "sourceSentence": "The following year Abner Doble drove the Model B from Massachusetts to Detroit in order to seek investment in his automobile design, which he used to open the General Engineering Company.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Many families regard livestock as an investment.",
+      "exampleVi": "Nhiều gia đình coi vật nuôi là một khoản đầu tư.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The following year Abner Doble drove the Model B from Massachusetts to Detroit in order to seek ____ in his automobile design, which he used to open the General Engineering Company.",
+        "answer": "investment"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "intend-v",
+      "paragraphId": "p7",
+      "offset": 260,
+      "surfaceForm": "intended",
+      "sourceSentence": "He and his brothers immediately began working on the Model C, which was intended to expand upon the innovations of the Model B.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We intend to replace this impractical system.",
+      "exampleVi": "Chúng tôi dự định thay hệ thống thiếu thực tế này.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "He and his brothers immediately began working on the Model C, which was ____ to expand upon the innovations of the Model B.",
+        "answer": "intended"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "expand-v",
+      "paragraphId": "p7",
+      "offset": 272,
+      "surfaceForm": "expand",
+      "sourceSentence": "He and his brothers immediately began working on the Model C, which was intended to expand upon the innovations of the Model B.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Schools expand capacity with temporary classrooms.",
+      "exampleVi": "Trường tăng sức chứa bằng phòng học tạm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "He and his brothers immediately began working on the Model C, which was intended to ____ upon the innovations of the Model B.",
+        "answer": "expand"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "eliminate-v",
+      "paragraphId": "p7",
+      "offset": 387,
+      "surfaceForm": "eliminating",
+      "sourceSentence": "The brothers added features such as a key-based ignition in the cabin, eliminating the need for the operator to manually",
+      "linkedQuestionIds": [],
+      "exampleEn": "The unique design helps eliminate noise.",
+      "exampleVi": "Thiết kế độc đáo giúp loại bỏ tiếng ồn.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The brothers added features such as a key-based ignition in the cabin, ____ the need for the operator to manually",
+        "answer": "eliminating"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "provide-v",
+      "paragraphId": "p8",
+      "offset": 109,
+      "surfaceForm": "provide",
+      "sourceSentence": "With these enhancements, the Dobles’ new car company promised a steam vehicle which would provide all of the convenience of a gasoline car, but with much greater speed, much simpler driving controls, and a virtually silent powerplant.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q24"
+      ],
+      "exampleEn": "Schools provide support after exam failure.",
+      "exampleVi": "Trường hỗ trợ học sinh sau khi thi trượt.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "With these enhancements, the Dobles’ new car company promised a steam vehicle which would ____ all of the convenience of a gasoline car, but with much greater speed, much simpler driving controls, and a virtually silent powerplant.",
+        "answer": "provide"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "control-n",
+      "paragraphId": "p8",
+      "offset": 209,
+      "surfaceForm": "controls",
+      "sourceSentence": "With these enhancements, the Dobles’ new car company promised a steam vehicle which would provide all of the convenience of a gasoline car, but with much greater speed, much simpler driving controls, and a virtually silent powerplant.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q24"
+      ],
+      "exampleEn": "quality control",
+      "exampleVi": "sự kiểm soát",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "With these enhancements, the Dobles’ new car company promised a steam vehicle which would provide all of the convenience of a gasoline car, but with much greater speed, much simpler driving ____, and a virtually silent powerplant.",
+        "answer": "controls"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "silent-a",
+      "paragraphId": "p8",
+      "offset": 235,
+      "surfaceForm": "silent",
+      "sourceSentence": "With these enhancements, the Dobles’ new car company promised a steam vehicle which would provide all of the convenience of a gasoline car, but with much greater speed, much simpler driving controls, and a virtually silent powerplant.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t3-q24"
+      ],
+      "exampleEn": "The festival aims to revive silent cinema.",
+      "exampleVi": "Liên hoan hướng tới hồi sinh phim câm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "With these enhancements, the Dobles’ new car company promised a steam vehicle which would provide all of the convenience of a gasoline car, but with much greater speed, much simpler driving controls, and a virtually ____ powerplant.",
+        "answer": "silent"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "deliver-v",
+      "paragraphId": "p9",
+      "offset": 28,
+      "surfaceForm": "delivered",
+      "sourceSentence": "Later that year Abner Doble delivered unhappy news to those eagerly awaiting the delivery of their modern new cars.",
+      "linkedQuestionIds": [],
+      "exampleEn": "deliver services",
+      "exampleVi": "chuyển giao",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Later that year Abner Doble ____ unhappy news to those eagerly awaiting the delivery of their modern new cars.",
+        "answer": "delivered"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "modern-adj",
+      "paragraphId": "p9",
+      "offset": 99,
+      "surfaceForm": "modern",
+      "sourceSentence": "Later that year Abner Doble delivered unhappy news to those eagerly awaiting the delivery of their modern new cars.",
+      "linkedQuestionIds": [],
+      "exampleEn": "modern technology",
+      "exampleVi": "hiện đại",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Later that year Abner Doble delivered unhappy news to those eagerly awaiting the delivery of their ____ new cars.",
+        "answer": "modern"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "innovative-a",
+      "paragraphId": "p9",
+      "offset": 314,
+      "surfaceForm": "innovative",
+      "sourceSentence": "The new engine design, though innovative, was still plagued with serious glitches.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Engineers devise innovative solutions.",
+      "exampleVi": "Kỹ sư nghĩ ra giải pháp mới.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The new engine design, though ____, was still plagued with serious glitches.",
+        "answer": "innovative"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "attempt-n",
+      "paragraphId": "p10",
+      "offset": 28,
+      "surfaceForm": "attempt",
+      "sourceSentence": "The brothers made one final attempt to produce a viable steam automobile.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The engineer made a second attempt.",
+      "exampleVi": "Kỹ sư thử lần thứ hai.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The brothers made one final ____ to produce a viable steam automobile.",
+        "answer": "attempt"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "produce-v",
+      "paragraphId": "p10",
+      "offset": 39,
+      "surfaceForm": "produce",
+      "sourceSentence": "The brothers made one final attempt to produce a viable steam automobile.",
+      "linkedQuestionIds": [],
+      "exampleEn": "produce results",
+      "exampleVi": "tạo ra",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "The brothers made one final attempt to ____ a viable steam automobile.",
+        "answer": "produce"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "develop-v",
+      "paragraphId": "p12",
+      "offset": 188,
+      "surfaceForm": "developed",
+      "sourceSentence": "As the new Doble steamer was further developed and tested, its maximum speed was pushed to over a hundred miles per hour, and it achieved about fifteen miles per gallon of kerosene with negligible emissions.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "As the new Doble steamer was further ____ and tested, its maximum speed was pushed to over a hundred miles per hour, and it achieved about fifteen miles per gallon of kerosene with negligible emissions.",
+        "answer": "developed"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "achieve-v",
+      "paragraphId": "p12",
+      "offset": 280,
+      "surfaceForm": "achieved",
+      "sourceSentence": "As the new Doble steamer was further developed and tested, its maximum speed was pushed to over a hundred miles per hour, and it achieved about fifteen miles per gallon of kerosene with negligible emissions.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The campaign helped achieve widespread support.",
+      "exampleVi": "Chiến dịch giúp giành được sự ủng hộ rộng rãi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "As the new Doble steamer was further developed and tested, its maximum speed was pushed to over a hundred miles per hour, and it ____ about fifteen miles per gallon of kerosene with negligible emissions.",
+        "answer": "achieved"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "financial-a",
+      "paragraphId": "p13",
+      "offset": 51,
+      "surfaceForm": "financial",
+      "sourceSentence": "Sadly, the Dobles’ brilliant steam car never was a financial success.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Financial disadvantage can interfere with learning.",
+      "exampleVi": "Bất lợi tài chính có thể cản trở học tập.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Sadly, the Dobles’ brilliant steam car never was a ____ success.",
+        "answer": "financial"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "popular-adj",
+      "paragraphId": "p13",
+      "offset": 111,
+      "surfaceForm": "popular",
+      "sourceSentence": "Priced at around $18,000 in 1924, it was popular only among the very wealthy.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a popular choice",
+      "exampleVi": "được ưa chuộng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Priced at around $18,000 in 1924, it was ____ only among the very wealthy.",
+        "answer": "popular"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "remain-v",
+      "paragraphId": "p13",
+      "offset": 432,
+      "surfaceForm": "remained",
+      "sourceSentence": "For his whole career, until his death in 1961, Abner Doble remained adamant that steam-powered automobiles were at least equal to gasoline cars, if not superior.",
+      "linkedQuestionIds": [],
+      "exampleEn": "remain stable",
+      "exampleVi": "vẫn còn",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "For his whole career, until his death in 1961, Abner Doble ____ adamant that steam-powered automobiles were at least equal to gasoline cars, if not superior.",
+        "answer": "remained"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "evidence-n",
+      "paragraphId": "p13",
+      "offset": 545,
+      "surfaceForm": "evidence",
+      "sourceSentence": "Given the evidence, he may have been right.",
+      "linkedQuestionIds": [],
+      "exampleEn": "strong evidence",
+      "exampleVi": "bằng chứng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Given the ____, he may have been right.",
+        "answer": "evidence"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "survive-v",
+      "paragraphId": "p13",
+      "offset": 617,
+      "surfaceForm": "survived",
+      "sourceSentence": "Many of the Model E Dobles which have survived are still in good working condition, some having been driven over half a million miles with only normal maintenance.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Few threatened animals survive without protection.",
+      "exampleVi": "Ít động vật bị đe dọa sống sót nếu thiếu sự bảo vệ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Many of the Model E Dobles which have ____ are still in good working condition, some having been driven over half a million miles with only normal maintenance.",
+        "answer": "survived"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "condition-n",
+      "paragraphId": "p13",
+      "offset": 652,
+      "surfaceForm": "condition",
+      "sourceSentence": "Many of the Model E Dobles which have survived are still in good working condition, some having been driven over half a million miles with only normal maintenance.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Low humidity is a favourable condition for storage.",
+      "exampleVi": "Độ ẩm thấp là điều kiện thuận lợi để bảo quản.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Many of the Model E Dobles which have survived are still in good working ____, some having been driven over half a million miles with only normal maintenance.",
+        "answer": "condition"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "problem-n",
+      "paragraphId": "p13",
+      "offset": 932,
+      "surfaceForm": "problems",
+      "sourceSentence": "It is true that the technology poses some difficult problems, but you cannot help but wonder how efficient a steam car might be with the benefit of modern materials and computers.",
+      "linkedQuestionIds": [],
+      "exampleEn": "address a problem",
+      "exampleVi": "vấn đề",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "It is true that the technology poses some difficult ____, but you cannot help but wonder how efficient a steam car might be with the benefit of modern materials and computers.",
+        "answer": "problems"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "benefit-v",
+      "paragraphId": "p13",
+      "offset": 1017,
+      "surfaceForm": "benefit",
+      "sourceSentence": "It is true that the technology poses some difficult problems, but you cannot help but wonder how efficient a steam car might be with the benefit of modern materials and computers.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We expect local communities to benefit.",
+      "exampleVi": "Chúng tôi kỳ vọng cộng đồng địa phương được hưởng lợi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "It is true that the technology poses some difficult problems, but you cannot help but wonder how efficient a steam car might be with the ____ of modern materials and computers.",
+        "answer": "benefit"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "material-n",
+      "paragraphId": "p13",
+      "offset": 1035,
+      "surfaceForm": "materials",
+      "sourceSentence": "It is true that the technology poses some difficult problems, but you cannot help but wonder how efficient a steam car might be with the benefit of modern materials and computers.",
+      "linkedQuestionIds": [],
+      "exampleEn": "building materials",
+      "exampleVi": "vật liệu",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "It is true that the technology poses some difficult problems, but you cannot help but wonder how efficient a steam car might be with the benefit of modern ____ and computers.",
+        "answer": "materials"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "performance-n",
+      "paragraphId": "p13",
+      "offset": 1109,
+      "surfaceForm": "performance",
+      "sourceSentence": "Under the current pressure to improve automotive performance and reduce emissions, it is not unthinkable that the steam car may rise again.",
+      "linkedQuestionIds": [],
+      "exampleEn": "improve performance",
+      "exampleVi": "hiệu suất",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Under the current pressure to improve automotive ____ and reduce emissions, it is not unthinkable that the steam car may rise again.",
+        "answer": "performance"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "reduce-v",
+      "paragraphId": "p13",
+      "offset": 1125,
+      "surfaceForm": "reduce",
+      "sourceSentence": "Under the current pressure to improve automotive performance and reduce emissions, it is not unthinkable that the steam car may rise again.",
+      "linkedQuestionIds": [],
+      "exampleEn": "reduce costs",
+      "exampleVi": "giảm",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Under the current pressure to improve automotive performance and ____ emissions, it is not unthinkable that the steam car may rise again.",
+        "answer": "reduce"
+      },
+      "quick": false,
+      "set": 5
+    }
+  ]
+}

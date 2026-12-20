@@ -1,0 +1,903 @@
+{
+  "lessonId": "ielts-r-p3-c20-t1",
+  "items": [
+    {
+      "wordId": "important-adj",
+      "paragraphId": "p2",
+      "offset": 17,
+      "surfaceForm": "important",
+      "sourceSentence": "Some of the most important decisions of our lives occur while we're feeling stressed and anxious.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q27"
+      ],
+      "exampleEn": "an important role",
+      "exampleVi": "quan trọng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Some of the most ____ decisions of our lives occur while we're feeling stressed and anxious.",
+        "answer": "important"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "decision-n",
+      "paragraphId": "p2",
+      "offset": 27,
+      "surfaceForm": "decisions",
+      "sourceSentence": "Some of the most important decisions of our lives occur while we're feeling stressed and anxious.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q27",
+        "ielts-r-p3-c20-t1-q38"
+      ],
+      "exampleEn": "make a decision",
+      "exampleVi": "quyết định",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Some of the most important ____ of our lives occur while we're feeling stressed and anxious.",
+        "answer": "decisions"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "financial-a",
+      "paragraphId": "p2",
+      "offset": 124,
+      "surfaceForm": "financial",
+      "sourceSentence": "From medical decisions to financial and professional ones, we are all sometimes required to weigh up information under stressful conditions.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q38"
+      ],
+      "exampleEn": "Financial disadvantage can interfere with learning.",
+      "exampleVi": "Bất lợi tài chính có thể cản trở học tập.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "From medical decisions to ____ and professional ones, we are all sometimes required to weigh up information under stressful conditions.",
+        "answer": "financial"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "require-v",
+      "paragraphId": "p2",
+      "offset": 178,
+      "surfaceForm": "required",
+      "sourceSentence": "From medical decisions to financial and professional ones, we are all sometimes required to weigh up information under stressful conditions.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q38"
+      ],
+      "exampleEn": "Some jobs require staff to sacrifice weekends.",
+      "exampleVi": "Một số công việc đòi hỏi nhân viên hy sinh cuối tuần.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "From medical decisions to financial and professional ones, we are all sometimes ____ to weigh up information under stressful conditions.",
+        "answer": "required"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "information-n",
+      "paragraphId": "p2",
+      "offset": 199,
+      "surfaceForm": "information",
+      "sourceSentence": "From medical decisions to financial and professional ones, we are all sometimes required to weigh up information under stressful conditions.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q38"
+      ],
+      "exampleEn": "reliable information",
+      "exampleVi": "thông tin",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "From medical decisions to financial and professional ones, we are all sometimes required to weigh up ____ under stressful conditions.",
+        "answer": "information"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "condition-n",
+      "paragraphId": "p2",
+      "offset": 227,
+      "surfaceForm": "conditions",
+      "sourceSentence": "From medical decisions to financial and professional ones, we are all sometimes required to weigh up information under stressful conditions.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q38"
+      ],
+      "exampleEn": "Low humidity is a favourable condition for storage.",
+      "exampleVi": "Độ ẩm thấp là điều kiện thuận lợi để bảo quản.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "From medical decisions to financial and professional ones, we are all sometimes required to weigh up information under stressful ____.",
+        "answer": "conditions"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "become-v",
+      "paragraphId": "p2",
+      "offset": 249,
+      "surfaceForm": "become",
+      "sourceSentence": "But do we become better or worse at processing and using information under such circumstances?",
+      "linkedQuestionIds": [],
+      "exampleEn": "become clear",
+      "exampleVi": "trở nên",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But do we ____ better or worse at processing and using information under such circumstances?",
+        "answer": "become"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "stress-n",
+      "paragraphId": "p3",
+      "offset": 92,
+      "surfaceForm": "stress",
+      "sourceSentence": "My colleague and I, both neuroscientists, wanted to investigate how the mind operates under stress, so we visited some local fire stations.",
+      "linkedQuestionIds": [],
+      "exampleEn": "manage stress",
+      "exampleVi": "căng thẳng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "My colleague and I, both neuroscientists, wanted to investigate how the mind operates under ____, so we visited some local fire stations.",
+        "answer": "stress"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "vary-v",
+      "paragraphId": "p3",
+      "offset": 163,
+      "surfaceForm": "vary",
+      "sourceSentence": "Firefighters' workdays vary quite a bit.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q28"
+      ],
+      "exampleEn": "Costs vary when firms establish new offices.",
+      "exampleVi": "Chi phí thay đổi khi doanh nghiệp lập văn phòng mới.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Firefighters' workdays ____ quite a bit.",
+        "answer": "vary"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "equipment-n",
+      "paragraphId": "p3",
+      "offset": 259,
+      "surfaceForm": "equipment",
+      "sourceSentence": "Some are pretty relaxed; they'll spend their time washing the truck, cleaning equipment, cooking meals and reading.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q31"
+      ],
+      "exampleEn": "New equipment can reveal tiny cracks.",
+      "exampleVi": "Thiết bị mới có thể phát hiện vết nứt nhỏ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Some are pretty relaxed; they'll spend their time washing the truck, cleaning ____, cooking meals and reading.",
+        "answer": "equipment"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "threaten-v",
+      "paragraphId": "p3",
+      "offset": 342,
+      "surfaceForm": "threatening",
+      "sourceSentence": "Other days can be hectic, with numerous life-threatening incidents to attend to; they'll enter burning homes to rescue trapped residents, and assist with medical emergencies.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Floods can overload drains and threaten homes.",
+      "exampleVi": "Lũ có thể gây quá tải cống thoát nước và đe dọa nhà cửa.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Other days can be hectic, with numerous life-____ incidents to attend to; they'll enter burning homes to rescue trapped residents, and assist with medical emergencies.",
+        "answer": "threatening"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "experiment-n",
+      "paragraphId": "p3",
+      "offset": 529,
+      "surfaceForm": "experiment",
+      "sourceSentence": "These ups and downs presented the perfect setting for an experiment on how people's ability to use information changes when they feel under pressure.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The experiment produced incredible results.",
+      "exampleVi": "Thí nghiệm mang lại kết quả khó tin.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "These ups and downs presented the perfect setting for an ____ on how people's ability to use information changes when they feel under pressure.",
+        "answer": "experiment"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "ability-n",
+      "paragraphId": "p3",
+      "offset": 556,
+      "surfaceForm": "ability",
+      "sourceSentence": "These ups and downs presented the perfect setting for an experiment on how people's ability to use information changes when they feel under pressure.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "These ups and downs presented the perfect setting for an experiment on how people's ____ to use information changes when they feel under pressure.",
+        "answer": "ability"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "change-n",
+      "paragraphId": "p3",
+      "offset": 583,
+      "surfaceForm": "changes",
+      "sourceSentence": "These ups and downs presented the perfect setting for an experiment on how people's ability to use information changes when they feel under pressure.",
+      "linkedQuestionIds": [],
+      "exampleEn": "gradual change",
+      "exampleVi": "sự thay đổi",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "These ups and downs presented the perfect setting for an experiment on how people's ability to use information ____ when they feel under pressure.",
+        "answer": "changes"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "pressure-n",
+      "paragraphId": "p3",
+      "offset": 612,
+      "surfaceForm": "pressure",
+      "sourceSentence": "These ups and downs presented the perfect setting for an experiment on how people's ability to use information changes when they feel under pressure.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Sophisticated sensors measure air pressure.",
+      "exampleVi": "Cảm biến tinh vi đo áp suất không khí.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "These ups and downs presented the perfect setting for an experiment on how people's ability to use information changes when they feel under ____.",
+        "answer": "pressure"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "estimate-n",
+      "paragraphId": "p5",
+      "offset": 70,
+      "surfaceForm": "estimate",
+      "sourceSentence": "We asked the firefighters to estimate their likelihood of experiencing 40 different adverse events in their life, such as being involved in an accident or becoming a victim of card fraud.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q29",
+        "ielts-r-p3-c20-t1-q33"
+      ],
+      "exampleEn": "The firm may withdraw its cost estimate.",
+      "exampleVi": "Công ty có thể rút lại dự toán.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "We asked the firefighters to ____ their likelihood of experiencing 40 different adverse events in their life, such as being involved in an accident or becoming a victim of card fraud.",
+        "answer": "estimate"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "different-adj",
+      "paragraphId": "p5",
+      "offset": 115,
+      "surfaceForm": "different",
+      "sourceSentence": "We asked the firefighters to estimate their likelihood of experiencing 40 different adverse events in their life, such as being involved in an accident or becoming a victim of card fraud.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q29"
+      ],
+      "exampleEn": "different perspectives",
+      "exampleVi": "khác biệt",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "We asked the firefighters to estimate their likelihood of experiencing 40 ____ adverse events in their life, such as being involved in an accident or becoming a victim of card fraud.",
+        "answer": "different"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "involve-v",
+      "paragraphId": "p5",
+      "offset": 169,
+      "surfaceForm": "involved",
+      "sourceSentence": "We asked the firefighters to estimate their likelihood of experiencing 40 different adverse events in their life, such as being involved in an accident or becoming a victim of card fraud.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q29"
+      ],
+      "exampleEn": "Controversial decisions often involve financial risks.",
+      "exampleVi": "Quyết định gây tranh cãi thường kéo theo rủi ro tài chính.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "We asked the firefighters to estimate their likelihood of experiencing 40 different adverse events in their life, such as being ____ in an accident or becoming a victim of card fraud.",
+        "answer": "involved"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "accident-n",
+      "paragraphId": "p5",
+      "offset": 184,
+      "surfaceForm": "accident",
+      "sourceSentence": "We asked the firefighters to estimate their likelihood of experiencing 40 different adverse events in their life, such as being involved in an accident or becoming a victim of card fraud.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q29"
+      ],
+      "exampleEn": "Quality checks helped prevent an accident.",
+      "exampleVi": "Kiểm tra chất lượng giúp ngăn một tai nạn.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "We asked the firefighters to estimate their likelihood of experiencing 40 different adverse events in their life, such as being involved in an ____ or becoming a victim of card fraud.",
+        "answer": "accident"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "provide-v",
+      "paragraphId": "p5",
+      "offset": 398,
+      "surfaceForm": "provide",
+      "sourceSentence": "We then gave them either good news (that their likelihood of experiencing these events was lower than they'd thought) or bad news (that it was higher) and asked them to provide new estimates.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q33"
+      ],
+      "exampleEn": "Schools provide support after exam failure.",
+      "exampleVi": "Trường hỗ trợ học sinh sau khi thi trượt.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "We then gave them either good news (that their likelihood of experiencing these events was lower than they'd thought) or bad news (that it was higher) and asked them to ____ new estimates.",
+        "answer": "provide"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "pattern-n",
+      "paragraphId": "p6",
+      "offset": 190,
+      "surfaceForm": "pattern",
+      "sourceSentence": "This is what happened when the firefighters were relaxed; but when they were under stress, a different pattern emerged.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q34"
+      ],
+      "exampleEn": "The map shows a clear pattern of income distribution.",
+      "exampleVi": "Bản đồ cho thấy quy luật phân bố thu nhập rõ rệt.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "This is what happened when the firefighters were relaxed; but when they were under stress, a different ____ emerged.",
+        "answer": "pattern"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "emerge-v",
+      "paragraphId": "p6",
+      "offset": 198,
+      "surfaceForm": "emerged",
+      "sourceSentence": "This is what happened when the firefighters were relaxed; but when they were under stress, a different pattern emerged.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Officials issue warnings when new risks emerge.",
+      "exampleVi": "Giới chức đưa ra cảnh báo khi rủi ro mới xuất hiện.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "This is what happened when the firefighters were relaxed; but when they were under stress, a different pattern ____.",
+        "answer": "emerged"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "learning-n",
+      "paragraphId": "p6",
+      "offset": 326,
+      "surfaceForm": "learning",
+      "sourceSentence": "Under these conditions, they became hyper-vigilant to bad news, even when it had nothing to do with their job (such as learning that the likelihood of card fraud was higher than they'd thought), and altered their beliefs in response.",
+      "linkedQuestionIds": [],
+      "exampleEn": "lifelong learning",
+      "exampleVi": "việc học",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Under these conditions, they became hyper-vigilant to bad news, even when it had nothing to do with their job (such as ____ that the likelihood of card fraud was higher than they'd thought), and altered their beliefs in response.",
+        "answer": "learning"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "response-n",
+      "paragraphId": "p6",
+      "offset": 431,
+      "surfaceForm": "response",
+      "sourceSentence": "Under these conditions, they became hyper-vigilant to bad news, even when it had nothing to do with their job (such as learning that the likelihood of card fraud was higher than they'd thought), and altered their beliefs in response.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We observe the response to light.",
+      "exampleVi": "Chúng tôi quan sát phản ứng với ánh sáng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Under these conditions, they became hyper-vigilant to bad news, even when it had nothing to do with their job (such as learning that the likelihood of card fraud was higher than they'd thought), and altered their beliefs in ____.",
+        "answer": "response"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "observe-v",
+      "paragraphId": "p6",
+      "offset": 611,
+      "surfaceForm": "observed",
+      "sourceSentence": "Back in our lab, we observed the same pattern in students who were told they had to give a surprise public speech, which would be judged by a panel, recorded and posted online.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q34"
+      ],
+      "exampleEn": "We observe the response to light.",
+      "exampleVi": "Chúng tôi quan sát phản ứng với ánh sáng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Back in our lab, we ____ the same pattern in students who were told they had to give a surprise public speech, which would be judged by a panel, recorded and posted online.",
+        "answer": "observed"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "student-n",
+      "paragraphId": "p6",
+      "offset": 640,
+      "surfaceForm": "students",
+      "sourceSentence": "Back in our lab, we observed the same pattern in students who were told they had to give a surprise public speech, which would be judged by a panel, recorded and posted online.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q34"
+      ],
+      "exampleEn": "student performance",
+      "exampleVi": "học sinh",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Back in our lab, we observed the same pattern in ____ who were told they had to give a surprise public speech, which would be judged by a panel, recorded and posted online.",
+        "answer": "students"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "experience-n",
+      "paragraphId": "p8",
+      "offset": 8,
+      "surfaceForm": "experience",
+      "sourceSentence": "When we experience stressful events, a physiological change is triggered that causes us to take in warnings and focus on what might go wrong.",
+      "linkedQuestionIds": [],
+      "exampleEn": "personal experience",
+      "exampleVi": "trải nghiệm",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "When we ____ stressful events, a physiological change is triggered that causes us to take in warnings and focus on what might go wrong.",
+        "answer": "experience"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "survive-v",
+      "paragraphId": "p9",
+      "offset": 64,
+      "surfaceForm": "survive",
+      "sourceSentence": "Such neural engineering could have helped prehistoric humans to survive.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Few threatened animals survive without protection.",
+      "exampleVi": "Ít động vật bị đe dọa sống sót nếu thiếu sự bảo vệ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Such neural engineering could have helped prehistoric humans to ____.",
+        "answer": "survive"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "benefit-v",
+      "paragraphId": "p9",
+      "offset": 155,
+      "surfaceForm": "benefited",
+      "sourceSentence": "When our ancestors found themselves surrounded by hungry animals, they would have benefited from an increased ability to learn about hazards.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We expect local communities to benefit.",
+      "exampleVi": "Chúng tôi kỳ vọng cộng đồng địa phương được hưởng lợi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "When our ancestors found themselves surrounded by hungry animals, they would have ____ from an increased ability to learn about hazards.",
+        "answer": "benefited"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "increase-v",
+      "paragraphId": "p9",
+      "offset": 173,
+      "surfaceForm": "increased",
+      "sourceSentence": "When our ancestors found themselves surrounded by hungry animals, they would have benefited from an increased ability to learn about hazards.",
+      "linkedQuestionIds": [],
+      "exampleEn": "increase efficiency",
+      "exampleVi": "tăng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "When our ancestors found themselves surrounded by hungry animals, they would have benefited from an ____ ability to learn about hazards.",
+        "answer": "increased"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "environment-n",
+      "paragraphId": "p9",
+      "offset": 225,
+      "surfaceForm": "environment",
+      "sourceSentence": "In a safe environment, however, it would have been wasteful to be on high alert constantly.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The department monitors the local environment.",
+      "exampleVi": "Phòng này giám sát môi trường địa phương.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "In a safe ____, however, it would have been wasteful to be on high alert constantly.",
+        "answer": "environment"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "decrease-v",
+      "paragraphId": "p9",
+      "offset": 359,
+      "surfaceForm": "decreases",
+      "sourceSentence": "So, a neural switch that automatically increases or decreases our ability to process warnings in response to changes in our environment could have been useful.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Investment in rail can decrease congestion.",
+      "exampleVi": "Đầu tư đường sắt có thể giảm ùn tắc.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "So, a neural switch that automatically increases or ____ our ability to process warnings in response to changes in our environment could have been useful.",
+        "answer": "decreases"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "absorb-v",
+      "paragraphId": "p9",
+      "offset": 574,
+      "surfaceForm": "absorb",
+      "sourceSentence": "In fact, people with clinical depression and anxiety seem unable to switch away from a state in which they absorb all the negative messages around them.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q35"
+      ],
+      "exampleEn": "Ordinary bricks absorb water.",
+      "exampleVi": "Gạch thông thường hút nước.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "In fact, people with clinical depression and anxiety seem unable to switch away from a state in which they ____ all the negative messages around them.",
+        "answer": "absorb"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "negative-adj",
+      "paragraphId": "p9",
+      "offset": 589,
+      "surfaceForm": "negative",
+      "sourceSentence": "In fact, people with clinical depression and anxiety seem unable to switch away from a state in which they absorb all the negative messages around them.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q35"
+      ],
+      "exampleEn": "negative effects",
+      "exampleVi": "tiêu cực",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "In fact, people with clinical depression and anxiety seem unable to switch away from a state in which they absorb all the ____ messages around them.",
+        "answer": "negative"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "likely-adj",
+      "paragraphId": "p10",
+      "offset": 129,
+      "surfaceForm": "likely",
+      "sourceSentence": "If a co-worker is stressed, we are more likely to tense up and feel stressed ourselves.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q40"
+      ],
+      "exampleEn": "a likely outcome",
+      "exampleVi": "có khả năng xảy ra",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "If a co-worker is stressed, we are more ____ to tense up and feel stressed ourselves.",
+        "answer": "likely"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "influence-n",
+      "paragraphId": "p10",
+      "offset": 254,
+      "surfaceForm": "influence",
+      "sourceSentence": "We don't even need to be in the same room with someone for their emotions to influence our behaviour.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a strong influence",
+      "exampleVi": "ảnh hưởng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "We don't even need to be in the same room with someone for their emotions to ____ our behaviour.",
+        "answer": "influence"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "behaviour-n",
+      "paragraphId": "p10",
+      "offset": 268,
+      "surfaceForm": "behaviour",
+      "sourceSentence": "We don't even need to be in the same room with someone for their emotions to influence our behaviour.",
+      "linkedQuestionIds": [],
+      "exampleEn": "human behaviour",
+      "exampleVi": "hành vi",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "We don't even need to be in the same room with someone for their emotions to influence our ____.",
+        "answer": "behaviour"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "study-n",
+      "paragraphId": "p10",
+      "offset": 279,
+      "surfaceForm": "Studies",
+      "sourceSentence": "Studies show that if we observe positive feeds on social media, such as images of a pink sunset, we are more likely to post uplifting messages ourselves.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q40"
+      ],
+      "exampleEn": "The study offers a possible explanation.",
+      "exampleVi": "Nghiên cứu đưa ra một cách giải thích khả dĩ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "____ show that if we observe positive feeds on social media, such as images of a pink sunset, we are more likely to post uplifting messages ourselves.",
+        "answer": "Studies"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "positive-adj",
+      "paragraphId": "p10",
+      "offset": 311,
+      "surfaceForm": "positive",
+      "sourceSentence": "Studies show that if we observe positive feeds on social media, such as images of a pink sunset, we are more likely to post uplifting messages ourselves.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q40"
+      ],
+      "exampleEn": "positive feedback",
+      "exampleVi": "tích cực",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Studies show that if we observe ____ feeds on social media, such as images of a pink sunset, we are more likely to post uplifting messages ourselves.",
+        "answer": "positive"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "social-adj",
+      "paragraphId": "p10",
+      "offset": 329,
+      "surfaceForm": "social",
+      "sourceSentence": "Studies show that if we observe positive feeds on social media, such as images of a pink sunset, we are more likely to post uplifting messages ourselves.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q40"
+      ],
+      "exampleEn": "social change",
+      "exampleVi": "thuộc xã hội",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Studies show that if we observe positive feeds on ____ media, such as images of a pink sunset, we are more likely to post uplifting messages ourselves.",
+        "answer": "social"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "create-v",
+      "paragraphId": "p10",
+      "offset": 537,
+      "surfaceForm": "create",
+      "sourceSentence": "If we observe negative posts, such as complaints about a long queue at the coffee shop, we will in turn create more negative posts.",
+      "linkedQuestionIds": [
+        "ielts-r-p3-c20-t1-q36"
+      ],
+      "exampleEn": "create opportunities",
+      "exampleVi": "tạo ra",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "If we observe negative posts, such as complaints about a long queue at the coffee shop, we will in turn ____ more negative posts.",
+        "answer": "create"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "demand-v",
+      "paragraphId": "p11",
+      "offset": 85,
+      "surfaceForm": "demanding",
+      "sourceSentence": "In some ways, many of us now live as if we are in danger, constantly ready to tackle demanding emails and text messages, and respond to news alerts and comments on social media.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Prominent artists demand fair pay.",
+      "exampleVi": "Nghệ sĩ tên tuổi yêu cầu thù lao công bằng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "In some ways, many of us now live as if we are in danger, constantly ready to tackle ____ emails and text messages, and respond to news alerts and comments on social media.",
+        "answer": "demanding"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "survey-n",
+      "paragraphId": "p11",
+      "offset": 225,
+      "surfaceForm": "survey",
+      "sourceSentence": "Repeatedly checking your phone, according to a survey conducted by the American Psychological Association, is related to stress.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A recent survey examined food prices.",
+      "exampleVi": "Một khảo sát gần đây xem xét giá thực phẩm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Repeatedly checking your phone, according to a ____ conducted by the American Psychological Association, is related to stress.",
+        "answer": "survey"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "activity-n",
+      "paragraphId": "p11",
+      "offset": 608,
+      "surfaceForm": "activities",
+      "sourceSentence": "Social media posting, according to one study, raises your pulse, makes you sweat, and enlarges your pupils more than most daily activities.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Human activity can affect the climate.",
+      "exampleVi": "Hoạt động của con người có thể ảnh hưởng khí hậu.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Social media posting, according to one study, raises your pulse, makes you sweat, and enlarges your pupils more than most daily ____.",
+        "answer": "activities"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "spread-v",
+      "paragraphId": "p12",
+      "offset": 123,
+      "surfaceForm": "spreads",
+      "sourceSentence": "The fact that stress increases the likelihood that we will focus more on alarming messages, together with the fact that it spreads extremely rapidly, can create collective fear that is not always justified.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The popularity of cycling helped the idea spread.",
+      "exampleVi": "Việc đạp xe được ưa chuộng giúp ý tưởng lan rộng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The fact that stress increases the likelihood that we will focus more on alarming messages, together with the fact that it ____ extremely rapidly, can create collective fear that is not always justified.",
+        "answer": "spreads"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "traditional-a",
+      "paragraphId": "p12",
+      "offset": 341,
+      "surfaceForm": "traditional",
+      "sourceSentence": "After a stressful public event, such as a natural disaster or major financial crash, there is often a wave of alarming information in traditional and social media, which individuals become very aware of.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The traditional framework needs updating.",
+      "exampleVi": "Khuôn khổ truyền thống cần được cập nhật.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "After a stressful public event, such as a natural disaster or major financial crash, there is often a wave of alarming information in ____ and social media, which individuals become very aware of.",
+        "answer": "traditional"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "individual-n",
+      "paragraphId": "p12",
+      "offset": 377,
+      "surfaceForm": "individuals",
+      "sourceSentence": "After a stressful public event, such as a natural disaster or major financial crash, there is often a wave of alarming information in traditional and social media, which individuals become very aware of.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Each mature individual weighs ten grams.",
+      "exampleVi": "Mỗi cá thể trưởng thành nặng mười gam.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "After a stressful public event, such as a natural disaster or major financial crash, there is often a wave of alarming information in traditional and social media, which ____ become very aware of.",
+        "answer": "individuals"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "reliable-a",
+      "paragraphId": "p12",
+      "offset": 478,
+      "surfaceForm": "reliable",
+      "sourceSentence": "And so, a reliable pattern emerges - stress is triggered, spreading from one person to the next, which temporarily enhances the likelihood that people will take in negative reports, which",
+      "linkedQuestionIds": [],
+      "exampleEn": "Reliable data help scientists pioneer new methods.",
+      "exampleVi": "Dữ liệu tin cậy giúp nhà khoa học đi đầu trong phương pháp mới.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "And so, a ____ pattern emerges - stress is triggered, spreading from one person to the next, which temporarily enhances the likelihood that people will take in negative reports, which",
+        "answer": "reliable"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "powerful-a",
+      "paragraphId": "p14",
+      "offset": 93,
+      "surfaceForm": "powerful",
+      "sourceSentence": "The good news, however, is that positive emotions, such as hope, are contagious too, and are powerful in inducing people to act to find solutions.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Powerful leaders sometimes resolve to work together.",
+      "exampleVi": "Các lãnh đạo có ảnh hưởng đôi khi quyết tâm hợp tác.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The good news, however, is that positive emotions, such as hope, are contagious too, and are ____ in inducing people to act to find solutions.",
+        "answer": "powerful"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "solution-n",
+      "paragraphId": "p14",
+      "offset": 136,
+      "surfaceForm": "solutions",
+      "sourceSentence": "The good news, however, is that positive emotions, such as hope, are contagious too, and are powerful in inducing people to act to find solutions.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Every climate requires a different cooling solution.",
+      "exampleVi": "Mỗi kiểu khí hậu cần một giải pháp làm mát khác nhau.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The good news, however, is that positive emotions, such as hope, are contagious too, and are powerful in inducing people to act to find ____.",
+        "answer": "solutions"
+      },
+      "quick": false,
+      "set": 5
+    }
+  ]
+}

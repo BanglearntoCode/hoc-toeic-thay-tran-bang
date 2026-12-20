@@ -1,0 +1,896 @@
+{
+  "lessonId": "ielts-r-p2-c16-t2",
+  "items": [
+    {
+      "wordId": "animal-n",
+      "paragraphId": "p3",
+      "offset": 78,
+      "surfaceForm": "animal",
+      "sourceSentence": "Microbes, most of them bacteria, have populated this planet since long before animal life developed and they will outlive us.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q14"
+      ],
+      "exampleEn": "wild animals",
+      "exampleVi": "động vật",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Microbes, most of them bacteria, have populated this planet since long before ____ life developed and they will outlive us.",
+        "answer": "animal"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "develop-v",
+      "paragraphId": "p3",
+      "offset": 90,
+      "surfaceForm": "developed",
+      "sourceSentence": "Microbes, most of them bacteria, have populated this planet since long before animal life developed and they will outlive us.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q14"
+      ],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Microbes, most of them bacteria, have populated this planet since long before animal life ____ and they will outlive us.",
+        "answer": "developed"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "explain-v",
+      "paragraphId": "p3",
+      "offset": 318,
+      "surfaceForm": "explains",
+      "sourceSentence": "And, as Yong explains in his utterly absorbing and hugely important book, we mess with them at our peril.",
+      "linkedQuestionIds": [],
+      "exampleEn": "explain a process",
+      "exampleVi": "giải thích",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "And, as Yong ____ in his utterly absorbing and hugely important book, we mess with them at our peril.",
+        "answer": "explains"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "absorb-v",
+      "paragraphId": "p3",
+      "offset": 342,
+      "surfaceForm": "absorbing",
+      "sourceSentence": "And, as Yong explains in his utterly absorbing and hugely important book, we mess with them at our peril.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Ordinary bricks absorb water.",
+      "exampleVi": "Gạch thông thường hút nước.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "And, as Yong explains in his utterly ____ and hugely important book, we mess with them at our peril.",
+        "answer": "absorbing"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "important-adj",
+      "paragraphId": "p3",
+      "offset": 363,
+      "surfaceForm": "important",
+      "sourceSentence": "And, as Yong explains in his utterly absorbing and hugely important book, we mess with them at our peril.",
+      "linkedQuestionIds": [],
+      "exampleEn": "an important role",
+      "exampleVi": "quan trọng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "And, as Yong explains in his utterly absorbing and hugely ____ book, we mess with them at our peril.",
+        "answer": "important"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "species-n",
+      "paragraphId": "p4",
+      "offset": 6,
+      "surfaceForm": "species",
+      "sourceSentence": "Every species has its own colony of microbes, called a ‘microbiome’, and these microbes",
+      "linkedQuestionIds": [],
+      "exampleEn": "The origin of this species remains unknown.",
+      "exampleVi": "Nguồn gốc loài này vẫn chưa được biết.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Every ____ has its own colony of microbes, called a ‘microbiome’, and these microbes",
+        "answer": "species"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "colony-n",
+      "paragraphId": "p4",
+      "offset": 26,
+      "surfaceForm": "colony",
+      "sourceSentence": "Every species has its own colony of microbes, called a ‘microbiome’, and these microbes",
+      "linkedQuestionIds": [],
+      "exampleEn": "Researchers confirmed the existence of a colony.",
+      "exampleVi": "Các nhà nghiên cứu xác nhận có một quần thể.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Every species has its own ____ of microbes, called a ‘microbiome’, and these microbes",
+        "answer": "colony"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "individual-n",
+      "paragraphId": "p5",
+      "offset": 47,
+      "surfaceForm": "individuals",
+      "sourceSentence": "vary not only between species but also between individuals and within different parts of each individual.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Each mature individual weighs ten grams.",
+      "exampleVi": "Mỗi cá thể trưởng thành nặng mười gam.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "vary not only between species but also between ____ and within different parts of each individual.",
+        "answer": "individuals"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "different-adj",
+      "paragraphId": "p5",
+      "offset": 70,
+      "surfaceForm": "different",
+      "sourceSentence": "vary not only between species but also between individuals and within different parts of each individual.",
+      "linkedQuestionIds": [],
+      "exampleEn": "different perspectives",
+      "exampleVi": "khác biệt",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "vary not only between species but also between individuals and within ____ parts of each individual.",
+        "answer": "different"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "human-adj",
+      "paragraphId": "p5",
+      "offset": 150,
+      "surfaceForm": "human",
+      "sourceSentence": "What is amazing is that while the number of human cells in the average person is about 30 trillion, the number of microbial ones is higher — about 39 trillion.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q15"
+      ],
+      "exampleEn": "human behaviour",
+      "exampleVi": "thuộc con người",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "What is amazing is that while the number of ____ cells in the average person is about 30 trillion, the number of microbial ones is higher — about 39 trillion.",
+        "answer": "human"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "cell-n",
+      "paragraphId": "p5",
+      "offset": 156,
+      "surfaceForm": "cells",
+      "sourceSentence": "What is amazing is that while the number of human cells in the average person is about 30 trillion, the number of microbial ones is higher — about 39 trillion.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q15"
+      ],
+      "exampleEn": "Each cell carries an electric charge.",
+      "exampleVi": "Mỗi tế bào mang một điện tích.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "What is amazing is that while the number of human ____ in the average person is about 30 trillion, the number of microbial ones is higher — about 39 trillion.",
+        "answer": "cells"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "average-a",
+      "paragraphId": "p5",
+      "offset": 169,
+      "surfaceForm": "average",
+      "sourceSentence": "What is amazing is that while the number of human cells in the average person is about 30 trillion, the number of microbial ones is higher — about 39 trillion.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q15"
+      ],
+      "exampleEn": "An average bus can carry forty passengers.",
+      "exampleVi": "Xe buýt trung bình chở được bốn mươi khách.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "What is amazing is that while the number of human cells in the ____ person is about 30 trillion, the number of microbial ones is higher — about 39 trillion.",
+        "answer": "average"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "person-n",
+      "paragraphId": "p5",
+      "offset": 177,
+      "surfaceForm": "person",
+      "sourceSentence": "What is amazing is that while the number of human cells in the average person is about 30 trillion, the number of microbial ones is higher — about 39 trillion.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q15"
+      ],
+      "exampleEn": "a creative person",
+      "exampleVi": "cá nhân",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "What is amazing is that while the number of human cells in the average ____ is about 30 trillion, the number of microbial ones is higher — about 39 trillion.",
+        "answer": "person"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "scientist-n",
+      "paragraphId": "p5",
+      "offset": 336,
+      "surfaceForm": "scientists",
+      "sourceSentence": "Indeed, some scientists even suggest we should think of each species and its microbes as a single unit, dubbed a ‘holobiont’.",
+      "linkedQuestionIds": [],
+      "exampleEn": "leading scientist",
+      "exampleVi": "nhà khoa học",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Indeed, some ____ even suggest we should think of each species and its microbes as a single unit, dubbed a ‘holobiont’.",
+        "answer": "scientists"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "suggest-v",
+      "paragraphId": "p5",
+      "offset": 352,
+      "surfaceForm": "suggest",
+      "sourceSentence": "Indeed, some scientists even suggest we should think of each species and its microbes as a single unit, dubbed a ‘holobiont’.",
+      "linkedQuestionIds": [],
+      "exampleEn": "suggest a solution",
+      "exampleVi": "gợi ý",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Indeed, some scientists even ____ we should think of each species and its microbes as a single unit, dubbed a ‘holobiont’.",
+        "answer": "suggest"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "become-v",
+      "paragraphId": "p7",
+      "offset": 16,
+      "surfaceForm": "become",
+      "sourceSentence": "the galaxy) can become deadly if they find their way into the bloodstream.",
+      "linkedQuestionIds": [],
+      "exampleEn": "become clear",
+      "exampleVi": "trở nên",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "the galaxy) can ____ deadly if they find their way into the bloodstream.",
+        "answer": "become"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "community-n",
+      "paragraphId": "p7",
+      "offset": 81,
+      "surfaceForm": "communities",
+      "sourceSentence": "These communities are constantly changing too.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Only a privileged community enjoyed these benefits.",
+      "exampleVi": "Chỉ một cộng đồng có đặc quyền được hưởng những lợi ích này.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "These ____ are constantly changing too.",
+        "answer": "communities"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "world-n",
+      "paragraphId": "p7",
+      "offset": 382,
+      "surfaceForm": "world",
+      "sourceSentence": "Every time we eat, we swallow a million microbes in each gram of food; we are continually swapping microbes with other humans, pets and the world at large.",
+      "linkedQuestionIds": [],
+      "exampleEn": "the natural world",
+      "exampleVi": "thế giới",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Every time we eat, we swallow a million microbes in each gram of food; we are continually swapping microbes with other humans, pets and the ____ at large.",
+        "answer": "world"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "science-n",
+      "paragraphId": "p8",
+      "offset": 51,
+      "surfaceForm": "science",
+      "sourceSentence": "It’s a fascinating topic and Yong, a young British science journalist, is an extraordinarily adept guide.",
+      "linkedQuestionIds": [],
+      "exampleEn": "applied science",
+      "exampleVi": "khoa học",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "It’s a fascinating topic and Yong, a young British ____ journalist, is an extraordinarily adept guide.",
+        "answer": "science"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "complex-a",
+      "paragraphId": "p8",
+      "offset": 171,
+      "surfaceForm": "complex",
+      "sourceSentence": "Writing with lightness and panache, he has a knack of explaining complex science in terms that are both easy to understand and totally enthralling.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The test may consist of several complex tasks.",
+      "exampleVi": "Bài thi có thể gồm nhiều nhiệm vụ phức tạp.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Writing with lightness and panache, he has a knack of explaining ____ science in terms that are both easy to understand and totally enthralling.",
+        "answer": "complex"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "understand-v",
+      "paragraphId": "p8",
+      "offset": 218,
+      "surfaceForm": "understand",
+      "sourceSentence": "Writing with lightness and panache, he has a knack of explaining complex science in terms that are both easy to understand and totally enthralling.",
+      "linkedQuestionIds": [],
+      "exampleEn": "understand the reasons",
+      "exampleVi": "hiểu",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Writing with lightness and panache, he has a knack of explaining complex science in terms that are both easy to ____ and totally enthralling.",
+        "answer": "understand"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "history-n",
+      "paragraphId": "p9",
+      "offset": 18,
+      "surfaceForm": "history",
+      "sourceSentence": "For most of human history we had no idea that microbes existed.",
+      "linkedQuestionIds": [],
+      "exampleEn": "recent history",
+      "exampleVi": "lịch sử",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "For most of human ____ we had no idea that microbes existed.",
+        "answer": "history"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "creature-n",
+      "paragraphId": "p9",
+      "offset": 114,
+      "surfaceForm": "creatures",
+      "sourceSentence": "The first man to see these extraordinarily potent creatures was a Dutch lens-maker called Antony van Leeuwenhoek in the 1670s.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q16"
+      ],
+      "exampleEn": "This creature has a unique hunting strategy.",
+      "exampleVi": "Sinh vật này có chiến lược săn mồi độc đáo.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The first man to see these extraordinarily potent ____ was a Dutch lens-maker called Antony van Leeuwenhoek in the 1670s.",
+        "answer": "creatures"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "examine-v",
+      "paragraphId": "p9",
+      "offset": 266,
+      "surfaceForm": "examined",
+      "sourceSentence": "Using microscopes of his own design that could magnify up to 270 times, he examined a drop of water from a nearby lake and found it teeming with tiny creatures he called ‘animalcules’.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Prominent scientists will examine the samples.",
+      "exampleVi": "Các nhà khoa học nổi tiếng sẽ xem xét mẫu.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Using microscopes of his own design that could magnify up to 270 times, he ____ a drop of water from a nearby lake and found it teeming with tiny creatures he called ‘animalcules’.",
+        "answer": "examined"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "research-n",
+      "paragraphId": "p9",
+      "offset": 432,
+      "surfaceForm": "research",
+      "sourceSentence": "It wasn’t until nearly two hundred years later that the research of French biologist Louis Pasteur indicated that some microbes caused disease.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q17"
+      ],
+      "exampleEn": "conduct research",
+      "exampleVi": "nghiên cứu",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "It wasn’t until nearly two hundred years later that the ____ of French biologist Louis Pasteur indicated that some microbes caused disease.",
+        "answer": "research"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "indicate-v",
+      "paragraphId": "p9",
+      "offset": 475,
+      "surfaceForm": "indicated",
+      "sourceSentence": "It wasn’t until nearly two hundred years later that the research of French biologist Louis Pasteur indicated that some microbes caused disease.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q17"
+      ],
+      "exampleEn": "Data indicate where most complaints originate.",
+      "exampleVi": "Dữ liệu cho thấy phần lớn khiếu nại bắt nguồn từ đâu.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "It wasn’t until nearly two hundred years later that the research of French biologist Louis Pasteur ____ that some microbes caused disease.",
+        "answer": "indicated"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "cause-v",
+      "paragraphId": "p9",
+      "offset": 504,
+      "surfaceForm": "caused",
+      "sourceSentence": "It wasn’t until nearly two hundred years later that the research of French biologist Louis Pasteur indicated that some microbes caused disease.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q17"
+      ],
+      "exampleEn": "cause damage",
+      "exampleVi": "gây ra",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "It wasn’t until nearly two hundred years later that the research of French biologist Louis Pasteur indicated that some microbes ____ disease.",
+        "answer": "caused"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "acknowledge-v",
+      "paragraphId": "p10",
+      "offset": 221,
+      "surfaceForm": "acknowledges",
+      "sourceSentence": "The book also acknowledges that our attitude towards bacteria is not a simple one.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Both sides acknowledge the dispute.",
+      "exampleVi": "Hai bên thừa nhận có tranh chấp.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The book also ____ that our attitude towards bacteria is not a simple one.",
+        "answer": "acknowledges"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "relationship-n",
+      "paragraphId": "p10",
+      "offset": 580,
+      "surfaceForm": "relationship",
+      "sourceSentence": "Instead we should realise we have a symbiotic relationship, that can be mutually beneficial or mutually destructive.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a close relationship",
+      "exampleVi": "mối quan hệ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Instead we should realise we have a symbiotic ____, that can be mutually beneficial or mutually destructive.",
+        "answer": "relationship"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "beneficial-a",
+      "paragraphId": "p10",
+      "offset": 615,
+      "surfaceForm": "beneficial",
+      "sourceSentence": "Instead we should realise we have a symbiotic relationship, that can be mutually beneficial or mutually destructive.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The report explores the potential for beneficial change.",
+      "exampleVi": "Báo cáo xem xét tiềm năng tạo ra thay đổi có lợi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Instead we should realise we have a symbiotic relationship, that can be mutually ____ or mutually destructive.",
+        "answer": "beneficial"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "eliminate-v",
+      "paragraphId": "p11",
+      "offset": 186,
+      "surfaceForm": "eliminate",
+      "sourceSentence": "New research is now unravelling the ways in which bacteria aid digestion, regulate our immune systems, eliminate toxins, produce vitamins, affect our behaviour and even combat obesity.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The unique design helps eliminate noise.",
+      "exampleVi": "Thiết kế độc đáo giúp loại bỏ tiếng ồn.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "New research is now unravelling the ways in which bacteria aid digestion, regulate our immune systems, ____ toxins, produce vitamins, affect our behaviour and even combat obesity.",
+        "answer": "eliminate"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "produce-v",
+      "paragraphId": "p11",
+      "offset": 204,
+      "surfaceForm": "produce",
+      "sourceSentence": "New research is now unravelling the ways in which bacteria aid digestion, regulate our immune systems, eliminate toxins, produce vitamins, affect our behaviour and even combat obesity.",
+      "linkedQuestionIds": [],
+      "exampleEn": "produce results",
+      "exampleVi": "tạo ra",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "New research is now unravelling the ways in which bacteria aid digestion, regulate our immune systems, eliminate toxins, ____ vitamins, affect our behaviour and even combat obesity.",
+        "answer": "produce"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "behaviour-n",
+      "paragraphId": "p11",
+      "offset": 233,
+      "surfaceForm": "behaviour",
+      "sourceSentence": "New research is now unravelling the ways in which bacteria aid digestion, regulate our immune systems, eliminate toxins, produce vitamins, affect our behaviour and even combat obesity.",
+      "linkedQuestionIds": [],
+      "exampleEn": "human behaviour",
+      "exampleVi": "hành vi",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "New research is now unravelling the ways in which bacteria aid digestion, regulate our immune systems, eliminate toxins, produce vitamins, affect our ____ and even combat obesity.",
+        "answer": "behaviour"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "problem-n",
+      "paragraphId": "p12",
+      "offset": 82,
+      "surfaceForm": "problem",
+      "sourceSentence": "But we are facing a growing problem.",
+      "linkedQuestionIds": [],
+      "exampleEn": "address a problem",
+      "exampleVi": "vấn đề",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But we are facing a growing ____.",
+        "answer": "problem"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "recent-a",
+      "paragraphId": "p13",
+      "offset": 9,
+      "surfaceForm": "recent",
+      "sourceSentence": "The most recent research actually turns accepted norms upside down.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A recent survey examined food prices.",
+      "exampleVi": "Một khảo sát gần đây xem xét giá thực phẩm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The most ____ research actually turns accepted norms upside down.",
+        "answer": "recent"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "study-n",
+      "paragraphId": "p13",
+      "offset": 91,
+      "surfaceForm": "studies",
+      "sourceSentence": "For example, there are studies indicating that the excessive use of household detergents and antibacterial products actually destroys the microbes that normally keep the more dangerous germs at bay.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q21",
+        "ielts-r-p2-c16-t2-q22"
+      ],
+      "exampleEn": "The study offers a possible explanation.",
+      "exampleVi": "Nghiên cứu đưa ra một cách giải thích khả dĩ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "For example, there are ____ indicating that the excessive use of household detergents and antibacterial products actually destroys the microbes that normally keep the more dangerous germs at bay.",
+        "answer": "studies"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "excessive-a",
+      "paragraphId": "p13",
+      "offset": 119,
+      "surfaceForm": "excessive",
+      "sourceSentence": "For example, there are studies indicating that the excessive use of household detergents and antibacterial products actually destroys the microbes that normally keep the more dangerous germs at bay.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q21"
+      ],
+      "exampleEn": "Construction can generate excessive noise.",
+      "exampleVi": "Thi công có thể gây tiếng ồn quá mức.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "For example, there are studies indicating that the ____ use of household detergents and antibacterial products actually destroys the microbes that normally keep the more dangerous germs at bay.",
+        "answer": "excessive"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "product-n",
+      "paragraphId": "p13",
+      "offset": 175,
+      "surfaceForm": "products",
+      "sourceSentence": "For example, there are studies indicating that the excessive use of household detergents and antibacterial products actually destroys the microbes that normally keep the more dangerous germs at bay.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q21"
+      ],
+      "exampleEn": "a new product",
+      "exampleVi": "sản phẩm",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "For example, there are studies indicating that the excessive use of household detergents and antibacterial ____ actually destroys the microbes that normally keep the more dangerous germs at bay.",
+        "answer": "products"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "early-adj",
+      "paragraphId": "p13",
+      "offset": 329,
+      "surfaceForm": "early",
+      "sourceSentence": "Other studies show that keeping a dog as a pet gives children early exposure to a diverse range of bacteria, which may help protect them against allergies later.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q22"
+      ],
+      "exampleEn": "early development",
+      "exampleVi": "sớm",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Other studies show that keeping a dog as a pet gives children ____ exposure to a diverse range of bacteria, which may help protect them against allergies later.",
+        "answer": "early"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "exposure-n",
+      "paragraphId": "p13",
+      "offset": 335,
+      "surfaceForm": "exposure",
+      "sourceSentence": "Other studies show that keeping a dog as a pet gives children early exposure to a diverse range of bacteria, which may help protect them against allergies later.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q22"
+      ],
+      "exampleEn": "Few plants survive exposure to this chemical hazard.",
+      "exampleVi": "Ít cây sống sót khi tiếp xúc với nguy cơ hóa chất này.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Other studies show that keeping a dog as a pet gives children early ____ to a diverse range of bacteria, which may help protect them against allergies later.",
+        "answer": "exposure"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "protect-v",
+      "paragraphId": "p13",
+      "offset": 391,
+      "surfaceForm": "protect",
+      "sourceSentence": "Other studies show that keeping a dog as a pet gives children early exposure to a diverse range of bacteria, which may help protect them against allergies later.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q22"
+      ],
+      "exampleEn": "Laws protect workers from prejudice.",
+      "exampleVi": "Luật bảo vệ người lao động khỏi định kiến.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Other studies show that keeping a dog as a pet gives children early exposure to a diverse range of bacteria, which may help ____ them against allergies later.",
+        "answer": "protect"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "population-n",
+      "paragraphId": "p14",
+      "offset": 165,
+      "surfaceForm": "populations",
+      "sourceSentence": "Among the less appealing case studies is one about a fungus that is wiping out entire populations of frogs and that can be halted by a rare microbial bacterium.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A higher yield can feed a growing population.",
+      "exampleVi": "Sản lượng cao hơn có thể nuôi dân số đang tăng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Among the less appealing case studies is one about a fungus that is wiping out entire ____ of frogs and that can be halted by a rare microbial bacterium.",
+        "answer": "populations"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "carry-v",
+      "paragraphId": "p14",
+      "offset": 268,
+      "surfaceForm": "carry",
+      "sourceSentence": "Another is about squid that carry luminescent bacteria that protect them against predators.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q24"
+      ],
+      "exampleEn": "An average bus can carry forty passengers.",
+      "exampleVi": "Xe buýt trung bình chở được bốn mươi khách.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Another is about squid that ____ luminescent bacteria that protect them against predators.",
+        "answer": "carry"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "overcome-v",
+      "paragraphId": "p14",
+      "offset": 352,
+      "surfaceForm": "overcome",
+      "sourceSentence": "However, if you can overcome your distaste for some of the investigations, the reasons for Yong’s enthusiasm become clear.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The challenge is to overcome poverty.",
+      "exampleVi": "Thách thức là vượt qua đói nghèo.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "However, if you can ____ your distaste for some of the investigations, the reasons for Yong’s enthusiasm become clear.",
+        "answer": "overcome"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "enthusiasm-n",
+      "paragraphId": "p14",
+      "offset": 430,
+      "surfaceForm": "enthusiasm",
+      "sourceSentence": "However, if you can overcome your distaste for some of the investigations, the reasons for Yong’s enthusiasm become clear.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Even expert musicians can lose enthusiasm.",
+      "exampleVi": "Ngay cả nhạc công giỏi cũng có thể mất nhiệt huyết.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "However, if you can overcome your distaste for some of the investigations, the reasons for Yong’s ____ become clear.",
+        "answer": "enthusiasm"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "attempt-n",
+      "paragraphId": "p14",
+      "offset": 512,
+      "surfaceForm": "attempt",
+      "sourceSentence": "Already, in an attempt to stop mosquitoes spreading dengue fever — a disease that infects 400 million people a year — mosquitoes are being loaded with a bacterium to block the disease.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q25"
+      ],
+      "exampleEn": "The engineer made a second attempt.",
+      "exampleVi": "Kỹ sư thử lần thứ hai.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Already, in an ____ to stop mosquitoes spreading dengue fever — a disease that infects 400 million people a year — mosquitoes are being loaded with a bacterium to block the disease.",
+        "answer": "attempt"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "spread-v",
+      "paragraphId": "p14",
+      "offset": 539,
+      "surfaceForm": "spreading",
+      "sourceSentence": "Already, in an attempt to stop mosquitoes spreading dengue fever — a disease that infects 400 million people a year — mosquitoes are being loaded with a bacterium to block the disease.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q25"
+      ],
+      "exampleEn": "The popularity of cycling helped the idea spread.",
+      "exampleVi": "Việc đạp xe được ưa chuộng giúp ý tưởng lan rộng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Already, in an attempt to stop mosquitoes ____ dengue fever — a disease that infects 400 million people a year — mosquitoes are being loaded with a bacterium to block the disease.",
+        "answer": "spreading"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "load-v",
+      "paragraphId": "p14",
+      "offset": 636,
+      "surfaceForm": "loaded",
+      "sourceSentence": "Already, in an attempt to stop mosquitoes spreading dengue fever — a disease that infects 400 million people a year — mosquitoes are being loaded with a bacterium to block the disease.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t2-q25"
+      ],
+      "exampleEn": "Workers load boxes after official approval.",
+      "exampleVi": "Công nhân chất hàng sau khi được duyệt chính thức.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Already, in an attempt to stop mosquitoes spreading dengue fever — a disease that infects 400 million people a year — mosquitoes are being ____ with a bacterium to block the disease.",
+        "answer": "loaded"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "ability-n",
+      "paragraphId": "p14",
+      "offset": 701,
+      "surfaceForm": "ability",
+      "sourceSentence": "In the future, our ability to manipulate microbes means we could construct buildings with useful microbes built into their walls to fight off infections.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "In the future, our ____ to manipulate microbes means we could construct buildings with useful microbes built into their walls to fight off infections.",
+        "answer": "ability"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "building-n",
+      "paragraphId": "p14",
+      "offset": 757,
+      "surfaceForm": "buildings",
+      "sourceSentence": "In the future, our ability to manipulate microbes means we could construct buildings with useful microbes built into their walls to fight off infections.",
+      "linkedQuestionIds": [],
+      "exampleEn": "historic buildings",
+      "exampleVi": "tòa nhà",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "In the future, our ability to manipulate microbes means we could construct ____ with useful microbes built into their walls to fight off infections.",
+        "answer": "buildings"
+      },
+      "quick": false,
+      "set": 5
+    }
+  ]
+}

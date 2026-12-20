@@ -1,0 +1,893 @@
+{
+  "lessonId": "ielts-r-p2-c19-t2",
+  "items": [
+    {
+      "wordId": "physical-adj",
+      "paragraphId": "p2",
+      "offset": 61,
+      "surfaceForm": "physical",
+      "sourceSentence": "Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition.",
+      "linkedQuestionIds": [],
+      "exampleEn": "physical activity",
+      "exampleVi": "thuộc thể chất",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Not only are the ____ demands greater than most people could handle, athletes also face intense psychological pressure during competition.",
+        "answer": "physical"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "demand-n",
+      "paragraphId": "p2",
+      "offset": 70,
+      "surfaceForm": "demands",
+      "sourceSentence": "Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our method predicts demand for electricity.",
+      "exampleVi": "Phương pháp của chúng tôi dự báo nhu cầu điện.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Not only are the physical ____ greater than most people could handle, athletes also face intense psychological pressure during competition.",
+        "answer": "demands"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "pressure-n",
+      "paragraphId": "p2",
+      "offset": 158,
+      "surfaceForm": "pressure",
+      "sourceSentence": "Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Sophisticated sensors measure air pressure.",
+      "exampleVi": "Cảm biến tinh vi đo áp suất không khí.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Not only are the physical demands greater than most people could handle, athletes also face intense psychological ____ during competition.",
+        "answer": "pressure"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "competition-n",
+      "paragraphId": "p2",
+      "offset": 174,
+      "surfaceForm": "competition",
+      "sourceSentence": "Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The competition could attract young designers.",
+      "exampleVi": "Cuộc thi có thể thu hút nhà thiết kế trẻ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during ____.",
+        "answer": "competition"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "social-adj",
+      "paragraphId": "p2",
+      "offset": 261,
+      "surfaceForm": "social",
+      "sourceSentence": "This is something that British tennis player Emma Raducanu wrote about on social media following her withdrawal from the 2021 Wimbledon tournament.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q16",
+        "ielts-r-p2-c19-t2-q24"
+      ],
+      "exampleEn": "social change",
+      "exampleVi": "thuộc xã hội",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "This is something that British tennis player Emma Raducanu wrote about on ____ media following her withdrawal from the 2021 Wimbledon tournament.",
+        "answer": "social"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "difficulty-n",
+      "paragraphId": "p2",
+      "offset": 415,
+      "surfaceForm": "difficulty",
+      "sourceSentence": "Though the young player had been doing well in the tournament, she began having difficulty regulating her breathing and heart rate during a match, which she later attributed to ‘the accumulation of the excitement and the buzz’.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q21",
+        "ielts-r-p2-c19-t2-q23"
+      ],
+      "exampleEn": "Some applicants have difficulty completing the paperwork.",
+      "exampleVi": "Một số ứng viên gặp khó khăn khi làm thủ tục giấy tờ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Though the young player had been doing well in the tournament, she began having ____ regulating her breathing and heart rate during a match, which she later attributed to ‘the accumulation of the excitement and the buzz’.",
+        "answer": "difficulty"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "rate-n",
+      "paragraphId": "p2",
+      "offset": 461,
+      "surfaceForm": "rate",
+      "sourceSentence": "Though the young player had been doing well in the tournament, she began having difficulty regulating her breathing and heart rate during a match, which she later attributed to ‘the accumulation of the excitement and the buzz’.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q21",
+        "ielts-r-p2-c19-t2-q23"
+      ],
+      "exampleEn": "growth rate",
+      "exampleVi": "tỷ lệ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Though the young player had been doing well in the tournament, she began having difficulty regulating her breathing and heart ____ during a match, which she later attributed to ‘the accumulation of the excitement and the buzz’.",
+        "answer": "rate"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "level-n",
+      "paragraphId": "p3",
+      "offset": 19,
+      "surfaceForm": "level",
+      "sourceSentence": "For athletes, some level of performance stress is almost unavoidable.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q19"
+      ],
+      "exampleEn": "a high level",
+      "exampleVi": "mức độ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "For athletes, some ____ of performance stress is almost unavoidable.",
+        "answer": "level"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "performance-n",
+      "paragraphId": "p3",
+      "offset": 28,
+      "surfaceForm": "performance",
+      "sourceSentence": "For athletes, some level of performance stress is almost unavoidable.",
+      "linkedQuestionIds": [],
+      "exampleEn": "improve performance",
+      "exampleVi": "hiệu suất",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "For athletes, some level of ____ stress is almost unavoidable.",
+        "answer": "performance"
+      },
+      "quick": true,
+      "set": 1
+    },
+    {
+      "wordId": "stress-n",
+      "paragraphId": "p3",
+      "offset": 40,
+      "surfaceForm": "stress",
+      "sourceSentence": "For athletes, some level of performance stress is almost unavoidable.",
+      "linkedQuestionIds": [],
+      "exampleEn": "manage stress",
+      "exampleVi": "căng thẳng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "For athletes, some level of performance ____ is almost unavoidable.",
+        "answer": "stress"
+      },
+      "quick": false,
+      "set": 1
+    },
+    {
+      "wordId": "different-adj",
+      "paragraphId": "p3",
+      "offset": 89,
+      "surfaceForm": "different",
+      "sourceSentence": "But there are many different factors that dictate just how people’s minds and bodies respond to stressful events.",
+      "linkedQuestionIds": [],
+      "exampleEn": "different perspectives",
+      "exampleVi": "khác biệt",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But there are many ____ factors that dictate just how people’s minds and bodies respond to stressful events.",
+        "answer": "different"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "factor-n",
+      "paragraphId": "p3",
+      "offset": 99,
+      "surfaceForm": "factors",
+      "sourceSentence": "But there are many different factors that dictate just how people’s minds and bodies respond to stressful events.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a key factor",
+      "exampleVi": "yếu tố",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But there are many different ____ that dictate just how people’s minds and bodies respond to stressful events.",
+        "answer": "factors"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "exchange-v",
+      "paragraphId": "p3",
+      "offset": 222,
+      "surfaceForm": "exchange",
+      "sourceSentence": "Typically, stress is the result of an exchange between two factors: demands and resources.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Researchers exchange ideas even when their views differ.",
+      "exampleVi": "Các nhà nghiên cứu trao đổi ý tưởng ngay cả khi quan điểm khác nhau.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Typically, stress is the result of an ____ between two factors: demands and resources.",
+        "answer": "exchange"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "resource-n",
+      "paragraphId": "p3",
+      "offset": 264,
+      "surfaceForm": "resources",
+      "sourceSentence": "Typically, stress is the result of an exchange between two factors: demands and resources.",
+      "linkedQuestionIds": [],
+      "exampleEn": "natural resources",
+      "exampleVi": "nguồn lực",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Typically, stress is the result of an exchange between two factors: demands and ____.",
+        "answer": "resources"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "include-v",
+      "paragraphId": "p3",
+      "offset": 400,
+      "surfaceForm": "include",
+      "sourceSentence": "These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q19"
+      ],
+      "exampleEn": "Competitive markets often include small firms.",
+      "exampleVi": "Thị trường cạnh tranh thường có cả công ty nhỏ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "These demands ____ the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury.",
+        "answer": "include"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "effort-n",
+      "paragraphId": "p3",
+      "offset": 446,
+      "surfaceForm": "effort",
+      "sourceSentence": "These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q19"
+      ],
+      "exampleEn": "make an effort",
+      "exampleVi": "nỗ lực",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "These demands include the high level of physical and mental ____ required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury.",
+        "answer": "effort"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "require-v",
+      "paragraphId": "p3",
+      "offset": 453,
+      "surfaceForm": "required",
+      "sourceSentence": "These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q19"
+      ],
+      "exampleEn": "Some jobs require staff to sacrifice weekends.",
+      "exampleVi": "Một số công việc đòi hỏi nhân viên hy sinh cuối tuần.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "These demands include the high level of physical and mental effort ____ to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury.",
+        "answer": "required"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "potential-n",
+      "paragraphId": "p3",
+      "offset": 577,
+      "surfaceForm": "potential",
+      "sourceSentence": "These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q19"
+      ],
+      "exampleEn": "The report explores the potential for beneficial change.",
+      "exampleVi": "Báo cáo xem xét tiềm năng tạo ra thay đổi có lợi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any ____ dangers such as injury.",
+        "answer": "potential"
+      },
+      "quick": true,
+      "set": 2
+    },
+    {
+      "wordId": "person-n",
+      "paragraphId": "p3",
+      "offset": 647,
+      "surfaceForm": "person",
+      "sourceSentence": "Resources, on the other hand, are a person's ability to cope with these demands.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a creative person",
+      "exampleVi": "cá nhân",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Resources, on the other hand, are a ____'s ability to cope with these demands.",
+        "answer": "person"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "ability-n",
+      "paragraphId": "p3",
+      "offset": 656,
+      "surfaceForm": "ability",
+      "sourceSentence": "Resources, on the other hand, are a person's ability to cope with these demands.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Resources, on the other hand, are a person's ____ to cope with these demands.",
+        "answer": "ability"
+      },
+      "quick": false,
+      "set": 2
+    },
+    {
+      "wordId": "competitor-n",
+      "paragraphId": "p3",
+      "offset": 726,
+      "surfaceForm": "competitor",
+      "sourceSentence": "These include factors such as the competitor’s degree of confidence, how much they believe they can control the situation’s outcome, and whether they're looking forward to the event or not.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A new competitor may influence consumer choices.",
+      "exampleVi": "Một đối thủ mới có thể ảnh hưởng lựa chọn của người tiêu dùng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "These include factors such as the ____’s degree of confidence, how much they believe they can control the situation’s outcome, and whether they're looking forward to the event or not.",
+        "answer": "competitor"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "control-n",
+      "paragraphId": "p3",
+      "offset": 792,
+      "surfaceForm": "control",
+      "sourceSentence": "These include factors such as the competitor’s degree of confidence, how much they believe they can control the situation’s outcome, and whether they're looking forward to the event or not.",
+      "linkedQuestionIds": [],
+      "exampleEn": "quality control",
+      "exampleVi": "sự kiểm soát",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "These include factors such as the competitor’s degree of confidence, how much they believe they can ____ the situation’s outcome, and whether they're looking forward to the event or not.",
+        "answer": "control"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "situation-n",
+      "paragraphId": "p3",
+      "offset": 804,
+      "surfaceForm": "situation",
+      "sourceSentence": "These include factors such as the competitor’s degree of confidence, how much they believe they can control the situation’s outcome, and whether they're looking forward to the event or not.",
+      "linkedQuestionIds": [],
+      "exampleEn": "a difficult situation",
+      "exampleVi": "tình huống",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "These include factors such as the competitor’s degree of confidence, how much they believe they can control the ____’s outcome, and whether they're looking forward to the event or not.",
+        "answer": "situation"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "positive-adj",
+      "paragraphId": "p4",
+      "offset": 204,
+      "surfaceForm": "positive",
+      "sourceSentence": "Typically, the more resources a person feels they have in handling the situation, the more positive their stress response.",
+      "linkedQuestionIds": [],
+      "exampleEn": "positive feedback",
+      "exampleVi": "tích cực",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Typically, the more resources a person feels they have in handling the situation, the more ____ their stress response.",
+        "answer": "positive"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "response-n",
+      "paragraphId": "p4",
+      "offset": 226,
+      "surfaceForm": "response",
+      "sourceSentence": "Typically, the more resources a person feels they have in handling the situation, the more positive their stress response.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We observe the response to light.",
+      "exampleVi": "Chúng tôi quan sát phản ứng với ánh sáng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Typically, the more resources a person feels they have in handling the situation, the more positive their stress ____.",
+        "answer": "response"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "challenge-n",
+      "paragraphId": "p4",
+      "offset": 278,
+      "surfaceForm": "challenge",
+      "sourceSentence": "This positive stress response is called a challenge state.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q17"
+      ],
+      "exampleEn": "The challenge is to overcome poverty.",
+      "exampleVi": "Thách thức là vượt qua đói nghèo.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "This positive stress response is called a ____ state.",
+        "answer": "challenge"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "state-n",
+      "paragraphId": "p4",
+      "offset": 288,
+      "surfaceForm": "state",
+      "sourceSentence": "This positive stress response is called a challenge state.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q17"
+      ],
+      "exampleEn": "mental state",
+      "exampleVi": "trạng thái",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "This positive stress response is called a challenge ____.",
+        "answer": "state"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "experience-n",
+      "paragraphId": "p4",
+      "offset": 393,
+      "surfaceForm": "experience",
+      "sourceSentence": "But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response — known as a threat state.",
+      "linkedQuestionIds": [],
+      "exampleEn": "personal experience",
+      "exampleVi": "trải nghiệm",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But should the person feel there are too many demands placed on them, the more likely they are to ____ a negative stress response — known as a threat state.",
+        "answer": "experience"
+      },
+      "quick": true,
+      "set": 3
+    },
+    {
+      "wordId": "negative-adj",
+      "paragraphId": "p4",
+      "offset": 406,
+      "surfaceForm": "negative",
+      "sourceSentence": "But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response — known as a threat state.",
+      "linkedQuestionIds": [],
+      "exampleEn": "negative effects",
+      "exampleVi": "tiêu cực",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But should the person feel there are too many demands placed on them, the more likely they are to experience a ____ stress response — known as a threat state.",
+        "answer": "negative"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "threat-n",
+      "paragraphId": "p4",
+      "offset": 444,
+      "surfaceForm": "threat",
+      "sourceSentence": "But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response — known as a threat state.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q17"
+      ],
+      "exampleEn": "a serious threat",
+      "exampleVi": "mối đe dọa",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response — known as a ____ state.",
+        "answer": "threat"
+      },
+      "quick": false,
+      "set": 3
+    },
+    {
+      "wordId": "research-n",
+      "paragraphId": "p4",
+      "offset": 458,
+      "surfaceForm": "Research",
+      "sourceSentence": "Research shows that the challenge states lead to good performance, while threat states lead to poorer performance.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q17"
+      ],
+      "exampleEn": "conduct research",
+      "exampleVi": "nghiên cứu",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "____ shows that the challenge states lead to good performance, while threat states lead to poorer performance.",
+        "answer": "Research"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "audience-n",
+      "paragraphId": "p4",
+      "offset": 616,
+      "surfaceForm": "audience",
+      "sourceSentence": "So, in Emma Raducanu's case, a much larger audience, higher expectations and facing a more skilful opponent, may all have led her to feel there were greater demands being placed on her at Wimbledon — but she didn’t have the resources to tackle them.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Phones can be a distraction for the audience.",
+      "exampleVi": "Điện thoại có thể khiến khán giả phân tâm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "So, in Emma Raducanu's case, a much larger ____, higher expectations and facing a more skilful opponent, may all have led her to feel there were greater demands being placed on her at Wimbledon — but she didn’t have the resources to tackle them.",
+        "answer": "audience"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "expectation-n",
+      "paragraphId": "p4",
+      "offset": 633,
+      "surfaceForm": "expectations",
+      "sourceSentence": "So, in Emma Raducanu's case, a much larger audience, higher expectations and facing a more skilful opponent, may all have led her to feel there were greater demands being placed on her at Wimbledon — but she didn’t have the resources to tackle them.",
+      "linkedQuestionIds": [],
+      "exampleEn": "high expectations",
+      "exampleVi": "kỳ vọng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "So, in Emma Raducanu's case, a much larger audience, higher ____ and facing a more skilful opponent, may all have led her to feel there were greater demands being placed on her at Wimbledon — but she didn’t have the resources to tackle them.",
+        "answer": "expectations"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "influence-n",
+      "paragraphId": "p5",
+      "offset": 47,
+      "surfaceForm": "influence",
+      "sourceSentence": "Our challenge and threat responses essentially influence how our body responds to stressful situations, as both affect the production of adrenaline and cortisol — also known as ‘stress hormones’.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q14"
+      ],
+      "exampleEn": "a strong influence",
+      "exampleVi": "ảnh hưởng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Our challenge and threat responses essentially ____ how our body responds to stressful situations, as both affect the production of adrenaline and cortisol — also known as ‘stress hormones’.",
+        "answer": "influence"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "increase-v",
+      "paragraphId": "p5",
+      "offset": 233,
+      "surfaceForm": "increases",
+      "sourceSentence": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain.",
+      "linkedQuestionIds": [],
+      "exampleEn": "increase efficiency",
+      "exampleVi": "tăng",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "During a challenge state, adrenaline ____ the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain.",
+        "answer": "increases"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "expand-v",
+      "paragraphId": "p5",
+      "offset": 289,
+      "surfaceForm": "expands",
+      "sourceSentence": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Schools expand capacity with temporary classrooms.",
+      "exampleVi": "Trường tăng sức chứa bằng phòng học tạm.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and ____ the blood vessels, which allows more energy to be delivered to the muscles and brain.",
+        "answer": "expands"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "vessel-n",
+      "paragraphId": "p5",
+      "offset": 307,
+      "surfaceForm": "vessels",
+      "sourceSentence": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The vessel entered a narrow channel.",
+      "exampleVi": "Con tàu vào một luồng nước hẹp.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood ____, which allows more energy to be delivered to the muscles and brain.",
+        "answer": "vessels"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "allow-v",
+      "paragraphId": "p5",
+      "offset": 322,
+      "surfaceForm": "allows",
+      "sourceSentence": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Allow the sugar to dissolve.",
+      "exampleVi": "Hãy để đường tan.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which ____ more energy to be delivered to the muscles and brain.",
+        "answer": "allows"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "energy-n",
+      "paragraphId": "p5",
+      "offset": 334,
+      "surfaceForm": "energy",
+      "sourceSentence": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Batteries store energy.",
+      "exampleVi": "Pin lưu trữ năng lượng.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more ____ to be delivered to the muscles and brain.",
+        "answer": "energy"
+      },
+      "quick": false,
+      "set": 4
+    },
+    {
+      "wordId": "decrease-v",
+      "paragraphId": "p5",
+      "offset": 410,
+      "surfaceForm": "decrease",
+      "sourceSentence": "This increase of blood and decrease of pressure in the blood vessels has been consistently related to superior sport performance in everything from cricket batting, to golf putting and",
+      "linkedQuestionIds": [],
+      "exampleEn": "Investment in rail can decrease congestion.",
+      "exampleVi": "Đầu tư đường sắt có thể giảm ùn tắc.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "This increase of blood and ____ of pressure in the blood vessels has been consistently related to superior sport performance in everything from cricket batting, to golf putting and",
+        "answer": "decrease"
+      },
+      "quick": true,
+      "set": 4
+    },
+    {
+      "wordId": "decision-n",
+      "paragraphId": "p6",
+      "offset": 290,
+      "surfaceForm": "decisions",
+      "sourceSentence": "In short, a threat state makes people more anxious — they make worse decisions and perform more poorly.",
+      "linkedQuestionIds": [],
+      "exampleEn": "make a decision",
+      "exampleVi": "quyết định",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "In short, a threat state makes people more anxious — they make worse ____ and perform more poorly.",
+        "answer": "decisions"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "associate-v",
+      "paragraphId": "p6",
+      "offset": 362,
+      "surfaceForm": "associated",
+      "sourceSentence": "In tennis players, cortisol has been associated with more unsuccessful serves and greater anxiety.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q20",
+        "ielts-r-p2-c19-t2-q25",
+        "ielts-r-p2-c19-t2-q26"
+      ],
+      "exampleEn": "associate risk with cost",
+      "exampleVi": "liên hệ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "In tennis players, cortisol has been ____ with more unsuccessful serves and greater anxiety.",
+        "answer": "associated"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "depend-v",
+      "paragraphId": "p7",
+      "offset": 437,
+      "surfaceForm": "depends",
+      "sourceSentence": "The intensity with which a person experiences anxiety depends on the demands and resources they have.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Teams that aim to win depend on cooperation.",
+      "exampleVi": "Đội muốn thắng phụ thuộc vào sự hợp tác.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "The intensity with which a person experiences anxiety ____ on the demands and resources they have.",
+        "answer": "depends"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "ensure-v",
+      "paragraphId": "p8",
+      "offset": 37,
+      "surfaceForm": "ensure",
+      "sourceSentence": "But there are many ways athletes can ensure they respond positively under pressure.",
+      "linkedQuestionIds": [],
+      "exampleEn": "These tools enable us to ensure accuracy.",
+      "exampleVi": "Các công cụ này giúp chúng ta đảm bảo độ chính xác.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "But there are many ways athletes can ____ they respond positively under pressure.",
+        "answer": "ensure"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "language-n",
+      "paragraphId": "p8",
+      "offset": 138,
+      "surfaceForm": "language",
+      "sourceSentence": "Positive stress responses can be promoted through the language that they and others — such as coaches or parents — use.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q18"
+      ],
+      "exampleEn": "language skills",
+      "exampleVi": "ngôn ngữ",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Positive stress responses can be promoted through the ____ that they and others — such as coaches or parents — use.",
+        "answer": "language"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "develop-v",
+      "paragraphId": "p8",
+      "offset": 373,
+      "surfaceForm": "Developing",
+      "sourceSentence": "Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c19-t2-q15",
+        "ielts-r-p2-c19-t2-q22"
+      ],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "____ psychological skills, such as visualisation, can also help decrease physiological responses to threat.",
+        "answer": "Developing"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "involve-v",
+      "paragraphId": "p8",
+      "offset": 505,
+      "surfaceForm": "involve",
+      "sourceSentence": "Visualisation may involve the athlete recreating a mental picture of a time when they performed well, or picturing themselves doing well in the future.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Controversial decisions often involve financial risks.",
+      "exampleVi": "Quyết định gây tranh cãi thường kéo theo rủi ro tài chính.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Visualisation may ____ the athlete recreating a mental picture of a time when they performed well, or picturing themselves doing well in the future.",
+        "answer": "involve"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "competitive-a",
+      "paragraphId": "p9",
+      "offset": 74,
+      "surfaceForm": "competitive",
+      "sourceSentence": "Recreating competitive pressure during training can also help athletes learn how to deal with stress.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Competitive markets often include small firms.",
+      "exampleVi": "Thị trường cạnh tranh thường có cả công ty nhỏ.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "Recreating ____ pressure during training can also help athletes learn how to deal with stress.",
+        "answer": "competitive"
+      },
+      "quick": true,
+      "set": 5
+    },
+    {
+      "wordId": "training-n",
+      "paragraphId": "p9",
+      "offset": 102,
+      "surfaceForm": "training",
+      "sourceSentence": "Recreating competitive pressure during training can also help athletes learn how to deal with stress.",
+      "linkedQuestionIds": [],
+      "exampleEn": "job training",
+      "exampleVi": "đào tạo",
+      "exampleKind": "phrase",
+      "review": {
+        "prompt": "Recreating competitive pressure during ____ can also help athletes learn how to deal with stress.",
+        "answer": "training"
+      },
+      "quick": false,
+      "set": 5
+    },
+    {
+      "wordId": "compare-v",
+      "paragraphId": "p9",
+      "offset": 321,
+      "surfaceForm": "compared",
+      "sourceSentence": "This would increase the demands which players experience compared to a normal training session, while still allowing them to practise coping with stress.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We compare each specimen with a photograph.",
+      "exampleVi": "Chúng tôi so sánh từng mẫu vật với một bức ảnh.",
+      "exampleKind": "sentence",
+      "review": {
+        "prompt": "This would increase the demands which players experience ____ to a normal training session, while still allowing them to practise coping with stress.",
+        "answer": "compared"
+      },
+      "quick": false,
+      "set": 5
+    }
+  ]
+}
