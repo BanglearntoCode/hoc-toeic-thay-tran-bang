@@ -109,7 +109,72 @@ function srEsc_(v) {
 function srSafeCell_(v) {
   if (v === null || v === undefined) return '';
   if (typeof v !== 'string') return v;
-  return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+  if (/^[=+\-@\t\r]/.test(v)) return "'" + v;
+  // Chuỗi trông như ngày/giờ/phân số/số có số 0 đứng đầu: ghi dạng VĂN BẢN để Sheets không tự đổi kiểu
+  // (ví dụ "2026-12-20" bị đổi thành Date, "05:40" thành giờ, "8/10" thành ngày, "01" thành 1).
+  if (SR_TEXT_LIKE_RE.test(v.trim())) return "'" + v;
+  return v;
+}
+
+var SR_TEXT_LIKE_RE = /^(\d{4}-\d{1,2}(-\d{1,2})?([ T]\d{1,2}:\d{2}(:\d{2})?)?|\d{1,2}:\d{2}(:\d{2})?|\d{1,4}[\/.]\d{1,2}([\/.]\d{2,4})?( \d{1,2}:\d{2}(:\d{2})?)?|0\d+|\d+[eE]\d+)$/;
+
+/**
+ * Mã kỳ báo cáo đọc từ sheet → chuỗi chuẩn (hàm thuần). Sheets có thể đã đổi "2026-12-20" thành Date
+ * hoặc "2026-11" thành Date ngày 01/11. monthly = true → 'yyyy-MM', ngược lại 'yyyy-MM-dd'.
+ */
+function srNormPeriod_(v, monthly, tz) {
+  if (v === null || v === undefined || v === '') return '';
+  if (Object.prototype.toString.call(v) === '[object Date]') {
+    if (isNaN(v.getTime())) return '';
+    return srFmt_(v, monthly ? 'yyyy-MM' : 'yyyy-MM-dd', tz);
+  }
+  if (typeof v === 'number' && isFinite(v) && v > 20000 && v < 80000) return srNormPeriod_(srParseDate_(v, tz), monthly, tz);
+  var s = String(v).trim().replace(/^'/, '');
+  var m = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/.exec(s);
+  if (m) return m[1] + '-' + srPad2_(Number(m[2])) + (monthly ? '' : m[3] ? '-' + srPad2_(Number(m[3])) : '');
+  var d = srParseDate_(s, tz);
+  return d ? srFmt_(d, monthly ? 'yyyy-MM' : 'yyyy-MM-dd', tz) : s;
+}
+
+/**
+ * Giờ "HH:mm" từ ô CONFIG (hàm thuần). Chấp nhận "5:40", "05:40:00", phần của ngày (0.236…), Date.
+ * Trả về '' nếu không hiểu được.
+ */
+function srNormHm_(display, raw, tz) {
+  var s = String(display === null || display === undefined ? '' : display).trim().replace(/^'/, '');
+  var m = /^(\d{1,2}):(\d{2})(?::\d{2})?(?:\s*([AaPp])[Mm])?$/.exec(s);
+  if (m) {
+    var h = Number(m[1]);
+    if (m[3]) { h = h % 12 + (/p/i.test(m[3]) ? 12 : 0); }
+    return h <= 23 && Number(m[2]) <= 59 ? srPad2_(h) + ':' + m[2] : '';
+  }
+  var frac = typeof raw === 'number' ? raw : /^0?\.\d+$|^0$/.test(s) ? Number(s) : NaN;
+  if (isFinite(frac) && frac >= 0 && frac < 1) {
+    var mins = Math.round(frac * 1440) % 1440;
+    return srPad2_(Math.floor(mins / 60)) + ':' + srPad2_(mins % 60);
+  }
+  if (Object.prototype.toString.call(raw) === '[object Date]' && !isNaN(raw.getTime())) {
+    var t = Math.round(raw.getTime() / 60000) * 60000; // ô chỉ có giờ: Sheets trả Date năm 1899 (có thể lệch giây)
+    return srFmt_(new Date(t), 'HH:mm', tz);
+  }
+  return '';
+}
+
+/** Ngày "yyyy-MM-dd" từ ô CONFIG (hàm thuần): chấp nhận Date, "20/12/2026", "2026-12-20". */
+function srNormYmd_(display, raw, tz) {
+  if (Object.prototype.toString.call(raw) === '[object Date]' && !isNaN(raw.getTime())) return srFmt_(raw, 'yyyy-MM-dd', tz);
+  var s = String(display === null || display === undefined ? '' : display).trim().replace(/^'/, '');
+  if (!s) return '';
+  if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) return srNormPeriod_(s, false, tz);
+  var d = srParseDate_(s, tz);
+  return d ? srFmt_(d, 'yyyy-MM-dd', tz) : '';
+}
+
+/** So sánh mã bài/đề: "01" và 1 (Sheets bỏ số 0 đầu) được coi là một. */
+function srSameId_(a, b) {
+  var x = String(a === null || a === undefined ? '' : a).trim(), y = String(b === null || b === undefined ? '' : b).trim();
+  if (x === y) return true;
+  return /^\d+$/.test(x) && /^\d+$/.test(y) && Number(x) === Number(y);
 }
 
 /** SHA-256 dạng hex (Apps Script). */

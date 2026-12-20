@@ -42,6 +42,7 @@ function srDailyPeriod_(ymd, startHm, cutoffHm, tz) {
 
 /** Dựng mô hình báo cáo (có cache theo loại|kỳ|lớp). */
 function srModelFor_(type, periodKey, classId) {
+  periodKey = srNormPeriod_(periodKey, type === 'MONTHLY', srTz_());
   var key = type + '|' + periodKey + '|' + classId;
   if (SR_MODEL_CACHE_[key]) return SR_MODEL_CACHE_[key];
   var ctx = srContext_();
@@ -63,6 +64,7 @@ function srModelFor_(type, periodKey, classId) {
 
 /** Tạo PDF của một tác vụ DAILY. Trả về { file, size }. */
 function srRunDailyJob_(job) {
+  job.period = srNormPeriod_(job.period, false, srTz_());
   var m = srModelFor_('DAILY', job.period, job.class_id);
   var name = 'DAILY_' + srClassSlug_(m.cls.class_name) + '_' + job.period + '.pdf';
   var pdf = srHtmlToPdf_(srDailyHtml_(m, job.period), name);

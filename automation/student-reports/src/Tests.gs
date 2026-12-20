@@ -531,6 +531,32 @@ function srTestCases_() {
       srAssert_(names.length > 0, 'có tên giả');
       srAssertEq_(srCfgStr_('SOURCE_SPREADSHEET_ID') === '' || true, true, 'ID nguồn chỉ nằm trong CONFIG, không nằm trong mã');
       return 'Trên GAS: chỉ xác nhận test dùng dữ liệu giả. Việc quét repo chạy trong tests/run-tests.mjs.';
+    }],
+    [41, 'Ô bị Google Sheets tự đổi kiểu (mã kỳ thành Date, giờ CONFIG thành giờ/số, "01" thành 1) – lỗi "ymd.split"', function () {
+      var d = srAt_('2026-12-20', '00:00', tz);
+      srAssertEq_(srNormPeriod_(d, false, tz), '2026-12-20', 'period Date → yyyy-MM-dd');
+      srAssertEq_(srNormPeriod_(srAt_('2026-11-01', '00:00', tz), true, tz), '2026-11', 'period tháng Date → yyyy-MM');
+      srAssertEq_(srNormPeriod_(46376, false, tz), '2026-12-20', 'period số serial');
+      srAssertEq_(srNormPeriod_("'2026-12-20", false, tz), '2026-12-20', 'period văn bản');
+      var row = srNormRow_(SR.SHEETS.REPORT_QUEUE, { report_type: 'DAILY', period: d, class_id: 'TOEIC_GEN_2', test_id: 1 });
+      srAssertEq_(row.period, '2026-12-20', 'srNormRow_ period');
+      srAssertEq_(row.test_id, '1', 'test_id thành chuỗi');
+      srAssertEq_(srFmt_(srDailyPeriod_(row.period, '18:00', '05:40', tz).from, 'yyyy-MM-dd HH:mm', tz), '2026-12-19 18:00', 'kỳ báo cáo chạy được sau chuẩn hóa');
+      srAssertEq_(srNormHm_('5:40:00', null, tz), '05:40', 'giờ hiển thị 5:40:00');
+      srAssertEq_(srNormHm_('0.236111111111111', null, tz), '05:40', 'giờ dạng phần của ngày');
+      srAssertEq_(srNormHm_('', 0.75, tz), '18:00', 'giá trị số 0.75');
+      srAssertEq_(srNormHm_('6:00 PM', null, tz), '18:00', 'giờ AM/PM');
+      srAssertEq_(srNormConfigValue_('DAILY_CUTOFF_TIME', '5:40:00', null, tz), '05:40', 'CONFIG *_TIME');
+      srAssertEq_(srNormConfigValue_('MANUAL_REPORT_DATE', '20/12/2026', d, tz), '2026-12-20', 'CONFIG MANUAL_REPORT_DATE');
+      srAssertEq_(srNormConfigValue_('MANUAL_REPORT_DATE', '', '', tz), '', 'MANUAL_REPORT_DATE trống');
+      srAssertEq_(srSafeCell_('2026-12-20'), "'2026-12-20", 'ghi ngày dạng văn bản');
+      srAssertEq_(srSafeCell_('2026-12-20 17:00:17'), "'2026-12-20 17:00:17", 'ghi thời điểm dạng văn bản');
+      srAssertEq_(srSafeCell_('2026-11'), "'2026-11", 'ghi tháng dạng văn bản');
+      srAssertEq_(srSafeCell_('05:40'), "'05:40", 'ghi giờ dạng văn bản');
+      srAssertEq_(srSafeCell_('8/10'), "'8/10", 'ghi phân số dạng văn bản');
+      srAssertEq_(srSafeCell_('DAILY|2026-12-20|K1'), 'DAILY|2026-12-20|K1', 'job_key giữ nguyên');
+      srAssertEq_(srSafeCell_('Nguyễn Văn A'), 'Nguyễn Văn A', 'chữ thường giữ nguyên');
+      srAssert_(srSameId_('01', 1) && !srSameId_('P5-T03', 'P5-T04'), 'so sánh mã bài');
     }]
   ];
 }

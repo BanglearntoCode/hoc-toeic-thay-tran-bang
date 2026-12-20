@@ -203,6 +203,34 @@ extra('S3', 'Dữ liệu phân tích gửi AI chỉ có mã ẩn danh', () => {
   for (const r of m.rows) assert(!txt.includes(r.student.full_name) && !txt.includes(r.student.student_id), 'lộ ' + r.student.full_name);
   assert(p.students.every((s) => /^S-[0-9A-F]{8}$/.test(s.token)), 'mã ẩn danh');
 });
+extra('X1', 'Đọc REPORT_QUEUE/CONFIG khi Sheets đã đổi kiểu ô (mô phỏng lần chạy thật lỗi "ymd.split")', () => {
+  const c = load();
+  const D = (s) => c.Utilities.parseDate(s, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss');
+  const tables = {
+    REPORT_QUEUE: [['job_key', 'report_type', 'period', 'class_id', 'student_id', 'status', 'retry_count', 'next_attempt_at', 'updated_at'],
+      ['DAILY|2026-12-20|TOEIC_GEN_1', 'DAILY', D('2026-12-20 00:00:00'), 'TOEIC_GEN_1', '', 'FAILED', 1, D('2026-12-20 17:00:17'), D('2026-12-20 16:58:17')],
+      ['MONTHLY|2026-11|K2|SUMMARY', 'MONTHLY', D('2026-11-01 00:00:00'), 'IELTS_K2', 'SUMMARY', 'PENDING', 0, '', '']],
+    CONFIG: [['key', 'value', 'description'], ['DAILY_START_TIME', D('1899-12-30 18:00:00'), ''], ['DAILY_CUTOFF_TIME', 0.2361111111, ''],
+      ['MANUAL_REPORT_DATE', D('2026-12-20 00:00:00'), ''], ['TIMEZONE', 'Asia/Ho_Chi_Minh', '']]
+  };
+  const display = { CONFIG: [['key', 'value', 'description'], ['DAILY_START_TIME', '18:00:00', ''], ['DAILY_CUTOFF_TIME', '5:40:00', ''], ['MANUAL_REPORT_DATE', '20/12/2026', ''], ['TIMEZONE', 'Asia/Ho_Chi_Minh', '']] };
+  c.__fake = (name) => {
+    const key = Object.keys(c.SR.SHEETS).find((k) => c.SR.SHEETS[k] === name);
+    const v = tables[key], dv = display[key] || v;
+    return { getLastRow: () => v.length, getLastColumn: () => v[0].length,
+      getRange: (r, col, nr, nc) => ({ getValues: () => v.slice(r - 1, r - 1 + nr).map((x) => x.slice(col - 1, col - 1 + nc)),
+        getDisplayValues: () => dv.slice(r - 1, r - 1 + nr).map((x) => x.slice(col - 1, col - 1 + nc).map(String)) }) };
+  };
+  vm.runInContext('srAdminSheet_ = function (n) { return __fake(n); };', c);
+  const rows = c.srReadTable_(c.SR.SHEETS.REPORT_QUEUE);
+  assert(rows[0].period === '2026-12-20' && rows[1].period === '2026-11', JSON.stringify(rows.map((r) => r.period)));
+  const runnable = c.srRunnableJobs_(rows, D('2026-12-20 17:01:00').getTime(), 3);
+  assert(runnable.length === 2, 'FAILED đến hạn thử lại + PENDING');
+  const p = c.srDailyPeriod_(rows[0].period, c.srCfgStr_('DAILY_START_TIME'), c.srCfgStr_('DAILY_CUTOFF_TIME'), 'Asia/Ho_Chi_Minh');
+  assert(c.srCfgStr_('DAILY_START_TIME') === '18:00' && c.srCfgStr_('DAILY_CUTOFF_TIME') === '05:40', 'CONFIG giờ: ' + c.srCfgStr_('DAILY_START_TIME') + ' / ' + c.srCfgStr_('DAILY_CUTOFF_TIME'));
+  assert(c.srTodayYmd_() === '2026-12-20', 'MANUAL_REPORT_DATE: ' + c.srTodayYmd_());
+  assert(c.srFmt_(p.to, 'yyyy-MM-dd HH:mm', 'Asia/Ho_Chi_Minh') === '2026-12-20 05:40', 'kỳ báo cáo');
+});
 extra('40', 'Không có dữ liệu học sinh thật/bí mật trong thư mục automation/student-reports (quét repo)', () => {
   const files = execSync('git ls-files -co --exclude-standard automation/student-reports', { cwd: path.resolve(ROOT, '..', '..') }).toString().trim().split('\n').filter(Boolean);
   const bad = [];

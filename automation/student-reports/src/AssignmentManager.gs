@@ -28,7 +28,7 @@ function srAssignmentsInScope_(assignments, classId, from, to) {
 /** Bản ghi có hoàn thành bài giao không (nộp sau khi giao, trước hết kỳ). */
 function srRecordMatchesAssignment_(r, a, to) {
   if (r.is_writing || r.course_id !== a.course_id) return false;
-  if (a.test_id && r.test_id !== a.test_id) return false;
+  if (a.test_id && !srSameId_(r.test_id, a.test_id)) return false;
   var t = r.submitted_at ? r.submitted_at.getTime() : 0;
   if (a.assigned_at && t < a.assigned_at.getTime()) return false;
   if (to && t >= to.getTime()) return false;

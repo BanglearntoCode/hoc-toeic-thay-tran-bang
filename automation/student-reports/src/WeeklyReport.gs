@@ -24,6 +24,7 @@ function srWeeklyPeriod_(anchorYmd, tz) {
 }
 
 function srRunWeeklyJob_(job) {
+  job.period = srNormPeriod_(job.period, false, srTz_());
   var m = srModelFor_('WEEKLY', job.period, job.class_id);
   var name = 'WEEKLY_' + srClassSlug_(m.cls.class_name) + '_' + job.period + '.pdf';
   var pdf = srHtmlToPdf_(srWeeklyHtml_(m, job.period), name);
