@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/1-10.mp3",
   "durationSec": 68.076,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 20,
   "file": "lessons/a1-u02-l01.json",
   "level": "A1",
@@ -23,108 +23,228 @@
   "groups": [
     {
       "type": "dictation",
-      "instructionVi": "Luyện đọc họ tiếng Anh. Nhập lần lượt theo thứ tự nghe.",
+      "instructionVi": "Chọn từng họ theo thứ tự đọc, bắt đầu từ cột đầu tiên.",
       "template": null,
       "questions": [
         {
           "id": "a1-u02-l01-g1-q01",
           "number": 1,
-          "options": []
+          "options": [
+            "Richmond",
+            "Smith",
+            "Samson",
+            "George"
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u02-l01-g1-q02",
           "number": 2,
-          "options": []
+          "options": [
+            "Gordon",
+            "Johnson",
+            "George",
+            "Thomas"
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u02-l01-g1-q03",
           "number": 3,
-          "options": []
+          "options": [
+            "Harris",
+            "Winters",
+            "Gray",
+            "Simpson"
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u02-l01-g1-q04",
           "number": 4,
-          "options": []
+          "options": [
+            "Samson",
+            "Graham",
+            "Schmidt",
+            "Simpson"
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u02-l01-g1-q05",
           "number": 5,
-          "options": []
+          "options": [
+            "Smith",
+            "Short",
+            "Jones",
+            "Richmond"
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u02-l01-g1-q06",
           "number": 6,
-          "options": []
+          "options": [
+            "Johnson",
+            "Simpson",
+            "Thomson",
+            "Richards"
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u02-l01-g1-q07",
           "number": 7,
-          "options": []
+          "options": [
+            "Simpson",
+            "Harris",
+            "Winters",
+            "Shaw"
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u02-l01-g1-q08",
           "number": 8,
-          "options": []
+          "options": [
+            "Winters",
+            "Thomson",
+            "Harrison",
+            "Johnson"
+          ],
+          "segmentId": "s08"
         },
         {
           "id": "a1-u02-l01-g1-q09",
           "number": 9,
-          "options": []
+          "options": [
+            "Schmidt",
+            "Short",
+            "Richards",
+            "Samson"
+          ],
+          "segmentId": "s09"
         },
         {
           "id": "a1-u02-l01-g1-q10",
           "number": 10,
-          "options": []
+          "options": [
+            "Harrison",
+            "Wilson",
+            "Richmond",
+            "Simpson"
+          ],
+          "segmentId": "s10"
         },
         {
           "id": "a1-u02-l01-g1-q11",
           "number": 11,
-          "options": []
+          "options": [
+            "Smith",
+            "Short",
+            "Johnson",
+            "Harris"
+          ],
+          "segmentId": "s11"
         },
         {
           "id": "a1-u02-l01-g1-q12",
           "number": 12,
-          "options": []
+          "options": [
+            "Harris",
+            "Shaw",
+            "Simpson",
+            "Wilson"
+          ],
+          "segmentId": "s12"
         },
         {
           "id": "a1-u02-l01-g1-q13",
           "number": 13,
-          "options": []
+          "options": [
+            "Harris",
+            "Simpson",
+            "Richards",
+            "Gray"
+          ],
+          "segmentId": "s13"
         },
         {
           "id": "a1-u02-l01-g1-q14",
           "number": 14,
-          "options": []
+          "options": [
+            "George",
+            "Samson",
+            "Gordon",
+            "Thomas"
+          ],
+          "segmentId": "s14"
         },
         {
           "id": "a1-u02-l01-g1-q15",
           "number": 15,
-          "options": []
+          "options": [
+            "Schmidt",
+            "Richmond",
+            "Simpson",
+            "George"
+          ],
+          "segmentId": "s15"
         },
         {
           "id": "a1-u02-l01-g1-q16",
           "number": 16,
-          "options": []
+          "options": [
+            "Smith",
+            "Samson",
+            "Richards",
+            "Graham"
+          ],
+          "segmentId": "s16"
         },
         {
           "id": "a1-u02-l01-g1-q17",
           "number": 17,
-          "options": []
+          "options": [
+            "Jones",
+            "Thomson",
+            "Simpson",
+            "Richmond"
+          ],
+          "segmentId": "s17"
         },
         {
           "id": "a1-u02-l01-g1-q18",
           "number": 18,
-          "options": []
+          "options": [
+            "Gray",
+            "Thomas",
+            "Graham",
+            "Winters"
+          ],
+          "segmentId": "s18"
         },
         {
           "id": "a1-u02-l01-g1-q19",
           "number": 19,
-          "options": []
+          "options": [
+            "Richmond",
+            "Harrison",
+            "Winters",
+            "Johnson"
+          ],
+          "segmentId": "s19"
         },
         {
           "id": "a1-u02-l01-g1-q20",
           "number": 20,
-          "options": []
+          "options": [
+            "Harris",
+            "Gordon",
+            "Wilson",
+            "Jones"
+          ],
+          "segmentId": "s20"
         }
       ]
     }
@@ -134,58 +254,58 @@
       "George"
     ],
     "a1-u02-l01-g1-q02": [
-      "Jones"
-    ],
-    "a1-u02-l01-g1-q03": [
-      "Richards"
-    ],
-    "a1-u02-l01-g1-q04": [
-      "Simpson"
-    ],
-    "a1-u02-l01-g1-q05": [
-      "Thomson"
-    ],
-    "a1-u02-l01-g1-q06": [
       "Gordon"
     ],
-    "a1-u02-l01-g1-q07": [
-      "Johnson"
-    ],
-    "a1-u02-l01-g1-q08": [
-      "Richmond"
-    ],
-    "a1-u02-l01-g1-q09": [
-      "Samson"
-    ],
-    "a1-u02-l01-g1-q10": [
-      "Thomas"
-    ],
-    "a1-u02-l01-g1-q11": [
+    "a1-u02-l01-g1-q03": [
       "Gray"
     ],
-    "a1-u02-l01-g1-q12": [
-      "Harris"
-    ],
-    "a1-u02-l01-g1-q13": [
-      "Short"
-    ],
-    "a1-u02-l01-g1-q14": [
-      "Schmidt"
-    ],
-    "a1-u02-l01-g1-q15": [
-      "Winters"
-    ],
-    "a1-u02-l01-g1-q16": [
+    "a1-u02-l01-g1-q04": [
       "Graham"
     ],
-    "a1-u02-l01-g1-q17": [
+    "a1-u02-l01-g1-q05": [
+      "Jones"
+    ],
+    "a1-u02-l01-g1-q06": [
+      "Johnson"
+    ],
+    "a1-u02-l01-g1-q07": [
+      "Harris"
+    ],
+    "a1-u02-l01-g1-q08": [
       "Harrison"
     ],
-    "a1-u02-l01-g1-q18": [
+    "a1-u02-l01-g1-q09": [
+      "Richards"
+    ],
+    "a1-u02-l01-g1-q10": [
+      "Richmond"
+    ],
+    "a1-u02-l01-g1-q11": [
+      "Short"
+    ],
+    "a1-u02-l01-g1-q12": [
       "Shaw"
     ],
-    "a1-u02-l01-g1-q19": [
+    "a1-u02-l01-g1-q13": [
+      "Simpson"
+    ],
+    "a1-u02-l01-g1-q14": [
+      "Samson"
+    ],
+    "a1-u02-l01-g1-q15": [
+      "Schmidt"
+    ],
+    "a1-u02-l01-g1-q16": [
       "Smith"
+    ],
+    "a1-u02-l01-g1-q17": [
+      "Thomson"
+    ],
+    "a1-u02-l01-g1-q18": [
+      "Thomas"
+    ],
+    "a1-u02-l01-g1-q19": [
+      "Winters"
     ],
     "a1-u02-l01-g1-q20": [
       "Wilson"
@@ -193,5 +313,211 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 6.2,
+      "end": 10.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 8.9,
+      "end": 13.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 11.7,
+      "end": 16.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 14.8,
+      "end": 19.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 18.2,
+      "end": 22.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 21.2,
+      "end": 25.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 24.2,
+      "end": 28.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 27.2,
+      "end": 31.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q08"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s09",
+      "start": 30.2,
+      "end": 34.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q09"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s10",
+      "start": 32.8,
+      "end": 37.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q10"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s11",
+      "start": 35.7,
+      "end": 39.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q11"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s12",
+      "start": 38.5,
+      "end": 43.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q12"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s13",
+      "start": 41.9,
+      "end": 46.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q13"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s14",
+      "start": 44.7,
+      "end": 49.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q14"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s15",
+      "start": 47.6,
+      "end": 52.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q15"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s16",
+      "start": 50.9,
+      "end": 55.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q16"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s17",
+      "start": 54.2,
+      "end": 58.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q17"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s18",
+      "start": 57.2,
+      "end": 61.5,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q18"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s19",
+      "start": 60.1,
+      "end": 64.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q19"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s20",
+      "start": 63.0,
+      "end": 68.076,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l01-g1-q20"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Đã sửa thứ tự theo audio đọc từng cột, bắt đầu George, Gordon, Gray, Graham."
 }

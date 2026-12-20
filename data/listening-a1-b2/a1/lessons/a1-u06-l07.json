@@ -3,9 +3,9 @@
   "titleVi": "Đổi séc du lịch",
   "topicId": "a1-u06-t2",
   "activity": 2,
-  "audio": "audio/1-52.mp3",
-  "durationSec": 109.872,
-  "mappingStatus": "provisional",
+  "audio": "audio/fix-52.mp3",
+  "durationSec": 108.18,
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u06-l07.json",
   "level": "A1",
@@ -28,12 +28,14 @@
         {
           "id": "a1-u06-l07-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u06-l07-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -48,5 +50,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 21.24,
+      "end": 29.88,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u06-l07-g1-q01",
+        "a1-u06-l07-g1-q02"
+      ],
+      "text": "Three hundred and fifty, please."
+    }
+  ],
+  "audioType": "edited",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Bỏ phần lặp ngắn ở cuối track."
 }

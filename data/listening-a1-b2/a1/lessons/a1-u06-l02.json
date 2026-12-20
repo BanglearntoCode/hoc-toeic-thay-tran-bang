@@ -5,7 +5,7 @@
   "activity": 2,
   "audio": "audio/1-47.mp3",
   "durationSec": 84.42,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 10,
   "file": "lessons/a1-u06-l02.json",
   "level": "A1",
@@ -28,52 +28,62 @@
         {
           "id": "a1-u06-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u06-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u06-l02-g1-q03",
           "number": 3,
-          "options": []
+          "options": [],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u06-l02-g1-q04",
           "number": 4,
-          "options": []
+          "options": [],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u06-l02-g1-q05",
           "number": 5,
-          "options": []
+          "options": [],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u06-l02-g1-q06",
           "number": 6,
-          "options": []
+          "options": [],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u06-l02-g1-q07",
           "number": 7,
-          "options": []
+          "options": [],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u06-l02-g1-q08",
           "number": 8,
-          "options": []
+          "options": [],
+          "segmentId": "s08"
         },
         {
           "id": "a1-u06-l02-g1-q09",
           "number": 9,
-          "options": []
+          "options": [],
+          "segmentId": "s09"
         },
         {
           "id": "a1-u06-l02-g1-q10",
           "number": 10,
-          "options": []
+          "options": [],
+          "segmentId": "s10"
         }
       ]
     }
@@ -109,8 +119,8 @@
       "15670.00"
     ],
     "a1-u06-l02-g1-q09": [
-      "125900",
-      "125900.00"
+      "175900",
+      "175900.00"
     ],
     "a1-u06-l02-g1-q10": [
       "1350000",
@@ -119,5 +129,111 @@
   },
   "normalizer": "price",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 5.6,
+      "end": 13.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 12.2,
+      "end": 19.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 18.5,
+      "end": 27.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 25.8,
+      "end": 34.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 32.8,
+      "end": 42.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 41.4,
+      "end": 50.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 49.4,
+      "end": 57.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 56.0,
+      "end": 65.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q08"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s09",
+      "start": 64.0,
+      "end": 74.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q09"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s10",
+      "start": 73.2,
+      "end": 84.42,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l02-g1-q10"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Câu 9 dùng 175,900 theo audio và transcript trang 70. Khóa in trang 88 ghi 125,900."
 }

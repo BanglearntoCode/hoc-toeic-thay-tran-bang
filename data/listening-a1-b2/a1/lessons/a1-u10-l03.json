@@ -5,7 +5,7 @@
   "activity": 4,
   "audio": "audio/2-20.mp3",
   "durationSec": 93.312,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u10-l03.json",
   "level": "A1",
@@ -28,12 +28,14 @@
         {
           "id": "a1-u10-l03-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u10-l03-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -48,5 +50,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 10.34,
+      "end": 21.26,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u10-l03-g1-q01",
+        "a1-u10-l03-g1-q02"
+      ],
+      "text": "It’s not really the best place to shop. Prices are too high there nowadays."
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

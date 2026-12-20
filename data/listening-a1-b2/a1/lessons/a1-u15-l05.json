@@ -5,8 +5,8 @@
   "activity": 6,
   "audio": "audio/2-59.mp3",
   "durationSec": 88.884,
-  "mappingStatus": "review",
-  "itemCount": 8,
+  "mappingStatus": "auto_matched",
+  "itemCount": 7,
   "file": "lessons/a1-u15-l05.json",
   "level": "A1",
   "topic": "Airports",
@@ -29,18 +29,20 @@
         {
           "id": "a1-u15-l05-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l05-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
     {
       "type": "single_choice",
-      "instructionVi": "Chọn ý chính của từng lời nhắn",
+      "instructionVi": "Chọn ý chính của 5 lời nhắn. Lời nhắn cuối là của Nigel.",
       "template": null,
       "questions": [
         {
@@ -51,7 +53,8 @@
             "needs a place to stay",
             "in town for three or four days",
             "say hello"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l05-g2-q02",
@@ -61,7 +64,8 @@
             "say hello",
             "needs a place to stay",
             "dinner invitation"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u15-l05-g2-q03",
@@ -71,7 +75,8 @@
             "say hello",
             "call me at my hotel",
             "in town for three or four days"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u15-l05-g2-q04",
@@ -81,7 +86,8 @@
             "dinner invitation",
             "say hello",
             "call me at my hotel"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u15-l05-g2-q05",
@@ -91,17 +97,8 @@
             "say hello",
             "meet at the weekend",
             "call me at my hotel"
-          ]
-        },
-        {
-          "id": "a1-u15-l05-g2-q06",
-          "number": 6,
-          "options": [
-            "meet at the weekend",
-            "dinner invitation",
-            "say hello",
-            "call me at my hotel"
-          ]
+          ],
+          "segmentId": "s05"
         }
       ]
     }
@@ -127,12 +124,67 @@
     ],
     "a1-u15-l05-g2-q05": [
       "meet at the weekend"
-    ],
-    "a1-u15-l05-g2-q06": [
-      "dinner invitation"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 15.8,
+      "end": 33.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l05-g2-q01",
+        "a1-u15-l05-g1-q01",
+        "a1-u15-l05-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 31.8,
+      "end": 51.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l05-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 49.6,
+      "end": 62.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l05-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 61.5,
+      "end": 77.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l05-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 75.7,
+      "end": 88.88,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l05-g2-q05"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Chỉ chấm năm lời nhắn, cuối cùng là lời nhắn của Nigel."
 }

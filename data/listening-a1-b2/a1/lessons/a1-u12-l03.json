@@ -5,7 +5,7 @@
   "activity": 3,
   "audio": "audio/2-33.mp3",
   "durationSec": 85.752,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u12-l03.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u12-l03-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u12-l03-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -51,7 +53,8 @@
             "typist",
             "hotel receptionist",
             "nurse"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u12-l03-g2-q02",
@@ -61,7 +64,8 @@
             "university lecturer",
             "nurse",
             "mechanic"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u12-l03-g2-q03",
@@ -71,7 +75,8 @@
             "actor",
             "typist",
             "mechanic"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u12-l03-g2-q04",
@@ -81,7 +86,8 @@
             "typist",
             "mechanic",
             "actor"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u12-l03-g2-q05",
@@ -91,7 +97,8 @@
             "mechanic",
             "nurse",
             "typist"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u12-l03-g2-q06",
@@ -101,7 +108,8 @@
             "nurse",
             "typist",
             "actor"
-          ]
+          ],
+          "segmentId": "s06"
         }
       ]
     }
@@ -134,5 +142,73 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 10.7,
+      "end": 24.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l03-g2-q01",
+        "a1-u12-l03-g1-q01",
+        "a1-u12-l03-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 23.2,
+      "end": 40.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l03-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 39.2,
+      "end": 50.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l03-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 48.7,
+      "end": 62.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l03-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 61.0,
+      "end": 72.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l03-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 70.6,
+      "end": 85.75,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l03-g2-q06"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

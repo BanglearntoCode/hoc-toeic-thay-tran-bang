@@ -5,7 +5,7 @@
   "activity": 5,
   "audio": "audio/2-07.mp3",
   "durationSec": 89.892,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 9,
   "file": "lessons/a1-u08-l04.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u08-l04-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u08-l04-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -51,7 +53,8 @@
             "too small",
             "broken light",
             "broken earphones"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u08-l04-g2-q02",
@@ -61,7 +64,8 @@
             "sleeves too short",
             "broken earphones",
             "too small"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u08-l04-g2-q03",
@@ -71,7 +75,8 @@
             "wrong time",
             "broken light",
             "sleeves too short"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u08-l04-g2-q04",
@@ -81,7 +86,8 @@
             "broken light",
             "does not open properly",
             "sleeves too short"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u08-l04-g2-q05",
@@ -91,7 +97,8 @@
             "wrong time",
             "too small",
             "broken earphones"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u08-l04-g2-q06",
@@ -101,7 +108,8 @@
             "sleeves too short",
             "does not open properly",
             "broken earphones"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u08-l04-g2-q07",
@@ -111,7 +119,8 @@
             "broken earphones",
             "does not open properly",
             "wrong time"
-          ]
+          ],
+          "segmentId": "s07"
         }
       ]
     }
@@ -147,5 +156,83 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 12.2,
+      "end": 27.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l04-g2-q01",
+        "a1-u08-l04-g1-q01",
+        "a1-u08-l04-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 25.7,
+      "end": 38.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l04-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 37.0,
+      "end": 50.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l04-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 48.6,
+      "end": 58.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l04-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 56.9,
+      "end": 67.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l04-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 65.8,
+      "end": 79.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l04-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 77.9,
+      "end": 89.89,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l04-g2-q07"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

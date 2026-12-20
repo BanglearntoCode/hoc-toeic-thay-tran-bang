@@ -233,3 +233,25 @@ a.ln-level:hover { background: var(--s); }
   .ln-cloze { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ln-body * { transition: none !important; } }
+
+/* ---------- V2: nhãn audio, nghe lại đoạn, lịch sử bản cũ ---------- */
+.ln-badge.is-synthetic { background: #f3e8ff; color: #6b21a8; }
+.ln-badge.is-edited { background: #e0f2fe; color: #075985; }
+.ln-badge.is-locked { background: #eef0f3; color: #475467; }
+.ln-filter-check { gap: 8px; }
+.ln-filter-check input { width: 18px; height: 18px; accent-color: var(--red); margin: 0; }
+.ln-check-note { margin-top: 12px; }
+.ln-review-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px; }
+.ln-segbtn { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; vertical-align: middle; max-width: 100%; }
+.ln-segbtn .ln-ico { width: 18px; height: 18px; flex: none; }
+.ln-segbtn:hover { border-color: var(--red); }
+.ln-segbtn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.ln-segbtn.is-playing { background: var(--red); border-color: var(--red); color: #fff; }
+.ln-cloze .ln-segbtn { min-height: 36px; padding: 4px 10px; margin-left: 4px; font-size: .8rem; }
+.ln-dict-row .ln-seg-text { flex-basis: 100%; }
+.ln-seg-text { margin: 6px 0 0; font-size: .9rem; color: var(--text); font-style: italic; overflow-wrap: anywhere; }
+.ln-seg-texts { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--border); background: #fafafa; border-radius: 8px; }
+.ln-review-note { margin: 10px 0; }
+.ln-legacy summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.ln-legacy caption { text-align: left; padding: 6px 0; }
+.ln-dict-hint { flex-basis: 100%; overflow-wrap: anywhere; }

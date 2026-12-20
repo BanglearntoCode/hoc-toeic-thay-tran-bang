@@ -5,8 +5,8 @@
   "activity": 5,
   "audio": "audio/2-58.mp3",
   "durationSec": 105.732,
-  "mappingStatus": "review",
-  "itemCount": 8,
+  "mappingStatus": "auto_matched",
+  "itemCount": 7,
   "file": "lessons/a1-u15-l04.json",
   "level": "A1",
   "topic": "Airports",
@@ -29,67 +29,76 @@
         {
           "id": "a1-u15-l04-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l04-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
     {
       "type": "single_choice",
-      "instructionVi": "Chọn quyết định phù hợp của từng người",
+      "instructionVi": "Chọn chi tiết được nhắc tới về từng khách sạn theo thứ tự nghe.",
       "template": null,
       "questions": [
         {
           "id": "a1-u15-l04-g2-q01",
           "number": 1,
           "options": [
-            "try a different hotel",
-            "make a reservation"
-          ]
+            "near the British Museum",
+            "rooms from £50 to £100",
+            "rooms from £55",
+            "near shops and offices"
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l04-g2-q02",
           "number": 2,
           "options": [
-            "make a reservation",
-            "try a different hotel"
-          ]
+            "near the British Museum",
+            "rooms from £50 to £100",
+            "a short walk to the beach",
+            "near shops and offices"
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u15-l04-g2-q03",
           "number": 3,
           "options": [
-            "make a reservation",
-            "try a different hotel"
-          ]
+            "near the British Museum",
+            "rooms from £55",
+            "rooms from £50 to £100",
+            "a short walk to the beach"
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u15-l04-g2-q04",
           "number": 4,
           "options": [
-            "make a reservation",
-            "try a different hotel"
-          ]
+            "near the British Museum",
+            "rooms from £55",
+            "a short walk to the beach",
+            "rooms from £50 to £100"
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u15-l04-g2-q05",
           "number": 5,
           "options": [
-            "try a different hotel",
-            "make a reservation"
-          ]
-        },
-        {
-          "id": "a1-u15-l04-g2-q06",
-          "number": 6,
-          "options": [
-            "try a different hotel",
-            "make a reservation"
-          ]
+            "near the British Museum",
+            "a short walk to the beach",
+            "rooms from £50 to £100",
+            "rooms from £55"
+          ],
+          "segmentId": "s05"
         }
       ]
     }
@@ -102,25 +111,80 @@
       "Hotel"
     ],
     "a1-u15-l04-g2-q01": [
-      "try a different hotel"
+      "rooms from £55"
     ],
     "a1-u15-l04-g2-q02": [
-      "make a reservation"
+      "near shops and offices"
     ],
     "a1-u15-l04-g2-q03": [
-      "make a reservation"
+      "a short walk to the beach"
     ],
     "a1-u15-l04-g2-q04": [
-      "try a different hotel"
+      "rooms from £50 to £100"
     ],
     "a1-u15-l04-g2-q05": [
-      "make a reservation"
-    ],
-    "a1-u15-l04-g2-q06": [
-      "try a different hotel"
+      "near the British Museum"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 20.2,
+      "end": 34.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l04-g2-q01",
+        "a1-u15-l04-g1-q01",
+        "a1-u15-l04-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 33.2,
+      "end": 54.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l04-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 53.2,
+      "end": 72.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l04-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 71.2,
+      "end": 89.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l04-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 87.7,
+      "end": 105.73,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l04-g2-q05"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Thay câu hỏi đoán lựa chọn đặt phòng bằng chi tiết về năm khách sạn thực sự được giới thiệu."
 }

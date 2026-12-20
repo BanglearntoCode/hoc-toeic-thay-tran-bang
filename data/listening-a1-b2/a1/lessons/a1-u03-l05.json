@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/1-25.mp3",
   "durationSec": 66.06,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 14,
   "file": "lessons/a1-u03-l05.json",
   "level": "A1",
@@ -28,72 +28,86 @@
         {
           "id": "a1-u03-l05-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u03-l05-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u03-l05-g1-q03",
           "number": 3,
-          "options": []
+          "options": [],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u03-l05-g1-q04",
           "number": 4,
-          "options": []
+          "options": [],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u03-l05-g1-q05",
           "number": 5,
-          "options": []
+          "options": [],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u03-l05-g1-q06",
           "number": 6,
-          "options": []
+          "options": [],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u03-l05-g1-q07",
           "number": 7,
-          "options": []
+          "options": [],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u03-l05-g1-q08",
           "number": 8,
-          "options": []
+          "options": [],
+          "segmentId": "s08"
         },
         {
           "id": "a1-u03-l05-g1-q09",
           "number": 9,
-          "options": []
+          "options": [],
+          "segmentId": "s09"
         },
         {
           "id": "a1-u03-l05-g1-q10",
           "number": 10,
-          "options": []
+          "options": [],
+          "segmentId": "s10"
         },
         {
           "id": "a1-u03-l05-g1-q11",
           "number": 11,
-          "options": []
+          "options": [],
+          "segmentId": "s11"
         },
         {
           "id": "a1-u03-l05-g1-q12",
           "number": 12,
-          "options": []
+          "options": [],
+          "segmentId": "s12"
         },
         {
           "id": "a1-u03-l05-g1-q13",
           "number": 13,
-          "options": []
+          "options": [],
+          "segmentId": "s13"
         },
         {
           "id": "a1-u03-l05-g1-q14",
           "number": 14,
-          "options": []
+          "options": [],
+          "segmentId": "s14"
         }
       ]
     }
@@ -142,7 +156,153 @@
       "1066"
     ]
   },
-  "normalizer": "text",
+  "normalizer": "integer",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 6.2,
+      "end": 11.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 10.5,
+      "end": 16.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 15.0,
+      "end": 20.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 19.4,
+      "end": 24.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 23.2,
+      "end": 28.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 27.2,
+      "end": 32.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 31.2,
+      "end": 36.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 35.5,
+      "end": 41.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q08"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s09",
+      "start": 39.9,
+      "end": 45.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q09"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s10",
+      "start": 44.2,
+      "end": 49.7,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q10"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s11",
+      "start": 48.3,
+      "end": 54.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q11"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s12",
+      "start": 52.6,
+      "end": 58.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q12"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s13",
+      "start": 56.8,
+      "end": 61.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q13"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s14",
+      "start": 60.4,
+      "end": 66.06,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l05-g1-q14"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Dates 1. Các năm bắt đầu bằng 1879, 1952. Dùng transcript in cho các số dễ nhận nhầm."
 }

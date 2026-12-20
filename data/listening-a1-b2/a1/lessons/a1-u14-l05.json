@@ -5,8 +5,8 @@
   "activity": 6,
   "audio": "audio/2-52.mp3",
   "durationSec": 57.636,
-  "mappingStatus": "provisional",
-  "itemCount": 11,
+  "mappingStatus": "auto_matched",
+  "itemCount": 7,
   "file": "lessons/a1-u14-l05.json",
   "level": "A1",
   "topic": "Instructions",
@@ -28,12 +28,14 @@
         {
           "id": "a1-u14-l05-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u14-l05-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -50,7 +52,8 @@
             "washed and mended",
             "heeled and soled",
             "not cut much"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u14-l05-g2-q02",
@@ -60,7 +63,8 @@
             "cut only",
             "repaired and painted",
             "cleaned"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u14-l05-g2-q03",
@@ -70,7 +74,8 @@
             "heeled and soled",
             "repaired and painted",
             "polished and checked"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u14-l05-g2-q04",
@@ -80,7 +85,8 @@
             "cut only",
             "cleaned",
             "full tank of petrol"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u14-l05-g2-q05",
@@ -90,47 +96,8 @@
             "full tank of petrol",
             "repaired and painted",
             "repaired"
-          ]
-        },
-        {
-          "id": "a1-u14-l05-g2-q06",
-          "number": 6,
-          "options": [
-            "repaired and painted",
-            "repaired",
-            "polished and checked",
-            "cleaned"
-          ]
-        },
-        {
-          "id": "a1-u14-l05-g2-q07",
-          "number": 7,
-          "options": [
-            "cleaned",
-            "repaired",
-            "washed and mended",
-            "cut only"
-          ]
-        },
-        {
-          "id": "a1-u14-l05-g2-q08",
-          "number": 8,
-          "options": [
-            "repaired",
-            "cut only",
-            "heeled and soled",
-            "cleaned"
-          ]
-        },
-        {
-          "id": "a1-u14-l05-g2-q09",
-          "number": 9,
-          "options": [
-            "repaired and painted",
-            "full tank of petrol",
-            "heeled and soled",
-            "polished and checked"
-          ]
+          ],
+          "segmentId": "s05"
         }
       ]
     }
@@ -156,21 +123,67 @@
     ],
     "a1-u14-l05-g2-q05": [
       "repaired and painted"
-    ],
-    "a1-u14-l05-g2-q06": [
-      "polished and checked"
-    ],
-    "a1-u14-l05-g2-q07": [
-      "repaired"
-    ],
-    "a1-u14-l05-g2-q08": [
-      "cleaned"
-    ],
-    "a1-u14-l05-g2-q09": [
-      "heeled and soled"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 8.7,
+      "end": 18.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l05-g2-q01",
+        "a1-u14-l05-g1-q01",
+        "a1-u14-l05-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 16.6,
+      "end": 28.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l05-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 27.2,
+      "end": 36.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l05-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 35.2,
+      "end": 43.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l05-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 41.7,
+      "end": 57.636,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l05-g2-q05"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Chỉ chấm năm yêu cầu có trong CD2 track 52."
 }

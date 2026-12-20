@@ -30,29 +30,43 @@ npx --yes http-server -p 8000 .   # → http://localhost:8000/luyen-nghe/
 - `#/a1/tu-vung/<topicId>` học từ theo chủ đề
 - `luyen-nghe/xem-truoc-giao-vien.html` đối chiếu audio
 
-## Trạng thái bài (mappingStatus)
+## Trạng thái bài (bản dữ liệu V2 2.0.0)
 
-| Giá trị | Học sinh thấy | Tính tiến độ | Gửi điểm |
-|---|---|---|---|
-| `verified` | Học bình thường | Có | Có (nếu đã bật) |
-| `provisional` | Luyện thử, nhãn "Audio đang đối chiếu" | Có | Không |
-| `review` | Khóa, ghi chú "chờ giáo viên nghe kiểm tra" | Không | Không |
-| `unassigned` hoặc `audio: null` | Khóa | Không | Không |
+Bản V2 là **bài luyện tập đã so khớp tự động bằng máy, chưa được giáo viên duyệt cho thi**.
 
-Đối chiếu bằng trang xem trước: chọn bài (lọc sẵn các bài `review`), chọn track nguồn bất kỳ, nghe với ảnh đề, transcript và khóa in, bảng đáp án. Trang này **không sửa dữ liệu**. Khi đã nghe khớp:
+Website quyết định mở luyện **chỉ** theo `practiceEnabled === true` và có `audio`. Không suy ra từ `mappingStatus`, không dùng lại điều kiện khóa `provisional`/`review` của V1.
 
-1. Sửa `mappingStatus` thành `"verified"` ở **cả** `data/listening-a1-b2/a1/course.json` (mục của bài) và `data/listening-a1-b2/a1/lessons/<id>.json`. Nếu đổi track thì sửa `audio` và `durationSec` ở cả hai nơi.
-2. Đồng bộ `mapping.csv` (giữ ngoài repo, không đưa lên web).
-3. Chạy lại kiểm tra gói: `cd data/listening-a1-b2 && node <đường dẫn>/verify.mjs` (lấy `verify.mjs` từ gói ZIP; tệp này không nằm trong web).
-4. Đổi `?v=` của `luyen-nghe/index.html` nếu có sửa JS/CSS.
+| Trường | Giá trị trong V2 | Website xử lý |
+|---|---|---|
+| `mappingStatus` | `auto_matched` (116 bài), `supplement` (2 bài) | Cả hai đều làm, nộp, chấm, chữa, lưu điểm luyện và tính tiến độ. Không tự đổi thành `verified`. |
+| `audioType` | `original` (110), `edited` (6, bản gốc đã cắt ghép: fix-52…fix-57), `synthetic` (2, giọng máy) | `edited`: nhãn "Bản gốc đã cắt ghép". `synthetic`: nhãn "Giọng máy • Bài bổ sung" trước khi nghe, có ô "Ẩn bài bổ sung (giọng máy)" ở danh sách Unit. |
+| `practiceEnabled` | `true` | Mở luyện. `false` hoặc thiếu audio → khóa, không tính tiến độ. |
+| `officialScoring` | `false` | Không gửi điểm. Chỉ gửi khi `officialScoring === true` **và** `mappingStatus === "verified"` **và** đã cấu hình endpoint riêng. |
+| `reviewNoteVi` | ghi chú của bài | Chỉ hiện **sau khi nộp** (có thể lộ đáp án). |
+| `segments` | mốc nghe lại (giây từ đầu MP3) | Sau khi nộp, mỗi câu có nút "Nghe lại đoạn này" theo `question.segmentId`. Mốc là ước lượng; nhiều câu có thể chung một đoạn. `segment.text` (nếu có) hiện như trích đoạn. |
 
-Nếu đổi câu hỏi hay đáp án, tăng `version` trong `course.json` để nháp cũ không bị chấm nhầm (khóa lưu cục bộ có version).
+Đầu trang danh sách Unit có chú thích phân biệt "kiểm tra bằng máy" với "giáo viên đã nghe duyệt".
+
+Đối chiếu bằng trang xem trước (`xem-truoc-giao-vien.html`): chọn bài, nghe track, xem ảnh đề/transcript/khóa, bảng đáp án và bảng mốc nghe lại (có nút phát từng đoạn). Trang này **không sửa dữ liệu**. Khi giáo viên đã nghe duyệt một bài và muốn dùng điểm chính thức:
+
+1. Sửa `mappingStatus` thành `"verified"` và `officialScoring` thành `true` ở **cả** `data/listening-a1-b2/a1/course.json` (mục của bài) và `data/listening-a1-b2/a1/lessons/<id>.json`.
+2. Đồng bộ `mapping.csv` / `doi_chieu.csv` (chỉ dành cho giáo viên, giữ ngoài repo, không đưa lên web).
+3. Chạy lại kiểm tra gói: chép `verify.mjs` từ ZIP vào một bản sao của `data/listening-a1-b2/` rồi `node verify.mjs` (lưu ý `verify.mjs` của V2 khẳng định `officialScoring` là false, cần sửa điều kiện đó khi đã duyệt).
+4. Đổi `ASSET_VERSION` trong `luyen-nghe/js/config.js` và `?v=` trong `luyen-nghe/index.html` + các `import` nếu có sửa JS/CSS.
+
+Nếu đổi câu hỏi hay đáp án, tăng `version` trong `course.json` (và `manifest.json`) để nháp cũ không bị chấm nhầm (khóa lưu cục bộ có version).
+
+## Nâng cấp từ V1 lên V2 (đã làm)
+
+- Thay toàn bộ `data/listening-a1-b2/a1/`, `grade.mjs`, `manifest.json` bằng gói `Listening_A1_v2.zip` sau khi `node verify.mjs` đạt. Audio `1-52…1-57.mp3` của V1 được thay bằng `fix-52…fix-57.mp3`; thêm `tts-exercise.mp3`, `tts-immigration.mp3`.
+- Khóa nháp và lịch sử chuyển sang version `2.0.0` (`listening-a1-b2:2.0.0:…`). Lịch sử V1 (`listening-a1-b2:1.0.0:…:history`) vẫn giữ trên máy học sinh, hiện ở mục "Lịch sử bản cũ (chỉ xem)" của bài; không nạp đáp án V1 lên đề V2, không tính vào tiến độ V2. Nháp V1 bị bỏ qua.
+- Repo không có service worker. Đã bump `?v=` cho JS/CSS; `grade.mjs` được import kèm `?v=<version dữ liệu>`; JSON luôn tải với `cache: 'no-cache'`.
 
 ## Bổ sung A2, B1, B2
 
 1. Chuẩn bị gói cùng cấu trúc với A1: `a2/course.json`, `a2/lessons/*.json`, `a2/audio/`, `a2/pages/`. Mọi đường dẫn trong course và JSON bài tương đối với thư mục chứa `course.json` (không bắt đầu bằng `/`, không ghép `lessons/`).
 2. Chép thư mục `a2/` vào `data/listening-a1-b2/`.
-3. Trong `data/listening-a1-b2/manifest.json`, sửa cấp độ đó: `"course": "a2/course.json"` và `"status": "preview"` (luyện thử) hoặc trạng thái mở khác `coming_soon`.
+3. Trong `data/listening-a1-b2/manifest.json`, sửa cấp độ đó: `"course": "a2/course.json"` và `"status": "available"` (giữ các cấp khác như cũ). Bài nào cho luyện thì `practiceEnabled: true` và có `audio`.
 4. Chạy `verify.mjs` của gói mới. Website tự đọc số Unit, số bài, số câu từ dữ liệu; không cần sửa code.
 5. Màu nhận diện cấp độ nằm trong `luyen-nghe/css/luyen-nghe.css` (`--ln-a1`, `--ln-a2`, `--ln-b1`, `--ln-b2`).
 
@@ -65,7 +79,7 @@ Chấm điểm và gửi điểm tách rời: học sinh luôn xem được đi�
 Bật gửi điểm:
 1. Tạo một Google Apps Script Web App **riêng** cho khóa này (không dùng lại URL của khóa ngữ pháp, TOEIC hay IELTS). Không sửa Apps Script đang chạy.
 2. Trong `luyen-nghe/js/config.js`: `SYNC_ENDPOINT: 'https://script.google.com/macros/s/…/exec'`, `SYNC_ENABLED: true`. Đổi `?v=` trong `luyen-nghe/index.html`.
-3. Chỉ bài `verified` mới được gửi. Bài luyện thử (`provisional`) không vào báo cáo chính thức.
+3. Chỉ bài có `officialScoring === true` **và** `mappingStatus === "verified"` mới được gửi. Toàn bộ bài V2 hiện tại là luyện tập (`officialScoring: false`) nên dù bật cũng chưa gửi bài nào.
 
 Website gửi `POST` (Content-Type `text/plain`, thân là JSON) mỗi lần nộp:
 
@@ -74,7 +88,7 @@ Website gửi `POST` (Content-Type `text/plain`, thân là JSON) mỗi lần n�
   "action": "listening_a1_b2_submit",
   "submissionId": "ln-…", "submittedAt": "2026-12-18T09:00:00.000Z",
   "name": "Nguyễn Văn A", "classCode": "6A",
-  "level": "a1", "unitId": "a1-u01", "lessonId": "a1-u01-l04", "version": "1.0.0",
+  "level": "a1", "unitId": "a1-u01", "lessonId": "a1-u01-l04", "version": "2.0.0",
   "attempt": 1, "correct": 8, "total": 8, "score": 10,
   "wrongIds": [], "durationSec": 312, "playCount": 2, "mode": "full"
 }
@@ -101,5 +115,6 @@ Trạng thái giao diện (Unit đang mở, bộ lọc, vị trí cuộn) để 
 
 - Dữ liệu là bài luyện: JSON bài (kể cả `answers`) là tệp tĩnh, đọc được từ trình duyệt. Không dùng làm đề thi bảo mật.
 - Trước khi nộp, màn hình không hiện đáp án, transcript hay khóa in; chỉ hiện ảnh trang sách cho bài `requiresBookPage`.
-- `segments` đang rỗng nên website không có mốc thời gian từng câu, bản dịch hay lời giải; học sinh tự đặt đoạn lặp A–B để nghe lại.
+- Mốc `segments` là ước lượng từ nhận dạng giọng nói/khoảng lặng, có đệm, có thể nghe sang câu bên cạnh; không phải phụ đề căn từng chữ. Học sinh vẫn tự đặt đoạn lặp A–B được. Không đưa dữ liệu nhận dạng thô (ASR) lên trang học sinh.
+- Ảnh trang sách: bài `requiresBookPage` hiện ảnh để đối chiếu trước khi nộp; các bài khác chỉ hiện ảnh sách sau khi nộp. Khóa in là đáp án sách gốc; điểm chấm theo `answers` tương tác.
 - Phát âm từ vựng dùng giọng `en-US` của trình duyệt (speechSynthesis) nếu có; không hiển thị phiên âm IPA.

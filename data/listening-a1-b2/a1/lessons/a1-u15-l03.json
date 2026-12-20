@@ -5,8 +5,8 @@
   "activity": 4,
   "audio": "audio/2-57.mp3",
   "durationSec": 138.024,
-  "mappingStatus": "review",
-  "itemCount": 9,
+  "mappingStatus": "auto_matched",
+  "itemCount": 7,
   "file": "lessons/a1-u15-l03.json",
   "level": "A1",
   "topic": "Airports",
@@ -29,54 +29,51 @@
         {
           "id": "a1-u15-l03-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l03-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
     {
       "type": "dictation",
-      "instructionVi": "Ghi số cửa ra máy bay theo thứ tự bảy thông báo.",
+      "instructionVi": "Ghi số cửa của 5 chuyến bay theo thứ tự Athens, Mexico City, Boston, Los Angeles, Tokyo.",
       "template": null,
       "questions": [
         {
           "id": "a1-u15-l03-g2-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l03-g2-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u15-l03-g2-q03",
           "number": 3,
-          "options": []
+          "options": [],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u15-l03-g2-q04",
           "number": 4,
-          "options": []
+          "options": [],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u15-l03-g2-q05",
           "number": 5,
-          "options": []
-        },
-        {
-          "id": "a1-u15-l03-g2-q06",
-          "number": 6,
-          "options": []
-        },
-        {
-          "id": "a1-u15-l03-g2-q07",
-          "number": 7,
-          "options": []
+          "options": [],
+          "segmentId": "s05"
         }
       ]
     }
@@ -103,15 +100,67 @@
     "a1-u15-l03-g2-q05": [
       "17",
       "seventeen"
-    ],
-    "a1-u15-l03-g2-q06": [
-      "3"
-    ],
-    "a1-u15-l03-g2-q07": [
-      "15"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 9.8,
+      "end": 33.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l03-g2-q01",
+        "a1-u15-l03-g1-q01",
+        "a1-u15-l03-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 32.5,
+      "end": 62.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l03-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 60.6,
+      "end": 89.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l03-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 88.2,
+      "end": 112.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l03-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 111.4,
+      "end": 138.02,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l03-g2-q05"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Chỉ chấm năm chuyến nghe được, từ Athens đến Tokyo."
 }

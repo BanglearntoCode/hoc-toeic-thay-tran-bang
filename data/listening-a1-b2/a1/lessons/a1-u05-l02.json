@@ -5,7 +5,7 @@
   "activity": 3,
   "audio": "audio/1-40.mp3",
   "durationSec": 68.436,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u05-l02.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u05-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u05-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -49,5 +51,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 15.44,
+      "end": 24.24,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u05-l02-g1-q01",
+        "a1-u05-l02-g1-q02"
+      ],
+      "text": "And what's the living room like? Quite big."
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

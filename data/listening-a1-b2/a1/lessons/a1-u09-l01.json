@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/2-11.mp3",
   "durationSec": 37.368,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 9,
   "file": "lessons/a1-u09-l01.json",
   "level": "A1",
@@ -34,7 +34,8 @@
             "photography magazine",
             "ladder",
             "paperback"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u09-l01-g1-q02",
@@ -44,7 +45,8 @@
             "photography magazine",
             "coffee table",
             "weekend groceries"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u09-l01-g1-q03",
@@ -54,7 +56,8 @@
             "frying pan",
             "tennis shoes",
             "garden tools"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u09-l01-g1-q04",
@@ -64,7 +67,8 @@
             "garden tools",
             "coffee table",
             "ladder"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u09-l01-g1-q05",
@@ -74,7 +78,8 @@
             "tennis shoes",
             "newspaper",
             "ladder"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u09-l01-g1-q06",
@@ -84,7 +89,8 @@
             "weekend groceries",
             "coffee table",
             "paperback"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u09-l01-g1-q07",
@@ -94,7 +100,8 @@
             "paperback",
             "garden tools",
             "weekend groceries"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u09-l01-g1-q08",
@@ -104,7 +111,8 @@
             "ladder",
             "frying pan",
             "photography magazine"
-          ]
+          ],
+          "segmentId": "s08"
         },
         {
           "id": "a1-u09-l01-g1-q09",
@@ -114,7 +122,8 @@
             "garden tools",
             "newspaper",
             "coffee table"
-          ]
+          ],
+          "segmentId": "s09"
         }
       ]
     }
@@ -150,5 +159,101 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 5.8,
+      "end": 9.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 8.2,
+      "end": 12.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 11.2,
+      "end": 15.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 14.2,
+      "end": 18.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 17.2,
+      "end": 22.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 20.7,
+      "end": 25.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 24.2,
+      "end": 28.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 27.2,
+      "end": 31.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q08"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s09",
+      "start": 30.2,
+      "end": 37.368,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l01-g1-q09"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

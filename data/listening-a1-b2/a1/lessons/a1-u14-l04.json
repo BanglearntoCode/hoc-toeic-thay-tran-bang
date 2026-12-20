@@ -5,7 +5,7 @@
   "activity": 5,
   "audio": "audio/2-51.mp3",
   "durationSec": 86.148,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 10,
   "file": "lessons/a1-u14-l04.json",
   "level": "A1",
@@ -29,99 +29,93 @@
         {
           "id": "a1-u14-l04-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u14-l04-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
     {
       "type": "single_choice",
-      "instructionVi": "Chọn hướng dẫn bảo quản",
+      "instructionVi": "Chọn cách bảo quản được khuyên dùng.",
       "template": null,
       "questions": [
         {
           "id": "a1-u14-l04-g2-q01",
           "number": 1,
           "options": [
-            "wash by hand",
-            "machine wash only",
-            "handwash only",
-            "do not iron"
-          ]
+            "machine wash",
+            "handwash only"
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u14-l04-g2-q02",
           "number": 2,
           "options": [
-            "clean with oil",
-            "machine wash only",
-            "do not iron",
-            "wash in warm water"
-          ]
+            "handwash only",
+            "machine wash only"
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u14-l04-g2-q03",
           "number": 3,
           "options": [
-            "handwash only",
-            "machine wash only",
-            "clean with oil",
+            "wash in hot water",
             "wash in warm water"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u14-l04-g2-q04",
           "number": 4,
           "options": [
-            "do not iron",
-            "wash in warm water",
             "do not dry clean",
-            "wash in washing machine"
-          ]
+            "dry clean only"
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u14-l04-g2-q05",
           "number": 5,
           "options": [
             "do not iron",
-            "wash in warm water",
-            "do not dry clean",
-            "wash by hand"
-          ]
+            "iron after drying"
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u14-l04-g2-q06",
           "number": 6,
           "options": [
-            "do not iron",
-            "do not dry clean",
-            "machine wash only",
-            "clean with oil"
-          ]
+            "clean with oil",
+            "clean with soap"
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u14-l04-g2-q07",
           "number": 7,
           "options": [
-            "machine wash only",
-            "wash in washing machine",
-            "handwash only",
-            "do not iron"
-          ]
+            "wash by hand",
+            "wash in washing machine"
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u14-l04-g2-q08",
           "number": 8,
           "options": [
-            "wash in washing machine",
             "wash by hand",
-            "handwash only",
-            "wash in warm water"
-          ]
+            "use a dishwasher"
+          ],
+          "segmentId": "s08"
         }
       ]
     }
@@ -160,5 +154,93 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 12.2,
+      "end": 22.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l04-g2-q01",
+        "a1-u14-l04-g1-q01",
+        "a1-u14-l04-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 21.2,
+      "end": 30.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l04-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 29.2,
+      "end": 38.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l04-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 37.2,
+      "end": 48.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l04-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 47.2,
+      "end": 57.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l04-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 56.2,
+      "end": 68.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l04-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 67.2,
+      "end": 75.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l04-g2-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 74.2,
+      "end": 86.148,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l04-g2-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

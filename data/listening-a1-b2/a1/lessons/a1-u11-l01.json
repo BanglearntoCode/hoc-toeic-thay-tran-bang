@@ -5,7 +5,7 @@
   "activity": 2,
   "audio": "audio/2-24.mp3",
   "durationSec": 67.248,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u11-l01.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u11-l01-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u11-l01-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -49,5 +51,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 12.74,
+      "end": 28.02,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u11-l01-g1-q01",
+        "a1-u11-l01-g1-q02"
+      ],
+      "text": "I'll be riding a blue moped. I’ve just bought myself a gold sports car."
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

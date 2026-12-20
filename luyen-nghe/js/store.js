@@ -8,7 +8,7 @@
 //  listening-a1-b2:<version>:<studentId>:vocab:<topicId>     từ khó / từ đã thuộc của một chủ đề
 //  listening-a1-b2:syncq:<submissionId>                      hàng đợi gửi điểm (chỉ khi đã bật gửi điểm)
 // <version> là version của course cấp độ (a1/course.json), dự phòng bằng version của manifest.
-import { LN_CONFIG } from './config.js';
+import { LN_CONFIG } from './config.js?v=20261220a';
 
 const P = LN_CONFIG.STORAGE_PREFIX;
 const enc = (s) => encodeURIComponent(String(s ?? '')).replace(/:/g, '%3A');
@@ -78,6 +78,24 @@ export function summary(hist) {
 // ---------- Từ vựng ----------
 export function vocabState(ver, sid, topicId) { const v = readJSON(vocabKey(ver, sid, topicId)); return v && typeof v === 'object' ? { hard: v.hard || [], known: v.known || [], skipped: !!v.skipped } : { hard: [], known: [], skipped: false }; }
 export function saveVocab(ver, sid, topicId, v) { return writeJSON(vocabKey(ver, sid, topicId), v); }
+
+/**
+ * Lịch sử của các version dữ liệu KHÁC version hiện tại (ví dụ V1 1.0.0) cho một bài: chỉ để XEM.
+ * Không bao giờ nạp câu trả lời cũ vào đề mới, không tính vào tiến độ hay điểm của version hiện tại.
+ */
+export function legacyHistories(currentVer, sid, lessonId) {
+  const tail = `:${enc(sid)}:${enc(lessonId)}:history`;
+  const cur = `${P}:${enc(currentVer)}:`;
+  const out = [];
+  for (const k of keys(P + ':')) {
+    if (!k.endsWith(tail) || k.startsWith(cur)) continue;
+    const ver = k.slice(P.length + 1, k.length - tail.length);
+    if (!ver || ver.includes(':')) continue;
+    const h = readJSON(k);
+    if (Array.isArray(h) && h.length) out.push({ version: decodeURIComponent(ver), history: h });
+  }
+  return out.sort((a, b) => a.version.localeCompare(b.version, 'en', { numeric: true }));
+}
 
 export const SYNC_PREFIX = P + ':syncq:';
 

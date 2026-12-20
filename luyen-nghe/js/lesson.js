@@ -2,12 +2,12 @@
 // - Render groups đúng thứ tự trong JSON; single_choice lưu chuỗi phương án nguyên văn; dictation/cloze lưu chuỗi người học nhập.
 // - Trước khi nộp KHÔNG hiển thị đáp án, transcript hay khóa (chỉ ảnh trang sách khi requiresBookPage).
 // - Chấm bằng grade(lesson, responses[, wrongIds]) của grade.mjs; luyện câu sai không ghi đè điểm toàn bài.
-import * as S from './store.js';
-import { lessonAccess } from './config.js';
-import { resolveAsset } from './data.js';
-import { createPlayer, stopActivePlayer } from './player.js';
-import { el, icon, mmss, fmtDuration, fmtDate, fmtScore, pct, modal, toast, pageThumb } from './dom.js';
-import * as Sync from './sync.js';
+import * as S from './store.js?v=20261220a';
+import { lessonAccess } from './config.js?v=20261220a';
+import { resolveAsset } from './data.js?v=20261220a';
+import { createPlayer, stopActivePlayer } from './player.js?v=20261220a';
+import { el, icon, mmss, fmtDuration, fmtDate, fmtScore, pct, modal, toast, pageThumb } from './dom.js?v=20261220a';
+import * as Sync from './sync.js?v=20261220a';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -32,6 +32,8 @@ const inputAttrs = { type: 'text', autocomplete: 'off', autocapitalize: 'off', a
 export function renderGroups(lesson, opts) {
   const { mode, only, responses = {}, onInput } = opts;
   const review = mode === 'review';
+  const segBtn = (q, label) => (review && opts.segmentButton ? opts.segmentButton(q, label) : null);
+  const segText = (q) => (review && opts.segmentText ? opts.segmentText(q) : null);
   const wrap = el('div', { class: 'ln-groups' });
   const answerOf = (id) => (lesson.answers[id] || []);
   const mark = (id) => {
@@ -71,10 +73,21 @@ export function renderGroups(lesson, opts) {
           p.append(el('span', { class: 'ln-blank-wrap is-ro' + (ctx ? ' is-ctx' : '') },
             el('span', { class: 'ln-blank-n', 'aria-hidden': 'true' }, q.number),
             el('span', { class: 'ln-blank-val', 'aria-label': label + ': ' + (given || 'bỏ trống') }, given || '—'),
-            review && (!only || only.has(q.id)) ? mark(q.id) : null));
+            review && (!only || only.has(q.id)) ? mark(q.id) : null,
+            review && (!only || only.has(q.id)) ? segBtn(q, label) : null));
         }
       });
       sec.append(p);
+      if (review) {
+        // Trích đoạn lời nghe (nếu dữ liệu có) cho các ô của đoạn văn, mỗi đoạn một lần, theo thứ tự ô
+        const seen = new Set(), texts = [];
+        for (const q of g.questions) {
+          if (only && !only.has(q.id)) continue;
+          const t = opts.segmentOf && opts.segmentOf(q);
+          if (t && t.text && !seen.has(t.id)) { seen.add(t.id); texts.push(t.text); }
+        }
+        if (texts.length) sec.append(el('div', { class: 'ln-seg-texts' }, el('p', { class: 'ln-muted ln-small' }, 'Trích đoạn lời nghe:'), texts.map((t) => el('p', { class: 'ln-seg-text', lang: 'en' }, t))));
+      }
     } else if (g.type === 'single_choice') {
       for (const q of qs) {
         const name = 'ln-r-' + q.id;
@@ -90,7 +103,7 @@ export function renderGroups(lesson, opts) {
           opts2.append(el('label', { for: id, class: 'ln-opt' + (review && checked ? (isKey ? ' is-ok' : ' is-bad') : '') + (isKey ? ' is-key' : '') }, inp, el('span', { lang: 'en' }, o)));
         });
         fs.append(opts2);
-        if (review) fs.append(mark(q.id));
+        if (review) fs.append(el('div', { class: 'ln-review-row' }, mark(q.id), segBtn(q, (lesson.groups.length > 1 ? `Phần ${gi + 1}, ` : '') + `câu ${q.number}`)), segText(q));
         sec.append(fs);
       }
     } else {
@@ -103,8 +116,15 @@ export function renderGroups(lesson, opts) {
           el('label', { for: id, class: 'ln-dict-n' }, label),
           review
             ? el('span', { class: 'ln-dict-val', id }, String(responses[q.id] ?? '') || '—')
-            : (() => { const inp = el('input', { ...inputAttrs, class: 'ln-input ln-dict-in', id, 'data-qid': q.id, value: responses[q.id] ?? '' }); inp.addEventListener('input', () => onInput(q.id, inp.value)); return inp; })(),
-          mark(q.id)));
+            : (() => {
+              // Câu dictation có options (ví dụ Unit 2 Names đọc theo cột): vẫn là ô nhập chữ, các phương án hiện làm gợi ý + datalist.
+              const hasOpts = (q.options || []).length > 0;
+              const inp = el('input', { ...inputAttrs, class: 'ln-input ln-dict-in', id, 'data-qid': q.id, value: responses[q.id] ?? '', list: hasOpts ? id + '-dl' : null, 'aria-describedby': hasOpts ? id + '-hint' : null });
+              inp.addEventListener('input', () => onInput(q.id, inp.value));
+              return hasOpts ? [inp, el('datalist', { id: id + '-dl' }, q.options.map((o) => el('option', { value: o }))),
+                el('span', { class: 'ln-dict-hint ln-small ln-muted', id: id + '-hint', lang: 'en' }, q.options.join(' · '))] : inp;
+            })(),
+          mark(q.id), segBtn(q, label), segText(q)));
       }
       sec.append(ol);
     }
@@ -133,11 +153,27 @@ function lessonHeader(ctx, extra) {
       el('li', {}, 'Activity ', meta.activity),
       el('li', {}, meta.itemCount, ' câu'),
       el('li', {}, mmss(meta.durationSec)),
-      acc.label ? el('li', {}, el('span', { class: 'ln-badge is-' + acc.status }, acc.label)) : null),
+      (acc.badges || []).map((b) => el('li', {}, el('span', { class: 'ln-badge ' + b.cls }, b.text))),
+      acc.label ? el('li', {}, el('span', { class: 'ln-badge is-locked' }, acc.label)) : null),
     extra || null);
 }
 
-/** Trang khóa: bài review / unassigned / thiếu audio. */
+/** Lịch sử của version dữ liệu cũ (V1): CHỈ XEM, không nạp đáp án cũ vào đề hiện tại. */
+function legacyBlock(ctx) {
+  const list = S.legacyHistories(ctx.version, ctx.profile.id, ctx.lesson.id);
+  if (!list.length) return null;
+  return el('details', { class: 'ln-card ln-legacy' },
+    el('summary', {}, 'Lịch sử bản cũ (chỉ xem): ', list.map((x) => `V${x.version} · ${x.history.length} lần nộp`).join(' · ')),
+    el('p', { class: 'ln-muted ln-small' }, 'Đề và đáp án đã được cập nhật lên bản ' + ctx.version + '. Điểm bản cũ giữ lại để em xem, không chuyển sang đề mới và không tính vào tiến độ hiện tại.'),
+    list.map((x) => el('div', { class: 'ln-table-wrap' }, el('table', { class: 'ln-table' },
+      el('caption', { class: 'ln-small' }, 'Bản ' + x.version),
+      el('thead', {}, el('tr', {}, ['Thời gian', 'Kiểu', 'Đúng', 'Điểm'].map((h) => el('th', { scope: 'col' }, h)))),
+      el('tbody', {}, x.history.slice().reverse().map((a) => el('tr', {},
+        el('td', {}, fmtDate(a.submittedAt)), el('td', {}, a.mode === 'wrong' ? 'Luyện sai' : 'Cả bài'),
+        el('td', {}, `${a.correct}/${a.total}`), el('td', {}, fmtScore(a.score)))))))));
+}
+
+/** Trang khóa: bài chưa mở luyện / thiếu audio. */
 export function renderLocked(ctx) {
   const acc = lessonAccess(ctx.entry.meta);
   return el('div', {}, lessonHeader(ctx),
@@ -191,7 +227,9 @@ export function renderWork(ctx, mode = 'full') {
   const acc = lessonAccess(entry.meta);
   const root = el('div', { class: 'ln-work' });
   const notes = [];
-  if (acc.label) notes.push(el('p', { class: 'ln-alert ln-alert-warn' }, el('strong', {}, acc.label + '. '), acc.note));
+  // Nhãn giọng máy hiện TRƯỚC khi nghe; reviewNoteVi KHÔNG hiện trước khi nộp (có thể lộ đáp án).
+  if (acc.synthetic) notes.push(el('p', { class: 'ln-alert ln-alert-warn ln-synth-note' }, el('strong', {}, 'Giọng máy • Bài bổ sung. '), acc.note));
+  else if (acc.note) notes.push(el('p', { class: 'ln-alert ln-alert-info' }, acc.note));
   if (!fresh && Object.keys(responses).length) {
     notes.push(el('p', { class: 'ln-alert ln-alert-ok' }, 'Đã khôi phục bài làm dở' + (saved.updatedAt ? ' lúc ' + fmtDate(saved.updatedAt) : '') + (draft.audioTime > 1 ? ', audio tiếp từ ' + mmss(draft.audioTime) : '') + '. ',
       el('button', { type: 'button', class: 'ln-linkbtn', onclick: () => { S.clearDraft(version, sid, draftId); ctx.go(location.hash, true); } }, 'Xóa và làm lại từ đầu')));
@@ -204,6 +242,7 @@ export function renderWork(ctx, mode = 'full') {
     vs && vs.hard.length ? el('span', { class: 'ln-muted ln-small' }, ` · ${vs.hard.length} từ khó đã lưu`) : null) : null;
 
   root.append(lessonHeader(ctx, vocabLink), ...notes);
+  if (mode === 'full') { const lg = legacyBlock(ctx); if (lg) root.append(lg); }
 
   if (lesson.requiresBookPage) {
     root.append(el('div', { class: 'ln-card' }, pagesBlock(course, lesson.bookPages, 'Trang sách để đối chiếu'),
@@ -310,7 +349,7 @@ export function renderResult(ctx) {
       el('p', {}, el('strong', {}, `Bỏ trống (${blanks.length}): `), labelList(blanks)),
       el('p', {}, el('strong', {}, `Sai (${wrongNotBlank.length}): `), labelList(wrongNotBlank)),
       a.mode === 'wrong' ? el('p', { class: 'ln-muted ln-small' }, 'Lần luyện câu sai chỉ chấm các mục đã sai, không thay đổi điểm toàn bài.') : null,
-      a.mappingStatus === 'provisional' ? el('p', { class: 'ln-muted ln-small' }, 'Bài luyện thử: audio đang được đối chiếu với đề in.') : null,
+      el('p', { class: 'ln-muted ln-small' }, 'Bài luyện tập: đề và audio được đối chiếu tự động bằng máy, chưa được giáo viên duyệt cho thi; điểm chỉ dùng để tự luyện.'),
       syncP,
       el('div', { class: 'ln-actions' },
         el('a', { class: 'btn', href: `#/${level.id}/bai/${lesson.id}`, onclick: () => S.clearDraft(version, profile.id, lesson.id) }, icon('retry'), ' Làm lại cả bài'),
@@ -318,22 +357,45 @@ export function renderResult(ctx) {
         ctx.nextId ? el('a', { class: 'btn btn-outline', href: `#/${level.id}/bai/${ctx.nextId}` }, 'Bài kế tiếp ', icon('arrow')) : null,
         el('a', { class: 'btn btn-ghost', href: `#/${level.id}?unit=${encodeURIComponent(entry.unit.id)}` }, icon('back'), ' Về Unit'))));
 
+  // Nghe lại đoạn: question.segmentId → lesson.segments[].id (nhiều câu có thể chung một đoạn, không giả định 1-1).
+  const segById = new Map((lesson.segments || []).map((sg) => [sg.id, sg]));
+  const segmentOf = (q) => (q && q.segmentId && segById.get(q.segmentId)) || null;
+  const player = createPlayer({ src: resolveAsset(course, lesson.audio), title: lesson.titleVi, durationHint: lesson.durationSec });
+  let activeSegBtn = null;
+  const resetSegBtn = (b) => { if (!b) return; b.setAttribute('aria-pressed', 'false'); b.classList.remove('is-playing'); b.lastChild.textContent = 'Nghe lại đoạn này'; };
+  const segmentButton = (q, label) => {
+    const sg = segmentOf(q);
+    if (!sg || !(Number(sg.end) > Number(sg.start))) return null;
+    const b = el('button', { type: 'button', class: 'ln-segbtn', 'aria-pressed': 'false', 'data-seg': sg.id,
+      'aria-label': `Nghe lại đoạn này (${label}, ${mmss(sg.start)}–${mmss(sg.end)})`, title: `${mmss(sg.start)}–${mmss(sg.end)} (mốc ước lượng)` },
+      icon('headphones'), el('span', {}, 'Nghe lại đoạn này'));
+    b.addEventListener('click', () => {
+      if (activeSegBtn === b) { player.cancelSegment(); player.pause(); return; }
+      const prev = activeSegBtn; activeSegBtn = null; resetSegBtn(prev);
+      player.cancelSegment();
+      activeSegBtn = b; b.setAttribute('aria-pressed', 'true'); b.classList.add('is-playing'); b.lastChild.textContent = 'Đang phát… (bấm để dừng)';
+      player.playSegment(sg.start, sg.end, () => { if (activeSegBtn === b) { activeSegBtn = null; resetSegBtn(b); } });
+    });
+    return b;
+  };
+  const segmentText = (q) => { const sg = segmentOf(q); return sg && sg.text ? el('p', { class: 'ln-seg-text', lang: 'en' }, el('span', { class: 'ln-muted ln-small' }, 'Trích đoạn: '), sg.text) : null; };
+
   // Chữa bài: đáp án từng ô cạnh bài làm
   const onlyScored = a.mode === 'wrong' ? scored : null;
   root.append(el('section', { class: 'ln-card', 'aria-labelledby': 'ln-review-h' },
     el('h2', { id: 'ln-review-h', class: 'ln-h2' }, 'Chữa bài'),
-    el('p', { class: 'ln-muted ln-small' }, 'Đáp án tương tác lấy từ dữ liệu answers của bài (có thể gồm cả các cách viết được chấp nhận).'),
-    renderGroups(lesson, { mode: 'review', only: onlyScored, responses: a.responses || {}, wrong })));
+    el('p', { class: 'ln-muted ln-small' }, 'Đáp án tương tác lấy từ dữ liệu answers của bài (có thể gồm cả các cách viết được chấp nhận). Nút “Nghe lại đoạn này” phát đoạn audio chứa câu đó rồi tự dừng; mốc thời gian là ước lượng, có thể nghe lẫn sang câu bên cạnh.'),
+    lesson.reviewNoteVi ? el('p', { class: 'ln-alert ln-alert-info ln-review-note' }, el('strong', {}, 'Ghi chú bài: '), lesson.reviewNoteVi) : null,
+    renderGroups(lesson, { mode: 'review', only: onlyScored, responses: a.responses || {}, wrong, segmentButton, segmentText, segmentOf })));
 
-  // Nghe lại: player + lặp A–B tự chọn (chưa có mốc thời gian từng câu)
-  const player = createPlayer({ src: resolveAsset(course, lesson.audio), title: lesson.titleVi, durationHint: lesson.durationSec });
+  // Nghe lại: player + lặp A–B tự chọn
   root.append(el('section', { class: 'ln-card' }, el('h2', { class: 'ln-h2' }, 'Nghe lại'),
-    el('p', { class: 'ln-muted ln-small' }, 'Dùng nút A và B trên thanh audio để tự chọn đoạn cần nghe nhắc lại. Bài chưa có mốc thời gian từng câu.')));
+    el('p', { class: 'ln-muted ln-small' }, 'Dùng nút A và B trên thanh audio để tự chọn đoạn cần nghe nhắc lại, hoặc bấm “Nghe lại đoạn này” cạnh từng câu ở phần chữa bài.')));
   root.append(player.el); root.classList.add('has-player');
 
   root.append(el('section', { class: 'ln-card', 'aria-labelledby': 'ln-pages-h' },
     el('h2', { id: 'ln-pages-h', class: 'ln-h2' }, 'Transcript, khóa in và trang sách'),
-    el('p', { class: 'ln-muted ln-small' }, 'Khóa in (answer key) là đáp án của bài gốc trong sách; bài trên web có thể đã rút gọn hoặc đổi dạng, nên điểm được chấm theo đáp án tương tác ở trên.'),
+    el('p', { class: 'ln-muted ln-small' }, 'Khóa in (answer key) là đáp án của bài gốc trong sách; bài trên web có thể đã rút gọn, đổi dạng hoặc sửa theo audio, nên điểm được chấm theo đáp án tương tác ở trên. Ảnh nguyên trang có thể có thêm nội dung không có trong audio. Bấm vào ảnh để phóng to.'),
     pagesBlock(course, lesson.transcriptPages, 'Transcript'),
     pagesBlock(course, lesson.keyPages, 'Khóa in'),
     pagesBlock(course, lesson.bookPages, 'Trang sách')));
@@ -353,6 +415,7 @@ export function renderResult(ctx) {
         el('td', {}, fmtDate(x.submittedAt)), el('td', {}, x.mode === 'full' ? 'Cả bài #' + x.attemptNo : 'Luyện sai'),
         el('td', {}, `${x.correct}/${x.total}`), el('td', {}, fmtScore(x.score)), el('td', {}, x.playCount))))))));
 
+  const lg = legacyBlock(ctx); if (lg) root.append(lg);
   root.dispose = () => { off(); player.destroy(); };
   return root;
 }

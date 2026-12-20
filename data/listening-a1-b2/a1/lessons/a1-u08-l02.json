@@ -5,7 +5,7 @@
   "activity": 3,
   "audio": "audio/2-05.mp3",
   "durationSec": 77.76,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 9,
   "file": "lessons/a1-u08-l02.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u08-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u08-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -51,7 +53,8 @@
             "settee",
             "rucksack",
             "typewriter"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u08-l02-g2-q02",
@@ -61,7 +64,8 @@
             "settee",
             "suitcase",
             "family car"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u08-l02-g2-q03",
@@ -71,7 +75,8 @@
             "typewriter",
             "rucksack",
             "settee"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u08-l02-g2-q04",
@@ -81,7 +86,8 @@
             "typewriter",
             "settee",
             "rucksack"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u08-l02-g2-q05",
@@ -91,7 +97,8 @@
             "rucksack",
             "coffee table",
             "family car"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u08-l02-g2-q06",
@@ -101,7 +108,8 @@
             "suitcase",
             "settee",
             "trainers"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u08-l02-g2-q07",
@@ -111,7 +119,8 @@
             "coffee table",
             "rucksack",
             "suitcase"
-          ]
+          ],
+          "segmentId": "s07"
         }
       ]
     }
@@ -148,5 +157,83 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 10.2,
+      "end": 20.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l02-g2-q01",
+        "a1-u08-l02-g1-q01",
+        "a1-u08-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 19.2,
+      "end": 31.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l02-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 30.0,
+      "end": 39.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l02-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 38.2,
+      "end": 50.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l02-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 49.2,
+      "end": 58.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l02-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 56.7,
+      "end": 67.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l02-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 65.8,
+      "end": 77.76,
+      "method": "cue",
+      "questionIds": [
+        "a1-u08-l02-g2-q07"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

@@ -1,14 +1,15 @@
 // Bộ gửi điểm của khóa Luyện nghe, TÁCH khỏi việc chấm (chấm luôn chạy trên trình duyệt bằng grade.mjs).
-// - Tắt mặc định. Chỉ gửi khi config.js có SYNC_ENABLED = true + SYNC_ENDPOINT riêng VÀ bài đã "verified".
+// - Tắt mặc định. Chỉ gửi khi config.js có SYNC_ENABLED = true + SYNC_ENDPOINT riêng VÀ bài có officialScoring === true, mappingStatus "verified".
 // - Chưa cấu hình → chỉ lưu trên thiết bị, không gọi endpoint của khóa khác.
 // - Mỗi lần nộp có submissionId duy nhất; hàng đợi theo submissionId để chống gửi trùng, máy chủ cũng nên chống trùng theo id này.
 // - Lỗi mạng không chặn học sinh xem điểm; tự thử lại có giới hạn.
-import { LN_CONFIG as CFG, syncConfigured } from './config.js';
-import * as S from './store.js';
+import { LN_CONFIG as CFG, syncConfigured } from './config.js?v=20261220a';
+import * as S from './store.js?v=20261220a';
 
 const qkey = (id) => S.SYNC_PREFIX + id;
 
-export const canSend = (lessonMeta) => syncConfigured() && !!lessonMeta && lessonMeta.mappingStatus === 'verified';
+// Chỉ bài đã được giáo viên duyệt cho chấm chính thức: officialScoring === true VÀ mappingStatus === "verified".
+export const canSend = (lessonMeta) => syncConfigured() && !!lessonMeta && lessonMeta.officialScoring === true && lessonMeta.mappingStatus === 'verified';
 
 export function buildPayload(a) {
   return {
@@ -97,7 +98,7 @@ export function startSync() {
 export function syncLabel(st) {
   switch (st.state) {
     case 'off': return 'Đã lưu trên máy này. Khóa này chưa bật gửi điểm cho giáo viên.';
-    case 'practice': return 'Đã lưu trên máy này. Bài luyện thử (audio đang đối chiếu) nên không gửi vào báo cáo chính thức.';
+    case 'practice': return 'Đã lưu trên máy này. Đây là bài luyện tập (chưa được giáo viên duyệt cho chấm chính thức) nên không gửi điểm.';
     case 'pending': case 'sending': return 'Đã lưu trên máy này · Đang gửi điểm cho giáo viên…';
     case 'confirmed': return 'Đã lưu trên máy này · Giáo viên đã nhận điểm' + (st.duplicate ? ' (đã có từ trước)' : '') + '.';
     case 'error': return 'Đã lưu trên máy này · Chưa gửi được (' + (st.lastError || 'lỗi') + '), sẽ tự thử lại.';

@@ -5,7 +5,7 @@
   "activity": 5,
   "audio": "audio/1-50.mp3",
   "durationSec": 77.76,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 3,
   "file": "lessons/a1-u06-l05.json",
   "level": "A1",
@@ -32,7 +32,8 @@
             "Paris",
             "Madrid",
             "London"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u06-l05-g1-q02",
@@ -41,7 +42,8 @@
             "Madrid",
             "London",
             "Paris"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u06-l05-g1-q03",
@@ -50,7 +52,8 @@
             "Paris",
             "Madrid",
             "London"
-          ]
+          ],
+          "segmentId": "s01"
         }
       ]
     }
@@ -68,5 +71,23 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 17,
+      "end": 31,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l05-g1-q01",
+        "a1-u06-l05-g1-q02",
+        "a1-u06-l05-g1-q03"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

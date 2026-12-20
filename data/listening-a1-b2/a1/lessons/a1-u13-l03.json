@@ -5,7 +5,7 @@
   "activity": 4,
   "audio": "audio/2-43.mp3",
   "durationSec": 63.072,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u13-l03.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u13-l03-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u13-l03-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -49,5 +51,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 9.06,
+      "end": 16.12,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u13-l03-g1-q01",
+        "a1-u13-l03-g1-q02"
+      ],
+      "text": "It’s a nice day and it’s not very windy."
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

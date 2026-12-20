@@ -3,9 +3,9 @@
   "titleVi": "Quyết định mua sắm",
   "topicId": "a1-u06-t2",
   "activity": 3,
-  "audio": "audio/1-53.mp3",
-  "durationSec": 109.116,
-  "mappingStatus": "provisional",
+  "audio": "audio/fix-53.mp3",
+  "durationSec": 110.448,
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u06-l08.json",
   "level": "A1",
@@ -28,18 +28,20 @@
         {
           "id": "a1-u06-l08-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u06-l08-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
     {
       "type": "single_choice",
-      "instructionVi": "Người nói sẽ quyết định thế nào?",
+      "instructionVi": "Chọn quyết định cuối cùng cho từng món ban đầu (sofa, television, fridge, car, dress, coat).",
       "template": null,
       "questions": [
         {
@@ -49,7 +51,8 @@
             "buy it",
             "buy something else",
             "buy nothing"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u06-l08-g2-q02",
@@ -58,7 +61,8 @@
             "buy it",
             "buy nothing",
             "buy something else"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u06-l08-g2-q03",
@@ -67,7 +71,8 @@
             "buy something else",
             "buy it",
             "buy nothing"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u06-l08-g2-q04",
@@ -76,7 +81,8 @@
             "buy nothing",
             "buy it",
             "buy something else"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u06-l08-g2-q05",
@@ -85,7 +91,8 @@
             "buy it",
             "buy something else",
             "buy nothing"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u06-l08-g2-q06",
@@ -94,7 +101,8 @@
             "buy something else",
             "buy nothing",
             "buy it"
-          ]
+          ],
+          "segmentId": "s06"
         }
       ]
     }
@@ -127,5 +135,73 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 15.8,
+      "end": 31.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l08-g2-q01",
+        "a1-u06-l08-g1-q01",
+        "a1-u06-l08-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 29.8,
+      "end": 44.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l08-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 43.0,
+      "end": 59.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l08-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 58.2,
+      "end": 80.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l08-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 78.7,
+      "end": 95.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l08-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 94.2,
+      "end": 110.448,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l08-g2-q06"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "edited",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Bỏ đầu track 53 lặp lại bài đổi séc, nối phần mua hàng với track 54."
 }

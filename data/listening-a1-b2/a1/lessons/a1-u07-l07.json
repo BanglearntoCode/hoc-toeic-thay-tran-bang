@@ -3,10 +3,10 @@
   "titleVi": "Thói quen tập thể dục",
   "topicId": "a1-u07-t2",
   "activity": 1,
-  "audio": null,
-  "durationSec": null,
-  "mappingStatus": "unassigned",
-  "itemCount": 2,
+  "audio": "audio/tts-exercise.mp3",
+  "durationSec": 64.261224,
+  "mappingStatus": "supplement",
+  "itemCount": 9,
   "file": "lessons/a1-u07-l07.json",
   "level": "A1",
   "topic": "Exercise",
@@ -29,14 +29,100 @@
         {
           "id": "a1-u07-l07-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u07-l07-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         }
       ]
+    },
+    {
+      "type": "single_choice",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u07-l07-g2-q01",
+          "number": 1,
+          "options": [
+            "swimming",
+            "tennis and basketball",
+            "cycling",
+            "running"
+          ],
+          "segmentId": "s02"
+        },
+        {
+          "id": "a1-u07-l07-g2-q02",
+          "number": 2,
+          "options": [
+            "home exercise",
+            "swimming",
+            "tennis and basketball",
+            "running"
+          ],
+          "segmentId": "s03"
+        },
+        {
+          "id": "a1-u07-l07-g2-q03",
+          "number": 3,
+          "options": [
+            "cycling",
+            "walking",
+            "home exercise",
+            "tennis and basketball"
+          ],
+          "segmentId": "s04"
+        },
+        {
+          "id": "a1-u07-l07-g2-q04",
+          "number": 4,
+          "options": [
+            "gym workouts",
+            "home exercise",
+            "cycling",
+            "swimming"
+          ],
+          "segmentId": "s05"
+        },
+        {
+          "id": "a1-u07-l07-g2-q05",
+          "number": 5,
+          "options": [
+            "walking",
+            "gym workouts",
+            "running",
+            "tennis and basketball"
+          ],
+          "segmentId": "s06"
+        },
+        {
+          "id": "a1-u07-l07-g2-q06",
+          "number": 6,
+          "options": [
+            "swimming",
+            "running",
+            "cycling",
+            "tennis and basketball"
+          ],
+          "segmentId": "s07"
+        },
+        {
+          "id": "a1-u07-l07-g2-q07",
+          "number": 7,
+          "options": [
+            "cycling",
+            "home exercise",
+            "gym workouts",
+            "running"
+          ],
+          "segmentId": "s08"
+        }
+      ],
+      "instructionVi": "Chọn cách rèn luyện sức khỏe của từng người."
     }
   ],
   "answers": {
@@ -46,9 +132,116 @@
     "a1-u07-l07-g1-q02": [
       "three",
       "3"
+    ],
+    "a1-u07-l07-g2-q01": [
+      "swimming"
+    ],
+    "a1-u07-l07-g2-q02": [
+      "tennis and basketball"
+    ],
+    "a1-u07-l07-g2-q03": [
+      "walking"
+    ],
+    "a1-u07-l07-g2-q04": [
+      "cycling"
+    ],
+    "a1-u07-l07-g2-q05": [
+      "gym workouts"
+    ],
+    "a1-u07-l07-g2-q06": [
+      "running"
+    ],
+    "a1-u07-l07-g2-q07": [
+      "home exercise"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.35,
+      "end": 6.78,
+      "method": "synthesis",
+      "questionIds": [],
+      "text": "Exercise. Activity one. How do these people keep fit? Listen and choose the best answer."
+    },
+    {
+      "id": "s02",
+      "start": 8.98,
+      "end": 14.94,
+      "method": "synthesis",
+      "questionIds": [
+        "a1-u07-l07-g2-q01",
+        "a1-u07-l07-g1-q01",
+        "a1-u07-l07-g1-q02"
+      ],
+      "text": "Well, I go to the pool at least three times a week. It really keeps me fit."
+    },
+    {
+      "id": "s03",
+      "start": 17.14,
+      "end": 23.81,
+      "method": "synthesis",
+      "questionIds": [
+        "a1-u07-l07-g2-q02"
+      ],
+      "text": "I play tennis about twice a week in the summer. Then, in the winter, I play basketball."
+    },
+    {
+      "id": "s04",
+      "start": 26.01,
+      "end": 31.5,
+      "method": "synthesis",
+      "questionIds": [
+        "a1-u07-l07-g2-q03"
+      ],
+      "text": "I like to take long walks. And I walk to work whenever I can."
+    },
+    {
+      "id": "s05",
+      "start": 33.7,
+      "end": 39.24,
+      "method": "synthesis",
+      "questionIds": [
+        "a1-u07-l07-g2-q04"
+      ],
+      "text": "I cycle. I often ride twenty miles or so. I love it."
+    },
+    {
+      "id": "s06",
+      "start": 41.44,
+      "end": 46.84,
+      "method": "synthesis",
+      "questionIds": [
+        "a1-u07-l07-g2-q05"
+      ],
+      "text": "I belong to a gym. I go there for a good workout twice a week."
+    },
+    {
+      "id": "s07",
+      "start": 49.05,
+      "end": 53.83,
+      "method": "synthesis",
+      "questionIds": [
+        "a1-u07-l07-g2-q06"
+      ],
+      "text": "I’m a jogger. I run every day after work for an hour."
+    },
+    {
+      "id": "s08",
+      "start": 56.03,
+      "end": 61.86,
+      "method": "synthesis",
+      "questionIds": [
+        "a1-u07-l07-g2-q07"
+      ],
+      "text": "I exercise at home every day. I don’t like playing sports very much."
+    }
+  ],
+  "audioType": "synthetic",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Giọng máy đọc lại nội dung Exercise theo trang 73."
 }

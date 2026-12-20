@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/1-51.mp3",
   "durationSec": 75.888,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 4,
   "file": "lessons/a1-u06-l06.json",
   "level": "A1",
@@ -22,48 +22,52 @@
   "groups": [
     {
       "type": "single_choice",
-      "instructionVi": "Xác định phương thức thanh toán",
+      "instructionVi": "Chọn cách thanh toán cuối cùng của mỗi người.",
       "template": null,
       "questions": [
         {
           "id": "a1-u06-l06-g1-q01",
           "number": 1,
           "options": [
-            "Barclaycard",
+            "Access",
             "personal cheque",
-            "credit card",
-            "Access"
-          ]
+            "cash",
+            "Barclaycard"
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u06-l06-g1-q02",
           "number": 2,
           "options": [
-            "credit card",
-            "Access",
             "personal cheque",
+            "cash",
+            "Access",
             "Barclaycard"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u06-l06-g1-q03",
           "number": 3,
           "options": [
-            "Access",
-            "personal cheque",
             "Barclaycard",
+            "Access",
+            "American Express",
             "cash"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u06-l06-g1-q04",
           "number": 4,
           "options": [
             "Barclaycard",
+            "American Express",
             "personal cheque",
-            "credit card",
             "Access"
-          ]
+          ],
+          "segmentId": "s04"
         }
       ]
     }
@@ -84,5 +88,51 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 14.2,
+      "end": 28.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l06-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 27.2,
+      "end": 43.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l06-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 42.2,
+      "end": 63.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l06-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 62.2,
+      "end": 75.888,
+      "method": "cue",
+      "questionIds": [
+        "a1-u06-l06-g1-q04"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

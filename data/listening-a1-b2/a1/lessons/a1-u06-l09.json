@@ -3,9 +3,9 @@
   "titleVi": "Hỏi giá và trả giá",
   "topicId": "a1-u06-t2",
   "activity": 4,
-  "audio": "audio/1-54.mp3",
-  "durationSec": 63.756,
-  "mappingStatus": "provisional",
+  "audio": "audio/fix-54.mp3",
+  "durationSec": 61.596,
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u06-l09.json",
   "level": "A1",
@@ -28,12 +28,14 @@
         {
           "id": "a1-u06-l09-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u06-l09-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -48,5 +50,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 6.64,
+      "end": 19.24,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u06-l09-g1-q01",
+        "a1-u06-l09-g1-q02"
+      ],
+      "text": "How much is the camera? Do you have anything cheaper?"
+    }
+  ],
+  "audioType": "edited",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Tách câu hỏi về giá từ đầu track 55."
 }

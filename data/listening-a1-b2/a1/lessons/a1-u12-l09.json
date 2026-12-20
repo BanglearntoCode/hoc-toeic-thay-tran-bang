@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/2-39.mp3",
   "durationSec": 110.304,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u12-l09.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u12-l09-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u12-l09-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -49,5 +51,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 12.7,
+      "end": 24.14,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u12-l09-g1-q01",
+        "a1-u12-l09-g1-q02"
+      ],
+      "text": "And did you go to college? No, just secondary school."
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

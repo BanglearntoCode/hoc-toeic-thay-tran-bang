@@ -5,7 +5,7 @@
   "activity": 4,
   "audio": "audio/2-26.mp3",
   "durationSec": 103.716,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u11-l03.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u11-l03-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u11-l03-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -46,32 +48,38 @@
         {
           "id": "a1-u11-l03-g2-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u11-l03-g2-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u11-l03-g2-q03",
           "number": 3,
-          "options": []
+          "options": [],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u11-l03-g2-q04",
           "number": 4,
-          "options": []
+          "options": [],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u11-l03-g2-q05",
           "number": 5,
-          "options": []
+          "options": [],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u11-l03-g2-q06",
           "number": 6,
-          "options": []
+          "options": [],
+          "segmentId": "s06"
         }
       ]
     }
@@ -91,7 +99,7 @@
       "5"
     ],
     "a1-u11-l03-g2-q03": [
-      "60"
+      "30"
     ],
     "a1-u11-l03-g2-q04": [
       "20"
@@ -105,5 +113,73 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 19.2,
+      "end": 34.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l03-g2-q01",
+        "a1-u11-l03-g1-q01",
+        "a1-u11-l03-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 33.2,
+      "end": 47.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l03-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 46.2,
+      "end": 63.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l03-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 62.2,
+      "end": 79.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l03-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 78.2,
+      "end": 92.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l03-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 91.2,
+      "end": 103.716,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l03-g2-q06"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Tuyến đến bảo tàng chạy mỗi nửa giờ. Đã sửa thành 30 phút."
 }

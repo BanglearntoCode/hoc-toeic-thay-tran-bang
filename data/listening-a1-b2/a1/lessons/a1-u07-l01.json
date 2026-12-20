@@ -3,9 +3,9 @@
   "titleVi": "Phân biệt tên bộ phận cơ thể",
   "topicId": "a1-u07-t1",
   "activity": 2,
-  "audio": "audio/1-55.mp3",
-  "durationSec": 70.2,
-  "mappingStatus": "provisional",
+  "audio": "audio/fix-55.mp3",
+  "durationSec": 70.452,
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u07-l01.json",
   "level": "A1",
@@ -34,7 +34,8 @@
             "throat",
             "nose",
             "neck"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u07-l01-g1-q02",
@@ -44,7 +45,8 @@
             "wrist",
             "nose",
             "throat"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u07-l01-g1-q03",
@@ -54,7 +56,8 @@
             "leg",
             "hips",
             "neck"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u07-l01-g1-q04",
@@ -64,7 +67,8 @@
             "leg",
             "hair",
             "nose"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u07-l01-g1-q05",
@@ -74,7 +78,8 @@
             "ears",
             "hips",
             "throat"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u07-l01-g1-q06",
@@ -84,7 +89,8 @@
             "hips",
             "hair",
             "wrist"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u07-l01-g1-q07",
@@ -94,7 +100,8 @@
             "ears",
             "wrist",
             "leg"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u07-l01-g1-q08",
@@ -104,7 +111,8 @@
             "leg",
             "ears",
             "throat"
-          ]
+          ],
+          "segmentId": "s08"
         }
       ]
     }
@@ -137,5 +145,91 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 13.2,
+      "end": 23.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l01-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 22.2,
+      "end": 31.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l01-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 30.2,
+      "end": 38.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l01-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 36.7,
+      "end": 45.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l01-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 43.6,
+      "end": 51.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l01-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 50.0,
+      "end": 57.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l01-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 55.6,
+      "end": 64.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l01-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 62.7,
+      "end": 70.45,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l01-g1-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "edited",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Ghép cuối track 55, track 56 và đầu track 57 để có đủ tám từ."
 }

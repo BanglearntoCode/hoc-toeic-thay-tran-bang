@@ -5,8 +5,8 @@
   "activity": 3,
   "audio": "audio/1-33.mp3",
   "durationSec": 51.264,
-  "mappingStatus": "provisional",
-  "itemCount": 2,
+  "mappingStatus": "auto_matched",
+  "itemCount": 10,
   "file": "lessons/a1-u04-l03.json",
   "level": "A1",
   "topic": "Food",
@@ -29,14 +29,95 @@
         {
           "id": "a1-u04-l03-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u04-l03-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         }
       ]
+    },
+    {
+      "type": "single_choice",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u04-l03-g2-q01",
+          "number": 1,
+          "options": [
+            "buy",
+            "skip"
+          ],
+          "segmentId": "s01"
+        },
+        {
+          "id": "a1-u04-l03-g2-q02",
+          "number": 2,
+          "options": [
+            "buy",
+            "skip"
+          ],
+          "segmentId": "s02"
+        },
+        {
+          "id": "a1-u04-l03-g2-q03",
+          "number": 3,
+          "options": [
+            "buy",
+            "skip"
+          ],
+          "segmentId": "s03"
+        },
+        {
+          "id": "a1-u04-l03-g2-q04",
+          "number": 4,
+          "options": [
+            "skip",
+            "buy"
+          ],
+          "segmentId": "s04"
+        },
+        {
+          "id": "a1-u04-l03-g2-q05",
+          "number": 5,
+          "options": [
+            "buy",
+            "skip"
+          ],
+          "segmentId": "s05"
+        },
+        {
+          "id": "a1-u04-l03-g2-q06",
+          "number": 6,
+          "options": [
+            "skip",
+            "buy"
+          ],
+          "segmentId": "s06"
+        },
+        {
+          "id": "a1-u04-l03-g2-q07",
+          "number": 7,
+          "options": [
+            "buy",
+            "skip"
+          ],
+          "segmentId": "s07"
+        },
+        {
+          "id": "a1-u04-l03-g2-q08",
+          "number": 8,
+          "options": [
+            "buy",
+            "skip"
+          ],
+          "segmentId": "s08"
+        }
+      ],
+      "instructionVi": "Tim cần mua hay bỏ qua? Theo thứ tự broccoli, cabbage, rice, sweetcorn, onions, bread, cucumber, lamb."
     }
   ],
   "answers": {
@@ -45,9 +126,121 @@
     ],
     "a1-u04-l03-g1-q02": [
       "cabbage"
+    ],
+    "a1-u04-l03-g2-q01": [
+      "buy"
+    ],
+    "a1-u04-l03-g2-q02": [
+      "skip"
+    ],
+    "a1-u04-l03-g2-q03": [
+      "buy"
+    ],
+    "a1-u04-l03-g2-q04": [
+      "skip"
+    ],
+    "a1-u04-l03-g2-q05": [
+      "buy"
+    ],
+    "a1-u04-l03-g2-q06": [
+      "buy"
+    ],
+    "a1-u04-l03-g2-q07": [
+      "skip"
+    ],
+    "a1-u04-l03-g2-q08": [
+      "buy"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 9.9,
+      "end": 16.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l03-g2-q01",
+        "a1-u04-l03-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 15.2,
+      "end": 22.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l03-g2-q02",
+        "a1-u04-l03-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 21.2,
+      "end": 27.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l03-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 26.2,
+      "end": 33.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l03-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 31.6,
+      "end": 37.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l03-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 36.2,
+      "end": 41.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l03-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 40.2,
+      "end": 46.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l03-g2-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 44.7,
+      "end": 51.26,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l03-g2-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

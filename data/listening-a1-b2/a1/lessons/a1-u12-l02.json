@@ -5,7 +5,7 @@
   "activity": 2,
   "audio": "audio/2-32.mp3",
   "durationSec": 107.64,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 10,
   "file": "lessons/a1-u12-l02.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u12-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u12-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -51,7 +53,8 @@
             "sell houses",
             "deliver post",
             "type letters"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u12-l02-g2-q02",
@@ -61,7 +64,8 @@
             "type letters",
             "collect guests",
             "check machines"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u12-l02-g2-q03",
@@ -71,7 +75,8 @@
             "repair TV sets",
             "interview people",
             "type letters"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u12-l02-g2-q04",
@@ -81,7 +86,8 @@
             "check machines",
             "type letters",
             "take telephone calls"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u12-l02-g2-q05",
@@ -91,7 +97,8 @@
             "deliver post",
             "sell houses",
             "type letters"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u12-l02-g2-q06",
@@ -101,7 +108,8 @@
             "interview people",
             "type letters",
             "take telephone calls"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u12-l02-g2-q07",
@@ -111,7 +119,8 @@
             "check machines",
             "take telephone calls",
             "type letters"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u12-l02-g2-q08",
@@ -121,7 +130,8 @@
             "take telephone calls",
             "check machines",
             "deliver post"
-          ]
+          ],
+          "segmentId": "s08"
         }
       ]
     }
@@ -160,5 +170,93 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 10.4,
+      "end": 27.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l02-g2-q01",
+        "a1-u12-l02-g1-q01",
+        "a1-u12-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 25.9,
+      "end": 36.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l02-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 35.2,
+      "end": 46.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l02-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 45.5,
+      "end": 60.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l02-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 59.2,
+      "end": 69.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l02-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 68.5,
+      "end": 80.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l02-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 78.6,
+      "end": 93.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l02-g2-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 92.2,
+      "end": 107.64,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l02-g2-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

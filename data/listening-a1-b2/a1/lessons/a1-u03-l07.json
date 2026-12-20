@@ -5,7 +5,7 @@
   "activity": 3,
   "audio": "audio/1-27.mp3",
   "durationSec": 63.54,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u03-l07.json",
   "level": "A1",
@@ -28,12 +28,14 @@
         {
           "id": "a1-u03-l07-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u03-l07-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -48,5 +50,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0,
+      "end": 14.22,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u03-l07-g1-q01",
+        "a1-u03-l07-g1-q02"
+      ],
+      "text": "The seventh of June 1948. The eighth of February 1985."
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }
