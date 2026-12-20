@@ -1,8 +1,8 @@
 {
  "note": "Kết quả chạy tests/run-tests.mjs (Node + dịch vụ Google giả lập). Không thay thế chạy thật trên Apps Script.",
  "node": "v22.23.5",
- "passed": 50,
- "total": 50,
+ "passed": 52,
+ "total": 52,
  "results": [
   {
    "id": "1",
@@ -245,6 +245,12 @@
    "note": "Trên GAS: chỉ xác nhận test dùng dữ liệu giả. Việc quét repo chạy trong tests/run-tests.mjs."
   },
   {
+   "id": "41",
+   "name": "Ô bị Google Sheets tự đổi kiểu (mã kỳ thành Date, giờ CONFIG thành giờ/số, \"01\" thành 1) – lỗi \"ymd.split\"",
+   "ok": true,
+   "note": ""
+  },
+  {
    "id": "D1",
    "name": "Cấu hình mặc định: DRY_RUN=TRUE, EMAIL_ENABLED=FALSE, AI_ENABLED=FALSE",
    "ok": true,
@@ -295,6 +301,12 @@
   {
    "id": "S3",
    "name": "Dữ liệu phân tích gửi AI chỉ có mã ẩn danh",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "id": "X1",
+   "name": "Đọc REPORT_QUEUE/CONFIG khi Sheets đã đổi kiểu ô (mô phỏng lần chạy thật lỗi \"ymd.split\")",
    "ok": true,
    "note": ""
   },

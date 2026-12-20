@@ -39,7 +39,7 @@ Thời gian: khoảng 30–45 phút. Không cần sửa project Apps Script đan
 
 ## E. Chạy thử (không gửi email)
 
-20. Chạy `runAllTests` → xem *Nhật ký thực thi*: phải là `40/40 đạt`.
+20. Chạy `runAllTests` → xem *Nhật ký thực thi*: phải là `41/41 đạt`.
 21. Chạy `testPdfGeneration` và `testDocxGeneration` → mở thư mục `TRAN_BANG_REPORTS/TEMP/TEST`, xem các PDF/DOCX giả.
 22. Menu → **Tạo báo cáo ngày** (với `DRY_RUN = TRUE` file vào `TEMP/DRY_RUN`). Mở PDF, đối chiếu với sheet nguồn.
 23. Làm tương tự với báo cáo tuần, tháng (điền `MANUAL_REPORT_DATE` nếu muốn chạy cho ngày khác).

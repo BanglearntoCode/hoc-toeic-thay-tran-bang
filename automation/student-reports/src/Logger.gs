@@ -40,9 +40,23 @@ function srReadTable_(name) {
       obj[head[c]] = r[c];
       if (r[c] !== '' && r[c] !== null) empty = false;
     }
-    if (!empty) out.push(obj);
+    if (!empty) out.push(srNormRow_(name, obj));
   }
   return out;
+}
+
+/** Sửa các cột mã (period, test_id…) mà Sheets có thể đã tự đổi kiểu (hàm thuần, sửa tại chỗ). */
+function srNormRow_(sheetName, obj) {
+  if (obj.period !== undefined) {
+    var monthly = String(obj.report_type || '').toUpperCase() === 'MONTHLY' || sheetName === SR.SHEETS.MONTHLY_SUMMARY;
+    obj.period = srNormPeriod_(obj.period, monthly, srTz_());
+  }
+  ['test_id', 'class_id', 'student_id', 'course_id', 'job_key', 'request_id', 'submission_id', 'topic_id'].forEach(function (k) {
+    if (obj[k] !== undefined && obj[k] !== null && typeof obj[k] !== 'string') {
+      obj[k] = Object.prototype.toString.call(obj[k]) === '[object Date]' ? srFmt_(obj[k], 'yyyy-MM-dd') : String(obj[k]);
+    }
+  });
+  return obj;
 }
 
 function srHeaderMap_(sh) {

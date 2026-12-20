@@ -11,7 +11,7 @@ node automation/student-reports/tools/build.mjs
 node automation/student-reports/tests/run-tests.mjs --files
 ```
 
-Kết quả: **50/50 đạt** – 40 tình huống của Phần 33 + 10 kiểm tra thêm (mặc định an toàn, không gửi email trong test, hết quota email, chống gửi trùng, email gián đoạn, một người nhận, chống chèn HTML/công thức, ẩn danh dữ liệu gửi AI, quét repo không có dữ liệu thật/khóa bí mật). Chi tiết: `tests/expected-results/last-node-run.json`.
+Kết quả: **52/52 đạt** – 40 tình huống của Phần 33, tình huống 41 (ô bị Sheets tự đổi kiểu – lỗi "ymd.split" ở lần chạy thật đầu tiên), mô phỏng đọc REPORT_QUEUE/CONFIG đã bị đổi kiểu, + 10 kiểm tra thêm (mặc định an toàn, không gửi email trong test, hết quota email, chống gửi trùng, email gián đoạn, một người nhận, chống chèn HTML/công thức, ẩn danh dữ liệu gửi AI, quét repo không có dữ liệu thật/khóa bí mật). Chi tiết: `tests/expected-results/last-node-run.json`.
 
 | # | Tình huống | Cách kiểm |
 |---|---|---|
@@ -43,7 +43,7 @@ File mẫu đã tạo và mở kiểm tra:
 
 ## 3. Trên Apps Script
 
-1. `runAllTests` → Nhật ký thực thi phải hiện `runAllTests: 40/40 đạt.` (tình huống 21 và 40 chỉ kiểm phần làm được trên GAS, có ghi chú).
+1. `runAllTests` → Nhật ký thực thi phải hiện `runAllTests: 41/41 đạt.` (tình huống 21 và 40 chỉ kiểm phần làm được trên GAS, có ghi chú).
 2. `testPdfGeneration` → mở 5 PDF trong `TRAN_BANG_REPORTS/TEMP/TEST`: tiếng Việt có dấu, bảng không vỡ, nhãn đỏ "CHƯA NỘP BÀI", ghi chú GEN 1.
 3. `testDocxGeneration` → mở 3 file Word bằng Word và Google Docs: 4 phần, bảng 3 cột trang ngang, cụm lỗi tô đỏ.
 4. `testWritingFeedback` → 3 dòng "Overall 4.0 / 5.0 / 6.0".

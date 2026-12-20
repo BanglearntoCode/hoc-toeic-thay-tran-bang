@@ -209,9 +209,11 @@ function srSeedConfig_(ss) {
     add.forEach(function (r) {
       if (r[0] === 'REPORT_EMAIL' && !r[1]) { try { r[1] = Session.getEffectiveUser().getEmail() || ''; } catch (e) {} }
     });
-    sh.getRange(sh.getLastRow() + 1, 1, add.length, 3).setValues(add);
+    var target = sh.getRange(sh.getLastRow() + 1, 1, add.length, 3);
+    target.setNumberFormat('@'); // định dạng văn bản TRƯỚC khi ghi để "05:40", "2026-12-20" không bị đổi kiểu
+    target.setValues(add);
   }
-  sh.getRange(1, 1, sh.getLastRow(), 3).setNumberFormat('@');
+  sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 3).setNumberFormat('@');
   sh.setColumnWidth(1, 230); sh.setColumnWidth(2, 260); sh.setColumnWidth(3, 620);
   return add.length ? ['CONFIG: thêm ' + add.length + ' khóa mặc định (không ghi đè khóa đã có).'] : [];
 }

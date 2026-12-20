@@ -133,28 +133,30 @@ function srConfig_() {
   // Cache 10 phút để trigger mỗi phút không đọc spreadsheet liên tục (sửa CONFIG có hiệu lực tối đa sau 10 phút,
   // hoặc ngay khi chạy một hàm quản trị bất kỳ từ menu).
   try {
-    var cached = CacheService.getScriptCache().get('SR_CONFIG_V1');
+    var cached = CacheService.getScriptCache().get('SR_CONFIG_V2');
     if (cached) { SR_CONFIG_CACHE_ = JSON.parse(cached); return SR_CONFIG_CACHE_; }
   } catch (e) {}
   try {
     var sheet = srAdminSheet_(SR.SHEETS.CONFIG);
     if (sheet && sheet.getLastRow() > 1) {
-      sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getDisplayValues().forEach(function (r) {
+      var rng = sheet.getRange(2, 1, sheet.getLastRow() - 1, 2);
+      var shown = rng.getDisplayValues(), raw = rng.getValues();
+      shown.forEach(function (r, i) {
         var k = String(r[0]).trim();
-        if (k) cfg[k] = String(r[1]).trim();
+        if (k) cfg[k] = srNormConfigValue_(k, r[1], raw[i][1], cfg.TIMEZONE || 'Asia/Ho_Chi_Minh');
       });
     }
   } catch (e) {
     // Chưa setup: dùng mặc định (DRY_RUN = TRUE, EMAIL_ENABLED = FALSE, AI_ENABLED = FALSE).
   }
   SR_CONFIG_CACHE_ = cfg;
-  try { CacheService.getScriptCache().put('SR_CONFIG_V1', JSON.stringify(cfg), 600); } catch (e) {}
+  try { CacheService.getScriptCache().put('SR_CONFIG_V2', JSON.stringify(cfg), 600); } catch (e) {}
   return cfg;
 }
 
 function srResetConfigCache_() {
   SR_CONFIG_CACHE_ = null;
-  try { CacheService.getScriptCache().remove('SR_CONFIG_V1'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('SR_CONFIG_V2'); } catch (e) {}
 }
 
 function srCfgBool_(key) {
@@ -165,6 +167,19 @@ function srCfgBool_(key) {
 function srCfgInt_(key, fallback) {
   var n = parseInt(srConfig_()[key], 10);
   return isFinite(n) ? n : fallback;
+}
+
+/**
+ * Chuẩn hóa giá trị CONFIG (hàm thuần). Sheets có thể đã đổi "05:40" thành giờ, "2026-12-20" thành ngày:
+ * các khóa *_TIME luôn trả "HH:mm", MANUAL_REPORT_DATE luôn trả "yyyy-MM-dd" (hoặc '' nếu không hiểu).
+ */
+function srNormConfigValue_(key, display, raw, tz) {
+  if (/_TIME$/.test(key)) {
+    var hm = srNormHm_(display, raw, tz);
+    return hm || String(display).trim();
+  }
+  if (key === 'MANUAL_REPORT_DATE') return srNormYmd_(display, raw, tz);
+  return String(display === null || display === undefined ? '' : display).trim();
 }
 
 function srCfgStr_(key) { return String(srConfig_()[key] || '').trim(); }

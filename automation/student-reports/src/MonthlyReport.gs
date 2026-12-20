@@ -44,6 +44,7 @@ function srClassWeekly_(m, ym, mode, tz) {
 }
 
 function srRunMonthlyJob_(job) {
+  job.period = srNormPeriod_(job.period, true, srTz_());
   var ctx = srContext_();
   var m = srModelFor_('MONTHLY', job.period, job.class_id);
   var folder = srReportFolder_(srMonthlyFolderParts_(job.period, m.cls.class_name));

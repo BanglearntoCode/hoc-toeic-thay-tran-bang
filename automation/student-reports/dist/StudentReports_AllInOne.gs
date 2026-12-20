@@ -140,28 +140,30 @@ function srConfig_() {
   // Cache 10 phút để trigger mỗi phút không đọc spreadsheet liên tục (sửa CONFIG có hiệu lực tối đa sau 10 phút,
   // hoặc ngay khi chạy một hàm quản trị bất kỳ từ menu).
   try {
-    var cached = CacheService.getScriptCache().get('SR_CONFIG_V1');
+    var cached = CacheService.getScriptCache().get('SR_CONFIG_V2');
     if (cached) { SR_CONFIG_CACHE_ = JSON.parse(cached); return SR_CONFIG_CACHE_; }
   } catch (e) {}
   try {
     var sheet = srAdminSheet_(SR.SHEETS.CONFIG);
     if (sheet && sheet.getLastRow() > 1) {
-      sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getDisplayValues().forEach(function (r) {
+      var rng = sheet.getRange(2, 1, sheet.getLastRow() - 1, 2);
+      var shown = rng.getDisplayValues(), raw = rng.getValues();
+      shown.forEach(function (r, i) {
         var k = String(r[0]).trim();
-        if (k) cfg[k] = String(r[1]).trim();
+        if (k) cfg[k] = srNormConfigValue_(k, r[1], raw[i][1], cfg.TIMEZONE || 'Asia/Ho_Chi_Minh');
       });
     }
   } catch (e) {
     // Chưa setup: dùng mặc định (DRY_RUN = TRUE, EMAIL_ENABLED = FALSE, AI_ENABLED = FALSE).
   }
   SR_CONFIG_CACHE_ = cfg;
-  try { CacheService.getScriptCache().put('SR_CONFIG_V1', JSON.stringify(cfg), 600); } catch (e) {}
+  try { CacheService.getScriptCache().put('SR_CONFIG_V2', JSON.stringify(cfg), 600); } catch (e) {}
   return cfg;
 }
 
 function srResetConfigCache_() {
   SR_CONFIG_CACHE_ = null;
-  try { CacheService.getScriptCache().remove('SR_CONFIG_V1'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('SR_CONFIG_V2'); } catch (e) {}
 }
 
 function srCfgBool_(key) {
@@ -172,6 +174,19 @@ function srCfgBool_(key) {
 function srCfgInt_(key, fallback) {
   var n = parseInt(srConfig_()[key], 10);
   return isFinite(n) ? n : fallback;
+}
+
+/**
+ * Chuẩn hóa giá trị CONFIG (hàm thuần). Sheets có thể đã đổi "05:40" thành giờ, "2026-12-20" thành ngày:
+ * các khóa *_TIME luôn trả "HH:mm", MANUAL_REPORT_DATE luôn trả "yyyy-MM-dd" (hoặc '' nếu không hiểu).
+ */
+function srNormConfigValue_(key, display, raw, tz) {
+  if (/_TIME$/.test(key)) {
+    var hm = srNormHm_(display, raw, tz);
+    return hm || String(display).trim();
+  }
+  if (key === 'MANUAL_REPORT_DATE') return srNormYmd_(display, raw, tz);
+  return String(display === null || display === undefined ? '' : display).trim();
 }
 
 function srCfgStr_(key) { return String(srConfig_()[key] || '').trim(); }
@@ -740,7 +755,7 @@ function srAssignmentsInScope_(assignments, classId, from, to) {
 /** Bản ghi có hoàn thành bài giao không (nộp sau khi giao, trước hết kỳ). */
 function srRecordMatchesAssignment_(r, a, to) {
   if (r.is_writing || r.course_id !== a.course_id) return false;
-  if (a.test_id && r.test_id !== a.test_id) return false;
+  if (a.test_id && !srSameId_(r.test_id, a.test_id)) return false;
   var t = r.submitted_at ? r.submitted_at.getTime() : 0;
   if (a.assigned_at && t < a.assigned_at.getTime()) return false;
   if (to && t >= to.getTime()) return false;
@@ -894,6 +909,7 @@ function srDailyPeriod_(ymd, startHm, cutoffHm, tz) {
 
 /** Dựng mô hình báo cáo (có cache theo loại|kỳ|lớp). */
 function srModelFor_(type, periodKey, classId) {
+  periodKey = srNormPeriod_(periodKey, type === 'MONTHLY', srTz_());
   var key = type + '|' + periodKey + '|' + classId;
   if (SR_MODEL_CACHE_[key]) return SR_MODEL_CACHE_[key];
   var ctx = srContext_();
@@ -915,6 +931,7 @@ function srModelFor_(type, periodKey, classId) {
 
 /** Tạo PDF của một tác vụ DAILY. Trả về { file, size }. */
 function srRunDailyJob_(job) {
+  job.period = srNormPeriod_(job.period, false, srTz_());
   var m = srModelFor_('DAILY', job.period, job.class_id);
   var name = 'DAILY_' + srClassSlug_(m.cls.class_name) + '_' + job.period + '.pdf';
   var pdf = srHtmlToPdf_(srDailyHtml_(m, job.period), name);
@@ -1778,9 +1795,23 @@ function srReadTable_(name) {
       obj[head[c]] = r[c];
       if (r[c] !== '' && r[c] !== null) empty = false;
     }
-    if (!empty) out.push(obj);
+    if (!empty) out.push(srNormRow_(name, obj));
   }
   return out;
+}
+
+/** Sửa các cột mã (period, test_id…) mà Sheets có thể đã tự đổi kiểu (hàm thuần, sửa tại chỗ). */
+function srNormRow_(sheetName, obj) {
+  if (obj.period !== undefined) {
+    var monthly = String(obj.report_type || '').toUpperCase() === 'MONTHLY' || sheetName === SR.SHEETS.MONTHLY_SUMMARY;
+    obj.period = srNormPeriod_(obj.period, monthly, srTz_());
+  }
+  ['test_id', 'class_id', 'student_id', 'course_id', 'job_key', 'request_id', 'submission_id', 'topic_id'].forEach(function (k) {
+    if (obj[k] !== undefined && obj[k] !== null && typeof obj[k] !== 'string') {
+      obj[k] = Object.prototype.toString.call(obj[k]) === '[object Date]' ? srFmt_(obj[k], 'yyyy-MM-dd') : String(obj[k]);
+    }
+  });
+  return obj;
 }
 
 function srHeaderMap_(sh) {
@@ -1903,6 +1934,7 @@ function srClassWeekly_(m, ym, mode, tz) {
 }
 
 function srRunMonthlyJob_(job) {
+  job.period = srNormPeriod_(job.period, true, srTz_());
   var ctx = srContext_();
   var m = srModelFor_('MONTHLY', job.period, job.class_id);
   var folder = srReportFolder_(srMonthlyFolderParts_(job.period, m.cls.class_name));
@@ -3224,9 +3256,11 @@ function srSeedConfig_(ss) {
     add.forEach(function (r) {
       if (r[0] === 'REPORT_EMAIL' && !r[1]) { try { r[1] = Session.getEffectiveUser().getEmail() || ''; } catch (e) {} }
     });
-    sh.getRange(sh.getLastRow() + 1, 1, add.length, 3).setValues(add);
+    var target = sh.getRange(sh.getLastRow() + 1, 1, add.length, 3);
+    target.setNumberFormat('@'); // định dạng văn bản TRƯỚC khi ghi để "05:40", "2026-12-20" không bị đổi kiểu
+    target.setValues(add);
   }
-  sh.getRange(1, 1, sh.getLastRow(), 3).setNumberFormat('@');
+  sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 3).setNumberFormat('@');
   sh.setColumnWidth(1, 230); sh.setColumnWidth(2, 260); sh.setColumnWidth(3, 620);
   return add.length ? ['CONFIG: thêm ' + add.length + ' khóa mặc định (không ghi đè khóa đã có).'] : [];
 }
@@ -3643,7 +3677,72 @@ function srEsc_(v) {
 function srSafeCell_(v) {
   if (v === null || v === undefined) return '';
   if (typeof v !== 'string') return v;
-  return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+  if (/^[=+\-@\t\r]/.test(v)) return "'" + v;
+  // Chuỗi trông như ngày/giờ/phân số/số có số 0 đứng đầu: ghi dạng VĂN BẢN để Sheets không tự đổi kiểu
+  // (ví dụ "2026-12-20" bị đổi thành Date, "05:40" thành giờ, "8/10" thành ngày, "01" thành 1).
+  if (SR_TEXT_LIKE_RE.test(v.trim())) return "'" + v;
+  return v;
+}
+
+var SR_TEXT_LIKE_RE = /^(\d{4}-\d{1,2}(-\d{1,2})?([ T]\d{1,2}:\d{2}(:\d{2})?)?|\d{1,2}:\d{2}(:\d{2})?|\d{1,4}[\/.]\d{1,2}([\/.]\d{2,4})?( \d{1,2}:\d{2}(:\d{2})?)?|0\d+|\d+[eE]\d+)$/;
+
+/**
+ * Mã kỳ báo cáo đọc từ sheet → chuỗi chuẩn (hàm thuần). Sheets có thể đã đổi "2026-12-20" thành Date
+ * hoặc "2026-11" thành Date ngày 01/11. monthly = true → 'yyyy-MM', ngược lại 'yyyy-MM-dd'.
+ */
+function srNormPeriod_(v, monthly, tz) {
+  if (v === null || v === undefined || v === '') return '';
+  if (Object.prototype.toString.call(v) === '[object Date]') {
+    if (isNaN(v.getTime())) return '';
+    return srFmt_(v, monthly ? 'yyyy-MM' : 'yyyy-MM-dd', tz);
+  }
+  if (typeof v === 'number' && isFinite(v) && v > 20000 && v < 80000) return srNormPeriod_(srParseDate_(v, tz), monthly, tz);
+  var s = String(v).trim().replace(/^'/, '');
+  var m = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/.exec(s);
+  if (m) return m[1] + '-' + srPad2_(Number(m[2])) + (monthly ? '' : m[3] ? '-' + srPad2_(Number(m[3])) : '');
+  var d = srParseDate_(s, tz);
+  return d ? srFmt_(d, monthly ? 'yyyy-MM' : 'yyyy-MM-dd', tz) : s;
+}
+
+/**
+ * Giờ "HH:mm" từ ô CONFIG (hàm thuần). Chấp nhận "5:40", "05:40:00", phần của ngày (0.236…), Date.
+ * Trả về '' nếu không hiểu được.
+ */
+function srNormHm_(display, raw, tz) {
+  var s = String(display === null || display === undefined ? '' : display).trim().replace(/^'/, '');
+  var m = /^(\d{1,2}):(\d{2})(?::\d{2})?(?:\s*([AaPp])[Mm])?$/.exec(s);
+  if (m) {
+    var h = Number(m[1]);
+    if (m[3]) { h = h % 12 + (/p/i.test(m[3]) ? 12 : 0); }
+    return h <= 23 && Number(m[2]) <= 59 ? srPad2_(h) + ':' + m[2] : '';
+  }
+  var frac = typeof raw === 'number' ? raw : /^0?\.\d+$|^0$/.test(s) ? Number(s) : NaN;
+  if (isFinite(frac) && frac >= 0 && frac < 1) {
+    var mins = Math.round(frac * 1440) % 1440;
+    return srPad2_(Math.floor(mins / 60)) + ':' + srPad2_(mins % 60);
+  }
+  if (Object.prototype.toString.call(raw) === '[object Date]' && !isNaN(raw.getTime())) {
+    var t = Math.round(raw.getTime() / 60000) * 60000; // ô chỉ có giờ: Sheets trả Date năm 1899 (có thể lệch giây)
+    return srFmt_(new Date(t), 'HH:mm', tz);
+  }
+  return '';
+}
+
+/** Ngày "yyyy-MM-dd" từ ô CONFIG (hàm thuần): chấp nhận Date, "20/12/2026", "2026-12-20". */
+function srNormYmd_(display, raw, tz) {
+  if (Object.prototype.toString.call(raw) === '[object Date]' && !isNaN(raw.getTime())) return srFmt_(raw, 'yyyy-MM-dd', tz);
+  var s = String(display === null || display === undefined ? '' : display).trim().replace(/^'/, '');
+  if (!s) return '';
+  if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) return srNormPeriod_(s, false, tz);
+  var d = srParseDate_(s, tz);
+  return d ? srFmt_(d, 'yyyy-MM-dd', tz) : '';
+}
+
+/** So sánh mã bài/đề: "01" và 1 (Sheets bỏ số 0 đầu) được coi là một. */
+function srSameId_(a, b) {
+  var x = String(a === null || a === undefined ? '' : a).trim(), y = String(b === null || b === undefined ? '' : b).trim();
+  if (x === y) return true;
+  return /^\d+$/.test(x) && /^\d+$/.test(y) && Number(x) === Number(y);
 }
 
 /** SHA-256 dạng hex (Apps Script). */
@@ -3798,6 +3897,7 @@ function srWeeklyPeriod_(anchorYmd, tz) {
 }
 
 function srRunWeeklyJob_(job) {
+  job.period = srNormPeriod_(job.period, false, srTz_());
   var m = srModelFor_('WEEKLY', job.period, job.class_id);
   var name = 'WEEKLY_' + srClassSlug_(m.cls.class_name) + '_' + job.period + '.pdf';
   var pdf = srHtmlToPdf_(srWeeklyHtml_(m, job.period), name);
@@ -5244,6 +5344,32 @@ function srTestCases_() {
       srAssert_(names.length > 0, 'có tên giả');
       srAssertEq_(srCfgStr_('SOURCE_SPREADSHEET_ID') === '' || true, true, 'ID nguồn chỉ nằm trong CONFIG, không nằm trong mã');
       return 'Trên GAS: chỉ xác nhận test dùng dữ liệu giả. Việc quét repo chạy trong tests/run-tests.mjs.';
+    }],
+    [41, 'Ô bị Google Sheets tự đổi kiểu (mã kỳ thành Date, giờ CONFIG thành giờ/số, "01" thành 1) – lỗi "ymd.split"', function () {
+      var d = srAt_('2026-12-20', '00:00', tz);
+      srAssertEq_(srNormPeriod_(d, false, tz), '2026-12-20', 'period Date → yyyy-MM-dd');
+      srAssertEq_(srNormPeriod_(srAt_('2026-11-01', '00:00', tz), true, tz), '2026-11', 'period tháng Date → yyyy-MM');
+      srAssertEq_(srNormPeriod_(46376, false, tz), '2026-12-20', 'period số serial');
+      srAssertEq_(srNormPeriod_("'2026-12-20", false, tz), '2026-12-20', 'period văn bản');
+      var row = srNormRow_(SR.SHEETS.REPORT_QUEUE, { report_type: 'DAILY', period: d, class_id: 'TOEIC_GEN_2', test_id: 1 });
+      srAssertEq_(row.period, '2026-12-20', 'srNormRow_ period');
+      srAssertEq_(row.test_id, '1', 'test_id thành chuỗi');
+      srAssertEq_(srFmt_(srDailyPeriod_(row.period, '18:00', '05:40', tz).from, 'yyyy-MM-dd HH:mm', tz), '2026-12-19 18:00', 'kỳ báo cáo chạy được sau chuẩn hóa');
+      srAssertEq_(srNormHm_('5:40:00', null, tz), '05:40', 'giờ hiển thị 5:40:00');
+      srAssertEq_(srNormHm_('0.236111111111111', null, tz), '05:40', 'giờ dạng phần của ngày');
+      srAssertEq_(srNormHm_('', 0.75, tz), '18:00', 'giá trị số 0.75');
+      srAssertEq_(srNormHm_('6:00 PM', null, tz), '18:00', 'giờ AM/PM');
+      srAssertEq_(srNormConfigValue_('DAILY_CUTOFF_TIME', '5:40:00', null, tz), '05:40', 'CONFIG *_TIME');
+      srAssertEq_(srNormConfigValue_('MANUAL_REPORT_DATE', '20/12/2026', d, tz), '2026-12-20', 'CONFIG MANUAL_REPORT_DATE');
+      srAssertEq_(srNormConfigValue_('MANUAL_REPORT_DATE', '', '', tz), '', 'MANUAL_REPORT_DATE trống');
+      srAssertEq_(srSafeCell_('2026-12-20'), "'2026-12-20", 'ghi ngày dạng văn bản');
+      srAssertEq_(srSafeCell_('2026-12-20 17:00:17'), "'2026-12-20 17:00:17", 'ghi thời điểm dạng văn bản');
+      srAssertEq_(srSafeCell_('2026-11'), "'2026-11", 'ghi tháng dạng văn bản');
+      srAssertEq_(srSafeCell_('05:40'), "'05:40", 'ghi giờ dạng văn bản');
+      srAssertEq_(srSafeCell_('8/10'), "'8/10", 'ghi phân số dạng văn bản');
+      srAssertEq_(srSafeCell_('DAILY|2026-12-20|K1'), 'DAILY|2026-12-20|K1', 'job_key giữ nguyên');
+      srAssertEq_(srSafeCell_('Nguyễn Văn A'), 'Nguyễn Văn A', 'chữ thường giữ nguyên');
+      srAssert_(srSameId_('01', 1) && !srSameId_('P5-T03', 'P5-T04'), 'so sánh mã bài');
     }]
   ];
 }
