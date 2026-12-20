@@ -16,6 +16,7 @@
  *  - action "submit": trang làm bài cũ (topic.html#grammar-XX), giữ nguyên như trước.
  *  - action "submit_toeic" (Toeic.gs), "ielts_submit" (Ielts.gs, tab K1–K5),
  *    "listening_a1_b2_submit" (ListeningA1B2.gs, tab LISTENING A1-B2): kết quả luyện tập do website tự chấm.
+ *  - action "ielts_writing_submit" (IeltsWriting.gs, tab K1–K5): bài IELTS Writing chờ giáo viên chấm.
  *
  * Cấu hình (Project Settings → Script Properties):
  *   SPREADSHEET_ID   ID của Google Spreadsheet của giáo viên.
@@ -94,6 +95,7 @@ function doPost(e) {
   if (payload && payload.action === 'submit_lesson') return handleLessonSubmit_(payload);
   if (payload && payload.action === 'submit_toeic') return handleToeicSubmit_(payload);
   if (payload && payload.action === 'ielts_submit') return handleIeltsSubmit_(payload);
+  if (payload && payload.action === 'ielts_writing_submit') return handleIeltsWritingSubmit_(payload);
   if (payload && payload.action === 'listening_a1_b2_submit') return handleListeningA1B2Submit_(payload);
 
   var input;

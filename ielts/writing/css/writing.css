@@ -1,0 +1,109 @@
+/* ===== IELTS Writing – chỉ tải ở ielts/writing/. Mọi lớp có tiền tố .iw-; dùng lại biến màu của style.css + ielts.css ===== */
+.iw-page { max-width: 1240px; }
+.iw-task-tiles { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.iw-field { display: grid; gap: 4px; }
+.iw-field label { font-weight: 600; font-size: .92rem; }
+.iw-pre { white-space: pre-line; }
+
+/* ---------- Danh sách ---------- */
+.iw-summary { margin-bottom: 14px; }
+.iw-sum-title { margin: 0 0 8px; font-size: 1.25rem; }
+.iw-meter { height: 10px; border-radius: 99px; background: #eef0f3; overflow: hidden; }
+.iw-meter span { display: block; height: 100%; background: var(--red); border-radius: 99px; transition: width .3s; }
+.iw-sum-line { margin: 8px 0 0; color: var(--muted); }
+.iw-continue { margin-top: 12px; gap: 6px; display: inline-flex; align-items: center; }
+.iw-note { margin: 12px 0 0; }
+.iw-filters { display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; margin-bottom: 14px; }
+.iw-filter-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.iw-count { margin: 0; }
+.iw-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.iw-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; }
+.iw-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.iw-num { width: 38px; height: 38px; border-radius: 11px; background: var(--red-soft); color: var(--red); display: grid; place-items: center; font-weight: 800; }
+.iw-card-title { margin: 6px 0 0; font-size: 1.08rem; line-height: 1.35; }
+.iw-card-meta { margin: 0; color: var(--muted); font-size: .92rem; }
+.iw-card-line { margin: 2px 0 0; font-weight: 600; font-size: .94rem; }
+.iw-card-unsent { margin: 0; font-size: .86rem; color: var(--warn); font-weight: 600; }
+.iw-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+.iw-empty { text-align: center; }
+
+/* ---------- Trang viết ---------- */
+.iw-bar { position: sticky; top: var(--header-h); z-index: 20; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.iw-bar-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 40px; }
+.iw-bar-back { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; color: var(--text); }
+.iw-bar-back:hover { background: var(--red-soft); color: var(--red); }
+.iw-bar-title { white-space: nowrap; }
+.iw-bar-wc, .iw-wc { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--warn); }
+.iw-bar-wc.is-ok, .iw-wc.is-ok { color: var(--ok); }
+.iw-bar-timer { font-variant-numeric: tabular-nums; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: var(--bg); }
+.iw-bar-timer.is-low { background: var(--ie-bad-soft); color: var(--ie-bad); }
+.iw-bar-save { font-size: .86rem; color: var(--muted); flex: 1; }
+.iw-bar-save.is-error { color: var(--ie-bad); font-weight: 700; }
+.iw-bar-btn { margin-left: auto; }
+.iw-bar-prompt { max-height: 40vh; overflow-y: auto; border-top: 1px solid var(--border); margin-top: 6px; padding: 8px 4px 2px; }
+.iw-bar-prompt p { margin: 0; white-space: pre-line; }
+
+.iw-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "prompt editor" "tools editor"; grid-template-rows: auto 1fr; gap: 14px; align-items: start; }
+.iw-prompt { grid-area: prompt; }
+.iw-editor { grid-area: editor; position: sticky; top: calc(var(--header-h) + 70px); display: flex; flex-direction: column; gap: 8px; }
+.iw-tools { grid-area: tools; display: grid; gap: 10px; }
+.iw-h1 { margin: 2px 0 8px; font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.iw-h1:focus { outline: none; }
+.iw-chips { margin: 0 0 8px; }
+.iw-prompt-text { margin: 0 0 10px; padding: 12px 14px; border-left: 4px solid var(--red); background: var(--bg); border-radius: 0 10px 10px 0; font-size: 1.05rem; line-height: 1.65; white-space: pre-line; }
+.iw-lesson-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.iw-lesson-nav .is-disabled { opacity: .55; cursor: default; }
+.iw-editor-label { font-weight: 700; }
+.iw-essay { width: 100%; font: inherit; font-size: 1.04rem; line-height: 1.7; padding: 14px; border: 1px solid #cfd4dc; border-radius: 12px; resize: vertical;
+  min-height: 300px; height: calc(100vh - var(--header-h) - 400px); }
+.iw-editor-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: baseline; }
+.iw-save { margin: 0; font-size: .88rem; color: var(--muted); }
+.iw-save.is-ok { color: var(--ok); }
+.iw-save.is-error { color: var(--ie-bad); font-weight: 700; }
+.iw-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.iw-submit { margin-left: auto; min-width: 140px; }
+.iw-alerts:empty { display: none; }
+.iw-alerts .ie-alert p, .iw-flash p { margin: 0 0 4px; }
+.iw-rewrite { background: var(--ie-blue-soft); color: #0b4a6f; margin: 0; }
+.iw-tool { padding: 14px 16px; }
+.iw-tool > summary { font-weight: 700; cursor: pointer; }
+.iw-tool[open] > summary { margin-bottom: 8px; }
+.iw-tool h4 { margin: 12px 0 4px; font-size: .95rem; color: var(--red); }
+.iw-outline { resize: vertical; }
+.iw-tool .iw-field { margin-bottom: 8px; }
+.iw-timer-big { font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0 0 6px; }
+.iw-model-para p { margin: 0 0 6px; line-height: 1.7; }
+.iw-list { margin: 0; padding-left: 18px; }
+.iw-struct li { margin-bottom: 6px; }
+.iw-struct li span { display: block; color: var(--muted); }
+.iw-attempts { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.iw-attempt { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.iw-attempt.is-new { border-color: var(--ok); background: #f6fbf7; }
+.iw-attempt-head { margin: 0; }
+.iw-sync { margin: 2px 0 6px; font-size: .88rem; color: var(--muted); }
+.iw-sync.is-ok { color: var(--ok); } .iw-sync.is-warn { color: var(--warn); } .iw-sync.is-error { color: var(--ie-bad); }
+.iw-attempt-body > summary { cursor: pointer; font-weight: 600; color: var(--red); }
+.iw-essay-view { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border-radius: 8px; padding: 10px 12px; margin: 8px 0; line-height: 1.65; }
+.iw-danger { margin: 4px 0 0; text-align: right; font-size: .9rem; }
+.iw-danger .ie-linkbtn { color: var(--muted); }
+
+@media (max-width: 1080px) { .iw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .iw-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "prompt" "editor" "tools"; grid-template-rows: none; }
+  .iw-editor { position: static; }
+  .iw-essay { height: auto; min-height: 55vh; }
+  .iw-filters { grid-template-columns: 1fr 1fr; }
+  .iw-field-q { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .iw-bar { top: 0; border-radius: 0 0 12px 12px; margin-left: -16px; margin-right: -16px; }
+  .iw-grid { grid-template-columns: minmax(0, 1fr); }
+  .iw-bar-save { display: none; }
+  .iw-submit { margin-left: 0; flex: 1 1 100%; }
+}
+@media (max-width: 480px) {
+  .iw-body .ie-topnav a { padding: 8px 8px; }
+  .iw-body .ie-topnav a:first-child { display: none; }   /* logo đã dẫn về Trang chủ (giống IELTS Listening) */
+}
+@media (max-width: 420px) { .iw-filters { grid-template-columns: 1fr; } }
+@media print { .iw-bar, .iw-tools, .iw-actions, .site-header, .site-footer { display: none; } .iw-layout { display: block; } }

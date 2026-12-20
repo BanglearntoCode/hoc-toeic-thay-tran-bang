@@ -61,9 +61,12 @@ tools/dong_bo_hoc_lieu.py  Đồng bộ học liệu + xuất CSV đáp án
 apps-script/Code.gs        Backend Google Apps Script
 apps-script/Toeic.gs       Nhận kết quả TOEIC (tab TOEIC GEN 1–5), gọi từ doPost khi action = submit_toeic
 apps-script/Ielts.gs       Nhận kết quả IELTS Reading + Listening (tab K1–K5), doPost action = ielts_submit; setupIeltsListeningTabs()
+apps-script/IeltsWriting.gs  Nhận bài IELTS Writing Task 2 (tab K1–K5, cột Writing ở cuối), action = ielts_writing_submit; setupIeltsWritingColumns()
+ielts/writing/             IELTS Writing Task 2: 20 đề (data/catalog.json), tự lưu, nộp, lịch sử, viết lại; kiểm tra dữ liệu: node tools/kiem_tra_writing.mjs
 apps-script/ListeningA1B2.gs  Nhận kết quả Luyện nghe A1–B2 (tab LISTENING A1-B2), doPost action = listening_a1_b2_submit
 assets/js/shared-endpoint.mjs, result-queue.mjs  URL /exec dùng chung (chỉ đọc) và hàng đợi gửi kết quả của IELTS / Luyện nghe
 docs/HUONG-DAN-GOOGLE-SHEETS-IELTS-LUYEN-NGHE.md  Triển khai nhận kết quả IELTS và Luyện nghe (cùng Web App, giữ URL)
+docs/HUONG-DAN-IELTS-WRITING.md  Triển khai IELTS Writing (Apps Script, bật/tắt gửi bài, rollback)
 docs/HUONG-DAN-GIAO-VIEN.md      Cập nhật học liệu, nhập đáp án, quy tắc chấm
 docs/HUONG-DAN-GOOGLE-SHEETS.md  Kết nối Google Spreadsheet
 docs/HUONG-DAN-GOOGLE-SHEETS-TOEIC.md  Nhận kết quả TOEIC vào tab TOEIC GEN 1–5 (thêm Toeic.gs, giữ URL)
