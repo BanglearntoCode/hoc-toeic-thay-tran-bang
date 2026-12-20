@@ -1,0 +1,737 @@
+{
+  "version": 1,
+  "generated_from": [
+    "ielts/writing/data/structures.json",
+    "ielts/writing/data/catalog.json"
+  ],
+  "note": "Chỉ gồm cấu trúc có trong học liệu khóa IELTS Writing Task 2 của website. Ví dụ được trích nguyên văn từ bài mẫu (reference) của từng đề.",
+  "structures": [
+    {
+      "structure_id": "W-INTRO-01",
+      "structure": "N + has changed / transformed / improved + greatly / significantly / considerably + in recent years / in modern societies / in today’s world",
+      "meaning_vi": "N đã thay đổi / cải thiện đáng kể trong những năm gần đây (thì hiện tại hoàn thành).",
+      "usage": "Câu 1 mở bài: giới thiệu bối cảnh chủ đề.",
+      "example": "Education has changed greatly in recent years.",
+      "more_examples": [],
+      "topic": "ALL",
+      "paragraph_type": "INTRODUCTION",
+      "difficulty": "basic",
+      "source_reference": "ielts/writing/data/structures.json#intro[0]",
+      "source_text": "Câu hiện tại hoàn thành | N has changed/transformed/ improved/... + greatly/ significantly/ considerably... + in recent years/ in modern societies/ in today’s world...",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-INTRO-02",
+      "structure": "It is often argued that + paraphrase đề bài",
+      "meaning_vi": "Người ta thường cho rằng …",
+      "usage": "Câu 2 mở bài: viết lại (paraphrase) đề bài.",
+      "example": "It is often argued that online learning will soon replace traditional classrooms completely.",
+      "more_examples": [
+        {
+          "text": "It is often argued that schools should mainly teach academic subjects such as mathematics and science.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "It is often argued that this decline is caused by low salaries and heavy workloads.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "It is often argued that global warming is the most urgent problem.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "INTRODUCTION",
+      "difficulty": "basic",
+      "source_reference": "ielts/writing/data/structures.json#intro[1]",
+      "source_text": "It is often argued that + paraphrase đề bài. | It is often argued that online learning will soon replace traditional classrooms completely",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-INTRO-03",
+      "structure": "While A, I believe / claim / think / contend / support … that + mệnh đề",
+      "meaning_vi": "Mặc dù A, tôi tin rằng …",
+      "usage": "Câu 3 mở bài: nêu quan điểm (thesis).",
+      "example": "While I agree that technology has brought many advantages, I still believe that face-to-face education plays an essential role.",
+      "more_examples": [
+        {
+          "text": "While there are some risks to this view, I believe the advantages are greater.",
+          "lesson_id": "wt2-10"
+        },
+        {
+          "text": "While I agree that essential services should come first, I believe the arts also deserve support.",
+          "lesson_id": "wt2-20"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "INTRODUCTION",
+      "difficulty": "intermediate",
+      "source_reference": "ielts/writing/data/structures.json#intro[2]",
+      "source_text": "While A, I believe/ claim/ think/ contend/ support/ ... that | Thường hay dùng từ “Play a/an + adj + role + in + N/V-ing” Các từ mang nghĩa là quan trọng: important/ crucial/ vital/ significant/ pivotal/...",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-INTRO-04",
+      "structure": "play a/an + adj (important / crucial / vital / significant / pivotal …) + role + in + N/V-ing",
+      "meaning_vi": "đóng vai trò … trong …",
+      "usage": "Thường dùng trong câu nêu quan điểm ở mở bài.",
+      "example": "While I agree that technology has brought many advantages, I still believe that face-to-face education plays an essential role.",
+      "more_examples": [
+        {
+          "text": "Work plays a central role in everyone’s life.",
+          "lesson_id": "wt2-10"
+        },
+        {
+          "text": "On the other hand, many traditions still play a vital role in society.",
+          "lesson_id": "wt2-12"
+        },
+        {
+          "text": "Public transport plays a vital role in urban life.",
+          "lesson_id": "wt2-17"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "INTRODUCTION",
+      "difficulty": "intermediate",
+      "source_reference": "ielts/writing/data/structures.json#intro[2]",
+      "source_text": "While A, I believe/ claim/ think/ contend/ support/ ... that | Thường hay dùng từ “Play a/an + adj + role + in + N/V-ing” Các từ mang nghĩa là quan trọng: important/ crucial/ vital/ significant/ pivotal/...",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B1-01",
+      "structure": "Câu luận điểm thẳng: S + offer / bring + numerous / many + advantages",
+      "meaning_vi": "S mang lại nhiều lợi ích.",
+      "usage": "Câu 1 thân bài 1: nêu thẳng luận điểm.",
+      "example": "On the one hand, online learning brings many advantages.",
+      "more_examples": [
+        {
+          "text": "AI clearly offers many advantages.",
+          "lesson_id": "wt2-06"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_1",
+      "difficulty": "basic",
+      "source_reference": "ielts/writing/data/structures.json#body1[0]",
+      "source_text": "Câu 1 | Luận điểm thẳng | Offer numerous advantages.",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B1-02",
+      "structure": "Not only does + S + V, but it/they also + V (đảo ngữ)",
+      "meaning_vi": "Không những … mà còn …",
+      "usage": "Câu 2 thân bài 1: diễn giải, giải thích luận điểm.",
+      "example": "Not only does online learning save time, but it also gives students the chance to study from anywhere.",
+      "more_examples": [
+        {
+          "text": "Moreover, not only does classroom teaching give knowledge, but it also builds character through discipline and cooperation.",
+          "lesson_id": "wt2-01"
+        },
+        {
+          "text": "Not only does academic knowledge prepare students for university, but it also helps them develop logical thinking.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "Not only does practical training build independence, but it also reduces overreliance on parents or technology.",
+          "lesson_id": "wt2-02"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_1",
+      "difficulty": "advanced",
+      "source_reference": "ielts/writing/data/structures.json#body1[1]",
+      "source_text": "Câu 2 | Diễn giải – giải thích, sử dụng đảo ngữ “Not only does + S + V, but it/they also + V”",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B1-03",
+      "structure": "Rarely / Seldom do people deny that + mệnh đề",
+      "meaning_vi": "Hiếm ai phủ nhận rằng …",
+      "usage": "Câu 3–5 thân bài 1 (có thể đổi thứ tự): khẳng định một thực tế.",
+      "example": "Rarely do people deny that online tools have transformed the way students access information.",
+      "more_examples": [
+        {
+          "text": "Rarely do people deny that literacy and numeracy are essential for personal development.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "Rarely do people deny that such conditions reduce job satisfaction.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "Rarely do people deny that rising temperatures are linked to disasters such as floods and wildfires.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_1",
+      "difficulty": "advanced",
+      "source_reference": "ielts/writing/data/structures.json#body1[2]",
+      "source_text": "Câu 3-4-5: Có thể đổi cho nhau | -Rarely/seldom do people deny that + Mệnh đề - 1 câu ví dụ: For example + kết hợp thereby + V-ing 1 câu mở rộng: In addition/ additionally/ moreover/ furthermore + mệnh đề có thể sử dụng câu điều kiện | For example, recorded lectures can be replayed many times, thereby helping learners understand difficult parts better",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B1-04",
+      "structure": "For example, + mệnh đề, thereby + V-ing",
+      "meaning_vi": "Ví dụ, …, nhờ đó …",
+      "usage": "Câu ví dụ trong thân bài 1.",
+      "example": "For example, recorded lectures can be replayed many times, thereby helping learners understand difficult parts better.",
+      "more_examples": [
+        {
+          "text": "For example, science experiments can train learners to think critically, thereby improving their problem-solving ability.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "In many countries, teachers must prepare lessons at night, thereby leaving them with little time for family or rest.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "Not only does global warming raise sea levels, but it also causes extreme weather, thereby putting millions of lives at risk.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_1",
+      "difficulty": "intermediate",
+      "source_reference": "ielts/writing/data/structures.json#body1[2]",
+      "source_text": "Câu 3-4-5: Có thể đổi cho nhau | -Rarely/seldom do people deny that + Mệnh đề - 1 câu ví dụ: For example + kết hợp thereby + V-ing 1 câu mở rộng: In addition/ additionally/ moreover/ furthermore + mệnh đề có thể sử dụng câu điều kiện | For example, recorded lectures can be replayed many times, thereby helping learners understand difficult parts better",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B1-05",
+      "structure": "In addition / Additionally / Moreover / Furthermore, + mệnh đề (có thể dùng câu điều kiện)",
+      "meaning_vi": "Ngoài ra, …",
+      "usage": "Câu mở rộng trong thân bài 1.",
+      "example": "In addition, without digital platforms, education during the pandemic would have stopped entirely.",
+      "more_examples": [
+        {
+          "text": "Moreover, not only does classroom teaching give knowledge, but it also builds character through discipline and cooperation.",
+          "lesson_id": "wt2-01"
+        },
+        {
+          "text": "In addition, without strong academic skills, students may struggle to enter higher education or professional jobs.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "Furthermore, if schools had included more practical lessons in the past, many students would have been better prepared for adulthood.",
+          "lesson_id": "wt2-02"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_1",
+      "difficulty": "intermediate",
+      "source_reference": "ielts/writing/data/structures.json#body1[2]",
+      "source_text": "Câu 3-4-5: Có thể đổi cho nhau | -Rarely/seldom do people deny that + Mệnh đề - 1 câu ví dụ: For example + kết hợp thereby + V-ing 1 câu mở rộng: In addition/ additionally/ moreover/ furthermore + mệnh đề có thể sử dụng câu điều kiện | For example, recorded lectures can be replayed many times, thereby helping learners understand difficult parts better",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B2-01",
+      "structure": "Câu luận điểm (topic sentence) của thân bài 2, ví dụ: On the other hand, + luận điểm",
+      "meaning_vi": "Mặt khác, …",
+      "usage": "Câu 1 thân bài 2.",
+      "example": "On the other hand, classroom learning offers unique benefits.",
+      "more_examples": [
+        {
+          "text": "On the other hand, practical skills bring real-life benefits.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "On the other hand, some argue that other issues are equally important.",
+          "lesson_id": "wt2-04"
+        },
+        {
+          "text": "On the other hand, rapid growth often harms the environment.",
+          "lesson_id": "wt2-05"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_2",
+      "difficulty": "basic",
+      "source_reference": "ielts/writing/data/structures.json#body2[0]",
+      "source_text": "Câu 1 | Câu luận điểm",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B2-02",
+      "structure": "It is + adj (essential = necessary …) + that + S + V (nguyên mẫu)",
+      "meaning_vi": "Điều cần thiết là …",
+      "usage": "Câu 2 thân bài 2: diễn giải – giải thích.",
+      "example": "It is essential that schools provide students with real interaction because group discussions and teamwork develop social skills.",
+      "more_examples": [
+        {
+          "text": "It is essential that young people learn basic life skills to become independent adults.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "It is essential that governments increase teachers’ salaries so that the job becomes competitive in the labor market.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "It is essential that governments control industrial waste to protect citizens.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_2",
+      "difficulty": "intermediate",
+      "source_reference": "ielts/writing/data/structures.json#body2[1]",
+      "source_text": "Câu 2 | Diễn giải – giải thích, sử dụng It is + adj + that + mệnh đề Essential = necessary | It is essential that schools provide students with real interaction because group discussions and teamwork develop social skills",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B2-03",
+      "structure": "The more + S + V, the more / adj-er + S + V (so sánh càng … càng …)",
+      "meaning_vi": "Càng … thì càng …",
+      "usage": "Câu 3 thân bài 2: diễn giải – giải thích.",
+      "example": "The more students engage in activities, the more confident they become in communication.",
+      "more_examples": [
+        {
+          "text": "The more they practice these skills, the more confident they become in daily situations.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "At the same time, schools should reduce unnecessary paperwork because the more teachers focus on actual teaching, the more motivated they feel.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "The more forests are cut down, the more species go extinct, leading to biodiversity loss.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_2",
+      "difficulty": "intermediate",
+      "source_reference": "ielts/writing/data/structures.json#body2[2]",
+      "source_text": "Câu 3 | Diễn giải – giải thích, sử dụng câu so sánh càng càng kép The more..., the more | The more students engage in activities, the more confident they become in communication.",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B2-04",
+      "structure": "Câu điều kiện loại 2 / loại 3 / hỗn hợp: If + S + had + V3, S + would have + V3",
+      "meaning_vi": "Nếu … thì đã …",
+      "usage": "Câu 4 thân bài 2: ví dụ / thực tế.",
+      "example": "In fact, if schools had embraced digital tools earlier, blended learning would have been smoother during the pandemic, which is widely considered a lesson for future education.",
+      "more_examples": [
+        {
+          "text": "Furthermore, if schools had included more practical lessons in the past, many students would have been better prepared for adulthood.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "If governments had raised teachers’ pay earlier, the profession would have been more appealing, which is widely considered a missed opportunity.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "If nations had taken stronger action earlier, the current situation would have been less severe, which is widely considered a failure of global leadership.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_2",
+      "difficulty": "advanced",
+      "source_reference": "ielts/writing/data/structures.json#body2[3]",
+      "source_text": "Câu 4 | Ví dụ/ thực tế - sử dụng câu điều kiện + mệnh đề quan hệ | Câu điều kiện loại 2 - 3 - kết hợp Dùng kèm mệnh đề quan hệ dùng “, which is widely considered + N” Eg: In fact, if schools had embraced digital tools earlier, blended learning would have been smoother during the pandemic, which is widely considered a lesson for future education. Eg: For instance, knowing how to cook healthy meals, which is widely considered a useful ability, improves both health and independence. Furthermore, if schools had included more practical lessons in the past, many students would have been better prepared for adulthood",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B2-05",
+      "structure": "mệnh đề, which is widely considered + N",
+      "meaning_vi": "…, điều được nhiều người xem là …",
+      "usage": "Dùng kèm câu ví dụ (mệnh đề quan hệ không xác định).",
+      "example": "In fact, if schools had embraced digital tools earlier, blended learning would have been smoother during the pandemic, which is widely considered a lesson for future education.",
+      "more_examples": [
+        {
+          "text": "For instance, knowing how to cook healthy meals, which is widely considered a useful ability, improves both health and independence.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "If governments had raised teachers’ pay earlier, the profession would have been more appealing, which is widely considered a missed opportunity.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "If nations had taken stronger action earlier, the current situation would have been less severe, which is widely considered a failure of global leadership.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_2",
+      "difficulty": "advanced",
+      "source_reference": "ielts/writing/data/structures.json#body2[3]",
+      "source_text": "Câu 4 | Ví dụ/ thực tế - sử dụng câu điều kiện + mệnh đề quan hệ | Câu điều kiện loại 2 - 3 - kết hợp Dùng kèm mệnh đề quan hệ dùng “, which is widely considered + N” Eg: In fact, if schools had embraced digital tools earlier, blended learning would have been smoother during the pandemic, which is widely considered a lesson for future education. Eg: For instance, knowing how to cook healthy meals, which is widely considered a useful ability, improves both health and independence. Furthermore, if schools had included more practical lessons in the past, many students would have been better prepared for adulthood",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-B2-06",
+      "structure": "In addition / Additionally / Moreover / Furthermore + mệnh đề dùng not only … but also",
+      "meaning_vi": "Ngoài ra, không những … mà còn …",
+      "usage": "Câu 5 thân bài 2: câu mở rộng.",
+      "example": "Moreover, not only does classroom teaching give knowledge, but it also builds character through discipline and cooperation.",
+      "more_examples": [
+        {
+          "text": "In addition, not only does AI raise ethical questions about decision-making, but it also creates risks if machines become too powerful.",
+          "lesson_id": "wt2-06"
+        },
+        {
+          "text": "In addition, not only does prevention reduce medical expenses, but it also allows health systems to concentrate on unavoidable conditions.",
+          "lesson_id": "wt2-08"
+        },
+        {
+          "text": "In addition, not only does limiting the advertisement of junk food protect children, but it also encourages food companies to create healthier products.",
+          "lesson_id": "wt2-09"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "BODY_2",
+      "difficulty": "advanced",
+      "source_reference": "ielts/writing/data/structures.json#body2[4]",
+      "source_text": "Câu 5 | 1 câu mở rộng: In addition/ additionally/ moreover/ furthermore + 1 mệnh đề sử dụng not only... but also",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-C-01",
+      "structure": "In conclusion / To sum up / To conclude, + tóm tắt",
+      "meaning_vi": "Tóm lại, …",
+      "usage": "Câu 1 kết bài.",
+      "example": "In conclusion, both online and traditional education have strengths.",
+      "more_examples": [
+        {
+          "text": "In conclusion, both academic knowledge and practical skills are necessary.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "In conclusion, the decline in teaching careers is mainly due to low pay and heavy pressure.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "In conclusion, global warming is indeed a critical challenge, but without solving problems like pollution and deforestation, environmental protection will not be successful.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "CONCLUSION",
+      "difficulty": "basic",
+      "source_reference": "ielts/writing/data/structures.json#conclusion[0]",
+      "source_text": "Câu 1 | In conclusion/ to sum up/ to conclude",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-C-02",
+      "structure": "Without + N, S + cannot / would not + V",
+      "meaning_vi": "Nếu không có …, … sẽ không …",
+      "usage": "Câu 2 kết bài.",
+      "example": "Without a balanced combination of the two, students cannot reach their full potential.",
+      "more_examples": [
+        {
+          "text": "Without a balance between the two, students may lack either intellectual strength or life experience.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "Without urgent reforms, fewer people will enter the profession in the future.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "Without preventive action, society will face higher medical costs and poorer public health.",
+          "lesson_id": "wt2-08"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "CONCLUSION",
+      "difficulty": "intermediate",
+      "source_reference": "ielts/writing/data/structures.json#conclusion[1]",
+      "source_text": "Câu 2 | Without",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    },
+    {
+      "structure_id": "W-C-03",
+      "structure": "Therefore, I believe (that) B should … to …",
+      "meaning_vi": "Vì vậy, tôi tin rằng B nên … để …",
+      "usage": "Câu 3 kết bài (theo ghi chú khóa học: \"Nếu không có sự kết hợp của cả 2, A sẽ làm sao đó. Vì vậy, tôi tin rằng B nên... để...\").",
+      "example": "Therefore, I believe online platforms should support, rather than replace, classrooms, as each form complements the other.",
+      "more_examples": [
+        {
+          "text": "Therefore, schools should combine both approaches to prepare young people for future success.",
+          "lesson_id": "wt2-02"
+        },
+        {
+          "text": "Therefore, improving working conditions and offering better rewards are key to solving this problem.",
+          "lesson_id": "wt2-03"
+        },
+        {
+          "text": "Therefore, I believe governments should deal with all major environmental issues at the same time rather than focusing on only one.",
+          "lesson_id": "wt2-04"
+        }
+      ],
+      "topic": "ALL",
+      "paragraph_type": "CONCLUSION",
+      "difficulty": "intermediate",
+      "source_reference": "ielts/writing/data/structures.json#conclusion[2]",
+      "source_text": "Câu 3 | Therefore | Nếu không có sự kết hợp của cả 2, A sẽ làm sao đó. Vì vậy, tôi tin rằng B nên.... để...",
+      "example_source": "ielts/writing/data/catalog.json#wt2-01.model"
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "wt2-01",
+      "number": 1,
+      "title": "Online learning",
+      "category": "Education",
+      "question_type": "Opinion",
+      "prompt": "Some people think that traditional classrooms are no longer necessary because online learning is becoming more popular. To what extent do you agree or disagree?",
+      "has_model_essay": true,
+      "model_words": 232,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-02",
+      "number": 2,
+      "title": "Academic subjects and practical skills",
+      "category": "Education",
+      "question_type": "Discuss both views",
+      "prompt": "Some people think that students should focus on academic subjects, while others believe that they should also learn practical skills. Discuss both views and give your opinion.",
+      "has_model_essay": true,
+      "model_words": 252,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-03",
+      "number": 3,
+      "title": "Teacher shortages",
+      "category": "Education",
+      "question_type": "Causes & solutions",
+      "prompt": "In many countries, fewer and fewer people want to become teachers. Why is this? What can be done to solve this problem?",
+      "has_model_essay": true,
+      "model_words": 262,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-04",
+      "number": 4,
+      "title": "Global warming",
+      "category": "Environment",
+      "question_type": "Discuss both views",
+      "prompt": "Some people think that global warming is the most serious environmental issue, while others believe there are more important problems. Discuss both views and give your opinion.",
+      "has_model_essay": true,
+      "model_words": 256,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-05",
+      "number": 5,
+      "title": "Growth and poverty",
+      "category": "Environment",
+      "question_type": "Discuss both views",
+      "prompt": "Some people believe that economic growth is the best way to reduce poverty and hunger. Others argue that economic growth damages the environment. Discuss both views and give your opinion.",
+      "has_model_essay": true,
+      "model_words": 252,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-06",
+      "number": 6,
+      "title": "Artificial intelligence",
+      "category": "Technology",
+      "question_type": "Opinion",
+      "prompt": "Some people think that the development of artificial intelligence will bring more benefits than drawbacks. To what extent do you agree or disagree?",
+      "has_model_essay": true,
+      "model_words": 233,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-07",
+      "number": 7,
+      "title": "Social connections",
+      "category": "Technology",
+      "question_type": "Discuss both views",
+      "prompt": "Some people believe that the internet has brought people closer together, while others think it has made them more isolated. Discuss both views and give your opinion.",
+      "has_model_essay": true,
+      "model_words": 262,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-08",
+      "number": 8,
+      "title": "Prevention and treatment",
+      "category": "Health",
+      "question_type": "Opinion",
+      "prompt": "Prevention is better than cure. To what extent do you agree or disagree?",
+      "has_model_essay": true,
+      "model_words": 239,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-09",
+      "number": 9,
+      "title": "Obesity",
+      "category": "Health",
+      "question_type": "Causes & solutions",
+      "prompt": "Obesity is becoming a serious issue in many countries. What are the main causes of this problem and what measures can be taken to solve it?",
+      "has_model_essay": true,
+      "model_words": 241,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-10",
+      "number": 10,
+      "title": "Job satisfaction and security",
+      "category": "Work & Career",
+      "question_type": "Outweigh",
+      "prompt": "Some people believe that job satisfaction is more important than job security. Do the advantages outweigh the disadvantages?",
+      "has_model_essay": true,
+      "model_words": 248,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-11",
+      "number": 11,
+      "title": "Working abroad",
+      "category": "Work & Career",
+      "question_type": "Two-part question",
+      "prompt": "Some people work abroad. Why do many people do this? Do the advantages of this trend outweigh the disadvantages?",
+      "has_model_essay": true,
+      "model_words": 247,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-12",
+      "number": 12,
+      "title": "Traditional values",
+      "category": "Culture & Tourism",
+      "question_type": "Discuss both views",
+      "prompt": "Some people think that traditional values are being lost as societies modernize. Others believe that traditions still play an important role today. Discuss both views and give your own opinion.",
+      "has_model_essay": true,
+      "model_words": 242,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-13",
+      "number": 13,
+      "title": "Cultural tourism",
+      "category": "Culture & Tourism",
+      "question_type": "Discuss both views",
+      "prompt": "Some people believe that cultural traditions are being destroyed when they are used as money-making attractions for tourists. Others think it is the only way to save these traditions. Discuss both views and give your opinion.",
+      "has_model_essay": true,
+      "model_words": 261,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-14",
+      "number": 14,
+      "title": "Strict punishments",
+      "category": "Crime",
+      "question_type": "Discuss both views",
+      "prompt": "Some people believe that strict punishments are the best way to reduce crime, while others think there are more effective methods. Discuss both views and give your opinion.",
+      "has_model_essay": true,
+      "model_words": 275,
+      "has_guide": true
+    },
+    {
+      "topic_id": "wt2-15",
+      "number": 15,
+      "title": "Youth crime",
+      "category": "Crime",
+      "question_type": "Causes & solutions",
+      "prompt": "Many young people are involved in crime. What are the reasons for this and how can it be solved?",
+      "has_model_essay": true,
+      "model_words": 271,
+      "has_guide": true
+    },
+    {
+      "topic_id": "wt2-16",
+      "number": 16,
+      "title": "Advertising",
+      "category": "Advertising",
+      "question_type": "Discuss both views",
+      "prompt": "Some people think advertisements are useful for consumers, while others believe they cause harm to society. Discuss both views and give your opinion.",
+      "has_model_essay": true,
+      "model_words": 254,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-17",
+      "number": 17,
+      "title": "Free public transport",
+      "category": "Transport & Urban Life",
+      "question_type": "Outweigh",
+      "prompt": "Some people think that free public transport should be provided in cities. Do the advantages of this outweigh the disadvantages?",
+      "has_model_essay": true,
+      "model_words": 248,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-18",
+      "number": 18,
+      "title": "Traffic congestion",
+      "category": "Transport & Urban Life",
+      "question_type": "Causes & solutions",
+      "prompt": "Traffic congestion is becoming a major problem in many cities. What are the causes of this problem and what solutions can you suggest?",
+      "has_model_essay": true,
+      "model_words": 252,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-19",
+      "number": 19,
+      "title": "Space exploration",
+      "category": "Science & Space",
+      "question_type": "Discuss both views",
+      "prompt": "Some people think that governments should spend money on space exploration, while others believe this money should be used to solve problems on Earth. Discuss both views and give your opinion.",
+      "has_model_essay": true,
+      "model_words": 278,
+      "has_guide": false
+    },
+    {
+      "topic_id": "wt2-20",
+      "number": 20,
+      "title": "Funding the arts",
+      "category": "Arts & Public Services",
+      "question_type": "Opinion",
+      "prompt": "Some people think that spending money on the arts is a waste of resources and that it should be spent on public services instead. To what extent do you agree or disagree?",
+      "has_model_essay": true,
+      "model_words": 271,
+      "has_guide": false
+    }
+  ],
+  "topic_vocabulary": {
+    "wt2-14": [
+      {
+        "entry": "commit a crime — phạm tội",
+        "source_reference": "ielts/writing/data/catalog.json#wt2-14.guide.vocabulary"
+      },
+      {
+        "entry": "deter someone from doing something — ngăn ai làm gì bằng cách răn đe",
+        "source_reference": "ielts/writing/data/catalog.json#wt2-14.guide.vocabulary"
+      },
+      {
+        "entry": "rehabilitation — phục hồi, hỗ trợ tái hòa nhập",
+        "source_reference": "ielts/writing/data/catalog.json#wt2-14.guide.vocabulary"
+      },
+      {
+        "entry": "offender — người phạm tội",
+        "source_reference": "ielts/writing/data/catalog.json#wt2-14.guide.vocabulary"
+      }
+    ],
+    "wt2-15": [
+      {
+        "entry": "commit a crime — phạm tội",
+        "source_reference": "ielts/writing/data/catalog.json#wt2-15.guide.vocabulary"
+      },
+      {
+        "entry": "deter someone from doing something — ngăn ai làm gì bằng cách răn đe",
+        "source_reference": "ielts/writing/data/catalog.json#wt2-15.guide.vocabulary"
+      },
+      {
+        "entry": "rehabilitation — phục hồi, hỗ trợ tái hòa nhập",
+        "source_reference": "ielts/writing/data/catalog.json#wt2-15.guide.vocabulary"
+      },
+      {
+        "entry": "offender — người phạm tội",
+        "source_reference": "ielts/writing/data/catalog.json#wt2-15.guide.vocabulary"
+      }
+    ]
+  },
+  "missing_materials": [
+    "Từ vựng / collocation theo chủ đề: website chỉ có danh sách từ vựng cho 2/20 đề (wt2-14, wt2-15). Các đề còn lại chưa có danh sách collocation riêng.",
+    "Phương pháp phân tích đề, cách phát triển luận điểm và cách đưa ví dụ: chỉ có ở dạng khung câu trong structures.json và gợi ý ý tưởng ở các đề có \"guide\"; chưa có tài liệu lý thuyết riêng.",
+    "IELTS Writing Task 1: khóa học chưa mở (catalog task-1 = coming_soon), chưa có cấu trúc, biểu đồ hay bài mẫu.",
+    "Cấu trúc ngữ pháp từ khóa 25 chuyên đề / 12 thì không được gắn nhãn là \"cấu trúc Writing\"; có thể dùng khi giải thích lỗi ngữ pháp nhưng không ghi course_structures_used."
+  ]
+}

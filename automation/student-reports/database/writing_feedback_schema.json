@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "writing_feedback_v1",
+  "title": "Kết quả chữa IELTS Writing (Claude → Apps Script)",
+  "description": "Apps Script kiểm tra lại toàn bộ (WritingValidator.gs). Overall do code tính, Mục III do code ghép từ suggested_sentence.",
+  "type": "object",
+  "required": ["schema", "request_id", "topic_id", "assessed_on", "sentences", "assessment", "quality_checks"],
+  "properties": {
+    "schema": { "const": "writing_feedback_v1" },
+    "request_id": { "type": "string", "pattern": "^WR-[0-9A-F]{10}(-R[0-9]+)?$" },
+    "topic_id": { "type": "string" },
+    "assessed_on": { "const": "ORIGINAL_ESSAY" },
+    "level_estimate": { "type": "string" },
+    "insufficient_data": { "type": "boolean" },
+    "general_comment_vi": { "type": "string", "maxLength": 1500 },
+    "overall_estimated": { "type": "number", "description": "Tùy chọn; hệ thống luôn tính lại." },
+    "revised_essay": { "type": "string", "description": "Tùy chọn; hệ thống luôn ghép lại từ cột 3." },
+    "sentences": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["original_sentence", "verdict", "feedback_vi", "suggested_sentence", "is_added_sentence"],
+        "properties": {
+          "sentence_id": { "type": "string", "pattern": "^P[0-9]+S[0-9]+$" },
+          "paragraph_id": { "type": "string" },
+          "original_sentence": { "type": "string" },
+          "verdict": { "enum": ["MUST_FIX", "IMPROVE", "CORRECT"] },
+          "error_spans": { "type": "array", "items": { "type": "string" } },
+          "error_types": { "type": "array", "items": { "type": "string" } },
+          "feedback_vi": { "type": "string", "minLength": 1 },
+          "suggested_sentence": { "type": "string", "minLength": 1 },
+          "course_structures_used": { "type": "array", "items": { "type": "string", "pattern": "^W-" } },
+          "is_added_sentence": { "type": "boolean" },
+          "after_sentence_id": { "type": "string", "description": "Bắt buộc khi is_added_sentence = true: id câu đứng trước hoặc START." }
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": ["task_response_or_achievement", "coherence_and_cohesion", "lexical_resource", "grammatical_range_and_accuracy"],
+      "properties": {
+        "task_response_or_achievement": { "$ref": "#/$defs/criterion" },
+        "coherence_and_cohesion": { "$ref": "#/$defs/criterion" },
+        "lexical_resource": { "$ref": "#/$defs/criterion" },
+        "grammatical_range_and_accuracy": { "$ref": "#/$defs/criterion" }
+      }
+    },
+    "quality_checks": {
+      "type": "object",
+      "required": ["level_appropriate", "course_structures_prioritized", "viewpoint_preserved", "no_fabricated_facts"],
+      "additionalProperties": { "type": "boolean" }
+    }
+  },
+  "$defs": {
+    "criterion": {
+      "type": "object",
+      "required": ["score", "overview_vi", "strengths", "weaknesses", "evidence", "reason_vi", "improvement_suggestions"],
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 9, "multipleOf": 0.5 },
+        "overview_vi": { "type": "string" },
+        "short_comment_vi": { "type": "string" },
+        "strengths": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "weaknesses": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "evidence": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["quote"], "properties": { "quote": { "type": "string" }, "comment_vi": { "type": "string" } } } },
+        "reason_vi": { "type": "string" },
+        "improvement_suggestions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "correction_examples": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
