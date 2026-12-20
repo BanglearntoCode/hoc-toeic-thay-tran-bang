@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/1-34.mp3",
   "durationSec": 119.412,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u04-l04.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u04-l04-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u04-l04-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -50,5 +52,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 13.22,
+      "end": 22.86,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u04-l04-g1-q01",
+        "a1-u04-l04-g1-q02"
+      ],
+      "text": "Now you'll need about 800 grams of beef."
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

@@ -5,7 +5,7 @@
   "activity": 3,
   "audio": "audio/2-49.mp3",
   "durationSec": 60.876,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 10,
   "file": "lessons/a1-u14-l02.json",
   "level": "A1",
@@ -28,12 +28,14 @@
         {
           "id": "a1-u14-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u14-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -50,7 +52,8 @@
             "fry the garlic",
             "cook for ten minutes",
             "fry the chicken and aubergine"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u14-l02-g2-q02",
@@ -60,7 +63,8 @@
             "cook for ten minutes",
             "cut up the chicken",
             "cut up the garlic"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u14-l02-g2-q03",
@@ -70,7 +74,8 @@
             "add the sauce and herbs",
             "add the water",
             "fry the chicken and aubergine"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u14-l02-g2-q04",
@@ -80,7 +85,8 @@
             "add the water",
             "fry the chicken and aubergine",
             "cook for ten minutes"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u14-l02-g2-q05",
@@ -90,7 +96,8 @@
             "fry the chicken and aubergine",
             "add the sauce and herbs",
             "cook for ten minutes"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u14-l02-g2-q06",
@@ -100,7 +107,8 @@
             "fry the chicken and aubergine",
             "add the sauce and herbs",
             "cut up the aubergine"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u14-l02-g2-q07",
@@ -110,7 +118,8 @@
             "fry the chicken and aubergine",
             "cook for ten minutes",
             "add the water"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u14-l02-g2-q08",
@@ -120,7 +129,8 @@
             "add the water",
             "cook for ten minutes",
             "add the sauce and herbs"
-          ]
+          ],
+          "segmentId": "s08"
         }
       ]
     }
@@ -159,5 +169,93 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 16.2,
+      "end": 25.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l02-g2-q01",
+        "a1-u14-l02-g1-q01",
+        "a1-u14-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 23.7,
+      "end": 30.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l02-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 28.9,
+      "end": 36.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l02-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 35.2,
+      "end": 41.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l02-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 40.2,
+      "end": 47.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l02-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 46.2,
+      "end": 51.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l02-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 50.2,
+      "end": 55.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l02-g2-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 54.2,
+      "end": 60.876,
+      "method": "cue",
+      "questionIds": [
+        "a1-u14-l02-g2-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

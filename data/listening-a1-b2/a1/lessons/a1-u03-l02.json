@@ -5,8 +5,8 @@
   "activity": 3,
   "audio": "audio/1-22.mp3",
   "durationSec": 103.248,
-  "mappingStatus": "provisional",
-  "itemCount": 8,
+  "mappingStatus": "auto_matched",
+  "itemCount": 6,
   "file": "lessons/a1-u03-l02.json",
   "level": "A1",
   "topic": "Times",
@@ -22,48 +22,44 @@
   "groups": [
     {
       "type": "dictation",
-      "instructionVi": "Giờ máy bay đến theo đồng hồ 24 giờ. Nhập lần lượt theo thứ tự nghe.",
+      "instructionVi": "Nhập giờ đến của 6 chuyến bay theo thứ tự nghe, dạng 24 giờ (ví dụ 07:45).",
       "template": null,
       "questions": [
         {
           "id": "a1-u03-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u03-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u03-l02-g1-q03",
           "number": 3,
-          "options": []
+          "options": [],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u03-l02-g1-q04",
           "number": 4,
-          "options": []
+          "options": [],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u03-l02-g1-q05",
           "number": 5,
-          "options": []
+          "options": [],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u03-l02-g1-q06",
           "number": 6,
-          "options": []
-        },
-        {
-          "id": "a1-u03-l02-g1-q07",
-          "number": 7,
-          "options": []
-        },
-        {
-          "id": "a1-u03-l02-g1-q08",
-          "number": 8,
-          "options": []
+          "options": [],
+          "segmentId": "s06"
         }
       ]
     }
@@ -94,19 +90,75 @@
     "a1-u03-l02-g1-q06": [
       "11:15",
       "11.15"
-    ],
-    "a1-u03-l02-g1-q07": [
-      "8:05",
-      "08.05",
-      "08:05",
-      "8.05"
-    ],
-    "a1-u03-l02-g1-q08": [
-      "18:25",
-      "18.25"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 13.7,
+      "end": 32.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l02-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 30.7,
+      "end": 44.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 43.2,
+      "end": 58.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l02-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 56.7,
+      "end": 75.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l02-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 73.9,
+      "end": 90.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l02-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 89.0,
+      "end": 103.248,
+      "method": "cue",
+      "questionIds": [
+        "a1-u03-l02-g1-q06"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Chỉ có 6 cuộc hỏi giờ đến. Bản ghi kết thúc ở chuyến AS35, lúc 11:15."
 }

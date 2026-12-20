@@ -3,10 +3,10 @@
   "titleVi": "Xác định vị trí đau",
   "topicId": "a1-u07-t1",
   "activity": 3,
-  "audio": "audio/1-56.mp3",
-  "durationSec": 47.664,
-  "mappingStatus": "provisional",
-  "itemCount": 2,
+  "audio": "audio/fix-56.mp3",
+  "durationSec": 48.096,
+  "mappingStatus": "auto_matched",
+  "itemCount": 7,
   "file": "lessons/a1-u07-l02.json",
   "level": "A1",
   "topic": "Health",
@@ -29,14 +29,78 @@
         {
           "id": "a1-u07-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u07-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         }
       ]
+    },
+    {
+      "type": "single_choice",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u07-l02-g2-q01",
+          "number": 1,
+          "options": [
+            "above the nose",
+            "back of the neck",
+            "big toe",
+            "shoulder"
+          ],
+          "segmentId": "s01"
+        },
+        {
+          "id": "a1-u07-l02-g2-q02",
+          "number": 2,
+          "options": [
+            "above the nose",
+            "shoulder",
+            "big toe",
+            "back of the neck"
+          ],
+          "segmentId": "s02"
+        },
+        {
+          "id": "a1-u07-l02-g2-q03",
+          "number": 3,
+          "options": [
+            "big toe",
+            "above the nose",
+            "back of the neck",
+            "shoulder"
+          ],
+          "segmentId": "s03"
+        },
+        {
+          "id": "a1-u07-l02-g2-q04",
+          "number": 4,
+          "options": [
+            "back of the neck",
+            "big toe",
+            "lower tooth",
+            "above the nose"
+          ],
+          "segmentId": "s04"
+        },
+        {
+          "id": "a1-u07-l02-g2-q05",
+          "number": 5,
+          "options": [
+            "shoulder",
+            "big toe",
+            "lower tooth",
+            "back of the neck"
+          ],
+          "segmentId": "s05"
+        }
+      ],
+      "instructionVi": "Chọn vị trí đau theo thứ tự."
     }
   ],
   "answers": {
@@ -45,9 +109,82 @@
     ],
     "a1-u07-l02-g1-q02": [
       "nose"
+    ],
+    "a1-u07-l02-g2-q01": [
+      "shoulder"
+    ],
+    "a1-u07-l02-g2-q02": [
+      "above the nose"
+    ],
+    "a1-u07-l02-g2-q03": [
+      "big toe"
+    ],
+    "a1-u07-l02-g2-q04": [
+      "lower tooth"
+    ],
+    "a1-u07-l02-g2-q05": [
+      "back of the neck"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 13.7,
+      "end": 22.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l02-g2-q01",
+        "a1-u07-l02-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 21.2,
+      "end": 29.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l02-g2-q02",
+        "a1-u07-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 27.9,
+      "end": 35.7,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l02-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 34.3,
+      "end": 42.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l02-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 41.2,
+      "end": 48.096,
+      "method": "cue",
+      "questionIds": [
+        "a1-u07-l02-g2-q05"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "edited",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Tách Health 3 từ giữa CD1 track 57."
 }

@@ -1,5 +1,11 @@
 export function normalize(input, mode='text') {
   let s=String(input??'').normalize('NFKC').trim().replace(/\s+/g,' ').replace(/’/g,"'").toLowerCase()
+  if(mode==='date'){
+    const d=s.match(/^(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(?:19)?(\d\d)$/)
+    if(d)return [Number(d[1]),Number(d[2]),d[3]].join('/')
+  }
+  if(mode==='address')return s.replace(/\s*\/\s*/g,'/')
+  if(mode==='integer' && /^\d{1,3}(?:,\d{3})+$/.test(s))return s.replaceAll(',','')
   if(mode==='phone') return s.replace(/[ ()-]/g,'')
   if(mode==='price') return s.replace(/^£\s*/,'').replace(/^(\d{1,3}(?:,\d{3})+)(\.\d+)?$/,x=>x.replace(/,/g,''))
   return s

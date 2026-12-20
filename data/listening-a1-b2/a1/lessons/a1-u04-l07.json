@@ -5,7 +5,7 @@
   "activity": 3,
   "audio": "audio/1-37.mp3",
   "durationSec": 56.304,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 9,
   "file": "lessons/a1-u04-l07.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u04-l07-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u04-l07-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -51,7 +53,8 @@
             "too much sugar",
             "not salty enough",
             "overcooked"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u04-l07-g2-q02",
@@ -61,7 +64,8 @@
             "too spicy",
             "overcooked",
             "too tough"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u04-l07-g2-q03",
@@ -71,7 +75,8 @@
             "too spicy",
             "not salty enough",
             "overcooked"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u04-l07-g2-q04",
@@ -81,7 +86,8 @@
             "undercooked",
             "too tough",
             "overcooked"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u04-l07-g2-q05",
@@ -91,7 +97,8 @@
             "undercooked",
             "not salty enough",
             "overcooked"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u04-l07-g2-q06",
@@ -101,7 +108,8 @@
             "not hot enough",
             "too spicy",
             "not salty enough"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u04-l07-g2-q07",
@@ -111,7 +119,8 @@
             "too spicy",
             "not salty enough",
             "too much sugar"
-          ]
+          ],
+          "segmentId": "s07"
         }
       ]
     }
@@ -147,5 +156,83 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 10.7,
+      "end": 18.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l07-g2-q01",
+        "a1-u04-l07-g1-q01",
+        "a1-u04-l07-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 17.0,
+      "end": 24.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l07-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 22.6,
+      "end": 30.5,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l07-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 29.1,
+      "end": 37.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l07-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 36.2,
+      "end": 43.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l07-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 42.2,
+      "end": 49.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l07-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 48.2,
+      "end": 56.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u04-l07-g2-q07"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

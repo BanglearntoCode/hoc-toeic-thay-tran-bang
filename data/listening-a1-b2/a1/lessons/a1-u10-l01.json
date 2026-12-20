@@ -5,7 +5,7 @@
   "activity": 2,
   "audio": "audio/2-18.mp3",
   "durationSec": 72.504,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 7,
   "file": "lessons/a1-u10-l01.json",
   "level": "A1",
@@ -28,12 +28,14 @@
         {
           "id": "a1-u10-l01-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u10-l01-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -50,7 +52,8 @@
             "go shopping",
             "visit a museum or art gallery",
             "go sightseeing"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u10-l01-g2-q02",
@@ -60,7 +63,8 @@
             "go shopping",
             "go to a nightclub",
             "go to a restaurant"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u10-l01-g2-q03",
@@ -70,7 +74,8 @@
             "visit a museum or art gallery",
             "go to a restaurant",
             "go sightseeing"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u10-l01-g2-q04",
@@ -80,7 +85,8 @@
             "go to a nightclub",
             "go sightseeing",
             "visit a museum or art gallery"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u10-l01-g2-q05",
@@ -90,7 +96,8 @@
             "visit a museum or art gallery",
             "go shopping",
             "go to a restaurant"
-          ]
+          ],
+          "segmentId": "s05"
         }
       ]
     }
@@ -121,5 +128,63 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 14.2,
+      "end": 26.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u10-l01-g2-q01",
+        "a1-u10-l01-g1-q01",
+        "a1-u10-l01-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 25.2,
+      "end": 37.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u10-l01-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 36.2,
+      "end": 46.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u10-l01-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 45.2,
+      "end": 58.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u10-l01-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 57.2,
+      "end": 72.5,
+      "method": "cue",
+      "questionIds": [
+        "a1-u10-l01-g2-q05"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

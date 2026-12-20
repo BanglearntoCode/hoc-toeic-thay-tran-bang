@@ -5,7 +5,7 @@
   "activity": 4,
   "audio": "audio/1-20.mp3",
   "durationSec": 68.832,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 12,
   "file": "lessons/a1-u02-l11.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u02-l11-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u02-l11-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         }
       ]
     },
@@ -51,7 +53,8 @@
             "Malaysia",
             "Holland",
             "Argentina"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u02-l11-g2-q02",
@@ -61,7 +64,8 @@
             "Kenya",
             "Saudi Arabia",
             "Malaysia"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u02-l11-g2-q03",
@@ -71,7 +75,8 @@
             "Hawaii",
             "Switzerland",
             "Holland"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u02-l11-g2-q04",
@@ -81,7 +86,8 @@
             "Malaysia",
             "Hawaii",
             "Tanzania"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u02-l11-g2-q05",
@@ -91,7 +97,8 @@
             "Holland",
             "Malaysia",
             "Thailand"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u02-l11-g2-q06",
@@ -101,7 +108,8 @@
             "Thailand",
             "Taiwan",
             "Malaysia"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u02-l11-g2-q07",
@@ -111,7 +119,8 @@
             "Switzerland",
             "Hawaii",
             "Tanzania"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u02-l11-g2-q08",
@@ -121,7 +130,8 @@
             "Holland",
             "Thailand",
             "Saudi Arabia"
-          ]
+          ],
+          "segmentId": "s08"
         },
         {
           "id": "a1-u02-l11-g2-q09",
@@ -131,7 +141,8 @@
             "Taiwan",
             "Kenya",
             "Malaysia"
-          ]
+          ],
+          "segmentId": "s09"
         },
         {
           "id": "a1-u02-l11-g2-q10",
@@ -141,7 +152,8 @@
             "Hawaii",
             "Holland",
             "Malaysia"
-          ]
+          ],
+          "segmentId": "s10"
         }
       ]
     }
@@ -186,5 +198,113 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 11.2,
+      "end": 16.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q01",
+        "a1-u02-l11-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 15.5,
+      "end": 23.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q02",
+        "a1-u02-l11-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 21.7,
+      "end": 29.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 27.8,
+      "end": 34.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 32.9,
+      "end": 39.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 37.9,
+      "end": 44.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 43.2,
+      "end": 50.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 48.9,
+      "end": 55.7,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q08"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s09",
+      "start": 54.3,
+      "end": 61.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q09"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s10",
+      "start": 60.2,
+      "end": 68.83,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l11-g2-q10"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

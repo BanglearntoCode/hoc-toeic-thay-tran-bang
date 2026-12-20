@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/1-17.mp3",
   "durationSec": 48.492,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u02-l08.json",
   "level": "A1",
@@ -34,7 +34,8 @@
             "Berkshire",
             "Strathclyde",
             "Gwent"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u02-l08-g1-q02",
@@ -44,7 +45,8 @@
             "Lancashire",
             "Cornwall",
             "Gwent"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u02-l08-g1-q03",
@@ -54,7 +56,8 @@
             "Durham",
             "Berkshire",
             "Gwent"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u02-l08-g1-q04",
@@ -64,7 +67,8 @@
             "Gwent",
             "Durham",
             "Tayside"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u02-l08-g1-q05",
@@ -74,7 +78,8 @@
             "Berkshire",
             "Lancashire",
             "Tayside"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u02-l08-g1-q06",
@@ -84,7 +89,8 @@
             "Tayside",
             "West Glamorgan",
             "Durham"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u02-l08-g1-q07",
@@ -94,7 +100,8 @@
             "Strathclyde",
             "Berkshire",
             "Cornwall"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u02-l08-g1-q08",
@@ -104,7 +111,8 @@
             "Berkshire",
             "Strathclyde",
             "West Glamorgan"
-          ]
+          ],
+          "segmentId": "s08"
         }
       ]
     }
@@ -137,5 +145,91 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 13.2,
+      "end": 18.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l08-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 17.4,
+      "end": 22.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l08-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 21.0,
+      "end": 26.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l08-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 24.7,
+      "end": 30.3,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l08-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 28.9,
+      "end": 34.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l08-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 33.2,
+      "end": 38.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l08-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 37.2,
+      "end": 43.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l08-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 41.7,
+      "end": 48.49,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l08-g1-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

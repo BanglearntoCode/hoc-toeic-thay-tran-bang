@@ -5,7 +5,7 @@
   "activity": 3,
   "audio": "audio/2-19.mp3",
   "durationSec": 47.736,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u10-l02.json",
   "level": "A1",
@@ -28,12 +28,14 @@
         {
           "id": "a1-u10-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u10-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -48,5 +50,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 11.86,
+      "end": 21.66,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u10-l02-g1-q01",
+        "a1-u10-l02-g1-q02"
+      ],
+      "text": "We really loved Japan. We wanted to go to Korea, too."
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

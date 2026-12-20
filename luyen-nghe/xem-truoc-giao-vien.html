@@ -7,7 +7,7 @@
   <title>Xem trước cho giáo viên – Luyện nghe A1–B2</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/landing/img/favicon-32.png" />
   <link rel="stylesheet" href="../assets/css/style.css?v=20261216d" />
-  <link rel="stylesheet" href="css/luyen-nghe.css?v=20261218a" />
+  <link rel="stylesheet" href="css/luyen-nghe.css?v=20261220a" />
 </head>
 <!-- Trang dành cho giáo viên đối chiếu audio với đề, transcript và khóa. Không liên kết từ trang học sinh.
      Chỉ đọc dữ liệu: KHÔNG sửa mapping. Nên mở ở máy cục bộ: python3 -m http.server 8000 → /luyen-nghe/xem-truoc-giao-vien.html -->
@@ -17,10 +17,11 @@
       <p class="ln-eyebrow">Giáo viên · Xem trước, không dành cho học sinh</p>
       <h1 class="ln-h1">Đối chiếu audio – Luyện nghe A1–B2</h1>
       <p class="ln-muted ln-small">Chọn bài, chọn từng track nguồn để nghe thử, so với ảnh đề, transcript và khóa in. Trang này chỉ đọc, không thay đổi dữ liệu.
-        Khi đã nghe khớp, đổi <code>mappingStatus</code> thành <code>verified</code> ở cả <code>a1/course.json</code> và JSON của bài (đồng bộ cả mapping.csv giữ ngoài repo).</p>
+        Bản V2: 116 bài <code>auto_matched</code> (đối chiếu tự động bằng máy) và 2 bài <code>supplement</code> (giọng máy). Sau khi giáo viên nghe duyệt, đổi <code>mappingStatus</code> thành <code>verified</code>
+        (và <code>officialScoring</code> thành <code>true</code> nếu muốn gửi điểm) ở cả <code>a1/course.json</code> và JSON của bài. mapping.csv / doi_chieu.csv giữ ngoài repo.</p>
     </div>
     <div id="ln-teacher" aria-live="polite"><p class="ln-loading">Đang tải…</p></div>
   </main>
-  <script type="module" src="js/teacher.js?v=20261218a"></script>
+  <script type="module" src="js/teacher.js?v=20261220a"></script>
 </body>
 </html>

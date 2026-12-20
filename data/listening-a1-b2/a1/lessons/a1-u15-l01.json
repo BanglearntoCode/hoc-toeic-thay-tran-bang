@@ -5,7 +5,7 @@
   "activity": 2,
   "audio": "audio/2-55.mp3",
   "durationSec": 50.364,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u15-l01.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u15-l01-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l01-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     }
@@ -49,5 +51,22 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 13.28,
+      "end": 27.22,
+      "method": "asr_window",
+      "questionIds": [
+        "a1-u15-l01-g1-q01",
+        "a1-u15-l01-g1-q02"
+      ],
+      "text": "Please take this to immigration. You'll find a telephone booth …"
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

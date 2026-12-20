@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/2-31.mp3",
   "durationSec": 82.224,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 2,
   "file": "lessons/a1-u12-l01.json",
   "level": "A1",
@@ -23,18 +23,20 @@
   "groups": [
     {
       "type": "dictation",
-      "instructionVi": "Nhận biết hai nghề bắt đầu bằng chữ A ở đầu danh sách. Nhập lần lượt theo thứ tự nghe.",
+      "instructionVi": "Ghi lần lượt hai nghề bắt đầu bằng chữ A ở đầu danh sách.",
       "template": null,
       "questions": [
         {
           "id": "a1-u12-l01-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u12-l01-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         }
       ]
     }
@@ -49,5 +51,31 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 6.7,
+      "end": 10.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l01-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 9.2,
+      "end": 82.22,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l01-g1-q02"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

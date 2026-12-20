@@ -1,8 +1,9 @@
 // Trang xem trước cho giáo viên: chọn bài + chọn track nguồn bất kỳ để đối chiếu. Chỉ đọc, không sửa mapping.
-import { loadManifest, loadCourse, loadLesson, levelOpen, resolveAsset } from './data.js';
-import { el, mmss, pageThumb, errorCard } from './dom.js';
+import { loadManifest, loadCourse, loadLesson, levelOpen, resolveAsset } from './data.js?v=20261220a';
+import { el, mmss, pageThumb, errorCard } from './dom.js?v=20261220a';
 
 const host = document.getElementById('ln-teacher');
+let segStop = null;
 
 async function start() {
   host.replaceChildren(el('p', { class: 'ln-loading' }, 'Đang tải…'));
@@ -31,7 +32,7 @@ function renderLevel(body, course) {
   const tracks = [...new Set(entries.map((x) => x.meta.audio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   const filterSel = el('select', { class: 'ln-input', id: 't-filter' },
     el('option', { value: '' }, `Tất cả (${entries.length})`),
-    Object.entries(counts).map(([k, n]) => el('option', { value: k, selected: k === 'review' }, `${k} (${n})`)));
+    Object.entries(counts).map(([k, n]) => el('option', { value: k, selected: false }, `${k} (${n})`)));
   const lessonSel = el('select', { class: 'ln-input', id: 't-lesson' });
   const trackSel = el('select', { class: 'ln-input', id: 't-track' }, tracks.map((t) => el('option', { value: t }, t)));
   const audio = el('audio', { controls: true, preload: 'none', class: 'ln-t-audio', style: 'width:100%' });
@@ -70,9 +71,24 @@ function renderLevel(body, course) {
         el('div', { class: 'ln-card' },
           el('h2', { class: 'ln-h2' }, l.id, ' · ', l.titleVi),
           el('ul', { class: 'ln-meta' }, el('li', {}, 'mappingStatus: ', el('strong', {}, l.mappingStatus)), el('li', {}, 'Audio ứng viên: ', l.audio || '—'),
-            el('li', {}, 'Thời lượng ghi: ', mmss(l.durationSec)), el('li', {}, 'normalizer: ', l.normalizer), el('li', {}, 'requiresBookPage: ', String(l.requiresBookPage))),
+            el('li', {}, 'Thời lượng ghi: ', mmss(l.durationSec)), el('li', {}, 'normalizer: ', l.normalizer), el('li', {}, 'requiresBookPage: ', String(l.requiresBookPage)),
+            el('li', {}, 'audioType: ', el('strong', {}, l.audioType || '—')), el('li', {}, 'practiceEnabled: ', String(l.practiceEnabled)),
+            el('li', {}, 'officialScoring: ', String(l.officialScoring)), el('li', {}, 'version: ', l.version || '—')),
+          l.reviewNoteVi ? el('p', { class: 'ln-alert ln-alert-info' }, 'reviewNoteVi: ', l.reviewNoteVi) : null,
           l.groups.map((g, gi) => el('div', {}, el('h3', { class: 'ln-h3' }, `Phần ${gi + 1} (${g.type}): `, g.instructionVi), g.template ? el('p', { lang: 'en' }, g.template) : null)),
-          el('div', { class: 'ln-table-wrap' }, qa)),
+          el('div', { class: 'ln-table-wrap' }, qa),
+          (l.segments || []).length ? el('details', {}, el('summary', {}, `Mốc nghe lại (${l.segments.length} đoạn, ước lượng)`),
+            el('div', { class: 'ln-table-wrap' }, el('table', { class: 'ln-table' },
+              el('thead', {}, el('tr', {}, ['Đoạn', 'Bắt đầu', 'Kết thúc', 'Câu', 'Nghe'].map((h) => el('th', { scope: 'col' }, h)))),
+              el('tbody', {}, l.segments.map((sg) => el('tr', {}, el('td', {}, sg.id), el('td', {}, sg.start.toFixed(1)), el('td', {}, sg.end.toFixed(1)),
+                el('td', { style: 'white-space:normal' }, sg.questionIds.map((id) => id.replace(l.id + '-', '')).join(', ')),
+                el('td', {}, el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => {
+                  if (entry.meta.audio) { trackSel.value = entry.meta.audio; setTrack(); }
+                  if (segStop) audio.removeEventListener('timeupdate', segStop);
+                  audio.currentTime = sg.start; audio.play().catch(() => {});
+                  segStop = () => { if (audio.currentTime >= sg.end) { audio.pause(); audio.removeEventListener('timeupdate', segStop); segStop = null; } };
+                  audio.addEventListener('timeupdate', segStop);
+                } }, '▶')))))))) : null),
         el('div', { class: 'ln-card' }, pages(l.bookPages, 'Trang đề'), pages(l.transcriptPages, 'Transcript'), pages(l.keyPages, 'Khóa in')));
     } catch (e) { detail.replaceChildren(errorCard('Không tải được bài', e.message, showLesson)); }
   }

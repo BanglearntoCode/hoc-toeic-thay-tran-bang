@@ -3,7 +3,7 @@
 //  - level.course giải quyết bằng new URL(level.course, URL của manifest).
 //  - lesson.file, audio, bookPages, keyPages, transcriptPages giải quyết tương đối với URL của course.json
 //    (kể cả các trường đọc từ JSON bài, không lấy thư mục lessons/ làm gốc).
-import { LN_CONFIG } from './config.js';
+import { LN_CONFIG } from './config.js?v=20261220a';
 
 const cache = new Map();
 
@@ -63,9 +63,11 @@ export async function loadLesson(course, lessonId) {
 
 let gradeMod = null;
 /** Hàm chấm của gói dữ liệu (grade.mjs nằm cạnh manifest.json). */
-export async function loadGrader() {
+export async function loadGrader(version) {
   if (!gradeMod) {
-    gradeMod = import(new URL('grade.mjs', manifestUrl()).href).catch((e) => { gradeMod = null; throw e; });
+    const u = new URL('grade.mjs', manifestUrl());
+    u.searchParams.set('v', version || LN_CONFIG.ASSET_VERSION); // grade.mjs đổi theo version dữ liệu → không dùng bản cũ trong cache
+    gradeMod = import(u.href).catch((e) => { gradeMod = null; throw e; });
   }
   return gradeMod;
 }

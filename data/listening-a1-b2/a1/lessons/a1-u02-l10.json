@@ -5,7 +5,7 @@
   "activity": 3,
   "audio": "audio/1-19.mp3",
   "durationSec": 68.364,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u02-l10.json",
   "level": "A1",
@@ -34,7 +34,8 @@
             "Oxford",
             "Paris",
             "Ecuador"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u02-l10-g1-q02",
@@ -44,7 +45,8 @@
             "Manchester",
             "Barcelona",
             "Hong Kong"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u02-l10-g1-q03",
@@ -54,7 +56,8 @@
             "Hong Kong",
             "Paris",
             "Ecuador"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u02-l10-g1-q04",
@@ -64,7 +67,8 @@
             "Oxford",
             "St Louis",
             "Barcelona"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u02-l10-g1-q05",
@@ -74,7 +78,8 @@
             "Manchester",
             "St Louis",
             "Paris"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u02-l10-g1-q06",
@@ -84,7 +89,8 @@
             "Hong Kong",
             "Manchester",
             "St Louis"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u02-l10-g1-q07",
@@ -94,7 +100,8 @@
             "Manchester",
             "France",
             "Ecuador"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u02-l10-g1-q08",
@@ -104,7 +111,8 @@
             "Oxford",
             "Manchester",
             "Hong Kong"
-          ]
+          ],
+          "segmentId": "s08"
         }
       ]
     }
@@ -137,5 +145,91 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 9.2,
+      "end": 17.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l10-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 16.2,
+      "end": 25.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l10-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 23.7,
+      "end": 32.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l10-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 31.2,
+      "end": 38.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l10-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 37.5,
+      "end": 46.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l10-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 45.0,
+      "end": 53.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l10-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 52.0,
+      "end": 60.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l10-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 59.0,
+      "end": 68.36,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l10-g1-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

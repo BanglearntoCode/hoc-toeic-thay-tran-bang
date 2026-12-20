@@ -5,7 +5,7 @@
   "activity": 1,
   "audio": "audio/2-28.mp3",
   "durationSec": 135.504,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u11-l05.json",
   "level": "A1",
@@ -31,12 +31,14 @@
         {
           "id": "a1-u11-l05-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u11-l05-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -53,7 +55,8 @@
             "Rose Hotel",
             "Bank of Scotland",
             "Museum of Modern Art"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u11-l05-g2-q02",
@@ -63,7 +66,8 @@
             "Everfresh Supermarket",
             "Museum of Modern Art",
             "Bank of Scotland"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u11-l05-g2-q03",
@@ -73,7 +77,8 @@
             "Museum of Modern Art",
             "Hong Kong Restaurant",
             "Bank of Scotland"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u11-l05-g2-q04",
@@ -83,7 +88,8 @@
             "Rose Hotel",
             "Museum of Modern Art",
             "Everfresh Supermarket"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u11-l05-g2-q05",
@@ -93,7 +99,8 @@
             "Rose Hotel",
             "Mediterranean Travel",
             "Hong Kong Restaurant"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u11-l05-g2-q06",
@@ -103,7 +110,8 @@
             "Mediterranean Travel",
             "Bank of Scotland",
             "Hong Kong Restaurant"
-          ]
+          ],
+          "segmentId": "s06"
         }
       ]
     }
@@ -136,5 +144,73 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 16.2,
+      "end": 37.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l05-g2-q01",
+        "a1-u11-l05-g1-q01",
+        "a1-u11-l05-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 36.2,
+      "end": 55.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l05-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 54.2,
+      "end": 74.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l05-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 73.2,
+      "end": 93.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l05-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 92.2,
+      "end": 116.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l05-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 115.2,
+      "end": 135.5,
+      "method": "cue",
+      "questionIds": [
+        "a1-u11-l05-g2-q06"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

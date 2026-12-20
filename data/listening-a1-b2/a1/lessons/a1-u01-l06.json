@@ -5,7 +5,7 @@
   "activity": 4,
   "audio": "audio/1-06.mp3",
   "durationSec": 140.472,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 6,
   "file": "lessons/a1-u01-l06.json",
   "level": "A1",
@@ -29,32 +29,38 @@
         {
           "id": "a1-u01-l06-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u01-l06-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u01-l06-g1-q03",
           "number": 3,
-          "options": []
+          "options": [],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u01-l06-g1-q04",
           "number": 4,
-          "options": []
+          "options": [],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u01-l06-g1-q05",
           "number": 5,
-          "options": []
+          "options": [],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u01-l06-g1-q06",
           "number": 6,
-          "options": []
+          "options": [],
+          "segmentId": "s06"
         }
       ]
     }
@@ -81,5 +87,71 @@
   },
   "normalizer": "phone",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 13.2,
+      "end": 34.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u01-l06-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 33.2,
+      "end": 58.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u01-l06-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 57.2,
+      "end": 80.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u01-l06-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 79.2,
+      "end": 100.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u01-l06-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 99.2,
+      "end": 118.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u01-l06-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 117.2,
+      "end": 140.47,
+      "method": "cue",
+      "questionIds": [
+        "a1-u01-l06-g1-q06"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

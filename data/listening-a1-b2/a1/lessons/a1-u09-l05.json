@@ -5,7 +5,7 @@
   "activity": 5,
   "audio": "audio/2-15.mp3",
   "durationSec": 131.544,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 10,
   "file": "lessons/a1-u09-l05.json",
   "level": "A1",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u09-l05-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u09-l05-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -51,7 +53,8 @@
             "washing machine",
             "television",
             "aquarium"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u09-l05-g2-q02",
@@ -61,7 +64,8 @@
             "bed",
             "television",
             "desk"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u09-l05-g2-q03",
@@ -71,7 +75,8 @@
             "car",
             "bed",
             "aquarium"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u09-l05-g2-q04",
@@ -81,7 +86,8 @@
             "camera",
             "desk",
             "car"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u09-l05-g2-q05",
@@ -91,7 +97,8 @@
             "bed",
             "television",
             "fridge"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u09-l05-g2-q06",
@@ -101,7 +108,8 @@
             "television",
             "fridge",
             "bed"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u09-l05-g2-q07",
@@ -111,7 +119,8 @@
             "aquarium",
             "desk",
             "bed"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u09-l05-g2-q08",
@@ -121,7 +130,8 @@
             "fridge",
             "washing machine",
             "bed"
-          ]
+          ],
+          "segmentId": "s08"
         }
       ]
     }
@@ -161,5 +171,93 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 13.9,
+      "end": 31.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l05-g2-q01",
+        "a1-u09-l05-g1-q01",
+        "a1-u09-l05-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 29.7,
+      "end": 43.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l05-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 42.5,
+      "end": 57.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l05-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 56.4,
+      "end": 69.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l05-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 68.2,
+      "end": 85.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l05-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 84.2,
+      "end": 96.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l05-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 95.2,
+      "end": 109.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l05-g2-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 108.5,
+      "end": 131.54,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l05-g2-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

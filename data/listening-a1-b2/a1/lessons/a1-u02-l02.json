@@ -5,7 +5,7 @@
   "activity": 2,
   "audio": "audio/1-11.mp3",
   "durationSec": 57.528,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u02-l02.json",
   "level": "A1",
@@ -29,42 +29,50 @@
         {
           "id": "a1-u02-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u02-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u02-l02-g1-q03",
           "number": 3,
-          "options": []
+          "options": [],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u02-l02-g1-q04",
           "number": 4,
-          "options": []
+          "options": [],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u02-l02-g1-q05",
           "number": 5,
-          "options": []
+          "options": [],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u02-l02-g1-q06",
           "number": 6,
-          "options": []
+          "options": [],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u02-l02-g1-q07",
           "number": 7,
-          "options": []
+          "options": [],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u02-l02-g1-q08",
           "number": 8,
-          "options": []
+          "options": [],
+          "segmentId": "s08"
         }
       ]
     }
@@ -80,7 +88,8 @@
       "Johnson"
     ],
     "a1-u02-l02-g1-q04": [
-      "Gray"
+      "Gray",
+      "Grey"
     ],
     "a1-u02-l02-g1-q05": [
       "Richmond"
@@ -97,5 +106,91 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 11.8,
+      "end": 19.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l02-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 18.2,
+      "end": 25.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 23.7,
+      "end": 30.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l02-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 29.2,
+      "end": 35.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l02-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 34.4,
+      "end": 40.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l02-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 39.2,
+      "end": 46.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l02-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 44.8,
+      "end": 51.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l02-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 49.8,
+      "end": 57.528,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l02-g1-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

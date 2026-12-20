@@ -5,8 +5,8 @@
   "activity": 2,
   "audio": "audio/2-12.mp3",
   "durationSec": 35.568,
-  "mappingStatus": "provisional",
-  "itemCount": 2,
+  "mappingStatus": "auto_matched",
+  "itemCount": 6,
   "file": "lessons/a1-u09-l02.json",
   "level": "A1",
   "topic": "Shops and shopping",
@@ -29,14 +29,67 @@
         {
           "id": "a1-u09-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u09-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
+    },
+    {
+      "type": "single_choice",
+      "template": null,
+      "questions": [
+        {
+          "id": "a1-u09-l02-g2-q01",
+          "number": 1,
+          "options": [
+            "post office",
+            "pet shop",
+            "furniture shop",
+            "bakery"
+          ],
+          "segmentId": "s01"
+        },
+        {
+          "id": "a1-u09-l02-g2-q02",
+          "number": 2,
+          "options": [
+            "post office",
+            "furniture shop",
+            "pet shop",
+            "bakery"
+          ],
+          "segmentId": "s02"
+        },
+        {
+          "id": "a1-u09-l02-g2-q03",
+          "number": 3,
+          "options": [
+            "bakery",
+            "post office",
+            "furniture shop",
+            "pet shop"
+          ],
+          "segmentId": "s03"
+        },
+        {
+          "id": "a1-u09-l02-g2-q04",
+          "number": 4,
+          "options": [
+            "furniture shop",
+            "pet shop",
+            "bakery",
+            "post office"
+          ],
+          "segmentId": "s04"
+        }
+      ],
+      "instructionVi": "Chọn nơi cần đến theo thứ tự các việc được nhắc tới."
     }
   ],
   "answers": {
@@ -45,9 +98,69 @@
     ],
     "a1-u09-l02-g1-q02": [
       "post"
+    ],
+    "a1-u09-l02-g2-q01": [
+      "post office"
+    ],
+    "a1-u09-l02-g2-q02": [
+      "furniture shop"
+    ],
+    "a1-u09-l02-g2-q03": [
+      "pet shop"
+    ],
+    "a1-u09-l02-g2-q04": [
+      "bakery"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 11.2,
+      "end": 17.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l02-g2-q01",
+        "a1-u09-l02-g1-q01",
+        "a1-u09-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 16.2,
+      "end": 22.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l02-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 21.2,
+      "end": 28.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l02-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 27.2,
+      "end": 35.568,
+      "method": "cue",
+      "questionIds": [
+        "a1-u09-l02-g2-q04"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

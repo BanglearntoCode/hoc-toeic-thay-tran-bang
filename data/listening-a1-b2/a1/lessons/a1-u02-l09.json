@@ -5,7 +5,7 @@
   "activity": 2,
   "audio": "audio/1-18.mp3",
   "durationSec": 94.284,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 8,
   "file": "lessons/a1-u02-l09.json",
   "level": "A1",
@@ -34,7 +34,8 @@
             "Pennsylvania",
             "Oregon",
             "Colorado"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u02-l09-g1-q02",
@@ -44,7 +45,8 @@
             "Alabama",
             "Indiana",
             "Oregon"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u02-l09-g1-q03",
@@ -54,7 +56,8 @@
             "Alabama",
             "Colorado",
             "Illinois"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u02-l09-g1-q04",
@@ -64,7 +67,8 @@
             "Oregon",
             "Pennsylvania",
             "Montana"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u02-l09-g1-q05",
@@ -74,7 +78,8 @@
             "Oregon",
             "Pennsylvania",
             "Arizona"
-          ]
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u02-l09-g1-q06",
@@ -84,7 +89,8 @@
             "Montana",
             "Arizona",
             "Colorado"
-          ]
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u02-l09-g1-q07",
@@ -94,7 +100,8 @@
             "Pennsylvania",
             "Montana",
             "Arizona"
-          ]
+          ],
+          "segmentId": "s07"
         },
         {
           "id": "a1-u02-l09-g1-q08",
@@ -104,7 +111,8 @@
             "Pennsylvania",
             "Montana",
             "Oregon"
-          ]
+          ],
+          "segmentId": "s08"
         }
       ]
     }
@@ -137,5 +145,91 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 10.2,
+      "end": 22.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l09-g1-q01"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 21.2,
+      "end": 32.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l09-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 30.7,
+      "end": 41.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l09-g1-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 40.2,
+      "end": 49.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l09-g1-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 48.2,
+      "end": 61.9,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l09-g1-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 60.5,
+      "end": 70.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l09-g1-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 69.2,
+      "end": 81.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l09-g1-q07"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s08",
+      "start": 80.2,
+      "end": 94.28,
+      "method": "cue",
+      "questionIds": [
+        "a1-u02-l09-g1-q08"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

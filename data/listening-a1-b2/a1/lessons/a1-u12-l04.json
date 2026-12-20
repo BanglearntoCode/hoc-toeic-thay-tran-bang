@@ -5,7 +5,7 @@
   "activity": 4,
   "audio": "audio/2-34.mp3",
   "durationSec": 88.848,
-  "mappingStatus": "provisional",
+  "mappingStatus": "auto_matched",
   "itemCount": 9,
   "file": "lessons/a1-u12-l04.json",
   "level": "A1",
@@ -29,89 +29,84 @@
         {
           "id": "a1-u12-l04-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u12-l04-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
     {
       "type": "single_choice",
-      "instructionVi": "Chọn nghề hiện tại của từng người",
+      "instructionVi": "Chọn nghề hiện tại trong từng cặp.",
       "template": null,
       "questions": [
         {
           "id": "a1-u12-l04-g2-q01",
           "number": 1,
           "options": [
-            "shop assistant",
-            "receptionist",
-            "nurse",
-            "mechanic"
-          ]
+            "social worker",
+            "nurse"
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u12-l04-g2-q02",
           "number": 2,
           "options": [
-            "mechanic",
-            "receptionist",
-            "nurse",
-            "shop assistant"
-          ]
+            "shop assistant",
+            "librarian"
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u12-l04-g2-q03",
           "number": 3,
           "options": [
-            "mechanic",
-            "bank clerk",
             "tour guide",
-            "office manager"
-          ]
+            "driver"
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u12-l04-g2-q04",
           "number": 4,
           "options": [
-            "mechanic",
-            "tour guide",
-            "bank clerk",
-            "receptionist"
-          ]
+            "receptionist",
+            "nurse"
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u12-l04-g2-q05",
           "number": 5,
           "options": [
-            "office manager",
-            "nurse",
-            "tour guide",
-            "bank clerk"
-          ]
+            "bank clerk",
+            "computer programmer"
+          ],
+          "segmentId": "s05"
         },
         {
           "id": "a1-u12-l04-g2-q06",
           "number": 6,
           "options": [
-            "mechanic",
-            "bank clerk",
-            "shop assistant",
-            "receptionist"
-          ]
+            "lorry driver",
+            "mechanic"
+          ],
+          "segmentId": "s06"
         },
         {
           "id": "a1-u12-l04-g2-q07",
           "number": 7,
           "options": [
-            "shop assistant",
-            "office manager",
-            "mechanic",
-            "nurse"
-          ]
+            "university lecturer",
+            "office manager"
+          ],
+          "segmentId": "s07"
         }
       ]
     }
@@ -147,5 +142,83 @@
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 11.5,
+      "end": 24.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l04-g2-q01",
+        "a1-u12-l04-g1-q01",
+        "a1-u12-l04-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 23.0,
+      "end": 35.1,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l04-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 33.7,
+      "end": 44.4,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l04-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 43.0,
+      "end": 54.8,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l04-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 53.4,
+      "end": 64.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l04-g2-q05"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s06",
+      "start": 63.2,
+      "end": 77.0,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l04-g2-q06"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s07",
+      "start": 75.6,
+      "end": 88.848,
+      "method": "cue",
+      "questionIds": [
+        "a1-u12-l04-g2-q07"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": ""
 }

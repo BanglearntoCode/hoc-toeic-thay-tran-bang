@@ -6,15 +6,15 @@
 //  #/<level>/bai/<lessonId>/luyen-sai chỉ luyện câu sai của lần nộp gần nhất
 //  #/<level>/bai/<lessonId>/ket-qua   kết quả + chữa bài của lần nộp gần nhất
 // Mọi ID trên URL chỉ dùng để TRA trong dữ liệu, không bao giờ ghép thành đường dẫn tệp.
-import { LN_CONFIG as CFG, lessonAccess } from './config.js';
-import { loadManifest, loadCourse, loadLesson, loadGrader, levelOpen } from './data.js';
-import * as S from './store.js';
-import { ensureProfile, profileBar } from './profile.js';
-import { renderWork, renderResult, renderLocked } from './lesson.js';
-import { renderVocab } from './vocab.js';
-import { stopActivePlayer } from './player.js';
-import { startSync } from './sync.js';
-import { el, icon, mmss, fmtScore, errorCard, sessGet, sessSet, closeModals } from './dom.js';
+import { LN_CONFIG as CFG, lessonAccess, isSupplement } from './config.js?v=20261220a';
+import { loadManifest, loadCourse, loadLesson, loadGrader, levelOpen } from './data.js?v=20261220a';
+import * as S from './store.js?v=20261220a';
+import { ensureProfile, profileBar } from './profile.js?v=20261220a';
+import { renderWork, renderResult, renderLocked } from './lesson.js?v=20261220a';
+import { renderVocab } from './vocab.js?v=20261220a';
+import { stopActivePlayer } from './player.js?v=20261220a';
+import { startSync } from './sync.js?v=20261220a';
+import { el, icon, mmss, fmtScore, errorCard, sessGet, sessSet, closeModals } from './dom.js?v=20261220a';
 
 const root = document.getElementById('ln-root');
 const main = document.getElementById('ln-main');
@@ -123,7 +123,7 @@ async function viewLevels(manifest, seq) {
     const card = el(open ? 'a' : 'div', { class: 'ln-level' + (open ? '' : ' is-soon'), 'data-level': lv.id, href: open ? `#/${lv.id}` : null, 'aria-disabled': open ? null : 'true' },
       el('span', { class: 'ln-level-code' }, String(lv.id).toUpperCase()),
       el('span', { class: 'ln-level-title' }, lv.title),
-      el('span', { class: 'ln-badge ' + (open ? 'is-open' : 'is-soon') }, open ? (lv.status === 'preview' ? 'Luyện thử' : 'Đang mở') : 'Sắp ra mắt'),
+      el('span', { class: 'ln-badge ' + (open ? 'is-open' : 'is-soon') }, open ? (lv.status === 'preview' ? 'Luyện thử' : 'Đang mở · Luyện tập') : 'Sắp ra mắt'),
       el('span', { class: 'ln-level-info' }, open ? '' : 'Đang biên soạn'));
     grid.append(card);
   }
@@ -143,20 +143,23 @@ async function viewLevels(manifest, seq) {
 function viewUnits(manifest, level, course, version, focusUnit) {
   const profile = S.activeProfile();
   const uiKey = 'ln-ui:' + level.id;
-  const ui = sessGet(uiKey) || { open: [], filter: 'all', scrollY: null };
+  const ui = { open: [], filter: 'all', scrollY: null, hideSupp: false, ...(sessGet(uiKey) || {}) };
   if (focusUnit && course.units.some((u) => u.id === focusUnit) && !ui.open.includes(focusUnit)) ui.open.push(focusUnit);
   const pr = courseProgress(course, version, profile);
 
   const rows = new Map();
   for (const u of course.units) for (const m of u.lessons) rows.set(m.id, lessonProgress(version, profile, m));
+  const hasSupp = course.units.some((u) => u.lessons.some(isSupplement));
   const counts = { all: 0, new: 0, done: 0, review: 0 };
-  rows.forEach((p) => {
+  const recount = () => { Object.keys(counts).forEach((k) => { counts[k] = 0; }); for (const u of course.units) for (const m of u.lessons) {
+    if (ui.hideSupp && isSupplement(m)) continue;
+    const p = rows.get(m.id);
     counts.all++;
     if (p.state === 'locked') return;
     if (p.state === 'new' || p.state === 'draft') counts.new++;
     if (p.state === 'done' || p.state === 'review') counts.done++;
     if (p.state === 'review') counts.review++;
-  });
+  } };
   const match = (p, f) => f === 'all' || (p.state !== 'locked' && (f === 'new' ? (p.state === 'new' || p.state === 'draft') : f === 'done' ? (p.state === 'done' || p.state === 'review') : p.state === 'review'));
 
   const list = el('div', { class: 'ln-units' });
@@ -165,11 +168,14 @@ function viewUnits(manifest, level, course, version, focusUnit) {
   const save = () => sessSet(uiKey, ui);
 
   function drawList() {
-    filters.replaceChildren(...FILTERS.map(([k, label]) => el('button', { type: 'button', class: 'ln-filter', 'aria-pressed': String(ui.filter === k), onclick: () => { ui.filter = k; save(); drawList(); } }, label, el('span', { class: 'ln-count' }, counts[k]))));
+    recount();
+    filters.replaceChildren(...FILTERS.map(([k, label]) => el('button', { type: 'button', class: 'ln-filter', 'aria-pressed': String(ui.filter === k), onclick: () => { ui.filter = k; save(); drawList(); } }, label, el('span', { class: 'ln-count' }, counts[k]))),
+      hasSupp ? el('label', { class: 'ln-filter ln-filter-check' },
+        el('input', { type: 'checkbox', checked: ui.hideSupp, onchange: (e) => { ui.hideSupp = e.target.checked; save(); drawList(); } }), ' Ẩn bài bổ sung (giọng máy)') : null);
     list.replaceChildren();
     let shown = 0;
     for (const u of course.units) {
-      const lessons = u.lessons.filter((m) => match(rows.get(m.id), ui.filter));
+      const lessons = u.lessons.filter((m) => !(ui.hideSupp && isSupplement(m)) && match(rows.get(m.id), ui.filter));
       if (!lessons.length) continue;
       shown++;
       const playable = u.lessons.filter((m) => rows.get(m.id).state !== 'locked');
@@ -208,13 +214,16 @@ function viewUnits(manifest, level, course, version, focusUnit) {
   const box = el('div', { class: 'ln-unitpage', 'data-level': level.id },
     el('nav', { class: 'ln-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '#/' }, 'Luyện nghe'), ' / ', el('span', { 'aria-current': 'page' }, level.title)),
     el('div', { class: 'ln-hero' },
-      el('p', { class: 'ln-eyebrow' }, String(level.id).toUpperCase(), level.status === 'preview' ? ' · Luyện thử' : ''),
+      el('p', { class: 'ln-eyebrow' }, String(level.id).toUpperCase(), level.status === 'preview' ? ' · Luyện thử' : ' · Luyện tập', course.version ? ' · Bản ' + course.version : ''),
       el('h1', { class: 'ln-h1' }, level.title, course.title ? el('span', { class: 'ln-muted ln-h1-sub' }, ' · ' + course.title) : null),
       course.source ? el('p', { class: 'ln-muted ln-small' }, 'Nguồn: ', course.source) : null,
       el('div', { class: 'ln-progress', role: 'group', 'aria-label': 'Tiến độ' },
         el('div', { class: 'ln-bar' }, el('span', { style: `width:${pr.playable ? Math.round((pr.done / pr.playable) * 100) : 0}%` })),
         el('p', { class: 'ln-small' }, profile ? `Đã làm ${pr.done}/${pr.playable} bài luyện được` + (pr.done ? ` · điểm cao nhất trung bình ${fmtScore(pr.avg)}/10` : '') : `${pr.playable} bài luyện được. Nhập thông tin học sinh để lưu tiến độ.`),
-        el('p', { class: 'ln-muted ln-small' }, 'Tiến độ chỉ tính các bài làm được; bài đang khóa không tính.'))),
+        el('p', { class: 'ln-muted ln-small' }, 'Tiến độ chỉ tính các bài làm được; bài đang khóa không tính.')),
+      el('p', { class: 'ln-alert ln-alert-info ln-check-note' }, el('strong', {}, 'Lưu ý: '),
+        'Đề, đáp án và audio của khóa đã được đối chiếu tự động bằng máy (nhận dạng giọng nói, so với sách). Đây là KIỂM TRA BẰNG MÁY, chưa phải bản giáo viên đã nghe duyệt từng câu, nên chỉ dùng để luyện tập, không dùng để thi. ',
+        hasSupp ? 'Bài gắn nhãn “Giọng máy • Bài bổ sung” được đọc lại bằng giọng máy vì chưa có bản ghi gốc.' : '')),
     profileBar(() => route()),
     filters, list);
   drawList();
@@ -244,7 +253,8 @@ function lessonRow(level, m, t, p) {
         el('li', {}, m.itemCount, ' câu'),
         el('li', {}, mmss(m.durationSec)),
         el('li', {}, el('span', { class: 'ln-state is-' + p.state }, STATE[p.state])),
-        p.acc.label ? el('li', {}, el('span', { class: 'ln-badge is-' + p.acc.status }, p.acc.label)) : null,
+        (p.acc.badges || []).map((b) => el('li', {}, el('span', { class: 'ln-badge ' + b.cls }, b.text))),
+        p.acc.label ? el('li', {}, el('span', { class: 'ln-badge is-locked' }, p.acc.label)) : null,
         best != null ? el('li', {}, 'Cao nhất ', el('strong', {}, fmtScore(best)), '/10') : null),
       locked ? el('p', { class: 'ln-muted ln-small ln-lock-note' }, icon('lock'), ' ', p.acc.note) : null),
     el('a', { class: 'btn btn-sm ' + (locked ? 'btn-ghost' : best != null && !p.hasDraft ? 'btn-outline' : ''), href: `#/${level.id}/bai/${encodeURIComponent(m.id)}` + (!locked && best != null && !p.hasDraft ? '/ket-qua' : ''),
@@ -284,7 +294,7 @@ async function viewLesson(level, course, version, lessonId, sub, seq) {
   }
   let lesson, grade;
   try {
-    [lesson, { grade }] = await Promise.all([loadLesson(course, lessonId), loadGrader()]);
+    [lesson, { grade }] = await Promise.all([loadLesson(course, lessonId), loadGrader(version)]);
   } catch (e) {
     if (seq !== renderSeq) return;
     return show(errorCard('Không tải được bài', 'Có thể mạng đang yếu hoặc thiếu tệp dữ liệu. Bài làm dở của em vẫn được giữ, bấm thử tải lại. (' + e.message + ')', () => route()), entry.meta.titleVi);

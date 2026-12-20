@@ -5,8 +5,8 @@
   "activity": 3,
   "audio": "audio/2-56.mp3",
   "durationSec": 78.984,
-  "mappingStatus": "provisional",
-  "itemCount": 8,
+  "mappingStatus": "auto_matched",
+  "itemCount": 7,
   "file": "lessons/a1-u15-l02.json",
   "level": "A1",
   "topic": "Airports",
@@ -29,12 +29,14 @@
         {
           "id": "a1-u15-l02-g1-q01",
           "number": 1,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l02-g1-q02",
           "number": 2,
-          "options": []
+          "options": [],
+          "segmentId": "s01"
         }
       ]
     },
@@ -51,7 +53,8 @@
             "Air France desk",
             "Singapore Airlines desk",
             "information desk"
-          ]
+          ],
+          "segmentId": "s01"
         },
         {
           "id": "a1-u15-l02-g2-q02",
@@ -61,7 +64,8 @@
             "Cathay Pacific check-in",
             "Air France desk",
             "meeting point"
-          ]
+          ],
+          "segmentId": "s02"
         },
         {
           "id": "a1-u15-l02-g2-q03",
@@ -71,7 +75,8 @@
             "Japan Airlines ticket counter",
             "Cathay Pacific check-in",
             "information desk"
-          ]
+          ],
+          "segmentId": "s03"
         },
         {
           "id": "a1-u15-l02-g2-q04",
@@ -81,7 +86,8 @@
             "Cathay Pacific check-in",
             "information desk",
             "Singapore Airlines desk"
-          ]
+          ],
+          "segmentId": "s04"
         },
         {
           "id": "a1-u15-l02-g2-q05",
@@ -91,17 +97,8 @@
             "Air France desk",
             "Cathay Pacific check-in",
             "Japan Airlines ticket counter"
-          ]
-        },
-        {
-          "id": "a1-u15-l02-g2-q06",
-          "number": 6,
-          "options": [
-            "Japan Airlines ticket counter",
-            "information desk",
-            "Air France desk",
-            "meeting point"
-          ]
+          ],
+          "segmentId": "s05"
         }
       ]
     }
@@ -127,12 +124,67 @@
     ],
     "a1-u15-l02-g2-q05": [
       "Air France desk"
-    ],
-    "a1-u15-l02-g2-q06": [
-      "information desk"
     ]
   },
   "normalizer": "text",
   "requiresBookPage": false,
-  "segments": []
+  "segments": [
+    {
+      "id": "s01",
+      "start": 10.2,
+      "end": 23.2,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l02-g2-q01",
+        "a1-u15-l02-g1-q01",
+        "a1-u15-l02-g1-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s02",
+      "start": 21.8,
+      "end": 36.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l02-g2-q02"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s03",
+      "start": 35.2,
+      "end": 52.6,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l02-g2-q03"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s04",
+      "start": 51.2,
+      "end": 65.5,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l02-g2-q04"
+      ],
+      "text": ""
+    },
+    {
+      "id": "s05",
+      "start": 64.1,
+      "end": 78.98,
+      "method": "cue",
+      "questionIds": [
+        "a1-u15-l02-g2-q05"
+      ],
+      "text": ""
+    }
+  ],
+  "audioType": "original",
+  "practiceEnabled": true,
+  "officialScoring": false,
+  "version": "2.0.0",
+  "reviewNoteVi": "Chỉ chấm năm thông báo có trong bản ghi, kết thúc ở Air France."
 }
