@@ -143,6 +143,13 @@ function removeReportTriggers(silent) {
 }
 
 /** Trạng thái hệ thống (không đọc dữ liệu học sinh). */
+/** Đánh dấu mọi lỗi hiện có trong ERROR_LOG là đã xử lý (resolved = TRUE). Lỗi mới sau đó vẫn được đếm. */
+function markAllErrorsResolved() {
+  var rows = srReadTable_(SR.SHEETS.ERROR_LOG).filter(function (r) { return !srTruthy_(r.resolved); });
+  rows.forEach(function (r) { srUpdateRow_(SR.SHEETS.ERROR_LOG, r._row, { resolved: true }); });
+  return srNotify_('Đã đánh dấu ' + rows.length + ' lỗi trong ERROR_LOG là đã xử lý.');
+}
+
 function getSystemStatus() {
   srResetConfigCache_();
   var props = PropertiesService.getScriptProperties();

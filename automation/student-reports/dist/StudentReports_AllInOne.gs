@@ -1781,6 +1781,26 @@ function srAdminSheet_(name) {
 }
 
 /** Đọc một tab thành mảng đối tượng theo tên cột. Mỗi đối tượng có _row (số dòng 1-based). */
+/**
+ * Ô "trống" theo nghĩa dữ liệu: '', null, hoặc FALSE (ô checkbox chưa tick – cột có checkbox làm mọi dòng
+ * tới cuối trang tính chứa FALSE, khiến getLastRow() = 1000 dù chưa có dữ liệu).
+ */
+function srIsBlankCell_(v) { return v === '' || v === null || v === undefined || v === false; }
+
+/** Dòng cuối cùng có dữ liệu thật (bỏ qua các dòng chỉ có checkbox chưa tick). Hàm thuần trên mảng giá trị. */
+function srLastDataRowFromValues_(values) {
+  for (var i = values.length - 1; i >= 0; i--) {
+    if (values[i].some(function (v) { return !srIsBlankCell_(v); })) return i + 1;
+  }
+  return 0;
+}
+
+function srLastDataRow_(sh) {
+  var last = sh.getLastRow(), cols = sh.getLastColumn();
+  if (last < 1 || cols < 1) return last;
+  return Math.max(1, srLastDataRowFromValues_(sh.getRange(1, 1, last, cols).getValues()));
+}
+
 function srReadTable_(name) {
   var sh = srAdminSheet_(name);
   var last = sh.getLastRow(), lastCol = sh.getLastColumn();
@@ -1793,7 +1813,7 @@ function srReadTable_(name) {
     for (var c = 0; c < head.length; c++) {
       if (!head[c]) continue;
       obj[head[c]] = r[c];
-      if (r[c] !== '' && r[c] !== null) empty = false;
+      if (!srIsBlankCell_(r[c])) empty = false;
     }
     if (!empty) out.push(srNormRow_(name, obj));
   }
@@ -1834,7 +1854,7 @@ function srAppendObjects_(name, objs) {
     Object.keys(o).forEach(function (k) { if (map[k]) row[map[k] - 1] = srSafeCell_(o[k]); });
     return row;
   });
-  sh.getRange(sh.getLastRow() + 1, 1, rows.length, width).setValues(rows);
+  sh.getRange(srLastDataRow_(sh) + 1, 1, rows.length, width).setValues(rows);
 }
 
 /** Cập nhật một số cột của một dòng. */
@@ -2845,6 +2865,13 @@ function removeReportTriggers(silent) {
 }
 
 /** Trạng thái hệ thống (không đọc dữ liệu học sinh). */
+/** Đánh dấu mọi lỗi hiện có trong ERROR_LOG là đã xử lý (resolved = TRUE). Lỗi mới sau đó vẫn được đếm. */
+function markAllErrorsResolved() {
+  var rows = srReadTable_(SR.SHEETS.ERROR_LOG).filter(function (r) { return !srTruthy_(r.resolved); });
+  rows.forEach(function (r) { srUpdateRow_(SR.SHEETS.ERROR_LOG, r._row, { resolved: true }); });
+  return srNotify_('Đã đánh dấu ' + rows.length + ' lỗi trong ERROR_LOG là đã xử lý.');
+}
+
 function getSystemStatus() {
   srResetConfigCache_();
   var props = PropertiesService.getScriptProperties();
@@ -3293,7 +3320,7 @@ function srSeedTable_(ss, name, keyCol, objs) {
     Object.keys(o).forEach(function (k) { if (map[k]) row[map[k] - 1] = o[k]; });
     return row;
   });
-  sh.getRange(sh.getLastRow() + 1, 1, rows.length, width).setValues(rows);
+  sh.getRange(srLastDataRow_(sh) + 1, 1, rows.length, width).setValues(rows);
   return [name + ': thêm ' + add.length + ' dòng mặc định.'];
 }
 
@@ -3367,6 +3394,7 @@ function srOnAdminOpen() {
     .addSeparator()
     .addItem('Chạy lại báo cáo lỗi', 'retryFailedReports')
     .addItem('Kiểm tra trạng thái hệ thống', 'getSystemStatus')
+    .addItem('Đánh dấu mọi lỗi cũ là đã xử lý', 'markAllErrorsResolved')
     .addItem('Bật lịch tự động', 'installReportTriggers')
     .addItem('Tắt lịch tự động', 'removeReportTriggers')
     .addToUi();
@@ -5370,6 +5398,13 @@ function srTestCases_() {
       srAssertEq_(srSafeCell_('DAILY|2026-12-20|K1'), 'DAILY|2026-12-20|K1', 'job_key giữ nguyên');
       srAssertEq_(srSafeCell_('Nguyễn Văn A'), 'Nguyễn Văn A', 'chữ thường giữ nguyên');
       srAssert_(srSameId_('01', 1) && !srSameId_('P5-T03', 'P5-T04'), 'so sánh mã bài');
+    }],
+    [42, 'Cột checkbox kéo tới cuối trang tính (FALSE ở 999 dòng): không đếm thành dòng dữ liệu, dòng mới ghi ngay sau dữ liệu thật', function () {
+      var values = [['submission_id', 'processing_status', 'regenerate'], ['S1', 'PENDING', false], ['S2', 'PENDING', true]];
+      for (var i = 0; i < 997; i++) values.push(['', '', false]);
+      srAssertEq_(srLastDataRowFromValues_(values), 3, 'dòng dữ liệu cuối');
+      srAssert_(srIsBlankCell_(false) && srIsBlankCell_('') && !srIsBlankCell_(0) && !srIsBlankCell_(true), 'ô trống');
+      srAssertEq_(srLastDataRowFromValues_([['a', 'b']]), 1, 'chỉ có tiêu đề');
     }]
   ];
 }

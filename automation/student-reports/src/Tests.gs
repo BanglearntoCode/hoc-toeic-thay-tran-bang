@@ -557,6 +557,13 @@ function srTestCases_() {
       srAssertEq_(srSafeCell_('DAILY|2026-12-20|K1'), 'DAILY|2026-12-20|K1', 'job_key giữ nguyên');
       srAssertEq_(srSafeCell_('Nguyễn Văn A'), 'Nguyễn Văn A', 'chữ thường giữ nguyên');
       srAssert_(srSameId_('01', 1) && !srSameId_('P5-T03', 'P5-T04'), 'so sánh mã bài');
+    }],
+    [42, 'Cột checkbox kéo tới cuối trang tính (FALSE ở 999 dòng): không đếm thành dòng dữ liệu, dòng mới ghi ngay sau dữ liệu thật', function () {
+      var values = [['submission_id', 'processing_status', 'regenerate'], ['S1', 'PENDING', false], ['S2', 'PENDING', true]];
+      for (var i = 0; i < 997; i++) values.push(['', '', false]);
+      srAssertEq_(srLastDataRowFromValues_(values), 3, 'dòng dữ liệu cuối');
+      srAssert_(srIsBlankCell_(false) && srIsBlankCell_('') && !srIsBlankCell_(0) && !srIsBlankCell_(true), 'ô trống');
+      srAssertEq_(srLastDataRowFromValues_([['a', 'b']]), 1, 'chỉ có tiêu đề');
     }]
   ];
 }
