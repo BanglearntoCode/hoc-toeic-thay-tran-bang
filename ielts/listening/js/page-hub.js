@@ -5,6 +5,7 @@ import { loadRegistry, loadSection, summarizeSection, DataError } from './data-l
 import { currentLearner, sectionStats } from './progress-storage.js';
 import { guard, sectionHref, practiceHref, fmtPct, progressBar, testLabel } from './common.js';
 import { svgIcon } from './audio-player.js';
+import { aggregateFullTests } from './full/full-aggregate.mjs';
 
 const root = document.getElementById('il-root');
 
@@ -21,9 +22,33 @@ async function hub() {
     const learner = currentLearner();
     root.replaceChildren(
       profileBar(render),
+      fullTestCard(skill, sections, loaded),
       el('ul', { class: 'il-sections', 'aria-label': 'Các Section của IELTS Listening' }, sections.map((s) => card(s, loaded.get(s.id), learner))));
   };
   render();
+}
+
+/** Thẻ IELTS LISTENING FULL TEST (nổi bật, đặt trên 4 thẻ Section). Số đề tính từ chính index.json của 4 Section. */
+function fullTestCard(skill, sections, loaded) {
+  const cfg = skill.fullTest;
+  if (!cfg) return null;
+  const lists = sections.filter((s) => loaded.get(s.id) && loaded.get(s.id).tests).map((s) => ({ section: Number(s.number), tests: loaded.get(s.id).tests }));
+  const ready = lists.length ? aggregateFullTests(lists).tests.filter((t) => t.status === 'ready').length : 0;
+  const open = cfg.status === 'available' && ready > 0;
+  return el('section', { class: 'il-full' + (open ? ' is-open' : ' is-soon'), 'aria-labelledby': 'il-full-h' },
+    el('div', { class: 'il-full-main' },
+      el('p', { class: 'il-full-kicker' }, el('span', { class: 'il-full-no', 'aria-hidden': 'true' }, '4'), 'SECTIONS · 40 QUESTIONS', open ? el('span', { class: 'ie-badge is-open' }, 'Mới') : el('span', { class: 'ie-badge is-soon' }, 'Đang cập nhật')),
+      el('h2', { id: 'il-full-h', class: 'il-full-title' }, 'IELTS LISTENING FULL TEST'),
+      el('ul', { class: 'il-full-facts' },
+        el('li', {}, 'Luyện thi trọn bộ 4 Section.'),
+        el('li', {}, '40 câu hỏi mỗi đề.'),
+        el('li', {}, `${ready || 20} đề Cambridge.`),
+        el('li', {}, 'Chấm điểm và ước tính IELTS Band Score.'),
+        el('li', {}, 'Xem lại và chữa bài.'))),
+    el('div', { class: 'il-full-cta' },
+      open ? el('a', { class: 'btn il-full-btn', href: /^[a-z0-9-]{1,40}\.html$/.test(cfg.page || '') ? cfg.page : 'full-test.html' }, 'Vào luyện đề', svgIcon('play', 'il-ico il-ico-r'))
+        : el('span', { class: 'ie-muted' }, 'Thầy sẽ mở khi dữ liệu sẵn sàng.'),
+      el('p', { class: 'il-full-modes' }, 'Practice · Mock Test')));
 }
 
 function card(s, data, learner) {
