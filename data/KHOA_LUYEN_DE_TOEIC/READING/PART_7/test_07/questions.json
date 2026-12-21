@@ -2,186 +2,854 @@
   "testId": "P7_T07",
   "part": 7,
   "test": 7,
-  "version": "3e6a198d4b3ad818",
+  "version": "4e8d04b7ead644c3",
   "passages": [
     {
       "id": "P7_T07_G01",
       "position": 1,
       "kind": "single",
-      "media": [
-        "media/07_01.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q153",
         "P7_T07_Q154"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Green Forest... we care about your lawn"
+        },
+        {
+          "type": "paragraph",
+          "text": "Green Forest specializes in friendly service at an affordable rate. Our services\ninclude basic lawn mowing, custom landscaping, garden design, and general\nmaintenance. Here are just a few of the jobs we can do for you:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Monthly mowing: Organize someone from Green Forest to mow your lawn once\na month."
+        },
+        {
+          "type": "paragraph",
+          "text": "@ Custom Landscapes: For anyone who needs a little help designing their dream\nlandscape. Our professional staff can help you choose which flowers and trees\nto buy, and where to plant them."
+        },
+        {
+          "type": "paragraph",
+          "text": "e Garden Design: For experienced gardeners who want to learn more about the\nscience of creating a successful garden."
+        },
+        {
+          "type": "paragraph",
+          "text": "General Maintenance: For people who already have a garden, or landscape\ndesign, but who need a little help maintaining it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Green Forest is a small family-run business with over fifteen years of experience."
+        },
+        {
+          "type": "paragraph",
+          "text": "In addition to providing great service, Green Forest also uses only the best tools,\nso you can be sure that your lawn is in safe hands with us. Call today and receive a\nfree lawn care consultation."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G02",
       "position": 2,
       "kind": "single",
-      "media": [
-        "media/07_02.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q155",
         "P7_T07_Q156"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Join the ITS Environmental Research Team"
+        },
+        {
+          "type": "paragraph",
+          "text": "Duties: Are you interested in research on the impact of carbon emissions on the\nenvironment? If so, we have a challenging opportunity for you. Reporting to the\nEnvironmental Section Director, you will plan and implement Regional\nEnvironmental Assessment Projects with a particular emphasis on evaluating the\nimpact of current global carbon emissions on ecosystems."
+        },
+        {
+          "type": "paragraph",
+          "text": "You will also provide"
+        },
+        {
+          "type": "paragraph",
+          "text": "scientific advice to engineers, biologists, and technicians on Environmental\nManagement Permits."
+        },
+        {
+          "type": "paragraph",
+          "text": "Qualifications: Strong analytical and interpersonal skills. Qualified applicants\nwill"
+        },
+        {
+          "type": "paragraph",
+          "text": "have a Bachelor’s degree in biology or environmental sciences and two years’\nrelated experience. Please send your resume and cover letter to our Personnel\nManager, Sharon Risby, at sharon@ITS.com. If you want to learn more about\nthe position, please visit our website at www.itsenvironment.com."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G03",
       "position": 3,
       "kind": "single",
-      "media": [
-        "media/07_03.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q157",
         "P7_T07_Q158",
         "P7_T07_Q159"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To: Barbara Clemons <babs27 @funmail.com>"
+        },
+        {
+          "type": "paragraph",
+          "text": "From: Susan Poletti <spolleti@ fineclothes.com>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Date: January 16"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Employee E-mail"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Ms. Clemons,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thank you for your kind e-mail regarding the service you received from one of our\nemployees. A copy of your e-mail has been forwarded to the Personnel Department\nand will be included in the employee's file."
+        },
+        {
+          "type": "paragraph",
+          "text": "It is so rare that a customer takes the time to express her appreciation of our service."
+        },
+        {
+          "type": "paragraph",
+          "text": "In fact, I was so touched by your action that I feel inclined to reward you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please accept the enclosed voucher, which, when presented, will entitle the bearer to\na ten percent discount on any merchandise in our store."
+        },
+        {
+          "type": "paragraph",
+          "text": "This is but a small token of our appreciation of customers like you. Our company's\nsuccess depends on your satisfaction, and with your support we will continue to grow\nand prosper in this competitive marketplace."
+        },
+        {
+          "type": "paragraph",
+          "text": "Again, on behalf of everyone at Fine Clothes, thank you for your praise."
+        },
+        {
+          "type": "paragraph",
+          "text": "Susan Poletti"
+        },
+        {
+          "type": "paragraph",
+          "text": "Director, Customer Services"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G04",
       "position": 4,
       "kind": "single",
-      "media": [
-        "media/07_04.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q160",
         "P7_T07_Q161",
         "P7_T07_Q162"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Time",
+              "Day One",
+              "Day Two"
+            ],
+            [
+              "8:15–10:00",
+              "Starting an E-Business · Designing a Functional Website · Mastering E-commerce",
+              "Internet Technology (also available online) · Choosing an Internet Provider · Understanding Search Engines"
+            ],
+            [
+              "10:30–12:00",
+              "Online Advertising (also available online) · Writing Sales Copy for the Web · Marketing your Product Online",
+              "Outsourcing Online · The Advantages of Hiring Freelancers · How to Find a Freelancer"
+            ],
+            [
+              "12:00–1:15",
+              "Lunch",
+              "Lunch"
+            ],
+            [
+              "1:15–2:45",
+              "Keeping Track of Finances · Basic Rules of Accounting · Important Tax Laws",
+              "Shipping Products (also available online) · How to Create a Simple Online Order Form · How to Minimize Shipping Problems"
+            ],
+            [
+              "2:45–3:15",
+              "Coffee Break",
+              "Coffee Break"
+            ],
+            [
+              "3:15–4:45",
+              "Advice from Successful E-business Owners · Mark Henrich, President of IP Media Online · Linda Orlick, co-founder of Intelligent Designs, an online web design company · George Tulane, author of “E-Business and You”",
+              "Conclusion · This portion of the seminar has not been determined. Contact Brent Sprites, Event Coordinator, for more information."
+            ]
+          ]
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G05",
       "position": 5,
       "kind": "single",
-      "media": [
-        "media/07_05.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q163",
         "P7_T07_Q164"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Jorgensen,"
+        },
+        {
+          "type": "paragraph",
+          "text": "We are sorry to hear that you have been experiencing problems with your new Okawa\ndesktop computer. While we usually require our customers to contact their Okawa\nservice provider in the event of a problem, we recognize that, in your case, this would\nbe impossible, since you are currently living abroad. Therefore, if you will carefully\npackage the unit in its original carton and send it to us, our Okawa experts will\nexamine it thoroughly to determine the source of the problem."
+        },
+        {
+          "type": "paragraph",
+          "text": "If it turns out that the problem requires a few minor adjustments, we will make the\nnecessary repairs and return the computer to you within thirty days. If we determine\nthat the unit is defective, we will send you an immediate replacement. Please\nremember to remove all important files from your hard drive to ensure that you do\nnot lose them in the event that repairs are made."
+        },
+        {
+          "type": "paragraph",
+          "text": "Again, I am sorry that you experienced this inconvenience and thank you for\npurchasing an Okawa computer."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regards,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Harold Plume"
+        },
+        {
+          "type": "paragraph",
+          "text": "Service Department"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G06",
       "position": 6,
       "kind": "single",
-      "media": [
-        "media/07_06.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q165",
         "P7_T07_Q166",
         "P7_T07_Q167",
         "P7_T07_Q168"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The National Wildlife Service at Mc. Andover National Wildlife Refuge announces the opportunity for\na recreational business contract for the Snake Creek facility. An opportunity like this doesn’t come\noften, and it is perfect for anyone who is interested in opening a recreational business and contributing\npositively to che natural environment. This contract involves boat rentals, bike rentals, canoe rentals,\ncampsite rentals, and equipment sales."
+        },
+        {
+          "type": "paragraph",
+          "text": "The closing date for che submission of applications for the business contract is Thursday, March 16, at"
+        },
+        {
+          "type": "paragraph",
+          "text": "5:00 p.m. Interested parties can take a one-time guided tour and attend a question-and-answer session\nabout the recreational faciliry on Wednesday, February 23. To make the meeting run more efficiently,\nwe recommend that you personally review the information on our website (www.mtandover.com) and\nwrite down a list of questions that you might want to ask at the session. Please e-mail the questions\nthat you write down to the Refuge Manager, Joe Yosemite, at jyosemite@ mtandover.com. Questions\nmust be received by February 10, so that a transcript of the questions and answers can be made\navailable to all parties. You will receive this transcript at the start of the question-and-answer session."
+        },
+        {
+          "type": "paragraph",
+          "text": "Also, since the weather in the park is unpredictable and we may be walking over some pretty rocky\nterrain, participants are asked to wear hiking boors and warm clothing for the tour, which will stare ac\napproximately 3 p.m. and last about two hours. For further information regarding this opportunity,\nplease contact Michelle Vance, Manager of the National Wildlife Service, at 1-236-547-9875."
+        },
+        {
+          "type": "paragraph",
+          "text": "Rao"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G07",
       "position": 7,
       "kind": "single",
-      "media": [
-        "media/07_07.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q169",
         "P7_T07_Q170",
         "P7_T07_Q171",
         "P7_T07_Q172"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Ritter,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Your account with The Professional’s Closet has been approved for credit. We would like to\ninform you that your account number is 987-6589-9874, Please inform your personnel to be\nsure to include this account number on any documents and correspondence directed to The\nProfessional’s Closet. We welcome you to our family of customers and hope that you will be\nsatisfied with our company’s exceptional service."
+        },
+        {
+          "type": "paragraph",
+          "text": "As our way of saying thank you for opening your new account with us, we are offering you a\nten percent discount on all copy paper and notebooks ordered in the month of July. As stated\nin the terms and conditions of your account with The Professional’s Closet, which you will\nfind in the enclosed contract agreement, you are also entitled to a twenty percent discount on\nyour first order of $500 or more."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you have any questions regarding our credit policy, please contact Jill Bunt, our Credit\nManager, who will be more than happy to discuss your account with you. Additionally, if you\nwould like to take advantage of our automatic monthly order system, please call Howard Hale,\nthe Sales Supervisor."
+        },
+        {
+          "type": "paragraph",
+          "text": "We will be looking forward to your orders and to the opportunity of serving you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sincerely,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jennifer Teller"
+        },
+        {
+          "type": "paragraph",
+          "text": "Director, The Professional’s Closeta"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G08",
       "position": 8,
       "kind": "single",
-      "media": [
-        "media/07_08.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q173",
         "P7_T07_Q174",
         "P7_T07_Q175"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Think Like a Champion"
+        },
+        {
+          "type": "paragraph",
+          "text": "By Dennis Flatmeyer"
+        },
+        {
+          "type": "paragraph",
+          "text": "What secret power do professional athletes and Olympians possess that enables them to perform under\npressure? Well, the answer, according to psychologists and athletic trainers, is in the brain."
+        },
+        {
+          "type": "paragraph",
+          "text": "For years, athletes and coaches alike believed that athletic skill and physical training were the two most\nimportant factors determining competitive success."
+        },
+        {
+          "type": "paragraph",
+          "text": "Recent evidence, however, suggests that mental training is actually more critical chan athletic ability."
+        },
+        {
+          "type": "paragraph",
+          "text": "Thus, while you may not have been born a champion golfer, you can certainly train yourself to become\none by employing the proper mental training."
+        },
+        {
+          "type": "paragraph",
+          "text": "Take for example, the four-time Olympic gold medal winner in the 200 meter dash, Paul Fisher. Paul\nwas born with a rare neuromuscular disease that prevented him from growing normally. He spent the\nfirst five years of his life in a hospital bed, and doctors told his parents that he would probably have to\nuse a wheelchair all his life. Then, in 1988, while watching the Scoul Olympics from his hospital bed,\nPaul decided chat he would one day be an Olympic runner."
+        },
+        {
+          "type": "paragraph",
+          "text": "Twelve years later, in Sydney, Paul Fisher was standing on the Olympic podium, wearing a gold medal\naround his neck. When asked about his incredible victory, Paul said, “It was easy, once T made up my\nmind to do it.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ac Haverford University, psychologists monitored ten athletes who were each given the exact same\nphysical training schedule. However, five athletes were also given a mental training schedule, where they\npracticed meditating and using positive thinking techniques. What did the University discover? The\nfive athletes who prepared mentally and physically performed nearly seventy percent better chan the"
+        },
+        {
+          "type": "paragraph",
+          "text": "other five athletes! Ro a"
+        },
+        {
+          "type": "paragraph",
+          "text": "aS,"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G09",
       "position": 9,
       "kind": "single",
-      "media": [
-        "media/07_09.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q176",
         "P7_T07_Q177",
         "P7_T07_Q178",
         "P7_T07_Q179",
         "P7_T07_Q180"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "With winter quickly approaching, I thought it would be appropriate to devote a portion\nof November's issue to discussing how winter affects our minds and bodies, and how\nwe can cope with the shorter, colder, and darker days."
+        },
+        {
+          "type": "paragraph",
+          "text": "An article published in the Journal of Medicine revealed that 3 out of every 5 people in\nthe country are affected by Seasonal Affective Disorder (SAD), Common symptoms\ninclude lack of energy, increased need for sleep, mood swings, and depression."
+        },
+        {
+          "type": "paragraph",
+          "text": "This winter is going to be the coldest in ten years. The good news is that a number of\nscientists and psychologists have developed interesting and effective remedies to help\nthose affected by SAD escape the ailment that leaves them wanting to crawl into bed,\nbury themselves under the blankets, and hibernate until spring. In this issue, we have\nincluded three different articles which discuss SAD and provide helpful solutions for\npreventing it."
+        },
+        {
+          "type": "paragraph",
+          "text": "On page 13, in an article entitled “Staying Creative and Productive this Winter,” Dr."
+        },
+        {
+          "type": "paragraph",
+          "text": "Leonard O'Reilly, a psychologist who has been studying SAD for the last ten years,\ndiscusses how high-intensity artificial light, which simulates the longer days of\nsummer, can help people reduce the effects of SAD this winter. Dr. O°\nReilly even designed a lamp that you can put beside your bed."
+        },
+        {
+          "type": "paragraph",
+          "text": "You'll find a second remedy to SAD on page 23, in an article called “Sleeping through\nSAD.” The article features a discussion about SAD with Dr. Lauren Scott, a researcher\nat Hedrick University in Germany. Finally, on page 34, you'll learn how Dr. Livingston\nand Dr. Sue Tao of the National Psychiatric Institute discovered that cognitive\nbehavioral therapy, a form of psychological therapy, can stimulate brain activity and\nincrease energy levels."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G10",
       "position": 10,
       "kind": "double",
-      "media": [
-        "media/07_11.jpg",
-        "media/07_12.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q181",
         "P7_T07_Q182",
         "P7_T07_Q183",
         "P7_T07_Q184",
         "P7_T07_Q185"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Administrative Assistant Needed"
+        },
+        {
+          "type": "paragraph",
+          "text": "John Leon Disability Care Inc. requires an administrative assistant to work in its central Los\nAngeles office. The organization specializes in the field of disability care services for elderly\npeople. The successful candidate will enjoy working as part of a dedicated team, and be committed\nto the care and support of disabled people."
+        },
+        {
+          "type": "paragraph",
+          "text": "The job involves a variety of administrative duties. These will include filing, letter writing,\ndistributing mail, entering data into a computer, photocopying and maintaining records. Training\nwill be provided, if necessary, to enable the job-holder to use the organization's computer system."
+        },
+        {
+          "type": "paragraph",
+          "text": "Applicants are required to have a university degree and some experience in administration."
+        },
+        {
+          "type": "paragraph",
+          "text": "Salary will start at $25,000, and the incumbent is entitled to 15 paid-vacation days per year."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please fill out the application form, which can be downloaded from our website, and mail it to:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Angie Garner"
+        },
+        {
+          "type": "paragraph",
+          "text": "Director, Personnel Department"
+        },
+        {
+          "type": "paragraph",
+          "text": "Job Applications"
+        },
+        {
+          "type": "paragraph",
+          "text": "John Leon Disability Care Inc."
+        },
+        {
+          "type": "paragraph",
+          "text": "San Antonio Dr."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los Angeles, CA"
+        },
+        {
+          "type": "paragraph",
+          "text": "For further information, contact our personnel assistant, Adam Rye, at 214-845-6598."
+        },
+        {
+          "type": "paragraph",
+          "text": "Applications that are not submitted in the form requested will not be considered for review."
+        },
+        {
+          "type": "paragraph",
+          "text": "Starting date for applications: Immediately"
+        },
+        {
+          "type": "paragraph",
+          "text": "Closing date for applications: February 27"
+        },
+        {
+          "type": "paragraph",
+          "text": "124 Rodeo Ave."
+        },
+        {
+          "type": "paragraph",
+          "text": "Atlanta, GA 25874"
+        },
+        {
+          "type": "paragraph",
+          "text": "404-587-3265"
+        },
+        {
+          "type": "paragraph",
+          "text": "Personnel Department"
+        },
+        {
+          "type": "paragraph",
+          "text": "John Leon Disability Care Inc."
+        },
+        {
+          "type": "paragraph",
+          "text": "San Antonio Dr."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los Angeles, CA"
+        },
+        {
+          "type": "paragraph",
+          "text": "1 February"
+        },
+        {
+          "type": "paragraph",
+          "text": "To whom it may concern:"
+        },
+        {
+          "type": "paragraph",
+          "text": "I was extremely interested in your advertisement for the Administrative Assistant position, which appeared"
+        },
+        {
+          "type": "paragraph",
+          "text": "in the Atlanta Herald."
+        },
+        {
+          "type": "paragraph",
+          "text": "I am presently affiliated with a highly regarded private medical supplies company, and I plan to ask my\ncompany’s vice president, Danny Bartholomew, to write a reference. Furthermore, I am positive that he will\ngive you a good reference."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihave one problem though. I visited your organization's website to download the application form, but for\nsome reason, I could not access the application form with my computer. I called your personnel assistant\nseveral times yesterday and today, but the line always seems to be busy. Let me know what I should do\nabout this situation, please."
+        },
+        {
+          "type": "paragraph",
+          "text": "Thank you most sincerely for your time and consideration."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cordially,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Eleanor Montgomery"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G11",
       "position": 11,
       "kind": "double",
-      "media": [
-        "media/07_13.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q186",
         "P7_T07_Q187",
         "P7_T07_Q188",
         "P7_T07_Q189",
         "P7_T07_Q190"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dear Ms. Knight,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thank you for giving Vacation Planners the opportunity to make your travel arrangements for your trip to\nIealy. We are confident that you will be very pleased with the destinations and accommodations we chose\nfor you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Since you mentioned in your initial telephone call chat your family was interested in Italian cooking, for\nyour stay in Rome, we booked a special tour of an authentic Italian restaurant, where an Italian chef will\nteach you how to prepare a traditional five-course Italian meal. As promised, we did not charge you for\nthis activity."
+        },
+        {
+          "type": "paragraph",
+          "text": "We recommend that you review the enclosed itinerary and e-mail us immediately, if you have any\nquestions or would like to make any changes. Note: a $50 fee will be applied to any changes you make."
+        },
+        {
+          "type": "paragraph",
+          "text": "We look forward to hearing from you and hope that you will afford us the opportunity to help you plan\nyour next vacation or business trip. And don't forget to take a look at the enclosed brochure, which\nhighlights all the special deals we'll be offering this summer. Thank you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sincerely,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Patrick Anderson"
+        },
+        {
+          "type": "paragraph",
+          "text": "Travel Associate"
+        },
+        {
+          "type": "paragraph",
+          "text": "Vacation Planners"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Destination",
+              "Accommodation"
+            ],
+            [
+              "Rome (3 days)",
+              "Rosa Hotel"
+            ],
+            [
+              "Venice (2 days)",
+              "Green Hotel"
+            ],
+            [
+              "Florence (1 day)",
+              "International Hotel"
+            ],
+            [
+              "Tuscany (3 days)",
+              "Regency Bed and Breakfast"
+            ],
+            [
+              "Italian Riviera (2 days)",
+              "Hotel Italiano"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For more information on traveling to Italy, visit our new website at\nwww.vacationplanners.com/Italy."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G12",
       "position": 12,
       "kind": "double",
-      "media": [
-        "media/07_15.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q191",
         "P7_T07_Q192",
         "P7_T07_Q193",
         "P7_T07_Q194",
         "P7_T07_Q195"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To: Rob Gordon"
+        },
+        {
+          "type": "paragraph",
+          "text": "From: Human Resources <HRM @eltoninsurance.com>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Employment"
+        },
+        {
+          "type": "paragraph",
+          "text": "Date: June 17"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Gordon,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thank you for your recent application for employment with Elton Insurance. An interview has\nbeen scheduled for you on Monday, June 23, at 10:00, with Mr. Alex Meadow, Head of Human\nResources. This schedule may be changed and I will contact you again if that occurs. Mr."
+        },
+        {
+          "type": "paragraph",
+          "text": "Meadow’s office is located on the 10th floor, Room 1009. I have been informed that he is very\nexcited to meet with you, as he is a fellow graduate of Ohio State University."
+        },
+        {
+          "type": "paragraph",
+          "text": "A forty-five-minute exam will be administered to you immediately following your interview,\nwhich will take approximately one hour. To be eligible for the position, you must receive a score\nof 75 percent or higher on the exam."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you are unable to keep this appointment or if you have any questions, please call me at (813)\n555-4000."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Newton"
+        },
+        {
+          "type": "paragraph",
+          "text": "Human Resources"
+        },
+        {
+          "type": "paragraph",
+          "text": "June 23rd Interview Schedule for Associate Accountant Position\n(confirmed as of June 19)"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Name",
+              "Time",
+              "Room",
+              "Interviewer",
+              "Notes"
+            ],
+            [
+              "Linda Reid",
+              "8:00 a.m.",
+              "1008",
+              "Charles Orson",
+              "Applicant graduated from the University of Illinois with a degree in Business Finance."
+            ],
+            [
+              "Kevin Spade",
+              "8:30 a.m.",
+              "1007",
+              "Bethany Lumley",
+              "Applicant holds a master's degree in accounting from Tulane University."
+            ],
+            [
+              "Rob Gordon",
+              "9:00 a.m.",
+              "1009",
+              "Alex Meadow",
+              "Applicant held associate accountant position for two years at Tuttle Capital Inc."
+            ],
+            [
+              "Sara Overlay",
+              "9:30 a.m.",
+              "1010",
+              "Gail Devonshire",
+              "Applicant received 2006 Performance Award from Warton Business Institute."
+            ]
+          ]
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T07_G13",
       "position": 13,
       "kind": "double",
-      "media": [
-        "media/07_17.jpg"
-      ],
       "questionIds": [
         "P7_T07_Q196",
         "P7_T07_Q197",
         "P7_T07_Q198",
         "P7_T07_Q199",
         "P7_T07_Q200"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Pompeii,"
+        },
+        {
+          "type": "paragraph",
+          "text": "On behalf of FRT Electronics, I'd like to thank you for your interest in submitting to us a product proposal\nrelative to the FRT Digital Cell Phone. We always appreciate receiving ideas from independent\ninventors."
+        },
+        {
+          "type": "paragraph",
+          "text": "Our firm receives many ideas, suggestions and proposals, and has many of its own projects under\ndevelopment. Nevertheless, we would be pleased to accept your proposal for review, provided it is\naccompanied by an acknowledgement letter signed and dated by you. Enclosed with this letter, you will\nfind the specific terms and conditions (T&C) of submitting a proposal to FRT Electronics. If these terms\nare acceptable to you, please sign the document where indicated and return it together with your idea or\nproposal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please note: FRT Electronics will only accept the original copy of the T&C document."
+        },
+        {
+          "type": "paragraph",
+          "text": "Again, thank you for your time and interest in FRT Electronics. We look forward to hearing from you in\nthe future."
+        },
+        {
+          "type": "paragraph",
+          "text": "Very truly,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bob Appleby"
+        },
+        {
+          "type": "paragraph",
+          "text": "Project Manger"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Appleby,"
+        },
+        {
+          "type": "paragraph",
+          "text": "I have reviewed the terms and conditions that were sent to me in a letter dated June 23, 2007."
+        },
+        {
+          "type": "paragraph",
+          "text": "Unfortunately, I spilled coffee on the original document and therefore have copied the terms\nand conditions for submitting a project proposal to FRT Electronics below:"
+        },
+        {
+          "type": "paragraph",
+          "text": "I understand that:"
+        },
+        {
+          "type": "paragraph",
+          "text": "1. Samples or other submissions will be returned to the submitter only if return postage or\nfreight is prepaid."
+        },
+        {
+          "type": "paragraph",
+          "text": "2. The company accepts no responsibility for loss of samples in its possession."
+        },
+        {
+          "type": "paragraph",
+          "text": "3. The company shall pay compensation only in the event it, a) accepts the idea, and b) reaches\nan agreement with the submitter about intellectual property rights and commensurate\ncompensation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Note: contracts are drafted on an individual basis and will vary according to the estimated value\nof the proposed product or idea."
+        },
+        {
+          "type": "paragraph",
+          "text": "The foregoing terms and conditions are understood and acknowledged:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Charles Pompeii"
+        },
+        {
+          "type": "paragraph",
+          "text": "June 25, 2007"
+        },
+        {
+          "type": "paragraph",
+          "text": "I have also included the project proposal for your review. Thank you again for this great\nopportunity. I look forward to hearing from you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sincerely,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Charles Pompeii"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     }
   ],
   "questions": [

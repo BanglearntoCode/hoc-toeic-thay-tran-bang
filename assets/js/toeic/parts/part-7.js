@@ -5,15 +5,18 @@
  * module "assets/js/toeic/parts/part-7.js"). Chỉ đăng ký qua App.Toeic.registerPartModule.
  * Dùng lại giao diện Part 1–6 (lớp p1-, p2-, p3-, p5-, p6- trong toeic.css) + lớp p7-….
  *
- * Dữ liệu (data/KHOA_LUYEN_DE_TOEIC/READING/PART_7/), sinh từ gói giáo viên (rebuild.py), KHÔNG sửa tay:
+ * Dữ liệu (data/KHOA_LUYEN_DE_TOEIC/READING/PART_7/), sinh từ gói giáo viên (export.py), KHÔNG sửa tay:
  *   index.json               tests[] {testId, version, totalQuestions, totalPassages, questions, answers}
- *   test_XX/questions.json   {testId, version, passages[] {id, position, kind: single|double, media[], questionIds},
+ *   test_XX/questions.json   {testId, version, passages[] {id, position, kind, questionIds, reviewStatus,
+ *                               blocks[] {type: "paragraph", text} | {type: "table", rows: [[ô, ô...], ...]}},
  *                             questions[] {id, passageId, number, question, options {A,B,C,D}}}
- *   test_XX/media/*.jpg      ảnh tài liệu (một ảnh có thể chứa hai văn bản; kind không suy ra từ số ảnh)
  *   test_XX/answers.json     {testId, version, status, answers {id: {correctAnswer, needsReview}}}
- * URL: indexURL tuyệt đối → questionsURL = new URL(t.questions, indexURL), answersURL = new URL(t.answers, indexURL),
- *      ảnh = new URL(media[i], questionsURL). answers.json CHỈ tải khi nộp bài (hoặc xem lại bài đã nộp).
+ * Bài đọc là VĂN BẢN (không còn ảnh/PDF): renderBlocks() dựng <p>/<table> bằng textContent, không dùng innerHTML.
+ * URL: indexURL tuyệt đối → questionsURL = new URL(t.questions, indexURL), answersURL = new URL(t.answers, indexURL).
+ *      answers.json CHỈ tải khi nộp bài (hoặc xem lại bài đã nộp).
  *      Web tĩnh: ai cũng mở được answers.json qua mạng, chỉ dùng luyện tập.
+ * Nháp/lịch sử của bản ảnh cũ: LEGACY ghi phiên bản cũ + dấu vân tay nội dung (ID nhóm, ID/số/nội dung câu,
+ *      phương án, khóa). Chỉ chuyển khi dấu vân tay của đề vừa tải trùng khớp; bản nháp cũ được sao lưu trước.
  *
  * Chấm điểm: score(paper, key, picks) – chuyển nguyên quy tắc từ score.mjs của gói.
  * Đảo (tùy chọn khi bắt đầu lượt mới): đảo nguyên nhóm (giữ câu trong nhóm đi cùng tài liệu) và/hoặc đảo phương án
@@ -42,7 +45,85 @@
   const KEY_LABEL = "Đáp án tham khảo";
   const PRACTICE_MSG = KEY_LABEL + ", chưa đối chiếu đáp án chính thức";
   const KIND = { single: "Một văn bản", double: "Nhiều văn bản" };
-  const ZOOMS = [50, 67, 75, 90, 100, 110, 125, 150, 175, 200];
+  const FONT_KEY = "tb-toeic-p7-font-v1"; // cỡ chữ bài đọc (px), giữ giữa các nhóm/đề và khi tải lại
+  const FONT_MIN = 14, FONT_MAX = 26, FONT_DEFAULT = 17;
+  const OCR_NOTE = "Văn bản nhận dạng từ bản in, chưa được đối chiếu từng chữ.";
+  const BACKUP_PREFIX = "tb-toeic-draft-backup-v1-" + PART_ID + "-";
+
+  // Bản ảnh cũ → bản văn bản: [phiên bản cũ, dấu vân tay đề, dấu vân tay khóa]. Đã đối chiếu: cùng ID nhóm,
+  // ID câu, số câu, nội dung câu, 4 phương án và khóa. Dấu vân tay được kiểm lại khi tải đề/khóa.
+  const LEGACY = {
+    P7_T01: ["a050502d01d84ff1", "575fd04ca9c26ea8", "b712606512cf02fb"],
+    P7_T02: ["0e1ab97bd61ae226", "8207ea202db64767", "dd9a07d33fa00f7e"],
+    P7_T03: ["029164495eaa393d", "c10d95d25e6f3549", "6fd0db9d57c2d797"],
+    P7_T04: ["df945326c5240540", "07bba7f021c41ba2", "58db91765e774136"],
+    P7_T05: ["1662a8731d2f9fbf", "ebdfb86b8498162b", "2d5725a229172f60"],
+    P7_T06: ["142897bbdeb88b64", "4773dea8e1603481", "aed567121f52a865"],
+    P7_T07: ["3e6a198d4b3ad818", "1e3ff0946f3ba070", "8af55f39c5c81777"],
+    P7_T08: ["1e69155b1e7cb3d3", "b5bb4b4017082bab", "317d9bc97fa8a268"],
+    P7_T09: ["09552e952920755c", "d56d9640848b8a0d", "3b3989cf59a61218"],
+    P7_T10: ["7fe94baf56234c41", "2cdea7294ddbdd8a", "9984132ef02c2aab"]
+  };
+  function hash(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+  }
+  function paperPrint(testId, passages, byId) {
+    const parts = [testId];
+    passages.forEach((p) => {
+      parts.push(p.id + ":" + p.questionIds.join(","));
+      p.questionIds.forEach((id) => { const q = byId.get(id); parts.push([q.id, q.number, q.passageId, q.question, q.options.A, q.options.B, q.options.C, q.options.D].join("\u0001")); });
+    });
+    return hash(parts.join("\u0002"));
+  }
+  function keyPrint(k) {
+    return hash(Object.keys(k.answers).sort().map((id) => id + "=" + (k.answers[id] && k.answers[id].correctAnswer) + (k.answers[id] && k.answers[id].needsReview ? "!" : "")).join("\u0002"));
+  }
+  /** Phiên bản cũ `v` có cùng nội dung câu hỏi (và khóa, nếu truyền k) với đề đang tải không. */
+  function legacyOk(paper, v, k) {
+    const L = LEGACY[paper.testId];
+    return !!(L && v === L[0] && paper.print === L[1] && (!k || keyPrint(k) === L[2]));
+  }
+
+  /** Dựng bài đọc từ blocks đúng thứ tự: đoạn văn (giữ xuống dòng) và bảng (mỗi hàng là mảng ô). Chỉ textContent. */
+  function renderBlocks(container, blocks, label) {
+    const frag = document.createDocumentFragment();
+    let nTable = 0;
+    blocks.forEach((b) => {
+      if (b.type === "paragraph") {
+        const p = document.createElement("p");
+        p.className = "p7-para";
+        p.textContent = b.text;
+        frag.append(p);
+      } else if (b.type === "table") {
+        nTable++;
+        const wrap = document.createElement("div");
+        wrap.className = "p7-tbl-wrap";
+        wrap.tabIndex = 0;
+        wrap.setAttribute("role", "region");
+        wrap.setAttribute("aria-label", "Bảng " + nTable + (label ? " – " + label : "") + " (cuộn ngang nếu bảng rộng)");
+        const table = document.createElement("table");
+        table.className = "p7-tbl";
+        const body = table.createTBody();
+        b.rows.forEach((row) => {
+          const tr = body.insertRow();
+          row.forEach((v) => { const td = tr.insertCell(); td.textContent = v; if (v.length > 32) td.className = "p7-td-long"; });
+        });
+        wrap.append(table);
+        frag.append(wrap);
+      }
+    });
+    container.replaceChildren(frag);
+    return container;
+  }
+  function readFont() {
+    const raw = readJson(FONT_KEY);
+    const v = typeof raw === "number" ? raw : NaN;
+    return Number.isFinite(v) ? Math.max(FONT_MIN, Math.min(FONT_MAX, Math.round(v))) : FONT_DEFAULT;
+  }
 
   // ================= Chấm điểm (chuyển từ score.mjs, cùng quy tắc) =================
   function score(paper, key, picks) {
@@ -73,6 +154,11 @@
   }
   function removeKey(key) { if (CAN_STORE) try { localStorage.removeItem(key); } catch (e) { /* bỏ qua */ } }
   const draftKey = (testId, mode) => DRAFT_PREFIX + testId + (mode === "retry" ? "-retry" : "");
+  /** Sao lưu nháp của phiên bản cũ (một bản cho mỗi khóa nháp + phiên bản, không ghi đè bản đã có). */
+  function backupDraft(key, d) {
+    const bk = BACKUP_PREFIX + key.slice(DRAFT_PREFIX.length) + "-" + d.version;
+    if (!readJson(bk)) writeJson(bk, Object.assign({ backedUpAt: new Date().toISOString() }, d));
+  }
   function readHistory() {
     const h = readJson(HISTORY_KEY);
     return h && typeof h === "object" && !Array.isArray(h) ? h : {};
@@ -142,7 +228,26 @@
     return indexPromise;
   }
 
-  /** Tải và kiểm tra questions.json: testId, version, nhóm – câu khớp nhau, ảnh hợp lệ, đủ 4 lựa chọn. */
+  /** Kiểm tra blocks của một nhóm: đoạn văn có text, bảng là mảng hàng, mỗi hàng là mảng ô văn bản. */
+  function checkBlocks(ps, where) {
+    if (!Array.isArray(ps.blocks) || !ps.blocks.length) bad(where + " thiếu nội dung bài đọc (blocks)");
+    return ps.blocks.map((b, k) => {
+      const at = where + ", khối " + (k + 1);
+      if (!b || typeof b !== "object") bad(at + " không đọc được");
+      if (b.type === "paragraph") {
+        if (typeof b.text !== "string" || !b.text.trim()) bad(at + " là đoạn văn nhưng không có chữ");
+        return { type: "paragraph", text: b.text };
+      }
+      if (b.type === "table") {
+        if (!Array.isArray(b.rows) || !b.rows.length || !b.rows.every((r) => Array.isArray(r) && r.length && r.every((c) => typeof c === "string")))
+          bad(at + " là bảng nhưng hàng/ô không đúng cấu trúc");
+        return { type: "table", rows: b.rows.map((r) => r.slice()) };
+      }
+      bad(at + " có loại không hỗ trợ (" + String(b.type) + ")");
+    });
+  }
+
+  /** Tải và kiểm tra questions.json: testId, version, nhóm – câu khớp nhau, bài đọc văn bản hợp lệ, đủ 4 lựa chọn. */
   function loadPaper(test, signal) {
     if (paperCache[test.testId]) return paperCache[test.testId];
     const p = fetchJson(test.questionsURL, signal).then((d) => {
@@ -151,7 +256,6 @@
       if (d.version !== test.version) bad("phiên bản đề không khớp danh sách");
       if (!Array.isArray(d.questions) || !d.questions.length) bad("không có câu hỏi");
       if (!Array.isArray(d.passages) || !d.passages.length) bad("không có nhóm tài liệu");
-      const testDir = new URL(".", test.questionsURL).href;
       const byId = new Map();
       d.questions.forEach((q, i) => {
         if (!q || !isText(q.id)) bad("câu thứ " + (i + 1) + " thiếu mã");
@@ -168,10 +272,9 @@
         if (!ps || !isText(ps.id)) bad("nhóm thứ " + (i + 1) + " thiếu mã");
         if (pSeen.has(ps.id)) bad("mã nhóm bị trùng " + ps.id);
         pSeen.add(ps.id);
-        if (ps.kind !== "single" && ps.kind !== "double") bad("nhóm " + ps.id + " có loại không hợp lệ");
-        if (!Array.isArray(ps.media) || !ps.media.length) bad("nhóm " + ps.id + " thiếu ảnh tài liệu");
-        const media = ps.media.map((m) => { try { return resolveInside(m, test.questionsURL, testDir); } catch (e) { bad("nhóm " + ps.id + " có đường dẫn ảnh không hợp lệ"); } });
+        if (!isText(ps.kind)) bad("nhóm " + ps.id + " thiếu loại");
         if (!Array.isArray(ps.questionIds) || !ps.questionIds.length) bad("nhóm " + ps.id + " không có câu hỏi");
+        const blocks = checkBlocks(ps, "đề " + test.testId + ", nhóm " + ps.id + " (câu " + ps.questionIds.map((id) => byId.has(id) ? byId.get(id).number : id).join(", ") + ")");
         ps.questionIds.forEach((id) => {
           const q = byId.get(id);
           if (!q) bad("nhóm " + ps.id + " nhắc tới câu không có " + id);
@@ -179,7 +282,8 @@
           owner.set(id, ps.id);
           if (q.passageId !== ps.id) bad("câu " + q.number + " có passageId không khớp nhóm " + ps.id);
         });
-        return { id: ps.id, position: Number.isFinite(ps.position) ? ps.position : i + 1, kind: ps.kind, media, mediaRel: ps.media.slice(), questionIds: ps.questionIds.slice() };
+        return { id: ps.id, position: Number.isFinite(ps.position) ? ps.position : i + 1, kind: ps.kind, blocks,
+          reviewStatus: isText(ps.reviewStatus) ? ps.reviewStatus : "", questionIds: ps.questionIds.slice() };
       }).sort((a, b) => a.position - b.position);
       byId.forEach((q) => { if (!owner.has(q.id)) bad("câu " + q.number + " không thuộc nhóm nào"); });
       if (test.totalQuestions && byId.size !== test.totalQuestions) bad("số câu (" + byId.size + ") khác danh sách (" + test.totalQuestions + ")");
@@ -187,7 +291,7 @@
       const ordered = [];
       passages.forEach((ps, i) => { ps.no = i + 1; ps.questionIds.forEach((id) => ordered.push(byId.get(id))); });
       const pById = new Map(passages.map((x) => [x.id, x]));
-      return { test, testId: d.testId, version: d.version, passages, pById, questions: ordered, byId };
+      return { test, testId: d.testId, version: d.version, passages, pById, questions: ordered, byId, print: paperPrint(d.testId, passages, byId) };
     });
     paperCache[test.testId] = p;
     p.catch(() => { delete paperCache[test.testId]; });
@@ -221,37 +325,45 @@
   function appendAll(parent, ...nodes) { parent.append(...nodes.flat().filter((n) => n != null && n !== false)); }
   const range = (paper, ids) => { const n = ids.map((id) => paper.byId.get(id).number); return n.length > 1 ? n[0] + "–" + n[n.length - 1] : String(n[0]); };
 
-  /** Ảnh tài liệu, có thông báo và nút thử lại khi lỗi (không cắt ảnh). */
-  function docImage(src, alt, lazy) {
-    const wrap = el("figure", { class: "p7-page" });
-    let tries = 0;
-    const img = el("img", { src, alt, loading: lazy ? "lazy" : "eager", decoding: "async" });
-    const errBox = el("div", { class: "p7-img-error alert alert-error", role: "alert", hidden: true },
-      el("span", {}, "Không tải được ảnh tài liệu (" + alt + "). "),
-      el("button", { class: "btn btn-sm", type: "button", onclick: () => {
-        tries++; errBox.hidden = true; img.hidden = false;
-        img.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "thu-lai=" + tries;
-      } }, "Thử lại ảnh"));
-    img.addEventListener("error", () => { img.hidden = true; errBox.hidden = false; wrap.classList.add("is-error"); });
-    img.addEventListener("load", () => { wrap.classList.remove("is-error"); });
-    wrap.append(img, errBox);
-    return wrap;
+  /** Bài đọc của một nhóm: <article lang="en"> chứa đoạn văn và bảng thật, chọn/sao chép được. */
+  function passageText(ps, label) {
+    const art = el("article", { class: "p7-text", lang: "en", "data-pid": ps.id });
+    return renderBlocks(art, ps.blocks, label);
+  }
+  const ocrNote = (ps) => ps.reviewStatus === "ocr_unverified" ? el("p", { class: "p7-ocr-note muted" }, OCR_NOTE) : null;
+  /** Nút A− / cỡ chữ / A+ (14–26 px) cho bài đọc và bảng; áp dụng qua biến CSS --p7-fs trên `target()`. */
+  function fontTools(targets) {
+    const val = el("span", { class: "p7-fs-val", "aria-live": "polite" });
+    const minus = el("button", { class: "btn btn-sm btn-ghost p7-fs-btn", type: "button", "aria-label": "Giảm cỡ chữ bài đọc" }, "A−");
+    const plus = el("button", { class: "btn btn-sm btn-ghost p7-fs-btn", type: "button", "aria-label": "Tăng cỡ chữ bài đọc" }, "A+");
+    const apply = (px) => {
+      fontPx = Math.max(FONT_MIN, Math.min(FONT_MAX, px));
+      writeJson(FONT_KEY, fontPx);
+      targets().forEach((t) => t.style.setProperty("--p7-fs", fontPx + "px"));
+      val.textContent = fontPx + " px";
+      minus.disabled = fontPx <= FONT_MIN;
+      plus.disabled = fontPx >= FONT_MAX;
+    };
+    minus.addEventListener("click", () => apply(fontPx - 1));
+    plus.addEventListener("click", () => apply(fontPx + 1));
+    const node = el("div", { class: "p7-fs", role: "group", "aria-label": "Cỡ chữ bài đọc" }, el("span", { class: "p7-fs-label" }, "Cỡ chữ"), minus, val, plus);
+    return { node, apply: () => apply(fontPx) };
   }
   function groupHead(ps, total, paper, ids, tag) {
     return el("div", { class: "p6-p-head" },
       el(tag || "h3", { class: "p6-p-title", tabindex: "-1" }, "Nhóm " + ps.no + (total ? "/" + total : "") + " · Câu " + range(paper, ids)),
-      el("span", { class: "p6-genre" }, KIND[ps.kind] || ps.kind),
-      ps.media.length > 1 ? el("span", { class: "p6-genre" }, ps.media.length + " trang") : null);
+      el("span", { class: "p6-genre" }, KIND[ps.kind] || ps.kind));
   }
 
   // ================= Bộ điều khiển =================
   let C = null, session = null, routeToken = 0;
-  let zoom = 100; // giữ mức phóng to giữa các nhóm trong phiên
+  let fontPx = FONT_DEFAULT; // cỡ chữ bài đọc, đọc lại từ localStorage khi mount
 
   function mount(container, part, ctx) {
     C = { container, ctx: ctx || {} };
     indexURL = new URL(String(C.ctx.dataRoot || "").replace(/\/*$/, "/") + "index.json", document.baseURI).href;
     baseDir = new URL(".", indexURL).href;
+    fontPx = readFont();
     window.addEventListener("hashchange", route);
     window.addEventListener("pagehide", () => { if (session && session.persist) session.persist(); });
     route();
@@ -335,7 +447,7 @@
       if (token !== routeToken) return;
       C.container.innerHTML = "";
       appendAll(C.container,
-        el("p", { class: "p1-intro" }, "Chọn một đề để luyện tập. Mỗi nhóm gồm một hoặc nhiều tài liệu (thư, email, quảng cáo, bài báo...) và các câu hỏi về nội dung. Tài liệu hiển thị dạng ảnh như đề in, có thể phóng to."),
+        el("p", { class: "p1-intro" }, "Chọn một đề để luyện tập. Mỗi nhóm gồm một hoặc nhiều tài liệu (thư, email, quảng cáo, bài báo...) và các câu hỏi về nội dung. Bài đọc hiển thị dạng văn bản: em có thể bôi đen, sao chép, tra từ và chỉnh cỡ chữ."),
         storageNote(),
         el("ul", { class: "p1-test-grid" }, tests.map(testCard)));
     }).catch((e) => {
@@ -347,7 +459,9 @@
 
   function testCard(t) {
     const draft = readJson(draftKey(t.testId, "full"));
-    const hasDraft = draft && draft.testId === t.testId && draft.version === t.version && draft.picks && typeof draft.picks === "object";
+    // Nháp bản ảnh cũ có trong LEGACY cũng được tính là "đang làm" (sẽ được đối chiếu nội dung khi mở đề).
+    const L = LEGACY[t.testId];
+    const hasDraft = draft && draft.testId === t.testId && (draft.version === t.version || (L && draft.version === L[0])) && draft.picks && typeof draft.picks === "object";
     const answered = hasDraft ? Object.keys(draft.picks).length : 0;
     const all = attemptsOf(t.testId);
     const full = all.filter((a) => a.mode === "full");
@@ -386,7 +500,20 @@
     const test = paper.test;
     const key = draftKey(test.testId, mode);
     const stored = readJson(key);
+    let migrated = false;
+    if (stored && stored.testId === test.testId && stored.version && stored.version !== paper.version) {
+      backupDraft(key, stored); // luôn giữ bản sao nháp phiên bản cũ trước khi chuyển hoặc bỏ
+      if (legacyOk(paper, stored.version)) {
+        const moved = Object.assign({}, stored, { version: paper.version, migratedFrom: stored.version, migratedAt: new Date().toISOString() });
+        if (validDraft(moved, paper, mode)) { writeJson(key, moved); return showTest(paper, mode); }
+      }
+    }
+    if (stored && stored.migratedFrom && stored.version === paper.version && !stored.migrationSeen) {
+      migrated = true;
+      stored.migrationSeen = true;
+    }
     if (validDraft(stored, paper, mode)) {
+      if (migrated) writeJson(key, stored);
       // [Gửi kết quả TOEIC] Bài làm dở cũ chưa có thông tin học sinh: hỏi rồi làm tiếp đúng bài đó (không tạo lượt mới).
       const Sub = App.ToeicSubmit;
       if (mode === "full" && Sub && !Sub.validStudent(stored.student)) {
@@ -394,10 +521,10 @@
       return Sub.ask(C.container, { part: 7, testNumber: test.number, resumed: true }, (s) => {
           stored.student = s;
           writeJson(key, stored);
-          runTest(paper, mode, stored, true);
+          runTest(paper, mode, stored, true, migrated);
         });
       }
-      return runTest(paper, mode, stored, true);
+      return runTest(paper, mode, stored, true, migrated);
     }
     const staleVersion = stored && stored.testId === test.testId && stored.version && stored.version !== paper.version;
     if (stored) removeKey(key); // không ghép bài khác phiên bản / sai cấu trúc
@@ -458,7 +585,7 @@
     };
   }
 
-  function runTest(paper, mode, draft, resumed) {
+  function runTest(paper, mode, draft, resumed, migrated) {
     const test = paper.test;
     const key = draftKey(test.testId, mode);
     const order = draft.order;
@@ -536,57 +663,53 @@
       posText.textContent = "Nhóm " + (draft.pos + 1) + "/" + groups.length;
     }
 
-    // ---- Khung tài liệu: phóng to, vừa chiều rộng, toàn màn hình, cuộn độc lập ----
-    let blocks = {}, docPanel = null, docScroll = null, zoomText = null;
-    function applyZoom() {
-      if (!docScroll) return;
-      docScroll.style.setProperty("--p7-zoom", zoom + "%");
-      docScroll.classList.toggle("is-zoomed", zoom > 100);
-      if (zoomText) zoomText.textContent = zoom + "%";
+    // ---- Khung bài đọc (văn bản): cỡ chữ A−/A+, cuộn độc lập trên máy tính, nhớ vị trí đọc từng nhóm ----
+    let blocks = {}, docPanel = null, docScroll = null;
+    const scrollMem = {}; // id nhóm → { inner: scrollTop khung (máy tính), off: vị trí trong trang (điện thoại) }
+    const stacked = () => typeof window.matchMedia === "function" && window.matchMedia("(max-width: 900px)").matches;
+    const docTop = () => docPanel.getBoundingClientRect().top + window.scrollY;
+    function saveDocPos() {
+      if (!docPanel) return;
+      const g = groups[draft.pos], m = scrollMem[g.id] || (scrollMem[g.id] = {});
+      m.inner = docScroll.scrollTop;
+      if (stacked()) {
+        const r = docPanel.getBoundingClientRect();
+        if (r.top <= window.innerHeight / 2 && r.bottom > 0) m.off = Math.max(0, window.scrollY - docTop());
+      }
     }
-    function setZoom(z) { zoom = Math.max(ZOOMS[0], Math.min(ZOOMS[ZOOMS.length - 1], z)); applyZoom(); }
-    function stepZoom(dir) {
-      const i = ZOOMS.indexOf(zoom);
-      const next = i === -1 ? 100 : ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, i + dir))];
-      setZoom(next);
+    /** Về bài đọc, đúng chỗ em đang đọc dở (điện thoại); trên máy tính bài đọc luôn trong tầm mắt. */
+    function goDoc() {
+      const m = scrollMem[groups[draft.pos].id];
+      if (stacked() && m && m.off != null) window.scrollTo({ top: docTop() + m.off });
+      else docPanel.scrollIntoView({ block: "start" });
+      docScroll.focus({ preventScroll: true });
     }
-    function toggleFull() {
-      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-      if (fsEl) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
-      if (docPanel.classList.contains("is-max")) { docPanel.classList.remove("is-max"); document.body.classList.remove("p7-noscroll"); return; }
-      const req = docPanel.requestFullscreen || docPanel.webkitRequestFullscreen;
-      if (req) {
-        Promise.resolve(req.call(docPanel)).catch(() => { docPanel.classList.add("is-max"); document.body.classList.add("p7-noscroll"); });
-      } else { docPanel.classList.add("is-max"); document.body.classList.add("p7-noscroll"); }
+    function goQ() {
+      saveDocPos();
+      const ids = idsOf(groups[draft.pos]);
+      focusQuestion(draft.cur && blocks[draft.cur] ? draft.cur : ids[0]);
     }
-    const onKey = (e) => { if (e.key === "Escape" && docPanel && docPanel.classList.contains("is-max")) { docPanel.classList.remove("is-max"); document.body.classList.remove("p7-noscroll"); } };
-    document.addEventListener("keydown", onKey);
+    const font = fontTools(() => (docScroll ? [docScroll] : []));
 
     function showGroup(i, focusTitle) {
       if (i < 0 || i >= groups.length) return;
-      if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { /* bỏ qua */ } }
-      document.body.classList.remove("p7-noscroll");
+      saveDocPos();
       draft.pos = i;
       const g = groups[i];
       const ids = idsOf(g);
       blocks = {};
       const head = groupHead(g, groups.length, paper, ids);
-      zoomText = el("span", { class: "p7-zoom-val", "aria-live": "polite" });
-      const fullBtn = el("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: toggleFull }, "⛶ Toàn màn hình");
-      const toQ = el("button", { class: "btn btn-sm btn-ghost p7-to-q", type: "button", onclick: () => focusQuestion(draft.cur && blocks[draft.cur] ? draft.cur : ids[0]) }, "↓ Về câu đang làm");
-      const tools = el("div", { class: "p7-doc-tools", role: "toolbar", "aria-label": "Điều chỉnh tài liệu" },
-        el("button", { class: "btn btn-sm btn-ghost", type: "button", "aria-label": "Thu nhỏ tài liệu", onclick: () => stepZoom(-1) }, "−"),
-        zoomText,
-        el("button", { class: "btn btn-sm btn-ghost", type: "button", "aria-label": "Phóng to tài liệu", onclick: () => stepZoom(1) }, "+"),
-        el("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => setZoom(100) }, "Vừa chiều rộng"),
-        fullBtn, toQ);
-      docScroll = el("div", { class: "p7-doc-scroll", tabindex: "0", "aria-label": "Tài liệu nhóm " + (i + 1) + " (cuộn để đọc)" },
-        g.media.map((src, k) => docImage(src, "Tài liệu nhóm " + (i + 1) + ", trang " + (k + 1) + "/" + g.media.length, false)));
+      const toQ = el("button", { class: "btn btn-sm btn-ghost p7-to-q", type: "button", onclick: goQ }, "↓ Câu đang làm");
+      const tools = el("div", { class: "p7-doc-tools", role: "toolbar", "aria-label": "Điều chỉnh bài đọc" }, font.node, toQ);
+      docScroll = el("div", { class: "p7-doc-scroll", tabindex: "0", role: "region", "aria-label": "Bài đọc nhóm " + (i + 1) + " (cuộn để đọc)" },
+        passageText(g, "nhóm " + (i + 1)), ocrNote(g));
       docPanel = el("div", { class: "p7-doc", id: "p7-doc" }, tools, docScroll);
-      applyZoom();
+      font.apply();
       const qBox = el("div", { class: "p6-qs p7-qs" }, ids.map((id) => questionBlock(paper.byId.get(id))));
       stage.textContent = "";
       appendAll(stage, head, el("div", { class: "p6-work p7-work" }, el("div", { class: "p7-doc-col" }, docPanel), qBox));
+      const m = scrollMem[g.id];
+      if (m && m.inner) docScroll.scrollTop = m.inner;
       updateStatus();
       persist();
       if (focusTitle) { stage.scrollIntoView({ block: "start" }); head.querySelector(".p6-p-title").focus({ preventScroll: true }); }
@@ -597,7 +720,7 @@
       const flagBtn = el("button", { class: "p2-flag p3-flag", type: "button", "aria-pressed": draft.flags[q.id] ? "true" : "false",
         "aria-label": "Đánh dấu xem lại câu " + q.number }, "⚑", el("span", { class: "p3-btn-text" }, " Đánh dấu"));
       const clearBtn = el("button", { class: "btn btn-sm btn-ghost p3-clear", type: "button", "aria-label": "Xóa lựa chọn câu " + q.number }, "Xóa lựa chọn");
-      const backBtn = el("button", { class: "btn btn-sm btn-ghost p6-back-text", type: "button" }, "↑ Xem tài liệu");
+      const backBtn = el("button", { class: "btn btn-sm btn-ghost p6-back-text", type: "button" }, "↑ Bài đọc");
       const fs = el("fieldset", { class: "p3-q p6-q p7-q" + (draft.picks[q.id] ? " is-answered" : "") + (draft.flags[q.id] ? " is-flagged" : ""), "data-number": String(q.number), "data-id": q.id },
         el("legend", { class: "p3-q-text p7-legend", id: lgId }, el("span", { class: "p3-q-num" }, q.number + ". "), el("span", { lang: "en" }, q.question)),
         el("div", { class: "p3-q-tools p7-q-tools" }, clearBtn, flagBtn),
@@ -620,11 +743,7 @@
         fs.classList.toggle("is-flagged", !!draft.flags[q.id]);
         draft.cur = q.id; persist(); updateStatus();
       });
-      backBtn.addEventListener("click", () => {
-        draft.cur = q.id;
-        docPanel.scrollIntoView({ block: "start", behavior: "smooth" });
-        docScroll.focus({ preventScroll: true });
-      });
+      backBtn.addEventListener("click", () => { draft.cur = q.id; persist(); goDoc(); });
       fs.addEventListener("focusin", () => { draft.cur = q.id; });
       blocks[q.id] = fs;
       return fs;
@@ -745,6 +864,7 @@
       resumed && (Object.keys(draft.picks).length || Object.keys(draft.flags).length)
         ? el("p", { class: "alert alert-ok p1-resume" }, "Em đang tiếp tục bài làm dở (đã chọn " + Object.keys(draft.picks).length + "/" + order.length + " câu).")
         : null,
+      migrated ? el("p", { class: "alert alert-ok p7-migrated" }, "Bài đọc đã chuyển từ ảnh sang văn bản. Câu hỏi, phương án và đáp án không đổi nên bài làm dở của em được giữ nguyên.") : null,
       mode === "retry" ? el("p", { class: "muted p6-retry-note" }, "Chỉ hiện các câu sai hoặc bỏ trống, kèm đủ tài liệu của nhóm.") : null,
       draft.settings && (draft.settings.shuffleGroups || draft.settings.shuffleOptions)
         ? el("p", { class: "muted p5-shuffle-note" }, "Lượt này: " + [draft.settings.shuffleGroups ? "đã đảo thứ tự nhóm" : "", draft.settings.shuffleOptions ? "đã đảo thứ tự phương án" : ""].filter(Boolean).join(", ") + ".")
@@ -767,9 +887,6 @@
 
     session = { persist, cleanup: () => {
       document.removeEventListener("visibilitychange", onVis);
-      document.removeEventListener("keydown", onKey);
-      document.body.classList.remove("p7-noscroll");
-      if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { /* bỏ qua */ } }
     } };
   }
 
@@ -784,15 +901,16 @@
     setFocus(true);
     const subtitle = (att.mode === "retry" ? "Lượt luyện lại câu sai" : "Bài làm cả đề") + (attIndex ? " · lượt " + attIndex : "") + (att.submittedAt ? " · nộp lúc " + fmtDate(att.submittedAt) : "");
 
-    if (att.version !== paper.version) {
+    const legacy = att.version !== paper.version && legacyOk(paper, att.version);
+    function showOld() {
       C.container.innerHTML = "";
       appendAll(C.container, header(paper, subtitle),
         el("p", { class: "alert alert-warn" }, "Lượt này làm trên phiên bản đề cũ. Đề đã được cập nhật nên không hiển thị xem lại chi tiết."),
         att.score ? el("p", {}, "Kết quả đã lưu: ", el("strong", {}, fmtScore(att))) : null,
         historyBlock(test, list, attIndex),
         el("div", { class: "btn-row" }, el("a", { class: "btn", href: hashFor(test, "full") }, "Làm đề này"), el("a", { class: "btn btn-ghost", href: "#" }, "Quay về danh sách")));
-      return;
     }
+    if (att.version !== paper.version && !legacy) return showOld();
     if (passed && passed.key) return render(passed.key);
     showLoading("Đang tải đáp án...");
     const ac = (inflight = typeof AbortController === "function" ? new AbortController() : null);
@@ -802,6 +920,7 @@
     });
 
     function render(k) {
+      if (legacy && !legacyOk(paper, att.version, k)) return showOld();
       const qs = (att.order || []).map((id) => paper.byId.get(id)).filter(Boolean);
       const inAtt = new Set(qs.map((q) => q.id));
       let res;
@@ -875,12 +994,13 @@
             " · " + KEY_LABEL + ": (" + shown(q, keyCode) + ") " + q.options[keyCode]),
           d.needsReview ? el("p", { class: "alert alert-warn p5-note" }, "Câu này cần rà soát: đáp án tham khảo vẫn tính trong điểm luyện tập nhưng có thể chưa chính xác.") : null);
       }
-      const items = [];
+      const items = [], rdocs = [];
+      const font = fontTools(() => rdocs);
       const gBlocks = groups.map((g) => {
         const its = idsOf(g).map((id) => { const it = reviewItem(paper.byId.get(id)); items.push(it); return it; });
-        const doc = el("details", { class: "p7-rdoc" },
-          el("summary", {}, "Xem tài liệu (" + g.media.length + " ảnh)"),
-          el("div", { class: "p7-doc-scroll p7-rdoc-scroll" }, g.media.map((src, i) => docImage(src, "Tài liệu nhóm " + g.no + ", trang " + (i + 1) + "/" + g.media.length, true))));
+        const body = el("div", { class: "p7-rdoc-body" }, passageText(g, "nhóm " + g.no), ocrNote(g));
+        rdocs.push(body);
+        const doc = el("details", { class: "p7-rdoc" }, el("summary", {}, "Xem bài đọc"), body);
         return el("article", { class: "p6-rp p7-rp", id: "p7-r-" + g.id, "data-pid": g.id },
           groupHead(g, 0, paper, idsOf(g), "h4"), doc, el("div", { class: "p7-rqs" }, its));
       });
@@ -918,9 +1038,11 @@
         writeJson(draftKey(test.testId, "retry"), d);
         go(hashFor(test, "retry"));
       };
+      font.apply();
       C.container.innerHTML = "";
       appendAll(C.container,
         header(paper, subtitle),
+        legacy ? el("p", { class: "alert alert-ok p7-legacy-note" }, "Lượt này làm trên bản bài đọc dạng ảnh. Câu hỏi, phương án và đáp án không đổi nên em xem lại bằng bài đọc văn bản. Điểm giữ nguyên như lúc nộp.") : null,
         scoreSection,
         att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
         keyNote(),
@@ -934,6 +1056,7 @@
         el("h3", { class: "p1-review-title" }, "Xem lại bài làm"),
         el("p", { class: "muted p6-review-hint" }, "Nhãn A–D là thứ tự em đã thấy khi làm bài. ✓ đúng, ✗ sai, – bỏ trống. Bộ đề không kèm lời giải nên trang chỉ hiện đáp án tham khảo."),
         el("div", { class: "p5-filters btn-row", role: "group", "aria-label": "Lọc câu" }, filterBtns),
+        el("div", { class: "p7-review-tools" }, font.node),
         emptyMsg,
         reviewList);
       session = { persist: null, cleanup: null };
