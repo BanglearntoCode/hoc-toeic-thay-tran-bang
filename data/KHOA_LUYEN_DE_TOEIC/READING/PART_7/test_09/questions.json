@@ -2,197 +2,924 @@
   "testId": "P7_T09",
   "part": 7,
   "test": 9,
-  "version": "09552e952920755c",
+  "version": "187f243c4dc162c4",
   "passages": [
     {
       "id": "P7_T09_G01",
       "position": 1,
       "kind": "single",
-      "media": [
-        "media/09_01.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q153",
         "P7_T09_Q154"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From: Scott Willams"
+        },
+        {
+          "type": "paragraph",
+          "text": "To: PubSec Finance"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject Mark Peterson leaving the company for new career opportunity\nIt is with mixed emotions that I announce today that Mark Peterson has accepted a new\nposition with Farm Credit in Lincoin, NE."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mark has been with Avera almost 8 years and most recendy has been operating as a regional\nfinance support analyst on my team in support of Erich Smith's Enterprise midwest region\nPrior to this current role, Mark had operated in various finance positions within Avera’s\ninternational and enterprise segments. Although Mark’s experience and expertise will be\nsorely missed by myself and his customers, [am very exested about the oppertunities this\nchange affords Mark and his family."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mark, on behalf of Avera and myself, thanks for your years of dedicated service to the\ncompany. Mark's last day with us will be Friday, January Sth. Plans for an appropriate send-\noff for him are underway. so stay tuned."
+        },
+        {
+          "type": "paragraph",
+          "text": "Thanks,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Scott Williams"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G02",
       "position": 2,
       "kind": "single",
-      "media": [
-        "media/09_02.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q155",
         "P7_T09_Q156",
         "P7_T09_Q157"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Good Decisions Discussion Group"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Date:",
+              "I Tue, April 17, 2007",
+              "I Select Registration Type",
+              "I Price"
+            ],
+            [
+              "Time:",
+              "I 10:30 a.m.",
+              ": Member Registration",
+              "I NIA"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Location: — I City Center Facility Non-Member Registration I $10.00\nGood Decisions is designed to encourage discussion of the important global issues of our\ntime. It takes you beyond the headlines by providing a revealing look at current challenges\nfacing the world, The topic under discussion at this meeting is Mid East: Site in Turmoil."
+        },
+        {
+          "type": "paragraph",
+          "text": "All members are invited to join in this dialogue. If you don't have the Great Decisions briefing\nbook but would like to participate, cal! The CX at 815-472-7550, ext 10 for a copy of the\nreading material."
+        },
+        {
+          "type": "paragraph",
+          "text": "Facilitator: Kerri Ryerson"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G03",
       "position": 3,
       "kind": "single",
-      "media": [
-        "media/09_03.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q158",
         "P7_T09_Q159",
         "P7_T09_Q160"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From: <custserv@pinky.com>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sent: Saturday, January 13, 2007 7:05 a.m."
+        },
+        {
+          "type": "paragraph",
+          "text": "To: J.Scarbo@hotmail.com"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Order Status for Order #11P45RC"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Jessica Scarbo,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thanks for shopping at pinky.com. Your order number is #11P45RC. Please print this page\nor write this number down, for future reference. This order should arrive within four to seven\nbusiness days."
+        },
+        {
+          "type": "paragraph",
+          "text": "You may check the status of your order by clicking this link (https www.pinky.com/profile/order\nhistory.do), or by.clicking the Order Status link at the top of any page on our site."
+        },
+        {
+          "type": "paragraph",
+          "text": "Here's a summary of the order you placed on Jan 13, 2007:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ship To"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jessica Scarbo"
+        },
+        {
+          "type": "paragraph",
+          "text": "3220 Rt, 8 East, Unadilla"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kansas, MO 66061"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Item Description",
+              "Size",
+              "Price",
+              "Qty",
+              "Total"
+            ],
+            [
+              "Women's Sling-Back Wedges Gray",
+              "6",
+              "16.50",
+              "1",
+              "16.50"
+            ],
+            [
+              "Women's Suede T-Strap Wedges Dark Blue",
+              "6",
+              "14.49",
+              "1",
+              "14.49"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Summary of Charges"
+        },
+        {
+          "type": "paragraph",
+          "text": "Order Subtotal: 30.99"
+        },
+        {
+          "type": "paragraph",
+          "text": "Shipping & Handling: 5.00"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tax: 3.05"
+        },
+        {
+          "type": "paragraph",
+          "text": "Order Total: 39.04"
+        },
+        {
+          "type": "paragraph",
+          "text": "Payment Info"
+        },
+        {
+          "type": "paragraph",
+          "text": "CREDIT CARD: XXXXXXXXXXXX6126"
+        },
+        {
+          "type": "paragraph",
+          "text": "You will receive a shipment notification email message as soon as we send your order. We\nmay also send you additional updates regarding the status of your order."
+        },
+        {
+          "type": "paragraph",
+          "text": "if we may be of further assistance, please contact us at custserv@pinky.com or 1-800-555-"
+        },
+        {
+          "type": "paragraph",
+          "text": "6288. Our Customer Service Consultants are here to help 24 hours a day, 7 days a week,\nSincerely,"
+        },
+        {
+          "type": "paragraph",
+          "text": "pinky.com Customer Service"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G04",
       "position": 4,
       "kind": "single",
-      "media": [
-        "media/09_05.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q161",
         "P7_T09_Q162",
         "P7_T09_Q163"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "2006 Asura TL - $35,325"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dealer: CowBoy Asura"
+        },
+        {
+          "type": "paragraph",
+          "text": "Call: 855-440-3041"
+        },
+        {
+          "type": "paragraph",
+          "text": "About This TL"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mileage: 18,473 Engine: 3.2L V6"
+        },
+        {
+          "type": "paragraph",
+          "text": "Body Style: Sedan Transmission: AUTO S5SPD"
+        },
+        {
+          "type": "paragraph",
+          "text": "Exterior Color: Light Gray"
+        },
+        {
+          "type": "paragraph",
+          "text": "Drivetrain: FWO"
+        },
+        {
+          "type": "paragraph",
+          "text": "I Interior Color: Ivory Doors: 4"
+        },
+        {
+          "type": "paragraph",
+          "text": "Stock #: 103174 Wheelbase: 108°"
+        },
+        {
+          "type": "paragraph",
+          "text": "VIN: MUA66386A066473"
+        },
+        {
+          "type": "paragraph",
+          "text": "Features: 4 Wheel Anti-Lock Brake System, Side Air Bag, AM/FM Stereo, Air Conditioning,\nAluminum Wheels, Auto Climate Control, Automatic Off Headlights, Auxiliary Power Outlet, CD\nChanger, Cassette."
+        },
+        {
+          "type": "paragraph",
+          "text": "Seller's Notes: David Procter will be your contact person at CowBoy Asura. Please call: Toll Free\n(855) 441-2383. QUOTED INTERNET PRICING IS GOOD ONLY IF PRINTED AND\nPRESENTED to David Procter. Prices do not include any taxes, fees or added accessories."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please be sure to contact David Procter prior to visiting the store for an appointment. We try to\nschedule by appointment. We make every effort to present information that is accurate."
+        },
+        {
+          "type": "paragraph",
+          "text": "' However, it is based on data provided by the vehicle manufacturer and/or other sources and\nk therefore exact configuration, color, specifications and accessories should be used as a guide."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G05",
       "position": 5,
       "kind": "single",
-      "media": [
-        "media/09_06.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q164",
         "P7_T09_Q165"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Starlight Wireless Recycling"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wireless recycling is a very important part of Starlight’s environmental commitment."
+        },
+        {
+          "type": "paragraph",
+          "text": "Our recycling programs were created to help prevent millions of mobile phones from\nending up in the waste stream. We encourage everyone to help preserve our earth for\nfuture generations by recycling their no longer used wireless phone through one of our\ntwo programs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Starlight Project Connect - No-longer-used wireless phones, regardless of maker,\nmodel, or service provider may be donated to this program. Net proceeds go to\nbenefit Starlight education programs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Starlight Buyback — Starlight customers may return their no-longer-used wireless\nphones, if eligible. to our “buy back” program. Eligible models may be exchangeable\nfor an account credit."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G06",
       "position": 6,
       "kind": "single",
-      "media": [
-        "media/09_07.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q166",
         "P7_T09_Q167"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Probable Tornadoes devastate Texas Town"
+        },
+        {
+          "type": "paragraph",
+          "text": "Storms Knocks Out Power To About 20,000 Customers"
+        },
+        {
+          "type": "paragraph",
+          "text": "Panhandle, Texas — Officials in Panhandle issued a dusk-to-dawn curfew on Sunday\nafter a group of tornadoes battered the town. The storm destroyed houses and downed\npower lines, filling the roads with debris. At least 17 people were injured, one is in critical\ncondition. About 50 people from the town of 2,500 are unaccounted for. But county\nofficials said they believe they are all safe. Moore County Judge Stuart Riley said they\nprobably evacuated after hearing tornado sirens. The storms knocked out power to about\n20,000 customers. Officials are also checking for gas leaks in the damaged homes."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G07",
       "position": 7,
       "kind": "single",
-      "media": [
-        "media/09_08.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q168",
         "P7_T09_Q169",
         "P7_T09_Q170"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "VACANCY ON"
+        },
+        {
+          "type": "paragraph",
+          "text": "PUBLIC LIBRARY BOARD"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Council of the City of Austin is inviting applications from residents to fill a vacancy\non the Public Library Board."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Public Library Board is responsible for the overall management of the Austin Public\nLibrary system, The Board is comprised of two Members of Council and ten citizen\nmembers and meets in the evening every month except during July and August. The\nmeetings are usually held at the Main Central Library, however, sometimes they are held at\none of the branches. There is no remuneration paid to the members of this Board. For more\ninformation on the duties of a Board member, contact Barbara Caucey, CEO at 305-833-"
+        },
+        {
+          "type": "paragraph",
+          "text": "3485."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you are interested in being considered for appointment to fill the vacancy on the Public\nLibrary Board, please submit a letter of interest to the undersigned setting out a brief\ndescription of any job or community-related experience. The deadline for submitting your\napplication is April 20, 2007."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mary Collier"
+        },
+        {
+          "type": "paragraph",
+          "text": "City Clerk"
+        },
+        {
+          "type": "paragraph",
+          "text": "Email: m.collier@city.austin.gov"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G08",
       "position": 8,
       "kind": "single",
-      "media": [
-        "media/09_09.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q171",
         "P7_T09_Q172",
         "P7_T09_Q173"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From: Angee Taylor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Holiday Project Volunteers"
+        },
+        {
+          "type": "paragraph",
+          "text": "We are looking for 2 to 3 volunteers to collect the holiday gifts from the break rooms. Please\nlet me know if this is something you would be interested in helping out with. The project runs\nNov. 28 - Dec. 10th, and the items would need to be collected at 3:00 p.m. each day and\nbrought to the CRT Chair’s office. Also, we need help with setting up chairs and displays for\nthe project launch next Wednesday, November 15. If this Is something you can do and not\nthe item collection please let me know. If you are interested, contact me, and I will get you\nsigned up to help,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thanks for all your support this year, let's take this year out with a BANG!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Angee Taylor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Executive Administrative Assistant to Annie Znou"
+        },
+        {
+          "type": "paragraph",
+          "text": "angee.b.taylor@maxbell.com"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G09",
       "position": 9,
       "kind": "single",
-      "media": [
-        "media/09_10.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q174",
         "P7_T09_Q175",
         "P7_T09_Q176"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "EuropeanAuto partners with HOTELS.COM to offer new European hotel reservations service to its car\nrental customers."
+        },
+        {
+          "type": "paragraph",
+          "text": "Earopean ear rental customers of EuropeanAuto (www.curopeanauto.co,uk) can now book hotel\naccommodations enline at the same time they arrange car reatals tharks toa new partnership with\nHOTELS.COM. A selection of over 26,000 hotels dhrrouzhout Europe is available, ranging from cosy\nguesthouses to 5 star hotels, al www eurpeanauto.co,ek/hotel ofm,\nJohn Thomas, Partner Account Manager, HOTELS.COM said: “We are delighted (@ team up with\nEuropesnAuta wilh whom we share a passion for delivenng the highest pessible standard of service ta\neach and every customer, EuropeanAuto car rental customers can now enjoy a wide choice of\naccommad.tions thinks to the extended varicty of hotels across Europe that partner with HOTELS.COM.”\nHotels will be available to all EuropeanAute’s European car rental custoniers directly rom their home\ncountry websites. The HOTELS.COM hotel reservation service is available in 12 Lenguages making it\neasily accessible across Europe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Krina Snider, EuropeanAuto General Manager for Germany and Austra, commented: “FuropeanAuto\noffers some of the cheapest car rental rites available without damaging service or quality. HOTELS.COM\nshares our company service Values, as well as offering accommodavons to catcr to al! budgess and tastes,\nmaking it a perfect partner for our Exropean car rental product.”\nEuropeanAuto customers will benefit from the direct relationship that HOTELS.COM has forged with\nevery hotel listed in its extensive database. Extremely competitive rates and neut day availability help keep\nany unexpected travel possible and affordable. The online guest-ratings facility on the website js an extra."
+        },
+        {
+          "type": "paragraph",
+          "text": "useful booking tool,"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G10",
       "position": 10,
       "kind": "single",
-      "media": [
-        "media/09_11.jpg",
-        "media/09_12.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q177",
         "P7_T09_Q178",
         "P7_T09_Q179",
         "P7_T09_Q180"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JAPAN 8 Days"
+        },
+        {
+          "type": "paragraph",
+          "text": "TOKYO - HAKONE - KYOTO - HIROSHIMA"
+        },
+        {
+          "type": "paragraph",
+          "text": "In order to fully appreciate this land of contrasts. it is necessary w consider this itinerary which\ncombiniés contemporary Japan with its traditional and historical attractions. From Imperial castles to\nmodem skyscraper, this is Japan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Day 1. Arrive in Tokyo. Upon arrival in Tokyo, vou will be met and given the appropriate\ntransportation tickets for the transfer to your hotel. The representative will show you the departure\npoint for the bus or subway. Check-in to your hotel and spend the remainder of the day at leisure."
+        },
+        {
+          "type": "paragraph",
+          "text": "Day 2. Tokyo sightseeing. Morning tour, including the Imperial Palace Plaza, Asakusa Kannon\nTemple, Tokyo Tower and Tasaki Pearl Gallery, The aftemoon is free tw explore this fantastic city."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Breakfast)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Day 3. Tokyo to Hakone. Leave Tokyo by bus for Hakone National Park. En route, drive half way up\nMount Fuji for a view of the surrounding countryside. Later enjoy a cruise on Lake Ashi and then a\ncable car ride to the top of Mount Komogatake where you will have a spectacular view of Mount Fuji."
+        },
+        {
+          "type": "paragraph",
+          "text": "Overnight in Hakone. (Breakfast & Lunch)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Day 4. Hakone to Kyoto. The moming ts at leisure to further enjoy Hakone National Park. Transfer to\nthe railway station for the journey to Kyoto. Transfer from Kyoto train station to the hotel of your\nchoice. Remainder of the day at leisure. (Breakfast)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Day 5. Kyoto sightseeing. Morning tour, includes. the Golden Pavilion, Nijo Castle and the Kyoto\nImperial Palace, The afternoon is free to explore this fascinating city further, (Breakfast)\nDay 6 Kyoto to Hiroshima. At leisure before being transferred to the tram station for the journey to\nHiroshima. Check in to the Granvia Hiroshima Hotel located next to the railway station. Remainder\nof the day at leisure. (Breakfast)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Day 7. Hiroshima sightseeing, Full day tour of this historical city includes Miyajima Island with its\nUNESCO protected shrine, Peace Memorial park and the Atomic Bomb museum, (Breakfast)\nDay 8. Hiroshima to Osaka Airport or Tokyo Airport. At leisure until ready to depart by train to either\nOsaka or Tokyo Airports, (Breakfast)"
+        },
+        {
+          "type": "paragraph",
+          "text": "DEPARTURES:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mondays, Tuesdays, Fridays, Saturdays (also Sundays and Thursdays im April). January 5 to\nDecember 18, 2007. (Not operating on certain dates)"
+        },
+        {
+          "type": "paragraph",
+          "text": "PRICES:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Please request prices for the time you wish to travel & advise us of your preferred hotel category —\nModerate. First Class or Deluxe."
+        },
+        {
+          "type": "paragraph",
+          "text": "PRICE INCLUDES:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Train fares within Japan, 7 nights hotel accommodation with private facilities and air conditioning:"
+        },
+        {
+          "type": "paragraph",
+          "text": "sightseeing as indicated; meals as indicated, transfers where indicated."
+        },
+        {
+          "type": "paragraph",
+          "text": "NOT INCLUDED:"
+        },
+        {
+          "type": "paragraph",
+          "text": "International air fare, optional excursions, items of a personal nature such as laundry, dry cleaning,\nphone calls, drinks, cancellation and medical insurance, excess baggage charges and Government\ndeparture taxes,"
+        },
+        {
+          "type": "paragraph",
+          "text": "HOTELS: Please click the hotel below for details on accommodation"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "TOKYO",
+              "Keio Plaza Hotel, Shinagawa Prince Hotel and the New Otani Hotel."
+            ],
+            [
+              "HAKONE",
+              "Hakone Hotel Kowakien"
+            ],
+            [
+              "KYOTO",
+              "Kyoto Tower Hotel. Rihga Royal Hotel Kyoto and the Kyoto Hotel Okura,"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "HIROSHIMA Granvia Hiroshima Hotel, New Hiroden, Righa Royal"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G11",
       "position": 11,
       "kind": "double",
-      "media": [
-        "media/09_13.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q181",
         "P7_T09_Q182",
         "P7_T09_Q183",
         "P7_T09_Q184",
         "P7_T09_Q185"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Increased Sales Due to Promotional Program"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the end of June, food producer Tara Company saw a 19% rise in its saies, a weicome\ndeveiopment, fallawing the downward trend reported in the last annual report. This figure is\nattnbuted to the company’s Triton Promotional Program, which was launched in January. The\nTriton Program offers customers prizes for points they callect when purchasing products\nThe special red “T\" logo was designed for Triton products, Triton’s crackers, soft drinks, and\nbutter now carry the lago. The program includes only Triton’s products, but the promotional\nprogram has proven so successful that this September, the company will begin placing the \"T\nfoge on products licensed and produced by its partner companies. Among the Triton products."
+        },
+        {
+          "type": "paragraph",
+          "text": "these currently offered at the discounted rate are not included in the program. For example,\nTriton brand cookies, which are now offered at a special introductory price, will be regularly\npriced starting in September,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Prizes include hats, key chains, televisions, DVD players and bicycles. But some products\nattract more attention than others. As company spokesperson Aiex Gray said “Most customers\ndon’t exchange the points until they reach 1,009. That number can be exchanged for the\nhighly popular pnzes.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "® Collect Tara Points!!!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Start collecting points every time you buy a Tritan product with the \"fF\" Joga (shown on left)."
+        },
+        {
+          "type": "paragraph",
+          "text": "You earn up to 10 points that you can exchange for one of the exciting prizes below."
+        },
+        {
+          "type": "paragraph",
+          "text": "No. of Points Awards"
+        },
+        {
+          "type": "paragraph",
+          "text": "& 1090 Triton hat or key chain"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "300",
+              "DVD player"
+            ],
+            [
+              "500",
+              "Bicycle"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "% 1000 Television"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G12",
       "position": 12,
       "kind": "double",
-      "media": [
-        "media/09_15.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q186",
         "P7_T09_Q187",
         "P7_T09_Q188",
         "P7_T09_Q189",
         "P7_T09_Q190"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Attention: IT Department"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Intranet Security"
+        },
+        {
+          "type": "paragraph",
+          "text": "Posted by: Gillian Jules"
+        },
+        {
+          "type": "paragraph",
+          "text": "Posted on: June 8"
+        },
+        {
+          "type": "paragraph",
+          "text": "As you may have already heard, Gigawire will be coming in this weekend to rebuild our\nintranet security system. This change is merely a semi-annual update to protect our\nrecords. By Monday, all computers in offices in the west wing will have the new security\nsystem installed and running. The east wing will have the updates next weekend."
+        },
+        {
+          "type": "paragraph",
+          "text": "Anyone who needs access to security information must receive a short training session\nand receive new usernames and passwords. After Friday afternoon, intranet access will\nbe denied to anyone not equipped with the new Gigawire password information. In order\nto receive new access information, you must attend the training session on Sunday\nafternoon. Please sign up for the session and leave your username and password on\nthe sign-up sheet in my office. PLEASE DON’T MISS IT!"
+        },
+        {
+          "type": "paragraph",
+          "text": "will be leaving by 5:30 on Friday, so please make sure ALL of you have signed up for\nthe short training session and le‘t your access information by that time. For questions,\nplease email or call me at ext. 323."
+        },
+        {
+          "type": "paragraph",
+          "text": "Date & Time of Incoming Call: 1:00 pm June &"
+        },
+        {
+          "type": "paragraph",
+          "text": "For: Gillian Jules"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sender: Erich Gomez"
+        },
+        {
+          "type": "paragraph",
+          "text": "Although I understand all hate last minute surprises, I have to raise a red flag in this particular\nsituation. As you may recall, there was a network outage early this week, and currently we are falling\nbehind schedule, At this time we don't knuw how long this fix will last without causing any\nadditional problems. My director, Kevin Farr, reported the detailed situation and potential risks to\nthe Chief Information Officer, and this morning they reached the decision that this issue should be\nhandled as a number one priority and the permanent fix must be put in place ASAP. Any work that\nmay impact the resolution of this issue has to be put off until the root cause is identified and a\nsatis[ving solution gets implemented."
+        },
+        {
+          "type": "paragraph",
+          "text": "Therefore, unfortunately the new security system installation can’t be performed this weekend."
+        },
+        {
+          "type": "paragraph",
+          "text": "advise you to re-schedule the installation for the beginning of next month so that network engineers\nhave enough time to troubleshoot the issue. Any time before then, you can complete the training\nsession for everybody. That way, it won't impact your schedule too much, I'm sorry for any\ninconvenience and will keep you updated. For any questions, please let me or Kevin know,"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G13",
       "position": 13,
       "kind": "double",
-      "media": [
-        "media/09_17.jpg",
-        "media/09_18.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q191",
         "P7_T09_Q192",
         "P7_T09_Q193",
         "P7_T09_Q194",
         "P7_T09_Q195"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "April 29"
+        },
+        {
+          "type": "paragraph",
+          "text": "Warranty Division"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kit's Kitchen Appliances Limited"
+        },
+        {
+          "type": "paragraph",
+          "text": "97 Aberdeen Avenue"
+        },
+        {
+          "type": "paragraph",
+          "text": "Albany, NY"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Keller,"
+        },
+        {
+          "type": "paragraph",
+          "text": "As my electric kettle watch (model X14Z) was clearly in need of repair, I recently\ntook it to Kitchen Knacks, one of the shops on your list. To my surprise, my request\nfor the repairs to be billed to your warranty service was declined in spite of the fact\nthat there are still two years remaining in the coverage period. As there are no other\nauthorized service centers for Kit's Kitchen Appliances Limited in my area, I decided\nto pay for the repairs myself."
+        },
+        {
+          "type": "paragraph",
+          "text": "Following are the charges billed by the service center:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Parts: New Coil: $10"
+        },
+        {
+          "type": "paragraph",
+          "text": "New Cord: $15"
+        },
+        {
+          "type": "paragraph",
+          "text": "Labor: $20 per hour x 2 = $40"
+        },
+        {
+          "type": "paragraph",
+          "text": "Total:"
+        },
+        {
+          "type": "paragraph",
+          "text": "have included a copy of the receipt I got for the repairs and a copy of my warranty\ncertificate. Please let me know if you need any additional information."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regards,"
+        },
+        {
+          "type": "paragraph",
+          "text": "David Perna"
+        },
+        {
+          "type": "paragraph",
+          "text": "David Perna"
+        },
+        {
+          "type": "paragraph",
+          "text": "25 Red Road, Villa, NY 44200"
+        },
+        {
+          "type": "paragraph",
+          "text": "rrr aaa"
+        },
+        {
+          "type": "paragraph",
+          "text": "1 Warranty Certificate"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thank you for purchasing the Kits Kitchen Appliances Limitad electric kettle watch (model X14Z)."
+        },
+        {
+          "type": "paragraph",
+          "text": "We are proud of our reputation for excellence and our long history of providing great quality\nkitchen appliances to Canada and the rest of the worid."
+        },
+        {
+          "type": "paragraph",
+          "text": "To maximize the performance of our products, Kits Kitchen Appliances are made with the\nhighest-qua‘ity materials available. However, should the product maifunction within 5 years of the\ndate of purchase due to a mechanical defect, we will cover the cost of repairs. Piease note."
+        },
+        {
+          "type": "paragraph",
+          "text": "however, that this warranty covers the cost of parts and labor only. Shipping anc insurance may\nnot be claimed under this warranty."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the event that the product requires repair or some other service, please take or ship if to one of\nKit's Kitchen Appliances’ authorized service centers. The centers are equipped to provide\ncustomers with a wide variety of repairs and services that are performed in compliance with Kit's\nKitchen Appliances professional standards, Please see the enclosed list cf centers for the one\nnearest you."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T09_G14",
       "position": 14,
       "kind": "double",
-      "media": [
-        "media/09_19.jpg"
-      ],
       "questionIds": [
         "P7_T09_Q196",
         "P7_T09_Q197",
         "P7_T09_Q198",
         "P7_T09_Q199",
         "P7_T09_Q200"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From: Brandon Tremblay (Boston, MA)"
+        },
+        {
+          "type": "paragraph",
+          "text": "To: Andre Moss (Springfield, MA)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Date: July 24"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: The conference in Vancouver"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Andre,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Regarding the trip to the conference in Vancouver, I have looked for flights on the Internet\nand found a few possibilities. You had indicated that you wanted to fly to Vancouver but that\nmight not be the best plan. Although it is a cheaper flignt, we'd then have to take a ferry to\nVictoria, which would take a long time. I'd prefer to fiy directly to Victoria. Also, the moming\nflight would be ideal. We would have time in the afternoon to see the city before the\nconference starts the next day. Please let me know what you prefer. Please see the attached\nHight schedules."
+        },
+        {
+          "type": "paragraph",
+          "text": "We also need to reserve hotel rooms. The conference organizer Informed me that the Blue\nSea Inn does not have rooms left until the beginning of August. It is very disappointing\nbecause to stay at the same hotel where the conference is being held would be very\nconvenient for us. However, there are other options. Vivian Hote! and Squall Hotel are within\nwalking distance. If they are full, there is the Blue Nose Hotel. Would you arrange a hotel\nroom for us? The hotel phone numbers are on the conference web site. We'll have to reserve\n5 days. The conference is from August 6 to 11, but we should try to arrive in Victoria on\nAugust 5 and leave on August 12."
+        },
+        {
+          "type": "paragraph",
+          "text": "Best Regards,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Brandon Tremblay"
+        },
+        {
+          "type": "paragraph",
+          "text": "Flight Information for August 5"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depart 6:20 Boston to Victoria Sonic Airlines"
+        },
+        {
+          "type": "paragraph",
+          "text": "Arrive 11:55 SA 4748"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depart 12:20 Boston to Vancouver Sonic Airlines"
+        },
+        {
+          "type": "paragraph",
+          "text": "Arrive 17:55 SA.4749"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depart 14:00 Springfield to Vancouver Fly Air"
+        },
+        {
+          "type": "paragraph",
+          "text": "Arrive 19:10 FA 2020"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depart 16:35 Springfield to Victoria Air Wings"
+        },
+        {
+          "type": "paragraph",
+          "text": "Armnive 22720 AW 1719"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     }
   ],
   "questions": [

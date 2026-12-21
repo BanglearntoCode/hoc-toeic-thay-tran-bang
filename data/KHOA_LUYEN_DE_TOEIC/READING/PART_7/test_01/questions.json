@@ -2,187 +2,673 @@
   "testId": "P7_T01",
   "part": 7,
   "test": 1,
-  "version": "a050502d01d84ff1",
+  "version": "777f9f87839dc6a9",
   "passages": [
     {
       "id": "P7_T01_G01",
       "position": 1,
       "kind": "single",
-      "media": [
-        "media/01_01.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q153",
         "P7_T01_Q154"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Attn: Mike Bradshaw"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Mike,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thank you for your interest in the sales position at Topfield Electronics. We enjoyed\nspeaking with you in the interview last Thursday. The executives have reviewed your\nresume and were very impressed. We have decided to hire you for the position. As you will\nnotice, I have sent the contract along with this fax. Please read it thoroughly, sign it, and fax\nit back to our office by Friday at 6:00 p.m. If possible, we would like you to begin working for\nus as early as May 23rd, approximately two weeks from now. If you have any questions\nabout the contract or the position, please call me at 895-368-6457. Congratulations. We look\nforward to working with you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regards,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Samuel Stone"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G02",
       "position": 2,
       "kind": "single",
-      "media": [
-        "media/01_02.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q155",
         "P7_T01_Q156"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From: Helen Martin"
+        },
+        {
+          "type": "paragraph",
+          "text": "To: All advertising associates"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Employee Lunch"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hello everyone,"
+        },
+        {
+          "type": "paragraph",
+          "text": "I just wanted to remind you all that the annual employee luncheon will be held this\nFriday, March 16th. It will be held at 1 p.m. at the Emerald Country Club. Lunch will\nbe provided, but we would like each associate to bring one dessert. There is a sign-up\nsheet in the break room next to the water cooler. Also, this year we will be celebrating\nthe achievements of Bob Hopey, the Director of Advertising, who will be retiring at\nthe end of March. Mr. Hopey has worked for Best Advertising for thirty years, and\nwas responsible for the successful merger with McKinley Advertising in 2004. He\nwill be missed greatly, and we are asking each associate to contribute $25 for a\ngoodbye gift. The gift will be handed to him at the luncheon. Please give the money\nto Barbara Whales in Human Resources by Thursday, March 15th,\nThanks,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Helen Martin"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G03",
       "position": 3,
       "kind": "single",
-      "media": [
-        "media/01_03.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q157",
         "P7_T01_Q158",
         "P7_T01_Q159",
         "P7_T01_Q160"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dear Readers,"
+        },
+        {
+          "type": "paragraph",
+          "text": "iif"
+        },
+        {
+          "type": "paragraph",
+          "text": "This July, Horse and Rider will celebrate its 27th anniversary. Since its first issue\nwas published in January of 1980, Horse and Rider has continued to bring its\nreaders tasteful but entertaining articles covering everything about horses. To\ncelebrate our anniversary, we are offering a special promotion to all our readers: a\nfree three-month subscription. Plus, you will receive our special anniversary issue,\nwhich will be published at the end of July. This special issue will feature an article\nabout Marjorie Clemmons, the Senior Editor and founder of Horse and Rider."
+        },
+        {
+          "type": "paragraph",
+          "text": "To be eligible for the special offer, just fill out the request form that is enclosed\nwith this letter, and mail it to us by June 15th. As always, we welcome your\nquestions and comments, so if you would like to be included in our From the\nReaders section, please visit our website www.horseandrider.com and submit\nyour review electronically. We thank you for your continued support, which has\nhelped us become the most popular horse magazine in the country."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sincerely,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Katherine Fields"
+        },
+        {
+          "type": "paragraph",
+          "text": "Public Relations Advisor"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G04",
       "position": 4,
       "kind": "single",
-      "media": [
-        "media/01_04.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q161",
         "P7_T01_Q162",
         "P7_T01_Q163"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Health Factory will introduce a new line of vitamins, a company spokesman said\nyesterday. The vitamins are intended for athletic men and women, who are looking for a\nvitamin that will replace vital nutrients lost during strenuous exercise. Unlike regular\nvitamins, the Health Factory Active Essentials 2020 have more iron, calcium, and\npotassium. The new vitamins have been tested on professional athletes, such as cyclist\nLuke Wilson, and are proven to increase athletic performance by up to 20 percent. Of\ncourse, health products like the Active Essentials vitamins are not cheap. One month’s\nsupply of the new vitamins costs about $200. To promote the new product, however, the\nHealth Factory is offering a special 30 percent discount to anyone who purchases the\nnew vitamins with their Health Factory card. For more information on the new product or\nto apply for a Health Factory card, call the company’s customer service hotline at 1-800-\n326-HEALTH."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G05",
       "position": 5,
       "kind": "single",
-      "media": [
-        "media/01_05.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q164",
         "P7_T01_Q165",
         "P7_T01_Q166"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "12 Blue Bird Drive"
+        },
+        {
+          "type": "paragraph",
+          "text": "Newark, NJ"
+        },
+        {
+          "type": "paragraph",
+          "text": "064587"
+        },
+        {
+          "type": "paragraph",
+          "text": "12 May 2007"
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Thorntree"
+        },
+        {
+          "type": "paragraph",
+          "text": "Spotless Cleaner’s"
+        },
+        {
+          "type": "paragraph",
+          "text": "145 Market Drive"
+        },
+        {
+          "type": "paragraph",
+          "text": "Newark, NJ"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Thorntree,"
+        },
+        {
+          "type": "paragraph",
+          "text": "I recently had three jackets dry cleaned at Spotless Cleaner’s. Unfortunately, when I got home and\nlooked at one of the jackets, I noticed there was a large rip on one of the sleeves. I immediately\nreturned the item to your building on Market Drive, but the sales clerk told me that the company\nwas not responsible for any damages incurred during cleaning. I have been doing business with\nSpotless Cleaner’s for three years and have always received excellent service, but I am quite distressed\nabout this recent incident. I would like the company to pay for the repair of this item, and to give me\na full refund on the cost of dry cleaning all three items. Please contact me as soon as possible to\ndiscuss this matter. I can be reached Monday to Friday after 6 p.m., and Saturday and Sunday any\ntime. My home number is 632-365-1456. You can also reach me at my office at 653-362-9876."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regards,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Linda Applebce"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G06",
       "position": 6,
       "kind": "single",
-      "media": [
-        "media/01_06.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q167",
         "P7_T01_Q168"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Smallville Department of Transportation (SDT)"
+        },
+        {
+          "type": "paragraph",
+          "text": "announced that it will begin construction on a new bus lane\ndowntown. The construction is scheduled to begin at the end\nof July, a city official said. The new bus lane will provide\ndirect service to the main financial district, and will replace\nbus lines 3 and 4. Studies have been conducted on traffic\npatterns and it is expected that the new service will reduce\ncommuting time by 25 percent. Crane Construction has been\ncontracted to build the new lane. Unfortunately, Main St. will\nbe closed from July 22nd to August 30th, while the"
+        },
+        {
+          "type": "paragraph",
+          "text": "construction is taking place. The SDT has asked all"
+        },
+        {
+          "type": "paragraph",
+          "text": "commuters who drive to work to take 122 Avenue instead of\nMain Street."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G07",
       "position": 7,
       "kind": "single",
-      "media": [
-        "media/01_07.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q169",
         "P7_T01_Q170",
         "P7_T01_Q171",
         "P7_T01_Q172"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JP Store is proud to announce its new catalogue service, which will begin this\nSeptember. Each month all customers with a JP Gold Card will receive a free\ncatalogue. What's so great about the JP Catalogue? You don’t have to go to\nour store to buy your clothes. You can simply call the customer service hotline\nand place your order from the comfort of your own home. Plus, each month’s\ncatalogue will include special discounts on all our clothing. If you have any\nquestions about this special promotion, contact us at 1-800-2365-9864. If you\nare not a cardholder and would like to become one, then download an\napplication from our website, www.jpclothes.com. All customers who apply\nonline before August 15th will receive an additional 20 percent off their first\norder,"
+        },
+        {
+          "type": "paragraph",
+          "text": "L ET TO we mT oT re an a"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G08",
       "position": 8,
       "kind": "single",
-      "media": [
-        "media/01_08.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q173",
         "P7_T01_Q174",
         "P7_T01_Q175"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Charity Hospital is looking for an organized, motivated individual to fill the\nposition of Director of Dining Services, starting August 15th."
+        },
+        {
+          "type": "paragraph",
+          "text": "Responsibilities of the position include planning weekly meals for patients,\nmanaging a staff of thirty food service workers, and placing food supplies orders\nevery month. You may also be asked to organize food for special events, such as\nhospital benefits."
+        },
+        {
+          "type": "paragraph",
+          "text": "The successful applicant will have at least five years’ experience working as a\nmanager in some business field, and a university degree. Specific experience in the\nhospitality industry is preferred, but not required."
+        },
+        {
+          "type": "paragraph",
+          "text": "Interested individuals should pick up an application from the Food Service\nDepartment at Charity Hospital, which is located on the first floor of the hospital."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please fill out the application and submit it, along with 2 reference letters and a\ncover letter, by July 24, 2007. Applications will be available starting June 21,"
+        },
+        {
+          "type": "paragraph",
+          "text": "2007."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G09",
       "position": 9,
       "kind": "single",
-      "media": [
-        "media/01_09.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q176",
         "P7_T01_Q177",
         "P7_T01_Q178",
         "P7_T01_Q179",
         "P7_T01_Q180"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "McDowell Publishing plans to merge with Harvey Media this\nJanuary, a spokesman for McDowell Publishing said. The new\ncompany will be called McDowell and Harvey Media. The"
+        },
+        {
+          "type": "paragraph",
+          "text": "decision comes after both companies experienced their third\nstraight year of losses. Both companies have struggled to\ncompete with the world’s largest publishing company, Watson\nMedia Inc., which accounts for about 75 percent of the market."
+        },
+        {
+          "type": "paragraph",
+          "text": "Since Watson Media Inc. was founded by Charles Duvet Jr. in\n1999, the company has successfully forced ten other small\npublishing companies to declare bankruptcy. According to a\nspokesman from Harvey Media, after the merger is completed,\nthe new company will launch a 3 million dollar marketing\ncampaign. Jackson Polkins, the famous children’s writer, has\nalready announced he will be leaving Watson Media Inc. to\npursue a contract with the new company."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G10",
       "position": 10,
       "kind": "double",
-      "media": [
-        "media/01_11.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q181",
         "P7_T01_Q182",
         "P7_T01_Q183",
         "P7_T01_Q184",
         "P7_T01_Q185"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Three-Day Forecast"
+        },
+        {
+          "type": "paragraph",
+          "text": "Friday March 22: Residents should carry their umbrellas because there is an 85\npercent chance of heavy rain. Morning temperatures will be in the low 70’s and are\nexpected to drop to around 65 in the mid-afternoon."
+        },
+        {
+          "type": "paragraph",
+          "text": "Saturday March 23: If you’re planning any outdoor activities, then this is the day to\nschedule them. Thanks to a warm westerly wind, temperatures are forecasted to be in\nthe high 80’s, about five degrees warmer than we might usually expect at this time of\nthe year. Remember to wear sunscreen and drink lots of water."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sunday March 24: Make sure you enjoy the sunshine on Saturday, because on\nSunday temperatures will drop to the low 60’s. There will be some sun in the morning,\nbut the afternoon will be mostly cloudy."
+        },
+        {
+          "type": "paragraph",
+          "text": "From: Belinda Pushkin"
+        },
+        {
+          "type": "paragraph",
+          "text": "To: All sales staff"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Company Picnic"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hello, I just wanted to let everyone know that the Tollins company picnic has been\ncancelled because there is a chance of rain on the day we originally chose. As you know,\nwe wanted to have the picnic outdoors so that employees could participate in a variety of\nteam-building exercises."
+        },
+        {
+          "type": "paragraph",
+          "text": "We asked the Humble Country Club if we could hold the lunch in their Club House\ninstead, but unfortunately they told us that Plymouth Autos will be holding a special\nbanquet to celebrate their 25th anniversary there."
+        },
+        {
+          "type": "paragraph",
+          "text": "Attached to this email is an Employee Preference Form. I am asking all employees to list\ntheir preferred date for the rescheduled company picnic. I sincerely hope that we can\naccommodate everyone’s schedule. Please fill out the form and email it to me by\nThursday, March 21st, at 3 p.m."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regards,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Belinda Pushkin"
+        },
+        {
+          "type": "paragraph",
+          "text": "Human Resources"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G11",
       "position": 11,
       "kind": "double",
-      "media": [
-        "media/01_13.jpg",
-        "media/01_14.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q186",
         "P7_T01_Q187",
         "P7_T01_Q188",
         "P7_T01_Q189",
         "P7_T01_Q190"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From: Mary Helmsford"
+        },
+        {
+          "type": "paragraph",
+          "text": "To: Linda Watercrest"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Conference"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Linda,"
+        },
+        {
+          "type": "paragraph",
+          "text": "As you requested, I am writing to provide you with some more information about the\nconference at the end of the month. It will be held at the Gillmor Conference Center in\nSan Francisco, California, on Saturday, May 14th."
+        },
+        {
+          "type": "paragraph",
+          "text": "The conference is a great way for New Media Inc. employees to meet other people in the\nentertainment industry. The conference schedule is as follows:"
+        },
+        {
+          "type": "paragraph",
+          "text": "8:00-10:00 A.M. “Understanding the Customer” presented by market analyst, Richard\nPreyer"
+        },
+        {
+          "type": "paragraph",
+          "text": "10:15-12:00 A.M. “Making an Effective Presentation” presented by CEO of Anderson\nEntertainment, Brian Thompson"
+        },
+        {
+          "type": "paragraph",
+          "text": "12:00-1:00 P.M. Free lunch"
+        },
+        {
+          "type": "paragraph",
+          "text": "1:30-3:30 P.M. “Increasing Productivity” presented by Director of Sales at Phillip Mortin\nMedia, Bob Ross"
+        },
+        {
+          "type": "paragraph",
+          "text": "3:45-5:45 P.M. “Future Trends in the Entertainment Industry” presented by Phillip Trent,\nauthor of “The 10 Most Successful Media Companies”"
+        },
+        {
+          "type": "paragraph",
+          "text": "5:45-6:00 P.M. Closing remarks by Samuel Wright, conference coordinator\nPlease note that New Media Inc. will pay for the registration fee, accommodation, and all\nmeals. Employees are expected to pay for transportation to and from the conference. I\nhope you find this information helpful."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regards,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mary Helmsford"
+        },
+        {
+          "type": "paragraph",
+          "text": "Director of New Media Inc."
+        },
+        {
+          "type": "paragraph",
+          "text": "From: Linda Watercrest"
+        },
+        {
+          "type": "paragraph",
+          "text": "To: All employees"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Conference"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hi, everyone! I am just writing to inform you that there has been a slight\nschedule change for the conference on Saturday. You may have already heard\nit on the news, but Richard Preyer suffered a heart attack on Thursday night\nand is recovering in Mercy Hospital. Unfortunately, he will not be able to\ngive his presentation as planned. I have been informed by the conference\ncoordinator that Michel Tupper, the Director of Customer Relations at Fleet\nMedia, will be presenting instead. He will talk about his 20 years of\nexperience dealing with customer complaints under the title of “How to\nSatisfy the Customer.” Also, if you have any special meal requests for the\nconference, please contact Mary Helmsford at 895-326-6547 by May 4th."
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G12",
       "position": 12,
       "kind": "double",
-      "media": [
-        "media/01_15.jpg",
-        "media/01_16.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q191",
         "P7_T01_Q192",
         "P7_T01_Q193",
         "P7_T01_Q194",
         "P7_T01_Q195"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From: Beth Volt <bvolt@runtcorp.com>"
+        },
+        {
+          "type": "paragraph",
+          "text": "To: Chris Gately <cgately@spectron.com>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Date: November 22"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Details for Conference on December 2"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hi, Chris!"
+        },
+        {
+          "type": "paragraph",
+          "text": "First, I'd like to express my excitement that you’ve agreed to speak at this year’s technology\nconference. As you know, Runt Corporation has been organizing this event for the last ten years to\npromote innovation in the computer industry."
+        },
+        {
+          "type": "paragraph",
+          "text": "In my previous email, I told you that the conference would start at 8 a.m., but it has been changed to\n9 a.m. because a few of the companies who will be providing exhibits wanted a little more time to set\nup their product displays. Now, when you get to the conference center, you will have to pass through\nsecurity. Please hand the security guard the four-digit code that I gave you, and he will issue you a\ntemporary visitor's ID badge. You will need to wear this badge at all times while you are in the\nbuilding."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you need us to provide any equipment, such as a laptop computer, or overhead projector, please\ncontact the event organizer, Martin Walsh. His email address is mwalsh@runtcorp.com. You can\nalso reach him by phone at 1-520-236-1478."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please feel free to contact me with any further questions that you might have. I look forward to\nmeeting you on the day of the conference."
+        },
+        {
+          "type": "paragraph",
+          "text": "Beth Volt, Public Relations Director"
+        },
+        {
+          "type": "paragraph",
+          "text": "From: Chris Gately <cgately @ spectron.com>"
+        },
+        {
+          "type": "paragraph",
+          "text": "To: Beth Volt <bvolt@runtcorp.com>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Date: November 23"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subject: Update on December 2 Conference"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Mrs. Volt,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thank you so much for your kind email. 1 am also very excited to speak at your conference."
+        },
+        {
+          "type": "paragraph",
+          "text": "My company’s innovative business strategy has greatly increased our profit margins and\nam confident that, if implemented properly, it will help any computer company improve its\ntotal computer sales."
+        },
+        {
+          "type": "paragraph",
+          "text": "Since the subject I plan to cover is rather technical, I have asked one of my colleagues, Bill\nFront, to give a brief PowerPoint presentation to familiarize the audience with a few new\ntechnology terms. Mr. Front is a software designer who has been working for Spectron Inc."
+        },
+        {
+          "type": "paragraph",
+          "text": "for five years. His innovative product designs have contributed greatly to Spectron’s success\nin the last three years."
+        },
+        {
+          "type": "paragraph",
+          "text": "With regard to equipment, I will need a couple of things for the presentation. I will leave a list\nof required items with the event organizer when I visit his office on Wednesday, November"
+        },
+        {
+          "type": "paragraph",
+          "text": "25. Thanks for all of your help."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regards,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chris Gately"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     },
     {
       "id": "P7_T01_G13",
       "position": 13,
       "kind": "double",
-      "media": [
-        "media/01_17.jpg"
-      ],
       "questionIds": [
         "P7_T01_Q196",
         "P7_T01_Q197",
         "P7_T01_Q198",
         "P7_T01_Q199",
         "P7_T01_Q200"
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "veo me me oe oom ea me te"
+        },
+        {
+          "type": "paragraph",
+          "text": "12 April 2007"
+        },
+        {
+          "type": "paragraph",
+          "text": "Employment Officer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Porter Investments"
+        },
+        {
+          "type": "paragraph",
+          "text": "67 Waltham Ave."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boston, MA"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Wright,"
+        },
+        {
+          "type": "paragraph",
+          "text": "I was extremely interested in your recent advertisement for an Assistant Accountant, which appeared in the March\nissue of Financial Times. I am confident that my educational background and work experience make me the idcal\ncandidate for this position."
+        },
+        {
+          "type": "paragraph",
+          "text": "I graduated last year with high honors from Georgetown University, where I double majored in accounting and\neconomics. My thesis, “The Economics of Investing,” received the highest grade in my class. While at University, I\nwas also president of the Finance Club, and the Treasurer of the Student Council. In my junior year, I was\nresponsible for organizing a fundraising event that collected 50 thousand dollars for the new gymnasium on campus."
+        },
+        {
+          "type": "paragraph",
+          "text": "Last summer, I was accepted for an internship position with Harvey Investments, a famous New York investment\nfirm. During my two months at Harvey Investments, [ managed over 20 corporate accounts, and was responsible for\napproximately I million dollars in investments."
+        },
+        {
+          "type": "paragraph",
+          "text": "T have enclosed a detailed resume, along with two letters of recommendation, and my University transcript. I hope\nyou will find my personality and work experience a good match for this position. Please feel free to contact me at\n896-326-5478, if you have any questions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sincerely,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Richard Bolt"
+        },
+        {
+          "type": "paragraph",
+          "text": "co eT en ca Le oe J 2 = = a = ~ a ame & co =— = = a"
+        },
+        {
+          "type": "paragraph",
+          "text": "12 Frosty Rd."
+        },
+        {
+          "type": "paragraph",
+          "text": "Boston, MA"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dear Mr. Bolt,"
+        },
+        {
+          "type": "paragraph",
+          "text": "I am sorry to inform you that the position you applied for has been filled. I want you to know,\nhowever, that I thought your resume and cover letter were extremely interesting. I think you would\nbe an excellent addition to our team here at Porter Investments. If you would like to pursue other\nemployment opportunities with our company, please contact Martin Plaster, the Director of Finances."
+        },
+        {
+          "type": "paragraph",
+          "text": "He might be able to tell you about some other positions that will be available in the future. He can\nbe reached at 895-654-2315. Thank you for your interest in our company."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sincerely,"
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul Wright"
+        }
+      ],
+      "reviewStatus": "ocr_unverified"
     }
   ],
   "questions": [

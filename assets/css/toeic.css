@@ -664,35 +664,46 @@
 .toeic-page .p7-gnav-label { margin: 10px 0 0; font-size: .88rem; }
 .toeic-page .p7-work { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .toeic-page .p7-doc-col { position: sticky; top: calc(var(--header-h) + 8px); min-width: 0; }
-.toeic-page .p7-doc { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; background: #f4f5f7; overflow: hidden; scroll-margin-top: calc(var(--header-h) + 8px); }
-.toeic-page .p7-doc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; background: #fff; border-bottom: 1px solid var(--border); }
-.toeic-page .p7-zoom-val { min-width: 3.2em; text-align: center; font-weight: 700; font-size: .9rem; }
-.toeic-page .p7-to-q { display: none; }
-.toeic-page .p7-doc-scroll { height: calc(100vh - var(--header-h) - 80px); min-height: 320px; overflow: auto; padding: 8px; overscroll-behavior: contain; }
+.toeic-page .p7-doc { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; background: #fff; overflow: hidden; scroll-margin-top: calc(var(--header-h) + 8px); }
+.toeic-page .p7-doc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 8px; background: #f7f8fa; border-bottom: 1px solid var(--border); }
+.toeic-page .p7-fs { display: inline-flex; align-items: center; gap: 4px; }
+.toeic-page .p7-fs-label { font-size: .88rem; color: var(--muted); margin-right: 2px; }
+.toeic-page .p7-fs-btn { min-width: 2.6em; font-weight: 700; }
+.toeic-page .p7-fs-val { min-width: 3.4em; text-align: center; font-weight: 700; font-size: .9rem; }
+.toeic-page .p7-to-q { display: none; margin-left: auto; white-space: nowrap; }
+.toeic-page .p7-doc-scroll { height: calc(100vh - var(--header-h) - 80px); min-height: 320px; overflow: auto; padding: 14px 18px; overscroll-behavior: contain; }
 .toeic-page .p7-doc-scroll:focus-visible { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: -3px; }
-.toeic-page .p7-page { margin: 0 auto 8px; width: var(--p7-zoom, 100%); max-width: none; }
-.toeic-page .p7-page img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
-.toeic-page .p7-page img[hidden] { display: none; }
-.toeic-page .p7-img-error { margin: 0; }
-.toeic-page .p7-img-error[hidden] { display: none; }
-.toeic-page .p7-doc.is-max { position: fixed; inset: 0; z-index: 1000; border-radius: 0; }
-.toeic-page .p7-doc.is-max .p7-doc-scroll, .toeic-page .p7-doc:fullscreen .p7-doc-scroll { height: auto; flex: 1; }
-.toeic-page .p7-doc:fullscreen { background: #f4f5f7; }
-body.p7-noscroll { overflow: hidden; }
+/* Bài đọc văn bản: chọn, sao chép, tra từ được; cỡ chữ theo --p7-fs (14–26 px) cho cả đoạn và bảng */
+.toeic-page .p7-text { font-size: var(--p7-fs, 17px); line-height: 1.6; color: var(--text); overflow-wrap: break-word; -webkit-user-select: text; user-select: text; }
+.toeic-page .p7-para { margin: 0 0 .7em; white-space: pre-line; }
+.toeic-page .p7-tbl-wrap { max-width: 100%; overflow-x: auto; margin: .4em 0 1em; border: 1px solid #cfd8e0; border-radius: 6px; }
+.toeic-page .p7-tbl-wrap:focus-visible { outline: 3px solid rgba(204, 0, 16, .5); outline-offset: 2px; }
+.toeic-page .p7-tbl { border-collapse: collapse; min-width: 100%; font-size: 1em; overflow-wrap: normal; }
+.toeic-page .p7-tbl td { min-width: 6.5em; padding: .35em .6em; border: 1px solid #cfd8e0; vertical-align: top; white-space: pre-line; }
+.toeic-page .p7-tbl td.p7-td-long { min-width: 13em; }
+.toeic-page .p7-tbl tr:nth-child(even) td { background: #f6f8fa; }
+.toeic-page .p7-ocr-note { margin: 12px 0 0; font-size: .82rem; }
+.toeic-page .p7-review-tools { margin: 4px 0 10px; }
 .toeic-page .p7-legend { float: left; width: 100%; padding: 0; margin: 0 0 6px; font-weight: 700; }
 .toeic-page .p7-legend + * { clear: both; }
 .toeic-page .p7-q-tools { justify-content: flex-end; margin: 0 0 6px; }
 .toeic-page .p7-rdoc { margin: 0 0 10px; }
 .toeic-page .p7-rdoc summary { cursor: pointer; font-weight: 700; }
-.toeic-page .p7-rdoc-scroll .p7-page { max-width: 760px; }
-.toeic-page .p7-rdoc-scroll { height: auto; max-height: 80vh; margin-top: 8px; border: 1px solid var(--border); border-radius: 10px; background: #f4f5f7; }
+.toeic-page .p7-rdoc-body { max-width: 820px; max-height: 80vh; overflow: auto; margin-top: 8px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 .toeic-page .p7-table-wrap { max-width: 100%; overflow-x: auto; }
 .toeic-page .p7-group-res td { white-space: nowrap; }
 @media (max-width: 900px) {
   .toeic-page .p7-work { grid-template-columns: 1fr; }
   .toeic-page .p7-doc-col { position: static; }
-  .toeic-page .p7-doc-scroll { height: auto; max-height: 75vh; }
+  .toeic-page .p7-doc { overflow: visible; }
+  .toeic-page .p7-doc-tools { position: sticky; top: var(--header-h); z-index: 5; border-radius: 10px 10px 0 0; }
+  .toeic-page .p7-doc-scroll { height: auto; min-height: 0; overflow: visible; padding: 12px 14px; }
   .toeic-page .p7-to-q { display: inline-flex; }
+  .toeic-page .p7-doc-tools .p7-fs-label { display: none; }
+  .toeic-page .p7-doc-tools { flex-wrap: nowrap; gap: 2px; padding: 4px 6px; }
+  .toeic-page .p7-doc-tools .btn { padding-left: 10px; padding-right: 10px; }
+  .toeic-page .p7-fs-btn { min-width: 0; }
+  .toeic-page .p7-fs-val { min-width: 3em; }
 }
 @media (max-width: 720px) {
   .toeic-page .p7-board { grid-template-columns: repeat(8, minmax(0, 1fr)); }
