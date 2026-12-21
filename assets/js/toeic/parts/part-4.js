@@ -265,12 +265,17 @@
   }
 
   function setFocus(on) { if (C.ctx.setFocus) C.ctx.setFocus(on); if (on) window.scrollTo(0, 0); }
+  // Bố cục rộng "một màn hình" (body.p3-wide, dùng chung với Part 3 để hai Part trông giống hệt nhau):
+  // chỉ bật ở màn hình làm bài và chữa bài. CSS nằm dưới .toeic-page.p3-wide nên không ảnh hưởng Part khác hay khóa khác.
+  function setWide(on) { document.body.classList.toggle("p3-wide", !!on); }
   function showLoading(msg) {
+    setWide(false);
     C.container.innerHTML = "";
     C.container.append(el("div", { class: "p1-state", role: "status" }, el("span", { class: "p1-spinner", "aria-hidden": "true" }), msg));
   }
   function showError(title, msg, retry) {
     setFocus(false);
+    setWide(false);
     C.container.innerHTML = "";
     C.container.append(el("div", { class: "p1-state p1-state-error", role: "alert" },
       el("strong", {}, title), el("p", {}, msg),
@@ -285,6 +290,7 @@
   // ================= 1. Danh sách đề =================
   function showList(token) {
     setFocus(false);
+    setWide(false);
     showLoading("Đang tải danh sách đề...");
     loadIndex().then((tests) => {
       if (token !== routeToken) return;
@@ -359,11 +365,24 @@
     audio.addEventListener("error", () => { if (audio.getAttribute("src")) errBox.hidden = false; });
     const hint = el("p", { class: "p1-audio-hint" }, (opts && opts.hint) || "Audio không tự phát. Em bấm Bắt đầu khi đã sẵn sàng.");
     const extra = el("div", { class: "p3-audio-extra" });
+    // Hướng dẫn dài gom vào nút "i" (mở/đóng không đụng tới audio). Màn hình làm bài thêm ghi chú vào infoPop.
+    const infoPop = el("div", { class: "p3-info-pop" }, hint);
+    const info = el("details", { class: "p3-info" },
+      el("summary", { class: "p3-info-btn", title: "Hướng dẫn làm bài và nghe audio", "aria-label": "Hướng dẫn làm bài và nghe audio" },
+        el("span", { class: "p3-info-i", "aria-hidden": "true" }, "i"), el("span", { class: "p3-info-label" }, "Hướng dẫn")),
+      infoPop);
+    const closeInfo = (e) => {
+      if (!info.open) return;
+      if (e.type === "keydown" ? e.key === "Escape" : !info.contains(e.target)) info.open = false;
+    };
+    document.addEventListener("pointerdown", closeInfo);
+    document.addEventListener("keydown", closeInfo);
     const box = el("section", { class: "p1-audio p3-player", "aria-label": "Trình phát audio của đề" },
       el("div", { class: "p1-audio-row" }, startBtn, audio,
         el("label", { class: "p1-speed-wrap" }, el("span", {}, "Tốc độ"), speed),
         el("label", { class: "p1-speed-wrap p3-vol-wrap" }, el("span", {}, "Âm lượng"), vol)),
-      hint, extra, errBox);
+      el("div", { class: "p3-bar2" }, extra, info),
+      errBox);
 
     // ---- Phát một đoạn [start, end): đợi loadedmetadata, tua một lần, phát, dừng ở cuối đoạn ----
     let clip = null;
@@ -397,18 +416,22 @@
       if (p && p.catch) p.catch(() => { stopClip(); App.toast && App.toast("Chưa phát được audio. Em bấm nút phát trên thanh audio nhé."); });
     }
     return {
-      box, audio, hint, extra, playClip, stopClip,
+      box, audio, hint, extra, infoPop, playClip, stopClip,
       clipActive: () => !!clip,
-      stop() { stopClip(); try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) { /* bỏ qua */ } }
+      stop() {
+        document.removeEventListener("pointerdown", closeInfo);
+        document.removeEventListener("keydown", closeInfo);
+        stopClip(); try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) { /* bỏ qua */ } }
     };
   }
 
-  function header(data, subtitle) {
+  function header(data, subtitle, extra) {
     return el("div", { class: "p1-head" },
       el("a", { class: "btn btn-ghost btn-sm p1-back", href: "#" }, "← Danh sách đề"),
       el("div", { class: "p1-head-text" },
         el("h2", { class: "p1-title" }, data.title),
-        el("p", { class: "p1-subtitle" }, subtitle)));
+        el("p", { class: "p1-subtitle" }, subtitle)),
+      extra || null);
   }
 
   // ================= 2. Làm bài =================
@@ -466,6 +489,7 @@
     };
 
     setFocus(true);
+    setWide(true);
     const player = createPlayer(data, {
       resumeAt: resumed ? draft.audioTime : 0,
       hint: "Audio không tự phát. Chọn đáp án hay xem bài nói khác không làm audio dừng, tua hay phát lại từ đầu.",
@@ -517,20 +541,43 @@
       const idx = groups.findIndex((x) => x.g.clip && t >= x.g.clip.start && t < x.g.clip.end);
       if (idx !== -1 && idx !== cur) showGroup(idx, false);
     });
+    // Đánh dấu bài nói mà audio đang phát trên thanh 01–10 (chỉ đọc currentTime, không tua, không dừng).
+    let playingIdx = -1;
+    const markPlaying = () => {
+      const t = audio.currentTime;
+      const idx = audio.paused ? -1 : groups.findIndex((x) => x.g.clip && t >= x.g.clip.start && t < x.g.clip.end);
+      if (idx === playingIdx) return;
+      playingIdx = idx;
+      navBtns.forEach((b, i) => b.classList.toggle("is-playing", i === idx));
+    };
+    audio.addEventListener("timeupdate", markPlaying);
+    audio.addEventListener("pause", markPlaying);
+    audio.addEventListener("play", markPlaying);
+    const barCounter = el("p", { class: "p3-bar-counter", "aria-live": "polite" });
     appendAll(player.extra,
       el("fieldset", { class: "p3-modes" },
         el("legend", {}, "Chế độ nghe"),
-        el("label", { class: "p3-check" }, modeFull, " Nghe cả đề (phát liên tục)"),
+        el("label", { class: "p3-check" }, modeFull, " Nghe cả đề", el("span", { class: "p3-more" }, " (phát liên tục)")),
         el("label", { class: "p3-check" }, modeSeg, " Luyện từng đoạn")),
-      el("div", { class: "p3-mode-row" }, followWrap, segBtn));
+      el("div", { class: "p3-mode-row" }, followWrap, segBtn),
+      barCounter);
+    // Hướng dẫn và ghi chú chung chuyển vào nút "i" của thanh audio; cảnh báo quan trọng vẫn hiện ngoài trang.
+    appendAll(player.infoPop,
+      data.instructions ? el("p", {}, data.instructions) : null,
+      data.gradable ? el("p", {}, "Chấm điểm luyện tập: " + data.scoreLabel + ". Lời thoại, bản dịch và giải thích hiện sau khi nộp.") : null,
+      CAN_STORE ? storageNote() : null);
 
     // ---- Phiếu: một nhóm ba câu mỗi lần ----
     const counter = el("p", { class: "p2-counter", "aria-live": "polite" });
     const counterBottom = el("p", { class: "p1-progress" });
     const groupTitle = el("h3", { class: "p3-group-title", tabindex: "-1" });
-    const groupBody = el("div", { class: "p3-group-body" });
-    const prevBtn = el("button", { class: "btn btn-outline", type: "button", onclick: () => showGroup(cur - 1, true) }, "← Trước");
-    const nextBtn = el("button", { class: "btn btn-outline", type: "button", onclick: () => showGroup(cur + 1, true) }, "Sau →");
+    const groupDone = el("span", { class: "p3-group-done" });
+    const groupBody = el("div", { class: "p3-group-body p3-cols" });
+    // Nút chuyển bài nói: bộ trên nằm trong thanh tiêu đề; bộ dưới (cùng hàm showGroup) chỉ hiện trên điện thoại.
+    const prevBtn = el("button", { class: "btn btn-outline", type: "button", "aria-label": "Bài nói trước", onclick: () => showGroup(cur - 1, true) }, "← Trước");
+    const nextBtn = el("button", { class: "btn btn-outline", type: "button", "aria-label": "Bài nói tiếp theo", onclick: () => showGroup(cur + 1, true) }, "Sau →");
+    const prevTop = el("button", { class: "btn btn-sm btn-outline p3-gbar-btn", type: "button", "aria-label": "Bài nói trước", title: "Bài nói trước", onclick: () => showGroup(cur - 1, true) }, "‹ Trước");
+    const nextTop = el("button", { class: "btn btn-sm p3-gbar-btn", type: "button", "aria-label": "Bài nói tiếp theo", title: "Bài nói tiếp theo", onclick: () => showGroup(cur + 1, true) }, "Sau ›");
     const navBtns = groups.map((x, i) => el("button", { class: "p3-gnav-btn", type: "button", onclick: () => showGroup(i, true) }));
     const boardBtns = {};
     const board = el("div", { class: "p3-board" }, scopeQs.map((q) => {
@@ -550,6 +597,11 @@
       const a = answeredCount(), f = flaggedCount();
       counter.textContent = "Đã làm " + a + "/" + scope.length + " câu · Còn trống " + (scope.length - a) + " · Đánh dấu nghe lại: " + f;
       counterBottom.textContent = "Đã làm " + a + "/" + scope.length + " câu";
+      barCounter.textContent = "Đã làm " + a + "/" + scope.length + " câu" + (f ? " · ⚑ " + f : "");
+      const gx = groups[cur];
+      const gDone = gx.qs.filter((q) => draft.answers[q.id]).length;
+      groupDone.textContent = "Đã trả lời " + gDone + "/" + gx.qs.length + " câu";
+      groupDone.classList.toggle("is-done", gDone === gx.qs.length);
       scopeQs.forEach((q) => {
         const ans = draft.answers[q.id], fl = !!draft.flags[q.id];
         const b = boardBtns[q.id];
@@ -563,9 +615,11 @@
         const b = navBtns[i];
         b.textContent = "";
         b.append(el("span", {}, x.g.label.replace("Bài nói ", "")), el("small", {}, done + "/" + x.qs.length));
-        b.className = "p3-gnav-btn" + (i === cur ? " is-current" : "") + (done === x.qs.length ? " is-done" : "");
+        b.className = "p3-gnav-btn" + (i === cur ? " is-current" : "") + (done === x.qs.length ? " is-done" : done ? " is-partial" : "") +
+          (i === playingIdx ? " is-playing" : "");
         if (i === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
         b.setAttribute("aria-label", x.g.label + ", " + x.g.range + ", đã làm " + done + "/" + x.qs.length);
+        b.title = x.g.label + " · " + x.g.range + " · đã làm " + done + "/" + x.qs.length;
       });
     }
 
@@ -574,13 +628,15 @@
       const lgId = "p4-lg-" + q.id;
       const flagBtn = el("button", {
         class: "p2-flag p3-flag", type: "button", "aria-pressed": draft.flags[q.id] ? "true" : "false",
-        "aria-label": "Đánh dấu câu " + q.number + " cần nghe lại"
-      }, "⚑", el("span", { class: "p3-btn-text" }, " Nghe lại"));
-      const clearBtn = el("button", { class: "btn btn-sm btn-ghost p3-clear", type: "button", "aria-label": "Bỏ chọn câu " + q.number }, "Bỏ chọn");
+        "aria-label": "Đánh dấu câu " + q.number + " cần nghe lại", title: "Đánh dấu cần nghe lại"
+      }, el("span", { "aria-hidden": "true" }, "⚑"), el("span", { class: "p3-btn-text" }, " Nghe lại"));
+      const clearBtn = el("button", { class: "btn btn-sm btn-ghost p3-clear", type: "button", "aria-label": "Bỏ chọn câu " + q.number, title: "Bỏ chọn đáp án" },
+        el("span", { class: "p3-clear-icon", "aria-hidden": "true" }, "✕"), el("span", { class: "p3-btn-text" }, "Bỏ chọn"));
+      // Nút công cụ đứng trước nội dung câu hỏi trong DOM để nổi (float) ở góc phải, chữ câu hỏi chảy quanh.
       const fs = el("fieldset", { class: "p3-q" + (draft.answers[q.id] ? " is-answered" : "") + (draft.flags[q.id] ? " is-flagged" : ""), "data-number": String(q.number), "aria-labelledby": lgId },
         el("div", { class: "p3-q-head" },
-          el("p", { class: "p3-q-text", id: lgId }, el("span", { class: "p3-q-num" }, q.number + ". "), el("span", { lang: "en" }, q.text)),
-          el("div", { class: "p3-q-tools" }, clearBtn, flagBtn)),
+          el("div", { class: "p3-q-tools" }, clearBtn, flagBtn),
+          el("p", { class: "p3-q-text", id: lgId }, el("span", { class: "p3-q-num" }, q.number + ". "), el("span", { lang: "en" }, q.text))),
         el("div", { class: "p3-opts", role: "radiogroup", "aria-labelledby": lgId }, q.options.map((o) => el("label", { class: "p3-opt" },
           el("input", { type: "radio", name, value: o.letter, checked: draft.answers[q.id] === o.letter, onchange: () => choose(q, o.letter, fs) }),
           el("span", { class: "p3-opt-letter", "aria-hidden": "true" }, o.letter),
@@ -614,16 +670,26 @@
       groupTitle.textContent = x.g.label + " · " + (x.qs.length === x.g.questions.length ? x.g.range : "Câu " + x.qs.map((q) => q.number).join(", "));
       groupBody.innerHTML = "";
       appendAll(groupBody, x.qs.map(questionBlock));
-      prevBtn.disabled = i === 0;
-      nextBtn.disabled = i === groups.length - 1;
+      prevBtn.disabled = prevTop.disabled = i === 0;
+      nextBtn.disabled = nextTop.disabled = i === groups.length - 1;
       if (!initial) { dirty = true; persist(); }
       updateStatus(); syncModeUI();
-      if (moveFocus) { groupTitle.focus({ preventScroll: true }); groupTitle.scrollIntoView({ block: "start", behavior: "smooth" }); }
+      if (moveFocus) { groupTitle.focus({ preventScroll: true }); revealGroup(); }
+    }
+    // Chỉ cuộn khi thanh tiêu đề bài nói bị khuất (sau thanh audio dính phía trên hoặc dưới mép màn hình).
+    function revealGroup() {
+      const bar = groupTitle.closest(".p3-gbar") || groupTitle;
+      const r = bar.getBoundingClientRect();
+      const pr = player.box.getBoundingClientRect();
+      const topLimit = getComputedStyle(player.box).position === "sticky" ? pr.bottom : 0;
+      if (r.top >= topLimit - 1 && r.top < window.innerHeight - 80) return;
+      window.scrollBy({ top: r.top - topLimit - 8, behavior: "smooth" });
     }
     function focusQuestion(q) {
       const fs = groupBody.querySelector('.p3-q[data-number="' + q.number + '"]');
       if (!fs) return;
-      fs.scrollIntoView({ block: "center", behavior: "smooth" });
+      const r = fs.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) fs.scrollIntoView({ block: "center", behavior: "smooth" });
       const inp = fs.querySelector("input:checked") || fs.querySelector("input");
       inp.focus({ preventScroll: true });
     }
@@ -701,27 +767,28 @@
 
     const submitBtn = el("button", { class: "btn p1-submit", type: "button", onclick: confirmSubmit }, "Nộp bài");
     C.container.innerHTML = "";
+    const resumeNote = resumed && (answeredCount() || flaggedCount())
+      ? el("p", { class: "alert alert-ok p1-resume p3-resume", role: "status", title: "Audio chỉ phát khi em bấm nút." },
+        "Đang làm tiếp bài dở (đã chọn " + answeredCount() + "/" + scope.length + " câu). Audio chỉ phát khi em bấm nút.")
+      : null;
     appendAll(C.container,
-      header(data, mode === "retry" ? "Luyện câu sai và bỏ trống · " + scope.length + " câu" : "Listening Part 4 · Talks – Bài nói"),
-      data.instructions ? el("p", { class: "p2-instructions" }, data.instructions) : null,
-      data.gradable
-        ? el("p", { class: "alert p2-practice-note" }, "Chấm điểm luyện tập: " + data.scoreLabel + ". Lời thoại, bản dịch và giải thích hiện sau khi nộp.")
-        : el("p", { class: "alert alert-warn p2-nokey" }, NO_KEY_MSG),
-      storageNote(),
-      resumed && (answeredCount() || flaggedCount())
-        ? el("p", { class: "alert alert-ok p1-resume" }, "Em đang tiếp tục bài làm dở (đã chọn " + answeredCount() + "/" + scope.length + " câu). Audio chỉ phát khi em bấm nút.")
-        : null,
+      header(data, mode === "retry" ? "Luyện câu sai và bỏ trống · " + scope.length + " câu" : "Listening Part 4 · Talks – Bài nói", resumeNote),
+      data.gradable ? null : el("p", { class: "alert alert-warn p2-nokey" }, NO_KEY_MSG),
+      CAN_STORE ? null : storageNote(),
       player.box,
-      el("nav", { class: "p3-gnav", "aria-label": "Chọn bài nói" }, navBtns),
       el("section", { class: "p3-group", "aria-label": "Câu hỏi của bài nói đang xem" },
-        groupTitle, groupBody,
+        el("div", { class: "p3-gbar" },
+          el("div", { class: "p3-gbar-title" }, groupTitle, groupDone),
+          el("nav", { class: "p3-gnav", "aria-label": "Chọn bài nói" }, navBtns),
+          el("div", { class: "p3-gbar-pager" }, prevTop, nextTop)),
+        groupBody,
         el("div", { class: "p3-pager" }, prevBtn, nextBtn)),
+      el("div", { class: "p1-submit-row" }, counterBottom, submitBtn),
       el("section", { class: "p3-status", "aria-label": "Bảng trạng thái câu" },
         el("div", { class: "p2-toolbar" }, counter,
           el("button", { class: "btn btn-sm btn-outline", type: "button", onclick: gotoBlank }, "Tới câu chưa làm")),
         board,
-        el("p", { class: "p3-legend muted" }, "Mỗi ô ghi số câu và đáp án đã chọn (– là chưa làm, ⚑ là cần nghe lại). Bấm vào ô để tới câu đó.")),
-      el("div", { class: "p1-submit-row" }, counterBottom, submitBtn));
+        el("p", { class: "p3-legend muted" }, "Mỗi ô ghi số câu và đáp án đã chọn (– là chưa làm, ⚑ là cần nghe lại). Bấm vào ô để tới câu đó.")));
     showGroup(cur, false, true);
 
     session = { persist, cleanup: () => { player.stop(); } };
@@ -749,11 +816,13 @@
     if (!idSet.size) return showError("Không đọc được bài đã nộp", "Bài đã lưu không khớp với dữ liệu đề hiện tại.", null);
     const attIndex = list.findIndex((a) => a.attemptId === att.attemptId) + 1;
     setFocus(true);
+    setWide(true);
 
     const graded = !!(att.graded && att.score && att.results); // điểm đã lưu giữ nguyên, không tính lại
     const player = (passed && passed.player) || createPlayer(data, { startLabel: "▶ Nghe lại cả đề" });
     const audio = player.audio;
     player.hint.textContent = "Nghe lại cả đề, hoặc bấm \"Nghe lại đoạn này\" ở từng bài nói bên dưới.";
+    player.infoPop.replaceChildren(player.hint); // bỏ ghi chú của màn hình làm bài nếu dùng lại trình phát
     player.extra.innerHTML = "";
     let activeBtn = null;
     const resetActive = () => { if (activeBtn) { activeBtn.setAttribute("aria-pressed", "false"); activeBtn.classList.remove("is-playing"); activeBtn = null; } };
@@ -837,8 +906,9 @@
         el("div", { class: "p3-rgroup-head" },
           el("h4", {}, g.label + " · " + g.range),
           clipBtn),
-        transcriptBlock(g),
-        qs.map(reviewQuestion));
+        // Ba câu chữa bài xếp ngang như lúc làm bài; lời thoại chung của bài nói đặt bên dưới.
+        el("div", { class: "p3-rq-grid p3-cols" }, qs.map(reviewQuestion)),
+        transcriptBlock(g));
     }
 
     const chip = (cls, text) => el("li", { class: cls }, text);
