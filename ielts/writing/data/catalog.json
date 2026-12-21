@@ -23,15 +23,71 @@
           "model": {
             "paragraphs": [
               "Education has changed greatly in recent years. It is often argued that online learning will soon replace traditional classrooms completely. While I agree that technology has brought many advantages, I still believe that face-to-face education plays an essential role.",
-              "On the one hand, online learning brings many advantages. Not only does online learning save time, but it also gives students the chance to study from anywhere. For example, recorded lectures can be replayed many times, thereby helping learners understand difficult parts better. In addition, without digital platforms, education during the pandemic would have stopped entirely. Rarely do people deny that online tools have transformed the way students access information.",
-              "On the other hand, classroom learning offers unique benefits. It is essential that schools provide students with real interaction because group discussions and teamwork develop social skills. The more students engage in activities, the more confident they become in communication. In fact, if schools had embraced digital tools earlier, blended learning would have been smoother during the pandemic, which is widely considered a lesson for future education. Moreover, not only does classroom teaching give knowledge, but it also builds character through discipline and cooperation.",
+              "On the one hand, online learning brings many advantages. Not only does online learning save time, but it also gives students the chance to study from anywhere. Besides saving travel time, online courses can reduce the cost of studying. When students miss a live lesson, they can watch the recording after work. For example, recorded lectures can be replayed many times, thereby helping learners understand difficult parts better. In addition, without digital platforms, education during the pandemic would have stopped entirely. Rarely do people deny that online tools have transformed the way students access information.",
+              "On the other hand, classroom learning offers unique benefits. It is essential that schools provide students with real interaction because group discussions and teamwork develop social skills. Although a teacher can answer questions online, it is often easier to spot confused faces in a classroom. The more students engage in activities, the more confident they become in communication. In fact, if schools had embraced digital tools earlier, blended learning would have been smoother during the pandemic, which is widely considered a lesson for future education. Moreover, not only does classroom teaching give knowledge, but it also builds character through discipline and cooperation.",
               "In conclusion, both online and traditional education have strengths. Without a balanced combination of the two, students cannot reach their full potential. Therefore, I believe online platforms should support, rather than replace, classrooms, as each form complements the other."
             ],
-            "words": 232,
+            "words": 275,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "While S + V, I agree / believe …",
+              "purpose": "Nêu quan điểm",
+              "example": "While I agree that technology has brought many advantages, I still believe that face-to-face education plays an essential role."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does online learning save time, but it also gives students the chance to study from anywhere."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides saving travel time, online courses can reduce the cost of studying."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When students miss a live lesson, they can watch the recording after work."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "For example, recorded lectures can be replayed many times, thereby helping learners understand difficult parts better."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that schools provide students with real interaction because group discussions and teamwork develop social skills."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more students engage in activities, the more confident they become in communication."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although a teacher can answer questions online, it is often easier to spot confused faces in a classroom."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, both online and traditional education have strengths."
+            }
+          ]
         },
         {
           "id": "wt2-02",
@@ -44,15 +100,71 @@
           "model": {
             "paragraphs": [
               "Education has always been a central topic in society. It is often argued that schools should mainly teach academic subjects such as mathematics and science. Others, however, believe that practical skills like cooking or fixing things are also important, and I agree with the latter view.",
-              "Supporters of academic subjects claim that these fields provide the foundation for future careers. Not only does academic knowledge prepare students for university, but it also helps them develop logical thinking. For example, science experiments can train learners to think critically, thereby improving their problem-solving ability. Rarely do people deny that literacy and numeracy are essential for personal development. In addition, without strong academic skills, students may struggle to enter higher education or professional jobs.",
-              "On the other hand, practical skills bring real-life benefits. It is essential that young people learn basic life skills to become independent adults. The more they practice these skills, the more confident they become in daily situations. For instance, knowing how to cook healthy meals, which is widely considered a useful ability, improves both health and independence. Furthermore, if schools had included more practical lessons in the past, many students would have been better prepared for adulthood. Not only does practical training build independence, but it also reduces overreliance on parents or technology.",
+              "Supporters of academic subjects claim that these fields provide the foundation for future careers. Not only does academic knowledge prepare students for university, but it also helps them develop logical thinking. Besides teaching students to work with numbers, maths lessons help them identify patterns. For example, science experiments can train learners to think critically, thereby improving their problem-solving ability. Rarely do people deny that literacy and numeracy are essential for personal development. In addition, without strong academic skills, students may struggle to enter higher education or professional jobs.",
+              "On the other hand, practical skills bring real-life benefits. It is essential that young people learn basic life skills to become independent adults. When teenagers plan a weekly food budget, they learn to compare prices and avoid waste. Although students may know how to calculate percentages, they still need practice choosing the best loan. The more they practice these skills, the more confident they become in daily situations. For instance, knowing how to cook healthy meals, which is widely considered a useful ability, improves both health and independence. Furthermore, if schools had included more practical lessons in the past, many students would have been better prepared for adulthood. Not only does practical training build independence, but it also reduces overreliance on parents or technology.",
               "In conclusion, both academic knowledge and practical skills are necessary. Without a balance between the two, students may lack either intellectual strength or life experience. Therefore, schools should combine both approaches to prepare young people for future success."
             ],
-            "words": 252,
+            "words": 296,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "Others, however, believe that …",
+              "purpose": "Nêu ý kiến khác",
+              "example": "Others, however, believe that practical skills like cooking or fixing things are also important, and I agree with the latter view."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does academic knowledge prepare students for university, but it also helps them develop logical thinking."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides teaching students to work with numbers, maths lessons help them identify patterns."
+            },
+            {
+              "section": "body2",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When teenagers plan a weekly food budget, they learn to compare prices and avoid waste."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "For example, science experiments can train learners to think critically, thereby improving their problem-solving ability."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that young people learn basic life skills to become independent adults."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more they practice these skills, the more confident they become in daily situations."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although students may know how to calculate percentages, they still need practice choosing the best loan."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, both academic knowledge and practical skills are necessary."
+            }
+          ]
         },
         {
           "id": "wt2-03",
@@ -65,15 +177,71 @@
           "model": {
             "paragraphs": [
               "Teaching is one of the most important professions in society, yet fewer young people are choosing it as a career. It is often argued that this decline is caused by low salaries and heavy workloads. In my opinion, governments and schools need to take action to make teaching more attractive.",
-              "There are several reasons why people avoid becoming teachers. First, not only does teaching require great effort, but it also brings relatively low income compared to other professions. In many countries, teachers must prepare lessons at night, thereby leaving them with little time for family or rest. Rarely do people deny that such conditions reduce job satisfaction. Moreover, without strong social respect for teachers, young graduates may see this job as less desirable. If governments had raised teachers’ pay earlier, the profession would have been more appealing, which is widely considered a missed opportunity.",
-              "To solve this issue, several measures should be taken. It is essential that governments increase teachers’ salaries so that the job becomes competitive in the labor market. At the same time, schools should reduce unnecessary paperwork because the more teachers focus on actual teaching, the more motivated they feel. In addition, training programs can support teachers with modern teaching methods. Not only does this improve their skills, but it also raises their confidence in the classroom.",
+              "There are several reasons why people avoid becoming teachers. First, not only does teaching require great effort, but it also brings relatively low income compared to other professions. Besides preparing lessons, teachers often spend their evenings marking homework. When this leaves little time for family life, some teachers decide to change careers. In many countries, teachers must prepare lessons at night, thereby leaving them with little time for family or rest. Rarely do people deny that such conditions reduce job satisfaction. Moreover, without strong social respect for teachers, young graduates may see this job as less desirable. If governments had raised teachers’ pay earlier, the profession would have been more appealing, which is widely considered a missed opportunity.",
+              "To solve this issue, several measures should be taken. It is essential that governments increase teachers’ salaries so that the job becomes competitive in the labor market. Although higher salaries may attract new teachers, lighter workloads could help schools keep them. At the same time, schools should reduce unnecessary paperwork because the more teachers focus on actual teaching, the more motivated they feel. In addition, training programs can support teachers with modern teaching methods. Not only does this improve their skills, but it also raises their confidence in the classroom.",
               "In conclusion, the decline in teaching careers is mainly due to low pay and heavy pressure. Without urgent reforms, fewer people will enter the profession in the future. Therefore, improving working conditions and offering better rewards are key to solving this problem."
             ],
-            "words": 262,
+            "words": 300,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "In my opinion, S + V",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, governments and schools need to take action to make teaching more attractive."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "First, not only does teaching require great effort, but it also brings relatively low income compared to other professions."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides preparing lessons, teachers often spend their evenings marking homework."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When this leaves little time for family life, some teachers decide to change careers."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "In many countries, teachers must prepare lessons at night, thereby leaving them with little time for family or rest."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments increase teachers’ salaries so that the job becomes competitive in the labor market."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "At the same time, schools should reduce unnecessary paperwork because the more teachers focus on actual teaching, the more motivated they feel."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although higher salaries may attract new teachers, lighter workloads could help schools keep them."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, the decline in teaching careers is mainly due to low pay and heavy pressure."
+            }
+          ]
         },
         {
           "id": "wt2-04",
@@ -86,15 +254,71 @@
           "model": {
             "paragraphs": [
               "Environmental issues are among the biggest challenges facing humanity today. It is often argued that global warming is the most urgent problem. Others, however, claim that issues like pollution or deforestation are even more pressing. In my view, while climate change is serious, other environmental problems also require equal attention.",
-              "Supporters of the first view believe that climate change threatens the entire planet. Not only does global warming raise sea levels, but it also causes extreme weather, thereby putting millions of lives at risk. Rarely do people deny that rising temperatures are linked to disasters such as floods and wildfires. Moreover, without immediate international cooperation, the problem will only get worse. If nations had taken stronger action earlier, the current situation would have been less severe, which is widely considered a failure of global leadership.",
-              "On the other hand, some argue that other issues are equally important. For example, air and water pollution directly harm human health. It is essential that governments control industrial waste to protect citizens. The more forests are cut down, the more species go extinct, leading to biodiversity loss. In fact, not only does deforestation destroy habitats, but it also contributes to climate change. These examples show that global warming is not the only threat to our environment.",
+              "Supporters of the first view believe that climate change threatens the entire planet. Not only does global warming raise sea levels, but it also causes extreme weather, thereby putting millions of lives at risk. Besides raising sea levels, global warming can threaten food supplies. When crops fail in several countries at once, food prices can rise worldwide. Rarely do people deny that rising temperatures are linked to disasters such as floods and wildfires. Moreover, without immediate international cooperation, the problem will only get worse. If nations had taken stronger action earlier, the current situation would have been less severe, which is widely considered a failure of global leadership.",
+              "On the other hand, some argue that other issues are equally important. For example, air and water pollution directly harm human health. Although cutting carbon emissions is important, it will do little to remove plastic already in rivers. It is essential that governments control industrial waste to protect citizens. The more forests are cut down, the more species go extinct, leading to biodiversity loss. In fact, not only does deforestation destroy habitats, but it also contributes to climate change. These examples show that global warming is not the only threat to our environment.",
               "In conclusion, global warming is indeed a critical challenge, but without solving problems like pollution and deforestation, environmental protection will not be successful. Therefore, I believe governments should deal with all major environmental issues at the same time rather than focusing on only one."
             ],
-            "words": 256,
+            "words": 295,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "In my view, while S + V, S + V",
+              "purpose": "Nêu quan điểm",
+              "example": "In my view, while climate change is serious, other environmental problems also require equal attention."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does global warming raise sea levels, but it also causes extreme weather, thereby putting millions of lives at risk."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides raising sea levels, global warming can threaten food supplies."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When crops fail in several countries at once, food prices can rise worldwide."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does global warming raise sea levels, but it also causes extreme weather, thereby putting millions of lives at risk."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments control industrial waste to protect citizens."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more forests are cut down, the more species go extinct, leading to biodiversity loss."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although cutting carbon emissions is important, it will do little to remove plastic already in rivers."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, global warming is indeed a critical challenge, but without solving problems like pollution and deforestation, environmental protection will not be successful."
+            }
+          ]
         },
         {
           "id": "wt2-05",
@@ -107,15 +331,71 @@
           "model": {
             "paragraphs": [
               "Economic development is often seen as the main driver of progress in modern societies. It is often argued that growth is the best solution to poverty and hunger, while others claim it creates serious environmental damage. I believe that although economic progress can improve living standards, it must be balanced with environmental protection.",
-              "On the one hand, growth brings clear social benefits. Not only does a strong economy create more jobs, but it also raises income levels, thereby lifting millions of people out of poverty. Rarely do people deny that countries with higher GDP usually have better healthcare and education. Furthermore, without economic development, governments cannot collect enough taxes to fund welfare programs. For example, if developing nations had invested more in industries earlier, poverty would have been reduced more quickly, which is widely considered a missed chance for many regions.",
-              "On the other hand, rapid growth often harms the environment. Factories and transport systems produce huge amounts of emissions. It is essential that governments control these activities to prevent global warming. The more natural resources are exploited, the more ecosystems are destroyed. In fact, not only does economic expansion consume energy, but it also generates pollution that affects human health. These examples show that unlimited growth can be dangerous if it is not sustainable.",
+              "On the one hand, growth brings clear social benefits. Not only does a strong economy create more jobs, but it also raises income levels, thereby lifting millions of people out of poverty. Besides creating jobs, new businesses can provide a steady income for local suppliers. When a hotel buys vegetables from nearby farms, local families benefit from its success. Rarely do people deny that countries with higher GDP usually have better healthcare and education. Furthermore, without economic development, governments cannot collect enough taxes to fund welfare programs. For example, if developing nations had invested more in industries earlier, poverty would have been reduced more quickly, which is widely considered a missed chance for many regions.",
+              "On the other hand, rapid growth often harms the environment. Factories and transport systems produce huge amounts of emissions. Although a new factory may offer well-paid jobs, its waste can damage nearby farmland. It is essential that governments control these activities to prevent global warming. The more natural resources are exploited, the more ecosystems are destroyed. In fact, not only does economic expansion consume energy, but it also generates pollution that affects human health. These examples show that unlimited growth can be dangerous if it is not sustainable.",
               "In conclusion, economic development is necessary to fight poverty, but without strong environmental policies, the costs will be too high. Therefore, I believe the best solution is “green growth,” which combines progress with protection of the planet."
             ],
-            "words": 252,
+            "words": 293,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "I believe that although …",
+              "purpose": "Nêu quan điểm",
+              "example": "I believe that although economic progress can improve living standards, it must be balanced with environmental protection."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does a strong economy create more jobs, but it also raises income levels, thereby lifting millions of people out of poverty."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides creating jobs, new businesses can provide a steady income for local suppliers."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When a hotel buys vegetables from nearby farms, local families benefit from its success."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does a strong economy create more jobs, but it also raises income levels, thereby lifting millions of people out of poverty."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments control these activities to prevent global warming."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more natural resources are exploited, the more ecosystems are destroyed."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although a new factory may offer well-paid jobs, its waste can damage nearby farmland."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, economic development is necessary to fight poverty, but without strong environmental policies, the costs will be too high."
+            }
+          ]
         },
         {
           "id": "wt2-06",
@@ -128,15 +408,71 @@
           "model": {
             "paragraphs": [
               "Artificial intelligence (AI) has become a popular topic worldwide. It is often argued that its development will create more benefits than drawbacks. I agree with this idea, although I believe that risks also need to be carefully managed.",
-              "AI clearly offers many advantages. Not only does it improve efficiency in industries, but it also reduces human error, thereby saving time and resources. Rarely do people deny that AI has transformed daily life through smart assistants and online services. For example, hospitals now use AI to detect diseases earlier, which is widely considered a breakthrough in healthcare. Furthermore, without advanced AI, self-driving cars or modern language translation would not exist. If companies had invested in AI earlier, these technologies would have been available much sooner.",
-              "On the other hand, AI may cause certain problems. It is essential that governments regulate its use to protect privacy and jobs. The more AI replaces workers, the more unemployment may rise, especially in low-skilled sectors. In addition, not only does AI raise ethical questions about decision-making, but it also creates risks if machines become too powerful. These concerns show that although AI has great potential, it must be controlled responsibly.",
+              "AI clearly offers many advantages. Not only does it improve efficiency in industries, but it also reduces human error, thereby saving time and resources. Besides answering routine questions, AI tools can sort customer requests by topic. When urgent cases appear at the top of the list, staff can respond more quickly. Rarely do people deny that AI has transformed daily life through smart assistants and online services. For example, hospitals now use AI to detect diseases earlier, which is widely considered a breakthrough in healthcare. Furthermore, without advanced AI, self-driving cars or modern language translation would not exist. If companies had invested in AI earlier, these technologies would have been available much sooner.",
+              "On the other hand, AI may cause certain problems. It is essential that governments regulate its use to protect privacy and jobs. Although an AI system may seem accurate, it can repeat mistakes in its training data. The more AI replaces workers, the more unemployment may rise, especially in low-skilled sectors. In addition, not only does AI raise ethical questions about decision-making, but it also creates risks if machines become too powerful. These concerns show that although AI has great potential, it must be controlled responsibly.",
               "In conclusion, I believe AI will bring more benefits than drawbacks, but without strong rules and careful monitoring, it could cause serious issues. Therefore, humans should develop AI wisely so that society enjoys its advantages while minimizing risks."
             ],
-            "words": 233,
+            "words": 275,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "I agree with …, although …",
+              "purpose": "Nêu quan điểm",
+              "example": "I agree with this idea, although I believe that risks also need to be carefully managed."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does it improve efficiency in industries, but it also reduces human error, thereby saving time and resources."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides answering routine questions, AI tools can sort customer requests by topic."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When urgent cases appear at the top of the list, staff can respond more quickly."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does it improve efficiency in industries, but it also reduces human error, thereby saving time and resources."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments regulate its use to protect privacy and jobs."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more AI replaces workers, the more unemployment may rise, especially in low-skilled sectors."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although an AI system may seem accurate, it can repeat mistakes in its training data."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, I believe AI will bring more benefits than drawbacks, but without strong rules and careful monitoring, it could cause serious issues."
+            }
+          ]
         },
         {
           "id": "wt2-07",
@@ -149,15 +485,71 @@
           "model": {
             "paragraphs": [
               "The Internet has transformed the way people communicate. It is often argued that it helps people connect more easily, while others believe it makes individuals more isolated. In my opinion, the Internet can both unite and divide people, depending on how it is used.",
-              "On the one hand, the Internet can strengthen relationships. Not only does it allow people to stay in touch across long distances, but it also enables new forms of social interaction, thereby creating closer connections. Rarely do people deny that social media has helped friends and families maintain contact. For example, video calls, which are widely considered one of the greatest inventions of our age, allow people to see loved ones instantly. Furthermore, without the Internet, international cooperation in business, education, and culture would be almost impossible.",
-              "On the other hand, critics argue that the Internet sometimes makes people feel lonely. It is essential that users manage their time online carefully, as too much virtual interaction can reduce face-to-face communication. The more people rely on social media for approval, the more they may feel disconnected from real life. In fact, not only does excessive screen time harm mental health, but it also weakens family bonds. If individuals had spent more time in real social activities, they would have been less dependent on the Internet for companionship.",
+              "On the one hand, the Internet can strengthen relationships. Not only does it allow people to stay in touch across long distances, but it also enables new forms of social interaction, thereby creating closer connections. Besides sharing photos, relatives can celebrate birthdays together by video call. Rarely do people deny that social media has helped friends and families maintain contact. For example, video calls, which are widely considered one of the greatest inventions of our age, allow people to see loved ones instantly. Furthermore, without the Internet, international cooperation in business, education, and culture would be almost impossible.",
+              "On the other hand, critics argue that the Internet sometimes makes people feel lonely. It is essential that users manage their time online carefully, as too much virtual interaction can reduce face-to-face communication. When friends check their phones throughout a meal, they may miss chances to talk. Although people may receive dozens of messages a day, they can still feel lonely. The more people rely on social media for approval, the more they may feel disconnected from real life. In fact, not only does excessive screen time harm mental health, but it also weakens family bonds. If individuals had spent more time in real social activities, they would have been less dependent on the Internet for companionship.",
               "In conclusion, the Internet has both positive and negative impacts on human relationships. I believe it brings people closer together overall, but without self-control and balance, it can also create isolation. Therefore, society should use this tool wisely to maximize its benefits."
             ],
-            "words": 262,
+            "words": 301,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "In my opinion, S + V",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, the Internet can both unite and divide people, depending on how it is used."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does it allow people to stay in touch across long distances, but it also enables new forms of social interaction, thereby creating closer connections."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides sharing photos, relatives can celebrate birthdays together by video call."
+            },
+            {
+              "section": "body2",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When friends check their phones throughout a meal, they may miss chances to talk."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does it allow people to stay in touch across long distances, but it also enables new forms of social interaction, thereby creating closer connections."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that users manage their time online carefully, as too much virtual interaction can reduce face-to-face communication."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more people rely on social media for approval, the more they may feel disconnected from real life."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although people may receive dozens of messages a day, they can still feel lonely."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, the Internet has both positive and negative impacts on human relationships."
+            }
+          ]
         },
         {
           "id": "wt2-08",
@@ -170,15 +562,71 @@
           "model": {
             "paragraphs": [
               "Health is one of the most valuable assets in human life. It is often argued that preventing illness is more effective than treating it after people get sick. I completely agree with this view because prevention saves both lives and resources.",
-              "First, preventive measures reduce the risk of serious diseases. Not only does a healthy lifestyle lower the chance of heart problems, but it also improves mental well-being, thereby allowing people to live longer and happier lives. Rarely do people deny that exercise and a balanced diet are essential for health. In fact, vaccinations, which are widely considered one of the greatest medical achievements, protect millions from deadly viruses. Furthermore, without prevention strategies, hospitals would be overwhelmed by avoidable illnesses.",
-              "Second, focusing on prevention is more cost-effective. It is essential that governments invest in health education and awareness campaigns. The more people understand the importance of hygiene and nutrition, the more they can avoid costly treatments. For example, if citizens had adopted healthier diets earlier, many cases of obesity and diabetes would have been prevented. In addition, not only does prevention reduce medical expenses, but it also allows health systems to concentrate on unavoidable conditions.",
+              "First, preventive measures reduce the risk of serious diseases. Not only does a healthy lifestyle lower the chance of heart problems, but it also improves mental well-being, thereby allowing people to live longer and happier lives. Besides improving fitness, regular walks can help people manage stress. When schools organise walking groups, children can develop this habit early in life. Rarely do people deny that exercise and a balanced diet are essential for health. In fact, vaccinations, which are widely considered one of the greatest medical achievements, protect millions from deadly viruses. Furthermore, without prevention strategies, hospitals would be overwhelmed by avoidable illnesses.",
+              "Second, focusing on prevention is more cost-effective. It is essential that governments invest in health education and awareness campaigns. Although prevention programmes cost money to run, they can reduce the need for expensive hospital care. The more people understand the importance of hygiene and nutrition, the more they can avoid costly treatments. For example, if citizens had adopted healthier diets earlier, many cases of obesity and diabetes would have been prevented. In addition, not only does prevention reduce medical expenses, but it also allows health systems to concentrate on unavoidable conditions.",
               "In conclusion, prevention is clearly better than cure, and I strongly agree with this idea. Without preventive action, society will face higher medical costs and poorer public health. Therefore, governments and individuals should work together to prioritize prevention as the main approach to healthcare."
             ],
-            "words": 239,
+            "words": 278,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "I agree with … because …",
+              "purpose": "Nêu quan điểm",
+              "example": "I completely agree with this view because prevention saves both lives and resources."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does a healthy lifestyle lower the chance of heart problems, but it also improves mental well-being, thereby allowing people to live longer and happier lives."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides improving fitness, regular walks can help people manage stress."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When schools organise walking groups, children can develop this habit early in life."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does a healthy lifestyle lower the chance of heart problems, but it also improves mental well-being, thereby allowing people to live longer and happier lives."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments invest in health education and awareness campaigns."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more people understand the importance of hygiene and nutrition, the more they can avoid costly treatments."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although prevention programmes cost money to run, they can reduce the need for expensive hospital care."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, prevention is clearly better than cure, and I strongly agree with this idea."
+            }
+          ]
         },
         {
           "id": "wt2-09",
@@ -191,15 +639,71 @@
           "model": {
             "paragraphs": [
               "Obesity has become one of the most common health problems around the world. It is often argued that this issue is mainly caused by unhealthy lifestyles and a lack of awareness. In my opinion, both governments and individuals need to take action to address it.",
-              "There are several reasons why obesity is increasing. Not only does fast food contain high calories, but it also encourages overeating, thereby leading to weight gain. Rarely do people deny that modern diets are less healthy than in the past. Moreover, without enough physical activity, people are more likely to become overweight. For example, if young people had spent more time exercising instead of playing video games, the obesity rate would have been much lower, which is widely considered an important lesson for future generations.",
-              "To solve this problem, a number of measures can be taken. It is essential that governments run health campaigns to raise awareness of proper diets. The more citizens learn about nutrition, the more likely they are to make healthier choices. Schools should also provide regular physical education classes. In addition, not only does limiting the advertisement of junk food protect children, but it also encourages food companies to create healthier products.",
+              "There are several reasons why obesity is increasing. Not only does fast food contain high calories, but it also encourages overeating, thereby leading to weight gain. Besides offering large portions, fast food outlets often sell sugary drinks at a discount. When a larger meal costs very little extra, customers may buy more than they need. Rarely do people deny that modern diets are less healthy than in the past. Moreover, without enough physical activity, people are more likely to become overweight. For example, if young people had spent more time exercising instead of playing video games, the obesity rate would have been much lower, which is widely considered an important lesson for future generations.",
+              "To solve this problem, a number of measures can be taken. It is essential that governments run health campaigns to raise awareness of proper diets. Although children cannot always choose what they eat at home, schools can offer balanced lunches. The more citizens learn about nutrition, the more likely they are to make healthier choices. Schools should also provide regular physical education classes. In addition, not only does limiting the advertisement of junk food protect children, but it also encourages food companies to create healthier products.",
               "In conclusion, the rise of obesity is mainly caused by poor diets and inactive lifestyles. Without immediate action, this issue will become even more serious. Therefore, both individuals and governments should work together to promote healthier eating and regular exercise."
             ],
-            "words": 241,
+            "words": 285,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "In my opinion, both A and B …",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, both governments and individuals need to take action to address it."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does fast food contain high calories, but it also encourages overeating, thereby leading to weight gain."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides offering large portions, fast food outlets often sell sugary drinks at a discount."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When a larger meal costs very little extra, customers may buy more than they need."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does fast food contain high calories, but it also encourages overeating, thereby leading to weight gain."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments run health campaigns to raise awareness of proper diets."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more citizens learn about nutrition, the more likely they are to make healthier choices."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although children cannot always choose what they eat at home, schools can offer balanced lunches."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, the rise of obesity is mainly caused by poor diets and inactive lifestyles."
+            }
+          ]
         },
         {
           "id": "wt2-10",
@@ -212,16 +716,72 @@
           "model": {
             "paragraphs": [
               "Work plays a central role in everyone’s life. It is often argued that job satisfaction is more important than job security. While there are some risks to this view, I believe the advantages are greater.",
-              "The main benefit of job satisfaction is personal happiness. Not only does enjoying one’s work improve motivation, but it also increases productivity, thereby helping both workers and companies. Rarely do people deny that satisfied employees are more loyal and creative. For instance, teaching is a profession which is widely considered demanding but rewarding, as teachers often find joy in helping students. Furthermore, without satisfaction, even secure jobs can feel stressful and tiring. If workers had always chosen only stable jobs in the past, many new ideas and innovations would have been lost, and this is widely considered a disadvantage for society.",
-              "On the other hand, job security should not be ignored. It is essential that people have stable employment to support their families. The more unpredictable the economy becomes, the more people value steady income. In fact, not only does job security provide financial stability, but it also reduces anxiety about the future. For example, during economic crises, government jobs offer protection that many private-sector jobs cannot provide.",
+              "The main benefit of job satisfaction is personal happiness. Not only does enjoying one’s work improve motivation, but it also increases productivity, thereby helping both workers and companies. Besides making work more enjoyable, a sense of purpose can encourage employees to learn new skills. Rarely do people deny that satisfied employees are more loyal and creative. For instance, teaching is a profession which is widely considered demanding but rewarding, as teachers often find joy in helping students. Furthermore, without satisfaction, even secure jobs can feel stressful and tiring. If workers had always chosen only stable jobs in the past, many new ideas and innovations would have been lost, and this is widely considered a disadvantage for society.",
+              "On the other hand, job security should not be ignored. It is essential that people have stable employment to support their families. When workers know they will have a regular income, they can plan for major expenses. Although a freelance job may be exciting, an uncertain income can make it hard to pay rent. The more unpredictable the economy becomes, the more people value steady income. In fact, not only does job security provide financial stability, but it also reduces anxiety about the future. For example, during economic crises, government jobs offer protection that many private-sector jobs cannot provide.",
               "In conclusion, job security has clear benefits, but I believe job satisfaction outweighs them. Without passion for their work, employees cannot perform at their best, even if their position is safe. Therefore, people should aim for careers that give both satisfaction and stability whenever possible."
             ],
-            "words": 248,
+            "words": 296,
             "status": "reference"
           },
           "tags": [],
           "guide": null,
-          "teacherReview": "Cần rà lại cách nêu đối tượng so sánh lợi và hại trong câu hỏi."
+          "teacherReview": "Cần rà lại cách nêu đối tượng so sánh lợi và hại trong câu hỏi.",
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "While S + V, I believe that …",
+              "purpose": "Nêu quan điểm",
+              "example": "While there are some risks to this view, I believe the advantages are greater."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does enjoying one’s work improve motivation, but it also increases productivity, thereby helping both workers and companies."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides making work more enjoyable, a sense of purpose can encourage employees to learn new skills."
+            },
+            {
+              "section": "body2",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When workers know they will have a regular income, they can plan for major expenses."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does enjoying one’s work improve motivation, but it also increases productivity, thereby helping both workers and companies."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that people have stable employment to support their families."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more unpredictable the economy becomes, the more people value steady income."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although a freelance job may be exciting, an uncertain income can make it hard to pay rent."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, job security has clear benefits, but I believe job satisfaction outweighs them."
+            }
+          ]
         },
         {
           "id": "wt2-11",
@@ -234,15 +794,71 @@
           "model": {
             "paragraphs": [
               "In recent years, working abroad has become a common trend. It is often argued that people choose this option mainly for better job opportunities and higher incomes. In my opinion, although there are some drawbacks, the advantages are more significant.",
-              "There are several reasons why people move overseas for work. Not only does working abroad provide higher salaries, but it also offers better living conditions, thereby improving people’s quality of life. Rarely do people deny that international experience makes workers more competitive in the global job market. Moreover, without such opportunities, many skilled employees in developing countries would remain underpaid. For instance, if professionals had stayed only in their home countries, their careers would have been limited, which is widely considered a waste of talent.",
-              "However, working abroad also brings challenges. It is essential that migrants adapt to new cultures and languages, which can be stressful. The more time they spend away, the more likely they are to feel homesick and disconnected from their families. In addition, not only does migration sometimes create “brain drain” in home countries, but it also causes social issues such as family separation. These disadvantages show that the decision to move abroad is not always easy.",
+              "There are several reasons why people move overseas for work. Not only does working abroad provide higher salaries, but it also offers better living conditions, thereby improving people’s quality of life. Besides earning higher wages, workers can learn another language abroad. When they return home, this skill can help them find jobs with international firms. Rarely do people deny that international experience makes workers more competitive in the global job market. Moreover, without such opportunities, many skilled employees in developing countries would remain underpaid. For instance, if professionals had stayed only in their home countries, their careers would have been limited, which is widely considered a waste of talent.",
+              "However, working abroad also brings challenges. It is essential that migrants adapt to new cultures and languages, which can be stressful. Although video calls help families stay in touch, parents may still miss important moments in their children's lives. The more time they spend away, the more likely they are to feel homesick and disconnected from their families. In addition, not only does migration sometimes create “brain drain” in home countries, but it also causes social issues such as family separation. These disadvantages show that the decision to move abroad is not always easy.",
               "In conclusion, working overseas has both pros and cons, but I believe the benefits outweigh the drawbacks. Without international work opportunities, individuals would miss chances for personal and professional growth. Therefore, this trend should be encouraged, provided that governments support workers and minimize its negative impacts."
             ],
-            "words": 247,
+            "words": 289,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "In my opinion, although …",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, although there are some drawbacks, the advantages are more significant."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does working abroad provide higher salaries, but it also offers better living conditions, thereby improving people’s quality of life."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides earning higher wages, workers can learn another language abroad."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When they return home, this skill can help them find jobs with international firms."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does working abroad provide higher salaries, but it also offers better living conditions, thereby improving people’s quality of life."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that migrants adapt to new cultures and languages, which can be stressful."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more time they spend away, the more likely they are to feel homesick and disconnected from their families."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although video calls help families stay in touch, parents may still miss important moments in their children's lives."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, working overseas has both pros and cons, but I believe the benefits outweigh the drawbacks."
+            }
+          ]
         },
         {
           "id": "wt2-12",
@@ -255,15 +871,71 @@
           "model": {
             "paragraphs": [
               "As societies develop, the role of traditional values is often debated. It is often argued that modernization is replacing customs and beliefs, while others believe traditions continue to guide people’s lives. In my opinion, although some traditions are fading, many still remain important.",
-              "On the one hand, modernization weakens traditional practices. Not only does globalization spread new lifestyles, but it also reduces respect for local customs, thereby changing people’s behavior. Rarely do people deny that young generations prefer modern technology to traditional ways of life. For example, family meals, which are widely considered a key cultural value, are becoming less common in busy cities. Furthermore, without strong cultural preservation, traditional festivals and ceremonies may disappear. If communities had protected their customs more carefully in the past, fewer traditions would have been lost today.",
-              "On the other hand, many traditions still play a vital role in society. It is essential that cultural practices be maintained because they provide identity and stability. The more people celebrate traditions, the more they feel connected to their communities. In fact, not only does culture shape people’s moral values, but it also promotes unity. For instance, celebrating national holidays strengthens social bonds and reminds citizens of their shared history.",
+              "On the one hand, modernization weakens traditional practices. Not only does globalization spread new lifestyles, but it also reduces respect for local customs, thereby changing people’s behavior. Besides selling clothes, global brands also promote food from abroad. When families buy ready-made meals every day, children have fewer chances to learn traditional recipes. Rarely do people deny that young generations prefer modern technology to traditional ways of life. For example, family meals, which are widely considered a key cultural value, are becoming less common in busy cities. Furthermore, without strong cultural preservation, traditional festivals and ceremonies may disappear. If communities had protected their customs more carefully in the past, fewer traditions would have been lost today.",
+              "On the other hand, many traditions still play a vital role in society. It is essential that cultural practices be maintained because they provide identity and stability. Although many young adults live far from home, they often return for family festivals. The more people celebrate traditions, the more they feel connected to their communities. In fact, not only does culture shape people’s moral values, but it also promotes unity. For instance, celebrating national holidays strengthens social bonds and reminds citizens of their shared history.",
               "In conclusion, modernization has indeed led to the loss of some customs, but many traditions remain valuable. Without cultural values, societies would lack identity and harmony. Therefore, I believe traditions and modernization should exist together to ensure balanced development."
             ],
-            "words": 242,
+            "words": 281,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "In my opinion, although …",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, although some traditions are fading, many still remain important."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does globalization spread new lifestyles, but it also reduces respect for local customs, thereby changing people’s behavior."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides selling clothes, global brands also promote food from abroad."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When families buy ready-made meals every day, children have fewer chances to learn traditional recipes."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does globalization spread new lifestyles, but it also reduces respect for local customs, thereby changing people’s behavior."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that cultural practices be maintained because they provide identity and stability."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more people celebrate traditions, the more they feel connected to their communities."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although many young adults live far from home, they often return for family festivals."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, modernization has indeed led to the loss of some customs, but many traditions remain valuable."
+            }
+          ]
         },
         {
           "id": "wt2-13",
@@ -276,15 +948,71 @@
           "model": {
             "paragraphs": [
               "Cultural traditions are closely linked to national identity, and their relationship with tourism has caused much debate. It is often argued that turning traditions into tourist attractions damages their authenticity, while others believe this is the only way to preserve them. In my opinion, tourism can protect traditions if it is managed carefully.",
-              "On the one hand, some people worry that commercialization harms traditions. Not only does overexposure reduce their cultural meaning, but it also turns them into simple entertainment, thereby weakening their value. Rarely do people deny that many traditional dances or rituals are performed differently just to attract visitors. For example, some festivals, which are widely considered sacred, are now organized mainly for profit. Furthermore, without strict regulations, local communities may lose control of their cultural heritage. If authorities had monitored tourism more carefully, some traditions would have been better preserved today.",
-              "On the other hand, tourism can also help maintain cultural practices. It is essential that governments and local communities use tourism as a source of funding for preservation. The more tourists spend on cultural events, the more resources are available to restore historic sites and maintain customs. In addition, not only does cultural tourism raise global awareness, but it also provides income for local people. Without this financial support, many traditions might disappear completely.",
+              "On the one hand, some people worry that commercialization harms traditions. Not only does overexposure reduce their cultural meaning, but it also turns them into simple entertainment, thereby weakening their value. Besides shortening ceremonies for visitors, organisers may replace traditional music with popular songs. Rarely do people deny that many traditional dances or rituals are performed differently just to attract visitors. For example, some festivals, which are widely considered sacred, are now organized mainly for profit. Furthermore, without strict regulations, local communities may lose control of their cultural heritage. If authorities had monitored tourism more carefully, some traditions would have been better preserved today.",
+              "On the other hand, tourism can also help maintain cultural practices. It is essential that governments and local communities use tourism as a source of funding for preservation. The more tourists spend on cultural events, the more resources are available to restore historic sites and maintain customs. In addition, not only does cultural tourism raise global awareness, but it also provides income for local people. When tourists buy handmade goods directly from local artists, more of the money stays in the community. Although some crafts attract few local buyers, sales to visitors can keep workshops open. Without this financial support, many traditions might disappear completely.",
               "In conclusion, tourism may harm traditions if it focuses only on profit, but it can also save them if managed responsibly. Without careful planning, cultural heritage could be lost, but with the right approach, traditions can survive and even thrive in modern times."
             ],
-            "words": 261,
+            "words": 305,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "S + can + V if S + V",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, tourism can protect traditions if it is managed carefully."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does overexposure reduce their cultural meaning, but it also turns them into simple entertainment, thereby weakening their value."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides shortening ceremonies for visitors, organisers may replace traditional music with popular songs."
+            },
+            {
+              "section": "body2",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When tourists buy handmade goods directly from local artists, more of the money stays in the community."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does overexposure reduce their cultural meaning, but it also turns them into simple entertainment, thereby weakening their value."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments and local communities use tourism as a source of funding for preservation."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more tourists spend on cultural events, the more resources are available to restore historic sites and maintain customs."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although some crafts attract few local buyers, sales to visitors can keep workshops open."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, tourism may harm traditions if it focuses only on profit, but it can also save them if managed responsibly."
+            }
+          ]
         },
         {
           "id": "wt2-14",
@@ -297,11 +1025,11 @@
           "model": {
             "paragraphs": [
               "Crime is a problem faced by almost every society. It is often argued that strict punishments are the most effective solution, while others believe alternative methods can bring better results. In my opinion, both approaches should be combined to reduce crime effectively.",
-              "On the one hand, tough penalties can discourage people from committing crimes. Not only does a severe sentence make criminals think twice, but it also sends a strong message to society, thereby reducing the chance of repeat offenses. Rarely do people deny that harsh punishments such as long prison terms can deter violent crimes. For instance, capital punishment, which is widely considered controversial, has been used in some countries to discourage serious offenses. Furthermore, without strict laws, organized crime would spread rapidly. If governments had introduced tougher penalties earlier, certain types of crime would have been less common today.",
-              "On the other hand, many argue that other methods can be more effective in the long run. It is essential that governments focus on education and rehabilitation to address the root causes of crime. The more people have access to jobs and training, the more they are likely to stay away from illegal activities. In fact, not only does rehabilitation help offenders return to society, but it also reduces the cost of keeping people in prison. Community service, for example, allows offenders to make positive contributions instead of wasting time behind bars.",
+              "On the one hand, tough penalties can discourage people from committing crimes. Not only does a severe sentence make criminals think twice, but it also sends a strong message to society, thereby reducing the chance of repeat offenses. Besides paying a heavy fine, drivers who repeatedly break the law may lose their licence. When drivers risk losing their licence, they may think twice before speeding. Rarely do people deny that harsh punishments such as long prison terms can deter violent crimes. For instance, capital punishment, which is widely considered controversial, has been used in some countries to discourage serious offenses. Furthermore, without strict laws, organized crime would spread rapidly. If governments had introduced tougher penalties earlier, certain types of crime would have been less common today.",
+              "On the other hand, many argue that other methods can be more effective in the long run. It is essential that governments focus on education and rehabilitation to address the root causes of crime. Although prison can keep offenders off the streets, they may still need job training before release. The more people have access to jobs and training, the more they are likely to stay away from illegal activities. In fact, not only does rehabilitation help offenders return to society, but it also reduces the cost of keeping people in prison. Community service, for example, allows offenders to make positive contributions instead of wasting time behind bars.",
               "In conclusion, strict punishments can prevent crimes, but other methods such as education and rehabilitation are also necessary. Without a balanced approach, societies cannot deal with crime effectively. Therefore, I believe that combining both punishment and preventive measures is the best solution."
             ],
-            "words": 275,
+            "words": 318,
             "status": "reference"
           },
           "tags": [],
@@ -323,7 +1051,63 @@
                 "points": "Education \nRehabilitation (n) tái hòa nhập cộng đồng\nProvide jobs and training => less likely to commit crimes.\nStay away from illegal activities.\nRehabilitation => help offenders return to society. \nNaidasdif"
               }
             ]
-          }
+          },
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "Both A and B should be + V3",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, both approaches should be combined to reduce crime effectively."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does a severe sentence make criminals think twice, but it also sends a strong message to society, thereby reducing the chance of repeat offenses."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides paying a heavy fine, drivers who repeatedly break the law may lose their licence."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When drivers risk losing their licence, they may think twice before speeding."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does a severe sentence make criminals think twice, but it also sends a strong message to society, thereby reducing the chance of repeat offenses."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments focus on education and rehabilitation to address the root causes of crime."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more people have access to jobs and training, the more they are likely to stay away from illegal activities."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although prison can keep offenders off the streets, they may still need job training before release."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, strict punishments can prevent crimes, but other methods such as education and rehabilitation are also necessary."
+            }
+          ]
         },
         {
           "id": "wt2-15",
@@ -336,11 +1120,11 @@
           "model": {
             "paragraphs": [
               "Youth crime has become a worrying issue in many societies. It is often argued that young offenders are mainly influenced by social and economic factors. In my view, this problem can be reduced with proper education and community support.",
-              "There are several reasons why young people commit crimes. Not only does poverty push teenagers towards illegal activities, but it also limits their access to education, thereby reducing their future opportunities. Rarely do people deny that unemployment among the youth is linked to higher crime rates. Moreover, peer pressure is another key factor. For example, gangs, which are widely considered dangerous social groups, often attract young people seeking acceptance. In addition, without strong parental guidance, teenagers may easily fall into bad habits. If families had given more attention to their children’s upbringing, many cases of youth crime would have been prevented.",
-              "To tackle this issue, multiple solutions are needed. It is essential that governments provide better education and vocational training for young people. The more opportunities they have for stable jobs, the more likely they are to avoid crime. Schools and communities can also play a role by offering sports and cultural activities. In fact, not only does participation in positive activities keep teenagers busy, but it also helps them build discipline and social skills. Rehabilitation programs, which are widely considered effective, can also support young offenders to reintegrate into society.",
+              "There are several reasons why young people commit crimes. Not only does poverty push teenagers towards illegal activities, but it also limits their access to education, thereby reducing their future opportunities. Besides offering teenagers a sense of belonging, gangs may promise them easy money. When older friends praise theft as a sign of courage, teenagers may steal to gain their approval. Rarely do people deny that unemployment among the youth is linked to higher crime rates. Moreover, peer pressure is another key factor. For example, gangs, which are widely considered dangerous social groups, often attract young people seeking acceptance. In addition, without strong parental guidance, teenagers may easily fall into bad habits. If families had given more attention to their children’s upbringing, many cases of youth crime would have been prevented.",
+              "To tackle this issue, multiple solutions are needed. It is essential that governments provide better education and vocational training for young people. Although parents cannot supervise teenagers all day, they can help them find safe activities after school. The more opportunities they have for stable jobs, the more likely they are to avoid crime. Schools and communities can also play a role by offering sports and cultural activities. In fact, not only does participation in positive activities keep teenagers busy, but it also helps them build discipline and social skills. Rehabilitation programs, which are widely considered effective, can also support young offenders to reintegrate into society.",
               "In conclusion, youth crime is mainly caused by poverty, lack of education, and peer influence. Without urgent action, this problem will continue to grow. Therefore, a combination of education, job opportunities, and community programs is the best way to address it."
             ],
-            "words": 271,
+            "words": 317,
             "status": "reference"
           },
           "tags": [],
@@ -362,7 +1146,63 @@
                 "points": "CHính phủ: Đầu tư cho giáo dục và chiến dịch nhận thức nhằm cảnh cáo những tên tội phạm trẻ tiềm năng. \nIntroduce stricter laws \nProvide jobs and vocational training. \nViết thêm (lấy giải pháp cho lý do tương ứng)."
               }
             ]
-          }
+          },
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "S + can be + V3",
+              "purpose": "Nêu quan điểm",
+              "example": "In my view, this problem can be reduced with proper education and community support."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does poverty push teenagers towards illegal activities, but it also limits their access to education, thereby reducing their future opportunities."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides offering teenagers a sense of belonging, gangs may promise them easy money."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When older friends praise theft as a sign of courage, teenagers may steal to gain their approval."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does poverty push teenagers towards illegal activities, but it also limits their access to education, thereby reducing their future opportunities."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments provide better education and vocational training for young people."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more opportunities they have for stable jobs, the more likely they are to avoid crime."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although parents cannot supervise teenagers all day, they can help them find safe activities after school."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, youth crime is mainly caused by poverty, lack of education, and peer influence."
+            }
+          ]
         },
         {
           "id": "wt2-16",
@@ -375,15 +1215,71 @@
           "model": {
             "paragraphs": [
               "Advertising has become a major part of modern life. It is often argued that it helps consumers make better choices, while others believe it negatively affects society. In my opinion, although advertisements can be useful, their harmful effects are often stronger.",
-              "On the one hand, advertising provides several benefits for consumers. Not only does it inform people about new products, but it also helps them compare prices, thereby allowing them to make smarter decisions. Rarely do people deny that advertisements raise awareness about useful goods and services. For instance, health campaigns, which are widely considered successful forms of advertising, have educated people about the dangers of smoking. Furthermore, without advertisements, small businesses would struggle to reach customers. If companies had not used online advertising in recent years, many products would have been unknown to the public.",
-              "On the other hand, many argue that advertising harms society. It is essential that regulations be placed on advertisements because some companies use false or exaggerated claims. The more people are exposed to such messages, the more they may develop unrealistic desires. In fact, not only does advertising encourage unnecessary consumption, but it also creates pressure, especially among young people, to follow certain lifestyles. For example, luxury brand ads often promote materialism, thereby shaping social values in a negative way.",
+              "On the one hand, advertising provides several benefits for consumers. Not only does it inform people about new products, but it also helps them compare prices, thereby allowing them to make smarter decisions. Besides announcing discounts, adverts can explain how a new product works. Rarely do people deny that advertisements raise awareness about useful goods and services. For instance, health campaigns, which are widely considered successful forms of advertising, have educated people about the dangers of smoking. Furthermore, without advertisements, small businesses would struggle to reach customers. If companies had not used online advertising in recent years, many products would have been unknown to the public.",
+              "On the other hand, many argue that advertising harms society. It is essential that regulations be placed on advertisements because some companies use false or exaggerated claims. When children see their favourite athletes promoting expensive shoes, they may pressure their parents to buy them. Although the shoes may look attractive, cheaper pairs may serve the same purpose. The more people are exposed to such messages, the more they may develop unrealistic desires. In fact, not only does advertising encourage unnecessary consumption, but it also creates pressure, especially among young people, to follow certain lifestyles. For example, luxury brand ads often promote materialism, thereby shaping social values in a negative way.",
               "In conclusion, advertisements can bring useful information to consumers, but they also cause serious harm if not controlled. Without stricter rules and responsible practices, advertising will continue to damage society. Therefore, I believe its disadvantages outweigh its advantages."
             ],
-            "words": 254,
+            "words": 295,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "In my opinion, although …",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, although advertisements can be useful, their harmful effects are often stronger."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does it inform people about new products, but it also helps them compare prices, thereby allowing them to make smarter decisions."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides announcing discounts, adverts can explain how a new product works."
+            },
+            {
+              "section": "body2",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When children see their favourite athletes promoting expensive shoes, they may pressure their parents to buy them."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does it inform people about new products, but it also helps them compare prices, thereby allowing them to make smarter decisions."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that regulations be placed on advertisements because some companies use false or exaggerated claims."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more people are exposed to such messages, the more they may develop unrealistic desires."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although the shoes may look attractive, cheaper pairs may serve the same purpose."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, advertisements can bring useful information to consumers, but they also cause serious harm if not controlled."
+            }
+          ]
         },
         {
           "id": "wt2-17",
@@ -396,15 +1292,71 @@
           "model": {
             "paragraphs": [
               "Public transport plays a vital role in urban life. It is often argued that making buses and trains free would benefit both individuals and society. Although there are some drawbacks, I believe the advantages are more significant.",
-              "The main benefit of free public transport is reducing traffic and pollution. Not only does free travel encourage people to use buses instead of cars, but it also lowers carbon emissions, thereby improving air quality. Rarely do people deny that fewer cars on the road mean less congestion and cleaner cities. For example, free metro services, which are widely considered successful in some European cities, have attracted large numbers of passengers. Furthermore, without affordable transport, low-income families may struggle to move around the city. If governments had introduced free buses earlier, many urban problems would have been reduced.",
-              "On the other hand, offering free transport also has disadvantages. It is essential that governments consider the financial burden because running transport systems is costly. The more passengers use free services, the more money the government must spend on maintenance. In fact, not only does this require higher taxes, but it also risks reducing funds for other public services such as healthcare or education. Some people may also misuse free transport, leading to overcrowding.",
+              "The main benefit of free public transport is reducing traffic and pollution. Not only does free travel encourage people to use buses instead of cars, but it also lowers carbon emissions, thereby improving air quality. Besides saving commuters money, free buses can reduce the demand for parking spaces. When several drivers switch to the same bus, fewer cars enter the city centre. Rarely do people deny that fewer cars on the road mean less congestion and cleaner cities. For example, free metro services, which are widely considered successful in some European cities, have attracted large numbers of passengers. Furthermore, without affordable transport, low-income families may struggle to move around the city. If governments had introduced free buses earlier, many urban problems would have been reduced.",
+              "On the other hand, offering free transport also has disadvantages. It is essential that governments consider the financial burden because running transport systems is costly. Although passengers pay no fares, cities still have to pay drivers and maintain vehicles. The more passengers use free services, the more money the government must spend on maintenance. In fact, not only does this require higher taxes, but it also risks reducing funds for other public services such as healthcare or education. Some people may also misuse free transport, leading to overcrowding.",
               "In conclusion, free public transport has both benefits and challenges. However, I believe the advantages outweigh the disadvantages because it supports sustainable cities and social equality. Without such measures, traffic and pollution will continue to worsen in the future."
             ],
-            "words": 248,
+            "words": 289,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "Although S + V, I believe …",
+              "purpose": "Nêu quan điểm",
+              "example": "Although there are some drawbacks, I believe the advantages are more significant."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does free travel encourage people to use buses instead of cars, but it also lowers carbon emissions, thereby improving air quality."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides saving commuters money, free buses can reduce the demand for parking spaces."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When several drivers switch to the same bus, fewer cars enter the city centre."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does free travel encourage people to use buses instead of cars, but it also lowers carbon emissions, thereby improving air quality."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments consider the financial burden because running transport systems is costly."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more passengers use free services, the more money the government must spend on maintenance."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although passengers pay no fares, cities still have to pay drivers and maintain vehicles."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, free public transport has both benefits and challenges."
+            }
+          ]
         },
         {
           "id": "wt2-18",
@@ -417,15 +1369,71 @@
           "model": {
             "paragraphs": [
               "Traffic jams are one of the most pressing issues in modern cities. It is often argued that this problem is mainly caused by the overuse of private vehicles and poor urban planning. In my opinion, governments need to implement stronger measures to solve this issue.",
-              "There are several reasons why congestion is increasing. Not only does rapid urbanization lead to more cars on the road, but it also creates pressure on outdated infrastructure, thereby making traffic worse. Rarely do people deny that the growing number of private cars is the main cause of road congestion. Moreover, without efficient public transport, many commuters have no choice but to drive. For example, if cities had invested in metro systems earlier, traffic jams would have been less serious today, which is widely considered a missed opportunity.",
-              "To address this problem, multiple solutions are required. It is essential that governments improve public transport by expanding bus and train networks. The more reliable and affordable these systems are, the more people will use them instead of private cars. In addition, not only does building bicycle lanes encourage eco-friendly travel, but it also reduces pressure on roads. Congestion charges in city centers, which are widely considered effective in places like London, can also reduce unnecessary car use.",
+              "There are several reasons why congestion is increasing. Not only does rapid urbanization lead to more cars on the road, but it also creates pressure on outdated infrastructure, thereby making traffic worse. Besides adding more cars to the roads, urban growth can increase the demand for deliveries. When vans stop to unload goods on narrow streets, traffic can quickly build up behind them. Rarely do people deny that the growing number of private cars is the main cause of road congestion. Moreover, without efficient public transport, many commuters have no choice but to drive. For example, if cities had invested in metro systems earlier, traffic jams would have been less serious today, which is widely considered a missed opportunity.",
+              "To address this problem, multiple solutions are required. It is essential that governments improve public transport by expanding bus and train networks. Although building a railway takes years, cities can introduce dedicated bus lanes much sooner. The more reliable and affordable these systems are, the more people will use them instead of private cars. In addition, not only does building bicycle lanes encourage eco-friendly travel, but it also reduces pressure on roads. Congestion charges in city centers, which are widely considered effective in places like London, can also reduce unnecessary car use.",
               "In conclusion, traffic congestion is mainly caused by overdependence on private vehicles and weak public transport. Without immediate action, the situation will only get worse. Therefore, a combination of investment in public transport and smart traffic policies is the best solution."
             ],
-            "words": 252,
+            "words": 297,
             "status": "reference"
           },
           "tags": [],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "S + need to + V",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, governments need to implement stronger measures to solve this issue."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does rapid urbanization lead to more cars on the road, but it also creates pressure on outdated infrastructure, thereby making traffic worse."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides adding more cars to the roads, urban growth can increase the demand for deliveries."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When vans stop to unload goods on narrow streets, traffic can quickly build up behind them."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does rapid urbanization lead to more cars on the road, but it also creates pressure on outdated infrastructure, thereby making traffic worse."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments improve public transport by expanding bus and train networks."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more reliable and affordable these systems are, the more people will use them instead of private cars."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although building a railway takes years, cities can introduce dedicated bus lanes much sooner."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, traffic congestion is mainly caused by overdependence on private vehicles and weak public transport."
+            }
+          ]
         },
         {
           "id": "wt2-19",
@@ -438,17 +1446,73 @@
           "model": {
             "paragraphs": [
               "Government spending has always been a controversial issue. It is often argued that investing in space exploration is essential, while others believe money should be directed toward solving urgent problems on Earth. In my opinion, although exploring space has benefits, tackling issues on our planet should be the priority.",
-              "On the one hand, supporters of space projects point out their long-term value. Not only does space research expand human knowledge, but it also produces technologies that can be applied in daily life, thereby improving society. Rarely do people deny that satellites developed for space programs now provide global communication and weather forecasting. For example, space travel, which is widely considered a scientific milestone, inspires young people to study science and engineering. Furthermore, without investment in space, humanity would not be prepared for threats such as asteroids. If countries had not invested in space technology decades ago, many modern devices would have been impossible today.",
-              "On the other hand, many argue that funds should focus on Earth’s urgent problems. It is essential that governments reduce poverty and improve healthcare first. The more resources are spent on basic needs, the more citizens will benefit directly. In fact, not only does Earth face climate change and hunger, but it also suffers from inequality that requires immediate attention. Building rockets may inspire people, but it does little to feed the poor or protect the environment.",
+              "On the one hand, supporters of space projects point out their long-term value. Not only does space research expand human knowledge, but it also produces technologies that can be applied in daily life, thereby improving society. Besides helping ships navigate, satellites can provide early warnings of storms. When fishing crews receive these warnings in time, they can return safely to port. Rarely do people deny that satellites developed for space programs now provide global communication and weather forecasting. For example, space travel, which is widely considered a scientific milestone, inspires young people to study science and engineering. Furthermore, without investment in space, humanity would not be prepared for threats such as asteroids. If countries had not invested in space technology decades ago, many modern devices would have been impossible today.",
+              "On the other hand, many argue that funds should focus on Earth’s urgent problems. It is essential that governments reduce poverty and improve healthcare first. Although satellite images can reveal the extent of a flood, families still need food and shelter. The more resources are spent on basic needs, the more citizens will benefit directly. In fact, not only does Earth face climate change and hunger, but it also suffers from inequality that requires immediate attention. Building rockets may inspire people, but it does little to feed the poor or protect the environment.",
               "In conclusion, space exploration can bring long-term benefits, but solving global issues on Earth is more urgent. Without strong action against poverty, disease, and environmental damage, investing in space will not make sense. Therefore, I believe governments should prioritize solving Earth’s problems while continuing limited space research."
             ],
-            "words": 278,
+            "words": 319,
             "status": "reference"
           },
           "tags": [
             "government-spending"
           ],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "In my opinion, although …",
+              "purpose": "Nêu quan điểm",
+              "example": "In my opinion, although exploring space has benefits, tackling issues on our planet should be the priority."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does space research expand human knowledge, but it also produces technologies that can be applied in daily life, thereby improving society."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides helping ships navigate, satellites can provide early warnings of storms."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When fishing crews receive these warnings in time, they can return safely to port."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does space research expand human knowledge, but it also produces technologies that can be applied in daily life, thereby improving society."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that governments reduce poverty and improve healthcare first."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more resources are spent on basic needs, the more citizens will benefit directly."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although satellite images can reveal the extent of a flood, families still need food and shelter."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, space exploration can bring long-term benefits, but solving global issues on Earth is more urgent."
+            }
+          ]
         },
         {
           "id": "wt2-20",
@@ -461,17 +1525,73 @@
           "model": {
             "paragraphs": [
               "Government budgets are often limited, and how to use them best is a matter of debate. It is often argued that money for the arts is wasted and should be used for public services instead. While I agree that essential services should come first, I believe the arts also deserve support.",
-              "Those who criticize spending on the arts often point to more urgent needs. Not only does investment in healthcare and education save lives, but it also improves social equality, thereby creating a stronger nation. Rarely do people deny that building hospitals and schools is more practical than building theaters or museums. For example, in poor countries, free medical care, which is widely considered a basic human right, should be prioritized over art galleries. Furthermore, without proper public services, people cannot enjoy cultural activities. If governments had focused only on art in the past, many citizens would have been left without essential support.",
-              "On the other hand, cutting all funds for the arts would be a mistake. It is essential that societies preserve culture because it strengthens identity and pride. The more people enjoy music, literature, and paintings, the more they appreciate their heritage. In addition, not only does art provide entertainment, but it also educates and inspires creativity. Cultural festivals, which are widely considered important traditions, bring communities together and attract tourists. Without financial support, many of these events could disappear.",
+              "Those who criticize spending on the arts often point to more urgent needs. Not only does investment in healthcare and education save lives, but it also improves social equality, thereby creating a stronger nation. Besides paying for medical supplies, public funds can cover the cost of repairing unsafe schools. When a school roof leaks, even a short delay in repairs can disrupt lessons. Rarely do people deny that building hospitals and schools is more practical than building theaters or museums. For example, in poor countries, free medical care, which is widely considered a basic human right, should be prioritized over art galleries. Furthermore, without proper public services, people cannot enjoy cultural activities. If governments had focused only on art in the past, many citizens would have been left without essential support.",
+              "On the other hand, cutting all funds for the arts would be a mistake. It is essential that societies preserve culture because it strengthens identity and pride. The more people enjoy music, literature, and paintings, the more they appreciate their heritage. In addition, not only does art provide entertainment, but it also educates and inspires creativity. Cultural festivals, which are widely considered important traditions, bring communities together and attract tourists. Although large theatres may attract private sponsors, small community groups often depend on public grants. Without financial support, many of these events could disappear.",
               "In conclusion, public services should receive the largest share of funding, but the arts should not be ignored. In my opinion, governments should strike a balance, ensuring that people’s basic needs are met while also investing in cultural life."
             ],
-            "words": 271,
+            "words": 315,
             "status": "reference"
           },
           "tags": [
             "government-spending"
           ],
-          "guide": null
+          "guide": null,
+          "structures": [
+            {
+              "section": "intro",
+              "formula": "While I agree that …, I believe …",
+              "purpose": "Nêu quan điểm",
+              "example": "While I agree that essential services should come first, I believe the arts also deserve support."
+            },
+            {
+              "section": "body1",
+              "formula": "Not only + trợ động từ + S + V, but … also …",
+              "purpose": "Nhấn mạnh hai ý",
+              "example": "Not only does investment in healthcare and education save lives, but it also improves social equality, thereby creating a stronger nation."
+            },
+            {
+              "section": "body1",
+              "formula": "Besides + V-ing, S + V",
+              "purpose": "Bổ sung ý",
+              "example": "Besides paying for medical supplies, public funds can cover the cost of repairing unsafe schools."
+            },
+            {
+              "section": "body1",
+              "formula": "When S + V, S + V",
+              "purpose": "Nêu tình huống",
+              "example": "When a school roof leaks, even a short delay in repairs can disrupt lessons."
+            },
+            {
+              "section": "body1",
+              "formula": "…, thereby + V-ing",
+              "purpose": "Nêu kết quả",
+              "example": "Not only does investment in healthcare and education save lives, but it also improves social equality, thereby creating a stronger nation."
+            },
+            {
+              "section": "body2",
+              "formula": "It is essential that S + V nguyên mẫu",
+              "purpose": "Nêu điều cần thiết",
+              "example": "It is essential that societies preserve culture because it strengthens identity and pride."
+            },
+            {
+              "section": "body2",
+              "formula": "The more …, the + so sánh hơn …",
+              "purpose": "So sánh kép",
+              "example": "The more people enjoy music, literature, and paintings, the more they appreciate their heritage."
+            },
+            {
+              "section": "body2",
+              "formula": "Although S + V, S + V",
+              "purpose": "Nhượng bộ",
+              "example": "Although large theatres may attract private sponsors, small community groups often depend on public grants."
+            },
+            {
+              "section": "conclusion",
+              "formula": "In conclusion, S + V",
+              "purpose": "Tóm tắt ý chính",
+              "example": "In conclusion, public services should receive the largest share of funding, but the arts should not be ignored."
+            }
+          ]
         }
       ]
     }

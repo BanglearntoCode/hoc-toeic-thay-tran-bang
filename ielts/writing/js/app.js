@@ -3,7 +3,7 @@
 // Mã bài trên URL chỉ dùng để TRA trong danh mục đã kiểm tra, không bao giờ ghép thành đường dẫn file.
 // Mọi nội dung (đề, bài mẫu, bài viết học sinh) được chèn bằng textContent qua el(), không dùng innerHTML.
 import { WRITING_CONFIG as CFG, writingSyncOn } from './config.js?v=20261220w3';
-import { loadCatalog, loadStructures, usableGuide, modelOk, MODEL_LABELS, TASK_ID, DataError } from './data.js?v=20261220w3';
+import { loadCatalog, loadStructures, usableGuide, modelOk, lessonStructures, modelHighlights, MODEL_LABELS, TASK_ID, DataError } from './data.js?v=20261221w1';
 import * as W from './store.js?v=20261220w3';
 import * as Sync from './sync.js?v=20261220w3';
 import { countWords } from './words.mjs?v=20261220w3';
@@ -255,6 +255,25 @@ function renderList(r) {
   current = { leave() { off(); W.setListUi({ scrollY: window.scrollY }); } };
 }
 
+// Tô nổi bật các câu cho trước trong một đoạn mà KHÔNG đổi văn bản (textContent của kết quả = đoạn gốc).
+function markSentences(text, sentences) {
+  const hits = [];
+  for (const s of sentences) {
+    const i = text.indexOf(s);
+    if (i >= 0 && !hits.some((h) => i < h.end && i + s.length > h.start)) hits.push({ start: i, end: i + s.length });
+  }
+  hits.sort((a, b) => a.start - b.start);
+  const out = [];
+  let pos = 0;
+  for (const h of hits) {
+    if (h.start > pos) out.push(text.slice(pos, h.start));
+    out.push(el('mark', { class: 'iw-mark' }, text.slice(h.start, h.end)));
+    pos = h.end;
+  }
+  if (pos < text.length) out.push(text.slice(pos));
+  return out;
+}
+
 // ---------------------------------------------------------------- trang viết
 function renderWriter(l, { openHistory = false, flash = null } = {}) {
   const lr = learner();
@@ -477,7 +496,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
           wc < TARGET ? el('p', { class: 'ie-alert ie-alert-warn' }, `Bài chưa đạt ${TARGET} từ (mục tiêu tối thiểu khi luyện). Em vẫn có thể nộp để giáo viên chữa, hoặc viết thêm.`) : null,
           essay.length > CFG.ESSAY_MAX_CHARS ? el('p', { class: 'ie-alert ie-alert-warn' }, `Bài dài hơn ${CFG.ESSAY_MAX_CHARS.toLocaleString('vi-VN')} ký tự nên sẽ chỉ lưu trên máy, chưa gửi được tới giáo viên.`) : null,
           el('p', { class: 'ie-muted ie-small' }, lr.guest ? 'Chế độ khách: bài nộp chỉ lưu trên máy này, không gửi tới giáo viên.'
-            : syncOn ? 'Bài nộp được lưu trên máy rồi gửi tới giáo viên. Dàn ý và bài tham khảo không được gửi.'
+            : syncOn ? 'Bài nộp được lưu trên máy rồi gửi tới giáo viên. Dàn ý, khung cấu trúc và bài mẫu không được gửi.'
               : 'Bài nộp sẽ được lưu trên thiết bị này, chưa gửi tới giáo viên.'),
           el('p', { class: 'ie-muted ie-small' }, 'Sau khi nộp, em vẫn có thể viết lại thành một bản mới; bài nộp này được giữ nguyên.')),
         buttons: [{ label: wc < TARGET ? 'Vẫn nộp để giáo viên chữa' : 'Nộp bài', value: 'ok' }, { label: 'Viết tiếp', value: null, cls: 'btn-ghost' }],
@@ -564,13 +583,15 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
     const m = l.model;
     const ok = modelOk(m);
     const words = ok ? (Number.isInteger(m.words) ? m.words : countWords(m.paragraphs.join(' '))) : 0;
-    return el('details', { class: 'ie-card iw-tool iw-model' },
-      el('summary', {}, 'Xem bài tham khảo'),
+    const marks = ok ? modelHighlights(l) : [];
+    return el('details', { class: 'ie-card iw-tool iw-model', id: 'iw-model' },
+      el('summary', {}, 'Bài mẫu tham khảo', ok ? el('span', { class: 'iw-summary-note' }, ` · ${words} từ`) : null),
       ok ? [
-        el('p', { class: 'ie-muted ie-small' }, `Bài tham khảo · ${words} từ` + (words < TARGET ? ' · Bài tham khảo dưới 250 từ' : '') + '. Dùng để tham khảo cách triển khai, không tự điền vào bài của em.'),
-        m.paragraphs.map((p, i) => el('div', { class: 'iw-model-para' }, el('h4', {}, MODEL_LABELS[i]), el('p', { lang: 'en' }, p))),
+        el('p', { class: 'ie-muted ie-small' }, `Bài mẫu · ${words} từ` + (words < TARGET ? ' · dưới 250 từ' : '') + '. Dùng để tham khảo cách triển khai, không tự điền vào bài của em.'
+          + (marks.some((x) => x.length) ? ' Câu tô màu ở thân bài là các cấu trúc Besides, When, Although.' : '')),
+        m.paragraphs.map((p, i) => el('div', { class: 'iw-model-para' }, el('h4', {}, MODEL_LABELS[i]), el('p', { lang: 'en' }, markSentences(p, marks[i] || [])))),
         backToEssay(),
-      ] : el('p', { class: 'ie-muted' }, 'Bài tham khảo của đề này đang được cập nhật. Em vẫn viết, lưu và nộp bài bình thường.'));
+      ] : el('p', { class: 'ie-muted' }, 'Bài mẫu của đề này đang được cập nhật. Em vẫn viết, lưu và nộp bài bình thường.'));
   })();
   const guide = usableGuide(l.guide);
   const guideBox = guide ? el('details', { class: 'ie-card iw-tool' },
@@ -582,11 +603,25 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
   loadStructures().then((parts) => {
     if (!parts || dead) return;
     structBox.replaceChildren(el('details', { class: 'ie-card iw-tool' },
-      el('summary', {}, 'Cấu trúc câu tham khảo (dùng chung)'),
+      el('summary', {}, 'Bảng cấu trúc câu chung (mọi đề)'),
       el('p', { class: 'ie-muted ie-small' }, 'Tài liệu chung cho mọi đề. Không bắt buộc áp dụng.'),
       parts.map((p) => [el('h4', {}, p.label), el('ul', { class: 'iw-list iw-struct' }, p.rows.map((r) => el('li', {}, el('strong', {}, r[0]), r.slice(1).map((c) => el('span', { class: 'iw-pre' }, c)))))]),
       backToEssay()));
   });
+
+  // Khung 9 cấu trúc riêng của đề (lesson.structures), đặt ngay dưới đề, mặc định mở. Chỉ hiển thị, không đụng bài viết.
+  const lessonStruct = lessonStructures(l);
+  const lessonStructBox = el('details', { class: 'ie-card iw-tool iw-lstruct', id: 'iw-lstruct', open: true },
+    el('summary', {}, 'Cấu trúc tham khảo · 9 mẫu'),
+    lessonStruct ? [
+      el('p', { class: 'ie-muted ie-small iw-lstruct-note' }, 'Ký hiệu: S là chủ ngữ, V là động từ, V3 là quá khứ phân từ. Câu ví dụ lấy từ bài mẫu của chính đề này.'),
+      lessonStruct.map((g) => el('section', { class: 'iw-lstruct-group', 'aria-label': g.label },
+        el('h4', {}, g.label),
+        el('ol', { class: 'iw-lstruct-list' }, g.items.map((it) => el('li', { class: 'iw-lstruct-item' },
+          el('strong', { class: 'iw-lstruct-formula' }, it.formula),
+          el('span', { class: 'iw-lstruct-purpose' }, it.purpose),
+          el('span', { class: 'iw-lstruct-example', lang: 'en' }, it.example)))))),
+    ] : el('p', { class: 'ie-muted' }, 'Khung cấu trúc của đề này đang được cập nhật. Em vẫn viết, lưu và nộp bài bình thường.'));
 
   // ---- thanh dính + bố cục
   const promptPop = el('div', { class: 'iw-bar-prompt', id: 'iw-bar-prompt', hidden: true }, el('p', { lang: 'en' }, l.prompt));
@@ -620,7 +655,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
     if (a) alerts.append(el('div', { class: 'ie-alert ie-alert-ok iw-flash', role: 'status' },
       el('p', {}, el('strong', {}, `Đã nộp ${label(l)} lần ${a.attemptNo}`), ` · ${a.wordCount} từ.`),
       el('p', { class: 'iw-flash-sync' }, Sync.syncLabel(Sync.syncStateOf(a)).text),
-      el('p', { class: 'ie-small' }, 'Bài nộp nằm trong "Lịch sử nộp bài". Em có thể xem bài tham khảo, viết lại thành bản mới hoặc chọn đề khác.')));
+      el('p', { class: 'ie-small' }, 'Bài nộp nằm trong "Lịch sử nộp bài". Em có thể xem bài mẫu tham khảo, viết lại thành bản mới hoặc chọn đề khác.')));
   } else if (flash && flash.info) alerts.append(el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, flash.info));
 
   const editor = el('section', { class: 'ie-card iw-editor', 'aria-label': 'Bài viết của em' },
@@ -635,11 +670,15 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
 
   const tools = el('aside', { class: 'iw-tools', 'aria-label': 'Công cụ hỗ trợ (tùy chọn)' },
     el('details', { class: 'ie-card iw-tool', open: timer.on }, el('summary', {}, 'Đồng hồ (tùy chọn)'), timerBox),
-    outlineBox, guideBox, structBox, modelBox, historyBox,
+    outlineBox, structBox, historyBox,
     el('p', { class: 'iw-danger' }, el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => clearEssay() }, 'Xóa bài đang viết…')));
 
   root.replaceChildren(profileBar(() => route()), bar,
-    el('div', { class: 'iw-layout' }, promptCard, editor, tools));
+    el('div', { class: 'iw-layout' },
+      el('div', { class: 'iw-lead' }, promptCard, lessonStructBox, guideBox),
+      editor,
+      el('div', { class: 'iw-after' }, modelBox),
+      tools));
 
   ta.addEventListener('input', () => { updateCount(); changed(); });
   updateCount(); drawTimer(); drawHistory();

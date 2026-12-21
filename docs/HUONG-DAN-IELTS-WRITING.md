@@ -49,7 +49,7 @@ Kiểm tra: dùng một hồ sơ thử (ví dụ "Giáo viên thử", lớp IELT
 
 ## 5. Chạy thử trên máy
 ```bash
-node tools/kiem_tra_writing.mjs                 # kiểm tra 20 đề, 80 đoạn mẫu
+node tools/kiem_tra_writing.mjs                 # kiểm tra 20 đề, 80 đoạn mẫu, 180 mục cấu trúc
 python3 -m http.server 8000                     # từ thư mục cha của repo
 # mở http://localhost:8000/hoc-toeic-thay-tran-bang/ielts/writing/index.html#task-2
 ```
@@ -62,5 +62,12 @@ python3 -m http.server 8000                     # từ thư mục cha của repo
 ## 7. Việc cần giáo viên rà soát học liệu
 - Bài 10 (`wt2-10`, Job satisfaction and security): ghi chú nội bộ "Cần rà lại cách nêu đối tượng so sánh lợi và hại trong câu hỏi". Đề vẫn mở và nộp được như mọi bài; ghi chú không hiện cho học sinh.
 - Bài 14 (`wt2-14`): dòng cuối của gợi ý "Other methods (Chính phủ)" là `Naidasdif`, có vẻ gõ nhầm. Trang hiện nguyên văn dữ liệu; sửa trong `catalog.json` nếu cần.
-- 8 bài tham khảo dưới 250 từ (01, 06, 08, 09, 10, 11, 12, 17): trang ghi chú "Bài tham khảo dưới 250 từ".
-- `structures.json` là ghi chú thô (một số ô trống). Trang chỉ hiện các ô có nội dung, dưới tên "Cấu trúc câu tham khảo (dùng chung)".
+- Bài mẫu (bản 21/12/2026, đã bổ sung 3 câu Besides / When / Although mỗi đề) dài 275–319 từ; không còn bài dưới 250 từ.
+- `structures.json` là ghi chú thô dùng chung (một số ô trống). Trang chỉ hiện các ô có nội dung, trong mục phụ "Bảng cấu trúc câu chung (mọi đề)".
+
+## 8. Khung "Cấu trúc tham khảo · 9 mẫu" và bài mẫu theo từng đề
+- Mỗi đề trong `catalog.json` có `structures`: đúng 9 mục `{section, formula, purpose, example}`, `section` là `intro`, `body1`, `body2`, `conclusion` (ứng với `model.paragraphs[0..3]`). `example` phải nằm nguyên văn trong đoạn tương ứng.
+- Trang viết hiện khung ngay dưới đề (mặc định mở, thu gọn được), nhóm theo 4 đoạn, giữ thứ tự trong JSON. Dữ liệu lỗi thì báo ngắn "đang được cập nhật", không lấy bảng chung hay đề khác thay thế.
+- "Bài mẫu tham khảo" nằm dưới vùng viết, mặc định đóng, có số từ; các câu Besides / When / Although ở thân bài được tô màu theo `structures` của chính đề.
+- Khung và bài mẫu chỉ để xem: không điền vào ô viết, không tính vào số từ, không gửi lên Apps Script.
+- Sửa dữ liệu xong chạy `node tools/kiem_tra_writing.mjs` (kiểm 180 mục, 80 đoạn, example nằm trong đúng đoạn, số từ tách khoảng trắng bằng `model.words`).

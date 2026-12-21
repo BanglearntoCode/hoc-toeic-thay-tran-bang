@@ -30,6 +30,35 @@ export function lessonProblems(l) {
 export function modelOk(m) {
   return !!m && Array.isArray(m.paragraphs) && m.paragraphs.length === 4 && m.paragraphs.every(str);
 }
+export const STRUCT_SECTIONS = [['intro', 'Introduction', 0], ['body1', 'Body 1', 1], ['body2', 'Body 2', 2], ['conclusion', 'Conclusion', 3]];
+/** Khung 9 cấu trúc riêng của từng đề (lesson.structures). Trả về 4 nhóm theo Introduction → Conclusion,
+ *  mỗi nhóm giữ thứ tự tương đối trong JSON. Dữ liệu lỗi (không đủ 9 mục, thiếu trường, section lạ,
+ *  thiếu nhóm) → null: trang báo ngắn, KHÔNG thay bằng bảng dùng chung hay ví dụ của đề khác. */
+export function lessonStructures(l) {
+  const s = l && l.structures;
+  if (!Array.isArray(s) || s.length !== 9) return null;
+  const groups = STRUCT_SECTIONS.map(([key, label, para]) => ({ key, label, para, items: [] }));
+  for (const x of s) {
+    if (!x || !str(x.formula) || !str(x.purpose) || !str(x.example)) return null;
+    const g = groups.find((gr) => gr.key === x.section);
+    if (!g) return null;
+    g.items.push({ formula: x.formula, purpose: x.purpose, example: x.example });
+  }
+  return groups.every((g) => g.items.length) ? groups : null;
+}
+/** Câu cần làm nổi bật trong bài mẫu: các cấu trúc Besides / When / Although ở Body 1, Body 2,
+ *  theo đúng section ghi trong dữ liệu từng đề. Trả về mảng 4 phần tử (theo đoạn), mỗi phần tử là danh sách câu. */
+export function modelHighlights(l) {
+  const out = [[], [], [], []];
+  const groups = lessonStructures(l);
+  if (!groups) return out;
+  for (const g of groups) {
+    if (g.key !== 'body1' && g.key !== 'body2') continue;
+    for (const it of g.items) if (/^(Besides|When|Although)\b/.test(it.formula.trim())) out[g.para].push(it.example);
+  }
+  return out;
+}
+
 /** Gợi ý theo bài: chỉ giữ phần có dữ liệu thật, không tự sinh. */
 export function usableGuide(g) {
   if (!g || typeof g !== 'object') return null;
