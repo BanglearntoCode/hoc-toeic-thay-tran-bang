@@ -43,8 +43,9 @@
 .iw-bar-prompt { max-height: 40vh; overflow-y: auto; border-top: 1px solid var(--border); margin-top: 6px; padding: 8px 4px 2px; }
 .iw-bar-prompt p { margin: 0; white-space: pre-line; }
 
-.iw-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "prompt editor" "tools editor"; grid-template-rows: auto 1fr; gap: 14px; align-items: start; }
-.iw-prompt { grid-area: prompt; }
+.iw-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "lead editor" "tools after"; grid-template-rows: auto 1fr; gap: 14px; align-items: start; }
+.iw-lead { grid-area: lead; display: grid; gap: 14px; min-width: 0; }
+.iw-after { grid-area: after; display: grid; gap: 10px; min-width: 0; }
 .iw-editor { grid-area: editor; position: sticky; top: calc(var(--header-h) + 70px); display: flex; flex-direction: column; gap: 8px; }
 .iw-tools { grid-area: tools; display: grid; gap: 10px; }
 .iw-h1 { margin: 2px 0 8px; font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
@@ -76,6 +77,16 @@
 .iw-list { margin: 0; padding-left: 18px; }
 .iw-struct li { margin-bottom: 6px; }
 .iw-struct li span { display: block; color: var(--muted); }
+/* Khung 9 cấu trúc riêng của từng đề: các mục xếp dọc, không cuộn ngang trên điện thoại */
+.iw-summary-note { font-weight: 500; color: var(--muted); }
+.iw-lstruct-note { margin: 0 0 4px; }
+.iw-lstruct-group h4 { margin: 12px 0 6px; }
+.iw-lstruct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.iw-lstruct-item { display: grid; gap: 3px; padding: 9px 12px; border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 0 10px 10px 0; background: #fff; overflow-wrap: anywhere; }
+.iw-lstruct-formula { font-weight: 700; }
+.iw-lstruct-purpose { color: var(--muted); font-size: .92rem; }
+.iw-lstruct-example { font-style: italic; line-height: 1.6; }
+.iw-mark { background: #fff1b8; color: inherit; padding: 0 1px; border-radius: 3px; box-shadow: inset 0 -2px 0 #f0c419; }
 .iw-attempts { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
 .iw-attempt { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 .iw-attempt.is-new { border-color: var(--ok); background: #f6fbf7; }
@@ -89,7 +100,7 @@
 
 @media (max-width: 1080px) { .iw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
-  .iw-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "prompt" "editor" "tools"; grid-template-rows: none; }
+  .iw-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lead" "editor" "after" "tools"; grid-template-rows: none; }
   .iw-editor { position: static; }
   .iw-essay { height: auto; min-height: 55vh; }
   .iw-filters { grid-template-columns: 1fr 1fr; }
@@ -106,4 +117,4 @@
   .iw-body .ie-topnav a:first-child { display: none; }   /* logo đã dẫn về Trang chủ (giống IELTS Listening) */
 }
 @media (max-width: 420px) { .iw-filters { grid-template-columns: 1fr; } }
-@media print { .iw-bar, .iw-tools, .iw-actions, .site-header, .site-footer { display: none; } .iw-layout { display: block; } }
+@media print { .iw-bar, .iw-tools, .iw-after, .iw-actions, .site-header, .site-footer { display: none; } .iw-layout { display: block; } }
