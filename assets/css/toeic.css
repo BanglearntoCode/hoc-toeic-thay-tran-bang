@@ -719,3 +719,177 @@ body.p7-noscroll { overflow: hidden; }
 .toeic-page .tsub-msg { flex: 1 1 220px; }
 @keyframes tsub-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .toeic-page .tsub-status.is-sending .tsub-dot { animation: none; } }
+
+/* =====================================================================
+ * LISTENING PART 3 + PART 4 – BỐ CỤC "MỘT MÀN HÌNH" (3 câu của một hội thoại / bài nói xếp ngang)
+ * body.p3-wide chỉ do parts/part-3.js và parts/part-4.js bật ở màn hình làm bài và chữa bài,
+ * nên mọi quy tắc dưới đây không chạm tới Part 1, 2, 5–7, IELTS hay các khóa khác.
+ * Không dùng transform/zoom; nội dung quá dài thì trang cuộn dọc tự nhiên.
+ * ===================================================================== */
+.toeic-page.p3-wide .toeic-main { width: 96%; max-width: 1800px; padding: 8px clamp(16px, 1.4vw, 24px) 20px; }
+.toeic-page.p3-wide .toeic-breadcrumb { margin: 0 0 6px; font-size: .85rem; }
+.toeic-page.p3-wide .toeic-practice { padding: 10px clamp(12px, 1.1vw, 20px) 14px; }
+
+/* Đầu trang làm bài: một hàng gọn */
+.toeic-page.p3-wide .p1-head { gap: 6px 14px; margin-bottom: 8px; }
+.toeic-page.p3-wide .p1-back { min-height: 36px; padding: 6px 12px; font-size: .9rem; }
+.toeic-page.p3-wide .p1-head-text { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.toeic-page.p3-wide .p1-title { font-size: 1.2rem; }
+.toeic-page.p3-wide .p1-subtitle { font-size: .88rem; }
+.toeic-page.p3-wide .p3-resume { margin: 0 0 0 auto; padding: 5px 12px; font-size: .85rem; border-radius: 999px; }
+.toeic-page.p3-wide .p2-nokey, .toeic-page.p3-wide .p2-store-note { margin: 0 0 8px; }
+
+/* Thanh audio: hàng 1 = Bắt đầu · audio · tốc độ · âm lượng; hàng 2 = chế độ nghe · tự chuyển · tiến độ · hướng dẫn */
+.toeic-page.p3-wide .p3-player { padding: 8px 12px; margin-bottom: 10px; }
+.toeic-page.p3-wide .p3-player .p1-audio-row { flex-wrap: nowrap; gap: 8px 12px; }
+.toeic-page.p3-wide .p3-player .p1-start { min-height: 40px; padding: 8px 16px; white-space: nowrap; flex-shrink: 0; }
+.toeic-page.p3-wide .p3-player .p1-audio-el { flex: 1 1 auto; height: 40px; }
+.toeic-page.p3-wide .p3-player .p1-speed-wrap { flex-shrink: 0; white-space: nowrap; font-size: .85rem; }
+.toeic-page.p3-wide .p3-player .p1-speed { min-height: 36px; padding: 5px 8px; font-size: .88rem; }
+.toeic-page.p3-wide .p3-vol-wrap input { width: clamp(70px, 7vw, 110px); }
+.toeic-page.p3-wide .p3-bar2 { display: flex; align-items: center; gap: 6px 12px; margin-top: 6px; }
+.toeic-page.p3-wide .p3-audio-extra { flex: 1 1 auto; min-width: 0; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 18px; }
+.toeic-page.p3-wide .p3-modes { flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+.toeic-page.p3-wide .p3-modes legend { float: left; margin: 0; font-size: .85rem; color: var(--muted); }
+.toeic-page.p3-wide .p3-check { min-height: 32px; font-size: .92rem; }
+.toeic-page.p3-wide .p3-mode-row { margin: 0; gap: 2px 12px; }
+.toeic-page.p3-wide .p3-seg-btn { min-height: 34px; padding: 4px 12px; font-size: .88rem; }
+.toeic-page.p3-wide .p3-bar-counter { margin: 0 0 0 auto; font-weight: 700; font-size: .92rem; white-space: nowrap; }
+.toeic-page.p3-wide .p3-info { position: relative; flex-shrink: 0; }
+.toeic-page.p3-wide .p3-info-btn {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 10px 2px 4px;
+  border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: .85rem; font-weight: 600; color: var(--muted);
+}
+.toeic-page.p3-wide .p3-info-btn::-webkit-details-marker { display: none; }
+.toeic-page.p3-wide .p3-info-btn:hover, .toeic-page.p3-wide .p3-info[open] .p3-info-btn { border-color: var(--red); color: var(--red); }
+.toeic-page.p3-wide .p3-info-btn:focus-visible { outline: 3px solid rgba(204, 0, 16, .45); outline-offset: 2px; }
+.toeic-page.p3-wide .p3-info-i {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--red-soft); color: var(--red); font: italic 800 .9rem Georgia, "Times New Roman", serif;
+}
+.toeic-page.p3-wide .p3-info-pop {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 25; width: min(440px, 88vw); display: grid; gap: 8px;
+  padding: 12px 14px; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 28px rgba(20, 20, 30, .16);
+  font-size: .9rem; line-height: 1.45;
+}
+.toeic-page.p3-wide .p3-info-pop p, .toeic-page.p3-wide .p3-info-pop .p1-audio-hint { margin: 0; font-size: .9rem; color: var(--text); }
+
+/* Khung hội thoại: thanh tiêu đề (tên · đã trả lời · 01–10 · trước/sau) rồi 3 cột câu hỏi */
+.toeic-page.p3-wide .p3-group { border: 0; padding: 0; background: transparent; }
+.toeic-page.p3-wide .p3-gbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; padding: 6px 10px;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+}
+.toeic-page.p3-wide .p3-gbar-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; min-width: 0; }
+.toeic-page.p3-wide .p3-group-title { margin: 0; font-size: 1.08rem; font-weight: 800; white-space: nowrap; }
+.toeic-page.p3-wide .p3-group-done { font-size: .88rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.toeic-page.p3-wide .p3-group-done.is-done { color: var(--ok); }
+.toeic-page.p3-wide .p3-gnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0; flex: 1 1 auto; }
+.toeic-page.p3-wide .p3-gnav-btn {
+  position: relative; min-width: 46px; min-height: 40px; padding: 2px 6px; line-height: 1.1; border-width: 1.5px; border-radius: 9px; font-size: .92rem;
+}
+.toeic-page.p3-wide .p3-gnav-btn small { font-size: .7rem; }
+.toeic-page.p3-wide .p3-gnav-btn:hover { border-color: var(--red); }
+.toeic-page.p3-wide .p3-gnav-btn.is-partial { border-color: #f3b4b9; border-style: dashed; background: #fffafa; }
+.toeic-page.p3-wide .p3-gnav-btn.is-done { border-color: #f3b4b9; background: var(--red-soft); color: var(--red-dark); }
+.toeic-page.p3-wide .p3-gnav-btn.is-done small { color: var(--red-dark); }
+.toeic-page.p3-wide .p3-gnav-btn.is-current { border-style: solid; border-color: var(--red); box-shadow: 0 0 0 2px var(--red) inset; }
+.toeic-page.p3-wide .p3-gnav-btn.is-playing::after {
+  content: "♪"; position: absolute; top: -7px; right: -6px; width: 17px; height: 17px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--red); color: #fff; font-size: .62rem; line-height: 1; box-shadow: 0 0 0 2px #fff;
+}
+.toeic-page.p3-wide .p3-gbar-pager { display: flex; gap: 6px; flex-shrink: 0; }
+.toeic-page.p3-wide .p3-gbar-btn { min-height: 38px; padding: 6px 14px; font-size: .92rem; }
+.toeic-page.p3-wide .p3-pager { display: none; }
+
+/* Ba câu hỏi xếp ngang */
+.toeic-page.p3-wide .p3-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px clamp(10px, 1vw, 16px); align-items: stretch; width: 100%; }
+.toeic-page.p3-wide .p3-q {
+  display: flex; flex-direction: column; gap: 7px; min-width: 0; margin: 0; padding: clamp(12px, 1vw, 16px);
+  background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 1px 3px rgba(16, 24, 40, .06);
+}
+.toeic-page.p3-wide .p3-q.is-answered { border-color: #f3b4b9; }
+.toeic-page.p3-wide .p3-q-head { display: block; margin-bottom: 3px; }
+.toeic-page.p3-wide .p3-q-tools { float: right; display: flex; gap: 4px; margin: -4px -6px 2px 8px; }
+.toeic-page.p3-wide .p3-q-text { margin: 0; min-width: 0; font-size: clamp(1.0625rem, .98rem + .2vw, 1.1875rem); line-height: 1.38; font-weight: 700; overflow-wrap: break-word; }
+.toeic-page.p3-wide .p3-q-num { color: var(--red); font-weight: 800; }
+.toeic-page.p3-wide .p3-clear, .toeic-page.p3-wide .p3-flag {
+  width: auto; min-width: 32px; height: 32px; min-height: 32px; padding: 0 8px; gap: 4px; border-radius: 8px;
+  font-size: .8rem; font-weight: 700; line-height: 1;
+}
+.toeic-page.p3-wide .p3-flag { border-width: 1.5px; font-size: .82rem; }
+.toeic-page.p3-wide .p3-clear-icon { font-size: .85rem; }
+.toeic-page.p3-wide .p3-q:not(.is-answered) .p3-clear { opacity: .5; }
+.toeic-page.p3-wide .p3-opts { display: grid; gap: 7px; }
+.toeic-page.p3-wide .p3-opt {
+  min-height: 44px; padding: 8px 10px; gap: 10px; border: 1.5px solid #E5E7EB; border-radius: 10px; background: #fff;
+  font-size: clamp(1rem, .94rem + .15vw, 1.0625rem); line-height: 1.35; transition: background-color .12s, border-color .12s;
+}
+.toeic-page.p3-wide .p3-opt:hover { border-color: #f3a6ab; background: #fffafa; }
+.toeic-page.p3-wide .p3-opt-letter { width: 28px; height: 28px; border-width: 1.5px; border-color: #D0D5DD; color: var(--muted); font-size: .9rem; }
+.toeic-page.p3-wide .p3-opt:has(input:checked) { border-color: var(--red); background: var(--red-soft); box-shadow: inset 0 0 0 1px var(--red); }
+.toeic-page.p3-wide .p3-opt input:checked + .p3-opt-letter { background: var(--red); border-color: var(--red); color: #fff; }
+.toeic-page.p3-wide .p3-opt-text { overflow-wrap: break-word; }
+.toeic-page.p3-wide .p1-submit-row { margin-top: 12px; }
+.toeic-page.p3-wide .p3-status { margin-top: 14px; }
+
+/* Đáp án A–D của 3 cột thẳng hàng: thẻ câu hỏi dùng subgrid (1 hàng câu hỏi + 4 hàng đáp án) */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 900px) {
+    .toeic-page.p3-wide .p3-group-body.p3-cols { row-gap: 7px; }
+    .toeic-page.p3-wide .p3-group-body .p3-q { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 7px; }
+    .toeic-page.p3-wide .p3-group-body .p3-opts { grid-row: span 4; grid-template-rows: subgrid; }
+  }
+}
+
+/* Chữa bài: 3 câu xếp ngang, lời thoại chung bên dưới */
+.toeic-page.p3-wide .p3-rq-grid { margin-top: 10px; align-items: start; }
+.toeic-page.p3-wide .p3-rq-grid .p3-rq { margin: 0; min-width: 0; background: #fff; }
+.toeic-page.p3-wide .p3-rq-grid .p3-rq.is-wrong { background: #fffafa; }
+.toeic-page.p3-wide .p3-rq-grid .p3-q-text { font-size: 1.05rem; }
+.toeic-page.p3-wide .p3-rgroup .p3-transcript { margin-top: 12px; }
+
+/* Thu gọn nhãn phụ khi chiều ngang hẹp hơn */
+@media (max-width: 1499px) {
+  .toeic-page.p3-wide .p3-q-tools .p3-btn-text { display: none; }
+  .toeic-page.p3-wide .p3-clear, .toeic-page.p3-wide .p3-flag { width: 32px; padding: 0; }
+}
+@media (max-width: 1279px) {
+  .toeic-page.p3-wide .p3-more, .toeic-page.p3-wide .p3-info-label { display: none; }
+  .toeic-page.p3-wide .p3-info-btn { padding: 2px 4px; }
+  .toeic-page.p3-wide .p3-modes legend {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+  }
+}
+/* Laptop thấp: header trang gọn hơn để dành chỗ cho câu hỏi (chỉ ở trang làm bài Part 3) */
+@media (min-width: 761px) and (max-height: 820px) {
+  .toeic-page.p3-wide { --header-h: 56px; }
+  .toeic-page.p3-wide .site-header .logo img { width: 140px; }
+  .toeic-page.p3-wide .toeic-breadcrumb { display: none; }
+}
+/* Máy tính bảng: 2 cột */
+@media (max-width: 899px) {
+  .toeic-page.p3-wide .p3-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .toeic-page.p3-wide .toeic-main { width: 100%; padding: 8px 10px 16px; }
+  .toeic-page.p3-wide .toeic-practice { padding: 10px; }
+  .toeic-page.p3-wide .p3-player .p1-audio-row { flex-wrap: wrap; }
+  .toeic-page.p3-wide .p3-player .p1-audio-el { flex-basis: 100%; order: 2; }
+  .toeic-page.p3-wide .p3-player .p1-start { order: 1; }
+  .toeic-page.p3-wide .p3-player .p1-speed-wrap { order: 3; }
+  .toeic-page.p3-wide .p3-bar2 { align-items: flex-start; }
+  .toeic-page.p3-wide .p3-audio-extra { gap: 0 12px; }
+  .toeic-page.p3-wide .p3-modes { flex-wrap: nowrap; gap: 0 12px; }
+  .toeic-page.p3-wide .p3-check { font-size: .88rem; min-height: 30px; }
+  .toeic-page.p3-wide .p3-bar-counter { margin: 0; }
+  .toeic-page.p3-wide .p3-gnav { order: 3; flex-basis: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .toeic-page.p3-wide .p3-gbar-pager { margin-left: auto; }
+  .toeic-page.p3-wide .p3-resume { margin: 0; }
+}
+/* Điện thoại: 1 cột, cuộn dọc tự nhiên, nút chuyển hội thoại thêm ở cuối */
+@media (max-width: 639px) {
+  .toeic-page.p3-wide .p3-cols { grid-template-columns: 1fr; }
+  .toeic-page.p3-wide .p3-pager { display: flex; margin-top: 10px; }
+  .toeic-page.p3-wide .p3-opt { min-height: 48px; }
+}
