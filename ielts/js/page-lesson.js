@@ -2,13 +2,15 @@
 //   lesson.html?p=<passage>&l=<lessonId>                 làm bài (tiếp tục bản nháp nếu có, nếu không: màn hình bắt đầu)
 //   lesson.html?p=<passage>&l=<lessonId>&start=1         màn hình bắt đầu (làm lại)
 //   lesson.html?p=<passage>&l=<lessonId>&view=review[&a=<attemptId>]   xem lại lần nộp
-import { score } from './grading.mjs';
-import { loadLesson, DataError, allQuestions } from './catalog.js';
+import { score as scoreP1 } from './grading.mjs';
+// Passage 2/3: chấm bằng score() của gói dữ liệu (có xử lý cặp choose_two không theo thứ tự). Passage 1 giữ bộ chấm cũ.
+import { score as scoreP23 } from './grading-p23.mjs';
+import { loadLesson, DataError, allQuestions } from './catalog.js?v=20261220j1';
 import * as S from './store.js';
 import * as Sync from './sync.js';
 import { chooseProfile } from './profile.js';
-import { PassageView } from './passage-view.js';
-import { renderGroups } from './renderers.js';
+import { PassageView } from './passage-view.js?v=20261220j1';
+import { renderGroups, syncInputs } from './renderers.js?v=20261220j1';
 import { el, $, $$, modal, closeAllModals, toast, errorCard, icon, param, fmtClock, fmtDuration, fmtDate, pct, typeLabel } from './ui.js';
 
 const root = document.getElementById('ie-root');
@@ -17,6 +19,11 @@ const listHref = 'passage.html?p=' + encodeURIComponent(P);
 const selfHref = (extra) => 'lesson.html?p=' + encodeURIComponent(P) + '&l=' + encodeURIComponent(L) + (extra || '');
 
 let ctx = null;        // { lesson, meta, passage, profile }
+const score = (lesson, answers) => (Number(lesson.passageNumber) >= 2 ? scoreP23 : scoreP1)(lesson, answers);
+const cambridge = (l) => (Number.isInteger(l.book) && Number.isInteger(l.test) ? `Cambridge ${l.book} · Test ${l.test}` : '');
+/** Nội dung của một mã phương án (multiple_choice: q.options; matching/choose_two: g.optionLabels). */
+const optText = (g, q, code) => (g.type === 'matching_information' ? '' : (q.options && q.options[code]) || (g.optionLabels && g.optionLabels[code]) || '');
+const withText = (g, q, code) => { const t = code ? optText(g, q, code) : ''; return t && t !== code ? `${code} – ${t}` : code; };
 let active = null;     // phiên đang hiển thị (Player hoặc Review) để dọn dẹp listener
 
 function setRoot(...nodes) {
@@ -87,7 +94,7 @@ function showStart(existing, stale) {
     el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '../index.html' }, 'Trang chủ'), ' / ', el('a', { href: 'index.html' }, 'IELTS'), ' / ',
       el('a', { href: 'reading.html' }, 'Reading'), ' / ', el('a', { href: listHref }, ctx.passage.title)),
     el('div', { class: 'ie-card ie-start' },
-      el('p', { class: 'ie-eyebrow' }, 'IELTS Academic Reading · ' + ctx.passage.title),
+      el('p', { class: 'ie-eyebrow' }, 'IELTS Academic Reading · ' + ctx.passage.title + (cambridge(lesson) ? ' · ' + cambridge(lesson) : '')),
       el('h1', {}, lesson.title),
       el('ul', { class: 'ie-facts' }, el('li', {}, `${lesson.questionCount} câu`), el('li', {}, `${mins} phút đề xuất`), el('li', {}, types.join(' · '))),
       el('p', { class: 'ie-muted' }, 'Học sinh: ', el('strong', {}, profile.name), ' · Lớp ', el('strong', {}, profile.classCode),
@@ -306,7 +313,7 @@ class Player {
     const q = this.qPane.querySelector(`[data-qid="${CSS.escape(id)}"]`);
     if (!q) return;
     q.scrollIntoView({ block: 'center' });
-    const f = q.querySelector('input:checked') || q.querySelector('input');
+    const f = q.querySelector('input:checked') || q.querySelector('input, select');
     if (f) f.focus({ preventScroll: true });
     this.setCurrent(id);
   }
@@ -356,8 +363,11 @@ class Player {
     let other; try { other = JSON.parse(e.newValue); } catch (err) { return; }
     if (!other || other.attemptId !== this.d.attemptId) { this.finalizing = true; this.destroy(); toast('Bài này vừa được làm mới ở một tab khác.'); route(); return; }
     // Đồng bộ câu trả lời/đánh dấu từ tab khác (giữ vị trí cuộn và tab của tab này)
-    Object.assign(this.d, { answers: other.answers || {}, flags: other.flags || {}, highlights: other.highlights || [], paused: other.paused, elapsedMs: other.elapsedMs, runningSince: other.runningSince, updatedAt: other.updatedAt });
-    $$('input[data-qid]', this.qPane).forEach((i) => { const v = this.d.answers[i.dataset.qid] || ''; if (i.type === 'radio') i.checked = v === i.value; else if (document.activeElement !== i) i.value = v; });
+    // Cập nhật tại chỗ (không thay object) để mọi ô trả lời, kể cả nhóm chọn hai, đọc đúng dữ liệu mới.
+    const refill = (obj, src) => { for (const k of Object.keys(obj)) Reflect.deleteProperty(obj, k); Object.assign(obj, src || {}); };
+    refill(this.d.answers, other.answers); refill(this.d.flags, other.flags);
+    Object.assign(this.d, { highlights: other.highlights || [], paused: other.paused, elapsedMs: other.elapsedMs, runningSince: other.runningSince, updatedAt: other.updatedAt });
+    syncInputs(this.qPane, this.d.answers);
     $$('[data-flag]', this.qPane).forEach((b) => { const on = !!this.d.flags[b.dataset.flag]; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     this.pv.highlights = this.d.highlights; ctx.lesson.paragraphs.forEach((p) => this.pv.paint(p.id)); this.pv.renderNotes();
     this.updateNav();
@@ -391,6 +401,7 @@ class Player {
       attempt = {
         v: 2, kind: 'full', attemptId: d.attemptId, attemptNo: prev.length + 1, profileId: profile.id, name: profile.name, classCode: profile.classCode,
         skill: 'reading', passageId: P, lessonId: lesson.id, lessonTitle: lesson.title, revision: d.revision, mode: d.mode,
+        ...(Number.isInteger(lesson.book) && Number.isInteger(lesson.test) ? { book: lesson.book, test: lesson.test } : {}),
         startedAt: d.startedAt, submittedAt: new Date(d.mode === 'test' && reason === 'timeout' ? Math.min(now, d.deadline) : now).toISOString(),
         durationSec: Math.max(0, Math.round(durationSec)), submitReason: reason, answers, flags: d.flags, highlights: d.highlights, result,
       };
@@ -525,7 +536,7 @@ class Review {
       el('h3', { class: 'ie-h3' }, 'Kết quả theo dạng câu hỏi'),
       el('table', { class: 'ie-type-table' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Dạng câu'), el('th', { scope: 'col' }, 'Đúng'), el('th', { scope: 'col' }, 'Tỉ lệ'))),
         el('tbody', {}, Object.entries(byType).map(([t, v]) => el('tr', {}, el('th', { scope: 'row' }, typeLabel(t)), el('td', {}, `${v.c}/${v.n}`), el('td', {}, pct(v.c, v.n) + '%'))))),
-      el('p', { class: 'ie-muted ie-small' }, 'Điểm luyện tập Passage 1 tính 1 điểm mỗi câu, không quy đổi band IELTS. Đây là tài liệu luyện tập, không phải đáp án chính thức.'),
+      el('p', { class: 'ie-muted ie-small' }, `Điểm luyện tập ${ctx.passage.title} tính 1 điểm mỗi câu, không quy đổi band IELTS. Đây là tài liệu luyện tập, không phải đáp án chính thức.`),
       el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn', onclick: () => this.show('review') }, 'Xem chữa bài'), el('a', { class: 'btn btn-ghost', href: listHref }, 'Về danh sách bài')),
     ];
   }
@@ -541,30 +552,75 @@ class Review {
     const fbtn = (v, label) => el('label', { class: 'ie-chip-radio' }, el('input', { type: 'radio', name: 'ie-filter', value: v, checked: filter === v, onchange: () => { this.filter = v; this.show('review'); } }), label);
     return [
       el('fieldset', { class: 'ie-filter' }, el('legend', { class: 'ie-sr' }, 'Lọc câu'), fbtn('all', 'Tất cả'), fbtn('wrong', 'Câu sai'), fbtn('blank', 'Câu bỏ trống')),
-      items.length ? el('ol', { class: 'ie-review-list' }, items.map(({ g, q }) => this.reviewItem(g, q, rows[q.id] || { status: 'blank' })))
+      items.length ? el('ol', { class: 'ie-review-list' }, this.reviewItems(items, rows))
         : el('p', { class: 'ie-muted' }, filter === 'blank' ? 'Không có câu bỏ trống.' : 'Không có câu sai.'),
     ];
   }
 
-  reviewItem(g, q, row) {
-    const a = this.a, [label, cls] = STATUS[row.status] || STATUS.blank;
-    const mine = String(a.answers[q.id] || '').trim();
+  /** Danh sách mục chữa bài; cặp choose_two gộp thành một mục (một lần cho mỗi nhóm). */
+  reviewItems(items, rows, answers) {
+    const done = new Set();
+    return items.map(({ g, q }) => {
+      if (g.type !== 'choose_two') return this.reviewItem(g, q, rows[q.id] || { status: 'blank' }, answers);
+      if (done.has(g.id)) return null;
+      done.add(g.id);
+      return this.pairItem(g, rows, answers);
+    }).filter(Boolean);
+  }
+
+  /** Chữa cặp chọn hai: đáp án theo thứ tự bất kỳ (unorderedAnswers), lời giải gắn theo MÃ chuẩn, không theo vị trí em chọn. */
+  pairItem(g, rows, answers) {
+    const src = answers || this.a.answers;
+    const qs = g.questions.filter((q) => rows[q.id]).sort((x, y) => x.number - y.number);
+    const mine = qs.map((q) => String(src[q.id] || '').trim()).filter(Boolean);
+    const ok = qs.filter((q) => rows[q.id].status === 'correct').length;
+    const cls = ok === qs.length ? 'is-correct' : mine.length ? 'is-wrong' : 'is-blank';
+    const all = g.questions.slice().sort((x, y) => x.number - y.number);
+    const keyOf = Object.fromEntries(all.map((q) => [q.acceptedAnswers[0], q]));
+    const codes = g.unorderedAnswers && g.unorderedAnswers.length ? g.unorderedAnswers : all.map((q) => q.acceptedAnswers[0]);
+    return el('li', { class: 'ie-ritem ie-ritem-pair ' + cls, id: 'ie-r-' + qs[0].number, 'data-number': qs[0].number, 'data-pair': g.id },
+      qs.slice(1).map((q) => el('span', { class: 'ie-anchor', id: 'ie-r-' + q.number, 'data-number': q.number })),
+      el('div', { class: 'ie-ritem-head' }, el('span', { class: 'ie-qnum' }, qs.map((q) => q.number).join('–')),
+        el('span', { class: 'ie-badge ' + cls }, `Đúng ${ok}/${qs.length}`), el('span', { class: 'ie-muted ie-small' }, typeLabel(g.type))),
+      el('p', { class: 'ie-ritem-prompt', lang: 'en' }, g.stem || qs[0].prompt),
+      el('dl', { class: 'ie-ritem-ans' },
+        el('dt', {}, 'Em chọn'), el('dd', { class: 'ie-pair-mine' }, mine.length ? mine.map((c) => el('div', {}, withText(g, all[0], c))) : '(bỏ trống)'),
+        el('dt', {}, 'Đáp án (thứ tự bất kỳ)'), el('dd', {}, codes.map((c) => el('div', {}, el('strong', {}, c), ' – ', optText(g, all[0], c))))),
+      el('p', { class: 'ie-muted ie-small' }, 'Mỗi phương án đúng được 1 điểm, không phụ thuộc thứ tự em chọn.'),
+      codes.map((c) => {
+        const q = keyOf[c]; if (!q) return null;
+        return el('div', { class: 'ie-pair-explain', 'data-code': c }, el('p', { class: 'ie-explain' }, el('strong', {}, c + ': '), q.explanationVi || ''), this.evidenceRow(q));
+      }));
+  }
+
+  evidenceRow(q) {
     const ev = q.evidence || {};
+    if (!ev.quote) return null;
     const isContext = ev.role === 'context';
+    return el('div', { class: 'ie-ev-row' },
+      el('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: () => this.showEvidence(q) }, isContext ? 'Xem đoạn liên quan' : 'Xem bằng chứng'),
+      isContext ? el('p', { class: 'ie-muted ie-small' }, 'Đoạn liên quan: bài đọc không nêu thông tin cần để kết luận câu này. Đoạn được tô là nơi cần đối chiếu, không phải bằng chứng phủ định.') : null,
+      ev.verification === 'auto_selected' ? el('p', { class: 'ie-muted ie-small ie-ev-auto' }, 'Trích đoạn gợi ý để tìm đúng đoạn văn, do máy chọn và chưa được giáo viên duyệt.') : null);
+  }
+
+  reviewItem(g, q, row, answers) {
+    const a = this.a, [label, cls] = STATUS[row.status] || STATUS.blank;
+    const mine = String((answers || a.answers)[q.id] || '').trim();
     const [first, ...others] = q.acceptedAnswers;
+    const coded = g.options && g.options.length;
+    const firstText = optText(g, q, first);
     return el('li', { class: 'ie-ritem ' + cls, id: 'ie-r-' + q.number, 'data-number': q.number },
       el('div', { class: 'ie-ritem-head' }, el('span', { class: 'ie-qnum' }, String(q.number)), el('span', { class: 'ie-badge ' + cls }, label), el('span', { class: 'ie-muted ie-small' }, typeLabel(g.type))),
       el('p', { class: 'ie-ritem-prompt' }, q.rowLabel ? el('em', {}, q.rowLabel + ': ') : null, q.prompt),
       el('dl', { class: 'ie-ritem-ans' },
-        el('dt', {}, g.options ? 'Em chọn' : 'Em điền'), el('dd', {}, mine || '(bỏ trống)'),
-        el('dt', {}, 'Đáp án'), el('dd', {}, el('strong', {}, first), others.length ? el('span', { class: 'ie-muted' }, ' · chấp nhận: ' + others.join(', ')) : null)),
+        el('dt', {}, coded ? 'Em chọn' : 'Em điền'), el('dd', {}, mine ? withText(g, q, mine) : '(bỏ trống)'),
+        el('dt', {}, 'Đáp án'), el('dd', {}, el('strong', {}, first), firstText && firstText !== first ? ' – ' + firstText : null,
+          others.length ? el('span', { class: 'ie-muted' }, ' · chấp nhận: ' + others.join(', ')) : null)),
       row.status === 'over_limit' && g.limits ? el('p', { class: 'ie-alert ie-alert-warn' }, `Câu trả lời vượt giới hạn của đề: tối đa ${g.limits.maxWords} từ${g.limits.maxNumbers ? ' và ' + g.limits.maxNumbers + ' số' : ''}. Câu vượt giới hạn tính là sai.`) : null,
       el('p', { class: 'ie-explain' }, q.explanationVi),
       q.keywords && q.keywords.length ? el('p', { class: 'ie-kw' }, el('span', { class: 'ie-muted' }, 'Từ khóa: '), q.keywords.map((k) => el('span', { class: 'ie-chip', lang: 'en' }, k))) : null,
       q.paraphrases && q.paraphrases.length ? el('ul', { class: 'ie-para-list' }, q.paraphrases.map((p) => el('li', {}, el('span', { lang: 'en' }, p.text), ' ≈ ', el('span', { lang: 'en' }, p.equivalent)))) : null,
-      ev.quote ? el('div', { class: 'ie-ev-row' },
-        el('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: () => this.showEvidence(q) }, isContext ? 'Xem đoạn liên quan' : 'Xem bằng chứng'),
-        isContext ? el('p', { class: 'ie-muted ie-small' }, 'Đoạn liên quan: bài đọc không nêu thông tin cần để kết luận câu này. Đoạn được tô là nơi cần đối chiếu, không phải bằng chứng phủ định.') : null) : null);
+      this.evidenceRow(q));
   }
 
   showEvidence(q) {
@@ -661,7 +717,19 @@ class RetrySession {
     }
     if (this.done) return;
     this.done = true; btn.disabled = true; clearInterval(this.t);
-    const sub = { ...lesson, questionGroups: lesson.questionGroups.map((g) => ({ ...g, questions: g.questions.filter((q) => d.include.includes(q.id)) })).filter((g) => g.questions.length) };
+    const parent = this.review.a;
+    const pool = (g) => {
+      if (g.type !== 'choose_two' || !Array.isArray(g.unorderedAnswers)) return g.unorderedAnswers;
+      const left = [...g.unorderedAnswers];
+      for (const q of g.questions) {
+        const row = parent.result.rows.find((r) => r.id === q.id);
+        if (d.include.includes(q.id) || !row || row.status !== 'correct') continue;
+        const i = left.findIndex((c) => c.toLowerCase() === String(parent.answers[q.id] || '').trim().toLowerCase());
+        if (i >= 0) left.splice(i, 1);
+      }
+      return left;
+    };
+    const sub = { ...lesson, questionGroups: lesson.questionGroups.map((g) => ({ ...g, unorderedAnswers: pool(g), questions: g.questions.filter((q) => d.include.includes(q.id)) })).filter((g) => g.questions.length) };
     const answers = {}; for (const { q } of qs) if (typeof d.answers[q.id] === 'string') answers[q.id] = d.answers[q.id];
     const result = score(sub, answers);
     const retryNo = S.attemptsFor(profile, lesson.id, 'retry').length + 1;
@@ -688,13 +756,8 @@ class RetrySession {
       el('div', { class: 'ie-score' }, el('div', { class: 'ie-score-main' }, el('span', { class: 'ie-score-big' }, `${result.correct}/${result.total}`), el('span', { class: 'ie-score-pct' }, 'câu luyện lại đúng'))),
       el('p', { class: 'ie-muted ie-small' }, 'Kết quả luyện lại không thay điểm của lần nộp gốc và không tính vào điểm tốt nhất.'),
       syncLine,
-      el('ol', { class: 'ie-review-list' }, qs.sort((x, y) => x.q.number - y.q.number).map(({ g, q }) => this.review.reviewItem(g, q, rows[q.id]))),
+      el('ol', { class: 'ie-review-list' }, this.review.reviewItems(qs.sort((x, y) => x.q.number - y.q.number), rows, answers)),
       el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn btn-ghost', onclick: () => this.review.show('overview') }, 'Về tổng quan')));
-    // reviewItem đọc câu trả lời từ lần nộp gốc → thay bằng câu trả lời luyện lại
-    $$('.ie-ritem', this.review.panel).forEach((li) => {
-      const q = qs.find((x) => String(x.q.number) === li.dataset.number); if (!q) return;
-      const dd = li.querySelector('.ie-ritem-ans dd'); if (dd) dd.textContent = String(answers[q.q.id] || '').trim() || '(bỏ trống)';
-    });
     this.review.retry = null;
   }
 }

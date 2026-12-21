@@ -2,8 +2,6 @@
 // Tham số trên URL chỉ dùng để TRA id trong danh mục, không bao giờ ghép thành đường dẫn.
 
 export const SCHEMA_VERSION = 2;
-// Passage 2 / Passage 3: đề dạng PDF (renderMode "pdf"), schemaVersion 3, kiểm tra riêng trong pdf-reading/logic.mjs.
-export const PDF_SCHEMA_VERSION = 3;
 const ROOT_URL = new URL('../data/index.json', import.meta.url);
 
 export class DataError extends Error {}
@@ -42,27 +40,21 @@ export async function loadPassage(passageId) {
   const indexUrl = new URL(meta.index, course.url);
   const idx = await getJson(indexUrl);
   const schemaVersion = idx && idx.schemaVersion;
-  need(schemaVersion === SCHEMA_VERSION || schemaVersion === PDF_SCHEMA_VERSION, `schemaVersion của ${meta.title} phải là ${SCHEMA_VERSION} hoặc ${PDF_SCHEMA_VERSION}.`);
+  need(schemaVersion === SCHEMA_VERSION, `schemaVersion của ${meta.title} phải là ${SCHEMA_VERSION}.`);
   need(Array.isArray(idx.lessons), 'thiếu lessons.');
   const lessons = idx.lessons.filter((l) => l && l.id && l.file && l.status !== 'draft')
     .map((l) => ({ ...l, url: new URL(l.file, indexUrl) }));
   return { course, passage: meta, lessons, indexUrl, schemaVersion };
 }
 
-/** Trang làm bài theo loại dữ liệu: Passage 1 (v2) → lesson.html, Passage 2/3 (v3, PDF) → reading-pdf.html. */
-export const lessonPage = (schemaVersion) => (schemaVersion === PDF_SCHEMA_VERSION ? 'reading-pdf.html' : 'lesson.html');
+// Passage 2/3 dùng cùng định dạng văn bản (schemaVersion 2) và cùng trang lesson.html như Passage 1.
+// Mỗi Passage có thư mục dữ liệu riêng (ielts/reading-p2/data, ielts/reading-p3/data); đường dẫn tính từ index.json của chính nó.
 
 export async function loadLesson(passageId, lessonId) {
-  const { course, passage, lessons, indexUrl, schemaVersion } = await loadPassage(passageId);
+  const { course, passage, lessons, schemaVersion } = await loadPassage(passageId);
   const meta = lessons.find((l) => l.id === lessonId);
   if (!meta) throw new DataError('Không tìm thấy bài học này trong danh mục.');
   const lesson = await getJson(meta.url);
-  if (schemaVersion === PDF_SCHEMA_VERSION) {
-    const { validatePdfLesson } = await import('./pdf-reading/logic.mjs');
-    try { validatePdfLesson(lesson, meta); } catch (e) { throw new DataError(e.message); }
-    // Đường dẫn PDF tính tương đối với URL index.json của chính nhánh (không hardcode gốc site).
-    return { course, passage, meta, lesson, lessons, schemaVersion, pdfUrl: new URL(lesson.pdf, indexUrl) };
-  }
   validateLesson(lesson, meta);
   return { course, passage, meta, lesson, lessons, schemaVersion };
 }
@@ -82,7 +74,9 @@ export function validateLesson(d, meta) {
       need(Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length, `câu ${q.number} thiếu acceptedAnswers.`);
       need(!q.evidence || pids.has(q.evidence.paragraphId), `câu ${q.number} trỏ tới đoạn không tồn tại.`);
       if (g.limits) need(String(q.prompt).split('____').length === 2, `câu ${q.number} phải có đúng một chỗ trống ____.`);
+      if (g.type === 'multiple_choice') need(q.options && typeof q.options === 'object', `câu ${q.number} thiếu phương án.`);
     }
+    if (g.type === 'choose_two') need(Array.isArray(g.unorderedAnswers) && g.unorderedAnswers.length === g.questions.length && g.optionLabels, `nhóm ${g.id} (chọn hai) thiếu unorderedAnswers hoặc optionLabels.`);
   }
   need(!meta.questionCount || meta.questionCount === qids.size, 'số câu không khớp danh mục.');
 }

@@ -1,0 +1,599 @@
+{
+  "id": "ielts-r-p2-c20-t2",
+  "title": "Procrastination",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 2,
+  "book": 20,
+  "test": 2,
+  "status": "published",
+  "types": [
+    "matching_information",
+    "summary_completion",
+    "choose_two"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "Procrastination is the habit of delaying a necessary task, usually by focusing on less urgent, more enjoyable, and easier activities instead. We all do it from time to time. We might be composing a message to a friend who we have to let down, or putting together an important report for college or work; we're doing our best to avoid doing the job at hand, but deep down we know that we should just be getting on with it. Unfortunately, berating ourselves won't stop us procrastinating again. In fact, it's one of the worst things we can do. This matters because, as my research shows, procrastination doesn't just waste time, but is actually linked to other problems, too."
+    },
+    {
+      "id": "p2",
+      "label": "B",
+      "text": "Contrary to popular belief, procrastination is not due to laziness or poor time management. Scientific studies suggest procrastination is, in fact, caused by poor mood management. This makes sense if we consider that people are more likely to put off starting or completing tasks that they are really not keen to do. If just thinking about the task threatens our sense of self-worth or makes us anxious, we will be more likely to put it off. Research involving brain imaging has found that areas of the brain linked to detection of threats and emotion regulation are actually different in people who chronically procrastinate compared to those who don't procrastinate frequently."
+    },
+    {
+      "id": "p3",
+      "label": "C",
+      "text": "Tasks that are emotionally loaded or difficult, such as preparing for exams, are prime candidates for procrastination. People with low self-esteem are more likely to procrastinate. Another group of people who tend to procrastinate are perfectionists, who worry their work will be judged harshly by others. We know that if we don't finish that report or complete those home repairs, then what we did can't be evaluated. When we avoid such tasks, we also avoid the negative emotions associated with them. This is rewarding, and it conditions us to use procrastination to repair our mood. If we engage in more enjoyable tasks instead, we get another mood boost. In the long run, however, procrastination isn't an effective way of managing emotions. The 'mood repair' we experience is temporary. Afterwards, people tend to be left with a sense of guilt that not only increases their negative mood, but also reinforces their tendency to procrastinate."
+    },
+    {
+      "id": "p4",
+      "label": "D",
+      "text": "So why is this such a problem? When most people think of the costs of procrastination, they think of the toll on productivity. For example, studies have shown that procrastination negatively impacts on student performance. But putting off reading textbooks and writing essays may affect other areas of students' lives. In one study of over 3,000 German students over a six-month period, those who study-related misconduct, such as cheating and plagiarism. But the behaviour that procrastination was most closely linked with was using fraudulent excuses to get deadline extensions. Other research shows that employees on average spend almost a quarter of their workday procrastinating, and again this is linked with negative outcomes. In fact, in one US survey of over 22,000 employees, participants who said they regularly procrastinated had less annual income and less employment stability. For every one-point increase on a measure of chronic procrastination, annual income decreased by US$15,000."
+    },
+    {
+      "id": "p5",
+      "label": "E",
+      "text": "Procrastination also correlates with serious health and well-being problems. A tendency to procrastinate is linked to poor mental health, including higher levels of depression and anxiety. Across numerous studies, I've found people who regularly procrastinate report a greater number of health issues, such as headaches, flu and colds, and digestive issues. They also experience higher levels of stress and poor sleep quality. They are less likely to practise healthy behaviours, such as eating a healthy diet and regularly exercising, and use destructive coping strategies to manage their stress. In one study of over 700 people, I found people prone to procrastination had a 63% greater risk of poor heart health after accounting for other personality traits and demographics."
+    },
+    {
+      "id": "p6",
+      "label": "F",
+      "text": "Finding better ways of managing our emotions is one route out of the vicious cycle of procrastination. An important first step is to manage our environment and how we view the task. There are a number of evidence-based strategies that can help us fend off distractions that can occupy our minds when we should be focusing on the thing we should be getting on with. For example, reminding ourselves about why the task is important and valuable can increase positive feelings towards it. Forgiving ourselves and feeling compassion when we procrastinate can help break the procrastination cycle. We should admit that we feel bad, but not be overly critical of ourselves. We should remind ourselves that we're not the first person to procrastinate, nor the last. Doing this can take the edge off the negative feelings we have about ourselves when we procrastinate. This can all make it easier to get back on track."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p2-c20-t2-g14",
+      "type": "matching_information",
+      "range": [
+        14,
+        16
+      ],
+      "instruction": "Which section contains the following information? Choose the correct letter. You may use a letter more than once.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t2-q14",
+          "number": 14,
+          "prompt": "mention of false assumptions about why people procrastinate",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "laziness"
+          ],
+          "explanationVi": "Đoạn này bác bỏ các giả định về lười biếng và quản lý thời gian.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "Contrary to popular belief, procrastination is not due to laziness or poor time management.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "management",
+              "equivalent": "organisation and control"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q15",
+          "number": 15,
+          "prompt": "reference to the realisation that others also procrastinate",
+          "acceptedAnswers": [
+            "F"
+          ],
+          "keywords": [
+            "procrastinate"
+          ],
+          "explanationVi": "Biết người khác cũng trì hoãn giúp giảm tự trách.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Forgiving ourselves and feeling compassion when we procrastinate can help break the procrastination cycle.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "compassion",
+              "equivalent": "kind concern"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q16",
+          "number": 16,
+          "prompt": "neurological evidence of a link between procrastination and emotion",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "brain"
+          ],
+          "explanationVi": "Các nghiên cứu so sánh vùng não liên quan đến cảm xúc.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "Research involving brain imaging has found that areas of the brain linked to detection of threats and emotion regulation are actually different in people who chronically procrastinate compared to those who don't procrastinate frequently.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "brain",
+              "equivalent": "organ of thought"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Section A",
+        "B": "Section B",
+        "C": "Section C",
+        "D": "Section D",
+        "E": "Section E",
+        "F": "Section F"
+      },
+      "sections": [
+        {
+          "title": "Procrastination",
+          "numbers": [
+            14,
+            15,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-g17",
+      "type": "summary_completion",
+      "range": [
+        17,
+        22
+      ],
+      "instruction": "Complete the summary. Choose ONE WORD ONLY from the passage for each answer.",
+      "options": [],
+      "maxWords": 1,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t2-q17",
+          "number": 17,
+          "prompt": "Many people think that procrastination is the result of ____.",
+          "acceptedAnswers": [
+            "laziness"
+          ],
+          "keywords": [
+            "laziness"
+          ],
+          "explanationVi": "Đây là nguyên nhân nhiều người lầm tưởng.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "Contrary to popular belief, procrastination is not due to laziness or poor time management.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "management",
+              "equivalent": "organisation and control"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q18",
+          "number": 18,
+          "prompt": "The tasks we are most likely to put off are those that could damage our self-esteem or cause us to feel ____ when we think about them.",
+          "acceptedAnswers": [
+            "anxious"
+          ],
+          "keywords": [
+            "anxious"
+          ],
+          "explanationVi": "Sau feel cần tính từ mô tả cảm giác lo âu.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "If just thinking about the task threatens our sense of self-worth or makes us anxious, we will be more likely to put it off.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "likely",
+              "equivalent": "probable"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q19",
+          "number": 19,
+          "prompt": "Research found differences in the brain regions associated with regulating emotions and identifying ____.",
+          "acceptedAnswers": [
+            "threats"
+          ],
+          "keywords": [
+            "threats"
+          ],
+          "explanationVi": "Não nhận diện các mối đe dọa.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "Research involving brain imaging has found that areas of the brain linked to detection of threats and emotion regulation are actually different in people who chronically procrastinate compared to those who don't procrastinate frequently.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "different",
+              "equivalent": "unlike another"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q20",
+          "number": 20,
+          "prompt": "Getting ready to take ____ might be a typical example of an emotionally loaded and difficult task.",
+          "acceptedAnswers": [
+            "exams"
+          ],
+          "keywords": [
+            "exams"
+          ],
+          "explanationVi": "Chuẩn bị thi là ví dụ nhiệm vụ dễ bị trì hoãn.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "Tasks that are emotionally loaded or difficult, such as preparing for exams, are prime candidates for procrastination.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "difficult",
+              "equivalent": "not easy"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q21",
+          "number": 21,
+          "prompt": "People who are likely to procrastinate tend to be either ____ or those with low self-esteem.",
+          "acceptedAnswers": [
+            "perfectionists"
+          ],
+          "keywords": [
+            "perfectionists"
+          ],
+          "explanationVi": "Nhóm người đặt tiêu chuẩn hoàn hảo hay trì hoãn.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "Another group of people who tend to procrastinate are perfectionists, who worry their work will be judged harshly by others.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "group",
+              "equivalent": "collection of people or things"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q22",
+          "number": 22,
+          "prompt": "Procrastination is often followed by a feeling of ____ which worsens our mood.",
+          "acceptedAnswers": [
+            "guilt"
+          ],
+          "keywords": [
+            "guilt"
+          ],
+          "explanationVi": "Trì hoãn tiếp tục tạo cảm giác tội lỗi.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "Afterwards, people tend to be left with a sense of guilt that not only increases their negative mood, but also reinforces their tendency to procrastinate.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "negative",
+              "equivalent": "unfavourable"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Procrastination",
+          "numbers": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        }
+      ],
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      }
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-g23",
+      "type": "choose_two",
+      "range": [
+        23,
+        24
+      ],
+      "instruction": "Choose TWO letters, A–E, in either order.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [
+        "A",
+        "C"
+      ],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t2-q23",
+          "number": 23,
+          "prompt": "Which TWO comparisons between employees who often procrastinate and those who do not are mentioned in the text?",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "annual income"
+          ],
+          "explanationVi": "Người thường trì hoãn có mức lương thấp hơn.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "In fact, in one US survey of over 22,000 employees, participants who said they regularly procrastinated had less annual income and less employment stability.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "income",
+              "equivalent": "earnings"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q24",
+          "number": 24,
+          "prompt": "Which TWO comparisons between employees who often procrastinate and those who do not are mentioned in the text?",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "employment stability"
+          ],
+          "explanationVi": "Họ giữ công việc trong thời gian ngắn hơn.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "In fact, in one US survey of over 22,000 employees, participants who said they regularly procrastinated had less annual income and less employment stability.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "income",
+              "equivalent": "earnings"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Their salaries are lower.",
+        "B": "The quality of their work is inferior.",
+        "C": "They don't keep their jobs for as long.",
+        "D": "They don't enjoy their working lives as much.",
+        "E": "They have poorer relationships with colleagues."
+      },
+      "stem": "Which TWO comparisons between employees who often procrastinate and those who do not are mentioned in the text?",
+      "sections": [
+        {
+          "title": "Procrastination",
+          "numbers": [
+            23,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c20-t2-g25",
+      "type": "choose_two",
+      "range": [
+        25,
+        26
+      ],
+      "instruction": "Choose TWO letters, A–E, in either order.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [
+        "A",
+        "E"
+      ],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t2-q25",
+          "number": 25,
+          "prompt": "Which TWO recommendations for getting out of a cycle of procrastination does the writer give?",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "compassion"
+          ],
+          "explanationVi": "Nên bớt phán xét bản thân khắc nghiệt.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Forgiving ourselves and feeling compassion when we procrastinate can help break the procrastination cycle.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "forgiving",
+              "equivalent": "ceasing to blame"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t2-q26",
+          "number": 26,
+          "prompt": "Which TWO recommendations for getting out of a cycle of procrastination does the writer give?",
+          "acceptedAnswers": [
+            "E"
+          ],
+          "keywords": [
+            "distractions"
+          ],
+          "explanationVi": "Cần tránh các yếu tố khiến mình mất tập trung vào nhiệm vụ.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "There are a number of evidence-based strategies that can help us fend off distractions that can occupy our minds when we should be focusing on the thing we should be getting on with.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "evidence",
+              "equivalent": "supporting facts"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "not judging ourselves harshly",
+        "B": "setting ourselves manageable aims",
+        "C": "rewarding ourselves for tasks achieved",
+        "D": "prioritising tasks according to their importance",
+        "E": "avoiding things that stop us concentrating on our tasks"
+      },
+      "stem": "Which TWO recommendations for getting out of a cycle of procrastination does the writer give?",
+      "sections": [
+        {
+          "title": "Procrastination",
+          "numbers": [
+            25,
+            26
+          ]
+        }
+      ]
+    }
+  ],
+  "answerSource": "https://voxcel.org/wp-content/uploads/2025/08/ANSWERS-ACADEMIC-BOOK-20-TEST-2.pdf#page=1",
+  "vocabulary": [
+    {
+      "term": "management",
+      "meaningEn": "organisation and control",
+      "meaningVi": "sự quản lý",
+      "question": 14
+    },
+    {
+      "term": "compassion",
+      "meaningEn": "kind concern",
+      "meaningVi": "lòng cảm thông",
+      "question": 15
+    },
+    {
+      "term": "brain",
+      "meaningEn": "organ of thought",
+      "meaningVi": "não bộ",
+      "question": 16
+    },
+    {
+      "term": "management",
+      "meaningEn": "organisation and control",
+      "meaningVi": "sự quản lý",
+      "question": 17
+    },
+    {
+      "term": "likely",
+      "meaningEn": "probable",
+      "meaningVi": "có khả năng xảy ra",
+      "question": 18
+    },
+    {
+      "term": "different",
+      "meaningEn": "unlike another",
+      "meaningVi": "khác biệt",
+      "question": 19
+    },
+    {
+      "term": "difficult",
+      "meaningEn": "not easy",
+      "meaningVi": "khó khăn",
+      "question": 20
+    },
+    {
+      "term": "group",
+      "meaningEn": "collection of people or things",
+      "meaningVi": "nhóm",
+      "question": 21
+    },
+    {
+      "term": "negative",
+      "meaningEn": "unfavourable",
+      "meaningVi": "tiêu cực",
+      "question": 22
+    },
+    {
+      "term": "income",
+      "meaningEn": "earnings",
+      "meaningVi": "thu nhập",
+      "question": 23
+    },
+    {
+      "term": "income",
+      "meaningEn": "earnings",
+      "meaningVi": "thu nhập",
+      "question": 24
+    },
+    {
+      "term": "forgiving",
+      "meaningEn": "ceasing to blame",
+      "meaningVi": "tha thứ",
+      "question": 25
+    },
+    {
+      "term": "evidence",
+      "meaningEn": "supporting facts",
+      "meaningVi": "bằng chứng",
+      "question": 26
+    }
+  ]
+}

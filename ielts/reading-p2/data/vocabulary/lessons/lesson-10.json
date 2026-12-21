@@ -1,0 +1,855 @@
+{
+  "lessonId": "ielts-r-p2-c18-t2",
+  "items": [
+    {
+      "wordId": "value-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 78,
+      "surfaceForm": "values",
+      "sourceSentence": "Powertul artificial intelligence (AI) needs to be reliably aligned with human values, but does this mean AI will eventually have to police those values?",
+      "linkedQuestionIds": [],
+      "exampleEn": "Accuracy is a core scientific value.",
+      "exampleVi": "Tính chính xác là giá trị khoa học cốt lõi.",
+      "review": {
+        "prompt": "Powertul artificial intelligence (AI) needs to be reliably aligned with human ____, but does this mean AI will eventually have to police those ____?",
+        "answer": "values"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "mean-v",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 100,
+      "surfaceForm": "mean",
+      "sourceSentence": "Powertul artificial intelligence (AI) needs to be reliably aligned with human values, but does this mean AI will eventually have to police those values?",
+      "linkedQuestionIds": [],
+      "exampleEn": "What does this word mean in a legal matter?",
+      "exampleVi": "Từ này có nghĩa gì trong một vấn đề pháp lý?",
+      "review": {
+        "prompt": "Powertul artificial intelligence (AI) needs to be reliably aligned with human values, but does this ____ AI will eventually have to police those values?",
+        "answer": "mean"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "decade-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 18,
+      "surfaceForm": "decade",
+      "sourceSentence": "This has been the decade of AI, with one astonishing feat after another.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Survival rates rose over the past decade.",
+      "exampleVi": "Tỷ lệ sống tăng trong thập kỷ qua.",
+      "review": {
+        "prompt": "This has been the ____ of AI, with one astonishing feat after another.",
+        "answer": "decade"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "human-adj",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 122,
+      "surfaceForm": "human",
+      "sourceSentence": "A chess- playing AI that can defeat not only all human chess players, but also all previous human-programmed chess machines, after learning the game in just four hours?",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q18",
+        "ielts-r-p2-c18-t2-q19"
+      ],
+      "exampleEn": "Our new approach to artificial intelligence puts human needs first.",
+      "exampleVi": "Cách tiếp cận mới của chúng tôi về trí tuệ nhân tạo đặt nhu cầu con người lên trước.",
+      "review": {
+        "prompt": "A chess- playing AI that can defeat not only all ____ chess players, but also all previous ____-programmed chess machines, after learning the game in just four hours?",
+        "answer": "human"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "previous-a",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 156,
+      "surfaceForm": "previous",
+      "sourceSentence": "A chess- playing AI that can defeat not only all human chess players, but also all previous human-programmed chess machines, after learning the game in just four hours?",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q18",
+        "ielts-r-p2-c18-t2-q19"
+      ],
+      "exampleEn": "The previous design used primitive tools.",
+      "exampleVi": "Thiết kế trước dùng công cụ thô sơ.",
+      "review": {
+        "prompt": "A chess- playing AI that can defeat not only all human chess players, but also all ____ human-programmed chess machines, after learning the game in just four hours?",
+        "answer": "previous"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "machine-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 188,
+      "surfaceForm": "machines",
+      "sourceSentence": "A chess- playing AI that can defeat not only all human chess players, but also all previous human-programmed chess machines, after learning the game in just four hours?",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q18",
+        "ielts-r-p2-c18-t2-q19"
+      ],
+      "exampleEn": "The machine has limited power.",
+      "exampleVi": "Máy có công suất hạn chế.",
+      "review": {
+        "prompt": "A chess- playing AI that can defeat not only all human chess players, but also all previous human-programmed chess ____, after learning the game in just four hours?",
+        "answer": "machines"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "learning-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 204,
+      "surfaceForm": "learning",
+      "sourceSentence": "A chess- playing AI that can defeat not only all human chess players, but also all previous human-programmed chess machines, after learning the game in just four hours?",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q18",
+        "ielts-r-p2-c18-t2-q19"
+      ],
+      "exampleEn": "Learning a language takes time.",
+      "exampleVi": "Học một ngôn ngữ cần thời gian.",
+      "review": {
+        "prompt": "A chess- playing AI that can defeat not only all human chess players, but also all previous human-programmed chess machines, after ____ the game in just four hours?",
+        "answer": "learning"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "narrow-a",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 341,
+      "surfaceForm": "narrow",
+      "sourceSentence": "True, these prodigious accomplishments are all in so- called narrow AI, where machines perform highly specialised tasks.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The vessel entered a narrow channel.",
+      "exampleVi": "Con tàu vào một luồng nước hẹp.",
+      "review": {
+        "prompt": "True, these prodigious accomplishments are all in so- called ____ AI, where machines perform highly specialised tasks.",
+        "answer": "narrow"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "believe-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 418,
+      "surfaceForm": "believe",
+      "sourceSentence": "But many experts believe this restriction is very temporary.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Scientists believe that sleep helps the brain form memories.",
+      "exampleVi": "Các nhà khoa học tin rằng giấc ngủ giúp não hình thành ký ức.",
+      "review": {
+        "prompt": "But many experts ____ this restriction is very temporary.",
+        "answer": "believe"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "temporary-a",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 451,
+      "surfaceForm": "temporary",
+      "sourceSentence": "But many experts believe this restriction is very temporary.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Schools expand capacity with temporary classrooms.",
+      "exampleVi": "Trường tăng sức chứa bằng phòng học tạm.",
+      "review": {
+        "prompt": "But many experts believe this restriction is very ____.",
+        "answer": "temporary"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "century-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 469,
+      "surfaceForm": "century",
+      "sourceSentence": "By mid-century, we may have artificial general intelligence (AGI) — machines that can achieve human-level performance on the full range of tasks that we ourselves can tackle.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q15"
+      ],
+      "exampleEn": "The central library opened a century ago.",
+      "exampleVi": "Thư viện trung tâm mở cửa cách đây một thế kỷ.",
+      "review": {
+        "prompt": "By mid-____, we may have artificial general intelligence (AGI) — machines that can achieve human-level performance on the full range of tasks that we ourselves can tackle.",
+        "answer": "century"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "artificial-adj",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 490,
+      "surfaceForm": "artificial",
+      "sourceSentence": "By mid-century, we may have artificial general intelligence (AGI) — machines that can achieve human-level performance on the full range of tasks that we ourselves can tackle.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q15"
+      ],
+      "exampleEn": "Our new approach to artificial intelligence puts human needs first.",
+      "exampleVi": "Cách tiếp cận mới của chúng tôi về trí tuệ nhân tạo đặt nhu cầu con người lên trước.",
+      "review": {
+        "prompt": "By mid-century, we may have ____ general intelligence (AGI) — machines that can achieve human-level performance on the full range of tasks that we ourselves can tackle.",
+        "answer": "artificial"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "general-adj",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 501,
+      "surfaceForm": "general",
+      "sourceSentence": "By mid-century, we may have artificial general intelligence (AGI) — machines that can achieve human-level performance on the full range of tasks that we ourselves can tackle.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q15"
+      ],
+      "exampleEn": "The general aim is to protect future generations.",
+      "exampleVi": "Mục tiêu chung là bảo vệ các thế hệ tương lai.",
+      "review": {
+        "prompt": "By mid-century, we may have artificial ____ intelligence (AGI) — machines that can achieve human-level performance on the full range of tasks that we ourselves can tackle.",
+        "answer": "general"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "achieve-v",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 548,
+      "surfaceForm": "achieve",
+      "sourceSentence": "By mid-century, we may have artificial general intelligence (AGI) — machines that can achieve human-level performance on the full range of tasks that we ourselves can tackle.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q15"
+      ],
+      "exampleEn": "The campaign helped achieve widespread support.",
+      "exampleVi": "Chiến dịch giúp giành được sự ủng hộ rộng rãi.",
+      "review": {
+        "prompt": "By mid-century, we may have artificial general intelligence (AGI) — machines that can ____ human-level performance on the full range of tasks that we ourselves can tackle.",
+        "answer": "achieve"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "performance-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 568,
+      "surfaceForm": "performance",
+      "sourceSentence": "By mid-century, we may have artificial general intelligence (AGI) — machines that can achieve human-level performance on the full range of tasks that we ourselves can tackle.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q15"
+      ],
+      "exampleEn": "The training had a positive effect on performance.",
+      "exampleVi": "Khóa đào tạo có tác động tích cực đến hiệu suất.",
+      "review": {
+        "prompt": "By mid-century, we may have artificial general intelligence (AGI) — machines that can achieve human-level ____ on the full range of tasks that we ourselves can tackle.",
+        "answer": "performance"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "reason-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 22,
+      "surfaceForm": "reason",
+      "sourceSentence": "If so, there’s little reason to think it will stop there.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Can you give a reason for your choice?",
+      "exampleVi": "Bạn có thể đưa ra lý do cho lựa chọn của mình không?",
+      "review": {
+        "prompt": "If so, there’s little ____ to think it will stop there.",
+        "answer": "reason"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "power-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 199,
+      "surfaceForm": "power",
+      "sourceSentence": "Our brains run at slow biochemical processing speeds on the power of a light bulb, and their size is restricted by the dimensions of the human birth canal.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The machine has limited power.",
+      "exampleVi": "Máy có công suất hạn chế.",
+      "review": {
+        "prompt": "Our brains run at slow biochemical processing speeds on the ____ of a light bulb, and their size is restricted by the dimensions of the human birth canal.",
+        "answer": "power"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "physical-adj",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 389,
+      "surfaceForm": "physical",
+      "sourceSentence": "But they may be as far from the physical limits of thought as our eyes are from the incredibly powerful Webb Space Telescope.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q14"
+      ],
+      "exampleEn": "The study shows the importance of physical activity.",
+      "exampleVi": "Nghiên cứu cho thấy tầm quan trọng của hoạt động thể chất.",
+      "review": {
+        "prompt": "But they may be as far from the ____ limits of thought as our eyes are from the incredibly powerful Webb Space Telescope.",
+        "answer": "physical"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "limit-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 398,
+      "surfaceForm": "limits",
+      "sourceSentence": "But they may be as far from the physical limits of thought as our eyes are from the incredibly powerful Webb Space Telescope.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q14"
+      ],
+      "exampleEn": "The noise level is likely to exceed the legal limit.",
+      "exampleVi": "Mức tiếng ồn có khả năng vượt giới hạn pháp luật.",
+      "review": {
+        "prompt": "But they may be as far from the physical ____ of thought as our eyes are from the incredibly powerful Webb Space Telescope.",
+        "answer": "limits"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "powerful-a",
+      "quick": true,
+      "paragraphId": "p3",
+      "offset": 452,
+      "surfaceForm": "powerful",
+      "sourceSentence": "But they may be as far from the physical limits of thought as our eyes are from the incredibly powerful Webb Space Telescope.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q14"
+      ],
+      "exampleEn": "Powerful leaders sometimes resolve to work together.",
+      "exampleVi": "Các lãnh đạo có ảnh hưởng đôi khi quyết tâm hợp tác.",
+      "review": {
+        "prompt": "But they may be as far from the physical limits of thought as our eyes are from the incredibly ____ Webb Space Telescope.",
+        "answer": "powerful"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "space-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 466,
+      "surfaceForm": "Space",
+      "sourceSentence": "But they may be as far from the physical limits of thought as our eyes are from the incredibly powerful Webb Space Telescope.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q14"
+      ],
+      "exampleEn": "Protecting public space is a shared responsibility.",
+      "exampleVi": "Bảo vệ không gian công cộng là trách nhiệm chung.",
+      "review": {
+        "prompt": "But they may be as far from the physical limits of thought as our eyes are from the incredibly powerful Webb ____ Telescope.",
+        "answer": "Space"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "progress-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 69,
+      "surfaceForm": "progress",
+      "sourceSentence": "Once machines are better than us at designing even smarter machines, progress towards these limits could accelerate.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Despite low water pressure, repairs made steady progress.",
+      "exampleVi": "Dù áp suất nước thấp, việc sửa chữa vẫn tiến triển đều.",
+      "review": {
+        "prompt": "Once machines are better than us at designing even smarter machines, ____ towards these limits could accelerate.",
+        "answer": "progress"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "ensure-v",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 155,
+      "surfaceForm": "ensure",
+      "sourceSentence": "Could we ensure a safe and worthwhile coexistence with such machines?",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q23"
+      ],
+      "exampleEn": "These tools enable us to ensure accuracy.",
+      "exampleVi": "Các công cụ này giúp chúng ta đảm bảo độ chính xác.",
+      "review": {
+        "prompt": "Could we ____ a safe and worthwhile coexistence with such machines?",
+        "answer": "ensure"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "useful-adj",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 248,
+      "surfaceForm": "useful",
+      "sourceSentence": "On the plus side, AI is already useful and profitable for many things, and super AI might be expected to be super useful, and super profitable.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Logical reasoning is a useful skill.",
+      "exampleVi": "Tư duy logic là một kỹ năng hữu ích.",
+      "review": {
+        "prompt": "On the plus side, AI is already ____ and profitable for many things, and super AI might be expected to be super ____, and super profitable.",
+        "answer": "useful"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "become-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 385,
+      "surfaceForm": "becomes",
+      "sourceSentence": "But the more powerful AI becomes, the more important it will be to specify its goals with great care.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A change in behaviour can become a habit.",
+      "exampleVi": "Một thay đổi trong hành vi có thể trở thành thói quen.",
+      "review": {
+        "prompt": "But the more powerful AI ____, the more important it will be to specify its goals with great care.",
+        "answer": "becomes"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "important-adj",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 403,
+      "surfaceForm": "important",
+      "sourceSentence": "But the more powerful AI becomes, the more important it will be to specify its goals with great care.",
+      "linkedQuestionIds": [],
+      "exampleEn": "First, identify the most important point in the text.",
+      "exampleVi": "Trước tiên, hãy xác định ý quan trọng nhất trong văn bản.",
+      "review": {
+        "prompt": "But the more powerful AI becomes, the more ____ it will be to specify its goals with great care.",
+        "answer": "important"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "goal-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 439,
+      "surfaceForm": "goals",
+      "sourceSentence": "But the more powerful AI becomes, the more important it will be to specify its goals with great care.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Clear communication is a common goal for the whole team.",
+      "exampleVi": "Giao tiếp rõ ràng là mục tiêu chung của cả nhóm.",
+      "review": {
+        "prompt": "But the more powerful AI becomes, the more important it will be to specify its ____ with great care.",
+        "answer": "goals"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "intend-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 662,
+      "surfaceForm": "intend",
+      "sourceSentence": "Folklore is full of tales of people who ask for the wrong thing, with disastrous consequences — King Midas, for example, might have wished that everything he touched turned to gold, but didn’t really intend this to apply to his breakfast.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q16"
+      ],
+      "exampleEn": "We intend to replace this impractical system.",
+      "exampleVi": "Chúng tôi dự định thay hệ thống thiếu thực tế này.",
+      "review": {
+        "prompt": "Folklore is full of tales of people who ask for the wrong thing, with disastrous consequences — King Midas, for example, might have wished that everything he touched turned to gold, but didn’t really ____ this to apply to his breakfast.",
+        "answer": "intend"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "create-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 14,
+      "surfaceForm": "create",
+      "sourceSentence": "So we need to create powerful AI machines that are ‘human-friendly’ — that have goals reliably aligned with our own values.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The new policy could create job opportunities.",
+      "exampleVi": "Chính sách mới có thể tạo ra cơ hội việc làm.",
+      "review": {
+        "prompt": "So we need to ____ powerful AI machines that are ‘human-friendly’ — that have goals reliably aligned with our own values.",
+        "answer": "create"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "difficult-adj",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 155,
+      "surfaceForm": "difficult",
+      "sourceSentence": "One thing that makes this task difficult is that we are far from reliably human-friendly ourselves.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q17"
+      ],
+      "exampleEn": "It is difficult to judge distance in different weather conditions.",
+      "exampleVi": "Rất khó ước lượng khoảng cách trong các điều kiện thời tiết khác nhau.",
+      "review": {
+        "prompt": "One thing that makes this task ____ is that we are far from reliably human-friendly ourselves.",
+        "answer": "difficult"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "creature-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 283,
+      "surfaceForm": "creatures",
+      "sourceSentence": "We do many terrible things to each other and to many other creatures with whom we share the planet.",
+      "linkedQuestionIds": [],
+      "exampleEn": "This creature has a unique hunting strategy.",
+      "exampleVi": "Sinh vật này có chiến lược săn mồi độc đáo.",
+      "review": {
+        "prompt": "We do many terrible things to each other and to many other ____ with whom we share the planet.",
+        "answer": "creatures"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "nature-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 493,
+      "surfaceForm": "natures",
+      "sourceSentence": "We'll have powerful new intelligence amplifying the dark sides of our own fallible natures.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Contact with nature can improve mental health.",
+      "exampleVi": "Tiếp xúc với thiên nhiên có thể cải thiện sức khỏe tinh thần.",
+      "review": {
+        "prompt": "We'll have powerful new intelligence amplifying the dark sides of our own fallible ____.",
+        "answer": "natures"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "vision-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 54,
+      "surfaceForm": "vision",
+      "sourceSentence": "However, there are two big problems with this utopian vision.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Her vision had a lasting impact.",
+      "exampleVi": "Tầm nhìn của cô để lại tác động lâu dài.",
+      "review": {
+        "prompt": "However, there are two big problems with this utopian ____.",
+        "answer": "vision"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "problem-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 198,
+      "surfaceForm": "problem",
+      "sourceSentence": "The ‘getting started’ problem is that we need to tell the machines what they're looking for with sufficient clarity that we can be confident they will find it — whatever ‘it’ actually turns out to be.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The first step in the process is to define the problem.",
+      "exampleVi": "Bước đầu tiên trong quy trình là xác định vấn đề.",
+      "review": {
+        "prompt": "The ‘getting started’ ____ is that we need to tell the machines what they're looking for with sufficient clarity that we can be confident they will find it — whatever ‘it’ actually turns out to be.",
+        "answer": "problem"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "ignore-v",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 484,
+      "surfaceForm": "ignore",
+      "sourceSentence": "We often ignore the suffering of strangers, and even contribute to it, at least indirectly.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Researchers cannot ignore this adaptation.",
+      "exampleVi": "Các nhà nghiên cứu không thể bỏ qua sự thích nghi này.",
+      "review": {
+        "prompt": "We often ____ the suffering of strangers, and even contribute to it, at least indirectly.",
+        "answer": "ignore"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "contribute-v",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 528,
+      "surfaceForm": "contribute",
+      "sourceSentence": "We often ignore the suffering of strangers, and even contribute to it, at least indirectly.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Public criticism can contribute to reform.",
+      "exampleVi": "Chỉ trích từ công chúng có thể góp phần cải cách.",
+      "review": {
+        "prompt": "We often ignore the suffering of strangers, and even ____ to it, at least indirectly.",
+        "answer": "contribute"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "sacrifice-v",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 120,
+      "surfaceForm": "sacrificing",
+      "sourceSentence": "As for the ‘destination’ problem, we might, by putting ourselves in the hands of these moral guides and gatekeepers, be sacrificing our own autonomy — an important part of what makes us human.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Some jobs require staff to sacrifice weekends.",
+      "exampleVi": "Một số công việc đòi hỏi nhân viên hy sinh cuối tuần.",
+      "review": {
+        "prompt": "As for the ‘destination’ problem, we might, by putting ourselves in the hands of these moral guides and gatekeepers, be ____ our own autonomy — an important part of what makes us human.",
+        "answer": "sacrificing"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "high-adj",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 250,
+      "surfaceForm": "high",
+      "sourceSentence": "Machines who are better than us at sticking to the moral high ground may be expected to discourage some of the lapses we presently take for granted.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q20"
+      ],
+      "exampleEn": "The group recorded a high rate of growth.",
+      "exampleVi": "Nhóm ghi nhận tốc độ tăng trưởng cao.",
+      "review": {
+        "prompt": "Machines who are better than us at sticking to the moral ____ ground may be expected to discourage some of the lapses we presently take for granted.",
+        "answer": "high"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "expect-v",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 269,
+      "surfaceForm": "expected",
+      "sourceSentence": "Machines who are better than us at sticking to the moral high ground may be expected to discourage some of the lapses we presently take for granted.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q20"
+      ],
+      "exampleEn": "We expect local communities to benefit.",
+      "exampleVi": "Chúng tôi kỳ vọng cộng đồng địa phương được hưởng lợi.",
+      "review": {
+        "prompt": "Machines who are better than us at sticking to the moral high ground may be ____ to discourage some of the lapses we presently take for granted.",
+        "answer": "expected"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "community-n",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 405,
+      "surfaceForm": "communities",
+      "sourceSentence": "We might lose our freedom to discriminate in favour of our own communities, for example.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q22"
+      ],
+      "exampleEn": "Only a privileged community enjoyed these benefits.",
+      "exampleVi": "Chỉ một cộng đồng có đặc quyền được hưởng những lợi ích này.",
+      "review": {
+        "prompt": "We might lose our freedom to discriminate in favour of our own ____, for example.",
+        "answer": "communities"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "issue-v",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 6,
+      "surfaceForm": "issues",
+      "sourceSentence": "These issues might seem far-fetched, but they are to some extent already here.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Officials issue warnings when new risks emerge.",
+      "exampleVi": "Giới chức đưa ra cảnh báo khi rủi ro mới xuất hiện.",
+      "review": {
+        "prompt": "These ____ might seem far-fetched, but they are to some extent already here.",
+        "answer": "issues"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "resource-n",
+      "quick": true,
+      "paragraphId": "p11",
+      "offset": 114,
+      "surfaceForm": "resources",
+      "sourceSentence": "AI already has some input into how resources are used in our National Health Service (NHS) here in the UK, for example.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q24"
+      ],
+      "exampleEn": "Clean water is a valuable resource.",
+      "exampleVi": "Nước sạch là một nguồn tài nguyên quý giá.",
+      "review": {
+        "prompt": "AI already has some input into how ____ are used in our National Health Service (NHS) here in the UK, for example.",
+        "answer": "resources"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "manage-v",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 284,
+      "surfaceForm": "manage",
+      "sourceSentence": "If it was given a greater role, it might do so much more efficiently than humans can manage, and act in the interests of taxpayers and those who use the health system.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The next generation will manage these resources.",
+      "exampleVi": "Thế hệ sau sẽ quản lý những tài nguyên này.",
+      "review": {
+        "prompt": "If it was given a greater role, it might do so much more efficiently than humans can ____, and act in the interests of taxpayers and those who use the health system.",
+        "answer": "manage"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "control-n",
+      "quick": false,
+      "paragraphId": "p11",
+      "offset": 435,
+      "surfaceForm": "control",
+      "sourceSentence": "senior doctors) of the control they presently enjoy.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We must consider the considerable cost of flood control.",
+      "exampleVi": "Chúng ta phải cân nhắc chi phí đáng kể của việc kiểm soát lũ.",
+      "review": {
+        "prompt": "senior doctors) of the ____ they presently enjoy.",
+        "answer": "control"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "technology-n",
+      "quick": true,
+      "paragraphId": "p12",
+      "offset": 23,
+      "surfaceForm": "technology",
+      "sourceSentence": "We have a new powertul technology to deal with — itself, literally, a new way of thinking.",
+      "linkedQuestionIds": [],
+      "exampleEn": "New technology helps drivers recognise hazards.",
+      "exampleVi": "Công nghệ mới giúp tài xế nhận ra nguy hiểm.",
+      "review": {
+        "prompt": "We have a new powertul ____ to deal with — itself, literally, a new way of thinking.",
+        "answer": "technology"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "possible-adj",
+      "quick": false,
+      "paragraphId": "p12",
+      "offset": 240,
+      "surfaceForm": "possible",
+      "sourceSentence": "It is not yet clear whether this is possible, but if it is, it will require a cooperative spirit, and a willingness to set aside self-interest.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Is it possible to predict the result?",
+      "exampleVi": "Có thể dự đoán kết quả không?",
+      "review": {
+        "prompt": "It is not yet clear whether this is ____, but if it is, it will require a cooperative spirit, and a willingness to set aside self-interest.",
+        "answer": "possible"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "reasoning-n",
+      "quick": false,
+      "paragraphId": "p13",
+      "offset": 36,
+      "surfaceForm": "reasoning",
+      "sourceSentence": "Both general intelligence and moral reasoning are often thought to be uniquely human capacities.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Logical reasoning is a useful skill.",
+      "exampleVi": "Tư duy logic là một kỹ năng hữu ích.",
+      "review": {
+        "prompt": "Both general intelligence and moral ____ are often thought to be uniquely human capacities.",
+        "answer": "reasoning"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "require-v",
+      "quick": true,
+      "paragraphId": "p13",
+      "offset": 117,
+      "surfaceForm": "require",
+      "sourceSentence": "But safety seems to require that we think of them as a package: if we are to give general intelligence to machines, we'll need to give them moral authority, too.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q26"
+      ],
+      "exampleEn": "Some jobs require staff to sacrifice weekends.",
+      "exampleVi": "Một số công việc đòi hỏi nhân viên hy sinh cuối tuần.",
+      "review": {
+        "prompt": "But safety seems to ____ that we think of them as a package: if we are to give general intelligence to machines, we'll need to give them moral authority, too.",
+        "answer": "require"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "think-v",
+      "quick": false,
+      "paragraphId": "p13",
+      "offset": 133,
+      "surfaceForm": "think",
+      "sourceSentence": "But safety seems to require that we think of them as a package: if we are to give general intelligence to machines, we'll need to give them moral authority, too.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q26"
+      ],
+      "exampleEn": "What do you think of this theory?",
+      "exampleVi": "Bạn nghĩ gì về lý thuyết này?",
+      "review": {
+        "prompt": "But safety seems to require that we ____ of them as a package: if we are to give general intelligence to machines, we'll need to give them moral authority, too.",
+        "answer": "think"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "need-n",
+      "quick": false,
+      "paragraphId": "p13",
+      "offset": 219,
+      "surfaceForm": "need",
+      "sourceSentence": "But safety seems to require that we think of them as a package: if we are to give general intelligence to machines, we'll need to give them moral authority, too.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c18-t2-q26"
+      ],
+      "exampleEn": "We need more evidence before we decide.",
+      "exampleVi": "Chúng ta cần thêm bằng chứng trước khi quyết định.",
+      "review": {
+        "prompt": "But safety seems to require that we think of them as a package: if we are to give general intelligence to machines, we'll ____ to give them moral authority, too.",
+        "answer": "need"
+      },
+      "set": 5
+    }
+  ]
+}

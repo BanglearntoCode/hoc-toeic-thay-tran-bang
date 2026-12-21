@@ -1,0 +1,632 @@
+{
+  "id": "ielts-r-p2-c15-t1",
+  "title": "Driverless cars",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 2,
+  "book": 15,
+  "test": 1,
+  "status": "published",
+  "types": [
+    "matching_information",
+    "summary_completion",
+    "choose_two"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "The automotive sector is well used to adapting to automation in manufacturing. The implementation of robotic car manufacture from the 1970s onwards led to significant cost savings and improvements in the reliability and flexibility of vehicle mass production. A new challenge to vehicle production is now on the horizon and, again, it comes from automation. However, this time it is not to do with the manufacturing process, but with the vehicles themselves."
+    },
+    {
+      "id": "p2",
+      "label": "",
+      "text": "Research projects on vehicle automation are not new. Vehicles with limited self- driving capabilities have been around for more than 50 years, resulting in significant contributions towards driver assistance systems. But since Google announced in 2010 that it had been trialling self-driving cars on the streets of California, progress in this field has quickly gathered pace."
+    },
+    {
+      "id": "p3",
+      "label": "B",
+      "text": "There are many reasons why technology is advancing so fast. One frequently cited motive is safety; indeed, research at the UK’s Transport Research Laboratory has demonstrated that more than 90 percent of road collisions involve human error as a contributory factor, and it is the primary cause in the vast majority. Automation may help to reduce the incidence of this."
+    },
+    {
+      "id": "p4",
+      "label": "",
+      "text": "Another aim is to free the time people spend driving for other purposes. If the vehicle can do some or all of the driving, it may be possible to be productive, to socialise or simply to relax while automation systems have responsibility for safe control of the vehicle. If the vehicle can do the driving, those who are challenged by existing mobility models — such as older or disabled travellers — may be able to enjoy significantly greater travel autonomy."
+    },
+    {
+      "id": "p5",
+      "label": "C",
+      "text": "Beyond these direct benefits, we can consider the wider implications for transport and society, and how manufacturing processes might need to respond as a result. At present, the average car spends more than 90 percent of its life parked. Automation means that initiatives for car-sharing become much more viable, particularly in urban areas with significant travel demand. If a significant proportion of the population choose to use shared automated vehicles, mobility demand can be met by far fewer vehicles."
+    },
+    {
+      "id": "p6",
+      "label": "D",
+      "text": "The Massachusetts Institute of Technology investigated automated mobility in Singapore, finding that fewer than 30 percent of the vehicles currently used would be required if fully automated car sharing could be implemented. If this is the case, it might mean that we need to manufacture far fewer vehicles to meet demand."
+    },
+    {
+      "id": "p7",
+      "label": "",
+      "text": "However, the number of trips being taken would probably increase, partly because empty vehicles would have to be moved from one customer to the next."
+    },
+    {
+      "id": "p8",
+      "label": "",
+      "text": "Modelling work by the University of Michigan Transportation Research Institute suggests automated vehicles might reduce vehicle ownership by 43 percent, but that vehicles’ average annual mileage would double as a result. As a consequence, each vehicle would be used more intensively, and might need replacing sooner. This faster rate of turnover may mean that vehicle production will not necessarily decrease."
+    },
+    {
+      "id": "p9",
+      "label": "E",
+      "text": "Automation may prompt other changes in vehicle manufacture. If we move to a model where consumers are tending not to own a single vehicle but to purchase access to a range of vehicles through a mobility provider, drivers will have the freedom to select one that best suits their needs for a particular journey, rather than making a compromise across all their requirements."
+    },
+    {
+      "id": "p10",
+      "label": "",
+      "text": "Since, for most of the time, most of the seats in most cars are unoccupied, this may boost production of a smaller, more efficient range of vehicles that suit the needs of individuals. Specialised vehicles may then be available for exceptional journeys, such as going on a family camping trip or helping a son or daughter move to university."
+    },
+    {
+      "id": "p11",
+      "label": "F",
+      "text": "There are a number of hurdles to overcome in delivering automated vehicles to our roads. These include the technical difficulties in ensuring that the vehicle works reliably in the infinite range of traffic, weather and road situations it might encounter; the regulatory challenges in understanding how liability and enforcement might change when drivers are no longer essential for vehicle operation; and the societal changes that may be required for communities to trust and accept automated vehicles as being a valuable part of the mobility landscape."
+    },
+    {
+      "id": "p12",
+      "label": "G",
+      "text": "It's clear that there are many challenges that need to be addressed but, through robust and targeted research, these can most probably be conquered within the next 10 years. Mobility will change in such potentially significant ways and in association with so many other technological developments, such as telepresence and virtual reality, that it is hard to make concrete predictions about the future. However, one thing is certain: change is coming, and the need to be flexible in response to this will be vital for those involved in manufacturing the vehicles that will deliver future mobility."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p2-c15-t1-g14",
+      "type": "matching_information",
+      "range": [
+        14,
+        18
+      ],
+      "instruction": "Which section contains the following information? Choose the correct letter. You may use a letter more than once.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c15-t1-q14",
+          "number": 14,
+          "prompt": "reference to the amount of time when a car is not in use",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "parked"
+          ],
+          "explanationVi": "Xe đỗ phần lớn thời gian nên có thể tận dụng lúc đang để không.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "At present, the average car spends more than 90 percent of its life parked.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "average",
+              "equivalent": "typical"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q15",
+          "number": 15,
+          "prompt": "mention of several advantages of driverless vehicles for individual road-users",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "mobility"
+          ],
+          "explanationVi": "Người không tự lái được có thể đi lại và người khác có thêm thời gian.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "If the vehicle can do the driving, those who are challenged by existing mobility models — such as older or disabled travellers — may be able to enjoy significantly greater travel autonomy.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "mobility",
+              "equivalent": "ability to move"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q16",
+          "number": 16,
+          "prompt": "reference to the opportunity of choosing the most appropriate vehicle for each trip",
+          "acceptedAnswers": [
+            "E"
+          ],
+          "keywords": [
+            "suit"
+          ],
+          "explanationVi": "Có thể chọn mẫu xe theo nhu cầu từng chuyến.",
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "If we move to a model where consumers are tending not to own a single vehicle but to purchase access to a range of vehicles through a mobility provider, drivers will have the freedom to select one that best suits their needs for a particular journey, rather than making a compromise across all their requirements.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "particular",
+              "equivalent": "specific"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q17",
+          "number": 17,
+          "prompt": "an estimate of how long it will take to overcome a number of problems",
+          "acceptedAnswers": [
+            "G"
+          ],
+          "keywords": [
+            "years"
+          ],
+          "explanationVi": "Đoạn cuối ước lượng thời gian cần để tháo gỡ trở ngại.",
+          "evidence": {
+            "paragraphId": "p12",
+            "quote": "It's clear that there are many challenges that need to be addressed but, through robust and targeted research, these can most probably be conquered within the next 10 years.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "research",
+              "equivalent": "systematic investigation"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q18",
+          "number": 18,
+          "prompt": "a suggestion that the use of driverless cars may have no effect on the number of vehicles manufactured",
+          "acceptedAnswers": [
+            "D"
+          ],
+          "keywords": [
+            "turnover"
+          ],
+          "explanationVi": "Số xe giảm nhưng thay mới nhanh hơn nên sản lượng có thể giữ nguyên.",
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "This faster rate of turnover may mean that vehicle production will not necessarily decrease.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "decrease",
+              "equivalent": "lower"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Section A",
+        "B": "Section B",
+        "C": "Section C",
+        "D": "Section D",
+        "E": "Section E",
+        "F": "Section F",
+        "G": "Section G"
+      },
+      "sections": [
+        {
+          "title": "Driverless cars",
+          "numbers": [
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c15-t1-g19",
+      "type": "summary_completion",
+      "range": [
+        19,
+        22
+      ],
+      "instruction": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+      "options": [],
+      "maxWords": 2,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c15-t1-q19",
+          "number": 19,
+          "prompt": "Figures from the Transport Research Laboratory indicate that most motor accidents are partly due to ____, so the introduction of driverless vehicles will result in greater safety.",
+          "acceptedAnswers": [
+            "human error"
+          ],
+          "keywords": [
+            "human error"
+          ],
+          "explanationVi": "Tai nạn có phần do lỗi con người, cần cả cụm hai từ.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "One frequently cited motive is safety; indeed, research at the UK’s Transport Research Laboratory has demonstrated that more than 90 percent of road collisions involve human error as a contributory factor, and it is the primary cause in the vast majority.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "Transport",
+              "equivalent": "move goods"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q20",
+          "number": 20,
+          "prompt": "Schemes for ____ will be more workable, especially in towns and cities, resulting in fewer cars on the road.",
+          "acceptedAnswers": [
+            "car sharing",
+            "car-sharing"
+          ],
+          "keywords": [
+            "car sharing"
+          ],
+          "explanationVi": "Dùng chung xe sẽ khả thi hơn khi xe tự lái.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "The Massachusetts Institute of Technology investigated automated mobility in Singapore, finding that fewer than 30 percent of the vehicles currently used would be required if fully automated car sharing could be implemented.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "Technology",
+              "equivalent": "applied science"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q21",
+          "number": 21,
+          "prompt": "According to the University of Michigan Transportation Research Institute, there could be a 43 percent drop in ____ of cars.",
+          "acceptedAnswers": [
+            "ownership"
+          ],
+          "keywords": [
+            "ownership"
+          ],
+          "explanationVi": "Mức giảm 43% nói về số xe sở hữu.",
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "Modelling work by the University of Michigan Transportation Research Institute suggests automated vehicles might reduce vehicle ownership by 43 percent, but that vehicles’ average annual mileage would double as a result.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "University",
+              "equivalent": "higher education institution"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q22",
+          "number": 22,
+          "prompt": "The yearly ____ of each car would, on average, be twice as high as it currently is.",
+          "acceptedAnswers": [
+            "mileage"
+          ],
+          "keywords": [
+            "mileage"
+          ],
+          "explanationVi": "Mỗi xe chạy quãng đường hằng năm gấp đôi.",
+          "evidence": {
+            "paragraphId": "p8",
+            "quote": "Modelling work by the University of Michigan Transportation Research Institute suggests automated vehicles might reduce vehicle ownership by 43 percent, but that vehicles’ average annual mileage would double as a result.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "University",
+              "equivalent": "higher education institution"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Driverless cars",
+          "numbers": [
+            19,
+            20,
+            21,
+            22
+          ]
+        }
+      ],
+      "limits": {
+        "maxWords": 2,
+        "maxNumbers": 0
+      }
+    },
+    {
+      "id": "ielts-r-p2-c15-t1-g23",
+      "type": "choose_two",
+      "range": [
+        23,
+        24
+      ],
+      "instruction": "Choose TWO letters, A–E, in either order.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [
+        "C",
+        "D"
+      ],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c15-t1-q23",
+          "number": 23,
+          "prompt": "Which TWO benefits of automated vehicles does the writer mention?",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "driving"
+          ],
+          "explanationVi": "Hành khách có thể làm việc khác trong chuyến đi.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Another aim is to free the time people spend driving for other purposes.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "aim",
+              "equivalent": "intend"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q24",
+          "number": 24,
+          "prompt": "Which TWO benefits of automated vehicles does the writer mention?",
+          "acceptedAnswers": [
+            "D"
+          ],
+          "keywords": [
+            "challenged"
+          ],
+          "explanationVi": "Người gặp trở ngại thể chất có thể tự đi lại.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "If the vehicle can do the driving, those who are challenged by existing mobility models — such as older or disabled travellers — may be able to enjoy significantly greater travel autonomy.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "mobility",
+              "equivalent": "ability to move"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Car travellers could enjoy considerable cost savings.",
+        "B": "It would be easier to find parking spaces in urban areas.",
+        "C": "Travellers could spend journeys doing something other than driving.",
+        "D": "People who find driving physically difficult could travel independently.",
+        "E": "A reduction in the number of cars would mean a reduction in pollution."
+      },
+      "stem": "Which TWO benefits of automated vehicles does the writer mention?",
+      "sections": [
+        {
+          "title": "Driverless cars",
+          "numbers": [
+            23,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c15-t1-g25",
+      "type": "choose_two",
+      "range": [
+        25,
+        26
+      ],
+      "instruction": "Choose TWO letters, A–E, in either order.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [
+        "A",
+        "E"
+      ],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c15-t1-q25",
+          "number": 25,
+          "prompt": "Which TWO challenges to automated vehicle development does the writer mention?",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "trust"
+          ],
+          "explanationVi": "Cần khiến công chúng tin tưởng xe tự động.",
+          "evidence": {
+            "paragraphId": "p11",
+            "quote": "These include the technical difficulties in ensuring that the vehicle works reliably in the infinite range of traffic, weather and road situations it might encounter; the regulatory challenges in understanding how liability and enforcement might change when drivers are no longer essential for vehicle operation; and the societal changes that may be required for communities to trust and accept automated vehicles as being a valuable part of the mobility landscape.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "understanding",
+              "equivalent": "comprehension"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c15-t1-q26",
+          "number": 26,
+          "prompt": "Which TWO challenges to automated vehicle development does the writer mention?",
+          "acceptedAnswers": [
+            "E"
+          ],
+          "keywords": [
+            "weather"
+          ],
+          "explanationVi": "Xe phải thích nghi với nhiều điều kiện lái khác nhau.",
+          "evidence": {
+            "paragraphId": "p11",
+            "quote": "These include the technical difficulties in ensuring that the vehicle works reliably in the infinite range of traffic, weather and road situations it might encounter; the regulatory challenges in understanding how liability and enforcement might change when drivers are no longer essential for vehicle operation; and the societal changes that may be required for communities to trust and accept automated vehicles as being a valuable part of the mobility landscape.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "understanding",
+              "equivalent": "comprehension"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "making sure the general public has confidence in automated vehicles",
+        "B": "managing the pace of transition from conventional to automated vehicles",
+        "C": "deciding how to compensate professional drivers who become redundant",
+        "D": "setting up the infrastructure to make roads suitable for automated vehicles",
+        "E": "getting automated vehicles to adapt to various different driving conditions"
+      },
+      "stem": "Which TWO challenges to automated vehicle development does the writer mention?",
+      "sections": [
+        {
+          "title": "Driverless cars",
+          "numbers": [
+            25,
+            26
+          ]
+        }
+      ]
+    }
+  ],
+  "answerSource": "https://www.samiielts.com/images/data/Cambridge-IELTS-15-Academic-1.pdf#page=117",
+  "vocabulary": [
+    {
+      "term": "average",
+      "meaningEn": "typical",
+      "meaningVi": "trung bình",
+      "question": 14
+    },
+    {
+      "term": "mobility",
+      "meaningEn": "ability to move",
+      "meaningVi": "khả năng di chuyển",
+      "question": 15
+    },
+    {
+      "term": "particular",
+      "meaningEn": "specific",
+      "meaningVi": "cụ thể",
+      "question": 16
+    },
+    {
+      "term": "research",
+      "meaningEn": "systematic investigation",
+      "meaningVi": "nghiên cứu",
+      "question": 17
+    },
+    {
+      "term": "decrease",
+      "meaningEn": "lower",
+      "meaningVi": "giảm",
+      "question": 18
+    },
+    {
+      "term": "Transport",
+      "meaningEn": "move goods",
+      "meaningVi": "vận chuyển",
+      "question": 19
+    },
+    {
+      "term": "Technology",
+      "meaningEn": "applied science",
+      "meaningVi": "công nghệ",
+      "question": 20
+    },
+    {
+      "term": "University",
+      "meaningEn": "higher education institution",
+      "meaningVi": "trường đại học",
+      "question": 21
+    },
+    {
+      "term": "University",
+      "meaningEn": "higher education institution",
+      "meaningVi": "trường đại học",
+      "question": 22
+    },
+    {
+      "term": "aim",
+      "meaningEn": "intend",
+      "meaningVi": "hướng tới",
+      "question": 23
+    },
+    {
+      "term": "mobility",
+      "meaningEn": "ability to move",
+      "meaningVi": "khả năng di chuyển",
+      "question": 24
+    },
+    {
+      "term": "understanding",
+      "meaningEn": "comprehension",
+      "meaningVi": "sự hiểu biết",
+      "question": 25
+    },
+    {
+      "term": "understanding",
+      "meaningEn": "comprehension",
+      "meaningVi": "sự hiểu biết",
+      "question": 26
+    }
+  ]
+}

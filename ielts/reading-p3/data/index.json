@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "id": "ielts",
+  "title": "IELTS",
+  "skills": [
+    {
+      "id": "reading",
+      "title": "Reading · Đọc",
+      "status": "available",
+      "passages": [
+        {
+          "id": "passage-3",
+          "title": "Passage 3",
+          "status": "available",
+          "index": "reading/passage-3/index.json"
+        }
+      ]
+    }
+  ]
+}

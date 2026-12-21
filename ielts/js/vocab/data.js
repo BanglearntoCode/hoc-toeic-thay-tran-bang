@@ -1,5 +1,5 @@
 // Tải dữ liệu Vocabulary v3. Các nhánh (mỗi nhánh một index.json, tính từ URL của module này):
-//   Passage 1: ../../data/vocabulary/index.json   Passage 2/3: ../../data/vocabulary/passage-N/index.json
+//   Passage 1: ../../data/vocabulary/index.json   Passage 2/3: ../../reading-pN/data/vocabulary/index.json
 // Mọi đường dẫn (lesson, quiz, dictionary, config) tính tương đối với index.json của CHÍNH nhánh đó.
 // Nhánh nào thiếu hoặc lỗi thì bỏ qua (các nhánh còn lại vẫn chạy). Join theo lessonId, không theo tên bài.
 // Kho từ gộp theo wordId (các dictionary không mâu thuẫn: cùng wordId = cùng nghĩa, cùng từ loại).
@@ -9,8 +9,8 @@ export const VOCAB_VERSION = 3;
 export const INDEX_URL = new URL('../../data/vocabulary/index.json', import.meta.url);
 export const BRANCH_URLS = [
   INDEX_URL,
-  new URL('../../data/vocabulary/passage-2/index.json', import.meta.url),
-  new URL('../../data/vocabulary/passage-3/index.json', import.meta.url),
+  new URL('../../reading-p2/data/vocabulary/index.json', import.meta.url),
+  new URL('../../reading-p3/data/vocabulary/index.json', import.meta.url),
 ];
 
 export class VocabError extends Error {}

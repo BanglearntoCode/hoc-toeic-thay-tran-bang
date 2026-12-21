@@ -26,7 +26,8 @@ export class PassageView {
     const art = el('article', { class: 'ie-passage', lang: 'en', 'aria-label': 'Bài đọc' },
       el('h2', { class: 'ie-passage-title' }, this.lesson.title),
       this.lesson.paragraphs.map((p) => el('div', { class: 'ie-para', 'data-pid': p.id },
-        el('span', { class: 'ie-para-label', 'aria-label': 'Đoạn ' + p.label }, p.label),
+        // Đoạn không nhãn là phần nối tiếp của mục trước: không sinh thêm chữ cái.
+        p.label ? el('span', { class: 'ie-para-label', 'aria-label': 'Đoạn ' + p.label }, p.label) : el('span', { class: 'ie-para-label is-empty', 'aria-hidden': 'true' }),
         el('p', { class: 'ie-para-text', 'data-pid': p.id }))));
     this.host.replaceChildren(art);
     this.lesson.paragraphs.forEach((p) => this.paint(p.id));

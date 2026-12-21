@@ -1,0 +1,868 @@
+{
+  "lessonId": "ielts-r-p2-c16-t4",
+  "items": [
+    {
+      "wordId": "implication-n",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 501,
+      "surfaceForm": "implications",
+      "sourceSentence": "Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has implications for everyone from the pre-reading toddler to the expert adult.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q14",
+        "ielts-r-p2-c16-t4-q16"
+      ],
+      "exampleEn": "Her expertise helped clarify one implication of the law.",
+      "exampleVi": "Chuyên môn của cô giúp làm rõ một hệ quả của luật.",
+      "review": {
+        "prompt": "Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has ____ for everyone from the pre-reading toddler to the expert adult.",
+        "answer": "implications"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "expert-a",
+      "quick": true,
+      "paragraphId": "p1",
+      "offset": 563,
+      "surfaceForm": "expert",
+      "sourceSentence": "Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has implications for everyone from the pre-reading toddler to the expert adult.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q14",
+        "ielts-r-p2-c16-t4-q16"
+      ],
+      "exampleEn": "Even expert musicians can lose enthusiasm.",
+      "exampleVi": "Ngay cả nhạc công giỏi cũng có thể mất nhiệt huyết.",
+      "review": {
+        "prompt": "Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has implications for everyone from the pre-reading toddler to the ____ adult.",
+        "answer": "expert"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "adult-n",
+      "quick": false,
+      "paragraphId": "p1",
+      "offset": 570,
+      "surfaceForm": "adult",
+      "sourceSentence": "Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has implications for everyone from the pre-reading toddler to the expert adult.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q14",
+        "ielts-r-p2-c16-t4-q16"
+      ],
+      "exampleEn": "The adult is nocturnal.",
+      "exampleVi": "Cá thể trưởng thành hoạt động về đêm.",
+      "review": {
+        "prompt": "Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has implications for everyone from the pre-reading toddler to the expert ____.",
+        "answer": "adult"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "species-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 98,
+      "surfaceForm": "species",
+      "sourceSentence": "As work in neurosciences indicates, the acquisition of literacy necessitated a new circuit in our species’ brain more than 6,000 years ago.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The origin of this species remains unknown.",
+      "exampleVi": "Nguồn gốc loài này vẫn chưa được biết.",
+      "review": {
+        "prompt": "As work in neurosciences indicates, the acquisition of literacy necessitated a new circuit in our ____’ brain more than 6,000 years ago.",
+        "answer": "species"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "brain-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 107,
+      "surfaceForm": "brain",
+      "sourceSentence": "As work in neurosciences indicates, the acquisition of literacy necessitated a new circuit in our species’ brain more than 6,000 years ago.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Scientists believe that sleep helps the brain form memories.",
+      "exampleVi": "Các nhà khoa học tin rằng giấc ngủ giúp não hình thành ký ức.",
+      "review": {
+        "prompt": "As work in neurosciences indicates, the acquisition of literacy necessitated a new circuit in our species’ ____ more than 6,000 years ago.",
+        "answer": "brain"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "development-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 373,
+      "surfaceForm": "development",
+      "sourceSentence": "My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Urban development requires a long-term solution.",
+      "exampleVi": "Phát triển đô thị đòi hỏi giải pháp dài hạn.",
+      "review": {
+        "prompt": "My research depicts how the present reading brain enables the ____ of some of our most important intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+        "answer": "development"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "important-adj",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 405,
+      "surfaceForm": "important",
+      "sourceSentence": "My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+      "linkedQuestionIds": [],
+      "exampleEn": "First, identify the most important point in the text.",
+      "exampleVi": "Trước tiên, hãy xác định ý quan trọng nhất trong văn bản.",
+      "review": {
+        "prompt": "My research depicts how the present reading brain enables the development of some of our most ____ intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+        "answer": "important"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "knowledge-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 466,
+      "surfaceForm": "knowledge",
+      "sourceSentence": "My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Our lecturer has extensive knowledge of law.",
+      "exampleVi": "Giảng viên của chúng tôi có kiến thức sâu rộng về luật.",
+      "review": {
+        "prompt": "My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized ____, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+        "answer": "knowledge"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "reasoning-n",
+      "quick": false,
+      "paragraphId": "p2",
+      "offset": 488,
+      "surfaceForm": "reasoning",
+      "sourceSentence": "My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Logical reasoning is a useful skill.",
+      "exampleVi": "Tư duy logic là một kỹ năng hữu ích.",
+      "review": {
+        "prompt": "My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized knowledge, analogical ____, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+        "answer": "reasoning"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "generation-n",
+      "quick": true,
+      "paragraphId": "p2",
+      "offset": 572,
+      "surfaceForm": "generation",
+      "sourceSentence": "My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The next generation will manage these resources.",
+      "exampleVi": "Thế hệ sau sẽ quản lý những tài nguyên này.",
+      "review": {
+        "prompt": "My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the ____ of insight.",
+        "answer": "generation"
+      },
+      "set": 1
+    },
+    {
+      "wordId": "issue-v",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 29,
+      "surfaceForm": "issue",
+      "sourceSentence": "This is not a simple, binary issue of print versus digital reading and technological innovation.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Officials issue warnings when new risks emerge.",
+      "exampleVi": "Giới chức đưa ra cảnh báo khi rủi ro mới xuất hiện.",
+      "review": {
+        "prompt": "This is not a simple, binary ____ of print versus digital reading and technological innovation.",
+        "answer": "issue"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "society-n",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 158,
+      "surfaceForm": "society",
+      "sourceSentence": "As MIT scholar Sherry Turkle has written, we do not err as a society when we innovate but when we ignore what we disrupt or diminish while innovating.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q15"
+      ],
+      "exampleEn": "Social trust helps society function well.",
+      "exampleVi": "Niềm tin xã hội giúp xã hội vận hành tốt.",
+      "review": {
+        "prompt": "As MIT scholar Sherry Turkle has written, we do not err as a ____ when we innovate but when we ignore what we disrupt or diminish while innovating.",
+        "answer": "society"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "ignore-v",
+      "quick": false,
+      "paragraphId": "p3",
+      "offset": 195,
+      "surfaceForm": "ignore",
+      "sourceSentence": "As MIT scholar Sherry Turkle has written, we do not err as a society when we innovate but when we ignore what we disrupt or diminish while innovating.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q15"
+      ],
+      "exampleEn": "Researchers cannot ignore this adaptation.",
+      "exampleVi": "Các nhà nghiên cứu không thể bỏ qua sự thích nghi này.",
+      "review": {
+        "prompt": "As MIT scholar Sherry Turkle has written, we do not err as a society when we innovate but when we ____ what we disrupt or diminish while innovating.",
+        "answer": "ignore"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "research-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 13,
+      "surfaceForm": "research",
+      "sourceSentence": "We know from research that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an environment to develop.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q24"
+      ],
+      "exampleEn": "The scientist received international recognition for her research.",
+      "exampleVi": "Nhà khoa học được quốc tế công nhận nhờ nghiên cứu của bà.",
+      "review": {
+        "prompt": "We know from ____ that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an environment to develop.",
+        "answer": "research"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "environment-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 141,
+      "surfaceForm": "environment",
+      "sourceSentence": "We know from research that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an environment to develop.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q24"
+      ],
+      "exampleEn": "The department monitors the local environment.",
+      "exampleVi": "Phòng này giám sát môi trường địa phương.",
+      "review": {
+        "prompt": "We know from research that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an ____ to develop.",
+        "answer": "environment"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "develop-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 156,
+      "surfaceForm": "develop",
+      "sourceSentence": "We know from research that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an environment to develop.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q24"
+      ],
+      "exampleEn": "Children develop original ideas through play.",
+      "exampleVi": "Trẻ phát triển ý tưởng độc đáo qua vui chơi.",
+      "review": {
+        "prompt": "We know from research that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an environment to ____.",
+        "answer": "develop"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "requirement-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 210,
+      "surfaceForm": "requirements",
+      "sourceSentence": "Further, it will adapt to that environment’s requirements — from different writing systems to the characteristics of whatever medium is used.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A degree is a requirement for this position.",
+      "exampleVi": "Bằng đại học là một yêu cầu cho vị trí này.",
+      "review": {
+        "prompt": "Further, it will adapt to that environment’s ____ — from different writing systems to the characteristics of whatever medium is used.",
+        "answer": "requirements"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "different-adj",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 230,
+      "surfaceForm": "different",
+      "sourceSentence": "Further, it will adapt to that environment’s requirements — from different writing systems to the characteristics of whatever medium is used.",
+      "linkedQuestionIds": [],
+      "exampleEn": "It is difficult to judge distance in different weather conditions.",
+      "exampleVi": "Rất khó ước lượng khoảng cách trong các điều kiện thời tiết khác nhau.",
+      "review": {
+        "prompt": "Further, it will adapt to that environment’s requirements — from ____ writing systems to the characteristics of whatever medium is used.",
+        "answer": "different"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "characteristic-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 263,
+      "surfaceForm": "characteristics",
+      "sourceSentence": "Further, it will adapt to that environment’s requirements — from different writing systems to the characteristics of whatever medium is used.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We classify each plant by one key characteristic.",
+      "exampleVi": "Chúng tôi phân loại từng cây theo một đặc điểm chính.",
+      "review": {
+        "prompt": "Further, it will adapt to that environment’s requirements — from different writing systems to the ____ of whatever medium is used.",
+        "answer": "characteristics"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "advantage-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 330,
+      "surfaceForm": "advantages",
+      "sourceSentence": "If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q23"
+      ],
+      "exampleEn": "Local firms have a special advantage.",
+      "exampleVi": "Doanh nghiệp địa phương có lợi thế đặc biệt.",
+      "review": {
+        "prompt": "If the dominant medium ____ processes that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit.",
+        "answer": "advantages"
+      },
+      "set": 2
+    },
+    {
+      "wordId": "process-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 341,
+      "surfaceForm": "processes",
+      "sourceSentence": "If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q23"
+      ],
+      "exampleEn": "The first step in the process is to define the problem.",
+      "exampleVi": "Bước đầu tiên trong quy trình là xác định vấn đề.",
+      "review": {
+        "prompt": "If the dominant medium advantages ____ that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit.",
+        "answer": "processes"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "volume-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 412,
+      "surfaceForm": "volumes",
+      "sourceSentence": "If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q23"
+      ],
+      "exampleEn": "Buyers prefer a larger volume for the same price.",
+      "exampleVi": "Người mua thích thể tích lớn hơn với cùng mức giá.",
+      "review": {
+        "prompt": "If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large ____ of information, like the current digital medium, so will the reading circuit.",
+        "answer": "volumes"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "information-n",
+      "quick": true,
+      "paragraphId": "p4",
+      "offset": 423,
+      "surfaceForm": "information",
+      "sourceSentence": "If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q23"
+      ],
+      "exampleEn": "Pay attention to the information available on the map.",
+      "exampleVi": "Hãy chú ý đến thông tin có trên bản đồ.",
+      "review": {
+        "prompt": "If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large volumes of ____, like the current digital medium, so will the reading circuit.",
+        "answer": "information"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "attention-n",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 571,
+      "surfaceForm": "attention",
+      "sourceSentence": "As UCLA psychologist Patricia Greenfield writes, the result is that less attention and time will be allocated to slower, time-demanding deep reading processes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Pay attention to the information available on the map.",
+      "exampleVi": "Hãy chú ý đến thông tin có trên bản đồ.",
+      "review": {
+        "prompt": "As UCLA psychologist Patricia Greenfield writes, the result is that less ____ and time will be allocated to slower, time-demanding deep reading processes.",
+        "answer": "attention"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "demand-v",
+      "quick": false,
+      "paragraphId": "p4",
+      "offset": 624,
+      "surfaceForm": "demanding",
+      "sourceSentence": "As UCLA psychologist Patricia Greenfield writes, the result is that less attention and time will be allocated to slower, time-demanding deep reading processes.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Prominent artists demand fair pay.",
+      "exampleVi": "Nghệ sĩ tên tuổi yêu cầu thù lao công bằng.",
+      "review": {
+        "prompt": "As UCLA psychologist Patricia Greenfield writes, the result is that less attention and time will be allocated to slower, time-____ deep reading processes.",
+        "answer": "demanding"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "increase-v",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 0,
+      "surfaceForm": "Increasing",
+      "sourceSentence": "Increasing reports from educators and from researchers in psychology and the humanities bear this out.",
+      "linkedQuestionIds": [],
+      "exampleEn": "More practice can increase reading speed.",
+      "exampleVi": "Luyện tập nhiều hơn có thể tăng tốc độ đọc.",
+      "review": {
+        "prompt": "____ reports from educators and from researchers in psychology and the humanities bear this out.",
+        "answer": "Increasing"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "researcher-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 43,
+      "surfaceForm": "researchers",
+      "sourceSentence": "Increasing reports from educators and from researchers in psychology and the humanities bear this out.",
+      "linkedQuestionIds": [],
+      "exampleEn": "A researcher in this field must find reliable data.",
+      "exampleVi": "Một nhà nghiên cứu trong lĩnh vực này phải tìm dữ liệu đáng tin cậy.",
+      "review": {
+        "prompt": "Increasing reports from educators and from ____ in psychology and the humanities bear this out.",
+        "answer": "researchers"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "century-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 252,
+      "surfaceForm": "centuries",
+      "sourceSentence": "English literature scholar and teacher Mark Edmundson describes how many college students actively avoid the classic literature of the 19th and 20th centuries in favour of something simpler as they no longer have the patience to read longer, denser, more difficult texts.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q17"
+      ],
+      "exampleEn": "The central library opened a century ago.",
+      "exampleVi": "Thư viện trung tâm mở cửa cách đây một thế kỷ.",
+      "review": {
+        "prompt": "English literature scholar and teacher Mark Edmundson describes how many college students actively avoid the classic literature of the 19th and 20th ____ in favour of something simpler as they no longer have the patience to read longer, denser, more difficult texts.",
+        "answer": "centuries"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "difficult-adj",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 358,
+      "surfaceForm": "difficult",
+      "sourceSentence": "English literature scholar and teacher Mark Edmundson describes how many college students actively avoid the classic literature of the 19th and 20th centuries in favour of something simpler as they no longer have the patience to read longer, denser, more difficult texts.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q17"
+      ],
+      "exampleEn": "It is difficult to judge distance in different weather conditions.",
+      "exampleVi": "Rất khó ước lượng khoảng cách trong các điều kiện thời tiết khác nhau.",
+      "review": {
+        "prompt": "English literature scholar and teacher Mark Edmundson describes how many college students actively avoid the classic literature of the 19th and 20th centuries in favour of something simpler as they no longer have the patience to read longer, denser, more ____ texts.",
+        "answer": "difficult"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "potential-n",
+      "quick": true,
+      "paragraphId": "p5",
+      "offset": 485,
+      "surfaceForm": "potential",
+      "sourceSentence": "We should be less concerned with students’ ‘cognitive impatience’, however, than by what may underlie it: the potential inability of large numbers of students to read with a level of critical analysis sufficient to comprehend the complexity of thought and argument found in more demanding texts.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q18"
+      ],
+      "exampleEn": "The report explores the potential for beneficial change.",
+      "exampleVi": "Báo cáo xem xét tiềm năng tạo ra thay đổi có lợi.",
+      "review": {
+        "prompt": "We should be less concerned with students’ ‘cognitive impatience’, however, than by what may underlie it: the ____ inability of large numbers of students to read with a level of critical analysis sufficient to comprehend the complexity of thought and argument found in more demanding texts.",
+        "answer": "potential"
+      },
+      "set": 3
+    },
+    {
+      "wordId": "argument-n",
+      "quick": false,
+      "paragraphId": "p5",
+      "offset": 631,
+      "surfaceForm": "argument",
+      "sourceSentence": "We should be less concerned with students’ ‘cognitive impatience’, however, than by what may underlie it: the potential inability of large numbers of students to read with a level of critical analysis sufficient to comprehend the complexity of thought and argument found in more demanding texts.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q18"
+      ],
+      "exampleEn": "The argument for cleaner fuel is strong.",
+      "exampleVi": "Lập luận ủng hộ nhiên liệu sạch hơn rất thuyết phục.",
+      "review": {
+        "prompt": "We should be less concerned with students’ ‘cognitive impatience’, however, than by what may underlie it: the potential inability of large numbers of students to read with a level of critical analysis sufficient to comprehend the complexity of thought and ____ found in more demanding texts.",
+        "answer": "argument"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "variety-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 63,
+      "surfaceForm": "variety",
+      "sourceSentence": "Multiple studies show that digital screen use may be causing a variety of troubling downstream effects on reading comprehension in older high school and college students.",
+      "linkedQuestionIds": [],
+      "exampleEn": "Farmers cultivate a new variety of wheat.",
+      "exampleVi": "Nông dân trồng một giống lúa mì mới.",
+      "review": {
+        "prompt": "Multiple studies show that digital screen use may be causing a ____ of troubling downstream effects on reading comprehension in older high school and college students.",
+        "answer": "variety"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "student-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 406,
+      "surfaceForm": "student",
+      "sourceSentence": "Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q19"
+      ],
+      "exampleEn": "The state provides financial support for each student.",
+      "exampleVi": "Nhà nước hỗ trợ tài chính cho từng sinh viên.",
+      "review": {
+        "prompt": "Mangen’s group asked subjects questions about a short story whose plot had universal ____ appeal; half of the students read the story on a tablet, the other half in paperback.",
+        "answer": "student"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "appeal-n",
+      "quick": false,
+      "paragraphId": "p6",
+      "offset": 414,
+      "surfaceForm": "appeal",
+      "sourceSentence": "Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q19"
+      ],
+      "exampleEn": "Landlords lease flats with plenty of appeal.",
+      "exampleVi": "Chủ nhà cho thuê những căn hộ hấp dẫn.",
+      "review": {
+        "prompt": "Mangen’s group asked subjects questions about a short story whose plot had universal student ____; half of the students read the story on a tablet, the other half in paperback.",
+        "answer": "appeal"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "ability-n",
+      "quick": true,
+      "paragraphId": "p6",
+      "offset": 634,
+      "surfaceForm": "ability",
+      "sourceSentence": "Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ability to sequence detail and reconstruct the plot in chronological order.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q20"
+      ],
+      "exampleEn": "Dogs have the ability to detect tiny changes.",
+      "exampleVi": "Chó có khả năng phát hiện những thay đổi nhỏ.",
+      "review": {
+        "prompt": "Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ____ to sequence detail and reconstruct the plot in chronological order.",
+        "answer": "ability"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "university-n",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 31,
+      "surfaceForm": "University",
+      "sourceSentence": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q21"
+      ],
+      "exampleEn": "The university offers courses that deepen our understanding of history.",
+      "exampleVi": "Trường đại học có các khóa học giúp ta hiểu sâu hơn về lịch sử.",
+      "review": {
+        "prompt": "Ziming Liu from San Jose State ____ has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text.",
+        "answer": "University"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "study-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 68,
+      "surfaceForm": "studies",
+      "sourceSentence": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q21"
+      ],
+      "exampleEn": "The study offers a possible explanation.",
+      "exampleVi": "Nghiên cứu đưa ra một cách giải thích khả dĩ.",
+      "review": {
+        "prompt": "Ziming Liu from San Jose State University has conducted a series of ____ which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text.",
+        "answer": "studies"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "indicate-v",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 82,
+      "surfaceForm": "indicate",
+      "sourceSentence": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q21"
+      ],
+      "exampleEn": "Data indicate where most complaints originate.",
+      "exampleVi": "Dữ liệu cho thấy phần lớn khiếu nại bắt nguồn từ đâu.",
+      "review": {
+        "prompt": "Ziming Liu from San Jose State University has conducted a series of studies which ____ that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text.",
+        "answer": "indicate"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "involve-v",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 135,
+      "surfaceForm": "involving",
+      "sourceSentence": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q21"
+      ],
+      "exampleEn": "Controversial decisions often involve financial risks.",
+      "exampleVi": "Quyết định gây tranh cãi thường kéo theo rủi ro tài chính.",
+      "review": {
+        "prompt": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, ____ word-spotting and browsing through the text.",
+        "answer": "involving"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "pattern-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 213,
+      "surfaceForm": "pattern",
+      "sourceSentence": "Many readers now use a pattern when reading in which they sample the first line and then word-spot through the rest of the text.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The map shows a clear pattern of income distribution.",
+      "exampleVi": "Bản đồ cho thấy quy luật phân bố thu nhập rõ rệt.",
+      "review": {
+        "prompt": "Many readers now use a ____ when reading in which they sample the first line and then word-spot through the rest of the text.",
+        "answer": "pattern"
+      },
+      "set": 4
+    },
+    {
+      "wordId": "sample-n",
+      "quick": false,
+      "paragraphId": "p7",
+      "offset": 248,
+      "surfaceForm": "sample",
+      "sourceSentence": "Many readers now use a pattern when reading in which they sample the first line and then word-spot through the rest of the text.",
+      "linkedQuestionIds": [],
+      "exampleEn": "The difference was apparent in every sample.",
+      "exampleVi": "Sự khác biệt thể hiện rõ trong từng mẫu.",
+      "review": {
+        "prompt": "Many readers now use a pattern when reading in which they ____ the first line and then word-spot through the rest of the text.",
+        "answer": "sample"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "understand-v",
+      "quick": true,
+      "paragraphId": "p7",
+      "offset": 471,
+      "surfaceForm": "understand",
+      "sourceSentence": "In other words, we don’t have time to grasp complexity, to understand another’s feelings, to perceive beauty, and to create thoughts of the reader’s own.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q22"
+      ],
+      "exampleEn": "We need to understand how these machines work.",
+      "exampleVi": "Chúng ta cần hiểu cách các máy này hoạt động.",
+      "review": {
+        "prompt": "In other words, we don’t have time to grasp complexity, to ____ another’s feelings, to perceive beauty, and to create thoughts of the reader’s own.",
+        "answer": "understand"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "possibility-n",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 4,
+      "surfaceForm": "possibility",
+      "sourceSentence": "The possibility that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading.",
+      "linkedQuestionIds": [],
+      "exampleEn": "We cannot rule out the possibility of rain.",
+      "exampleVi": "Chúng ta không thể loại trừ khả năng có mưa.",
+      "review": {
+        "prompt": "The ____ that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading.",
+        "answer": "possibility"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "store-v",
+      "quick": false,
+      "paragraphId": "p8",
+      "offset": 601,
+      "surfaceForm": "stores",
+      "sourceSentence": "It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q25"
+      ],
+      "exampleEn": "Batteries store energy.",
+      "exampleVi": "Pin lưu trữ năng lượng.",
+      "review": {
+        "prompt": "It incentivizes a retreat to the most familiar ____ of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+        "answer": "stores"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "require-v",
+      "quick": true,
+      "paragraphId": "p8",
+      "offset": 640,
+      "surfaceForm": "require",
+      "sourceSentence": "It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q25"
+      ],
+      "exampleEn": "Some jobs require staff to sacrifice weekends.",
+      "exampleVi": "Một số công việc đòi hỏi nhân viên hy sinh cuối tuần.",
+      "review": {
+        "prompt": "It incentivizes a retreat to the most familiar stores of unchecked information, which ____ and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+        "answer": "require"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "principle-n",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 106,
+      "surfaceForm": "principle",
+      "sourceSentence": "It is a very hopeful principle when applied to critical thought in the reading brain because it implies choice.",
+      "linkedQuestionIds": [],
+      "exampleEn": "One small alteration preserved the original principle.",
+      "exampleVi": "Một thay đổi nhỏ vẫn giữ nguyên nguyên tắc ban đầu.",
+      "review": {
+        "prompt": "It is a very hopeful ____ when applied to critical thought in the reading brain because it implies choice.",
+        "answer": "principle"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "science-n",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 277,
+      "surfaceForm": "science",
+      "sourceSentence": "We possess both the science and the technology to identify and redress the changes in how we read before they become entrenched.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q26"
+      ],
+      "exampleEn": "This advance in science could change the way we learn.",
+      "exampleVi": "Bước tiến khoa học này có thể thay đổi cách chúng ta học.",
+      "review": {
+        "prompt": "We possess both the ____ and the technology to identify and redress the changes in how we read before they become entrenched.",
+        "answer": "science"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "technology-n",
+      "quick": true,
+      "paragraphId": "p9",
+      "offset": 293,
+      "surfaceForm": "technology",
+      "sourceSentence": "We possess both the science and the technology to identify and redress the changes in how we read before they become entrenched.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q26"
+      ],
+      "exampleEn": "New technology helps drivers recognise hazards.",
+      "exampleVi": "Công nghệ mới giúp tài xế nhận ra nguy hiểm.",
+      "review": {
+        "prompt": "We possess both the science and the ____ to identify and redress the changes in how we read before they become entrenched.",
+        "answer": "technology"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "identify-v",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 307,
+      "surfaceForm": "identify",
+      "sourceSentence": "We possess both the science and the technology to identify and redress the changes in how we read before they become entrenched.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q26"
+      ],
+      "exampleEn": "First, identify the most important point in the text.",
+      "exampleVi": "Trước tiên, hãy xác định ý quan trọng nhất trong văn bản.",
+      "review": {
+        "prompt": "We possess both the science and the technology to ____ and redress the changes in how we read before they become entrenched.",
+        "answer": "identify"
+      },
+      "set": 5
+    },
+    {
+      "wordId": "change-n",
+      "quick": false,
+      "paragraphId": "p9",
+      "offset": 332,
+      "surfaceForm": "changes",
+      "sourceSentence": "We possess both the science and the technology to identify and redress the changes in how we read before they become entrenched.",
+      "linkedQuestionIds": [
+        "ielts-r-p2-c16-t4-q26"
+      ],
+      "exampleEn": "This advance in science could change the way we learn.",
+      "exampleVi": "Bước tiến khoa học này có thể thay đổi cách chúng ta học.",
+      "review": {
+        "prompt": "We possess both the science and the technology to identify and redress the ____ in how we read before they become entrenched.",
+        "answer": "changes"
+      },
+      "set": 5
+    }
+  ]
+}

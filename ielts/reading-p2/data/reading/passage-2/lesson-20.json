@@ -1,0 +1,556 @@
+{
+  "id": "ielts-r-p2-c20-t4",
+  "title": "Adapting to the effects of climate change",
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "passageNumber": 2,
+  "book": 20,
+  "test": 4,
+  "status": "published",
+  "types": [
+    "matching_information",
+    "sentence_completion",
+    "matching_features"
+  ],
+  "schemaVersion": 2,
+  "revision": 2,
+  "skill": "reading",
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "A",
+      "text": "All around the world, nations are already preparing for, and adapting to, climate change and its impacts. Even if we stopped all CO2 emissions tomorrow, we would continue to see the impact of the CO2 already released since industrial times, with scientists forecasting that global warming would continue for around 40 years. In the meantime, ice caps would continue to melt and sea levels rise. Some countries and regions will suffer more extreme impacts from these changes than others. It's in these places that innovation is thriving."
+    },
+    {
+      "id": "p2",
+      "label": "B",
+      "text": "In Miami Beach, Florida, USA, seawater isn't just breaching the island city's walls, it's seeping up through the ground, so the only way to save the city is to lift it up above sea level. Starting in the lowest and most vulnerable neighbourhoods, roads have been raised by as much as 61 centimetres. The elevation work was carried out as part of Miami Beach's ambitious but much-needed stormwater-management programme. In addition to the road adaptations, the city has set up new pumps that can remove up to 75,000 litres of water per minute. In the face of floods, climate-mitigation strategies have often been overlooked, says Yanira Pineda, a senior sustainability coordinator. She knows that they're essential and that the job is far from over. 'We know that in 20, 30, 40 years, we'll need to go back in there and adjust to the changing environment,' she says."
+    },
+    {
+      "id": "p3",
+      "label": "C",
+      "text": "Seawalls are a staple strategy for many coastal communities, but on the soft, muddy northern shores of Java, Indonesia, they frequently collapse, further exacerbating coastal erosion. There have been many attempts to restore the island's coastal mangroves: ecosystems of trees and shrubs that help defend coastal areas by trapping sediment in their net-like root systems, elevating the sea bed and dampening the energy of waves and tidal currents. But Susanna Tol of the not-for-profit organisation Wetlands International says that, while hugely popular, the majority of mangrove-planting projects fail. So, Wetlands International started out with a different approach, building semi-permeable dams, made from bamboo poles and brushwood, to mimic the role of mangrove roots and create favourable conditions for mangroves to grow back naturally. The programme has seen moderate success, mainly in areas with less subsidence. 'Unfortunately, traditional infrastructure is often single-solution focused,' says Tol. 'For long-term success, it's critical that we transition towards multifunctional approaches that embed natural […]"
+    },
+    {
+      "id": "p4",
+      "label": "D",
+      "text": "As the floodwaters rose in the rice fields of the Mekong Delta in September 2018, four small houses rose with them. Homes in this part of Vietnam are traditionally built on stilts but these ones had been built to float. The modifications were made by the Buoyant Foundation Project, a not-for-profit organisation that has been researching and retrofitting amphibious houses since 2006. 'When I started this,' explains founder Elizabeth English, 'climate change was not on the tip of everybody's tongue, but this technology is becoming necessary in places that didn't previously need it.' It's much cheaper than permanently elevating houses, English explains - about a third of what it would cost to completely replace a building's foundations. It also avoids the problem of taller houses being at greater risk from wind damage. Another plus comes from the fact that amphibious structures can be sensitively adapted to meet cultural needs and match the kind of houses that are already common in a community."
+    },
+    {
+      "id": "p5",
+      "label": "E",
+      "text": "Bangladesh is especially vulnerable to climate change. Most of the country is less than a metre above sea level and 80 per cent of its land lies on floodplains. 'Almost 35 million people living on the coastal belt of Bangladesh are currently affected by soil and water salinity,' says Raisa Chowdhury of the international development organisation ICCO Cooperation. Rather than fighting against it, one project is helping communities adapt to salt-affected soils. ICCO Cooperation has been working with 10,000 farmers in Bangladesh to start cultivating naturally salt-tolerant crops in the region. Certain varieties of carrot, potato, kohlrabi, cabbage and beetroot have been found to be better suited to salty soil than the rice and wheat that is typically grown there. Chowdhury says that the results are very visible, comparing a barren plot of land to the 'beautiful, lush green vegetable garden' sitting beside it, in which he and his team have been working with the farmers. Since the project began, farmers trained in saline agriculture have reported increases of two to three more harvests per year."
+    },
+    {
+      "id": "p6",
+      "label": "F",
+      "text": "Greg Spotts from Los Angeles (LA) in the USA is chief sustainability officer of the city's street services department. He leads the Cool Streets LA programme, a series of pilot projects, which include the planting of trees and the installation or a 'cool pavement' system, designed to help reach the city's goal of bringing down its average temperature by 1.5°C. 'Urban cooling is literally a matter of life and death for our future in LA,' says Spotts. Using a Geographic Information System data mapping tool, the programme identified streets with low tree canopy cover in three of the city's neighbourhoods and covered them with a light-grey, light-reflecting coating, which had already been shown to lower road surface temperature in Los Angeles by 6°C. Spotts says one of these streets, in the Winnetka neighbourhood of San Fernando Valley, can now be seen as a pale crescent, the only cool spot on an otherwise red thermal image, from the International Space Station."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p2-c20-t4-g14",
+      "type": "matching_information",
+      "range": [
+        14,
+        17
+      ],
+      "instruction": "Which section contains the following information? Choose the correct letter. You may use a letter more than once.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t4-q14",
+          "number": 14,
+          "prompt": "how a type of plant functions as a natural protection for coastlines",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "mangroves"
+          ],
+          "explanationVi": "Rừng ngập mặn là hàng rào bảo vệ tự nhiên.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "There have been many attempts to restore the island's coastal mangroves: ecosystems of trees and shrubs that help defend coastal areas by trapping sediment in their net-like root systems, elevating the sea bed and dampening the energy of waves and tidal currents.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "energy",
+              "equivalent": "power for work"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q15",
+          "number": 15,
+          "prompt": "a prediction about how long it could take to stop noticing the effects of climate change",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "emissions"
+          ],
+          "explanationVi": "Phần mở đầu dự báo tác động vẫn kéo dài sau khi ngừng phát thải.",
+          "evidence": {
+            "paragraphId": "p1",
+            "quote": "Even if we stopped all CO2 emissions tomorrow, we would continue to see the impact of the CO2 already released since industrial times, with scientists forecasting that global warming would continue for around 40 years.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "industrial",
+              "equivalent": "related to manufacturing"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q16",
+          "number": 16,
+          "prompt": "a reference to the fact that a solution is particularly cost-effective",
+          "acceptedAnswers": [
+            "D"
+          ],
+          "keywords": [
+            "houses"
+          ],
+          "explanationVi": "Đoạn nói về chi phí tương đối của giải pháp nhà chống lũ.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "As the floodwaters rose in the rice fields of the Mekong Delta in September 2018, four small houses rose with them.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "small",
+              "equivalent": "limited in size"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q17",
+          "number": 17,
+          "prompt": "a mention of a technology used to locate areas most in need of intervention",
+          "acceptedAnswers": [
+            "F"
+          ],
+          "keywords": [
+            "sustainability"
+          ],
+          "explanationVi": "Công nghệ lập bản đồ xác định nơi nóng nhất.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Greg Spotts from Los Angeles (LA) in the USA is chief sustainability officer of the city's street services department.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "department",
+              "equivalent": "division of an organisation"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Section A",
+        "B": "Section B",
+        "C": "Section C",
+        "D": "Section D",
+        "E": "Section E",
+        "F": "Section F"
+      },
+      "sections": [
+        {
+          "title": "Adapting to the effects of climate change",
+          "numbers": [
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-r-p2-c20-t4-g18",
+      "type": "sentence_completion",
+      "range": [
+        18,
+        22
+      ],
+      "instruction": "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.",
+      "options": [],
+      "maxWords": 1,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t4-q18",
+          "number": 18,
+          "prompt": "The stormwater-management programme in Miami Beach has involved the installation of efficient ____",
+          "acceptedAnswers": [
+            "pumps"
+          ],
+          "keywords": [
+            "pumps"
+          ],
+          "explanationVi": "Miami Beach lắp máy bơm thoát nước.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "In addition to the road adaptations, the city has set up new pumps that can remove up to 75,000 litres of water per minute.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "water",
+              "equivalent": "liquid essential for life"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q19",
+          "number": 19,
+          "prompt": "The construction of ____ was the first stage of a project to ensure the success of mangroves in Indonesia.",
+          "acceptedAnswers": [
+            "dams"
+          ],
+          "keywords": [
+            "dams"
+          ],
+          "explanationVi": "Xây đập là bước đầu để phục hồi rừng ngập mặn.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "So, Wetlands International started out with a different approach, building semi-permeable dams, made from bamboo poles and brushwood, to mimic the role of mangrove roots and create favourable conditions for mangroves to grow back naturally.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "International",
+              "equivalent": "involving several countries"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q20",
+          "number": 20,
+          "prompt": "As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can ____",
+          "acceptedAnswers": [
+            "float"
+          ],
+          "keywords": [
+            "float"
+          ],
+          "explanationVi": "Nhà có thể nổi khi nước dâng.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "Homes in this part of Vietnam are traditionally built on stilts but these ones had been built to float.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "part",
+              "equivalent": "component"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q21",
+          "number": 21,
+          "prompt": "Rising sea levels in Bangladesh have made it necessary to introduce various ____ that are suitable for areas of high salt content.",
+          "acceptedAnswers": [
+            "crops"
+          ],
+          "keywords": [
+            "crops"
+          ],
+          "explanationVi": "Giải pháp liên quan đến cây trồng nông nghiệp.",
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "ICCO Cooperation has been working with 10,000 farmers in Bangladesh to start cultivating naturally salt-tolerant crops in the region.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "region",
+              "equivalent": "geographical area"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q22",
+          "number": 22,
+          "prompt": "A project in LA has increased the number of ____ on the city’s streets.",
+          "acceptedAnswers": [
+            "trees"
+          ],
+          "keywords": [
+            "trees"
+          ],
+          "explanationVi": "Trồng cây giúp làm mát đô thị.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "He leads the Cool Streets LA programme, a series of pilot projects, which include the planting of trees and the installation or a 'cool pavement' system, designed to help reach the city's goal of bringing down its average temperature by 1.5°C. 'Urban cooling is literally a matter of life and death for our future in LA,' says Spotts.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "include",
+              "equivalent": "contain"
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Adapting to the effects of climate change",
+          "numbers": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        }
+      ],
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      }
+    },
+    {
+      "id": "ielts-r-p2-c20-t4-g23",
+      "type": "matching_features",
+      "range": [
+        23,
+        26
+      ],
+      "instruction": "Match each statement with the correct entry in the list. Choose the corresponding letter.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "maxWords": null,
+      "allowNumber": false,
+      "unorderedAnswers": [],
+      "questions": [
+        {
+          "id": "ielts-r-p2-c20-t4-q23",
+          "number": 23,
+          "prompt": "It is essential to adopt strategies which involve and help residents of the region.",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "keywords": [
+            "Tol"
+          ],
+          "explanationVi": "Tol nhấn mạnh phối hợp với tự nhiên.",
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "But Susanna Tol of the not-for-profit organisation Wetlands International says that, while hugely popular, the majority of mangrove-planting projects fail.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "International",
+              "equivalent": "involving several countries"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q24",
+          "number": 24,
+          "prompt": "Interventions which reduce heat are absolutely vital for our survival in this location.",
+          "acceptedAnswers": [
+            "E"
+          ],
+          "keywords": [
+            "Spotts"
+          ],
+          "explanationVi": "Spotts coi giảm nhiệt là việc cấp thiết.",
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Greg Spotts from Los Angeles (LA) in the USA is chief sustainability officer of the city's street services department.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "department",
+              "equivalent": "division of an organisation"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q25",
+          "number": 25,
+          "prompt": "More work will need to be done in future decades to deal with the impact of rising water levels.",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "keywords": [
+            "Pineda"
+          ],
+          "explanationVi": "Pineda dự kiến phải tiếp tục ứng phó với nước dâng.",
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "In the face of floods, climate-mitigation strategies have often been overlooked, says Yanira Pineda, a senior sustainability coordinator.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "climate",
+              "equivalent": "long term weather"
+            }
+          ]
+        },
+        {
+          "id": "ielts-r-p2-c20-t4-q26",
+          "number": 26,
+          "prompt": "The number of locations requiring action to adapt to flooding has grown in recent years.",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "keywords": [
+            "English"
+          ],
+          "explanationVi": "English dự đoán số nơi cần thích nghi sẽ tăng.",
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "The modifications were made by the Buoyant Foundation Project, a not-for-profit organisation that has been researching and retrofitting amphibious houses since 2006. 'When I started this,' explains founder Elizabeth English, 'climate change was not on the tip of everybody's tongue, but this technology is becoming necessary in places that didn't previously need it.' It's much cheaper than permanently elevating houses, English explains - about a third of what it would cost to completely replace a building's foundations.",
+            "role": "proof",
+            "verification": "auto_selected"
+          },
+          "paraphrases": [
+            {
+              "text": "technology",
+              "equivalent": "applied science"
+            }
+          ]
+        }
+      ],
+      "optionLabels": {
+        "A": "Yanira Pineda",
+        "B": "Susanna Tol",
+        "C": "Elizabeth English",
+        "D": "Raisa Chowdhury",
+        "E": "Greg Spotts"
+      },
+      "sections": [
+        {
+          "title": "Adapting to the effects of climate change",
+          "numbers": [
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      ]
+    }
+  ],
+  "answerSource": "https://voxcel.org/wp-content/uploads/2025/08/ANSWERS-ACADEMIC-BOOK-20-TEST-4.pdf#page=1",
+  "vocabulary": [
+    {
+      "term": "energy",
+      "meaningEn": "power for work",
+      "meaningVi": "năng lượng",
+      "question": 14
+    },
+    {
+      "term": "industrial",
+      "meaningEn": "related to manufacturing",
+      "meaningVi": "thuộc công nghiệp",
+      "question": 15
+    },
+    {
+      "term": "small",
+      "meaningEn": "limited in size",
+      "meaningVi": "nhỏ",
+      "question": 16
+    },
+    {
+      "term": "department",
+      "meaningEn": "division of an organisation",
+      "meaningVi": "phòng ban",
+      "question": 17
+    },
+    {
+      "term": "water",
+      "meaningEn": "liquid essential for life",
+      "meaningVi": "nước",
+      "question": 18
+    },
+    {
+      "term": "International",
+      "meaningEn": "involving several countries",
+      "meaningVi": "quốc tế",
+      "question": 19
+    },
+    {
+      "term": "part",
+      "meaningEn": "component",
+      "meaningVi": "phần",
+      "question": 20
+    },
+    {
+      "term": "region",
+      "meaningEn": "geographical area",
+      "meaningVi": "khu vực",
+      "question": 21
+    },
+    {
+      "term": "include",
+      "meaningEn": "contain",
+      "meaningVi": "bao gồm",
+      "question": 22
+    },
+    {
+      "term": "International",
+      "meaningEn": "involving several countries",
+      "meaningVi": "quốc tế",
+      "question": 23
+    },
+    {
+      "term": "department",
+      "meaningEn": "division of an organisation",
+      "meaningVi": "phòng ban",
+      "question": 24
+    },
+    {
+      "term": "climate",
+      "meaningEn": "long term weather",
+      "meaningVi": "khí hậu",
+      "question": 25
+    },
+    {
+      "term": "technology",
+      "meaningEn": "applied science",
+      "meaningVi": "công nghệ",
+      "question": 26
+    }
+  ]
+}
