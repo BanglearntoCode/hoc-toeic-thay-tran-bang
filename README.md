@@ -68,6 +68,9 @@ ielts/reading-p2/data/, ielts/reading-p3/data/  IELTS Reading Passage 2 và 3 (2
                            Mỗi gói một thư mục riêng (reading/ + vocabulary/), đường dẫn tính từ index.json của chính gói.
                            Chấm bằng ielts/js/grading-p23.mjs (bản chép nguyên của tools/grading.mjs trong gói, xử lý cặp chọn hai).
                            ielts/reading-pdf.html chỉ còn chuyển hướng liên kết cũ sang lesson.html.
+ielts/listening/full-test*.html, ielts/listening/js/full/  IELTS Listening Full Test (20 đề tổng hợp từ 4 Section, Practice / Mock Test, band theo bảng khóa học);
+                           module dùng chung Full Test ở ielts/js/full-test/; kiểm tra: node tools/kiem_tra_listening_full_test.mjs,
+                           node --test tools/test_ielts_full_test.mjs; Sheets: apps-script/IeltsFullTest.gs (docs/HUONG-DAN-IELTS-LISTENING-FULL-TEST.md)
 apps-script/ListeningA1B2.gs  Nhận kết quả Luyện nghe A1–B2 (tab LISTENING A1-B2), doPost action = listening_a1_b2_submit
 assets/js/shared-endpoint.mjs, result-queue.mjs  URL /exec dùng chung (chỉ đọc) và hàng đợi gửi kết quả của IELTS / Luyện nghe
 docs/HUONG-DAN-GOOGLE-SHEETS-IELTS-LUYEN-NGHE.md  Triển khai nhận kết quả IELTS và Luyện nghe (cùng Web App, giữ URL)
