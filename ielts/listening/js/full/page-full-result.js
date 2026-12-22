@@ -8,6 +8,7 @@ import * as PS from '../progress-storage.js';
 import { guard, qp, fmtDateTime } from '../common.js';
 import { fmtTime, svgIcon } from '../audio-player.js';
 import { renderTest } from '../question-renderer.js';
+import { LS, questionBlocks } from '../focus-ui.js';
 import { questionStates, keyMap, isSetGroup } from '../scoring.js';
 import { loadAnswers, DataError } from '../data-loader.js';
 import { loadFullTestParts } from './full-catalog.js';
@@ -46,7 +47,7 @@ async function page() {
   const answers = new Map(await Promise.all(parts.map(async (p) => [p.section, await loadAnswers(p.meta)])));   // chỉ tải sau khi đã nộp
   const ctx = { ft, parts, attempt, answers, learner };
   renderResultView(ctx);
-  if (location.hash === '#lf-review') document.getElementById('lf-review')?.scrollIntoView();
+  if (location.hash === '#lf-review') LS.scrollQuestionIntoVisibleArea(document.getElementById('lf-review'), { smooth: false });
 }
 
 // ======================================================================
@@ -63,8 +64,6 @@ function renderResultView(ctx) {
   ctx.states = states; ctx.flagged = flagged; ctx.resultOf = resultOf; ctx.scored = scored;
 
   const info = el('section', { class: 'lf-res-info ie-card', 'aria-label': 'Thông tin lượt làm' },
-    el('p', { class: 'ie-eyebrow' }, 'Kết quả IELTS Listening Full Test'),
-    el('h1', { class: 'lf-res-title' }, ft.title),
     el('dl', { class: 'lf-res-meta' },
       el('div', {}, el('dt', {}, 'Họ tên'), el('dd', {}, attempt.studentName || (learner.guest ? 'Khách' : learner.name) || '–')),
       el('div', {}, el('dt', {}, 'Lớp'), el('dd', {}, attempt.classCode || '–')),
@@ -86,13 +85,12 @@ function renderResultView(ctx) {
   const wrongSet = new Set(attempt.wrongNumbers || []), blankSet = new Set(attempt.blankNumbers || []);
   const retryTargets = [...wrongSet, ...blankSet].sort((a, b) => a - b);
   const filterBtn = (f, label, count) => el('button', { type: 'button', class: 'btn btn-sm btn-outline lf-fbtn', 'data-filter': f, disabled: count === 0 && f !== 'all',
-    onclick: () => { setFilter(ctx, f); document.getElementById('lf-review').scrollIntoView({ behavior: 'smooth' }); } },
+    onclick: () => { setFilter(ctx, f); LS.scrollQuestionIntoVisibleArea(ctx.reviewEls.sec); } },
   label, count != null ? el('span', { class: 'lf-fbtn-n' }, String(count)) : null);
   const actions = el('nav', { class: 'lf-res-actions', 'aria-label': 'Chức năng sau khi nộp' },
     scored ? [filterBtn('all', 'Xem toàn bộ bài'), filterBtn('wrong', 'Chỉ xem câu sai', wrongSet.size), filterBtn('blank', 'Xem câu bỏ trống', blankSet.size), filterBtn('flag', 'Xem câu đánh dấu', flagged.size)] : null,
     scored && retryTargets.length ? el('button', { type: 'button', class: 'btn btn-sm', onclick: () => renderRetryView(ctx, retryTargets) }, 'Luyện lại câu sai') : null,
-    el('a', { class: 'btn btn-sm btn-outline', href: examHref(ft.id) }, 'Làm lại đề'),
-    el('a', { class: 'btn btn-sm btn-ghost', href: listHref() }, 'Quay về danh sách đề'));
+    el('a', { class: 'btn btn-sm btn-outline', href: examHref(ft.id) }, 'Làm lại đề'));
 
   const table = scored ? detailTable(ctx) : null;
   const review = scored ? reviewSection(ctx) : null;
@@ -103,9 +101,20 @@ function renderResultView(ctx) {
     el('ul', {}, retries.slice().reverse().map((r) => el('li', {}, `${fmtDateTime(r.submittedAt)} · đúng ${r.correct}/${r.total} câu luyện lại`)))) : null;
   const hist = historyList(ctx);
 
-  root.replaceChildren(el('div', { class: 'lf-result' }, info, hero, syncLine, actions, table, review, retryHist, hist));
+  root.replaceChildren(LS.createApp({
+    className: 'is-result', mainId: 'il-result-main',
+    header: LS.createHeader({
+      back: { href: listHref(), text: 'Danh sách', label: 'Về danh sách đề' },
+      title: ['Listening Full Test', `Cambridge ${ft.book}`, `Test ${ft.test}`], shortTitle: `C${ft.book} · T${ft.test}`,
+      badge: el('span', { class: 'ls-badge' }, 'Kết quả'),
+      status: scored ? el('span', { class: 'ls-count' }, `${attempt.rawScore}/${attempt.maxScore}`) : null,
+      settings: LS.createSettings({ guide: ['Mỗi Section có audio và lời thoại riêng. Chọn Section ở thanh dưới.', 'Bài đã nộp không sửa được. Luyện lại câu sai không đổi điểm ban đầu.'] }),
+    }),
+    player: scored ? ctx.playerRow : null,
+    main: el('div', { class: 'lf-result' }, info, hero, syncLine, actions, table, review, retryHist, hist),
+    bottom: scored ? el('div', { class: 'lf-tabs-bar' }, ctx.reviewEls.tabs) : null,
+  }).el);
   if (review) setFilter(ctx, 'all', true);
-  window.scrollTo(0, 0);
 }
 
 function syncStatusEl(attemptId, learner) {
@@ -184,13 +193,14 @@ function destroyReview() {
 function reviewSection(ctx) {
   const tabs = el('div', { class: 'lf-tabs lf-rtabs', role: 'tablist', 'aria-label': 'Chọn Section để chữa' },
     ctx.parts.map((p) => el('button', { type: 'button', role: 'tab', class: 'lf-tab', 'data-s': p.section, onclick: () => openSection(ctx, p.section) },
-      el('span', { class: 'lf-tab-name' }, `Section ${p.section}`), el('span', { class: 'lf-tab-prog' }, ` · ${ctx.attempt.parts[p.section - 1].correct}/10`), el('span', { class: 'lf-tab-match' }))));
+      el('span', { class: 'lf-tab-name' }, 'S', el('span', { class: 'ls-wide' }, 'ection '), String(p.section)), el('span', { class: 'lf-tab-prog' }, `${ctx.attempt.parts[p.section - 1].correct}/10`), el('span', { class: 'lf-tab-match' }))));
   const filterNote = el('p', { class: 'lf-filter-note ie-muted ie-small', 'aria-live': 'polite' });
   const body = el('div', { class: 'lf-review-body' });
   const sec = el('section', { class: 'ie-card lf-review', id: 'lf-review', 'aria-labelledby': 'lf-review-h' },
     el('div', { class: 'lf-review-head' }, el('h2', { id: 'lf-review-h' }, 'Xem lại và chữa bài'), filterNote),
-    tabs, body);
-  ctx.reviewEls = { sec, tabs, body, filterNote };
+    body);
+  ctx.reviewEls = { sec, tabs, body, filterNote };   // tabs nằm ở thanh dưới, luôn bấm được
+  ctx.playerRow = el('div', { class: 'ls-review-player' });
   return sec;
 }
 
@@ -229,8 +239,9 @@ function openSection(ctx, s, silent = false) {
   const paper = el('article', { class: 'il-paper' }, view.el);
   const playerBox = el('div', { class: 'il-review-player', id: 'il-review-player' });
   // Vùng "Xem lại đề" theo cấu trúc mà review-sync.js gắn vào (giữ nguyên module chữa bài của Section)
-  const reviewSec = el('div', { class: 'il-review lf-review-sec' }, playerBox, paper);
-  body.replaceChildren(el('p', { class: 'ie-muted ie-small lf-review-src' }, `Audio và lời thoại của ${p.meta.id} (Section ${s}). Mốc thời gian tính trong file audio của Section này.`), reviewSec);
+  const reviewSec = el('div', { class: 'il-review lf-review-sec' }, paper);
+  body.replaceChildren(reviewSec);
+  ctx.playerRow.replaceChildren(playerBox);
   const seq = createSequencer({
     mode: 'practice', sources: [{ section: s, url: p.audioUrl, duration: p.meta.durationSeconds }],
     rates: CFG.REVIEW_RATES, seekStep: CFG.REVIEW_SEEK_STEP, volume: PS.prefs().volume, muted: !!PS.prefs().muted,
@@ -241,28 +252,31 @@ function openSection(ctx, s, silent = false) {
   const questionNumbers = p.questions.groups.flatMap((g) => g.questions.map((x) => x.number));
   const player = { el: seq.el, audio: seq.audio };
   const mine = rv;
-  import('../review-sync.js?v=20261220R1')
-    .then((m) => { if (rv === mine) mine.sync = m.mountReviewSync({ reviewSec, paper, player, meta: p.meta, attempt: { ...attempt, testId: p.meta.id }, questionNumbers }); })
+  import('../review-sync.js?v=20261222a')
+    .then((m) => { if (rv === mine) mine.sync = m.mountReviewSync({ reviewSec, playerBox, paper, player, meta: p.meta, attempt: { ...attempt, testId: p.meta.id }, questionNumbers }); })
     .catch((e) => console.warn('[Full Test] Không bật được lời thoại đồng bộ:', e && e.message));
-  if (!silent) sec.scrollIntoView({ block: 'start' });
+  if (!silent) LS.scrollQuestionIntoVisibleArea(sec, { smooth: false });
 }
 
 /** Lặp A–B trên audio của Section đang chữa (không đổi dữ liệu, chỉ tua trong file gốc). */
 function abLoop(seq) {
   const audio = seq.audio;
   let a = null, b = null;
-  const lb = el('span', { class: 'lf-ab-lb', 'aria-live': 'polite' }, 'Lặp A–B: chưa đặt');
+  const lb = el('span', { class: 'lf-ab-lb', 'aria-live': 'polite' }, 'Lặp A–B');
   const btnA = el('button', { type: 'button', class: 'btn btn-sm btn-ghost' }, 'Đặt A');
   const btnB = el('button', { type: 'button', class: 'btn btn-sm btn-ghost' }, 'Đặt B');
   const btnX = el('button', { type: 'button', class: 'btn btn-sm btn-ghost', disabled: true }, 'Bỏ lặp');
-  const paint = () => { lb.textContent = a == null ? 'Lặp A–B: chưa đặt' : b == null ? `A = ${fmtTime(a)} · chọn B` : `Đang lặp ${fmtTime(a)} → ${fmtTime(b)}`; btnX.disabled = a == null; };
+  const paint = () => { lb.textContent = a == null ? 'Lặp A–B' : b == null ? `A = ${fmtTime(a)} · chọn B` : `Đang lặp ${fmtTime(a)} → ${fmtTime(b)}`; btnX.disabled = a == null; };
   btnA.addEventListener('click', () => { a = audio.currentTime; if (b != null && b <= a + 0.5) b = null; paint(); });
   btnB.addEventListener('click', () => { if (a == null) { toast('Em đặt điểm A trước.'); return; } const t = audio.currentTime; if (t <= a + 0.5) { toast('Điểm B phải sau điểm A.'); return; } b = t; audio.currentTime = a; paint(); });
   btnX.addEventListener('click', () => { a = b = null; paint(); });
   const onT = () => { if (a != null && b != null && !audio.paused && audio.currentTime >= b) audio.currentTime = a; };
   audio.addEventListener('timeupdate', onT);
   seq._abCleanup = () => audio.removeEventListener('timeupdate', onT);
-  return el('div', { class: 'lf-ab' }, lb, btnA, btnB, btnX);
+  // Bảng nhỏ nổi dưới thanh audio, không đẩy nội dung; đóng bằng Escape hoặc bấm lại
+  const box = el('details', { class: 'lf-ab' }, el('summary', { title: 'Lặp một đoạn tự chọn' }, lb), el('div', { class: 'lf-ab-pop' }, btnA, btnB, btnX));
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { box.open = false; box.querySelector('summary').focus(); } });
+  return box;
 }
 
 /** Lọc trong đề đang chữa: chỉ hiện nhóm / dòng / đoạn có câu thỏa điều kiện. */
@@ -292,7 +306,7 @@ async function listenTo(ctx, n) {
   const t0 = Date.now();
   for (;;) {
     const b = document.querySelector(`.ilr-q[data-n="${n}"]`);
-    if (b && !b.disabled) { b.scrollIntoView({ block: 'center' }); b.click(); return; }
+    if (b && !b.disabled) { LS.scrollQuestionIntoVisibleArea(questionBlocks(b)); b.click(); return; }
     if (Date.now() - t0 > 12000) { toast(`Chưa có mốc nghe lại cho câu ${n}. Em dùng trình phát để nghe Section ${s}.`); return; }
     await new Promise((r) => setTimeout(r, 150));
   }
@@ -342,7 +356,7 @@ function renderRetryView(ctx, targetsArr) {
       el('article', { class: 'il-paper' }, ex.el));
   });
   const out = el('div', { class: 'lf-retry-out', 'aria-live': 'polite' });
-  const submitBtn = el('button', { type: 'button', class: 'btn' }, 'Chấm phần luyện lại');
+  const submitBtn = el('button', { type: 'button', class: 'btn lf-retry-submit' }, 'Chấm bài');
   let busy = false;
   submitBtn.addEventListener('click', async () => {
     if (busy) return; busy = true; submitBtn.disabled = true;
@@ -364,20 +378,24 @@ function renderRetryView(ctx, targetsArr) {
         el('div', { class: 'ie-btn-row' },
           el('button', { type: 'button', class: 'btn btn-outline', onclick: () => renderRetryView(ctx, targetsArr) }, 'Luyện lại lần nữa'),
           el('button', { type: 'button', class: 'btn btn-ghost', onclick: () => { rv && rv.seq && rv.seq.destroy(); rv = null; renderResultView(ctx); } }, 'Về trang kết quả'))));
-      out.scrollIntoView({ behavior: 'smooth' });
+      LS.scrollQuestionIntoVisibleArea(out);
     } catch (e) {
       await modal({ title: 'Chưa chấm được', body: el('p', {}, e instanceof ScoreError ? e.message : 'Lỗi không xác định khi chấm.') });
     } finally { busy = false; submitBtn.disabled = false; }
   });
-  root.replaceChildren(el('div', { class: 'lf-retry' },
-    el('header', { class: 'ie-card lf-retry-head' },
-      el('p', { class: 'ie-eyebrow' }, 'Luyện lại câu sai và bỏ trống'),
-      el('h1', { class: 'lf-res-title' }, ft.title),
-      el('p', {}, `${targets.size} câu cần luyện lại. Câu đã đúng giữ nguyên để em đọc ngữ cảnh. Kết quả luyện lại được chấm riêng, không đổi điểm Full Test và không gửi cho giáo viên như một lượt mới.`),
-      el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: () => { rv && rv.seq && rv.seq.destroy(); rv = null; renderResultView(ctx); } }, '← Về trang kết quả')),
-    el('div', { class: 'lf-retry-player' }, seq.el),
-    blocks, el('div', { class: 'lf-retry-foot' }, submitBtn), out));
-  window.scrollTo(0, 0);
+  const backToResult = (e) => { e.preventDefault(); rv && rv.seq && rv.seq.destroy(); rv = null; renderResultView(ctx); };
+  root.replaceChildren(LS.createApp({
+    className: 'is-retry', mainId: 'il-result-main', blockOf: questionBlocks,
+    header: LS.createHeader({
+      back: { href: '#', text: 'Kết quả', label: 'Về trang kết quả', onclick: backToResult },
+      title: ['Listening Full Test', `Cambridge ${ft.book}`, `Test ${ft.test}`], shortTitle: `C${ft.book} · T${ft.test}`,
+      badge: el('span', { class: 'ls-badge' }, 'Luyện lại câu sai'),
+      status: el('span', { class: 'ls-count' }, `${targets.size} câu`), submit: submitBtn,
+      settings: LS.createSettings({ guide: ['Câu đã đúng giữ nguyên để em đọc ngữ cảnh.', 'Kết quả luyện lại được chấm riêng, không đổi điểm Full Test và không gửi cho giáo viên như một lượt mới.'] }),
+    }),
+    player: seq.el,
+    main: el('div', { class: 'lf-retry' }, blocks, out),
+  }).el);
 }
 
 guard(root, page);

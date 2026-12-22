@@ -121,7 +121,7 @@ export function createAudioPlayer(o) {
   });
   audio.addEventListener('play', () => { syncPlay(); o.onPlay && o.onPlay(state()); });
   audio.addEventListener('pause', () => { syncPlay(); o.onPause && o.onPause(state()); });
-  audio.addEventListener('ended', () => { syncPlay(); setStatus('Audio đã phát hết. Em có thể nghe lại hoặc tiếp tục kiểm tra đáp án.'); o.onPause && o.onPause(state()); });
+  audio.addEventListener('ended', () => { syncPlay(); setStatus('Audio đã phát hết.'); o.onPause && o.onPause(state()); });
   audio.addEventListener('waiting', () => setStatus('Đang tải audio…'));
   audio.addEventListener('playing', () => setStatus(''));
   audio.addEventListener('volumechange', syncVol);

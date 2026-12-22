@@ -3,10 +3,11 @@ import { el, modal, toast } from '../../js/ui.js';
 import { loadTest, allQuestions, DataError } from './data-loader.js';
 import { renderTest } from './question-renderer.js';
 import { createAudioPlayer, fmtTime, svgIcon } from './audio-player.js';
+import { LS, questionBlocks, jumpToQuestion } from './focus-ui.js';
 import { createTimer } from './timer.js';
 import * as PS from './progress-storage.js';
 import { gradeAttempt, answeredNumbers, fillStatus, ScoreError } from './scoring.js';
-import { renderResult } from './result-renderer.js';
+import { renderResult } from './result-renderer.js?v=20261222a';
 import * as Sync from './result-sync.js';
 import { chooseProfile } from '../../js/profile.js';
 import { LISTENING_CONFIG as CFG } from './config.js';
@@ -56,16 +57,6 @@ async function page() {
   const answeredEl = el('span', { class: 'il-top-count' });
   const clockEl = el('span', { class: 'il-top-clock', 'aria-live': 'off' });
   const submitBtn = el('button', { type: 'button', class: 'btn btn-sm il-submit' }, 'Nộp bài');
-  const exitLink = el('a', { class: 'btn btn-sm btn-ghost il-exit', href: sectionHref(sid) }, 'Thoát');
-  const top = el('header', { class: 'il-topbar' },
-    el('a', { class: 'il-brand', href: '../../index.html', title: 'Trang chủ' }, el('img', { src: '../../assets/images/logo.webp', alt: 'Học TIẾNG ANH cùng thầy Trần Bằng – Trang chủ', width: 760, height: 264 })),
-    el('div', { class: 'il-top-meta' },
-      el('span', { class: 'il-top-skill' }, 'IELTS Listening'),
-      el('span', { class: 'il-top-test' }, `Cambridge ${meta.book}`, el('i', { 'aria-hidden': 'true' }, ' | '), `Test ${meta.test}`, el('i', { 'aria-hidden': 'true' }, ' | '), `Section ${meta.section}`)),
-    el('div', { class: 'il-top-stats' },
-      el('span', { class: 'il-top-stat' }, el('span', { class: 'il-top-lb' }, 'Đã trả lời '), answeredEl),
-      el('span', { class: 'il-top-stat' }, el('span', { class: 'il-top-lb' }, 'Thời gian '), clockEl)),
-    el('div', { class: 'il-top-actions' }, exitLink, submitBtn));
 
   const timer = createTimer({ initialSeconds: draft ? draft.elapsedSeconds : 0, onTick: (s) => { clockEl.textContent = fmtTime(s); } });
   clockEl.textContent = fmtTime(timer.seconds);
@@ -94,34 +85,40 @@ async function page() {
   const flagBtn = el('button', { type: 'button', class: 'btn btn-sm btn-ghost il-flag-btn', 'aria-pressed': 'false' }, svgIcon('flag'), el('span', { class: 'il-flag-lb' }, 'Đánh dấu xem lại'));
   const navBtns = new Map(numbers.map((n) => [n, el('button', { type: 'button', class: 'il-nav-n', 'data-q': n }, String(n))]));
   const countsEl = el('p', { class: 'il-nav-counts', 'aria-live': 'polite' });
-  const nav = el('aside', { class: 'il-nav', 'aria-label': 'Điều hướng câu hỏi' },
+  const nav = el('nav', { class: 'il-nav', 'aria-label': 'Điều hướng câu hỏi' },
     el('div', { class: 'il-nav-inner' },
-      el('p', { class: 'il-nav-title' }, 'Câu hỏi'),
       el('div', { class: 'il-nav-grid' }, [...navBtns.values()]),
       countsEl,
-      el('div', { class: 'il-nav-tools' }, flagBtn),
-      el('ul', { class: 'il-legend', 'aria-label': 'Chú thích màu' },
-        el('li', {}, el('i', { class: 'is-blank' }), 'Chưa trả lời'),
-        el('li', {}, el('i', { class: 'is-answered' }), 'Đã trả lời'),
-        questions.groups.some((g) => g.questions.length && g.questions.every((q) => q.inputType === 'checkbox_group')) ? el('li', {}, el('i', { class: 'is-partial' }), 'Chọn chưa đủ') : null,
-        el('li', {}, el('i', { class: 'is-current' }), 'Đang chọn'),
-        el('li', {}, el('i', { class: 'is-flagged' }), 'Đánh dấu')),
-      el('button', { type: 'button', class: 'btn il-nav-submit' }, 'Nộp bài')));
+      el('div', { class: 'il-nav-tools' }, flagBtn)));
+  const legend = el('ul', { class: 'il-legend', 'aria-label': 'Chú thích màu' },
+    el('li', {}, el('i', { class: 'is-blank' }), 'Chưa trả lời'),
+    el('li', {}, el('i', { class: 'is-answered' }), 'Đã trả lời'),
+    questions.groups.some((g) => g.questions.length && g.questions.every((q) => q.inputType === 'checkbox_group')) ? el('li', {}, el('i', { class: 'is-partial' }), 'Chọn chưa đủ') : null,
+    el('li', {}, el('i', { class: 'is-current' }), 'Đang chọn'),
+    el('li', {}, el('i', { class: 'is-flagged' }), 'Đánh dấu'));
 
   const banner = canStore ? (learner.guest && Sync.syncFlagOn() ? el('p', { class: 'ie-alert il-banner', role: 'status' },
     'Em đang làm ở chế độ khách: kết quả chỉ lưu trên máy này, không gửi cho giáo viên. Muốn giáo viên nhận kết quả, em chọn hồ sơ ở trang danh sách đề trước khi làm bài.') : null)
     : el('p', { class: 'ie-alert ie-alert-warn il-banner', role: 'status' },
       'Trình duyệt đang chặn lưu dữ liệu trên máy, nên bài làm sẽ không được lưu khi tải lại trang. Em vẫn làm bài và xem điểm bình thường.');
 
-  const app = el('div', { class: 'il-app' },
-    top,
-    el('div', { class: 'il-player-bar' }, player.el),
-    el('div', { class: 'il-work' },
-      el('main', { class: 'il-main', id: 'il-main' }, banner,
-        el('article', { class: 'il-paper', 'aria-label': 'Đề bài' }, exam.el),
-        el('p', { class: 'il-end-note ie-muted ie-small' }, 'Hết đề. Em kiểm tra lại các câu rồi bấm Nộp bài.')),
-      nav));
-  root.replaceChildren(app);
+  const app = LS.createApp({
+    className: 'il-app', mainId: 'il-main', blockOf: questionBlocks,
+    header: LS.createHeader({
+      back: { href: sectionHref(sid), text: 'Danh sách', label: 'Thoát, về danh sách đề', onclick: () => saveNow() },
+      title: [`Cambridge ${meta.book}`, `Test ${meta.test}`, `Section ${meta.section}`], shortTitle: `C${meta.book} · T${meta.test} · S${meta.section}`,
+      status: [answeredEl, clockEl], submit: submitBtn,
+      settings: LS.createSettings({
+        sections: [{ title: 'Bảng câu hỏi', nodes: legend }],
+        guide: ['Audio không tự phát. Nhập hay sửa đáp án, chuyển câu không làm audio dừng hoặc phát lại từ đầu.', canStore ? 'Bài làm dở được tự lưu trên trình duyệt này.' : null],
+        shortcuts: [['Enter', 'Sang ô trả lời tiếp theo'], ['Tab', 'Chuyển ô']],
+      }),
+    }),
+    player: player.el,
+    main: [banner, el('article', { class: 'il-paper', 'aria-label': 'Đề bài' }, exam.el)],
+    aside: nav,
+  });
+  root.replaceChildren(app.el);
 
   // ---------- Trạng thái ----------
   function begin() {
@@ -179,15 +176,13 @@ async function page() {
   window.addEventListener('pagehide', saveNow);
   window.addEventListener('beforeunload', saveNow);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
-  exitLink.addEventListener('click', saveNow);
 
   // ---------- Điều hướng câu ----------
   function goTo(n, focus = true) {
     const t = exam.targets.get(n);
     if (!t) return;
     st.current = n; refreshNav();
-    t.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    if (focus) t.focus({ preventScroll: true });
+    jumpToQuestion(t, { focus });
   }
   for (const [n, b] of navBtns) b.addEventListener('click', () => goTo(n));
   flagBtn.addEventListener('click', () => {
@@ -204,20 +199,11 @@ async function page() {
     const n = Number(e.target.dataset.q);
     const i = numbers.indexOf(n);
     const nx = numbers[i + 1];
-    if (nx != null) goTo(nx); else nav.querySelector('.il-nav-submit').focus();
+    if (nx != null) goTo(nx); else submitBtn.focus();
   });
-  // Bàn phím điện thoại: giữ ô đang nhập trong vùng nhìn thấy
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
-      const a = document.activeElement;
-      if (!a || !exam.el.contains(a)) return;
-      const r = a.getBoundingClientRect(), vv = window.visualViewport;
-      if (r.bottom > vv.height - 8 || r.top < 120) a.scrollIntoView({ block: 'center' });
-    });
-  }
 
   // ---------- Nộp bài ----------
-  for (const b of [submitBtn, nav.querySelector('.il-nav-submit')]) b.addEventListener('click', () => confirmSubmit());
+  submitBtn.addEventListener('click', () => confirmSubmit());
 
   async function confirmSubmit() {
     if (st.submitting || st.locked) return;
@@ -244,9 +230,9 @@ async function page() {
 
   function lock(on) {
     st.locked = on;
-    app.classList.toggle('is-locked', on);
+    app.el.classList.toggle('is-locked', on);
     for (const i of exam.el.querySelectorAll('input, select')) { if (i.type === 'text') i.readOnly = on; else i.disabled = on; }
-    for (const b of [submitBtn, nav.querySelector('.il-nav-submit'), flagBtn]) b.disabled = on;
+    for (const b of [submitBtn, flagBtn]) b.disabled = on;
     submitBtn.textContent = on ? 'Đang chấm…' : 'Nộp bài';
   }
 
@@ -297,14 +283,13 @@ async function page() {
     if (!pending) Sync.flushNow();   // ở lại trang này nên gửi ngay tại đây
     player.destroy();
     document.body.classList.remove('il-body-app');
-    root.replaceChildren(el('div', { class: 'ie-page il-result-page' }, renderResult({
+    root.replaceChildren(renderResult({
       sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history: [attempt],
       notice: el('div', {}, el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, pending
         ? 'Bài này chưa đủ dữ liệu đáp án để chấm nên không có điểm và lượt này không được lưu vào lịch sử. Bài làm của em vẫn được giữ trên máy để làm tiếp.'
         : 'Trình duyệt không cho lưu dữ liệu nên kết quả này chỉ xem được bây giờ (không có trong lịch sử).'),
       pending ? null : syncStatusEl(attempt.attemptId, learner, syncSt)),
-    })));
-    window.scrollTo(0, 0);
+    }));
   }
 
   refresh();

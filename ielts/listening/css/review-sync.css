@@ -1,6 +1,5 @@
 /* ===== IELTS Listening · Chữa bài sau khi nộp (lời thoại đồng bộ + nghe lại từng câu) =====
    Chỉ được nạp bởi js/review-sync.js sau khi đã có kết quả chấm. Mọi lớp có tiền tố .ilr-, chỉ áp dụng trong .il-review.ilr-on */
-.il-review.ilr-on .il-review-player { position: sticky; top: var(--header-h, 0px); z-index: 12; box-shadow: 0 4px 12px rgba(20, 20, 30, .06); }
 .ilr-bar [hidden], .ilr-panel [hidden], .ilr-q[hidden] { display: none !important; }
 .ilr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 6px 10px 8px; border-top: 1px solid var(--border); }
 .ilr-bar-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; flex: 1 1 auto; min-width: 0; }
@@ -12,7 +11,7 @@
 .ilr-tab[aria-pressed="true"] { background: var(--il-ink); border-color: var(--il-ink); color: #fff; }
 
 .ilr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); gap: 18px; align-items: start; }
-.ilr-panel { position: sticky; top: calc(var(--header-h, 0px) + var(--ilr-bar-h, 120px)); border: 1px solid var(--border); border-radius: 12px; background: #fff; padding: 10px 0 0; display: flex; flex-direction: column; max-height: calc(100vh - var(--header-h, 0px) - var(--ilr-bar-h, 120px) - 16px); min-height: 260px; }
+.ilr-panel { position: sticky; top: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; padding: 10px 0 0; display: flex; flex-direction: column; max-height: max(260px, calc(var(--listening-content-height, 70vh) - 24px)); }
 .ilr-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 0 12px 6px; }
 .ilr-panel-head h3 { margin: 0; font-size: 1.05rem; }
 .ilr-panel-tools { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
@@ -51,12 +50,7 @@ button.ilr-line:not(:disabled):hover { background: #f3f4f6; }
   .ilr-grid { display: block; }
   .ilr-grid[data-view="q"] .ilr-panel { display: none; }
   .ilr-grid[data-view="t"] > .il-paper { display: none; }
-  .ilr-panel { position: static; max-height: calc(100vh - var(--header-h, 0px) - var(--ilr-bar-h, 160px) - 12px); max-height: calc(100dvh - var(--header-h, 0px) - var(--ilr-bar-h, 160px) - 12px); }
-}
-/* Điện thoại: header của site không dính (style.css) nên thanh audio dính sát mép trên */
-@media (max-width: 760px) {
-  .il-review.ilr-on .il-review-player { top: 0; }
-  .ilr-panel { max-height: calc(100vh - var(--ilr-bar-h, 160px) - 12px); max-height: calc(100dvh - var(--ilr-bar-h, 160px) - 12px); }
+  .ilr-panel { position: static; }
 }
 @media (max-width: 480px) {
   .ilr-bar { padding: 6px 8px; }

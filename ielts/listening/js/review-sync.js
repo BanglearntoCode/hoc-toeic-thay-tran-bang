@@ -8,6 +8,7 @@
 // - Văn bản OCR luôn chèn bằng textContent (qua el()), không dùng innerHTML.
 import { el } from '../../js/ui.js';
 import { fmtTime } from './audio-player.js';
+import { LS } from './focus-ui.js';
 
 const BASE = new URL('../review-sync/', import.meta.url);
 const ID_RE = /^CAM\d{2}-T\d{2}-S\d{2}$/;
@@ -22,7 +23,7 @@ class SyncError extends Error {}
 
 function ensureCss() {
   if (document.getElementById('ilr-css')) return;
-  document.head.append(el('link', { rel: 'stylesheet', id: 'ilr-css', href: new URL('../css/review-sync.css?v=20261220R1', import.meta.url).href }));
+  document.head.append(el('link', { rel: 'stylesheet', id: 'ilr-css', href: new URL('../css/review-sync.css?v=20261222a', import.meta.url).href }));
 }
 
 async function getJson(url, signal, what) {
@@ -71,7 +72,7 @@ export function audioMatches(d, audioUrl, durationSeconds) {
 
 /**
  * Gắn phần chữa bài vào vùng "Xem lại đề".
- * @param {object} o { reviewSec, paper, player (createAudioPlayer), meta, attempt, questionNumbers[] }
+ * @param {object} o { reviewSec, playerBox (hàng audio, nằm ngoài vùng cuộn), paper, player (createAudioPlayer), meta, attempt, questionNumbers[] }
  * @returns {{ destroy(): void }}
  */
 export function mountReviewSync(o) {
@@ -110,7 +111,7 @@ export function mountReviewSync(o) {
     note, panelMsg, el('div', {}, retryBtn), scroller);
 
   // Bố cục: [bar dưới trình phát] + [lưới: đề | lời thoại]
-  const playerBox = reviewSec.querySelector('#il-review-player');
+  const playerBox = o.playerBox || reviewSec.querySelector('#il-review-player');
   playerBox.append(bar);
   paper.id = paper.id || 'il-review-paper';
   const grid = el('div', { class: 'ilr-grid', 'data-view': 'q' });
@@ -118,12 +119,9 @@ export function mountReviewSync(o) {
   grid.append(paper, panel);
   reviewSec.classList.add('ilr-on');
   ensureCss();
-  // Chiều cao thanh audio dính trên cùng → khung lời thoại không bị che
-  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => grid.style.setProperty('--ilr-bar-h', Math.ceil(playerBox.getBoundingClientRect().height + 12) + 'px')) : null;
-  if (ro) { ro.observe(playerBox); ac.signal.addEventListener('abort', () => ro.disconnect()); }
 
-  const setStatus = (msg, err) => { status.textContent = msg || ''; status.classList.toggle('is-err', !!err); };
-  const setView = (v) => { grid.dataset.view = v; tabQ.setAttribute('aria-pressed', String(v === 'q')); tabT.setAttribute('aria-pressed', String(v === 't')); if (v === 't') scrollToLine(curLine || regionFirst(), true); };
+  const setStatus = (msg, err) => { status.textContent = msg || ''; status.title = msg || ''; status.classList.toggle('is-err', !!err); };
+  const setView = (v) => { grid.dataset.view = v; tabQ.setAttribute('aria-pressed', String(v === 'q')); tabT.setAttribute('aria-pressed', String(v === 't')); if (v === 't') { LS.scrollQuestionIntoVisibleArea(panel, { smooth: false }); scrollToLine(curLine || regionFirst(), true); } };
   on(tabQ, 'click', () => setView('q'));
   on(tabT, 'click', () => setView('t'));
 
@@ -132,7 +130,10 @@ export function mountReviewSync(o) {
   function scrollToLine(li, force = false) {
     if (!li || (!force && (!autoScroll || userPaused))) return;
     if (!scroller.offsetParent) return;   // khung đang ẩn (mobile tab Câu hỏi)
-    const top = li.offsetTop - scroller.clientHeight / 3;
+    // Dòng đang phát còn nằm trong phần trên của khung thì giữ nguyên, không cuộn theo từng dòng.
+    const y = li.offsetTop - scroller.scrollTop;
+    if (y >= 0 && y + li.offsetHeight <= scroller.clientHeight * 0.7) return;
+    const top = li.offsetTop - scroller.clientHeight / 4;
     progScroll = performance.now();
     scroller.scrollTo({ top: Math.max(0, top), behavior: reduced() ? 'auto' : 'smooth' });
   }

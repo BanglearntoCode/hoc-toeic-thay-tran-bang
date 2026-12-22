@@ -1,0 +1,384 @@
+/*
+ * GIAO DIỆN TẬP TRUNG CỦA LISTENING – dùng chung TOEIC Part 1–4, IELTS Section 1–4, IELTS Listening Full Test.
+ * Đi kèm assets/js/listening/listening-ui.js. Nạp SAU các CSS khác của trang.
+ * Mọi quy tắc nằm dưới .ls-* hoặc body.ls-focus (chỉ bật ở màn hình làm bài và chữa bài Listening),
+ * nên Reading, Writing, ngữ pháp và các khóa khác không bị ảnh hưởng dù dùng chung toeic.css / listening.css.
+ *
+ * Khung: header | thanh audio | thông báo | nội dung | thanh dưới. Chỉ .ls-main cuộn, các thanh nằm ngoài vùng cuộn
+ * nên không thể che câu hỏi. Không dùng zoom, transform:scale hay line-clamp.
+ */
+
+/* ================= 1. Chế độ tập trung ================= */
+body.ls-focus { overflow: hidden; }
+body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-breadcrumb, body.ls-focus .ie-crumbs, body.ls-focus .ie-skip { display: none; }
+
+.ls-app {
+  --ls-line: #E3E6EB; --ls-ink: #182230; --ls-soft: #596579; --ls-accent: #CC0010; --ls-accent-dark: #A8000D; --ls-tint: #FFF1F2;
+  --ls-pad: clamp(12px, 1.4vw, 20px);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  height: 100vh; height: var(--listening-visible-height, 100dvh);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "head head" "player player" "notice notice" "main aside" "bottom bottom";
+  background: #F7F8FA; color: var(--ls-ink); font-size: 16px; line-height: 1.5; text-align: left;
+}
+.ls-app [hidden] { display: none !important; }
+.ls-app :focus-visible { outline: 3px solid rgba(204, 0, 16, .45); outline-offset: 2px; }
+.ls-head { grid-area: head; background: #fff; border-bottom: 1px solid var(--ls-line); position: relative; z-index: 3; }
+.ls-player { grid-area: player; background: #fff; border-bottom: 1px solid var(--ls-line); position: relative; z-index: 2; }
+.ls-notice { grid-area: notice; padding: 6px var(--ls-pad) 0; }
+.ls-notice:not(:has(> :not([hidden]))) { display: none; }
+.ls-notice > * { margin: 0 0 4px; }
+.ls-main {
+  grid-area: main; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable;
+  padding: 12px var(--ls-pad) 16px; outline: none;
+}
+.ls-main:focus-visible { outline: none; }
+.ls-main > * { max-width: 1800px; margin-left: auto; margin-right: auto; }
+.ls-aside { grid-area: aside; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: #fff; border-left: 1px solid var(--ls-line); }
+.ls-bottom { grid-area: bottom; background: #fff; border-top: 1px solid var(--ls-line); padding: 6px var(--ls-pad) calc(6px + env(safe-area-inset-bottom, 0px)); }
+.ls-app.is-keyboard .ls-bottom { display: none; }   /* đang gõ trên điện thoại: nhường chỗ cho ô nhập */
+
+.ls-ico { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ls-ico-play { fill: currentColor; }
+.ls-ico-pause { stroke-width: 4; }
+
+/* ================= 2. Header gọn ================= */
+.ls-header { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px var(--ls-pad); }
+.ls-back { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 12px 0 6px; border-radius: 10px; color: var(--ls-ink); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.ls-back:hover { background: var(--ls-tint); color: var(--ls-accent); }
+.ls-title { margin: 0; min-width: 0; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 14px; border-left: 1px solid var(--ls-line); color: var(--ls-ink); }
+.ls-title-short { display: none; }
+.ls-badge { flex-shrink: 0; padding: 2px 10px; border-radius: 999px; background: var(--ls-tint); color: var(--ls-accent-dark); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ls-status { margin-left: auto; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.ls-count { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ls-actions { display: flex; align-items: center; gap: 8px; }
+.ls-app .ls-actions > .btn, .ls-app .ls-actions > .il-btn { min-height: 38px; min-width: 0; padding: 6px 18px; font-size: 15px; margin: 0; white-space: nowrap; }
+.ls-icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ls-soft); cursor: pointer; }
+.ls-icon-btn:hover, .ls-icon-btn[aria-expanded="true"] { background: var(--ls-tint); color: var(--ls-accent); }
+
+/* ================= 3. Menu cài đặt (nổi, không đẩy nội dung) ================= */
+.ls-settings { position: relative; }
+.ls-set-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; width: min(360px, calc(100vw - 24px));
+  max-height: calc(var(--listening-visible-height, 100dvh) - var(--listening-header-height, 50px) - 24px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 12px 16px 14px; background: #fff; border: 1px solid var(--ls-line); border-radius: 14px; box-shadow: 0 16px 40px rgba(16, 24, 40, .18);
+  font-size: 15px; white-space: normal; outline: none;
+}
+.ls-app .ls-set-panel:focus-visible { outline: none; }
+.ls-set-head { display: flex; align-items: center; justify-content: space-between; }
+.ls-set-head h2 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ls-ink); }
+.ls-set-close { display: inline-grid; place-items: center; width: 36px; height: 36px; margin-right: -8px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ls-soft); cursor: pointer; }
+.ls-set-close:hover { background: #F2F4F7; color: var(--ls-ink); }
+.ls-set-group { padding: 10px 0 2px; }
+.ls-set-group + .ls-set-group { margin-top: 8px; border-top: 1px solid var(--ls-line); }
+.ls-set-group h3 { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--ls-soft); }
+.ls-check { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; font-weight: 500; color: var(--ls-ink); }
+.ls-check input { width: 18px; height: 18px; flex-shrink: 0; margin: 0; accent-color: var(--ls-accent); }
+.ls-check:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.ls-seg { display: inline-flex; border: 1px solid var(--ls-line); border-radius: 10px; overflow: hidden; }
+.ls-seg-btn { min-width: 56px; min-height: 38px; padding: 0 12px; border: 0; border-right: 1px solid var(--ls-line); background: #fff; color: var(--ls-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.ls-seg-btn:last-child { border-right: 0; }
+.ls-seg-btn[aria-pressed="true"] { background: var(--ls-accent); color: #fff; }
+.ls-guide { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ls-soft); }
+.ls-guide li { margin: 0 0 6px; }
+.ls-guide li > p { margin: 0; font-size: inherit; color: inherit; }
+.ls-keys { margin: 0; display: grid; gap: 6px; font-size: 14px; color: var(--ls-soft); }
+.ls-keys > div { display: flex; align-items: center; gap: 10px; }
+.ls-keys dt { display: flex; gap: 4px; min-width: 96px; }
+.ls-keys dd { margin: 0; }
+.ls-keys kbd { min-width: 24px; padding: 1px 6px; border: 1px solid #CFD4DC; border-bottom-width: 2px; border-radius: 6px; background: #F9FAFB; font: inherit; font-size: 13px; font-weight: 600; text-align: center; color: var(--ls-ink); }
+
+/* ================= 4. Thanh audio một hàng ================= */
+.ls-app .ls-audio { position: static; margin: 0; padding: 6px var(--ls-pad); border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.ls-audio-row { display: flex; align-items: center; gap: 12px; min-height: 42px; }
+.ls-play {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; width: 42px; height: 42px; padding: 0;
+  border: 0; border-radius: 999px; background: var(--ls-accent); color: #fff; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.toeic-page .ls-play.p1-start { min-height: 0; }
+.ls-play:hover { background: var(--ls-accent-dark); }
+.ls-play.is-first { width: auto; padding: 0 18px 0 14px; }
+.ls-track { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ls-soft); }
+.ls-time-cur, .ls-time-tot { white-space: nowrap; }
+.ls-time-cur { color: var(--ls-ink); }
+.ls-seek, .ls-vol { height: 28px; margin: 0; accent-color: var(--ls-accent); cursor: pointer; }
+.ls-seek { flex: 1 1 auto; min-width: 40px; }
+.ls-seek:disabled { opacity: .6; cursor: default; }
+.ls-vol { width: clamp(64px, 6vw, 100px); }
+.ls-app .ls-speed.p1-speed { width: 68px; }
+.ls-audio-side { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.ls-audio-extra { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.ls-audio-extra:empty, .ls-audio-extra:not(:has(> :not([hidden]))) { display: none; }
+.ls-app .ls-audio-extra .btn { min-height: 38px; padding: 6px 14px; font-size: 14px; white-space: nowrap; }
+.ls-app .ls-speed.p1-speed { min-height: 38px; padding: 4px 6px; border: 1px solid var(--ls-line); border-radius: 10px; background: #fff; color: var(--ls-ink); font: inherit; font-size: 14px; font-weight: 600; }
+.ls-app .ls-audio-error { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; padding: 6px 12px; border-radius: 10px; background: var(--ls-tint); color: var(--ls-accent-dark); font-size: 14px; font-weight: 600; }
+
+/* ================= 5. TOEIC Part 1 ================= */
+.ls-app .p1-question-box { width: 100%; }
+.ls-app .p1-q-layout { grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 16px clamp(16px, 2.5vw, 48px); max-width: 1500px; margin: 0 auto; }
+.ls-app .p1-figure { border-radius: 10px; background: #EEF0F3; }
+.ls-app .p1-zoom-btn img { width: 100%; max-height: max(220px, calc(var(--listening-content-height, 70vh) - 34px)); background: transparent; }
+.ls-app .p1-q-num { font-size: calc(20px * var(--ls-fs, 1)); margin-bottom: 6px; }
+.ls-app .p1-q-text { font-size: calc(17px * var(--ls-fs, 1)); color: var(--ls-ink); line-height: 1.45; }
+.ls-app .p1-choice { min-height: 56px; font-size: calc(20px * var(--ls-fs, 1)); }
+.ls-app .p1-q-move { flex-wrap: nowrap; }
+.ls-app .p1-nav { margin: 0; }
+.ls-app .p1-nav ul { display: grid; grid-template-columns: repeat(10, minmax(0, 72px)); justify-content: center; gap: 8px; }
+.ls-app .p1-nav-btn { width: 100%; min-width: 0; height: 44px; }
+.ls-app .p1-nav-btn.is-current { box-shadow: 0 0 0 2px var(--ls-ink); }
+
+/* ================= 6. TOEIC Part 2 ================= */
+.ls-app .p2-toolbar { margin: 0 auto 10px; }
+.ls-app .p2-instructions { flex: 1 1 320px; margin: 0; padding: 6px 12px; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.ls-app .p2-toolbar .btn { min-height: 38px; margin-left: auto; }
+.ls-app .p2-sheet { gap: 4px clamp(14px, 2vw, 32px); }
+.ls-app .p2-num { font-size: calc(17px * var(--ls-fs, 1)); }
+.ls-app .p2-opt > span[aria-hidden] { font-size: calc(17px * var(--ls-fs, 1)); }
+@media (min-width: 761px) and (max-height: 820px) {
+  .ls-app .p2-row { margin-bottom: 4px; padding-top: 2px; padding-bottom: 2px; }
+}
+
+/* ================= 7. TOEIC Part 3, Part 4 ================= */
+.toeic-page .ls-app .p3-gbar { flex-wrap: nowrap; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.toeic-page .ls-app .p3-gbar-title { flex-wrap: nowrap; flex-shrink: 0; }
+.toeic-page .ls-app .p3-gnav-btn { min-height: 42px; }
+.toeic-page .ls-app .p3-gnav-btn.is-playing::after { top: -5px; }
+.toeic-page .ls-app .p3-gbar-btn { min-height: 42px; }
+.toeic-page .ls-app .p3-q-text { font-size: calc(17.5px * var(--ls-fs, 1)); }
+.toeic-page .ls-app .p3-opt { font-size: calc(16.5px * var(--ls-fs, 1)); }
+.toeic-page .ls-app .p3-status { margin-top: 12px; }
+.ls-app .p3-status > summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ls-soft); }
+.ls-app .p3-status > summary::before { content: "▸"; margin-right: 6px; }
+.ls-app .p3-status[open] > summary::before { content: "▾"; }
+
+/* Chữa bài TOEIC */
+.ls-app .p1-score { margin-top: 0; margin-bottom: 8px; padding: 10px 16px; gap: 6px 16px; }
+.ls-app .p1-score-num { font-size: 28px; }
+.ls-app .p1-score-note { flex: 0 1 auto; font-size: 14px; }
+.ls-app .p1-score .p2-score-label { font-size: 15px; }
+.ls-app .tsub-status { margin-top: 0; margin-bottom: 8px; padding: 6px 12px; font-size: 14px; }
+.ls-app .p1-result-actions { margin: 0 auto 12px; }
+.ls-app .p1-result-actions .btn { min-height: 42px; padding: 8px 18px; font-size: 15px; }
+.ls-app .p2-review { max-width: 1100px; }
+
+/* ================= 8. IELTS Listening (Section 1–4 và Full Test) ================= */
+.ls-app.il-app, .ls-app.lf-app { min-height: 0; }
+.ls-app .il-top-count, .ls-app .lf-h-prog { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ls-app .il-top-clock, .ls-app .lf-top-clock { padding: 3px 10px; border-radius: 8px; background: #F2F4F7; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lf-top-clock .lf-h-lb { margin-right: 6px; font-size: 13px; font-weight: 500; color: var(--ls-soft); }
+.ls-app.is-urgent .lf-top-clock, .ls-app.is-urgent .lf-top-clock .lf-h-lb { background: var(--ls-accent); color: #fff; }
+.ls-app .lf-mode-badge { padding: 2px 10px; font-size: 13px; letter-spacing: 0; }
+
+/* Trình phát: mọi thứ trên một hàng; trạng thái ngắn nằm trong hàng, lỗi và "Tiếp tục nghe" xuống hàng riêng */
+.ls-app .il-player { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; max-width: none; margin: 0; padding: 5px var(--ls-pad); }
+.ls-app .il-player-main { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.ls-app .il-player-track { flex: 1 1 auto; }
+.ls-app .il-ab-play { width: 42px; height: 42px; }
+.ls-app .il-speed { min-height: 38px; }
+.ls-app .il-player-msg { flex: 0 1 auto; max-width: 240px; flex-wrap: nowrap; }
+.ls-app .il-player-msg:not(:has(.il-audio-status:not(:empty), .btn:not([hidden]))) { display: none; }
+.ls-app .il-player-msg:has(.btn:not([hidden])) { flex: 1 0 100%; max-width: none; padding-bottom: 4px; }
+.ls-app .il-audio-status { font-size: 13px; line-height: 1.3; }
+.ls-app .lf-seq-cont { flex-shrink: 0; order: -1; }
+
+/* Bảng câu hỏi bên phải */
+.ls-app .il-nav { position: static; width: 228px; }
+.ls-app .il-nav-inner { border: 0; border-radius: 0; padding: 14px; }
+.ls-app .il-nav-counts { font-size: 14px; }
+.ls-app .il-legend, .ls-app .ls-set-group .fs-legend { margin: 0; font-size: 14px; }
+.ls-app .fs-sheet { position: static; width: 252px; }
+.ls-app .fs-sheet-inner { max-height: none; overflow: visible; border: 0; border-radius: 0; padding: 10px 14px; }
+.ls-app .fs-sheet-part { font-size: 13px; }
+.ls-app .fs-sheet-counts dt { font-size: 13px; }
+
+/* Đề bài */
+.ls-app .il-paper { max-width: 1360px; padding: 16px 24px 20px; }
+.ls-app .il-group + .il-group { margin-top: 18px; padding-top: 14px; }
+.ls-app .il-group-head { margin-bottom: 8px; }
+.ls-app .il-group-range { font-size: calc(17px * var(--ls-fs, 1)); }
+.ls-app .il-group-ins { font-size: calc(16px * var(--ls-fs, 1)); line-height: 1.45; }
+.ls-app .il-group-body { font-size: calc(17px * var(--ls-fs, 1)); line-height: 1.85; }
+.ls-app .il-b-heading { margin: 10px 0 4px; font-size: calc(18px * var(--ls-fs, 1)); }
+.ls-app .il-b-para { margin: 4px 0; }
+.ls-app .il-table { line-height: 1.6; }
+.ls-app .il-gap { scroll-margin: 0; }
+.ls-app .il-input, .ls-app .il-select { font-size: calc(16px * var(--ls-fs, 1)); }
+.ls-app .il-qlist:has(> .il-choice) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 10px 14px; align-items: start; }
+.ls-app .il-choice { padding: 10px 14px; }
+.ls-app .il-choice > legend { float: left; width: 100%; padding: 0; margin: 0 0 4px; line-height: 1.5; }   /* câu hỏi nằm trong khung, không đè lên viền */
+.ls-app .il-choice > legend + * { clear: both; }
+.ls-app .il-opt { padding: 3px 0; }
+.ls-app .il-banner, .ls-app .lf-banner { max-width: 1360px; margin: 0 auto 10px; padding: 6px 12px; font-size: 14px; }
+.ls-app .lf-panel-h { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ls-app .lf-retry .lf-panel-h { position: static; width: auto; height: auto; margin: 0 0 8px; overflow: visible; clip: auto; white-space: normal; }
+.ls-app .lf-review-bar { position: static; max-width: none; margin: 0 0 4px; padding: 6px 12px; font-size: 15px; }
+
+/* Thanh dưới của Full Test: tab Section + nút phụ */
+.ls-app .lf-tabs-bar { max-width: none; padding: 0; margin: 0; flex-wrap: nowrap; }
+.ls-app .lf-tabs-tools { flex-shrink: 0; gap: 8px; }
+.ls-app .lf-tabs-tools .btn { min-height: 38px; padding: 5px 12px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ls-app .lf-tab { min-height: 40px; }
+.ls-app .lf-tab-prog::before { content: " · "; white-space: pre; }
+.ls-app .lf-flag[aria-pressed="true"] { background: var(--il-flag-soft); color: #5c4500; }
+.ls-sheet-btn { display: none !important; }
+
+/* Chữa bài */
+.ls-app .il-result, .ls-app .lf-result, .ls-app .lf-retry { grid-template-columns: minmax(0, 1fr); max-width: 1600px; gap: 10px; }
+.ls-app .ie-sync { margin: 0; }
+.ls-app .il-res-actions .btn, .ls-app .lf-res-actions .btn { min-height: 42px; padding: 7px 16px; font-size: 15px; }
+.ls-app .lf-rtabs { margin: 0; }
+.ls-app .ie-card { padding: 14px 18px; }
+.ls-app .il-ring-wrap { width: 96px; height: 96px; }
+.ls-app .il-res-big { font-size: 24px; }
+.ls-app .il-res-name { font-size: 17px; font-weight: 700; color: var(--ls-ink); margin: 0 0 4px; }
+.ls-app .il-review .il-paper { max-width: none; padding: 4px 0; }
+.ls-app .il-review-player { display: flex; align-items: center; margin: 0; border: 0; border-radius: 0; }
+.ls-app .il-review-player .il-player { flex: 1 1 0; min-width: 0; padding: 5px 0 5px var(--ls-pad); }
+.ls-app .ilr-bar { flex: 0 0 auto; flex-wrap: nowrap; padding: 0 var(--ls-pad) 0 12px; border: 0; }
+.ls-app .ilr-bar-main { flex-wrap: nowrap; }
+.ls-app .ilr-status { flex: 0 1 auto; min-height: 0; max-width: 210px; font-size: 13px; line-height: 1.3; }
+.ls-app .ilr-cont { white-space: nowrap; }
+.ls-app .ilr-loop { white-space: nowrap; font-size: 14px; }
+.ls-app .lf-ab { position: relative; display: block; padding: 0 0 0 10px; font-size: 14px; }
+.ls-app .lf-ab summary { display: flex; align-items: center; min-height: 38px; padding: 0 10px; border: 1px solid var(--ls-line); border-radius: 10px; cursor: pointer; white-space: nowrap; list-style: none; }
+.ls-app .lf-ab summary::-webkit-details-marker { display: none; }
+.ls-app .lf-ab-lb { margin: 0; color: var(--ls-ink); font-weight: 600; }
+.ls-app .lf-ab-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 4; display: flex; gap: 6px; padding: 8px; background: #fff; border: 1px solid var(--ls-line); border-radius: 12px; box-shadow: 0 12px 28px rgba(16, 24, 40, .16); }
+.ls-app .lf-ab-pop .btn { white-space: nowrap; }
+
+/* ================= 9. Màn hình hẹp ================= */
+@media (max-width: 1099px) {
+  .toeic-page .ls-app .p3-gnav-btn { min-width: 40px; }
+  .toeic-page .ls-app .p3-gnav-btn small { display: none; }
+}
+@media (max-width: 899px) {
+  .ls-app .p1-q-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ls-app .p1-zoom-btn img { max-height: max(180px, calc(var(--listening-content-height, 60vh) - 210px)); }
+  .toeic-page .ls-app .p3-gbar { flex-wrap: wrap; gap: 6px; justify-content: space-between; }
+  .toeic-page .ls-app .p3-gnav { order: 3; flex: 1 0 100%; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+  .toeic-page .ls-app .p3-gnav-btn { min-width: 0; padding: 0; min-height: 40px; }
+  .toeic-page .ls-app .p3-gbar-btn { min-height: 40px; }
+}
+@media (max-width: 480px) {
+  .toeic-page .ls-app .p3-gbar .p3-group-title { font-size: 15px; }
+  .toeic-page .ls-app .p3-group-done { display: none; }
+  .toeic-page .ls-app .p3-gbar-btn { padding: 4px 10px; font-size: 14px; }
+  .ls-play.is-first { padding: 0 14px 0 10px; }
+  .ls-play.is-first + .ls-track .ls-time-cur { display: none; }
+}
+@media (max-width: 760px) {
+  .ls-app { --ls-pad: 10px; }
+  .ls-header { gap: 8px; padding: 2px 4px; }
+  .ls-back { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .ls-back-text, .ls-title-long { display: none; }
+  .ls-title-short { display: inline; }
+  .ls-title { padding-left: 0; border-left: 0; font-size: 15px; }
+  .ls-status { gap: 8px; }
+  .ls-actions { gap: 2px; }
+  .ls-app .ls-actions > .btn, .ls-app .ls-actions > .il-btn { min-height: 40px; padding: 4px 12px; font-size: 14px; }
+  .ls-icon-btn { width: 44px; height: 44px; }
+  .ls-audio-row { flex-wrap: wrap; gap: 4px 8px; }
+  .ls-track { flex: 1 1 90px; gap: 6px; font-size: 13px; }
+  .ls-app .ls-speed.p1-speed { width: 58px; padding: 4px 2px; }
+  .ls-vol { display: none; }   /* điện thoại chỉnh âm lượng bằng phím cứng; nút tắt tiếng vẫn còn */
+  .ls-audio-extra { order: 5; flex: 1 0 100%; }
+  .ls-audio-extra .btn { flex: 1; }
+  .ls-set-panel { position: fixed; right: 8px; left: 8px; top: calc(var(--listening-header-height, 50px) + 4px); width: auto; }
+  .ls-app .p1-nav ul { gap: 4px; }
+  .ls-app .p1-nav-btn { padding: 0; }
+  .ls-app .p1-choice { min-height: 52px; }
+}
+@media (max-width: 460px) {
+  .ls-app .ls-header .ls-badge { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ls-app * { scroll-behavior: auto !important; } }
+
+/* IELTS: màn hình hẹp. Bảng câu hỏi xuống thanh dưới; Answer Sheet thu gọn, mở nổi lên khi cần */
+@media (max-width: 1240px) {
+  .ls-app .ilr-status:not(.is-err) { display: none; }
+}
+@media (max-width: 960px) {
+  .ls-app { grid-template-areas: "head head" "player player" "notice notice" "main main" "aside aside" "bottom bottom"; grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; }
+  .ls-aside { border-left: 0; border-top: 1px solid var(--ls-line); }
+  .ls-app.is-keyboard .ls-aside { display: none; }
+  .ls-app .il-nav { width: auto; }
+  .ls-app .il-nav-inner { display: flex; align-items: center; gap: 6px; padding: 6px var(--ls-pad) calc(6px + env(safe-area-inset-bottom, 0px)); box-shadow: none; }
+  .ls-app .il-nav-grid { flex: 1 1 auto; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; padding: 0; overflow: visible; }
+  .ls-app .il-nav-n { min-width: 0; min-height: 42px; padding: 0; }
+  .ls-app .il-nav-n.is-current { outline-offset: -1px; }
+  .ls-app .il-nav-counts { display: none; }
+  .ls-app .il-flag-btn { width: 42px; min-height: 42px; padding: 0; }
+  .ls-app .il-flag-lb, .ls-app .lf-flag-lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ls-app.lf-app .ls-aside { display: none; }
+  .ls-app.lf-app.is-sheet-open .ls-aside { display: block; grid-area: 1 / 1 / -1 / -1; position: absolute; left: 8px; right: 8px; bottom: calc(var(--listening-bottom-height, 56px) + 8px); z-index: 4; max-height: 70%; border: 1px solid var(--ls-line); border-radius: 14px; box-shadow: 0 -8px 32px rgba(16, 24, 40, .2); }
+  .ls-sheet-btn { display: inline-flex !important; }
+  .ls-app .fs-sheet { width: auto; }
+  .ls-app .fs-sheet-inner { display: block; padding: 10px 12px; box-shadow: none; }
+  .ls-app .fs-sheet-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; overflow: visible; }
+  .ls-app .fs-sheet-part { font-size: 13px; }
+  .ls-app .fs-sheet-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .ls-app .fs-n { min-width: 0; min-height: 40px; padding: 0; }
+  .ls-app .fs-sheet-counts { margin-top: 8px; justify-content: space-between; }
+  .ls-app .il-paper { padding: 14px 16px; }
+}
+@media (max-width: 1000px) {   /* chữa bài: audio một hàng, tab Câu hỏi / Transcript một hàng */
+  .ls-app .il-review-player { flex-wrap: wrap; }
+  .ls-app .il-review-player .il-player { flex: 1 1 100%; padding-right: var(--ls-pad); }
+  .ls-app .ilr-bar { flex: 1 1 0; min-width: 0; gap: 6px; padding: 0 0 5px var(--ls-pad); }
+  .ls-app .il-review-player > .ilr-bar:last-child:not(.lf-ab ~ *) { padding-right: var(--ls-pad); }
+  .ls-app .ilr-bar-main { justify-content: flex-end; }
+  .ls-app .lf-ab { order: 3; padding: 0 var(--ls-pad) 5px 8px; }
+  .ls-app .lf-ab-pop { right: var(--ls-pad); }
+}
+@media (max-width: 760px) {
+  .ls-wide, .ls-app .lf-tab-range, .lf-top-clock .lf-h-lb { display: none; }
+  .ls-app .il-top-clock, .ls-app .lf-top-clock { padding: 0; background: none; font-size: 14px; }
+  .ls-app.is-urgent .lf-top-clock { padding: 3px 6px; }
+  .ls-app .il-vol { display: none; }
+  /* Hai hàng: nút nghe và tốc độ | thanh tua và tắt tiếng */
+  .ls-app .il-player { padding: 4px var(--ls-pad); }
+  .ls-app .il-player-main { flex-wrap: wrap; gap: 2px 6px; }
+  .ls-app .il-player-btns, .ls-app .il-player-side { display: contents; }
+  .ls-app .il-ab { width: 40px; height: 40px; }
+  .ls-app .il-ab-play { width: 42px; height: 42px; }
+  .ls-app .il-speed { margin-left: auto; width: 66px; padding: 4px; }
+  .ls-app .lf-seq-picks + * { margin-left: 0; }
+  .ls-app .lf-seq-pick { min-height: 38px; min-width: 32px; }
+  .ls-app .il-player-track { order: 5; flex: 1 1 calc(100% - 52px); width: auto; }
+  .ls-app .il-ab-sm { order: 6; width: 40px; height: 36px; }
+  .ls-app .lf-seq:has(.lf-seq-picks) .il-player-btns > .il-ab:first-child { display: none; }
+  .ls-app .lf-seq.is-mock .il-player-track { order: 0; flex: 1 1 120px; }
+  .ls-app .lf-seq.is-mock .il-ab-sm { order: 1; }
+  .ls-app .lf-seq.is-mock .il-seek { min-width: 24px; }
+  .ls-app .il-player-msg:not(:has(.btn:not([hidden]))) { position: absolute; right: var(--ls-pad); bottom: 0; max-width: 70%; padding: 0 6px; background: #fff; }
+  /* Chữa bài: trình phát gọn trong một hàng (nghe lại từ đầu = kéo thanh tua; tắt tiếng = phím máy) */
+  .ls-app .il-review-player .il-player-main { flex-wrap: nowrap; }
+  .ls-app .il-review-player .il-player-btns > .il-ab:first-child, .ls-app .il-review-player .il-ab-sm { display: none; }
+  .ls-app .il-review-player .lf-seq-sec { display: none; }
+  .ls-app .il-review-player .il-player-track { order: 0; flex: 1 1 60px; gap: 6px; }
+  .ls-app .il-review-player .il-player-times { font-size: 13px; }
+  .ls-app .il-review-player .il-seek { min-width: 40px; }
+  .ls-app .il-paper { padding: 12px 12px 16px; }
+  .ls-app .il-input, .ls-app .il-select { min-height: 42px; }
+  .ls-app .il-opt { min-height: 42px; align-items: center; }
+  .ls-app .il-opt input { transform: none; }
+  .ls-app .lf-tabs-bar { gap: 6px; }
+  .ls-app .lf-tabs { flex: 1 1 auto; gap: 4px; overflow-x: auto; }
+  .ls-app .lf-tab { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 0; min-width: 44px; min-height: 42px; padding: 2px 4px; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+  .ls-app .lf-tab-prog::before { content: none; }
+  .ls-app .lf-tab-live { position: absolute; top: 1px; right: 1px; margin: 0; }
+  .ls-app .lf-tab-live .il-ico { width: 12px; height: 12px; }
+  .ls-app .ilr-tab { padding: 4px 10px; font-size: 13px; }
+  .ls-app .lf-tabs-tools { width: auto; margin: 0; }
+  .ls-app .lf-tabs-tools .btn { min-height: 42px; padding: 4px 9px; font-size: 13px; }
+  .ls-app .lf-back { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: #fff; box-shadow: 0 4px 16px rgba(16, 24, 40, .2); }
+  .ls-bottom { position: relative; z-index: 3; }
+}
+
+/* ================= 10. In ấn: trả về trang giấy bình thường ================= */
+@media print {
+  body.ls-focus { overflow: visible; }
+  .ls-app { position: static; display: block; height: auto; }
+  .ls-main { overflow: visible; }
+  .ls-player, .ls-bottom, .ls-aside, .ls-settings { display: none; }
+}

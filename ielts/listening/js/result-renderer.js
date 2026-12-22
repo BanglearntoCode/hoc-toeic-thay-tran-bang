@@ -4,13 +4,14 @@ import { el } from '../../js/ui.js';
 import { renderTest } from './question-renderer.js';
 import { questionStates, keyMap, tally, isSetGroup } from './scoring.js';
 import { createAudioPlayer, fmtTime } from './audio-player.js';
+import { LS, jumpToQuestion } from './focus-ui.js';
 import { ring, fmtPct, fmtDateTime, sectionHref, practiceHref, resultHref, bookLabel } from './common.js';
 
 const RLABEL = { correct: 'Đúng', wrong: 'Sai', blank: 'Bỏ trống', unknown: 'Chưa chấm' };
 
 /**
  * @param {object} o  { sec, meta, questions, answers, attempt, audioUrl, history, notice }
- * @returns {HTMLElement}
+ * @returns {HTMLElement} khung chữa bài toàn màn hình (listening-ui.js)
  */
 export function renderResult(o) {
   const { sec, meta, questions, answers, attempt } = o;
@@ -26,11 +27,8 @@ export function renderResult(o) {
   const next = idx >= 0 ? sec.tests.slice(idx + 1).find((t) => t.status === 'ready') : null;
 
   // ---------- Phần đầu ----------
-  const head = el('section', { class: 'il-res-head ie-card', 'aria-labelledby': 'il-res-h' },
+  const head = el('section', { class: 'il-res-head ie-card', 'aria-label': 'Kết quả luyện tập' },
     el('div', { class: 'il-res-info' },
-      el('p', { class: 'ie-eyebrow' }, 'Kết quả luyện tập'),
-      el('h1', { id: 'il-res-h', class: 'il-res-title' }, bookLabel(meta.book)),
-      el('p', { class: 'il-res-sub' }, `Test ${meta.test} – Section ${meta.section}`),
       el('p', { class: 'il-res-name', lang: 'en' }, meta.title),
       el('p', { class: 'ie-muted ie-small' }, 'Nộp lúc ' + fmtDateTime(attempt.submittedAt) + ' · Thời gian làm bài: ', el('strong', {}, fmtTime(attempt.durationSeconds)))),
     scoredOk
@@ -51,7 +49,6 @@ export function renderResult(o) {
     el('a', { class: 'btn', href: practiceHref(sid, meta.id, '&new=1') }, 'Làm lại bài này'),
     el('a', { class: 'btn btn-outline', href: '#il-review' }, 'Xem lại bài'),
     next ? el('a', { class: 'btn btn-outline', href: practiceHref(sid, next.id) }, `Làm bài tiếp theo (Cambridge ${next.book} Test ${next.test})`) : null,
-    el('a', { class: 'btn btn-ghost', href: sectionHref(sid) }, 'Quay về danh sách đề'),
     el('a', { class: 'btn btn-ghost', href: 'index.html' }, 'Quay về IELTS Listening'));
   const finished = next ? null : el('p', { class: 'ie-alert ie-alert-ok' }, `Em đã đi hết danh sách bài của ${sec.section.title}. Em có thể quay lại danh sách để làm lại các bài muốn luyện thêm.`);
 
@@ -104,22 +101,20 @@ export function renderResult(o) {
     el('div', { class: 'il-review-head' },
       el('h2', { id: 'il-review-h' }, 'Xem lại đề'),
       scoredOk ? el('label', { class: 'il-switch', for: 'il-only-bad' }, onlyBad, el('span', {}, 'Chỉ xem câu sai và câu bỏ trống')) : null),
-    el('p', { class: 'ie-muted ie-small' }, 'Bài đã nộp không sửa được. Em có thể nghe lại audio để đối chiếu đáp án.'),
-    el('div', { class: 'il-review-player', id: 'il-review-player' }),
     meta.transcriptUrl ? el('p', {}, el('a', { href: String(meta.transcriptUrl), target: '_blank', rel: 'noopener' }, 'Xem bản ghi lời thoại (transcript)')) : null,
     paper);
   onlyBad.addEventListener('change', () => applyFilter(view.el, states, onlyBad.checked));
 
   // Audio nghe lại (chỉ tạo khi trang kết quả mở; không tự phát)
   const player = createAudioPlayer({ src: o.audioUrl, durationHint: meta.durationSeconds, title: `${bookLabel(meta.book)} Test ${meta.test}` });
-  reviewSec.querySelector('#il-review-player').append(player.el);
+  const playerBox = el('div', { class: 'il-review-player', id: 'il-review-player' }, player.el);
 
   // Lời thoại đồng bộ + nút nghe lại từng câu: chỉ tải SAU khi lần nộp này đã được chấm (đúng bài, có điểm).
   // Lỗi của phần này không ảnh hưởng kết quả đang hiển thị.
   if (scoredOk && attempt.attemptId && attempt.testId === meta.id && Number.isFinite(attempt.correctCount)) {
     const questionNumbers = questions.groups.flatMap((g) => g.questions.map((x) => x.number));
-    import('./review-sync.js?v=20261220R1')
-      .then((m) => m.mountReviewSync({ reviewSec, paper, player, meta, attempt, questionNumbers }))
+    import('./review-sync.js?v=20261222a')
+      .then((m) => m.mountReviewSync({ reviewSec, playerBox, paper, player, meta, attempt, questionNumbers }))
       .catch((e) => console.warn('[IELTS Listening] Không bật được lời thoại đồng bộ:', e && e.message));
   }
 
@@ -131,7 +126,31 @@ export function renderResult(o) {
       el('a', { href: resultHref(sid, meta.id, a.attemptId), 'aria-current': a.attemptId === attempt.attemptId ? 'page' : null },
         fmtDateTime(a.submittedAt), ' · ', a.status === 'scored' ? `${a.correctCount}/${a.maxScore} (${fmtPct(a.percentage)})` : 'chưa chấm', ' · ', fmtTime(a.durationSeconds)))))) : null;
 
-  return el('div', { class: 'il-result' }, o.notice || null, head, actions, finished, table, reviewSec, histSec);
+  const main = el('div', { class: 'il-result' }, o.notice || null, head, actions, finished, table, reviewSec, histSec);
+  // Bấm số câu trong bảng / "Xem lại bài": đưa đúng câu vào vùng nhìn thấy (không để trình duyệt tự nhảy theo #).
+  main.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#il-"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (a.getAttribute('href') === '#il-review') { LS.scrollQuestionIntoVisibleArea(reviewSec); return; }
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    if (t.closest('.il-hide')) { onlyBad.checked = false; applyFilter(view.el, states, false); }   // câu đang bị bộ lọc ẩn
+    const grid = main.querySelector('.ilr-grid[data-view="t"]');
+    if (grid && !t.offsetParent) main.closest('.ls-app').querySelector('.ilr-tab').click();         // điện thoại đang mở tab Transcript
+    jumpToQuestion(t);
+  });
+  return LS.createApp({
+    className: 'is-result', mainId: 'il-result-main',
+    header: LS.createHeader({
+      back: { href: sectionHref(sid), text: 'Danh sách', label: 'Về danh sách đề' },
+      title: [`Cambridge ${meta.book}`, `Test ${meta.test}`, `Section ${meta.section}`], shortTitle: `C${meta.book} · T${meta.test} · S${meta.section}`,
+      badge: el('span', { class: 'ls-badge' }, 'Kết quả'),
+      status: scoredOk ? el('span', { class: 'ls-count' }, `${attempt.correctCount}/${attempt.maxScore}`) : null,
+      settings: LS.createSettings({ guide: ['Bài đã nộp không sửa được. Em có thể nghe lại audio để đối chiếu đáp án.', 'Bấm số câu trong bảng chữa bài để tới câu đó trong đề.'] }),
+    }),
+    player: playerBox, main,
+  }).el;
 }
 
 /** Lọc chỉ câu sai/bỏ trống: ẩn các dòng/khối không chứa câu sai hoặc bỏ trống (giữ tiêu đề và hàng tiêu đề bảng). */
