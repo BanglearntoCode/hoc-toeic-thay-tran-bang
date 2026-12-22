@@ -24,11 +24,7 @@
 .ln-body .ln-input { font: inherit; padding: 10px 12px; border: 1px solid #cfd4dc; border-radius: 10px; background: #fff; color: var(--text); width: 100%; min-height: 44px; }
 
 /* ---------- Khung trang ---------- */
-.ln-topnav { display: flex; gap: 2px; flex-wrap: nowrap; }
-.ln-topnav a { white-space: nowrap; }
-.ln-topnav a { text-decoration: none; color: var(--text); font-weight: 600; padding: 9px 10px; border-radius: 10px; }
-.ln-topnav a:hover, .ln-topnav a[aria-current="page"] { background: var(--red-soft); color: var(--red); }
-.ln-page { max-width: 1000px; margin: 0 auto; padding: 20px 16px 32px; outline: none; }
+.ln-page { max-width: var(--page-max); margin: 0 auto; padding: 20px 16px 32px; outline: none; }
 .ln-body:has(.has-player) .ln-page { padding-bottom: calc(var(--ln-player-h) + 32px); }
 .ln-body:has(.has-player) .site-footer { padding-bottom: var(--ln-player-h); }
 .ln-loading { text-align: center; color: var(--muted); padding: 40px 0; }
@@ -40,8 +36,6 @@
 .ln-h2 { margin: 0 0 10px; font-size: 1.2rem; }
 .ln-h3 { margin: 14px 0 8px; font-size: 1rem; }
 .ln-lead { margin: 0; color: var(--muted); }
-.ln-crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 10px; overflow-wrap: anywhere; }
-.ln-crumbs a { color: var(--muted); }
 .ln-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .ln-actions-center { justify-content: center; }
 .ln-alert { border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; }
@@ -220,7 +214,6 @@ a.ln-level:hover { background: var(--s); }
   .ln-page { padding: 14px 12px 28px; }
   .ln-card { padding: 14px; }
   .ln-hero { padding: 16px; }
-  .ln-topnav a { padding: 8px 6px; font-size: .92rem; }
   .ln-lesson { flex-direction: column; align-items: stretch; }
   .ln-lesson .btn { align-self: flex-start; }
   .ln-pb { width: 42px; height: 42px; }
@@ -228,7 +221,6 @@ a.ln-level:hover { background: var(--s); }
   .ln-ptime { font-size: .78rem; }
 }
 @media (max-width: 400px) {
-  .ln-topnav a:nth-child(2) { display: none; }
   .ln-prow { gap: 4px; }
   .ln-cloze { font-size: 1rem; }
 }
@@ -355,4 +347,3 @@ a.ln-level:hover { background: var(--s); }
 /* Tab tới nút cuối trang: không nằm sau thanh nghe cố định */
 .ln-page :where(a, button, input, select, summary), .ln-body .site-footer a { scroll-margin-bottom: calc(var(--ln-player-h) + 16px); }
 @media (max-height: 640px) { .ln-body:has(.ln-wide) .site-header { position: static; } .ln-wtop { top: 0; } .ln-nav { top: 84px; } }
-@media (min-width: 401px) and (max-width: 480px), (max-width: 340px) { .ln-topnav a:first-child { display: none; } }   /* logo đã dẫn về Trang chủ */

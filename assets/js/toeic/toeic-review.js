@@ -390,10 +390,11 @@
   /** o: { main, percent, chips: [[lớp, chữ]], notice, actions, status, details } */
   function createSummary(o) {
     const part = Number(new URLSearchParams(location.search).get("part")) || 1;
+    const next = App.Toeic && App.Toeic.nextTest ? App.Toeic.nextTest() : null;
     return el("section", { class: "p1-score rv-score", "aria-label": "Kết quả" },
       el("div", { class: "p1-score-main" }, el("span", { class: "p1-score-num" }, o.main), o.percent != null ? el("span", { class: "p1-score-pct" }, o.percent + "%") : null),
       el("ul", { class: "p1-score-chips" }, o.chips.map(([cls, text]) => el("li", { class: cls }, text))),
-      el("div", { class: "rv-actions" }, o.actions),
+      el("div", { class: "rv-actions" }, o.actions, next ? el("a", { class: "btn btn-outline rv-next", href: next.href }, "Đề tiếp theo", el("span", { class: "sr-only" }, ": " + next.title)) : null),
       o.notice ? el("p", { class: "rv-notice" }, o.notice) : null,
       o.status || null,
       el("details", { class: "rv-more" }, el("summary", {}, "Chi tiết"), el("div", { class: "rv-more-body" }, o.details, el("p", {}, el("a", { class: "rv-book", href: "so-tay.html?khoa=toeic-p" + part }, "Sổ tay câu sai")))));

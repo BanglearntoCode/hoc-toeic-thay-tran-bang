@@ -144,8 +144,6 @@ body.iw-writing { display: flex; flex-direction: column; height: var(--iw-vh, 10
   .iw-submit { flex: 1; min-width: 0; }
 }
 @media (max-width: 480px) {
-  .iw-body .ie-topnav a { padding: 8px 8px; }
-  .iw-body .ie-topnav a:first-child { display: none; }   /* logo đã dẫn về Trang chủ (giống IELTS Listening) */
 }
 @media (max-width: 380px) { .iw-bar-title { visibility: hidden; } .iw-tb { min-width: 40px; padding: 0 5px; } }
 @media (max-width: 420px) { .iw-filters { grid-template-columns: 1fr; } }

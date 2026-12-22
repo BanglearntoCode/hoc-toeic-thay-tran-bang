@@ -46,13 +46,18 @@
   $$("[data-consult]").forEach(function (a) { a.href = c.fanpageLink; });
   $$("[data-maps]").forEach(function (a) { a.href = c.mapsLink; });
   $$("[data-zalo-info]").forEach(function (a) { a.href = c.zaloLink; a.textContent = c.zaloNumber; });
-  $$("[data-map-embed]").forEach(function (f) { f.src = c.mapsEmbed; });
+  // Bản đồ chỉ nạp khi cuộn tới gần. Chèn iframe mới đã có sẵn src thay vì đổi src của iframe đang có:
+  // đổi src sẽ thêm một mục vào lịch sử trình duyệt và làm hỏng nút Back, Forward.
+  $$("[data-map-embed]").forEach(function (f) {
+    function load() { var n = f.cloneNode(false); n.removeAttribute("loading"); n.src = c.mapsEmbed; f.replaceWith(n); }
+    if (!("IntersectionObserver" in window)) return load();
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: "300px" });
+    io.observe(f);
+  });
   $$("[data-phone]").forEach(function (a) { if (c.phoneLink) { a.href = c.phoneLink; a.hidden = false; } });
 
   // Trang đầu
   var h = S.hero;
-  setText("[data-hero-audience]", h.audience);
-  setText("[data-hero-name]", h.teacherName);
   setText("[data-hero-lead]", h.lead);
   var hp = $("[data-hero-photo]");
   if (hp) { hp.src = h.photo; hp.width = h.photoWidth; hp.height = h.photoHeight; }
@@ -146,7 +151,6 @@
   var shown = all.filter(function (x) { return x.verified || preview; });
   if (shown.length) {
     $("[data-testimonials-section]").hidden = false;
-    $$("[data-nav-testimonials]").forEach(function (a) { a.hidden = false; });
     var anyDraft = shown.some(function (x) { return !x.verified; });
     $("[data-sample-banner]").hidden = !anyDraft;
     fill("[data-testimonials]", shown, function (x) {
@@ -186,29 +190,18 @@
     lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
   }
 
-  // Menu điện thoại
-  var toggle = $(".nav-toggle");
-  var nav = $("#nav");
-  function setNav(open) {
-    nav.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
-  }
-  toggle.addEventListener("click", function () { setNav(!nav.classList.contains("open")); });
-  $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
-
   // Tô sáng mục menu của phần đang xem
-  var navLinks = $$('a[href^="#"]', nav).filter(function (a) { return a.getAttribute("href").length > 1; });
+  var nav = $("#nav");
+  var navLinks = $$('a[href^="#"]:not([data-open-picker])', nav).filter(function (a) { return a.getAttribute("href").length > 1; });
   if ("IntersectionObserver" in window) {
     var byId = {};
     navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        navLinks.forEach(function (a) { a.classList.toggle("active", false); a.setAttribute("aria-current", "false"); });
+        navLinks.forEach(function (a) { a.classList.remove("active"); a.removeAttribute("aria-current"); });
         var link = byId[en.target.id];
-        if (link) { link.classList.toggle("active", true); link.setAttribute("aria-current", "true"); }
+        if (link) { link.classList.add("active"); link.setAttribute("aria-current", "true"); }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     $$("main [id]").forEach(function (sec) { if (byId[sec.id]) io.observe(sec); });
@@ -219,7 +212,7 @@
   function onScroll() {
     header.classList.toggle("scrolled", window.scrollY > 8);
     // Ở đầu trang: chưa tô sáng mục nào
-    if (window.scrollY < 300) navLinks.forEach(function (a) { a.classList.toggle("active", false); });
+    if (window.scrollY < 300) navLinks.forEach(function (a) { a.classList.remove("active"); a.removeAttribute("aria-current"); });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();

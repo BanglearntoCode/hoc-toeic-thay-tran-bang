@@ -13,7 +13,9 @@ const STATE = {
   completed: ['Đã hoàn thành', 'is-done'],
   needs_review: ['Chờ đủ đáp án', 'is-blank'],
 };
-const filters = { state: 'all', book: 'all' };
+// Bộ lọc sống trong thẻ trình duyệt theo từng Section: làm bài xong quay về vẫn đúng chỗ đang chọn.
+const nav = window.TTBNav, saved = nav && nav.listState('listening:' + (qp('s') || 'section-1'));
+const filters = { state: 'all', book: 'all', ...((saved && saved.get()) || {}) };
 
 async function page() {
   const sid = qp('s') || 'section-1';
@@ -22,12 +24,14 @@ async function page() {
   const title = `IELTS Listening – ${section.title}`;
   document.title = `${title} – Học TIẾNG ANH cùng thầy Trần Bằng`;
   const h1 = document.getElementById('il-title'); if (h1) h1.textContent = title;
-  const crumb = document.getElementById('il-crumb-current'); if (crumb) crumb.textContent = section.title;
   const sub = document.getElementById('il-subtitle'); if (sub && section.subtitle) sub.textContent = section.subtitle + ' · ' + (section.description || '');
   const sum = summarizeSection(tests);
   const books = sum.bookList;
+  if (!STATE[filters.state]) filters.state = 'all';
+  if (!books.some((b) => String(b) === filters.book)) filters.book = 'all';
 
   const render = () => {
+    if (saved) saved.set(filters);
     const learner = currentLearner();
     const st = sectionStats(learner, tests);
     const visible = st.per.filter(({ t, s }) => (filters.book === 'all' || String(t.book) === filters.book)

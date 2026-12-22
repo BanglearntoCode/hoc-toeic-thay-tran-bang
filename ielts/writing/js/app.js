@@ -31,15 +31,6 @@ function setHero({ eyebrow, title, lead, hidden = false }) {
   heroEl.querySelector('h1').textContent = title;
   heroEl.querySelector('.ie-lead').textContent = lead;
 }
-function setCrumbs(items) {
-  const nav = document.getElementById('iw-crumbs');
-  const parts = [['../../index.html', 'Trang chủ'], ['../index.html', 'IELTS'], ...items];
-  nav.replaceChildren(...parts.flatMap(([href, text], i) => {
-    const last = i === parts.length - 1;
-    const node = last ? el('span', { 'aria-current': 'page' }, text) : el('a', { href }, text);
-    return i ? [' ', el('span', { 'aria-hidden': 'true' }, '/'), ' ', node] : [node];
-  }));
-}
 function setTitle(t) { document.title = t + ' – Học TIẾNG ANH cùng thầy Trần Bằng'; }
 
 function parseRoute(hash) {
@@ -117,7 +108,6 @@ function syncNotice(st, lr) {
 function renderTasks(r) {
   setTitle('IELTS Writing');
   setHero({ eyebrow: 'IELTS Academic · Writing', title: 'IELTS Writing', lead: 'Chọn Task để luyện viết.' });
-  setCrumbs([['#', 'Writing']]);
   const t1 = (cat.tasks.find((t) => t.id === 'task-1') || {}).status === 'available';
   const lr = learner();
   const st = courseState(lr.key);
@@ -144,7 +134,6 @@ function renderTasks(r) {
 function renderList(r) {
   setTitle('IELTS Writing Task 2');
   setHero({ eyebrow: 'IELTS Academic · Writing', title: 'IELTS Writing Task 2', lead: `${cat.lessons.length} đề mở sẵn, ngang hàng nhau. Chọn đề bất kỳ, viết dần, quay lại viết tiếp bất cứ lúc nào.` });
-  setCrumbs([['#', 'Writing'], ['#task-2', 'Task 2']]);
   const ui = W.listUi();
   const f = { q: ui.q || '', topic: ui.topic || '', type: ui.type || '', status: ui.status || '' };
   const topics = [...new Set(cat.lessons.map((l) => l.topic))];
@@ -287,7 +276,6 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
 
   setTitle(`${label(l)} · ${l.title} – IELTS Writing Task 2`);
   setHero({ hidden: true });
-  setCrumbs([['#', 'Writing'], ['#task-2', 'Task 2'], ['', label(l)]]);
 
   // ---- trạng thái
   const fresh = () => ({

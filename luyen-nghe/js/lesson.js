@@ -146,9 +146,6 @@ function lessonHeader(ctx, extra) {
   const { meta, unit, topic } = entry;
   const acc = lessonAccess(meta);
   return el('div', { class: 'ln-card ln-lesson-head' },
-    el('nav', { class: 'ln-crumbs', 'aria-label': 'Đường dẫn' },
-      el('a', { href: '#/' }, 'Luyện nghe'), ' / ', el('a', { href: `#/${level.id}` }, level.title), ' / ',
-      el('a', { href: `#/${level.id}?unit=${encodeURIComponent(unit.id)}` }, 'Unit ' + pad2(unit.number))),
     el('p', { class: 'ln-eyebrow' }, 'Unit ', pad2(unit.number), ' · ', topic ? topic.title : '', topic && topic.titleVi ? ' (' + topic.titleVi + ')' : ''),
     el('h1', { class: 'ln-h1' }, meta.titleVi),
     el('ul', { class: 'ln-meta' },

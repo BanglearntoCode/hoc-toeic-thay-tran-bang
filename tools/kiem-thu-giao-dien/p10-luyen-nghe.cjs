@@ -18,7 +18,7 @@ async function fill(p, id) {
   }
   return L;
 }
-const send = async (p, old) => { await p.locator(old ? '.ln-form button[type="submit"]' : '.ln-wtop button[type="submit"]').click(); await p.waitForSelector('dialog, .ln-scorecard'); if (await p.locator('dialog').count()) await p.locator('dialog [data-value="ok"]').click(); await p.waitForSelector(".ln-scorecard"); await p.waitForTimeout(300); };
+const send = async (p) => { await p.locator('.ln-wtop button[type="submit"]').click(); await p.waitForSelector('dialog, .ln-scorecard'); if (await p.locator('dialog').count()) await p.locator('dialog [data-value="ok"]').click(); await p.waitForSelector(".ln-scorecard"); await p.waitForTimeout(300); };
 const JOBS = {
   async work(b) {
     const p = await mk(b); await spy(p); await work(p, "a1-u04-l03"); await shot(p, "p10-lam-1366");
@@ -77,7 +77,7 @@ const JOBS = {
   async parity(b) {
     if (!process.env.OLD) return;
     for (const id of ["a1-u01-l01", "a1-u04-l03", "a1-u11-l03"]) {
-      const out = await Promise.all([true, false].map(async (old) => { const p = await mk(b, { old }); await work(p, id); await fill(p, id); await send(p, old); const s = JSON.stringify([await hist(p), p.posts], (k, v) => (/^(submissionId|submittedAt|durationSec)$/.test(k) ? typeof v : v)); await p.context().close(); return s; }));
+      const out = await Promise.all([true, false].map(async (old) => { const p = await mk(b, { old }); await work(p, id); await fill(p, id); await send(p); const s = JSON.stringify([await hist(p), p.posts], (k, v) => (/^(submissionId|submittedAt|durationSec)$/.test(k) ? typeof v : v)); await p.context().close(); return s; }));
       check(id + ": điểm, lịch sử, payload giống hệt mã cũ", out[0] === out[1] && out[0].includes("listening_a1_b2_submit"), out.map((x) => x.slice(0, 600)));
     }
   },

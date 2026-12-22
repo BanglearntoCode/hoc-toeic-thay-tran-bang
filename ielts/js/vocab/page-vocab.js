@@ -48,7 +48,6 @@ function storageBar() {
 DB.onStorageIssue(() => $$('.iv-storage-warn').forEach((b) => { b.hidden = false; }));
 
 const setTitle = (t) => { const h = document.getElementById('ie-title'); if (h) h.textContent = t; document.title = t + ' – IELTS – Học TIẾNG ANH cùng thầy Trần Bằng'; };
-const setCrumb = (t) => { const c = document.getElementById('ie-crumb-current'); if (c) c.textContent = t; };
 
 // ---------- Thẻ ----------
 const card = (w) => cards.get(w) || { profileId: profile.id, wordId: w };
@@ -133,9 +132,10 @@ function route() {
   }
 }
 
+/** Phần cuối đường dẫn trên đầu trang: Vocabulary › Từ vựng bài › Quiz. */
 function crumbs(extra) {
-  return el('nav', { class: 'ie-crumbs iv-crumbs', 'aria-label': 'Đường dẫn phụ' },
-    el('a', { href: 'vocab.html' }, 'Kho từ vựng'), LID ? [' / ', el('a', { href: overviewHref() }, 'Từ vựng bài')] : null, extra ? [' / ', el('span', {}, extra)] : null);
+  if (window.TTBNav && LID) window.TTBNav.setCrumbs([{ text: 'Từ vựng bài', href: overviewHref() }, ...(extra ? [{ text: extra }] : [])]);
+  return null;
 }
 
 // ---------- Hiển thị thông tin một mục từ ----------
@@ -177,7 +177,7 @@ function favBtn(w, lessonId, onChange) {
 async function viewOverview() {
   const { meta, items } = await D.loadLessonVocab(LID);
   const ref = await readingRef(LID).catch(() => null);
-  setTitle('Từ vựng · ' + meta.title); setCrumb('Từ vựng');
+  setTitle('Từ vựng · ' + meta.title);
   const ids = items.map((x) => x.wordId);
   const st = L.summarize(ids, cards);
   const sessions = await DB.sessionsOf(profile.id, LID);
@@ -300,7 +300,7 @@ async function viewLearn(kind) {
   const { meta, items } = await D.loadLessonVocab(LID);
   const byId = new Map(items.map((x) => [x.wordId, x]));
   const title = `${MODE_LABEL[kind]} ${L.learnGroups(items, kind, cfg.setSize || 10).flat().length} từ`;
-  setTitle(title + ' · ' + meta.title); setCrumb(title);
+  setTitle(title + ' · ' + meta.title);
   let sess = (await DB.sessionsOf(profile.id, LID)).filter((s) => s.mode === kind && s.status === 'active').pop();
   const fresh = () => ({ profileId: profile.id, lessonId: LID, sessionId: S.uid('vs-'), mode: kind, status: 'active', createdAt: new Date().toISOString(), startedAt: Date.now(),
     groups: L.learnGroups(items, kind, cfg.setSize || 10), gi: 0, ci: 0, phase: 'cards', mini: null, miniResults: [], rated: {} });
@@ -413,7 +413,7 @@ const isTyping = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/
 async function viewQuiz() {
   const { meta, items } = await D.loadLessonVocab(LID);
   const bank = await D.loadQuiz(LID);
-  setTitle('Quiz từ vựng · ' + meta.title); setCrumb('Quiz');
+  setTitle('Quiz từ vựng · ' + meta.title);
   const all = await DB.sessionsOf(profile.id, LID);
   let sess = all.filter((s) => s.mode === 'quiz' && s.status === 'active').pop();
   const lastWrong = () => { const d = all.filter((s) => s.mode === 'quiz' && s.status === 'done' && !s.parentId).pop(); return d ? d.result.wrongWords : []; };
@@ -466,7 +466,7 @@ async function viewQuiz() {
 // =================== Ôn sau đọc ===================
 async function viewReview(attemptId) {
   const { meta, items } = await D.loadLessonVocab(LID);
-  setTitle('Ôn từ sau khi đọc · ' + meta.title); setCrumb('Ôn sau đọc');
+  setTitle('Ôn từ sau khi đọc · ' + meta.title);
   const attempt = attemptId ? S.findAttempt(profile, LID, attemptId) : null;
   if (!attempt || attempt.kind !== 'full' || attempt.lessonId !== LID || attempt.profileId !== profile.id) {
     return setView(crumbs('Ôn sau đọc'), el('div', { class: 'ie-card' },
@@ -592,7 +592,7 @@ async function viewFlash() {
   const idx = await D.loadIndex();
   const titleOf = Object.fromEntries(idx.lessons.map((l) => [l.lessonId, l.title]));
   let thisLesson = LID ? await D.loadLessonVocab(LID) : null;
-  setTitle('Flashcard' + (thisLesson ? ' · ' + thisLesson.meta.title : ' · mọi bài')); setCrumb('Flashcard');
+  setTitle('Flashcard' + (thisLesson ? ' · ' + thisLesson.meta.title : ' · mọi bài'));
   const saved = S.prefs().vocabFlash || {};
   const f = { scope: LID ? ((param('scope') || saved.scope) === 'all' ? 'all' : 'lesson') : 'all', status: param('status') || saved.status || 'all', topic: saved.topic || '', level: saved.level || '', pos: saved.pos || '', dir: saved.dir || 'en_vi', shuffle: saved.shuffle !== false };
   if (f.dir === 'listen' && !SP.speechSupported()) f.dir = 'en_vi';
@@ -747,7 +747,7 @@ function fmtIn(ms) {
 
 // =================== Kho từ vựng của tôi ===================
 async function viewBank() {
-  setTitle('Kho từ vựng của tôi'); setCrumb('Kho từ vựng');
+  setTitle('Kho từ vựng của tôi');
   const idx = await D.loadIndex();
   const lessons = await D.loadAllLessons();
   const titleOf = Object.fromEntries(idx.lessons.map((l) => [l.lessonId, l.title]));
@@ -809,7 +809,7 @@ async function viewBank() {
 async function viewHistory() {
   const { meta } = await D.loadLessonVocab(LID);
   const ref = await readingRef(LID).catch(() => null);
-  setTitle('Lịch sử · ' + meta.title); setCrumb('Lịch sử');
+  setTitle('Lịch sử · ' + meta.title);
   const list = (await DB.sessionsOf(profile.id, LID)).filter((s) => s.status !== 'abandoned').reverse();
   const label = (s) => s.mode === 'quiz' ? (s.parentId ? MODE_LABEL.quizRetry : MODE_LABEL.quiz) : s.mode === 'review' ? (s.parentId ? MODE_LABEL.reviewRetry : MODE_LABEL.review) : MODE_LABEL[s.mode] || s.mode;
   const res = (s) => !s.result ? '–' : s.mode === 'flash' ? `${s.result.reviewed} thẻ` : `${s.result.correct}/${s.result.total}`;

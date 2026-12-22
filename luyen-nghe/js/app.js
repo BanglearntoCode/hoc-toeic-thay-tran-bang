@@ -10,7 +10,7 @@ import { LN_CONFIG as CFG, lessonAccess, isSupplement } from './config.js?v=2026
 import { loadManifest, loadCourse, loadLesson, loadGrader, levelOpen } from './data.js?v=20261220u';
 import * as S from './store.js?v=20261220u';
 import { ensureProfile, profileBar } from './profile.js?v=20261220u';
-import { renderWork, renderResult, renderLocked } from './lesson.js?v=20261222q';
+import { renderWork, renderResult, renderLocked } from './lesson.js?v=20261222s';
 import { renderVocab } from './vocab.js?v=20261220u';
 import { stopActivePlayer } from './player.js?v=20261222q';
 import { startSync } from './sync.js?v=20261220u';
@@ -22,6 +22,8 @@ let current = null;      // view đang hiển thị (có dispose())
 let renderSeq = 0;
 let firstRender = true;
 
+const nav = window.TTBNav;   // điều hướng dùng chung: breadcrumb và số bài trên tab cấp độ
+const unitCrumb = (level, unit, last) => { if (nav) nav.setCrumbs([{ text: 'Unit ' + pad2(unit.number), href: `#/${level.id}?unit=${encodeURIComponent(unit.id)}` }, ...(last ? [{ text: last }] : [])]); };
 const pad2 = (n) => String(n).padStart(2, '0');
 const versionOf = (manifest, course) => (course && course.version) || manifest.version || '1';
 
@@ -41,6 +43,7 @@ function show(node, title) {
   if (current && current.dispose) { try { current.dispose(); } catch (e) { console.error(e); } }
   closeModals();
   current = node;
+  document.body.classList.toggle('tn-focus', node.classList.contains('ln-work'));   // làm bài: cất đầu trang và menu
   root.replaceChildren(node);
   document.title = (title ? title + ' – ' : '') + 'Luyện nghe A1–B2 – Học TIẾNG ANH cùng thầy Trần Bằng';
   if (!firstRender) main.focus({ preventScroll: true });
@@ -146,6 +149,7 @@ function viewUnits(manifest, level, course, version, focusUnit) {
   const ui = { open: [], filter: 'all', scrollY: null, hideSupp: false, ...(sessGet(uiKey) || {}) };
   if (focusUnit && course.units.some((u) => u.id === focusUnit) && !ui.open.includes(focusUnit)) ui.open.push(focusUnit);
   const pr = courseProgress(course, version, profile);
+  if (nav) nav.note('nghe-' + level.id, profile && pr.done ? `${pr.done}/${pr.playable} bài` : `${pr.playable} bài`);
 
   const rows = new Map();
   for (const u of course.units) for (const m of u.lessons) rows.set(m.id, lessonProgress(version, profile, m));
@@ -212,7 +216,6 @@ function viewUnits(manifest, level, course, version, focusUnit) {
   }
 
   const box = el('div', { class: 'ln-unitpage', 'data-level': level.id },
-    el('nav', { class: 'ln-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '#/' }, 'Luyện nghe'), ' / ', el('span', { 'aria-current': 'page' }, level.title)),
     el('div', { class: 'ln-hero' },
       el('p', { class: 'ln-eyebrow' }, String(level.id).toUpperCase(), level.status === 'preview' ? ' · Luyện thử' : ' · Luyện tập', course.version ? ' · Bản ' + course.version : ''),
       el('h1', { class: 'ln-h1' }, level.title, course.title ? el('span', { class: 'ln-muted ln-h1-sub' }, ' · ' + course.title) : null),
@@ -265,11 +268,10 @@ function lessonRow(level, m, t, p) {
 async function viewVocab(level, course, version, topicId, backLesson) {
   const hit = course.__index.topics.get(topicId);
   if (!hit) return show(notFound('Không tìm thấy chủ đề.'));
+  unitCrumb(level, hit.unit, 'Từ vựng');
   const profile = S.activeProfile();
   const back = backLesson && course.__index.lessons.has(backLesson) ? `#/${level.id}/bai/${encodeURIComponent(backLesson)}` : `#/${level.id}?unit=${encodeURIComponent(hit.unit.id)}`;
   const node = el('div', {},
-    el('nav', { class: 'ln-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '#/' }, 'Luyện nghe'), ' / ', el('a', { href: `#/${level.id}` }, level.title), ' / ',
-      el('a', { href: `#/${level.id}?unit=${encodeURIComponent(hit.unit.id)}` }, 'Unit ' + pad2(hit.unit.number)), ' / ', el('span', { 'aria-current': 'page' }, 'Từ vựng')),
     renderVocab({ topic: hit.topic, unit: hit.unit, version, profile, onDone: () => go(back), doneLabel: backLesson ? 'Vào bài nghe' : 'Về Unit' }));
   show(node, 'Từ vựng ' + hit.topic.title);
   window.scrollTo(0, 0);
@@ -283,6 +285,7 @@ async function viewLesson(level, course, version, lessonId, sub, seq, view) {
   const nextId = order.slice(order.indexOf(lessonId) + 1).find((id) => lessonAccess(course.__index.lessons.get(id).meta).playable) || null;
   const base = { course, level, entry, version, nextId, go };
   window.scrollTo(0, 0);
+  unitCrumb(level, entry.unit, sub === 'ket-qua' ? 'Kết quả' : 'Activity ' + entry.meta.activity);
   if (!lessonAccess(entry.meta).playable) return show(renderLocked(base), entry.meta.titleVi);
 
   const profile = await ensureProfile('Nhập họ tên và lớp để lưu bài làm, tiến độ và điểm của riêng em.');

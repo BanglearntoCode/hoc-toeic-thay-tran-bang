@@ -348,8 +348,6 @@
   .il-test-actions .btn { flex: 1; text-align: center; }
 }
 @media (max-width: 480px) {
-  .il-body .ie-topnav a { padding: 8px 8px; }
-  .il-body .ie-topnav a:first-child { display: none; }   /* logo đã dẫn về Trang chủ */
   .il-ab { width: 38px; height: 38px; }
   .il-ab-play { width: 44px; height: 44px; }
   .il-vol { display: none; }                            /* dùng nút âm lượng của điện thoại; vẫn có Bật/tắt âm */
