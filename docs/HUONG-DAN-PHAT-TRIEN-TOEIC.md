@@ -157,6 +157,16 @@ Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript,
 - "Thử nghe lại trước khi xem đáp án": transcript, đáp án, lời giải không có trong DOM cho tới khi bấm xem. Lượt thử chỉ ở bộ nhớ trang, không ghi lịch sử, không gửi Google Sheets.
 - Lưu cục bộ duy nhất: `tb-toeic-review-v1` (bật/tắt dịch, từ vựng, tự phát).
 
+## 12c. Chữa bài theo nhóm, dùng chung Part 3 và Part 4 (`assets/js/toeic/toeic-group-review.js`)
+
+- `App.ToeicGroupReview.create({ kind, noun, audio, extra, data, att, graded })` trả về `{ el, nav, settings, guide, shortcuts, enter, destroy }`. Dùng lại bộ lọc, đoạn nghe, từ vựng của `toeic-review.js` (`App.ToeicReview.parts`). CSS tiền tố `gr-`. Chỉ đọc lượt đã nộp.
+- Từ 760px: hai cột 47/53 vừa phần màn hình còn lại, mỗi cột cuộn riêng. Dưới 760px: tab Câu hỏi / Transcript / Giải thích, thanh nghe lại dính phía trên, danh sách câu mở từ thanh dưới.
+- Database hiện chỉ có `startSec`/`endSec` theo nhóm. Ba trường tùy chọn dưới đây, khi được bổ sung vào `data.json`, sẽ tự bật tính năng tương ứng (không cần sửa mã, không được điền số ước lượng):
+  - `conversations[].transcriptTimes` / `talks[].transcriptTimes`: `[[đầu, cuối], …]` (giây), cùng độ dài `transcript[]` → tô vàng lời đang phát, "Tự cuộn theo audio", "Về đoạn đang nghe".
+  - `questions[].evidenceLines`: số thứ tự (từ 0) các phần tử `transcript[]` là dẫn chứng → tô xanh và cuộn tới.
+  - `questions[].startSec`/`endSec` hẹp hơn mốc nhóm, kèm `evidenceLines` → nút "Nghe đoạn chứa đáp án".
+- Hình đi kèm: `image` ở câu hoặc ở nhóm (đường dẫn tương đối so với `data.json`) hiện cả khi làm bài lẫn khi chữa. Hiện mọi câu đều `image: null`.
+
 ## 13. Listening Part 2 (đã tích hợp)
 
 - Dữ liệu: `data/KHOA_LUYEN_DE_TOEIC/LISTENING/PART_2/` (`index.json`, `test_01..10/{data.json, audio/Test_XX.mp3}`). Chỉ sao chép thư mục `TOEIC_LISTENING/PART_2` của gói; **không** đưa `teacher/`, ZIP, file Word hay prompt vào repo.
@@ -184,12 +194,12 @@ Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript,
 - Dữ liệu: `data/KHOA_LUYEN_DE_TOEIC/LISTENING/PART_3/` (`index.json`, `test_01..10/{data.json, audio/Test_XX.mp3}`). Chỉ sao chép thư mục `TOEIC_LISTENING/PART_3` của gói; **không** đưa `teacher/`, ZIP, Word, CSV, prompt hay báo cáo vào repo.
 - Module: `assets/js/toeic/parts/part-3.js` (đăng ký `TOEIC_L_P3`); giao diện trong `assets/css/toeic.css` (tiền tố `p3-`, dùng lại `p1-`/`p2-`).
 - URL: `indexURL` tuyệt đối (theo `document.baseURI`) → `new URL(test.data, indexURL)` → `new URL(data.audio, dataURL)` (= `test_XX/audio/Test_XX.mp3`). Kiểm tra `response.ok` và JSON; lỗi có nút "Tải lại".
-- Kiểm tra cấu trúc khi tải đề (lỗi → báo "Dữ liệu đề không hợp lệ", không chấm): đúng 10 `conversations`, 30 `questions`, mỗi nhóm 3 `questionIds`, mỗi câu tìm được qua Map theo `id` và `q.conversationId === group.id`, `options` là đối tượng đủ A–D. Thứ tự giữ nguyên theo nhóm; hiển thị `q.number` (41–70), `q.position` chỉ để tính tiến độ.
+- Kiểm tra cấu trúc khi tải đề (lỗi → báo "Dữ liệu đề không hợp lệ", không chấm): số `conversations`, `questions` khớp `totalConversations`, `totalQuestions` của file đề, mỗi nhóm có `questionIds`, mỗi câu tìm được qua Map theo `id` và `q.conversationId === group.id`, `options` là đối tượng đủ A–D. Thứ tự giữ nguyên theo nhóm; hiển thị `q.number` (41–70), `q.position` chỉ để tính tiến độ.
 - Làm bài: một nhóm 3 câu mỗi màn ("Hội thoại 01 · Câu 41–43"), nút Trước/Sau, 10 nút nhóm, bảng 30 ô (ghi số câu + đáp án đã chọn/–/⚑), bộ đếm đã làm/còn trống/đánh dấu, "Tới câu chưa làm", "Bỏ chọn", "Nghe lại" (đánh dấu). Lời thoại, đáp án, dịch, giải thích, từ vựng không có trong DOM trước khi nộp.
 - Audio: một `<audio>` cho cả đề, chỉ phát khi học sinh bấm; tốc độ 0.75–1.25×, thanh âm lượng. Chế độ "Nghe cả đề" (mặc định) phát liên tục; tùy chọn "Tự chuyển tới hội thoại đang phát" (mặc định tắt). Chế độ "Luyện từng đoạn" dùng `group.startSec`/`endSec`: đợi `loadedmetadata`, tua một lần, phát, dừng ở cuối nhóm; đổi chế độ/đề/rời trang thì dọn listener và dừng audio. Thiếu mốc → "tua thủ công". Máy chủ phải hỗ trợ HTTP Range để tua xa (GitHub Pages có; `python -m http.server` thì không).
 - Lưu cục bộ (website chưa có tài khoản): nháp `tb-toeic-draft-v1-TOEIC_L_P3-<ID đề>[-retry]` (lựa chọn theo `q.id`, đánh dấu, nhóm đang xem, chế độ nghe, vị trí nghe, `DATA_VERSION`); lịch sử `tb-toeic-history-v1-TOEIC_L_P3` (`attemptId` chống ghi trùng).
 - Chấm luyện tập: đề `practice`/`verified`; chỉ câu `scorable === true`, trạng thái câu `practice`/`verified`, `correctAnswer` thuộc A–D. Kết quả: đúng / tổng câu hợp lệ, %, sai, trống (+ không tính điểm). Mẫu số 0 hoặc `unverified` → điểm `null`. Ghi rõ "Đáp án tham khảo từ audio". Không quy đổi 990.
-- Chữa bài: mỗi nhóm có nút "Nghe lại đoạn này", lời thoại hiện một lần, `transcript[i]` đi cặp với `translation[i]`, người nói A (chỉ số chẵn) / B (lẻ); công tắc "Hiện tiếng Việt". Mỗi câu: lựa chọn của em, đáp án tham khảo, `q.translation`, `explanation.summary`, `vocabulary[]` (word, meaning, example, exampleTranslation). Mọi chữ qua textContent.
+- Chữa bài: `App.ToeicGroupReview` (mục 12c). `transcript[i]` đi cặp với `translation[i]`, người nói A (chỉ số chẵn) / B (lẻ); database không có tên hay giới tính người nói. Mọi chữ qua textContent.
 - Luyện lại: câu sai và bỏ trống theo nhóm gốc (số gốc, cùng audio), chỉ tính các câu đang luyện, lưu `mode: "retry"`, không thay kết quả bài đầy đủ.
 - JSON công khai nên ai cũng đọc được đáp án; chỉ dùng luyện tập.
 

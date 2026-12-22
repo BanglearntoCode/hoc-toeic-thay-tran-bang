@@ -49,7 +49,7 @@ data/KHOA_LUYEN_12_THI/      Khóa 12 thì: hiện chỉ có danh_sach_buoi.json
 toeic.html                 Trang tổng quan khóa Luyện đề TOEIC (<body data-course="toeic">)
 toeic-part.html            Trang riêng từng Part: toeic-part.html?part=1..7
 assets/css/toeic.css       Giao diện riêng khóa TOEIC (mọi quy tắc nằm trong .toeic-page)
-assets/js/toeic/           toeic-common.js (App.Toeic), toeic-home.js, toeic-part.js, parts/part-1.js, part-2.js, part-3.js, part-4.js (Listening Part 1–4), part-5.js, part-6.js, part-7.js (Reading Part 5–7)
+assets/js/toeic/           toeic-common.js (App.Toeic), toeic-home.js, toeic-part.js, toeic-review.js (chữa bài Part 1–2), toeic-group-review.js (chữa bài Part 3–4), parts/part-1.js, part-2.js, part-3.js, part-4.js (Listening Part 1–4), part-5.js, part-6.js, part-7.js (Reading Part 5–7)
 data/KHOA_LUYEN_DE_TOEIC/    danh_sach_part.json (metadata 7 Part) + LISTENING/PART_1..4, READING/PART_5..7
                            (PART_1 có index.json + test_01..10: data.json, audio MP3, ảnh WebP, PDF;
                             PART_2, PART_3, PART_4 có index.json + test_01..10: data.json, audio MP3;
