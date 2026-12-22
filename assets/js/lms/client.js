@@ -23,6 +23,7 @@
     var me = await rpc("me");
     if (!me) { await sb.auth.signOut({ scope: "local" }); toLogin(); return false; }
     LMS.me = me; LMS.staff = !!(me.admin || me.teacher);
+    if (me.needs_mfa) { location.replace(ROOT + "quan-ly.html"); return false; }
     if (!LMS.staff && !(me.student && me.student.active)) { location.replace(ROOT + "hoc-tap.html"); return false; }
     LMS.on = true;
     await serviceWorker();

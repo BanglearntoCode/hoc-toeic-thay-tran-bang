@@ -21,7 +21,7 @@ export async function run(button, fn, ok) {
 }
 export function dialog(title, body, { wide, buttons = [] } = {}) {
   const d = h('dialog', { class: wide ? 'wide' : '', 'aria-label': title }), box = h('div', { class: 'dlg' }, h('div', { class: 'row between' }, h('h2', {}, title), btn('Đóng', () => d.close(), 'sm')), body, buttons.length ? h('div', { class: 'row end' }, buttons) : null);
-  d.append(box); d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); return d;
+  d.append(box); d.addEventListener('close', () => { const t = d.querySelector('.toast'); d.remove(); if (t) document.body.append(t); }); document.body.append(d); d.showModal(); return d;
 }
 export const confirmBox = (title, text, yes = 'Đồng ý') => new Promise((ok) => { let r = false; const d = dialog(title, h('p', { class: 'pre' }, text), { buttons: [btn(yes, () => { r = true; d.close(); }, 'main')] }); d.addEventListener('close', () => ok(r)); });
 

@@ -5,7 +5,7 @@ if (!window.LMS_CONFIG.ENABLED) location.replace(ROOT + 'dang-nhap.html'); else 
 
 async function main() {
   me = await session(); if (!me) return location.replace(ROOT + 'dang-nhap.html');
-  if (LMS.staff) return location.replace(ROOT + 'quan-ly.html');
+  if (LMS.staff || me.needs_mfa) return location.replace(ROOT + 'quan-ly.html');
   if (!me.student?.active) return activation();
   const ok = me.student.classes.find((c) => c.ok) || me.student.classes[0];
   LMS.identity = { id: 'lms-' + me.student.id, name: me.student.name, className: ok ? ok.name : 'Tự học' }; LMS.claimDevice(me.id);

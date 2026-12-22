@@ -4,6 +4,7 @@ const C = window.LMS_CONFIG, box = document.getElementById('login');
 function next() { let n = null; try { n = sessionStorage.getItem('lms-next'); sessionStorage.removeItem('lms-next'); if (n) n = new URL(n).href; } catch { n = null; } return n && n.startsWith(ROOT) && !/\/dang-nhap\.html/.test(n) ? n : null; }
 function go(me) {
   if (me.status === 'locked') return show('Tài khoản này đang bị khóa. Em liên hệ thầy để được hỗ trợ.');
+  if (me.needs_mfa) return location.replace(ROOT + 'quan-ly.html');
   const to = next(); location.replace(me.admin || me.teacher ? to || ROOT + 'quan-ly.html' : me.student?.active ? to || ROOT + 'hoc-tap.html' : ROOT + 'hoc-tap.html');
 }
 async function oauth(provider) {

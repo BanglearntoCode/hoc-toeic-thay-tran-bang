@@ -127,7 +127,7 @@ begin
     insert into public.assignments (class_id, title, note, opens_at, due_at, allow_late, max_attempts, time_limit_min, score_policy, answers_release, mode, created_by)
       values (cls, btrim(p->>'title'), coalesce(p->>'note', ''), coalesce((p->>'opens_at')::timestamptz, now()), (p->>'due_at')::timestamptz, coalesce((p->>'allow_late')::boolean, true), (p->>'max_attempts')::int, (p->>'time_limit_min')::int, coalesce(p->>'score_policy', 'best'), coalesce(p->>'answers_release', 'after_submit'), coalesce(p->>'mode', 'practice'), auth.uid()) returning id into aid;
     insert into public.assignment_items select aid, v, ord from jsonb_array_elements_text(p->'exercise_ids') with ordinality t(v, ord);
-    insert into public.assignment_recipients (assignment_id, student_id) select aid, e.student_id from public.enrollments e join public.students s on s.id = e.student_id where e.class_id = cls and e.left_at is null and e.status in ('pending','active') and s.status = 'active'
+    insert into public.assignment_recipients (assignment_id, student_id) select aid, e.student_id from public.enrollments e join public.students s on s.id = e.student_id where e.class_id = cls and e.left_at is null and e.status in ('pending','active') and (e.expires_on is null or e.expires_on >= app.today()) and s.status = 'active'
       and (p->'student_ids' is null or e.student_id in (select v::uuid from jsonb_array_elements_text(p->'student_ids') v));
     perform app.notify_student(student_id, 'Bài tập mới: ' || (p->>'title'), '', 'hoc-tap.html#bai-tap') from public.assignment_recipients where assignment_id = aid;
   else
@@ -293,10 +293,13 @@ create function app.report_data(p_from timestamptz, p_to timestamptz, p_class uu
 create function public.class_report(p_class uuid, p_from date, p_to date) returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin perform app.need(app.can(p_class, 'reports')); perform app.need(p_to >= p_from and p_to - p_from <= 92, 'Chọn khoảng thời gian tối đa 92 ngày.');
   return app.report_data(p_from::timestamp at time zone 'Asia/Ho_Chi_Minh', (p_to + 1)::timestamp at time zone 'Asia/Ho_Chi_Minh', p_class)->0; end $$;
-create function public.automation_report(p_from date, p_to date) returns jsonb language plpgsql security definer set search_path = '' as $$
-begin perform app.need_token('report'); perform app.need(p_to >= p_from and p_to - p_from <= 31, 'Khoảng thời gian không hợp lệ.');
-  return jsonb_build_object('from', p_from, 'to', p_to, 'email_enabled', app.setting('email_enabled'), 'report_email', app.setting('report_email'), 'classes', app.report_data(p_from::timestamp at time zone 'Asia/Ho_Chi_Minh', (p_to + 1)::timestamp at time zone 'Asia/Ho_Chi_Minh', null),
-    'queue', (select jsonb_object_agg(status, n) from (select status, count(*) n from public.grading_jobs group by status) q), 'sync_failed', (select count(*) from public.sync_jobs where status = 'failed')); end $$;
+create function public.automation_report(p_from timestamptz, p_to timestamptz) returns jsonb language plpgsql security definer set search_path = '' as $$
+begin perform app.need_token('report'); perform app.need(p_to > p_from and p_to - p_from <= interval '32 days', 'Khoảng thời gian không hợp lệ.');
+  return jsonb_build_object('from', p_from, 'to', p_to, 'email_enabled', app.setting('email_enabled'), 'report_email', app.setting('report_email'), 'classes', app.report_data(p_from, p_to, null),
+    'queue', (select coalesce(jsonb_object_agg(status, n), '{}') from (select status, count(*) n from public.grading_jobs group by status) q), 'sync_failed', (select count(*) from public.sync_jobs where status = 'failed'),
+    'translation', (select jsonb_build_object('approved', count(*) filter (where t.status = 'approved' and t.reviewed_at >= p_from and t.reviewed_at < p_to), 'waiting', count(*) filter (where t.status <> 'approved')) from public.translation_responses t),
+    'writing', (select jsonb_build_object('drafts', count(*) filter (where status in ('ai_draft','needs_review')), 'waiting', count(*) filter (where status in ('waiting','processing','failed')), 'done', count(*) filter (where status in ('approved','returned') and updated_at >= p_from and updated_at < p_to)) from public.writing_submissions),
+    'errors', (select coalesce(jsonb_object_agg(k, n), '{}') from (select k, count(*) n from public.translation_responses t join public.submissions s on s.id = t.submission_id, unnest(t.error_categories) k where s.submitted_at >= p_from and s.submitted_at < p_to group by k order by n desc limit 8) q)); end $$;
 /** Xin quyền chạy báo cáo một lần cho mỗi kỳ, tránh gửi trùng. */
 create function public.automation_report_run(p_kind text, p_period text, p_status text, p_detail jsonb default '{}') returns boolean language plpgsql security definer set search_path = '' as $$
 begin perform app.need_token('report');
