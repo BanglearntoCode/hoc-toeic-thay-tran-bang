@@ -389,13 +389,14 @@
   // ================= Thanh kết quả =================
   /** o: { main, percent, chips: [[lớp, chữ]], notice, actions, status, details } */
   function createSummary(o) {
+    const part = Number(new URLSearchParams(location.search).get("part")) || 1;
     return el("section", { class: "p1-score rv-score", "aria-label": "Kết quả" },
       el("div", { class: "p1-score-main" }, el("span", { class: "p1-score-num" }, o.main), o.percent != null ? el("span", { class: "p1-score-pct" }, o.percent + "%") : null),
       el("ul", { class: "p1-score-chips" }, o.chips.map(([cls, text]) => el("li", { class: cls }, text))),
       el("div", { class: "rv-actions" }, o.actions),
       o.notice ? el("p", { class: "rv-notice" }, o.notice) : null,
       o.status || null,
-      el("details", { class: "rv-more" }, el("summary", {}, "Chi tiết"), el("div", { class: "rv-more-body" }, o.details)));
+      el("details", { class: "rv-more" }, el("summary", {}, "Chi tiết"), el("div", { class: "rv-more-body" }, o.details, el("p", {}, el("a", { class: "rv-book", href: "so-tay.html?khoa=toeic-p" + part }, "Sổ tay câu sai")))));
   }
 
   // parts: phần dùng lại cho khu chữa bài theo nhóm của Part 3, Part 4 (toeic-group-review.js)

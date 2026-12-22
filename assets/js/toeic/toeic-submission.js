@@ -115,6 +115,21 @@
     if (canStore) writeJson(STUDENT_KEY, v); else mem.student = v;
   }
 
+  /**
+   * Ghi tên + lớp người làm vào một lượt TRƯỚC khi Part lưu lịch sử trên máy, để trang Việc học của tôi không hiện
+   * bài của bạn khác dùng chung máy. Lượt luyện lại không hỏi tên nên lấy theo lượt gốc. Không biết chắc thì để trống.
+   */
+  function stampOwner(att, draft, list) {
+    let s = draft && draft.student;
+    if (!validStudent(s) && att.mode === "retry") {
+      const all = (Array.isArray(list) ? list : []).filter((a) => a && a.attemptId);
+      const from = draft && draft.settings && draft.settings.from;
+      const src = (from && all.find((a) => a.attemptId === from)) || all.filter((a) => a.mode !== "retry").pop();
+      s = src && src.student;
+    }
+    if (validStudent(s)) att.student = { name: s.name, className: s.className };
+  }
+
   function pad2(n) { return String(n).padStart(2, "0"); }
   function testLabel(part, testNumber) {
     return "TOEIC " + (part <= 4 ? "Listening" : "Reading") + " – Part " + part + " – Test " + pad2(testNumber);
@@ -330,7 +345,7 @@
   App.ToeicSubmit = {
     CLASSES, STUDENT_KEY, QUEUE_KEY, SENT_KEY,
     validStudent, normalizeName, testLabel,
-    fields, ask, submit, statusNode, flush,
+    fields, ask, submit, statusNode, flush, stampOwner,
     _state: state
   };
   window.App = App;

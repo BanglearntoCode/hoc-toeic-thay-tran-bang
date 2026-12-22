@@ -89,7 +89,7 @@ function renderResultView(ctx) {
     score: scored ? { main: `${attempt.rawScore}/${attempt.maxScore}`, sub: `Band ${attempt.bandLabel}`,
       extra: el('ul', { class: 'rs-parts', 'aria-label': 'Điểm từng Section' }, attempt.parts.map((p) => el('li', {}, `S${p.part} `, el('strong', {}, `${p.correct}/${p.max}`)))) } : null,
     practiceWrong: () => renderRetryView(ctx, retryTargets),
-    actions: [el('a', { class: 'btn btn-sm btn-outline', 'data-act': 'again', href: examHref(ft.id) }, 'Làm lại')],
+    actions: [el('a', { class: 'btn btn-sm btn-outline', 'data-act': 'again', href: examHref(ft.id) }, 'Làm lại'), el('a', { class: 'btn btn-sm btn-ghost', 'data-act': 'notebook', href: '../../so-tay.html?khoa=ielts-listening-full&bai=' + encodeURIComponent(ft.id) }, 'Sổ tay câu sai')],
     panels: [hero ? { id: 'stats', title: 'Thống kê điểm từng Section', node: hero } : null, { id: 'info', title: 'Thông tin lượt làm', node: info },
       retryHist ? { id: 'retries', title: `Các lần luyện lại câu sai (${retries.length})`, node: retryHist } : null,
       hist ? { id: 'history', title: 'Lịch sử làm đề này trên thiết bị', node: hist } : null].filter(Boolean),

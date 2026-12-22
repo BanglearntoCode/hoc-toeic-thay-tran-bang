@@ -15,7 +15,7 @@ import { loadFullTestParts, DataError } from './rf-catalog.js';
 import { gradeFullTest, isAnswered } from './rf-grading.mjs';
 import { RF_CONFIG as CFG } from './rf-config.js';
 import { store, sync, currentLearner, listHref, resultHref, modeLabel, pad2 } from './rf-shared.js';
-import { createSplitLayout } from './rf-layout.js';
+import { createSplitLayout } from './rf-layout.js?v=20261222q';
 import { HL_COLORS, typeLabelOf } from './rf-common.js';
 
 const root = document.getElementById('rf-root');
@@ -168,19 +168,18 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
   const submitBtn = el('button', { type: 'button', class: 'btn btn-sm rf-submit' }, 'Nộp bài');
   const pauseBtn = mock ? null : el('button', { type: 'button', class: 'rf-tool', title: 'Tạm dừng', 'aria-label': 'Tạm dừng đồng hồ' }, icon('pause'));
   const notesBtn = el('button', { type: 'button', class: 'rf-tool rf-notes-btn', title: 'Ghi chú của em' }, '✎ ', el('span', { class: 'rf-notes-n' }, '0'));
-  const focusBtn = el('button', { type: 'button', class: 'rf-tool', title: 'Chế độ tập trung', 'aria-pressed': 'false' }, icon('expand'));
+  const settingsHost = el('span', {});
   const exitLink = el('a', { class: 'rf-tool rf-exit', href: listHref(), title: 'Thoát (bài làm được lưu nháp)', 'aria-label': 'Thoát về danh sách đề, bài làm được lưu nháp' }, icon('back'));
   const toolsHost = el('div', { class: 'rf-top-tools' });
   const topbar = el('header', { class: 'rf-top' },
     exitLink,
-    el('a', { class: 'rf-brand', href: '../../index.html', title: 'Trang chủ' }, el('img', { src: '../../assets/images/logo.webp', alt: 'Học TIẾNG ANH cùng thầy Trần Bằng – Trang chủ', width: 760, height: 264 })),
     el('div', { class: 'rf-top-meta' },
       el('span', { class: 'rf-top-skill' }, 'IELTS Academic Reading · Full Test', el('span', { class: 'lf-mode-badge is-' + mode }, modeLabel(mode))),
       el('span', { class: 'rf-top-title' }, ft.title)),
     clock,
     el('div', { class: 'rf-prog' }, el('span', { class: 'rf-prog-lb' }, 'Đã làm'), progEl),
     toolsHost,
-    el('div', { class: 'rf-top-actions' }, notesBtn, focusBtn, pauseBtn, submitBtn));
+    el('div', { class: 'rf-top-actions' }, notesBtn, pauseBtn, settingsHost, submitBtn));
 
   // ---------- Bài đọc + câu hỏi từng Passage (vẽ một lần) ----------
   const views = new Map();
@@ -198,8 +197,7 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     const [a, b] = map.ranges[it.passage - 1];
     const pHost = el('div', { class: 'rf-passage-host' });
     const qHost = el('div', { class: 'rf-q-host' },
-      el('header', { class: 'rf-q-head' }, el('p', { class: 'rf-kicker' }, `Passage ${it.passage}`), el('h2', {}, `Questions ${a}–${b}`),
-        el('p', { class: 'ie-muted ie-small' }, 'Bôi chọn chữ trong bài đọc để tô màu hoặc ghi chú. Bấm ⚑ để đánh dấu câu phân vân.')),
+      el('header', { class: 'rf-q-head' }, el('p', { class: 'rf-kicker' }, `Passage ${it.passage}`), el('h2', {}, `Questions ${a}–${b}`)),
       ...renderGroups(it.view, rctx),
       el('div', { class: 'rf-q-end' }, it.passage < 3
         ? el('button', { type: 'button', class: 'btn btn-outline', onclick: () => layout.setPassage(it.passage + 1) }, `Sang Passage ${it.passage + 1} →`)
@@ -224,9 +222,13 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     : learner.guest ? el('p', { class: 'ie-alert rf-banner', role: 'status' }, 'Chế độ khách: kết quả chỉ lưu trên máy này, không gửi cho giáo viên.') : null;
 
   const layout = createSplitLayout({
-    topbar, toolsHost, passages, footer: sheetWrap, banner, className: mock ? 'is-mock' : 'is-practice',
+    topbar, toolsHost, settingsHost, passages, footer: sheetWrap, banner, className: mock ? 'is-mock' : 'is-practice',
     current: draft && draft.currentPassage ? draft.currentPassage : 1,
     scroll: draft ? { reading: draft.readingScrollPositions || {}, questions: draft.questionScrollPositions || {} } : null,
+    actions: [{ label: () => (layout.app.classList.contains('is-focus') ? 'Tắt chế độ tập trung' : 'Chế độ tập trung'), onclick: () => toggleFocus() },
+      { label: () => `Ghi chú của em (${notesBtn.querySelector('.rf-notes-n').textContent})`, onclick: () => notesBtn.click() }],
+    help: ['Bôi chọn chữ trong bài đọc để tô màu hoặc ghi chú.', 'Bấm ⚑ để đánh dấu câu phân vân.', 'Bấm số câu trong Answer Sheet để tới câu đó, kể cả câu ở Passage khác.',
+      'Kéo thanh ở giữa, hoặc chọn thanh rồi bấm ← →, để đổi độ rộng hai cột.', 'Chế độ tập trung thu gọn tiến độ và Answer Sheet.', 'Tô màu, ghi chú và vị trí đọc của từng Passage được giữ riêng.'],
     onPassage: () => { refresh(); scheduleSave(); },
     onScroll: () => scheduleSave(),
   });
@@ -348,12 +350,11 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
   });
 
   // ---------- Chế độ tập trung ----------
-  focusBtn.addEventListener('click', () => {
+  function toggleFocus() {
     const on = !layout.app.classList.contains('is-focus');
     layout.app.classList.toggle('is-focus', on);
-    focusBtn.setAttribute('aria-pressed', String(on));
     setSheetOpen(!on);
-  });
+  }
 
   // ---------- Đồng hồ ----------
   const remaining = () => (st.deadline - Date.now()) / 1000;

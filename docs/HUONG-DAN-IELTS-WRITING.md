@@ -32,7 +32,7 @@ Website mặc định **chưa gửi** bài Writing (`SYNC_ENABLED: false`). Họ
 ### Bước 2. Bật gửi bài trên website
 Sửa `ielts/writing/js/config.js`: `SYNC_ENABLED: true`, đổi số phiên bản trong `ielts/writing/index.html` (`js/app.js?v=…`) để trình duyệt tải bản mới, commit và đưa lên GitHub Pages.
 
-Kiểm tra: dùng một hồ sơ thử (ví dụ "Giáo viên thử", lớp IELTS K1), nộp một bài ngắn. Trong lịch sử bài phải hiện "Giáo viên đã nhận bài" và tab K1 có đúng một dòng mới, Kỹ năng = Writing, Trạng thái = Chờ chấm. Xóa dòng thử bằng tay nếu muốn.
+Kiểm tra: dùng một hồ sơ thử (ví dụ "Giáo viên thử", lớp IELTS K1), nộp một bài ngắn. Trong tab "Đã nộp" phải hiện "Đã gửi · Giáo viên đã nhận bài" và tab K1 có đúng một dòng mới, Kỹ năng = Writing, Trạng thái = Chờ chấm. Xóa dòng thử bằng tay nếu muốn.
 
 ## 3. Dữ liệu trên Google Sheets
 - Lớp: chỉ nhận "IELTS K1" … "IELTS K5" (hoặc "K1" … "K5") → tab K1 … K5. Lớp khác (K6, TOEIC, rỗng) bị từ chối. Không ghi vào TOEIC hay LISTENING A1-B2.

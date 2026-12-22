@@ -1,0 +1,74 @@
+/* Khóa theo buổi (grammar.html, tenses.html, bai-tap.html). Chỉ ba trang này tải; phần mới có tiền tố .lx- */
+.lx-h2 { font-size: 1.2rem; margin: 0; }
+.lx-h2:focus { outline: none; }
+.lx-h3 { font-size: 1.05rem; margin: 18px 0 0; }
+.lx-small { font-size: .9rem; margin: 2px 0 0; }
+.lx-link { background: none; border: 0; padding: 8px 0; min-height: 44px; font: inherit; font-weight: 600; color: var(--red); text-decoration: underline; cursor: pointer; }
+.save-status.is-error { color: var(--red-dark); font-weight: 700; }
+
+/* ---------- Danh sách buổi ---------- */
+.lx-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; border-color: var(--red); margin-bottom: 14px; }
+.lx-resume > div { flex: 1 1 280px; min-width: 0; }
+.lx-resume h2 { margin: 2px 0; font-size: 1.15rem; } .lx-resume p { margin: 0; }
+.lx-who { margin-bottom: 8px; }
+.lx-state.is-new { background: #f0f2f5; color: #475467; }
+.lx-state.is-draft, .lx-state.is-wait { background: var(--warn-soft); color: #8a4207; }
+.lx-state.is-sent { background: var(--ok-soft); color: #0f5c2b; }
+
+/* ---------- Làm bài ---------- */
+.lx-head h1 { font-size: 1.3rem; margin: 0; }
+.lx-head { margin-bottom: 4px; }
+.quiz-top .overall { padding: 6px 8px 6px 14px; }
+.lx-tabs .tab { padding: 7px 12px; min-height: 44px; }
+.lx-tabs .tab strong { display: inline; margin-right: 8px; }
+.lx-tabs .tab small { white-space: nowrap; }
+.lx-tab-name { font-weight: 600; }
+.lx-tabs .progress { height: 4px; margin-top: 4px; }
+.lx-part-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.lx-palette summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.lx-palette summary::before { content: "▸"; } .lx-palette[open] summary::before { content: "▾"; }
+.lx-palette .palette { margin-top: 0; }
+.lx-palette .palette button { width: 40px; height: 40px; }
+.lx-palette .palette button.lx-on-page { border-color: var(--text); font-weight: 700; }
+.lx-palette .palette button.lx-on-page:not(.answered) { background: #eef0f3; }
+.flag { min-height: 44px; }
+.flag input { width: 20px; height: 20px; }
+.lx-pager { align-items: center; }
+.lx-page { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.lx-missing { max-height: 40vh; overflow-y: auto; }
+.lx-missing div { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.lx-missing button { min-width: 44px; min-height: 40px; border: 1px solid #cfd2d8; border-radius: 8px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.lx-missing button:hover { border-color: var(--red); color: var(--red); }
+
+/* ---------- Kết quả, chữa bài, luyện lại ---------- */
+.lx-small + .btn-row { margin-top: 12px; }
+@media (min-width: 761px) { .score-grid { grid-template-columns: repeat(5, 1fr); } }
+.lx-done h1 { font-size: 1.35rem; margin: 0; }
+.lx-info { margin-top: 12px; } .lx-info summary { cursor: pointer; font-weight: 600; min-height: 44px; display: list-item; padding: 10px 0; }
+.lx-modes { display: flex; gap: 6px; }
+.lx-mode { min-height: 44px; padding: 6px 14px; border: 1px solid #cfd2d8; border-radius: 10px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.lx-mode[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+.lx-review .rn-filters { margin: 12px 0; }
+.lx-review .rn-grid { max-height: 142px; overflow-y: auto; }
+.lx-foot { display: flex; justify-content: center; margin-top: 14px; }
+.result-q.lx-focus { border-left: 0; padding: 14px 0 0; }
+.lx-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin-top: 10px; }
+.lx-side { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; overflow-wrap: anywhere; }
+.lx-side > span, .lx-side small { font-size: .86rem; color: var(--muted); }
+.lx-side.st-wrong { background: var(--red-soft); border-color: #f1b5b5; } .lx-side.st-correct { background: var(--ok-soft); border-color: #a6d9b8; } .lx-side.st-pending { background: var(--warn-soft); border-color: #f3d29a; }
+.lx-side mark { background: none; color: var(--red-dark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.lx-side.st-correct mark { color: #0f5c2b; }
+.lx-review [hidden], .card [hidden] { display: none; }
+
+.lx-history { list-style: none; margin: 8px 0 0; padding: 0; }
+.lx-history li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border); }
+
+@media (max-width: 760px) {
+  .lx-tab-name { display: none; }
+  .lx-tabs .tab { padding: 6px 8px; }
+  .lx-tabs .tab strong { font-size: .9rem; margin-right: 4px; }
+  .lx-pager .btn { flex: 1 1 0; padding: 10px 8px; }
+  .lx-pager .lx-page { order: -1; flex-basis: 100%; text-align: center; }
+  .score-grid { grid-template-columns: 1fr 1fr; } .score-box.main { grid-column: 1 / -1; }
+}
+@media (max-height: 480px) { .quiz-top { position: static; } }

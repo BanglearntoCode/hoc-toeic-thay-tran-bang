@@ -4,6 +4,7 @@
 //  ielts:writing:v1:draft:<hồ sơ>:<task>:<bài>:v<phiên bản nội dung>      bản nháp (bài viết + dàn ý + đồng hồ)
 //  ielts:writing:v1:attempt:<hồ sơ>:<task>:<bài>:<attemptId>              một lần nộp (bản chụp độc lập, không sửa)
 //  ielts:writing:v1:syncq:<attemptId>                                     hàng đợi gửi giáo viên (assets/js/result-queue.mjs)
+//  ielts:writing:v1:ui                                                   tùy chọn hiển thị của thiết bị (cỡ chữ)
 //  sessionStorage ielts:writing:v1:list-ui                                bộ lọc + vị trí cuộn của danh sách
 //
 // <hồ sơ> = id hồ sơ IELTS ổn định (ttb:ielts:v2:profiles) hoặc "khach" ở chế độ khách.
@@ -97,6 +98,10 @@ export function saveAttemptSnapshot(learnerKey, snap) {
 const UI_KEY = NS + 'list-ui';
 export function listUi() { try { return JSON.parse(sessionStorage.getItem(UI_KEY) || 'null') || {}; } catch (e) { return {}; } }
 export function setListUi(patch) { try { sessionStorage.setItem(UI_KEY, JSON.stringify({ ...listUi(), ...patch })); } catch (e) { /* bỏ qua */ } }
+// Cỡ chữ trang viết: tùy chọn hiển thị của thiết bị, không thuộc bài làm.
+const PREF_KEY = NS + 'ui';
+export const uiPrefs = () => readJSON(PREF_KEY) || {};
+export const setUiPrefs = (patch) => writeJSON(PREF_KEY, { ...uiPrefs(), ...patch });
 const GUEST_KEY = NS + 'guest-ok';
 export const guestChosen = () => { try { return sessionStorage.getItem(GUEST_KEY) === '1'; } catch (e) { return false; } };
 export const setGuestChosen = () => { try { sessionStorage.setItem(GUEST_KEY, '1'); } catch (e) { /* bỏ qua */ } };

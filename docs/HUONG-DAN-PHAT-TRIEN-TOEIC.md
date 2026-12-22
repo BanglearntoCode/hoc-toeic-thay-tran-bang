@@ -257,6 +257,16 @@ Câu hỏi/đề/database mẫu, audio, hình ảnh, PDF, đáp án, transcript,
 - Gửi Google Sheets: như mục 19 (chỉ lượt `full`, `submissionId = attemptId`, chống gửi trùng). Kiểm thử phải chặn `script.google.com` bằng mock.
 - Thay bộ đề: sửa `questions.json`/`answers.json` trong gói nguồn → `python export.py` → `node test.mjs` (`PASS 480`, `PASS 134`) → chép đè `TOEIC_READING/PART_7`. Đề nào đổi nội dung câu/phương án/khóa thì nháp cũ không được ghép (khác `version`, không có trong `LEGACY`). Xem README của thư mục dữ liệu.
 
+## 18b. Giao diện Reading Part 5, 6, 7 (cập nhật 22/12/2026)
+
+Phần hiển thị ở mục 16–18 đã thay bằng khung chung; dữ liệu, chấm điểm, nháp, lịch sử và bản gửi giữ nguyên.
+
+- `assets/js/toeic/toeic-reading.js`: khung làm bài và chữa bài dùng chung cho 3 Part (hai cột, thẻ Bài đọc / Câu hỏi trên màn hình hẹp, nhớ vị trí đọc từng đoạn, cài đặt ⚙).
+- `assets/js/review-nav.js` + `assets/css/review-nav.css` (`window.ReviewNav`): bộ lọc, bảng số câu, nút trước/sau khi chữa bài; dùng cả ở IELTS Reading, ngữ pháp và Luyện nghe.
+- Part 5: 1, 5 câu mỗi trang hoặc tất cả. Tự sang câu sau mặc định tắt.
+- Lượt nộp từ 22/12/2026 lưu thêm `student` (tên, lớp) trong lịch sử trên máy để trang Việc học của tôi tách đúng người. Bản gửi Google Sheets không đổi.
+- Kiểm thử: `node tools/kiem-thu-giao-dien/p05-toeic-part5.cjs`, `p06-toeic-part67.cjs`, `p14-thao-tac.cjs`.
+
 ## 19. Thông tin học sinh và gửi kết quả về Google Sheets
 
 - Module dùng chung: `assets/js/toeic/toeic-submission.js` (`App.ToeicSubmit`), nạp trong `toeic.html` và `toeic-part.html` sau `toeic-common.js`. CSS tiền tố `tsub-` trong `toeic.css`. Danh sách lớp: `SITE_CONFIG.TOEIC_CLASSES` (riêng, không dùng `CLASSES` của hai khóa cũ). Backend: `apps-script/Toeic.gs` + một dòng `submit_toeic` trong `doPost` của `Code.gs`. Cài đặt cho giáo viên: [HUONG-DAN-GOOGLE-SHEETS-TOEIC.md](HUONG-DAN-GOOGLE-SHEETS-TOEIC.md).

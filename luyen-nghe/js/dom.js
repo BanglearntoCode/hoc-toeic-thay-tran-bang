@@ -54,6 +54,13 @@ export const fmtDate = (iso) => { try { return new Date(iso).toLocaleString('vi-
 export const fmtScore = (n) => (Math.round(Number(n) * 10) / 10).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 export const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
 
+/** Chạm nhanh hai lần vào nút của hộp thoại: hộp thoại đóng ở lần đầu, bỏ lần thứ hai để không bấm nhầm thứ nằm phía sau. */
+function dropSecondTap(e) {
+  if (!e || !e.detail) return;   // bấm bằng bàn phím
+  const drop = (x) => { if (!x.target.closest('dialog, .modal') && Math.hypot(x.clientX - e.clientX, x.clientY - e.clientY) < 30) { x.preventDefault(); x.stopPropagation(); } };
+  document.addEventListener('click', drop, true);
+  setTimeout(() => document.removeEventListener('click', drop, true), 400);
+}
 /** Hộp thoại <dialog>. Trả về Promise với value của nút được bấm (null khi đóng). */
 export function modal({ title, body, buttons, className = '' }) {
   return new Promise((resolve) => {
@@ -63,7 +70,7 @@ export function modal({ title, body, buttons, className = '' }) {
       el('h2', { id: 'ln-modal-title', class: 'ln-modal-title' }, title),
       el('div', { class: 'ln-modal-body' }, body),
       el('div', { class: 'ln-modal-actions' }, (buttons || [{ label: 'Đóng', value: null }]).map((b) =>
-        el('button', { type: 'button', class: 'btn ' + (b.cls || ''), 'data-value': b.value ?? '', onclick: () => done(b.value) }, b.label)))));
+        el('button', { type: 'button', class: 'btn ' + (b.cls || ''), 'data-value': b.value ?? '', onclick: (e) => { dropSecondTap(e); done(b.value); } }, b.label)))));
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); done(null); });
     dlg.lnClose = done;
     document.body.append(dlg);

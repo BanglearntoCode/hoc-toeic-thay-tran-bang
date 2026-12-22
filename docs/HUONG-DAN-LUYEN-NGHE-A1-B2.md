@@ -26,7 +26,7 @@ npx --yes http-server -p 8000 .   # → http://localhost:8000/luyen-nghe/
 
 Đường dẫn hữu ích:
 - `luyen-nghe/#/` 4 cấp độ · `#/a1` danh sách Unit · `#/a1/bai/a1-u01-l04` mở thẳng một bài
-- `#/a1/bai/<id>/ket-qua` kết quả lần nộp gần nhất · `#/a1/bai/<id>/luyen-sai` luyện câu sai
+- `#/a1/bai/<id>/ket-qua` kết quả lần nộp gần nhất, thêm `?lan=<submissionId>` để xem một lần nộp cũ · `#/a1/bai/<id>/luyen-sai` luyện câu sai
 - `#/a1/tu-vung/<topicId>` học từ theo chủ đề
 - `luyen-nghe/xem-truoc-giao-vien.html` đối chiếu audio
 
@@ -43,7 +43,7 @@ Website quyết định mở luyện **chỉ** theo `practiceEnabled === true` v
 | `practiceEnabled` | `true` | Mở luyện. `false` hoặc thiếu audio → khóa, không tính tiến độ. |
 | `officialScoring` | `false` | Không ảnh hưởng quyền gửi kết quả luyện tập. Chỉ quyết định cột "Loại điểm": "Chính thức" khi `officialScoring === true` **và** `mappingStatus === "verified"`, còn lại "Luyện tập". |
 | `reviewNoteVi` | ghi chú của bài | Chỉ hiện **sau khi nộp** (có thể lộ đáp án). |
-| `segments` | mốc nghe lại (giây từ đầu MP3) | Sau khi nộp, mỗi câu có nút "Nghe lại đoạn này" theo `question.segmentId`. Mốc là ước lượng; nhiều câu có thể chung một đoạn. `segment.text` (nếu có) hiện như trích đoạn. |
+| `segments` | mốc nghe lại (giây từ đầu MP3) | Sau khi nộp, mỗi câu có nút "Nghe lại đoạn này" theo `question.segmentId`. Nhiều câu có thể chung một đoạn. Mốc `method: "synthesis"` ghi là chính xác, `verified: true` ghi là đã xác minh, còn lại ghi là ước lượng; câu không có mốc thì cho nghe cả bài. `segment.text` (nếu có) hiện như trích đoạn. |
 
 Đầu trang danh sách Unit có chú thích phân biệt "kiểm tra bằng máy" với "giáo viên đã nghe duyệt".
 

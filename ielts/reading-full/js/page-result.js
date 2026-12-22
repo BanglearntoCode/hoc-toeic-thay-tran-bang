@@ -1,6 +1,6 @@
 // Trang kết quả IELTS ACADEMIC READING FULL TEST: result.html?id=CAM15-T01&a=<attemptId>[&view=review|retry|vocab]
 //   (mặc định)    Tổng quan: điểm /40, Band (bảng của khóa học), từng Passage, đúng/sai/trống, dạng câu, nút chức năng.
-//   view=review   Chữa bài CHIA ĐÔI MÀN HÌNH: bài đọc (tô cá nhân + DẪN CHỨNG xanh lá) | câu hỏi, đáp án, giải thích. f=all|wrong|blank
+//   view=review   Chữa bài CHIA ĐÔI MÀN HÌNH: bài đọc (tô cá nhân + DẪN CHỨNG xanh lá) | câu hỏi, đáp án, giải thích. f=all|wrong|blank|flag
 //   view=retry    Luyện lại câu sai / bỏ trống: giữ nguyên bài đọc và nhóm câu; chấm riêng, lưu riêng, KHÔNG đổi điểm gốc,
 //                 KHÔNG gửi Google Sheets, không tính vào thành tích Full Test.
 //   view=vocab    Ôn tập từ vựng của đề (dữ liệu Vocabulary v3 có sẵn của từng Passage). p=1|2|3|all
@@ -12,14 +12,19 @@ import { BAND_NOTE } from '../../js/full-test/band-score.mjs';
 import { loadFullTestParts, DataError } from './rf-catalog.js';
 import { scorerFor, answersFor, isAnswered } from './rf-grading.mjs';
 import { RF_CONFIG as CFG } from './rf-config.js';
-import { store, sync, currentLearner, listHref, examHref, resultHref, modeLabel, pad2 } from './rf-shared.js';
-import { createSplitLayout } from './rf-layout.js';
+import { prefs, setPref, store, sync, currentLearner, listHref, examHref, resultHref, modeLabel, pad2 } from './rf-shared.js';
+import { createEvidenceNav, createReviewer, reviewEntries, pairCard, paraphraseList } from '../../js/view-tools.js?v=20261222q';
+import { createSplitLayout } from './rf-layout.js?v=20261222q';
 import { HL_COLORS, fmtDateTime, fmtMinSec, fmt1, typeLabelOf } from './rf-common.js';
 
 const root = document.getElementById('rf-root');
 const STATUS = { correct: ['Đúng', 'is-correct'], incorrect: ['Sai', 'is-wrong'], over_limit: ['Sai (vượt giới hạn từ)', 'is-wrong'], blank: ['Bỏ trống', 'is-blank'] };
 const optText = (g, q, code) => (g.type === 'matching_information' ? '' : (q.options && q.options[code]) || (g.optionLabels && g.optionLabels[code]) || '');
 const withText = (g, q, code) => { const t = code ? optText(g, q, code) : ''; return t && t !== code ? `${code} – ${t}` : code; };
+
+/** Tập lessonId có bộ từ vựng; lỗi tải thì coi như không có. */
+let vocabP = null;
+const vocabIds = () => vocabP || (vocabP = import('../../js/vocab/hooks.js').then((V) => V.vocabLessonIds()).catch(() => new Set()));
 
 async function boot() {
   root.replaceChildren(el('div', { class: 'ie-card ie-loading', role: 'status' }, 'Đang tải kết quả…'));
@@ -51,7 +56,7 @@ async function boot() {
     return;
   }
   sync.start();
-  const ctx = { ...data, attempt, learner, rowById: new Map((attempt.rows || []).map((r) => [r.id, r])) };
+  const ctx = { ...data, attempt, learner };
   const view = param('view');
   if (view === 'review') return showReview(ctx, param('f') || 'all');
   if (view === 'retry') return showRetry(ctx);
@@ -62,6 +67,7 @@ async function boot() {
 const crumbs = (ft, last) => el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' },
   el('a', { href: '../../index.html' }, 'Trang chủ'), ' / ', el('a', { href: '../index.html' }, 'IELTS'), ' / ', el('a', { href: '../reading.html' }, 'IELTS Reading'), ' / ',
   el('a', { href: listHref() }, 'Full Test'), ' / ', last ? [el('a', { href: resultHref(ft.id, null) }, ft.title), ' / ', el('span', { 'aria-current': 'page' }, last)] : el('span', { 'aria-current': 'page' }, ft.title));
+const staleNote = (ctx) => (ctx.attempt.dataVersion && ctx.attempt.dataVersion !== ctx.dataVersion ? el('p', { class: 'ie-alert ie-alert-warn rf-stale' }, 'Dữ liệu đề đã được cập nhật sau lượt làm này; phần chữa bài hiển thị theo nội dung hiện tại.') : null);
 const viewHref = (ctx, v, extra = '') => resultHref(ctx.ft.id, ctx.attempt.attemptId, `&view=${v}${extra}`);
 
 // ======================================================================
@@ -83,7 +89,7 @@ function showOverview(ctx) {
       el('div', {}, el('dt', {}, 'Tổng thời gian làm bài'), el('dd', {}, fmtMinSec(a.durationSeconds))),
       el('div', {}, el('dt', {}, 'Lượt làm'), el('dd', {}, a.attemptNo ? `Lần ${a.attemptNo}` : '–'))));
   const notice = param('timeout') === '1' ? el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, 'Hết 60 phút, bài đã được tự động nộp và chấm.') : null;
-  const stale = a.dataVersion && a.dataVersion !== ctx.dataVersion ? el('p', { class: 'ie-alert ie-alert-warn' }, 'Dữ liệu đề đã được cập nhật sau lượt làm này; phần chữa bài hiển thị theo nội dung hiện tại.') : null;
+  const stale = staleNote(ctx);
 
   if (!scored) {
     root.replaceChildren(el('div', { class: 'lf-result rf-result' }, crumbs(ft), info,
@@ -106,12 +112,16 @@ function showOverview(ctx) {
   paintSync(); sync.onChange((id2) => { if (id2 === a.attemptId) paintSync(); });
 
   const wrongN = a.wrongNumbers.length, blankN = a.blankNumbers.length;
+  // Chỉ hiện khi ít nhất một Passage của đề có bộ từ vựng.
+  const vocabLink = el('a', { class: 'btn btn-outline', href: viewHref(ctx, 'vocab', '&p=all'), hidden: true }, 'Ôn tập từ vựng của đề');
+  vocabIds().then((ids) => { vocabLink.hidden = !ctx.items.some((it) => ids.has(it.lesson.id)); });
   const actions = el('nav', { class: 'lf-res-actions', 'aria-label': 'Chức năng sau khi nộp' },
     el('a', { class: 'btn', href: viewHref(ctx, 'review', '&f=all') }, 'Xem toàn bộ bài'),
     el('a', { class: 'btn btn-outline' + (wrongN ? '' : ' is-disabled'), href: viewHref(ctx, 'review', '&f=wrong'), 'aria-disabled': wrongN ? null : 'true' }, 'Chỉ xem câu sai', el('span', { class: 'lf-fbtn-n' }, String(wrongN))),
     el('a', { class: 'btn btn-outline' + (blankN ? '' : ' is-disabled'), href: viewHref(ctx, 'review', '&f=blank'), 'aria-disabled': blankN ? null : 'true' }, 'Xem câu bỏ trống', el('span', { class: 'lf-fbtn-n' }, String(blankN))),
     wrongN + blankN ? el('a', { class: 'btn btn-outline', href: viewHref(ctx, 'retry') }, 'Luyện lại câu sai') : null,
-    el('a', { class: 'btn btn-outline', href: viewHref(ctx, 'vocab', '&p=all') }, 'Ôn tập từ vựng của đề'),
+    vocabLink,
+    el('a', { class: 'btn btn-ghost', href: '../../so-tay.html?khoa=ielts-reading-full&bai=' + encodeURIComponent(ft.id) }, 'Sổ tay câu sai'),
     el('a', { class: 'btn btn-ghost', href: examHref(ft.id) }, 'Làm lại đề'),
     el('a', { class: 'btn btn-ghost', href: listHref() }, 'Quay về danh sách đề'));
 
@@ -136,7 +146,7 @@ function showOverview(ctx) {
   const history = store.attemptsFor(ctx.learner, ft.id);
   const hist = history.length > 1 ? el('section', { class: 'ie-card lf-hist' }, el('h2', { class: 'ie-h3' }, 'Các lượt làm đề này'),
     el('ol', {}, history.map((x) => el('li', { class: x.attemptId === a.attemptId ? 'is-current' : '' },
-      el('a', { href: resultHref(ft.id, x.attemptId) }, `${fmtDateTime(x.submittedAt)} · ${modeLabel(x.mode)} · ${x.status === 'scored' ? `${x.rawScore}/40 · Band ${x.bandLabel}` : 'chưa chấm'}`))))) : null;
+      el('a', { href: resultHref(ft.id, x.attemptId) }, `${fmtDateTime(x.submittedAt)} · ${modeLabel(x.mode)} · ${x.status === 'scored' ? `${x.rawScore}/${x.maxScore || 40} · Band ${x.bandLabel}` : 'chưa chấm'}`))))) : null;
   const retries = store.retries(ctx.learner).filter((r) => r.parentAttemptId === a.attemptId);
   const retryHist = retries.length ? el('section', { class: 'ie-card' }, el('h2', { class: 'ie-h3' }, 'Các lần luyện lại câu sai'),
     el('ul', {}, retries.map((r) => el('li', {}, `${fmtDateTime(r.at)} · đúng ${r.correct}/${r.total}`))),
@@ -152,87 +162,116 @@ function showOverview(ctx) {
 function showReview(ctx, filter) {
   const { ft, items, map, attempt: a } = ctx;
   if (a.status !== 'scored') return showOverview(ctx);
-  const views = new Map(), lists = new Map();
+  const flagged = new Set(a.flaggedQuestions || []), total = a.maxScore || (a.rows || []).length;
+  const rows = Object.fromEntries((a.rows || []).map((r) => [r.id, r]));
   const back = el('a', { class: 'rf-tool rf-exit', href: resultHref(ft.id, a.attemptId), 'aria-label': 'Về trang kết quả' }, '←');
-  const toolsHost = el('div', { class: 'rf-top-tools' });
-  const fbtn = (f, label, n) => el('a', { class: 'btn btn-sm btn-outline lf-fbtn', 'aria-pressed': String(filter === f), href: viewHref(ctx, 'review', '&f=' + f), onclick: (e) => { e.preventDefault(); setFilter(f); } },
-    label, n != null ? el('span', { class: 'lf-fbtn-n' }, String(n)) : null);
-  const filters = el('div', { class: 'rf-filters', role: 'group', 'aria-label': 'Lọc câu' },
-    fbtn('all', 'Toàn bộ', 40), fbtn('wrong', 'Câu sai', a.wrongNumbers.length), fbtn('blank', 'Bỏ trống', a.blankNumbers.length));
+  const toolsHost = el('div', { class: 'rf-top-tools' }), settingsHost = el('span', {});
   const topbar = el('header', { class: 'rf-top' }, back,
     el('div', { class: 'rf-top-meta' }, el('span', { class: 'rf-top-skill' }, 'Chữa bài · Reading Full Test', el('span', { class: 'lf-mode-badge is-' + a.mode }, modeLabel(a.mode))),
-      el('span', { class: 'rf-top-title' }, `${ft.title} · ${a.rawScore}/40 · Band ${a.bandLabel}`)),
-    filters, toolsHost,
-    el('div', { class: 'rf-top-actions' }, el('a', { class: 'btn btn-sm btn-outline', href: viewHref(ctx, 'retry') }, 'Luyện lại câu sai')));
-  const legend = el('p', { class: 'rf-legend', 'aria-label': 'Chú thích màu' },
-    el('span', { class: 'rf-lg is-hl' }, 'Tô của em'), el('span', { class: 'rf-lg is-ev' }, 'Dẫn chứng đáp án'), el('span', { class: 'rf-lg is-wrong' }, 'Câu trả lời sai'), el('span', { class: 'rf-lg is-note' }, 'Ghi chú'));
+      el('span', { class: 'rf-top-title' }, `${ft.title} · ${a.rawScore}/${total} · Band ${a.bandLabel}`)),
+    toolsHost,
+    el('div', { class: 'rf-top-actions' }, settingsHost, a.wrongNumbers.length + a.blankNumbers.length ? el('a', { class: 'btn btn-sm btn-outline', href: viewHref(ctx, 'retry') }, 'Luyện lại câu sai') : null));
 
+  const list = items.flatMap((it) => it.view.questionGroups.flatMap((g) => g.questions.map((q) => ({ g, q, passage: it.passage }))).sort((m, n) => m.q.number - n.q.number));
+  const entries = reviewEntries(list, rows, a.responses || {}, (q) => flagged.has(q.number));
+  const views = new Map(), itemOf = new Map(items.map((it) => [it.passage, it])), hosts = new Map();
   const passages = items.map((it) => {
-    const [x, y] = map.ranges[it.passage - 1];
-    const pHost = el('div', { class: 'rf-passage-host' });
-    const list = el('ol', { class: 'ie-review-list rf-review-list' });
-    lists.set(it.passage, list);
-    return { passage: it.passage, label: `Passage ${it.passage}`, range: [x, y], it, pHost,
-      passageNode: el('div', {}, el('p', { class: 'rf-kicker' }, `Reading Passage ${it.passage}`), pHost),
-      questionNode: el('div', { class: 'rf-q-host' }, el('header', { class: 'rf-q-head' }, el('p', { class: 'rf-kicker' }, `Passage ${it.passage}`), el('h2', {}, `Questions ${x}–${y}`)), list) };
+    const pHost = el('div', { class: 'rf-passage-host' }), qHost = el('div', { class: 'rf-q-host' });
+    hosts.set(it.passage, qHost);
+    return { passage: it.passage, label: `Passage ${it.passage}`, range: map.ranges[it.passage - 1], it, pHost,
+      passageNode: el('div', {}, el('p', { class: 'rf-kicker' }, `Reading Passage ${it.passage}`), pHost), questionNode: qHost };
   });
-  const layout = createSplitLayout({ topbar, toolsHost, passages, banner: legend, className: 'rf-review', questionsLabel: 'Chữa bài', current: 1 });
+  let rv = null, ev = null, moving = false, haveVocab = new Set();
+  const legend = el('p', { class: 'rf-legend', 'aria-label': 'Chú thích màu' },
+    el('span', { class: 'rf-lg is-hl' }, 'Tô của em'), el('span', { class: 'rf-lg is-ev' }, 'Dẫn chứng đáp án'), el('span', { class: 'rf-lg is-ctx' }, 'Đoạn liên quan'), el('span', { class: 'rf-lg is-note' }, 'Ghi chú'));
+  const foot = el('div', { class: 'ie-rv-foot' });
+  const layout = createSplitLayout({ topbar, toolsHost, settingsHost, passages, banner: staleNote(ctx), footer: foot, className: 'rf-review', questionsLabel: 'Chữa bài', current: 1,
+    help: ['Bộ lọc áp dụng cho cả đề. Nút Trước, Sau và phím ← → tự sang Passage khác khi cần.', 'Bấm Xem dẫn chứng để tô đoạn trong bài đọc, rồi bấm Về chỗ đang đọc để quay lại.', 'Phần em tự tô và ghi chú khi làm bài vẫn được giữ nguyên.'],
+    onPassage: (p) => {
+      if (moving) return;
+      // Bấm thẻ Passage: tới câu đầu tiên của Passage đó theo bộ lọc đang chọn.
+      const x = rv.nav.visible().find((e) => e.passage === p);
+      moving = true;
+      if (x && rv.mode === 'one') rv.nav.show(x); else { place(p); rv.body.scrollTop = 0; if (rv.mode === 'list') jump(p); else if (!x) toast(`Passage ${p} không có câu nào trong mục đang lọc.`); }
+      moving = false;
+    } });
   root.replaceChildren(layout.app);
   document.body.classList.add('rf-body-app');
   for (const p of passages) views.set(p.passage, new PassageView(p.pHost, p.it.lesson, { highlights: (a.highlights || {})[p.passage] || [], editable: false, colors: HL_COLORS }));
   layout.init();
+  ev = createEvidenceNav({ pane: layout.readingPane, key: () => layout.passage, isNarrow: layout.isNarrow,
+    toPassage: (p) => { go(p); if (layout.isNarrow()) layout.setMobileTab('passage'); }, toQuestions: () => layout.setMobileTab('questions') });
 
-  function setFilter(f) {
-    filter = f;
-    history.replaceState(null, '', viewHref(ctx, 'review', '&f=' + f));
-    $$('.lf-fbtn', filters).forEach((b) => b.setAttribute('aria-pressed', String(b.href.endsWith('&f=' + f))));
-    let first = null;
+  /** Khu chữa bài dùng chung cho cả đề, đặt vào cột câu hỏi của Passage đang mở. */
+  function place(p) { hosts.get(p).append(rv.head, rv.body, legend); }
+  function go(p) { const was = moving; moving = true; if (layout.passage !== p) layout.setPassage(p); if (!hosts.get(p).contains(rv.head)) place(p); moving = was; }
+  function jump(p) { const n = rv.body.querySelector(`[data-passage="${p}"]`); layout.questionPane.scrollTop = n ? n.getBoundingClientRect().top - layout.questionPane.getBoundingClientRect().top + layout.questionPane.scrollTop - 8 : 0; }
+  rv = createReviewer({
+    entries, filter, mode: prefs().reviewMode === 'list' ? 'list' : 'one', onMode: (m) => setPref('reviewMode', m),
+    onFilter: (f) => { history.replaceState(null, '', viewHref(ctx, 'review', '&f=' + f)); },
+    card: (x) => entryCard(ctx, x, rows, itemOf.get(x.passage), views.get(x.passage), ev),
+    onShow: (x, mode) => {
+      ev.clear();
+      if (layout.isNarrow()) layout.setMobileTab('questions');
+      if (x && mode === 'one') go(x.passage);
+      layout.questionPane.scrollTop = 0;
+      paintTabs();
+    },
+    foot: (x) => { const it = itemOf.get(x.passage); return haveVocab.has(it.lesson.id) ? el('p', { class: 'ie-rv-more' }, el('a', { href: '../vocab.html?l=' + encodeURIComponent(it.lesson.id) }, `Ôn từ bài này (Passage ${it.passage})`)) : null; },
+  });
+  function paintTabs() {
+    if (!rv) return;
+    const shown = rv.nav.visible();
     for (const p of passages) {
-      const items2 = p.it.view.questionGroups.flatMap((g) => g.questions.map((q) => ({ g, q }))).sort((m, n) => m.q.number - n.q.number)
-        .filter(({ q }) => { const s = (ctx.rowById.get(q.id) || {}).status; return f === 'all' || (f === 'wrong' ? s === 'incorrect' || s === 'over_limit' : s === 'blank'); });
-      const list = lists.get(p.passage);
-      list.replaceChildren(...(items2.length ? items2.map(({ g, q }) => reviewItem(ctx, p.it, g, q, views.get(p.passage), layout)) : [el('li', { class: 'ie-muted rf-empty' }, f === 'blank' ? 'Passage này không có câu bỏ trống.' : f === 'wrong' ? 'Passage này không có câu sai.' : '')]));
-      const n = items2.length;
-      layout.setTabProgress(p.passage, f === 'all' ? ` · ${a.parts[p.passage - 1].correct}/${a.parts[p.passage - 1].max}` : ` · ${n} câu`, false);
-      if (n && first == null && f !== 'all') first = p.passage;
+      const part = a.parts.find((x) => x.part === p.passage) || {};
+      layout.setTabProgress(p.passage, rv.nav.filter.id === 'all' ? ` · ${part.correct}/${part.max}` : ` · ${shown.filter((x) => x.passage === p.passage).reduce((n, x) => n + rv.nav.filter.count(x), 0)} câu`, false);
     }
-    if (first != null && first !== layout.passage) layout.setPassage(first);
   }
-  setFilter(filter);
+  foot.append(rv.bar);
+  place(layout.passage);
+  rv.start();
+  paintTabs();
+  vocabIds().then((ids) => { haveVocab = ids; const x = rv.nav.current, more = x && rv.mode === 'one' && ids.has(itemOf.get(x.passage).lesson.id); if (more) rv.refreshFoot(); });
 }
 
 /** Một mục chữa bài: trạng thái, đáp án của em, đáp án đúng, giải thích, nút Xem dẫn chứng (chỉ khi dẫn chứng có thật trong bài). */
-function reviewItem(ctx, it, g, q, pv, layout) {
-  const row = ctx.rowById.get(q.id) || { status: 'blank' };
-  const [label, cls] = STATUS[row.status] || STATUS.blank;
-  const mine = String(ctx.attempt.responses[q.id] || '').trim();
-  const pair = g.type === 'choose_two';
-  const codes = pair && g.unorderedAnswers && g.unorderedAnswers.length ? g.unorderedAnswers : null;
-  const [first, ...others] = q.acceptedAnswers;
-  const firstText = optText(g, q, first);
-  const ev = evidenceOf(it.lesson, q);
-  const evBtn = ev ? el('button', { type: 'button', class: 'btn btn-sm btn-outline rf-ev-btn', onclick: () => {
-    if (layout.passage !== it.passage) layout.setPassage(it.passage);
-    if (layout.isNarrow()) layout.setMobileTab('passage');
-    const ok = pv.showEvidence(ev);
-    if (!ok) toast('Không tìm thấy đoạn dẫn chứng trong bài đọc.');
-  } }, ev.role === 'context' ? 'Xem đoạn liên quan' : 'Xem dẫn chứng') : null;
-  return el('li', { class: 'ie-ritem rf-ritem ' + cls, id: 'rf-r-' + q.number, 'data-number': q.number },
-    el('div', { class: 'ie-ritem-head' }, el('span', { class: 'ie-qnum' }, String(q.number)), el('span', { class: 'ie-badge ' + cls }, label), el('span', { class: 'ie-muted ie-small' }, typeLabel(g.type))),
-    el('p', { class: 'ie-group-instruction rf-ritem-instr' }, g.instruction),
-    el('p', { class: 'ie-ritem-prompt', lang: 'en' }, q.rowLabel ? el('em', {}, q.rowLabel + ': ') : null, pair && g.stem ? g.stem : q.prompt),
-    el('dl', { class: 'ie-ritem-ans' },
-      el('dt', {}, g.options && g.options.length ? 'Em chọn' : 'Em điền'),
-      el('dd', { class: 'rf-mine' + (row.status === 'incorrect' || row.status === 'over_limit' ? ' is-wrong' : row.status === 'correct' ? ' is-ok' : '') }, mine ? withText(g, q, mine) : '(bỏ trống)'),
-      el('dt', {}, codes ? 'Đáp án (cặp, thứ tự bất kỳ)' : 'Đáp án đúng'),
-      el('dd', { class: 'rf-key' }, codes ? codes.map((c, i) => [i ? ', ' : '', el('strong', {}, c), optText(g, q, c) ? ' – ' + optText(g, q, c) : ''])
-        : [el('strong', {}, first), firstText && firstText !== first ? ' – ' + firstText : null,
-          others.length ? el('span', { class: 'ie-muted' }, ` (cũng chấp nhận: ${others.join(' / ')})`) : null])),
-    row.status === 'over_limit' ? el('p', { class: 'ie-muted ie-small' }, 'Câu trả lời vượt giới hạn số từ / số của đề nên không được tính.') : null,
-    q.explanationVi ? el('p', { class: 'ie-explain' }, el('strong', {}, 'Giải thích: '), q.explanationVi) : null,
-    evBtn ? el('div', { class: 'ie-ev-row' }, evBtn,
-      ev.role === 'context' ? el('p', { class: 'ie-muted ie-small' }, 'Đoạn liên quan: bài đọc không nêu thông tin cần để kết luận câu này; đoạn được tô là nơi cần đối chiếu.') : null,
-      ev.verification === 'auto_selected' ? el('p', { class: 'ie-muted ie-small' }, 'Trích đoạn gợi ý để tìm đúng đoạn văn, do máy chọn và chưa được giáo viên duyệt.') : null) : null);
+function entryCard(ctx, x, rows, it, pv, evNav) {
+  const { g, q } = x;
+  const evidenceRow = (qq, number = x.number) => {
+    const ev = evidenceOf(it.lesson, qq);
+    if (!ev) return null;
+    return el('div', { class: 'ie-ev-row' }, el('button', { type: 'button', class: 'btn btn-sm btn-outline rf-ev-btn', onclick: (e) => {
+      if (!evNav.open({ pv, ev, passage: it.passage, number, from: e.currentTarget })) toast('Không tìm thấy đoạn dẫn chứng trong bài đọc.');
+    } }, ev.role === 'context' ? 'Xem đoạn liên quan' : 'Xem dẫn chứng'),
+    ev.role === 'context' ? el('p', { class: 'ie-muted ie-small' }, 'Đoạn liên quan: bài đọc không nêu thông tin cần để kết luận câu này; đoạn được tô là nơi cần đối chiếu.') : null,
+    ev.verification === 'auto_selected' ? el('p', { class: 'ie-muted ie-small' }, 'Trích đoạn gợi ý để tìm đúng đoạn văn, do máy chọn và chưa được giáo viên duyệt.') : null);
+  };
+  const instr = el('p', { class: 'ie-group-instruction rf-ritem-instr' }, g.instruction);
+  let li;
+  if (x.qs) li = pairCard({ g, qs: x.qs, rows, answers: ctx.attempt.responses, idPrefix: 'rf-r-', cls: 'rf-ritem', optText, withText, evidenceRow, extra: instr });
+  else {
+    const row = rows[q.id] || { status: 'blank' };
+    const [label, cls] = STATUS[row.status] || STATUS.blank;
+    const mine = String(ctx.attempt.responses[q.id] || '').trim();
+    const [first, ...others] = q.acceptedAnswers;
+    const firstText = optText(g, q, first);
+    li = el('li', { class: 'ie-ritem rf-ritem ' + cls, id: 'rf-r-' + q.number, 'data-number': q.number },
+      el('div', { class: 'ie-ritem-head' }, el('span', { class: 'ie-qnum' }, String(q.number)), el('span', { class: 'ie-badge ' + cls }, label), el('span', { class: 'ie-muted ie-small' }, typeLabel(g.type))),
+      instr,
+      el('p', { class: 'ie-ritem-prompt', lang: 'en' }, q.rowLabel ? el('em', {}, q.rowLabel + ': ') : null, q.prompt),
+      el('dl', { class: 'ie-ritem-ans' },
+        el('dt', {}, g.options && g.options.length ? 'Em chọn' : 'Em điền'),
+        el('dd', { class: 'rf-mine' + (row.status === 'incorrect' || row.status === 'over_limit' ? ' is-wrong' : row.status === 'correct' ? ' is-ok' : '') }, mine ? withText(g, q, mine) : '(bỏ trống)'),
+        el('dt', {}, 'Đáp án đúng'),
+        el('dd', { class: 'rf-key' }, el('strong', {}, first), firstText && firstText !== first ? ' – ' + firstText : null,
+          others.length ? el('span', { class: 'ie-muted' }, ` (cũng chấp nhận: ${others.join(' / ')})`) : null)),
+      row.status === 'over_limit' ? el('p', { class: 'ie-muted ie-small' }, 'Câu trả lời vượt giới hạn số từ / số của đề nên không được tính.') : null,
+      q.explanationVi ? el('p', { class: 'ie-explain' }, el('strong', {}, 'Giải thích: '), q.explanationVi) : null,
+      paraphraseList(q),
+      evidenceRow(q));
+  }
+  li.dataset.passage = it.passage;
+  return li;
 }
 
 /** Dẫn chứng chỉ dùng khi database có evidence và trích đoạn thực sự có trong đoạn văn (không đoán theo từ khóa). */
@@ -256,14 +295,14 @@ function showRetry(ctx) {
   let checked = false;
   const views = new Map(), hosts = new Map();
   const back = el('a', { class: 'rf-tool rf-exit', href: resultHref(ft.id, a.attemptId), 'aria-label': 'Về trang kết quả' }, '←');
-  const toolsHost = el('div', { class: 'rf-top-tools' });
+  const toolsHost = el('div', { class: 'rf-top-tools' }), settingsHost = el('span', {});
   const prog = el('strong', {});
   const checkBtn = el('button', { type: 'button', class: 'btn btn-sm' }, 'Kiểm tra đáp án');
   const topbar = el('header', { class: 'rf-top' }, back,
     el('div', { class: 'rf-top-meta' }, el('span', { class: 'rf-top-skill' }, 'Luyện lại câu sai · Reading Full Test', el('span', { class: 'lf-mode-badge is-retry' }, 'Không tính điểm')),
       el('span', { class: 'rf-top-title' }, ft.title)),
     el('div', { class: 'rf-prog' }, el('span', { class: 'rf-prog-lb' }, 'Đã làm'), prog), toolsHost,
-    el('div', { class: 'rf-top-actions' }, checkBtn));
+    el('div', { class: 'rf-top-actions' }, settingsHost, checkBtn));
   const banner = el('p', { class: 'ie-alert rf-banner', role: 'status' }, `Luyện lại ${targetIds.size} câu sai / bỏ trống với nguyên bài đọc và hướng dẫn. Đáp án chỉ hiện sau khi em bấm Kiểm tra. Kết quả luyện lại không thay đổi điểm Full Test.`);
   const rctx = { answers, flags: {}, locked: false, include: targetIds, onAnswer: (id, v) => { if (isAnswered(v)) answers[id] = v; else delete answers[id]; paint(); }, onFlag: () => {} };
   const passages = items.filter((it) => it.view.questionGroups.some((g) => g.questions.some((q) => targetIds.has(q.id)))).map((it) => {
@@ -274,7 +313,7 @@ function showRetry(ctx) {
     hosts.set(it.passage, qHost);
     return { passage: it.passage, label: `Passage ${it.passage}`, it, pHost, passageNode: el('div', {}, el('p', { class: 'rf-kicker' }, `Reading Passage ${it.passage}`), pHost), questionNode: qHost };
   });
-  const layout = createSplitLayout({ topbar, toolsHost, passages, banner, className: 'rf-retry', current: passages[0].passage });
+  const layout = createSplitLayout({ topbar, toolsHost, settingsHost, passages, banner, className: 'rf-retry', current: passages[0].passage });
   root.replaceChildren(layout.app);
   document.body.classList.add('rf-body-app');
   for (const p of passages) views.set(p.passage, new PassageView(p.pHost, p.it.lesson, { highlights: (a.highlights || {})[p.passage] || [], editable: false, colors: HL_COLORS }));

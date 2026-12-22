@@ -182,14 +182,14 @@ async function passage() {
     const camSections = books.filter((b) => !only || String(b.book) === only).map((b) => el('section', { class: 'ie-book', 'aria-labelledby': 'ie-book-' + b.book },
       el(mixed ? 'h3' : 'h2', { class: 'ie-book-title', id: 'ie-book-' + b.book }, 'Cambridge IELTS ' + b.book),
       el('ol', { class: 'ie-lessons' }, b.lessons.map((l) => card(l, l.test - 1)))));
-    root.replaceChildren(profileBar(render),
+    root.replaceChildren(...[profileBar(render),
       el('fieldset', { class: 'ie-filter ie-book-filter' }, el('legend', { class: 'ie-sr' }, 'Lọc theo nhóm bài'), chip('', 'Tất cả'),
         mixed ? chip('practice', 'Bài luyện hiện có') : null, books.map((b) => chip(String(b.book), 'Cam ' + b.book))),
       mixed && (!only || only === 'practice') ? el('section', { class: 'ie-book ie-book-practice', 'aria-labelledby': 'ie-group-practice' },
         el('h2', { class: 'ie-book-title', id: 'ie-group-practice' }, 'Bài luyện hiện có'),
         el('ol', { class: 'ie-lessons' }, practiceLessons.map(card))) : null,
       mixed && only !== 'practice' ? el('h2', { class: 'ie-book-title ie-group-cam' }, 'Cambridge ' + books.map((b) => b.book).join(', ')) : null,
-      ...(only === 'practice' ? [] : camSections));
+      ...(only === 'practice' ? [] : camSections)].filter(Boolean));   // replaceChildren biến null thành chữ "null"
   };
   render();
 }

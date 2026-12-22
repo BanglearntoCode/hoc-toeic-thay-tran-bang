@@ -403,6 +403,7 @@ p { margin: 0 0 1em; }
     font-size: 1rem; font-weight: 700; color: var(--ink); text-decoration: none; border: 1px solid var(--line);
   }
   .mobile-bar a.mobile-bar-main { background: var(--red); color: #fff; border-color: var(--red); }
+  html { scroll-padding-bottom: 92px; }
   body { padding-bottom: 76px; }
 }
 
@@ -451,3 +452,4 @@ p { margin: 0 0 1em; }
   .teacher-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .teacher-photo { aspect-ratio: 1 / 1; }
 }
+@media (pointer: coarse) { .teacher-more, .footer-links a { display: inline-flex; align-items: center; min-height: 44px; } }

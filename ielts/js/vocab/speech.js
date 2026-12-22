@@ -8,11 +8,20 @@ function pickVoice() {
     || vs.find((v) => /^en[-_](IE|AU|NZ)/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang)) || null;
 }
 export function stop() { if (speechSupported()) { try { window.speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } } }
-export function speak(text) {
+/** onFail: gọi một lần khi thiết bị nhận lệnh nhưng không phát được (không có giọng, lỗi tổng hợp). */
+export function speak(text, onFail) {
   if (!speechSupported() || !text) return false;
   stop(); // dừng giọng cũ
   const u = new SpeechSynthesisUtterance(String(text));
   u.lang = 'en-GB'; u.rate = 0.9;
   const v = pickVoice(); if (v) u.voice = v;
+  if (onFail) {
+    let told = false;
+    const fail = () => { if (!told) { told = true; onFail(); } };
+    const t = setTimeout(() => { if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending && !(window.speechSynthesis.getVoices() || []).length) fail(); }, 1500);
+    u.onstart = () => { told = true; clearTimeout(t); };
+    u.onend = () => clearTimeout(t);
+    u.onerror = (e) => { clearTimeout(t); if (!/interrupted|canceled/.test(e.error || '')) fail(); };
+  }
   try { window.speechSynthesis.speak(u); return true; } catch (e) { return false; }
 }

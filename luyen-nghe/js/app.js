@@ -4,17 +4,17 @@
 //  #/<level>/tu-vung/<topicId>        học từ trước theo chủ đề (?bai=<lessonId> để quay lại bài)
 //  #/<level>/bai/<lessonId>           làm bài
 //  #/<level>/bai/<lessonId>/luyen-sai chỉ luyện câu sai của lần nộp gần nhất
-//  #/<level>/bai/<lessonId>/ket-qua   kết quả + chữa bài của lần nộp gần nhất
+//  #/<level>/bai/<lessonId>/ket-qua   kết quả + chữa bài của lần nộp gần nhất (?lan=<submissionId> để xem một lần nộp cũ)
 // Mọi ID trên URL chỉ dùng để TRA trong dữ liệu, không bao giờ ghép thành đường dẫn tệp.
 import { LN_CONFIG as CFG, lessonAccess, isSupplement } from './config.js?v=20261220u';
 import { loadManifest, loadCourse, loadLesson, loadGrader, levelOpen } from './data.js?v=20261220u';
 import * as S from './store.js?v=20261220u';
 import { ensureProfile, profileBar } from './profile.js?v=20261220u';
-import { renderWork, renderResult, renderLocked } from './lesson.js?v=20261220u';
+import { renderWork, renderResult, renderLocked } from './lesson.js?v=20261222q';
 import { renderVocab } from './vocab.js?v=20261220u';
-import { stopActivePlayer } from './player.js?v=20261220u';
+import { stopActivePlayer } from './player.js?v=20261222q';
 import { startSync } from './sync.js?v=20261220u';
-import { el, icon, mmss, fmtScore, errorCard, sessGet, sessSet, closeModals } from './dom.js?v=20261220u';
+import { el, icon, mmss, fmtScore, errorCard, sessGet, sessSet, closeModals } from './dom.js?v=20261222r';
 
 const root = document.getElementById('ln-root');
 const main = document.getElementById('ln-main');
@@ -66,7 +66,7 @@ async function route() {
     const version = versionOf(manifest, course);
     if (parts.length === 1) return viewUnits(manifest, level, course, version, query.get('unit'));
     if (parts[1] === 'tu-vung' && parts[2]) return viewVocab(level, course, version, parts[2], query.get('bai'));
-    if (parts[1] === 'bai' && parts[2]) return viewLesson(level, course, version, parts[2], parts[3] || '', seq);
+    if (parts[1] === 'bai' && parts[2]) return viewLesson(level, course, version, parts[2], parts[3] || '', seq, query.get('lan'));
     show(notFound('Đường dẫn không hợp lệ.'));
   } catch (e) {
     if (seq !== renderSeq) return;
@@ -276,7 +276,7 @@ async function viewVocab(level, course, version, topicId, backLesson) {
 }
 
 // ---------- Bài ----------
-async function viewLesson(level, course, version, lessonId, sub, seq) {
+async function viewLesson(level, course, version, lessonId, sub, seq, view) {
   const entry = course.__index.lessons.get(lessonId);
   if (!entry) return show(notFound('Không tìm thấy bài này.'));
   const order = course.__index.order;
@@ -300,7 +300,7 @@ async function viewLesson(level, course, version, lessonId, sub, seq) {
     return show(errorCard('Không tải được bài', 'Có thể mạng đang yếu hoặc thiếu tệp dữ liệu. Bài làm dở của em vẫn được giữ, bấm thử tải lại. (' + e.message + ')', () => route()), entry.meta.titleVi);
   }
   if (seq !== renderSeq) return;
-  const ctx = { ...base, lesson, profile, grade };
+  const ctx = { ...base, lesson, profile, grade, view };
   if (sub === 'ket-qua') return show(renderResult(ctx), 'Kết quả · ' + lesson.titleVi);
   if (sub === 'luyen-sai') return show(renderWork(ctx, 'wrong'), 'Luyện câu sai · ' + lesson.titleVi);
   show(renderWork(ctx, 'full'), lesson.titleVi);

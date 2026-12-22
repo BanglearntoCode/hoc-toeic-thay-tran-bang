@@ -103,7 +103,9 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 /* ---------- Ứng dụng làm bài (lesson.html) ---------- */
 .ie-body-app { background: var(--bg); }
 .ie-app { --ie-fs: 17px; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; position: relative; }
+.ie-app > .ie-topbar { grid-row: 1; } .ie-app > .ie-warn-bar { grid-row: 2; } .ie-app > .ie-mtabs { grid-row: 3; } .ie-app > .ie-split { grid-row: 4; } .ie-app > .ie-qnav, .ie-app > .ie-rv-foot { grid-row: 5; }
 .ie-topbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--border); min-height: 56px; }
+.ie-topbar { min-height: 52px; padding: 5px 12px; }
 .ie-top-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
 .ie-top-title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ie-mode-tag { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--ie-blue-soft); color: var(--ie-blue); white-space: nowrap; }
@@ -119,9 +121,9 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 .ie-warn-bar { background: var(--warn-soft); color: #7a3d00; padding: 8px 14px; font-size: .92rem; border-bottom: 1px solid #f3d9a8; }
 .ie-warn-bar.is-info { background: var(--ie-blue-soft); color: #0b4a6f; border-color: #c6e0f0; }
 .ie-mtabs { display: none; }
-.ie-split { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); min-height: 0; }
+.ie-split { display: grid; grid-template-columns: minmax(0, var(--ie-left, 55%)) 12px minmax(0, 1fr); min-height: 0; }
 .ie-pane { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding: 18px 22px 40px; font-size: var(--ie-fs); line-height: 1.7; }
-.ie-pane-passage { background: #fff; border-right: 1px solid var(--border); }
+.ie-pane-passage { background: #fff; }
 .ie-pane-questions { background: #fbfbfc; padding-bottom: 72px; }
 .ie-passage-title { font-size: 1.35em; margin: 0 0 12px; }
 .ie-para { display: grid; grid-template-columns: 30px 1fr; gap: 6px; margin-bottom: 12px; }
@@ -284,30 +286,30 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 
 @media (max-width: 900px) {
   .ie-app { grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
-  .ie-topbar { flex-wrap: wrap; gap: 6px; padding: 6px 8px; }
-  .ie-top-title { order: 0; flex-basis: calc(100% - 50px); }
-  .ie-top-tools { width: 100%; justify-content: space-between; }
+  .ie-topbar { gap: 6px; padding: 4px 8px; }
+  .ie-top-tools { flex-wrap: nowrap; }
+  .ie-topbar .ie-font, .ie-topbar .ie-progress, .ie-topbar .is-passage { display: none; }   /* cỡ chữ nằm trong ⚙, tiến độ nằm ở thẻ Câu hỏi */
   .ie-mtabs { display: flex; background: #fff; border-bottom: 1px solid var(--border); }
   .ie-mtab { flex: 1; font: inherit; font-weight: 700; padding: 10px; border: 0; border-bottom: 3px solid transparent; background: #fff; color: var(--muted); cursor: pointer; }
   .ie-mtab[aria-selected="true"] { color: var(--red); border-bottom-color: var(--red); }
   .ie-split { grid-template-columns: minmax(0, 1fr); }
   .ie-app[data-tab="passage"] .ie-pane-questions, .ie-app[data-tab="questions"] .ie-pane-passage { display: none; }
   .ie-pane { padding: 14px 14px 40px; }
-  .ie-pane-passage { border-right: 0; }
   .ie-legend { display: none; }
   .ie-lesson { grid-template-columns: 40px 1fr; }
   .ie-lesson-actions { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
-  .ie-attempt-pick select { max-width: 180px; }
+  .ie-attempt-pick select { max-width: 150px; }
 }
 @media (max-width: 480px) {
   .ie-blank-input { width: 7.5em; }
   .ie-table tbody th { width: 38%; }
   .ie-table th, .ie-table td { padding: 6px 7px; }
   .ie-hero { padding: 16px; }
-  .ie-tool { min-width: 36px; height: 36px; }
-  .ie-submit { padding: 6px 12px; min-height: 36px; }
+  .ie-tool { min-width: 36px; padding: 0 6px; }
+  .ie-submit { padding: 6px 12px; }
+  .ie-app:not(.ie-review) .ie-mode-tag { display: none; }
+  .ie-attempt-pick select { max-width: 104px; }
   .ie-top-tools { gap: 4px; }
-  .ie-tool[aria-label="Toàn màn hình"] { display: none; }
   .ie-timer-wrap { padding: 6px 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .ie-ritem.is-flash { animation: none; } .ie-toast { transition: none; } }
@@ -323,3 +325,50 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 /* Câu hai ô (splitFields = 2) */
 .ie-blank-input.is-second { border-left: 1px solid #9aa3af; border-radius: 8px; }
 .ie-split-note { white-space: nowrap; }
+
+/* ---------- Thanh chia cột, cài đặt, chữa từng câu (js/view-tools.js) – dùng cho bài lẻ và Reading Full Test ---------- */
+.ie-splitter { cursor: col-resize; display: grid; place-items: center; background: #eceef2; border: solid var(--border); border-width: 0 1px; touch-action: none; }
+.ie-splitter span { width: 4px; height: 44px; border-radius: 4px; background: #9ca3af; }
+.ie-splitter:hover { background: #dde1e7; }
+.ie-splitter:focus-visible { outline-offset: -3px !important; }
+.ie-set-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-weight: 600; }
+.ie-set-ctl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ie-set-ctl .ie-tool { min-width: 44px; height: 44px; }
+.ie-set-ctl .ie-tool[aria-pressed="true"] { background: #182230; border-color: #182230; color: #fff; }
+.ie-set-val { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+.ie-help { margin: 0; padding-left: 20px; }
+.ie-help li { margin-bottom: 6px; }
+.ie-rv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 12px; }
+.ie-rv-modes { display: inline-flex; border: 1px solid #CFD4DC; border-radius: 9px; overflow: hidden; }
+.ie-rv-mode { border: 0; background: #fff; color: #182230; font: inherit; font-size: 14px; font-weight: 700; min-height: 36px; padding: 2px 13px; cursor: pointer; }
+.ie-rv-mode + .ie-rv-mode { border-left: 1px solid #CFD4DC; }
+.ie-rv-mode[aria-pressed="true"] { background: var(--red); color: #fff; }
+.ie-body .ie-rv-mode:focus-visible { outline-offset: -3px; }
+.ie-review-list.is-one .ie-ritem { padding: 16px 18px; }
+.ie-review-list.is-one .ie-ritem-prompt { font-size: 1.05em; font-weight: 600; }
+.ie-review-list.is-one .ie-ritem-ans { gap: 8px 14px; }
+.ie-rv-more { margin: 12px 0 0; }
+.ie-rv-foot { background: #fff; border-top: 1px solid var(--border); }
+.ie-rv-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 14px calc(7px + env(safe-area-inset-bottom)); background: #fff; }
+.ie-rv-bar[hidden], .ie-rv-foot[hidden], .ie-rv-grid[hidden], .ie-ev-nav[hidden], .ie-rtab[hidden] { display: none; }
+.ie-rv-grid { position: absolute; right: 0; bottom: 100%; left: 0; z-index: 20; max-height: min(56vh, 420px); overflow-y: auto; padding: 14px; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -12px 28px rgba(16, 24, 40, .14); }
+.ie-pair-counts { font-size: .85rem; font-weight: 700; }
+.ie-ev-nav { position: sticky; bottom: 10px; z-index: 5; display: flex; justify-content: center; gap: 8px; width: max-content; margin: 12px auto 0; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: 0 8px 22px rgba(16, 24, 40, .2); }
+.ie-ev-nav .btn { white-space: nowrap; }
+.ie-ev-nav .btn[hidden] { display: none; }
+@media (max-width: 900px) {
+  .ie-splitter { display: none; }
+  .ie-rv-mode, .ie-ev-nav .btn { min-height: 44px; }
+  .ie-rtabs, .ie-rv-head .rn-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ie-rv-head .rn-filters { max-width: 100%; padding: 2px; }
+  .ie-rv-head .rn-filter, .ie-rtab { flex: 0 0 auto; }
+  .ie-rtab { min-height: 44px; }
+}
+@media print { .ie-splitter, .ie-rv-foot, .ie-ev-nav { display: none; } }
+.rf-submit, .ie-submit { white-space: nowrap; }
+/* Thanh tô màu đang ẩn thì phím Tab không được vào */
+.ie-hl-toolbar[hidden] { display: none; }
+.ie-pane :where(input, summary, a, select, button) { scroll-margin-block: 48px; }
+@media (max-width: 420px) { .ie-app:not(.ie-review) .ie-top-title strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* tên bài đã là tiêu đề ngay đầu bài đọc */
+@media (max-width: 420px) { .ie-topnav { gap: 0; } .ie-topnav a { padding-inline: 6px; font-size: .92rem; } }
+@media (max-width: 340px) { .ie-topnav a:not([aria-current]) { display: none; } }   /* đường dẫn đầu trang và chân trang vẫn đủ các liên kết này */

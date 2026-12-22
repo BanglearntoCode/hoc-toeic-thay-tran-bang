@@ -10,6 +10,7 @@ import * as Sync from './sync.js';
 import { chooseProfile } from './profile.js';
 import { PassageView } from './passage-view.js?v=20261222p1';
 import { renderGroups, syncInputs } from './renderers.js?v=20261222p1';
+import { createSplitBar, settingsButton, createEvidenceNav, createReviewer, reviewEntries, pairCard, paraphraseList } from './view-tools.js?v=20261222q';
 import { el, $, $$, modal, closeAllModals, toast, errorCard, icon, param, fmtClock, fmtDuration, fmtDate, pct, typeLabel } from './ui.js';
 
 const root = document.getElementById('ie-root');
@@ -192,18 +193,20 @@ class Player {
     this.progressEl = el('span', { class: 'ie-progress', 'aria-live': 'polite' });
     this.submitBtn = el('button', { type: 'button', class: 'btn ie-submit', onclick: () => this.confirmSubmit() }, 'Nộp bài');
     const pauseBtn = d.mode === 'test' ? null : el('button', { type: 'button', class: 'ie-tool', 'aria-label': 'Tạm dừng', title: 'Tạm dừng', onclick: () => this.pause() }, icon('pause'));
-    const fsBtn = document.fullscreenEnabled ? el('button', { type: 'button', class: 'ie-tool', 'aria-label': 'Toàn màn hình', title: 'Toàn màn hình', onclick: () => toggleFullscreen() }, icon('expand')) : null;
-
     const app = el('div', { class: 'ie-app', style: `--ie-fs:${fs}px` },
       el('header', { class: 'ie-topbar' },
         el('a', { class: 'ie-tool ie-back', href: listHref, 'aria-label': 'Về danh sách bài (bài làm được lưu nháp)' }, icon('back')),
-        el('div', { class: 'ie-top-title' }, el('strong', {}, lesson.title), el('span', { class: 'ie-mode-tag' }, d.mode === 'test' ? 'Thi thử' : 'Luyện tập')),
+        el('div', { class: 'ie-top-title' }, el('strong', { title: lesson.title }, lesson.title), el('span', { class: 'ie-mode-tag is-passage' }, ctx.passage.title), el('span', { class: 'ie-mode-tag' }, d.mode === 'test' ? 'Thi thử' : 'Luyện tập')),
         el('div', { class: 'ie-top-tools' },
           el('span', { class: 'ie-timer-wrap' }, icon('clock'), this.timerEl), this.progressEl,
           el('span', { class: 'ie-font', role: 'group', 'aria-label': 'Cỡ chữ' },
             el('button', { type: 'button', class: 'ie-tool', 'aria-label': 'Giảm cỡ chữ', onclick: () => fontStep(app, -1) }, 'A−'),
             el('button', { type: 'button', class: 'ie-tool', 'aria-label': 'Tăng cỡ chữ', onclick: () => fontStep(app, 1) }, 'A+')),
-          fsBtn, pauseBtn, this.submitBtn)),
+          pauseBtn, settings(() => app, () => this.split, [
+            document.fullscreenEnabled ? { label: () => (document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình'), onclick: toggleFullscreen } : null,
+          ], ['Bôi chọn chữ trong bài đọc để tô màu hoặc ghi chú. Bấm vào chỗ đã tô để sửa ghi chú hoặc xóa.', 'Bấm ⚑ để đánh dấu câu cần xem lại.',
+            'Bấm số câu ở thanh dưới để tới câu đó. Số có ✓ là đã làm, ○ là bỏ trống, ⚑ là đang đánh dấu.', 'Kéo thanh ở giữa, hoặc chọn thanh rồi bấm ← →, để đổi độ rộng hai cột.', 'Bài làm tự lưu trên máy này.']),
+          this.submitBtn)),
       el('div', { class: 'ie-warn-bar', role: 'alert', hidden: true }),
       mobileTabs([['passage', 'Bài đọc'], ['questions', 'Câu hỏi']], d.tab || 'passage', (t) => this.switchTab(t)),
       el('div', { class: 'ie-split' },
@@ -212,6 +215,7 @@ class Player {
       this.nav = el('nav', { class: 'ie-qnav', 'aria-label': 'Chuyển nhanh tới câu hỏi' }));
     setRoot(app);
     active = this;
+    this.split = mountSplit(app);
     app.dataset.tab = d.tab || 'passage';
 
     this.pv = new PassageView(this.passagePane, lesson, { highlights: d.highlights, editable: true, onChange: (hs) => { d.highlights = hs; this.save(); } });
@@ -228,7 +232,9 @@ class Player {
     };
     this.on(this.passagePane, 'scroll', onScroll('passage', this.passagePane), { passive: true });
     this.on(this.qPane, 'scroll', onScroll('questions', this.qPane), { passive: true });
-    this.on(this.qPane, 'focusin', (e) => { const q = e.target.closest('[data-qid]'); if (q) this.setCurrent(q.dataset.qid); });
+    this.on(this.qPane, 'focusin', (e) => { const q = e.target.closest('[data-qid]'); if (q) this.setCurrent(q.dataset.qid);
+      // Điện thoại: giữ ô nhập trong vùng nhìn thấy khi bàn phím ảo mở
+      if (isNarrow() && e.target.matches('input[type="text"]')) setTimeout(() => { if (e.target.isConnected) scrollTo(this.qPane, e.target); }, 250); });
 
     // Đồng hồ: tính từ mốc tuyệt đối nên F5, ngủ máy, đổi tab vẫn đúng.
     const tick = () => {
@@ -273,7 +279,6 @@ class Player {
       onFlag: (id) => { if (d.flags[id]) delete d.flags[id]; else d.flags[id] = true; this.updateNav(); this.save(); },
     };
     this.qPane.replaceChildren(
-      el('div', { class: 'ie-qhead' }, el('p', { class: 'ie-muted ie-small' }, 'Bôi chọn chữ trong bài đọc để tô màu hoặc ghi chú. Bấm ⚑ để đánh dấu câu cần xem lại.')),
       ...renderGroups(ctx.lesson, rctx),
       el('div', { class: 'ie-qend' }, el('button', { type: 'button', class: 'btn', onclick: () => this.confirmSubmit() }, 'Nộp bài')));
   }
@@ -304,6 +309,7 @@ class Player {
     }
     this.progressEl.textContent = `${done}/${qs.length}`;
     this.progressEl.setAttribute('aria-label', `Đã làm ${done} trên ${qs.length} câu`);
+    $('#ie-mtab-questions', root).textContent = `Câu hỏi ${done}/${qs.length}`;
   }
   setCurrent(id) { if (this.current === id) return; this.current = id; this.updateNav(); }
   goTo(id) {
@@ -311,7 +317,7 @@ class Player {
     if (app.dataset.tab !== 'questions' && getComputedStyle($('.ie-mtabs', root)).display !== 'none') { $('.ie-mtab[data-tab="questions"]', root).click(); }
     const q = this.qPane.querySelector(`[data-qid="${CSS.escape(id)}"]`);
     if (!q) return;
-    q.scrollIntoView({ block: 'center' });
+    scrollTo(this.qPane, q);          // chỉ cuộn cột câu hỏi, không kéo bài đọc
     const f = q.querySelector('input:checked') || q.querySelector('input, select');
     if (f) f.focus({ preventScroll: true });
     this.setCurrent(id);
@@ -423,6 +429,23 @@ function mobileTabs(items, current, onSwitch) {
       onclick: (e) => { $$('.ie-mtab', nav).forEach((b) => b.setAttribute('aria-selected', b === e.currentTarget ? 'true' : 'false')); onSwitch(id); } }, label)));
   return nav;
 }
+const isNarrow = () => window.matchMedia('(max-width: 900px)').matches;
+/** Cuộn riêng một khung tới phần tử, để cách mép trên khoảng một phần ba khung. */
+function scrollTo(pane, node) {
+  const r = node.getBoundingClientRect(), p = pane.getBoundingClientRect();
+  pane.scrollTop += r.top - p.top - Math.max(0, Math.min((p.height - r.height) / 2, p.height / 3));
+}
+/** Gắn thanh chia cột vào khung hai cột của trang làm bài và trang chữa bài. */
+function mountSplit(app) {
+  const work = $('.ie-split', app);
+  const s = createSplitBar({ app, work, value: S.prefs().split, onSave: (v) => S.setPref('split', v) });
+  work.children[0].after(s.el);
+  return s;
+}
+const settings = (app, split, actions, help) => settingsButton({
+  isNarrow, font: { get: () => parseInt(getComputedStyle(app()).getPropertyValue('--ie-fs'), 10) || 17, step: (d) => fontStep(app(), d) },
+  split: { get: () => split().value, set: (v) => split().set(v), presets: [40, 50, 55, 60] }, actions: actions.filter(Boolean), help,
+});
 function fontStep(app, dir) {
   const cur = parseInt(getComputedStyle(app).getPropertyValue('--ie-fs'), 10) || 17;
   const next = Math.min(24, Math.max(14, cur + dir));
@@ -455,7 +478,7 @@ function showReview(attemptId, notice, memAttempt) {
 class Review {
   constructor(attempt, list, notice) { this.a = attempt; this.list = list; this.notice = notice; this.off = []; }
   on(t, ev, fn) { t.addEventListener(ev, fn); this.off.push(() => t.removeEventListener(ev, fn)); }
-  destroy() { this.off.forEach((f) => f()); if (this.retry) this.retry.destroy(); }
+  destroy() { this.off.forEach((f) => f()); if (this.retry) this.retry.destroy(); if (this.rv) this.rv.destroy(); }
 
   mount() {
     const { lesson } = ctx, a = this.a;
@@ -467,22 +490,28 @@ class Review {
     const app = el('div', { class: 'ie-app ie-review', style: `--ie-fs:${fs}px` },
       el('header', { class: 'ie-topbar' },
         el('a', { class: 'ie-tool ie-back', href: listHref, 'aria-label': 'Về danh sách bài' }, icon('back')),
-        el('div', { class: 'ie-top-title' }, el('strong', {}, lesson.title), el('span', { class: 'ie-mode-tag is-review' }, 'Kết quả lần ' + a.attemptNo)),
+        el('div', { class: 'ie-top-title' }, el('strong', { title: lesson.title }, lesson.title), el('span', { class: 'ie-mode-tag is-passage' }, ctx.passage.title), el('span', { class: 'ie-mode-tag is-review' }, 'Kết quả lần ' + a.attemptNo)),
         el('div', { class: 'ie-top-tools' }, select,
           el('span', { class: 'ie-font', role: 'group', 'aria-label': 'Cỡ chữ' },
             el('button', { type: 'button', class: 'ie-tool', 'aria-label': 'Giảm cỡ chữ', onclick: () => fontStep(app, -1) }, 'A−'),
             el('button', { type: 'button', class: 'ie-tool', 'aria-label': 'Tăng cỡ chữ', onclick: () => fontStep(app, 1) }, 'A+')),
+          settings(() => app, () => this.split, [], ['Trong mục Chữa bài, bấm Xem bằng chứng để tô đoạn liên quan trong bài đọc, rồi bấm Về chỗ đang đọc để quay lại.', 'Phím ← → chuyển câu theo bộ lọc đang chọn.', 'Màu cam là bằng chứng, màu tím là đoạn liên quan. Các màu khác là phần em tự tô khi làm bài.']),
           el('a', { class: 'btn btn-sm', href: selfHref('&start=1') }, 'Làm lại'))),
       this.notice ? el('div', { class: 'ie-warn-bar is-info', role: 'status' }, this.notice) : null,
-      mobileTabs([['passage', 'Bài đọc'], ['questions', 'Kết quả']], 'questions', (t) => { app.dataset.tab = t; }),
+      mobileTabs([['passage', 'Bài đọc'], ['questions', 'Kết quả']], 'questions', (t) => { app.dataset.tab = t; if (t === 'passage') this.ev.restore(); }),
       el('div', { class: 'ie-split' },
         this.passagePane = el('section', { class: 'ie-pane ie-pane-passage', id: 'ie-pane-passage', role: 'tabpanel', 'aria-label': 'Bài đọc', tabindex: '-1' }),
-        this.rPane = el('section', { class: 'ie-pane ie-pane-questions', id: 'ie-pane-questions', role: 'tabpanel', 'aria-label': 'Kết quả', tabindex: '-1' })));
+        this.rPane = el('section', { class: 'ie-pane ie-pane-questions', id: 'ie-pane-questions', role: 'tabpanel', 'aria-label': 'Kết quả', tabindex: '-1' })),
+      this.barHost = el('div', { class: 'ie-rv-foot', hidden: true }));
     app.dataset.tab = 'questions';
     setRoot(app);
     active = this;
     this.app = app;
+    this.split = mountSplit(app);
     this.pv = new PassageView(this.passagePane, lesson, { highlights: a.highlights || [], editable: false });
+    const goTab = (t) => { if (isNarrow() && app.dataset.tab !== t) $(`.ie-mtab[data-tab="${t}"]`, app).click(); };
+    this.goTab = goTab;
+    this.ev = createEvidenceNav({ pane: this.passagePane, isNarrow, toPassage: () => goTab('passage'), toQuestions: () => goTab('questions') });
     this.tabs = [['overview', 'Tổng quan'], ['review', 'Chữa bài'], ['vocab', 'Cụm từ trong đáp án'], ['words', 'Ôn từ vựng'], ['retry', 'Làm lại câu sai']];
     this.tabBar = el('div', { class: 'ie-rtabs', role: 'tablist', 'aria-label': 'Kết quả' }, this.tabs.map(([id, label]) =>
       el('button', { type: 'button', role: 'tab', class: 'ie-rtab', 'data-rtab': id, id: 'ie-rtab-' + id, 'aria-controls': 'ie-rpanel', onclick: () => this.show(id) }, label)));
@@ -494,6 +523,10 @@ class Review {
       const n = ids[(i + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length];
       this.show(n); $(`[data-rtab="${n}"]`, this.tabBar).focus();
     });
+    // Bài không có bộ từ vựng thì không hiện mục Ôn từ vựng.
+    const wordsTab = $('[data-rtab="words"]', this.tabBar);
+    wordsTab.hidden = true;
+    vocabIds().then((ids) => { this.hasVocab = ids.has(lesson.id); if (this.hasVocab) wordsTab.hidden = false; else this.tabs = this.tabs.filter((t) => t[0] !== 'words'); if (this.rv) this.rv.refreshFoot(); });
     this.unsub = Sync.onSyncChange((id) => { if (id === a.attemptId && this.cur === 'overview') this.show('overview'); });
     this.off.push(() => this.unsub());
     const retryDraft = S.draftsFor(ctx.profile, lesson.id).find((x) => x.d.mode === 'retry' && x.d.parentAttemptId === a.attemptId);
@@ -502,14 +535,16 @@ class Review {
     const vp = param('vp'), vo = Number(param('vo')), vn = Number(param('vn'));
     const para = vp && lesson.paragraphs.find((x) => x.id === vp);
     if (para && Number.isInteger(vo) && Number.isInteger(vn) && vn > 0 && vn < 80) {
-      const tabs = $('.ie-mtabs', app);
-      if (tabs && getComputedStyle(tabs).display !== 'none') $('.ie-mtab[data-tab="passage"]', app).click();
+      goTab('passage');
       this.pv.showEvidence({ paragraphId: vp, quote: para.text.slice(vo, vo + vn), start: vo, role: 'proof' });
     }
   }
 
   show(id) {
     if (this.retry && id !== 'retry') { this.retry.save(true); this.retry.destroy(); this.retry = null; }
+    if (this.rv) { this.rv.destroy(); this.rv = null; }
+    this.ev.clear();
+    this.barHost.hidden = true; this.barHost.replaceChildren();
     this.cur = id;
     $$('.ie-rtab', this.tabBar).forEach((b) => { const on = b.dataset.rtab === id; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     this.panel.setAttribute('aria-labelledby', 'ie-rtab-' + id);
@@ -531,30 +566,33 @@ class Review {
           stat('Thời gian', fmtDuration(a.durationSec)), stat('Chế độ', a.mode === 'test' ? 'Thi thử' : 'Luyện tập'), stat('Nộp lúc', fmtDate(a.submittedAt) + (a.submitReason === 'timeout' ? ' (hết giờ)' : '')))),
       el('p', { class: 'ie-sync ' + lab.cls, role: 'status' }, lab.text,
         (st.state === 'failed' || st.state === 'error') ? el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => { Sync.retryNow(a.attemptId); } }, ' Gửi lại') : null),
-      a.revision !== lesson.revision ? el('p', { class: 'ie-alert ie-alert-warn' }, 'Lần nộp này làm trên phiên bản cũ của bài; phần chữa bài hiển thị theo nội dung hiện tại.') : null,
+      this.versionNote(),
       el('h3', { class: 'ie-h3' }, 'Kết quả theo dạng câu hỏi'),
       el('table', { class: 'ie-type-table' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Dạng câu'), el('th', { scope: 'col' }, 'Đúng'), el('th', { scope: 'col' }, 'Tỉ lệ'))),
         el('tbody', {}, Object.entries(byType).map(([t, v]) => el('tr', {}, el('th', { scope: 'row' }, typeLabel(t)), el('td', {}, `${v.c}/${v.n}`), el('td', {}, pct(v.c, v.n) + '%'))))),
       el('p', { class: 'ie-muted ie-small' }, `Điểm luyện tập ${ctx.passage.title} tính 1 điểm mỗi câu, không quy đổi band IELTS. Đây là tài liệu luyện tập, không phải đáp án chính thức.`),
-      el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn', onclick: () => this.show('review') }, 'Xem chữa bài'), el('a', { class: 'btn btn-ghost', href: listHref }, 'Về danh sách bài')),
+      el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn', onclick: () => this.show('review') }, 'Xem chữa bài'), el('a', { class: 'btn btn-ghost', href: '../so-tay.html?khoa=ielts-reading&bai=' + encodeURIComponent(lesson.id) }, 'Sổ tay câu sai'), el('a', { class: 'btn btn-ghost', href: listHref }, 'Về danh sách bài')),
     ];
   }
 
   tab_review() {
     const { lesson } = ctx, a = this.a;
     const rows = Object.fromEntries(a.result.rows.map((x) => [x.id, x]));
-    const filter = this.filter || 'all';
-    const items = allQuestions(lesson).sort((x, y) => x.q.number - y.q.number).filter(({ q }) => {
-      const s = (rows[q.id] || {}).status;
-      return filter === 'all' || (filter === 'wrong' ? s === 'incorrect' || s === 'over_limit' : s === 'blank');
+    const entries = reviewEntries(allQuestions(lesson).sort((x, y) => x.q.number - y.q.number), rows, a.answers, (q) => (a.flags || {})[q.id]);
+    this.rv = createReviewer({
+      entries, mode: S.prefs().reviewMode === 'list' ? 'list' : 'one', onMode: (m) => S.setPref('reviewMode', m), filter: this.filter || 'all', onFilter: (f) => { this.filter = f; },
+      card: (x) => this.entryCard(x, rows),
+      onShow: (x, mode) => { this.ev.clear(); this.barHost.hidden = mode !== 'one'; this.goTab('questions'); if (mode === 'one' && this.panel.contains(this.rv && this.rv.body)) this.rPane.scrollTop = 0; },
+      foot: () => (this.hasVocab ? el('p', { class: 'ie-rv-more' }, el('a', { href: 'vocab.html?l=' + encodeURIComponent(lesson.id) + '&mode=review&a=' + encodeURIComponent(a.attemptId) }, 'Ôn từ bài này')) : null),
     });
-    const fbtn = (v, label) => el('label', { class: 'ie-chip-radio' }, el('input', { type: 'radio', name: 'ie-filter', value: v, checked: filter === v, onchange: () => { this.filter = v; this.show('review'); } }), label);
-    return [
-      el('fieldset', { class: 'ie-filter' }, el('legend', { class: 'ie-sr' }, 'Lọc câu'), fbtn('all', 'Tất cả'), fbtn('wrong', 'Câu sai'), fbtn('blank', 'Câu bỏ trống')),
-      items.length ? el('ol', { class: 'ie-review-list' }, this.reviewItems(items, rows))
-        : el('p', { class: 'ie-muted' }, filter === 'blank' ? 'Không có câu bỏ trống.' : 'Không có câu sai.'),
-    ];
+    this.barHost.replaceChildren(this.rv.bar);
+    this.rv.start();
+    return [this.versionNote(), this.rv.head, this.rv.body];
   }
+  versionNote() {
+    return this.a.revision !== ctx.lesson.revision ? el('p', { class: 'ie-alert ie-alert-warn' }, 'Lần nộp này làm trên phiên bản cũ của bài; phần chữa bài hiển thị theo nội dung hiện tại.') : null;
+  }
+  entryCard(x, rows, answers) { return x.qs ? this.pairItem(x.g, rows, answers) : this.reviewItem(x.g, x.q, rows[x.id] || { status: 'blank' }, answers); }
 
   /** Danh sách mục chữa bài; cặp choose_two gộp thành một mục (một lần cho mỗi nhóm). */
   reviewItems(items, rows, answers) {
@@ -569,35 +607,16 @@ class Review {
 
   /** Chữa cặp chọn hai: đáp án theo thứ tự bất kỳ (unorderedAnswers), lời giải gắn theo MÃ chuẩn, không theo vị trí em chọn. */
   pairItem(g, rows, answers) {
-    const src = answers || this.a.answers;
     const qs = g.questions.filter((q) => rows[q.id]).sort((x, y) => x.number - y.number);
-    const mine = qs.map((q) => String(src[q.id] || '').trim()).filter(Boolean);
-    const ok = qs.filter((q) => rows[q.id].status === 'correct').length;
-    const cls = ok === qs.length ? 'is-correct' : mine.length ? 'is-wrong' : 'is-blank';
-    const all = g.questions.slice().sort((x, y) => x.number - y.number);
-    const keyOf = Object.fromEntries(all.map((q) => [q.acceptedAnswers[0], q]));
-    const codes = g.unorderedAnswers && g.unorderedAnswers.length ? g.unorderedAnswers : all.map((q) => q.acceptedAnswers[0]);
-    return el('li', { class: 'ie-ritem ie-ritem-pair ' + cls, id: 'ie-r-' + qs[0].number, 'data-number': qs[0].number, 'data-pair': g.id },
-      qs.slice(1).map((q) => el('span', { class: 'ie-anchor', id: 'ie-r-' + q.number, 'data-number': q.number })),
-      el('div', { class: 'ie-ritem-head' }, el('span', { class: 'ie-qnum' }, qs.map((q) => q.number).join('–')),
-        el('span', { class: 'ie-badge ' + cls }, `Đúng ${ok}/${qs.length}`), el('span', { class: 'ie-muted ie-small' }, typeLabel(g.type))),
-      el('p', { class: 'ie-ritem-prompt', lang: 'en' }, g.stem || qs[0].prompt),
-      el('dl', { class: 'ie-ritem-ans' },
-        el('dt', {}, 'Em chọn'), el('dd', { class: 'ie-pair-mine' }, mine.length ? mine.map((c) => el('div', {}, withText(g, all[0], c))) : '(bỏ trống)'),
-        el('dt', {}, 'Đáp án (thứ tự bất kỳ)'), el('dd', {}, codes.map((c) => el('div', {}, el('strong', {}, c), ' – ', optText(g, all[0], c))))),
-      el('p', { class: 'ie-muted ie-small' }, 'Mỗi phương án đúng được 1 điểm, không phụ thuộc thứ tự em chọn.'),
-      codes.map((c) => {
-        const q = keyOf[c]; if (!q) return null;
-        return el('div', { class: 'ie-pair-explain', 'data-code': c }, el('p', { class: 'ie-explain' }, el('strong', {}, c + ': '), q.explanationVi || ''), this.evidenceRow(q));
-      }));
+    return pairCard({ g, qs, rows, answers: answers || this.a.answers, idPrefix: 'ie-r-', optText, withText, evidenceRow: (q) => this.evidenceRow(q, qs[0].number) });
   }
 
-  evidenceRow(q) {
+  evidenceRow(q, number = q.number) {
     const ev = q.evidence || {};
     if (!ev.quote) return null;
     const isContext = ev.role === 'context';
     return el('div', { class: 'ie-ev-row' },
-      el('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: () => this.showEvidence(q) }, isContext ? 'Xem đoạn liên quan' : 'Xem bằng chứng'),
+      el('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: (e) => { if (!this.ev.open({ pv: this.pv, ev: q.evidence, number, from: e.currentTarget })) toast('Không tìm thấy trích đoạn trong bài đọc.'); } }, isContext ? 'Xem đoạn liên quan' : 'Xem bằng chứng'),
       isContext ? el('p', { class: 'ie-muted ie-small' }, 'Đoạn liên quan: bài đọc không nêu thông tin cần để kết luận câu này. Đoạn được tô là nơi cần đối chiếu, không phải bằng chứng phủ định.') : null,
       ev.verification === 'auto_selected' ? el('p', { class: 'ie-muted ie-small ie-ev-auto' }, 'Trích đoạn gợi ý để tìm đúng đoạn văn, do máy chọn và chưa được giáo viên duyệt.') : null);
   }
@@ -616,22 +635,10 @@ class Review {
         el('dt', {}, 'Đáp án'), el('dd', {}, el('strong', {}, first), firstText && firstText !== first ? ' – ' + firstText : null,
           others.length ? el('span', { class: 'ie-muted' }, ' · chấp nhận: ' + others.join(', ')) : null)),
       row.status === 'over_limit' && g.limits ? el('p', { class: 'ie-alert ie-alert-warn' }, `Câu trả lời vượt giới hạn của đề: tối đa ${g.limits.maxWords} từ${g.limits.maxNumbers ? ' và ' + g.limits.maxNumbers + ' số' : ''}. Câu vượt giới hạn tính là sai.`) : null,
-      el('p', { class: 'ie-explain' }, q.explanationVi),
+      q.explanationVi ? el('p', { class: 'ie-explain' }, q.explanationVi) : null,
       q.keywords && q.keywords.length ? el('p', { class: 'ie-kw' }, el('span', { class: 'ie-muted' }, 'Từ khóa: '), q.keywords.map((k) => el('span', { class: 'ie-chip', lang: 'en' }, k))) : null,
-      q.paraphrases && q.paraphrases.length ? el('ul', { class: 'ie-para-list' }, q.paraphrases.map((p) => el('li', {}, el('span', { lang: 'en' }, p.text), ' ≈ ', el('span', { lang: 'en' }, p.equivalent)))) : null,
+      paraphraseList(q),
       this.evidenceRow(q));
-  }
-
-  showEvidence(q) {
-    const tabs = $('.ie-mtabs', this.app);
-    if (tabs && getComputedStyle(tabs).display !== 'none') { $('.ie-mtab[data-tab="passage"]', this.app).click(); }
-    const ok = this.pv.showEvidence(q.evidence);
-    if (!ok) { toast('Không tìm thấy trích đoạn trong bài đọc.'); return; }
-    let back = $('.ie-ev-back', this.app);
-    if (tabs && getComputedStyle(tabs).display !== 'none') {
-      if (!back) { back = el('button', { type: 'button', class: 'btn btn-sm ie-ev-back', onclick: () => { $('.ie-mtab[data-tab="questions"]', this.app).click(); back.remove(); const t = $('#ie-r-' + q.number, this.app); if (t) t.scrollIntoView({ block: 'center' }); } }, '← Quay lại câu ' + q.number); this.app.append(back); }
-      else back.textContent = '← Quay lại câu ' + q.number;
-    }
   }
 
   tab_vocab() {
@@ -641,7 +648,11 @@ class Review {
       el('thead', {}, el('tr', {}, ['Từ/cụm từ', 'Nghĩa (English)', 'Nghĩa tiếng Việt', 'Câu'].map((h) => el('th', { scope: 'col' }, h)))),
       el('tbody', {}, v.map((w) => el('tr', {},
         el('th', { scope: 'row', lang: 'en' }, w.term), el('td', { lang: 'en' }, w.meaningEn), el('td', {}, w.meaningVi),
-        el('td', {}, w.question ? el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => { this.filter = 'all'; this.show('review'); const t = $('#ie-r-' + w.question, this.app); if (t) { t.scrollIntoView({ block: 'center' }); t.classList.add('is-flash'); } } }, 'Câu ' + w.question) : ''))))));
+        el('td', {}, w.question ? el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => {
+          this.filter = 'all'; this.show('review');
+          const hit = allQuestions(ctx.lesson).find(({ q }) => q.number === w.question); if (hit) this.rv.show(hit.q.id);
+          const t = $('#ie-r-' + w.question, this.app); if (t) { scrollTo(this.rPane, t); t.classList.add('is-flash'); }
+        } }, 'Câu ' + w.question) : ''))))));
   }
 
   tab_words() {
