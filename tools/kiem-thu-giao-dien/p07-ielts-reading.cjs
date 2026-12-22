@@ -72,7 +72,7 @@ const JOBS = {
     await p.locator('.ie-ev-nav button:has-text("Về chỗ đang đọc")').click();
     check("Bài lẻ: quay lại đúng chỗ đang đọc", Math.abs(await top(p, ".ie-pane-passage") - 150) < 2, await top(p, ".ie-pane-passage"));
     // choose_two
-    await p.locator('.rn-filter[data-filter="wrong"]').click(); await p.locator('.ie-rv-bar .rn-step').first().click(); 
+    await p.locator('.rn-filter[data-filter="wrong"]').click(); await p.locator('.ie-rv-bar .rn-step').first().click();
     const num = pair.questions.map((q) => q.number).sort((a, b2) => a - b2).join("–"); await p.locator(`.rn-n:has-text("${num}")`).click();
     check("Bài lẻ: choose_two một thẻ, đúng 1, thiếu 0, sai 1", /Đúng 1\/2/.test(await p.locator(".ie-ritem").innerText()) && /Thiếu 0 · Sai 1/.test(await p.locator(".ie-ritem").innerText()));
     const counts = await p.locator(".rn-filter b").allInnerTexts(), sc = (await attempts(p))[0][1].result;
