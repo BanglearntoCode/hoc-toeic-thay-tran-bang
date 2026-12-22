@@ -13,6 +13,11 @@
 - Thêm Cambridge 17, 21…: chỉ cần thêm bài vào database 4 Section như hiện nay; đề Full Test tự xuất hiện đúng thứ tự.
 - Chấm: từng Section chấm bằng chính `tools/score.mjs` của database (qua `scoring.js`), rồi cộng thành /40. Đáp án lỗi / chưa xác minh → lượt "chưa chấm được", **không** ghi 0, không có band.
 - Chữa bài: dùng nguyên `ielts/listening/review-sync/` (transcript + cue của từng Section; mốc thời gian tính trong file audio của Section đó).
+- Khung chữa bài hai cột (dùng chung Section 1–4 và Full Test) nằm trong `ielts/listening/js/review/`:
+  `review-model.js` (nhóm câu, bộ lọc, đoạn trích transcript), `review-audio.js` (một thẻ audio cho mọi Section, nghe theo mốc),
+  `review-workspace.js` (giao diện hai cột), `result-shell.js` (trang kết quả gọn, bảng đáp án, địa chỉ `#cau-27`). CSS: `css/review-workspace.css`.
+  Khung này chỉ đọc lượt đã nộp: không ghi lịch sử, không đổi điểm, không gửi Google Sheets. Lượt thử lại chỉ nằm trong bộ nhớ trang.
+- Bộ lọc Chưa làm / Đánh dấu khi làm bài: `js/answer-filter.js`.
 
 ## 3. Kiểm tra dữ liệu
 ```

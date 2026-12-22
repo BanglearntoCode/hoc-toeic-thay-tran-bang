@@ -8,7 +8,7 @@ export const LS = window.ListeningUI;
 if (!document.querySelector('link[href*="listening-ui.css"]')) {
   const l = document.createElement('link');
   l.rel = 'stylesheet';
-  l.href = new URL('../../../assets/css/listening-ui.css?v=20261222a', import.meta.url).href;
+  l.href = new URL('../../../assets/css/listening-ui.css?v=20261222e', import.meta.url).href;
   document.head.append(l);
 }
 

@@ -197,11 +197,21 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
 .ls-app .lf-seq-cont { flex-shrink: 0; order: -1; }
 
 /* Bảng câu hỏi bên phải */
-.ls-app .il-nav { position: static; width: 228px; }
+.ls-app .il-nav { position: static; width: clamp(225px, 19vw, 380px); }   /* cột phải 18–22% màn hình */
 .ls-app .il-nav-inner { border: 0; border-radius: 0; padding: 14px; }
 .ls-app .il-nav-counts { font-size: 14px; }
 .ls-app .il-legend, .ls-app .ls-set-group .fs-legend { margin: 0; font-size: 14px; }
-.ls-app .fs-sheet { position: static; width: 252px; }
+.af { display: grid; gap: 8px; margin: 0 0 12px; }
+.af-row { display: flex; border: 1px solid var(--ls-line); border-radius: 10px; overflow: hidden; }
+.af-btn { flex: 1 1 auto; min-height: 36px; padding: 0 4px; border: 0; border-right: 1px solid var(--ls-line); background: #fff; color: var(--ls-ink); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.af-btn:last-child { border-right: 0; }
+.af-btn[aria-pressed="true"] { background: var(--ls-ink); color: #fff; }
+.af-btn:disabled { color: #98A2B3; cursor: default; }
+.ls-app .af-next { min-height: 38px; margin: 0; padding: 4px 10px; font-size: 14px; }
+.ls-app .af-next:disabled { opacity: .5; }
+/* Lọc: số còn lại giữ nguyên chỗ để mắt không phải tìm lại */
+[data-filter="todo"] :is(.il-nav-n, .fs-n).is-answered, [data-filter="flag"] :is(.il-nav-n, .fs-n):not(.is-flagged) { visibility: hidden; }
+.ls-app .fs-sheet { position: static; width: clamp(225px, 19vw, 380px); }
 .ls-app .fs-sheet-inner { max-height: none; overflow: visible; border: 0; border-radius: 0; padding: 10px 14px; }
 .ls-app .fs-sheet-part { font-size: 13px; }
 .ls-app .fs-sheet-counts dt { font-size: 13px; }
@@ -247,19 +257,6 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
 .ls-app .il-res-big { font-size: 24px; }
 .ls-app .il-res-name { font-size: 17px; font-weight: 700; color: var(--ls-ink); margin: 0 0 4px; }
 .ls-app .il-review .il-paper { max-width: none; padding: 4px 0; }
-.ls-app .il-review-player { display: flex; align-items: center; margin: 0; border: 0; border-radius: 0; }
-.ls-app .il-review-player .il-player { flex: 1 1 0; min-width: 0; padding: 5px 0 5px var(--ls-pad); }
-.ls-app .ilr-bar { flex: 0 0 auto; flex-wrap: nowrap; padding: 0 var(--ls-pad) 0 12px; border: 0; }
-.ls-app .ilr-bar-main { flex-wrap: nowrap; }
-.ls-app .ilr-status { flex: 0 1 auto; min-height: 0; max-width: 210px; font-size: 13px; line-height: 1.3; }
-.ls-app .ilr-cont { white-space: nowrap; }
-.ls-app .ilr-loop { white-space: nowrap; font-size: 14px; }
-.ls-app .lf-ab { position: relative; display: block; padding: 0 0 0 10px; font-size: 14px; }
-.ls-app .lf-ab summary { display: flex; align-items: center; min-height: 38px; padding: 0 10px; border: 1px solid var(--ls-line); border-radius: 10px; cursor: pointer; white-space: nowrap; list-style: none; }
-.ls-app .lf-ab summary::-webkit-details-marker { display: none; }
-.ls-app .lf-ab-lb { margin: 0; color: var(--ls-ink); font-weight: 600; }
-.ls-app .lf-ab-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 4; display: flex; gap: 6px; padding: 8px; background: #fff; border: 1px solid var(--ls-line); border-radius: 12px; box-shadow: 0 12px 28px rgba(16, 24, 40, .16); }
-.ls-app .lf-ab-pop .btn { white-space: nowrap; }
 
 /* ================= 9. Màn hình hẹp ================= */
 @media (max-width: 1099px) {
@@ -314,14 +311,13 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
 @media (prefers-reduced-motion: reduce) { .ls-app * { scroll-behavior: auto !important; } }
 
 /* IELTS: màn hình hẹp. Bảng câu hỏi xuống thanh dưới; Answer Sheet thu gọn, mở nổi lên khi cần */
-@media (max-width: 1240px) {
-  .ls-app .ilr-status:not(.is-err) { display: none; }
-}
 @media (max-width: 960px) {
   .ls-app { grid-template-areas: "head head" "player player" "notice notice" "main main" "aside aside" "bottom bottom"; grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; }
   .ls-aside { border-left: 0; border-top: 1px solid var(--ls-line); }
   .ls-app.is-keyboard .ls-aside { display: none; }
   .ls-app .il-nav { width: auto; }
+  .il-nav .af { display: none; }
+  .fs-sheet .af { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 8px; }
   .ls-app .il-nav-inner { display: flex; align-items: center; gap: 6px; padding: 6px var(--ls-pad) calc(6px + env(safe-area-inset-bottom, 0px)); box-shadow: none; }
   .ls-app .il-nav-grid { flex: 1 1 auto; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; padding: 0; overflow: visible; }
   .ls-app .il-nav-n { min-width: 0; min-height: 42px; padding: 0; }
@@ -340,15 +336,6 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
   .ls-app .fs-n { min-width: 0; min-height: 40px; padding: 0; }
   .ls-app .fs-sheet-counts { margin-top: 8px; justify-content: space-between; }
   .ls-app .il-paper { padding: 14px 16px; }
-}
-@media (max-width: 1000px) {   /* chữa bài: audio một hàng, tab Câu hỏi / Transcript một hàng */
-  .ls-app .il-review-player { flex-wrap: wrap; }
-  .ls-app .il-review-player .il-player { flex: 1 1 100%; padding-right: var(--ls-pad); }
-  .ls-app .ilr-bar { flex: 1 1 0; min-width: 0; gap: 6px; padding: 0 0 5px var(--ls-pad); }
-  .ls-app .il-review-player > .ilr-bar:last-child:not(.lf-ab ~ *) { padding-right: var(--ls-pad); }
-  .ls-app .ilr-bar-main { justify-content: flex-end; }
-  .ls-app .lf-ab { order: 3; padding: 0 var(--ls-pad) 5px 8px; }
-  .ls-app .lf-ab-pop { right: var(--ls-pad); }
 }
 @media (max-width: 760px) {
   .ls-wide, .ls-app .lf-tab-range, .lf-top-clock .lf-h-lb { display: none; }
@@ -371,13 +358,6 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
   .ls-app .lf-seq.is-mock .il-ab-sm { order: 1; }
   .ls-app .lf-seq.is-mock .il-seek { min-width: 24px; }
   .ls-app .il-player-msg:not(:has(.btn:not([hidden]))) { position: absolute; right: var(--ls-pad); bottom: 0; max-width: 70%; padding: 0 6px; background: #fff; }
-  /* Chữa bài: trình phát gọn trong một hàng (nghe lại từ đầu = kéo thanh tua; tắt tiếng = phím máy) */
-  .ls-app .il-review-player .il-player-main { flex-wrap: nowrap; }
-  .ls-app .il-review-player .il-player-btns > .il-ab:first-child, .ls-app .il-review-player .il-ab-sm { display: none; }
-  .ls-app .il-review-player .lf-seq-sec { display: none; }
-  .ls-app .il-review-player .il-player-track { order: 0; flex: 1 1 60px; gap: 6px; }
-  .ls-app .il-review-player .il-player-times { font-size: 13px; }
-  .ls-app .il-review-player .il-seek { min-width: 40px; }
   .ls-app .il-paper { padding: 12px 12px 16px; }
   .ls-app .il-input, .ls-app .il-select { min-height: 42px; }
   .ls-app .il-opt { min-height: 42px; align-items: center; }
@@ -388,7 +368,6 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
   .ls-app .lf-tab-prog::before { content: none; }
   .ls-app .lf-tab-live { position: absolute; top: 1px; right: 1px; margin: 0; }
   .ls-app .lf-tab-live .il-ico { width: 12px; height: 12px; }
-  .ls-app .ilr-tab { padding: 4px 10px; font-size: 13px; }
   .ls-app .lf-tabs-tools { width: auto; margin: 0; }
   .ls-app .lf-tabs-tools .btn { min-height: 42px; padding: 4px 9px; font-size: 13px; }
   .ls-app .lf-back { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: #fff; box-shadow: 0 4px 16px rgba(16, 24, 40, .2); }
