@@ -19,6 +19,7 @@ import { gradeFullTest, ScoreError } from './full-grading.js';
 import { FULL_CONFIG as CFG } from './full-config.js';
 import { store, sync, listHref, examHref, resultHref, modeLabel } from './full-shared.js';
 import { createAnswerSheet } from '../../../js/full-test/answer-sheet.js';
+import { createAnswerFilter } from '../answer-filter.js?v=20261222c';
 import { newAttemptId } from '../../../js/full-test/attempt-store.mjs';
 
 const root = document.getElementById('il-root');
@@ -134,7 +135,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     startSection: draft ? draft.playingSection : 1, startTime: draft ? draft.audioCurrentTime : 0, rate: draft ? draft.audioRate : 1,
     rates: CFG.PRACTICE_RATES, seekStep: CFG.SEEK_STEP, throttleMs: CFG.SAVE_THROTTLE_MS,
     volume: Number.isFinite(prefs.volume) ? prefs.volume : 1, muted: !!prefs.muted,
-    onSection: (s) => { paintTabs(); if (st.autoFollow) view(s, { top: true }); },
+    onSection: (s) => { paintTabs(); if (st.autoFollow) view(s); },
     onTick: () => { paintHeader(); },
     onProgress: (_, force) => { if (force) saveNow(); else scheduleSave(); },
     onAllEnded: () => { if (mock) startReview(); paintHeader(); saveNow(); },
@@ -149,7 +150,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     const b = el('button', { type: 'button', role: 'tab', class: 'lf-tab', id: 'lf-tab-' + p.section, 'aria-controls': 'lf-panel-' + p.section, 'data-s': p.section },
       el('span', { class: 'lf-tab-name' }, 'S', el('span', { class: 'ls-wide' }, 'ection '), String(p.section)), el('span', { class: 'lf-tab-range' }, ` · ${lo}–${hi}`),
       el('span', { class: 'lf-tab-prog' }), el('span', { class: 'lf-tab-live', 'aria-hidden': 'true' }, svgIcon('vol')));
-    b.addEventListener('click', () => view(p.section, { top: true }));
+    b.addEventListener('click', () => view(p.section));
     return [p.section, b];
   }));
   const followIn = el('input', { type: 'checkbox', id: 'lf-follow', checked: st.autoFollow });
@@ -159,8 +160,8 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   const tabBar = el('div', { class: 'lf-tabs-bar' },
     el('div', { class: 'lf-tabs', role: 'tablist', 'aria-label': 'Các Section' }, [...tabs.values()]),
     el('div', { class: 'lf-tabs-tools' }, backBtn, sheetBtn));
-  followIn.addEventListener('change', () => { st.autoFollow = followIn.checked; saveNow(); if (st.autoFollow) view(seq.section, { top: true }); });
-  backBtn.addEventListener('click', () => view(seq.section, { top: true }));
+  followIn.addEventListener('change', () => { st.autoFollow = followIn.checked; saveNow(); if (st.autoFollow) view(seq.section); });
+  backBtn.addEventListener('click', () => view(seq.section));
   // Bàn phím trên thanh tab: ← → chuyển tab
   tabBar.addEventListener('keydown', (e) => {
     if (!e.target.classList.contains('lf-tab') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
@@ -195,6 +196,8 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     parts: parts.map((p) => ({ part: p.section, label: `Section ${p.section}`, numbers: allNumbers.filter((n) => partOf.get(n) === p.section) })),
     onPick: (n) => { toggleSheet(false); goTo(n); }, hasSets,
   });
+  const sheetFilter = createAnswerFilter({ sheet: sheet.el, numbers: allNumbers, goTo: (n) => { toggleSheet(false); goTo(n); } });
+  sheet.el.querySelector('.fs-sheet-title').after(sheetFilter.el);
   tabBar.querySelector('.lf-tabs-tools').insertBefore(flagBtn, sheetBtn);
   const legend = sheet.el.querySelector('.fs-legend');   // chú thích màu nằm trong menu cài đặt
 
@@ -236,13 +239,16 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   app.el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.el.classList.contains('is-sheet-open')) { toggleSheet(false); sheetBtn.focus(); } });
 
   // ---------- Hiển thị ----------
-  function view(s, { top = false } = {}) {
+  const scrollOf = new Map();     // vị trí đang đọc của từng Section: quay lại thì về đúng chỗ cũ
+  function view(s) {
     if (!tabs.has(s)) return;
+    const moved = s !== st.viewing;
+    if (moved) scrollOf.set(st.viewing, app.main.scrollTop);
     st.viewing = s;
     panels.forEach((p, i) => { p.hidden = parts[i].section !== s; });
     for (const [k, b] of tabs) { b.setAttribute('aria-selected', String(k === s)); b.tabIndex = k === s ? 0 : -1; b.classList.toggle('is-view', k === s); }
     paintTabs();
-    if (top) app.scrollTop();
+    if (moved) app.main.scrollTop = scrollOf.get(s) || 0;
     scheduleSave();
   }
   function paintTabs() {
@@ -278,6 +284,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   function refreshSheet() {
     const s = sheetState();
     sheet.update(s);
+    sheetFilter.update(s);
     progEl.textContent = `${s.answered.size}/${allNumbers.length}`;
     const cur = st.current;
     flagBtn.disabled = cur == null || st.locked;

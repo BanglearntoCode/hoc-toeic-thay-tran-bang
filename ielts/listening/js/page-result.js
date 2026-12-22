@@ -2,10 +2,9 @@
 import { el } from '../../js/ui.js';
 import { loadTest, loadAnswers, DataError } from './data-loader.js';
 import * as PS from './progress-storage.js';
-import { renderResult } from './result-renderer.js?v=20261222a';
+import { renderResult } from './result-renderer.js?v=20261222c';
 import { guard, qp, sectionHref, practiceHref, bookLabel } from './common.js';
 import * as Sync from './result-sync.js';
-import { LS } from './focus-ui.js';
 
 const root = document.getElementById('il-root');
 
@@ -30,8 +29,7 @@ async function page() {
   const answers = await loadAnswers(meta);    // đáp án chỉ tải khi xem kết quả
   Sync.startSync();                           // tiếp tục gửi lần nộp vừa xếp hàng ở trang làm bài (nếu đã bật)
   const notice = attempt.status === 'scored' ? syncStatusEl(attempt.attemptId, learner) : null;
-  root.replaceChildren(renderResult({ sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history, notice }));
-  if (location.hash === '#il-review') LS.scrollQuestionIntoVisibleArea(document.getElementById('il-review'), { smooth: false });
+  renderResult({ root, sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history, notice });
 }
 
 /** Trạng thái gửi kết quả của lần nộp đang xem: đã gửi / đang chờ / chỉ lưu máy / lỗi (có nút Gửi lại). */

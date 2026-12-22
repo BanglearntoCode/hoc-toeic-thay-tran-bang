@@ -212,8 +212,6 @@
 .il-review-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .il-switch { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; }
 .il-switch input { width: 18px; height: 18px; accent-color: var(--red); }
-.il-review-player { border: 1px solid var(--border); border-radius: 12px; margin: 10px 0 14px; background: #fff; }
-.il-review-player .il-player { padding: 8px 10px; }
 .il-review .il-paper { border: 0; padding: 4px 0; max-width: none; }
 .il-rgap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; white-space: normal; padding: 2px 6px 2px 2px; border-radius: 8px; border: 1.5px solid #cfd4dc; background: #f9fafb; line-height: 1.4; }
 .il-rgap.is-correct { border-color: var(--il-ok); background: var(--il-ok-soft); } .il-rgap.is-correct .il-qnum { background: var(--il-ok); }

@@ -7,7 +7,8 @@ import { LS, questionBlocks, jumpToQuestion } from './focus-ui.js';
 import { createTimer } from './timer.js';
 import * as PS from './progress-storage.js';
 import { gradeAttempt, answeredNumbers, fillStatus, ScoreError } from './scoring.js';
-import { renderResult } from './result-renderer.js?v=20261222a';
+import { createAnswerFilter } from './answer-filter.js?v=20261222c';
+import { renderResult } from './result-renderer.js?v=20261222c';
 import * as Sync from './result-sync.js';
 import { chooseProfile } from '../../js/profile.js';
 import { LISTENING_CONFIG as CFG } from './config.js';
@@ -90,6 +91,8 @@ async function page() {
       el('div', { class: 'il-nav-grid' }, [...navBtns.values()]),
       countsEl,
       el('div', { class: 'il-nav-tools' }, flagBtn)));
+  const navFilter = createAnswerFilter({ sheet: nav, numbers, goTo: (n) => goTo(n) });
+  nav.firstChild.prepend(navFilter.el);
   const legend = el('ul', { class: 'il-legend', 'aria-label': 'Chú thích màu' },
     el('li', {}, el('i', { class: 'is-blank' }), 'Chưa trả lời'),
     el('li', {}, el('i', { class: 'is-answered' }), 'Đã trả lời'),
@@ -147,6 +150,7 @@ async function page() {
     const un = numbers.length - ans.size;
     countsEl.replaceChildren(el('span', {}, 'Đã trả lời: ', el('strong', {}, `${ans.size}/${numbers.length}`)), el('span', {}, 'Chưa trả lời: ', el('strong', {}, String(un))), el('span', {}, 'Đánh dấu: ', el('strong', {}, String(st.flags.size))));
     const cur = st.current;
+    navFilter.update({ answered: ans, flagged: st.flags, current: cur });
     flagBtn.disabled = cur == null;
     flagBtn.setAttribute('aria-pressed', cur != null && st.flags.has(cur) ? 'true' : 'false');
     const flagLabel = cur == null ? 'Chọn một câu để đánh dấu' : st.flags.has(cur) ? `Bỏ đánh dấu câu ${cur}` : `Đánh dấu xem lại câu ${cur}`;
@@ -283,13 +287,13 @@ async function page() {
     if (!pending) Sync.flushNow();   // ở lại trang này nên gửi ngay tại đây
     player.destroy();
     document.body.classList.remove('il-body-app');
-    root.replaceChildren(renderResult({
-      sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history: [attempt],
+    renderResult({
+      root, sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history: [attempt],
       notice: el('div', {}, el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, pending
         ? 'Bài này chưa đủ dữ liệu đáp án để chấm nên không có điểm và lượt này không được lưu vào lịch sử. Bài làm của em vẫn được giữ trên máy để làm tiếp.'
         : 'Trình duyệt không cho lưu dữ liệu nên kết quả này chỉ xem được bây giờ (không có trong lịch sử).'),
       pending ? null : syncStatusEl(attempt.attemptId, learner, syncSt)),
-    }));
+    });
   }
 
   refresh();

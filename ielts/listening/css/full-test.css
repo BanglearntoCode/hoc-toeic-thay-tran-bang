@@ -277,9 +277,6 @@ body[data-page^="full-test"] [hidden], .il-full [hidden] { display: none !import
 .lf-rtabs { margin: 10px 0; }
 .lf-review-src { margin: 0 0 6px; }
 .lf-review-sec { border: 0; padding: 0; box-shadow: none; }
-.lf-review-sec .il-review-player { position: sticky; top: 0; z-index: 20; background: #fff; }
-.lf-ab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 2px 10px 6px; font-size: .88rem; }
-.lf-ab-lb { color: var(--muted); margin-right: 4px; }
 .lf-res-pending { border-left: 4px solid var(--warn); }
 .lf-hist ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
 .lf-hist li.is-current a { font-weight: 800; }
