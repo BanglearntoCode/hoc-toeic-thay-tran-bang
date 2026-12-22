@@ -312,3 +312,14 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 }
 @media (prefers-reduced-motion: reduce) { .ie-ritem.is-flash { animation: none; } .ie-toast { transition: none; } }
 @media print { .ie-qnav, .ie-topbar .ie-top-tools, .ie-mtabs { display: none; } .ie-app { height: auto; display: block; } .ie-pane { overflow: visible; } }
+
+/* Hình minh họa của nhóm câu (g.diagram, ví dụ Cambridge 16 Test 4 Passage 1) – bấm để phóng to */
+.ie-diagram { margin: 8px 0 14px; }
+.ie-diagram-zoom { display: block; padding: 0; border: 1px solid var(--border, #e5e7eb); border-radius: 10px; background: #fff; cursor: zoom-in; max-width: 100%; overflow: hidden; }
+.ie-diagram-zoom img { display: block; max-width: 100%; max-height: 340px; width: auto; height: auto; margin: 0 auto; }
+.ie-diagram.is-zoomed .ie-diagram-zoom { cursor: zoom-out; overflow: auto; }
+.ie-diagram.is-zoomed .ie-diagram-zoom img { max-height: none; max-width: none; width: min(1400px, 200%); }
+.ie-diagram figcaption { margin-top: 4px; }
+/* Câu hai ô (splitFields = 2) */
+.ie-blank-input.is-second { border-left: 1px solid #9aa3af; border-radius: 8px; }
+.ie-split-note { white-space: nowrap; }

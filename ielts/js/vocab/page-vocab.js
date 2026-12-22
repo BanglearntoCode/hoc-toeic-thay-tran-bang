@@ -14,10 +14,12 @@ import * as L from './logic.js';
 import * as SP from './speech.js';
 import * as VS from './vsync.js';
 import * as S from '../store.js';
-import * as C from '../catalog.js?v=20261220j1';
+import * as C from '../catalog.js?v=20261222p1';
 import { chooseProfile, profileBar } from '../profile.js';
 import { el, $, $$, modal, toast, errorCard, param, fmtDate, fmtDuration } from '../ui.js';
 const { loadCourse, findSkill, loadPassage, loadLesson } = C;
+/** replaceChildren bỏ qua null/false (replaceChildren gốc in chữ "null" ra màn hình). */
+const fill = (host, ...nodes) => host.replaceChildren(...nodes.flat(Infinity).filter((n) => n != null && n !== false));
 // catalog.js có ?v= để lấy bản mới sau mỗi lần sửa; import namespace để trang không trắng nếu trình duyệt còn giữ bản cũ trong cache.
 
 const root = document.getElementById('ie-root');
@@ -34,7 +36,7 @@ const onCleanup = (f) => cleanups.push(f);
 function setView(...nodes) {
   cleanups.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); cleanups = [];
   SP.stop();
-  root.replaceChildren(storageBar(), ...nodes, el('p', { class: 'ie-muted ie-small iv-device-note' },
+  fill(root, storageBar(), ...nodes, el('p', { class: 'ie-muted ie-small iv-device-note' },
     'Tiến độ từ vựng được lưu trên thiết bị này (theo hồ sơ học sinh), không tự đồng bộ sang máy khác.'));
 }
 function storageBar() {
@@ -94,23 +96,23 @@ const contextHref = (ref, lid, attemptId, item) => lessonHref(ref, lid, `&view=r
 
 // ---------- Khởi động ----------
 async function boot() {
-  root.replaceChildren(el('div', { class: 'ie-card ie-loading', role: 'status' }, 'Đang tải từ vựng…'));
+  fill(root, el('div', { class: 'ie-card ie-loading', role: 'status' }, 'Đang tải từ vựng…'));
   try { [dict, cfg] = await Promise.all([D.loadDictionary(), D.loadConfig()]); }
   catch (e) {
     const back = LID ? el('p', {}, 'Phần Reading vẫn dùng bình thường: ', el('a', { href: 'reading.html' }, 'về IELTS Reading'), '.') : el('p', {}, el('a', { href: 'reading.html' }, 'Về IELTS Reading'));
-    return root.replaceChildren(errorCard(e instanceof D.VocabError ? e.message : 'Lỗi không xác định khi tải từ vựng.', boot), back);
+    return fill(root, errorCard(e instanceof D.VocabError ? e.message : 'Lỗi không xác định khi tải từ vựng.', boot), back);
   }
   profile = S.activeProfile();
   if (!profile) profile = await chooseProfile({ reason: 'Em nhập họ tên và chọn lớp để lưu tiến độ từ vựng của riêng em trên máy này.' });
   if (!profile) {
-    return root.replaceChildren(el('div', { class: 'ie-card' }, el('p', {}, 'Em cần nhập họ tên và lớp để lưu tiến độ học từ.'),
+    return fill(root, el('div', { class: 'ie-card' }, el('p', {}, 'Em cần nhập họ tên và lớp để lưu tiến độ học từ.'),
       el('div', { class: 'ie-btn-row' }, el('button', { class: 'btn', type: 'button', onclick: boot }, 'Nhập thông tin'), el('a', { class: 'btn btn-ghost', href: 'reading.html' }, 'Về Reading'))));
   }
   cards = await DB.cardsOf(profile.id);
   VS.start();
   try { await route(); }
   catch (e) {
-    root.replaceChildren(errorCard(e instanceof D.VocabError ? e.message : 'Lỗi khi mở phần từ vựng: ' + (e && e.message), () => boot()),
+    fill(root, errorCard(e instanceof D.VocabError ? e.message : 'Lỗi khi mở phần từ vựng: ' + (e && e.message), () => boot()),
       el('p', {}, el('a', { href: 'reading.html' }, 'Về IELTS Reading')));
     if (!(e instanceof D.VocabError)) console.warn(e);
   }
@@ -143,7 +145,7 @@ function speakBtn(text, label = 'Phát âm') {
 function wordHead(w) {
   return el('div', { class: 'iv-word-head' },
     el('span', { class: 'iv-lemma', lang: 'en' }, w.lemma),
-    el('span', { class: 'iv-pos' }, w.pos + ' · ' + L.posLabel(w.pos)),
+    el('span', { class: 'iv-pos' }, (w.pos ? w.pos + ' · ' + L.posLabel(w.pos) : '')),
     w.ipaGB ? el('span', { class: 'iv-ipa', lang: 'en-GB' }, w.ipaGB) : null,
     w.levelEstimate ? el('span', { class: 'ie-badge iv-level', title: 'Mức CEFR gợi ý, chỉ để tham khảo' }, w.levelEstimate + ' (tham khảo)') : null);
 }
@@ -244,7 +246,7 @@ function runMcq(host, qs, sess, { save, onDone, label }) {
       if (sess.idx >= qs.length - 1) { next.disabled = true; await onDone(); return; }
       sess.idx = i + 1; await save(); draw(); focusQ(host);
     } }, i >= qs.length - 1 ? 'Xem kết quả' : 'Câu tiếp →');
-    host.replaceChildren(
+    fill(host,
       el('p', { class: 'iv-progress' }, `${label || 'Câu'} ${i + 1}/${qs.length}`, el('span', { class: 'iv-bar', 'aria-hidden': 'true' }, el('span', { style: `width:${Math.round((Object.keys(sess.answers).length / qs.length) * 100)}%` }))),
       mcq(q, { chosen, locked, onLock: async (optId) => { sess.answers[q.id] = optId; await save(); draw(); } }),
       locked ? el('div', { class: 'ie-btn-row' }, next) : null);
@@ -301,7 +303,7 @@ async function viewLearn(kind) {
       await save(); delete host.dataset.busy; draw(); focusQ(host);
     };
     const c = card(w.id);
-    host.replaceChildren(
+    fill(host,
       el('p', { class: 'iv-progress' }, `Nhóm ${sess.gi + 1}/${sess.groups.length} · Thẻ ${sess.ci + 1}/${group.length}`,
         el('span', { class: 'iv-bar', 'aria-hidden': 'true' }, el('span', { style: `width:${Math.round(((sess.ci) / group.length) * 100)}%` }))),
       el('article', { class: 'iv-card-full', 'aria-label': 'Thẻ từ' },
@@ -325,7 +327,7 @@ async function viewLearn(kind) {
     if (!sess.mini) { sess.mini = { items: L.miniQuiz(group, bank, Math.min(5, group.length)), answers: {}, idx: 0 }; await save(); }
     const qs = L.thaw(sess.mini.items.map((x) => ({ qid: x.qid, order: x.order })), bank);
     const box = el('div');
-    host.replaceChildren(el('h3', { class: 'ie-h3' }, `Mini quiz nhóm ${sess.gi + 1}`), el('p', { class: 'ie-muted ie-small' }, '5 từ khác nhau trong nhóm vừa học. Chỉ xem đáp án sau khi chốt.'), box);
+    fill(host, el('h3', { class: 'ie-h3' }, `Mini quiz nhóm ${sess.gi + 1}`), el('p', { class: 'ie-muted ie-small' }, '5 từ khác nhau trong nhóm vừa học. Chỉ xem đáp án sau khi chốt.'), box);
     runMcq(box, qs, sess.mini, { save, label: 'Câu', onDone: async () => {
       const correct = qs.filter((q) => L.isCorrect(q, sess.mini.answers[q.id])).length;
       if (!sess.miniResults[sess.gi]) { // chỉ ghi một lần dù tải lại trang
@@ -333,7 +335,7 @@ async function viewLearn(kind) {
         for (const q of qs) await markQuiz(q.wordId, L.isCorrect(q, sess.mini.answers[q.id]), LID);
       }
       const last = sess.gi >= sess.groups.length - 1;
-      host.replaceChildren(
+      fill(host,
         el('div', { class: 'iv-result' }, el('span', { class: 'ie-score-big' }, `${correct}/${qs.length}`), el('span', {}, ' câu mini quiz đúng')),
         el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn', onclick: async () => {
           if (last) await finishLearn(); else { sess.gi++; sess.ci = 0; sess.phase = 'cards'; sess.mini = null; await save(); }
@@ -354,7 +356,7 @@ async function viewLearn(kind) {
   async function drawDone() {
     const ref = await readingRef(LID).catch(() => null);
     const r = sess.report || {};
-    host.replaceChildren(
+    fill(host,
       el('div', { class: 'ie-alert ie-alert-ok' }, `Em đã học xong ${r.studied} từ. Tự nhận đã biết ${r.remembered}, cần ôn ${r.needReview}. Mini quiz đúng ${sess.result.correct}/${sess.result.total}.`),
       el('p', { class: 'ie-muted ie-small' }, VS.label(VS.stateOf(sess.sessionId))),
       el('div', { class: 'ie-btn-row' }, el('a', { class: 'btn', href: href('quiz') }, 'Làm Quiz trước đọc'), el('a', { class: 'btn btn-outline', href: href('flash') }, 'Flashcard'),
@@ -403,7 +405,7 @@ async function viewQuiz() {
   const drawResult = async (qs) => {
     const r = sess.result, ref = await readingRef(LID).catch(() => null);
     const wrong = qs.filter((q) => r.wrongQids.includes(q.id));
-    host.replaceChildren(
+    fill(host,
       el('div', { class: 'iv-result' }, el('span', { class: 'ie-score-big iv-q-title', tabindex: -1 }, `${r.correct}/${r.total}`), el('span', {}, sess.parentId ? ' câu luyện lại đúng' : ' câu đúng')),
       el('p', { class: 'ie-muted ie-small' }, VS.label(VS.stateOf(sess.sessionId))),
       ...(wrong.length ? [el('h3', { class: 'ie-h3' }, 'Câu chưa đúng'), el('ol', { class: 'iv-wrong-list' }, wrong.map((q) => el('li', {},
@@ -495,7 +497,7 @@ async function viewReview(attemptId) {
         step.kind === 1 ? el('p', { class: 'iv-source', lang: 'en' }, item.review.prompt.split('____').flatMap((part, k, arr) => k < arr.length - 1 ? [part, el('span', { class: 'iv-gap', 'aria-label': 'chỗ trống' }, '_____')] : [part])) : null,
         step.kind === 1 && n > 1 ? el('p', { class: 'ie-alert ie-alert-warn' }, `Câu này có ${n} chỗ trống cùng một từ. Em nhập một lần, đáp án áp dụng cho tất cả ${n} ô.`) : null,
         step.kind === 1 ? el('p', { class: 'ie-muted ie-small' }, 'Gợi ý nghĩa: ' + w.meaningVi) : null,
-        step.kind === 4 ? el('dl', { class: 'iv-details' }, el('div', { class: 'iv-row' }, el('dt', {}, 'Nghĩa'), el('dd', {}, el('strong', {}, w.meaningVi))), el('div', { class: 'iv-row' }, el('dt', {}, 'Từ loại'), el('dd', {}, w.pos + ' · ' + L.posLabel(w.pos))),
+        step.kind === 4 ? el('dl', { class: 'iv-details' }, el('div', { class: 'iv-row' }, el('dt', {}, 'Nghĩa'), el('dd', {}, el('strong', {}, w.meaningVi))), el('div', { class: 'iv-row' }, el('dt', {}, 'Từ loại'), el('dd', {}, (w.pos ? w.pos + ' · ' + L.posLabel(w.pos) : ''))),
           ex ? el('div', { class: 'iv-row' }, el('dt', {}, 'Ví dụ'), el('dd', { lang: 'en' }, ex)) : null) : null,
         el('label', { for: 'iv-type', class: 'ie-label' }, step.kind === 1 ? 'Từ cần điền (đúng dạng trong câu)' : 'Từ gốc (lemma)'),
         el('div', { class: 'iv-type-row' }, input, go),
@@ -504,7 +506,7 @@ async function viewReview(attemptId) {
       const q = optionsQ(step, step.kind === 2 ? 'en_vi' : 'paraphrase');
       body = [mcq(q, { chosen: ans && ans.value, locked: !!ans, title: ' ', promptNode: markSentence(item), onLock: (id) => commit(id, L.isCorrect(q, id)) })];
     }
-    host.replaceChildren(
+    fill(host,
       el('p', { class: 'iv-progress' }, `Phần ${step.kind}/4 · Câu ${i + 1}/${sess.steps.length}`),
       el('h3', { class: 'ie-h3 iv-q-title', tabindex: -1 }, PART[step.kind]),
       step.kind !== prevKind ? el('p', { class: 'ie-muted ie-small' }, 'Bắt đầu phần ' + step.kind + '.') : null,
@@ -524,7 +526,7 @@ async function viewReview(attemptId) {
   }
   function drawDone() {
     const r = sess.result;
-    host.replaceChildren(
+    fill(host,
       el('div', { class: 'iv-result' }, el('span', { class: 'ie-score-big iv-q-title', tabindex: -1 }, `${r.correct}/${r.total}`), el('span', {}, sess.parentId ? ' từ ôn lại đúng' : ' câu ôn đúng')),
       el('table', { class: 'ie-type-table' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Phần'), el('th', { scope: 'col' }, 'Đúng'))),
         el('tbody', {}, r.byPart.filter((p) => p.total).map((p) => el('tr', {}, el('th', { scope: 'row' }, p.part + '. ' + PART[p.part]), el('td', {}, `${p.correct}/${p.total}`))))),
@@ -584,7 +586,7 @@ async function viewFlash() {
     clearInterval(waitT);
     const list = L.filterDeck(await entries(), cards, f);
     if (!list.length) {
-      deckHost.replaceChildren(el('div', { class: 'ie-alert ie-alert-warn' }, f.status === 'due' ? 'Chưa có thẻ nào đến hạn. Em có thể học tự do trong lúc chờ.' : 'Không có thẻ nào khớp bộ lọc.',
+      fill(deckHost, el('div', { class: 'ie-alert ie-alert-warn' }, f.status === 'due' ? 'Chưa có thẻ nào đến hạn. Em có thể học tự do trong lúc chờ.' : 'Không có thẻ nào khớp bộ lọc.',
         el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn btn-sm', onclick: () => { f.status = 'all'; $('#iv-f-status').value = 'all'; start(); } }, 'Học tự do (tất cả thẻ)'))));
       return;
     }
@@ -603,7 +605,7 @@ async function viewFlash() {
     if (i < 0) {
       const at = Math.min(...queue.map((q) => q.notBefore));
       const tick = () => { const s = Math.max(0, Math.ceil((at - Date.now()) / 1000)); const t = $('.iv-wait-count', deckHost); if (t) t.textContent = s + ' giây'; if (s <= 0) next(); };
-      deckHost.replaceChildren(el('div', { class: 'ie-alert ie-alert-warn iv-wait' }, `Còn ${queue.length} thẻ “Again” sẽ quay lại lúc ${new Date(at).toLocaleTimeString('vi-VN')} (sau `, el('span', { class: 'iv-wait-count' }, ''), ').',
+      fill(deckHost, el('div', { class: 'ie-alert ie-alert-warn iv-wait' }, `Còn ${queue.length} thẻ “Again” sẽ quay lại lúc ${new Date(at).toLocaleTimeString('vi-VN')} (sau `, el('span', { class: 'iv-wait-count' }, ''), ').',
         el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn btn-sm', onclick: () => { queue.forEach((q) => { q.notBefore = 0; }); next(); } }, 'Học luôn (tự do)'), el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: () => finish() }, 'Kết thúc phiên'))));
       tick(); waitT = setInterval(tick, 1000);
       return;
@@ -617,7 +619,7 @@ async function viewFlash() {
       case 'vi_en': return [el('p', { class: 'iv-front-label' }, 'Từ tiếng Anh nào có nghĩa:'), el('p', { class: 'iv-front-main' }, w.meaningVi), el('p', { class: 'iv-pos' }, L.posLabel(w.pos))];
       case 'def': return [el('p', { class: 'iv-front-label' }, 'Từ nào khớp với diễn giải:'), el('p', { class: 'iv-front-main', lang: 'en' }, w.definitionEn), el('p', { class: 'iv-pos' }, L.posLabel(w.pos))];
       case 'listen': return [el('p', { class: 'iv-front-label' }, 'Nghe và đoán từ:'), el('button', { type: 'button', class: 'btn iv-listen', onclick: (ev) => { ev.stopPropagation(); SP.speak(w.audio && w.audio.text || w.lemma); } }, '🔊 Nghe'), el('p', { class: 'iv-pos' }, L.posLabel(w.pos))];
-      default: return [el('p', { class: 'iv-front-label' }, 'Nghĩa của từ:'), el('p', { class: 'iv-front-main', lang: 'en' }, w.lemma), el('p', { class: 'iv-pos' }, w.pos + (w.ipaGB ? ' · ' + w.ipaGB : '')),
+      default: return [el('p', { class: 'iv-front-label' }, 'Nghĩa của từ:'), el('p', { class: 'iv-front-main', lang: 'en' }, w.lemma), el('p', { class: 'iv-pos' }, [w.pos, w.ipaGB].filter(Boolean).join(' · ')),
         speakBtn(w.audio && w.audio.text || w.lemma)];
     }
   }
@@ -635,7 +637,7 @@ async function viewFlash() {
     let sx = null;
     cardEl.addEventListener('pointerdown', (ev) => { sx = ev.clientX; });
     cardEl.addEventListener('pointerup', (ev) => { if (sx != null && Math.abs(ev.clientX - sx) > 60) { ev.preventDefault(); flip(); } sx = null; });
-    deckHost.replaceChildren(
+    fill(deckHost,
       el('p', { class: 'iv-progress' }, `Đã đánh giá ${done}/${sess.total} · còn ${queue.length + 1} thẻ trong hàng`, c.dueAt ? el('span', { class: 'ie-muted ie-small' }, ' · lịch cũ: ' + fmtDate(new Date(c.dueAt).toISOString())) : null),
       cardEl,
       el('div', { class: 'ie-btn-row iv-flash-tools' },
@@ -669,7 +671,7 @@ async function viewFlash() {
     }
     queue = []; current = null;
     const rt = sess ? sess.ratings : { again: 0, hard: 0, good: 0, easy: 0 };
-    deckHost.replaceChildren(el('div', { class: 'ie-alert ie-alert-ok' }, `Kết thúc phiên: ${Object.keys(sess ? sess.reviewed : {}).length} thẻ đã đánh giá (Again ${rt.again} · Hard ${rt.hard} · Good ${rt.good} · Easy ${rt.easy}).`),
+    fill(deckHost, el('div', { class: 'ie-alert ie-alert-ok' }, `Kết thúc phiên: ${Object.keys(sess ? sess.reviewed : {}).length} thẻ đã đánh giá (Again ${rt.again} · Hard ${rt.hard} · Good ${rt.good} · Easy ${rt.easy}).`),
       el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn btn-sm', onclick: start }, 'Học phiên mới'), el('a', { class: 'btn btn-sm btn-ghost', href: LID ? overviewHref() : 'vocab.html' }, 'Về tổng quan')));
   }
   const keyHandler = (ev) => {
@@ -716,7 +718,7 @@ async function viewBank() {
       if (qq && !(d.lemma.toLowerCase().includes(qq) || d.meaningVi.toLowerCase().includes(qq))) return false;
       return filter === 'all' || (filter === 'seen' ? L.isSeen(c) : filter === 'learning' ? L.isLearning(c) : filter === 'mastered' ? L.isMastered(c) : filter === 'due' ? L.isDue(c, now) : filter === 'fav' ? c && c.fav : true);
     }).sort((a, b) => dict[a].lemma.localeCompare(dict[b].lemma) || a.localeCompare(b));
-    list.replaceChildren(el('p', { class: 'ie-muted ie-small' }, `${rows.length} mục`),
+    fill(list, el('p', { class: 'ie-muted ie-small' }, `${rows.length} mục`),
       el('div', { class: 'ie-table-wrap', role: 'region', tabindex: 0, 'aria-label': 'Danh sách mục từ' }, el('table', { class: 'ie-type-table iv-bank' },
         el('thead', {}, el('tr', {}, ['Từ', 'Nghĩa', 'Trạng thái', 'Ôn kế tiếp', 'Bài liên quan'].map((h) => el('th', { scope: 'col' }, h)))),
         el('tbody', {}, rows.slice(0, 400).map((w) => {

@@ -1,6 +1,6 @@
 // Trang IELTS (index.html), Reading (reading.html) và danh sách bài của một Passage (passage.html?p=…).
 // Mỗi trang gọi đúng một hàm theo data-page trên <body>.
-import * as C from './catalog.js?v=20261220j1';
+import * as C from './catalog.js?v=20261222p1';
 import * as S from './store.js';
 import { profileBar } from './profile.js';
 import { el, errorCard, icon, param, fmtDuration, pct, typeLabel, fmtDate } from './ui.js';
@@ -72,7 +72,8 @@ async function reading() {
     const done = st ? [...st.lessonIds].filter((id) => allLessonIds.has(id)).length : 0;
     root.replaceChildren(
       profileBar(render),
-      el('ul', { class: 'ie-tiles', 'aria-label': 'Các phần Reading' }, skill.passages.map((ps) => {
+      fullTestEntry(skill, course),
+      el('ul', { class: 'ie-tiles', 'aria-label': 'Các phần Reading' }, skill.passages.filter((ps) => !(ps.id === 'full-test' && ps.status === 'available')).map((ps) => {
         if (ps.status !== 'available' || !ps.index) return soonCard(ps.title, ps.id === 'full-test' ? 'Làm trọn 3 Passage trong 60 phút.' : 'Đang biên soạn.', soonLabel(course));
         return el('li', { class: 'ie-tile' },
           el('div', { class: 'ie-tile-top' }, el('span', { class: 'ie-badge is-open' }, 'Đang mở')),
@@ -93,6 +94,24 @@ async function reading() {
     vocabTile();
   };
   render();
+}
+
+/** Thẻ IELTS ACADEMIC READING FULL TEST (đồng bộ với thẻ Listening Full Test). Chỉ hiện khi mục full-test đã mở trong index.json. */
+function fullTestEntry(skill, course) {
+  const ft = (skill.passages || []).find((p) => p.id === 'full-test');
+  if (!ft || ft.status !== 'available' || !ft.page) return null;
+  return el('section', { class: 'rf-entry', 'aria-labelledby': 'rf-entry-h' },
+    el('div', {},
+      el('p', { class: 'rf-entry-kicker' }, el('span', { class: 'ie-badge is-open' }, 'Mới'), 'IELTS ACADEMIC · READING'),
+      el('h2', { class: 'rf-entry-title', id: 'rf-entry-h' }, 'IELTS ACADEMIC READING FULL TEST'),
+      el('ul', { class: 'rf-entry-facts' },
+        el('li', {}, '3 bài đọc · 40 câu hỏi · 60 phút'),
+        el('li', {}, '20 đề Cambridge 15, 16, 18, 19, 20'),
+        el('li', {}, 'Chấm điểm và quy đổi Band Score'),
+        el('li', {}, 'Xem lại và chữa bài có dẫn chứng'))),
+    el('div', { class: 'rf-entry-cta' },
+      el('a', { class: 'btn rf-entry-btn', href: new URL(ft.page, course.url).href }, 'Vào luyện đề', icon('arrow')),
+      el('p', { class: 'rf-entry-note' }, 'Practice · Mock Test')));
 }
 
 function profilesTable(allLessonIds) {
@@ -123,7 +142,9 @@ async function passage() {
 
   let vocabIds = new Set();
   import('./vocab/hooks.js').then((V) => V.vocabLessonIds()).then((ids) => { vocabIds = ids; render(); }).catch(() => {});
-  const books = byBook(lessons);
+  // Passage 1: 8 bài luyện cũ (không có book/test) + bài Cambridge (có book/test) → hai nhóm; Passage 2/3: chỉ nhóm theo sách.
+  const camLessons = lessons.filter(isCam), practiceLessons = lessons.filter((l) => !isCam(l));
+  const books = byBook(camLessons);
   let only = '';
   const render = () => {
     const p = S.activeProfile();
@@ -157,18 +178,26 @@ async function passage() {
     };
     if (!books) { root.replaceChildren(profileBar(render), el('ol', { class: 'ie-lessons' }, lessons.map(card))); return; }
     const chip = (v, label) => el('label', { class: 'ie-chip-radio' }, el('input', { type: 'radio', name: 'ie-book', value: v, checked: only === v, onchange: () => { only = v; render(); } }), label);
+    const mixed = practiceLessons.length > 0;
+    const camSections = books.filter((b) => !only || String(b.book) === only).map((b) => el('section', { class: 'ie-book', 'aria-labelledby': 'ie-book-' + b.book },
+      el(mixed ? 'h3' : 'h2', { class: 'ie-book-title', id: 'ie-book-' + b.book }, 'Cambridge IELTS ' + b.book),
+      el('ol', { class: 'ie-lessons' }, b.lessons.map((l) => card(l, l.test - 1)))));
     root.replaceChildren(profileBar(render),
-      el('fieldset', { class: 'ie-filter ie-book-filter' }, el('legend', { class: 'ie-sr' }, 'Lọc theo sách'), chip('', 'Tất cả'), books.map((b) => chip(String(b.book), 'Cam ' + b.book))),
-      ...books.filter((b) => !only || String(b.book) === only).map((b) => el('section', { class: 'ie-book', 'aria-labelledby': 'ie-book-' + b.book },
-        el('h2', { class: 'ie-book-title', id: 'ie-book-' + b.book }, 'Cambridge IELTS ' + b.book),
-        el('ol', { class: 'ie-lessons' }, b.lessons.map((l) => card(l, l.test - 1))))));
+      el('fieldset', { class: 'ie-filter ie-book-filter' }, el('legend', { class: 'ie-sr' }, 'Lọc theo nhóm bài'), chip('', 'Tất cả'),
+        mixed ? chip('practice', 'Bài luyện hiện có') : null, books.map((b) => chip(String(b.book), 'Cam ' + b.book))),
+      mixed && (!only || only === 'practice') ? el('section', { class: 'ie-book ie-book-practice', 'aria-labelledby': 'ie-group-practice' },
+        el('h2', { class: 'ie-book-title', id: 'ie-group-practice' }, 'Bài luyện hiện có'),
+        el('ol', { class: 'ie-lessons' }, practiceLessons.map(card))) : null,
+      mixed && only !== 'practice' ? el('h2', { class: 'ie-book-title ie-group-cam' }, 'Cambridge ' + books.map((b) => b.book).join(', ')) : null,
+      ...(only === 'practice' ? [] : camSections));
   };
   render();
 }
 
-/** Nhóm bài theo sách Cambridge (chỉ khi mọi bài có book và test); null nếu không nhóm được (Passage 1). */
+const isCam = (l) => Number.isInteger(l.book) && Number.isInteger(l.test);
+/** Nhóm bài Cambridge theo sách; null nếu không có bài Cambridge nào. */
 function byBook(lessons) {
-  if (!lessons.length || !lessons.every((l) => Number.isInteger(l.book) && Number.isInteger(l.test))) return null;
+  if (!lessons.length || !lessons.every(isCam)) return null;
   const map = new Map();
   for (const l of lessons) { if (!map.has(l.book)) map.set(l.book, []); map.get(l.book).push(l); }
   return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([book, ls]) => ({ book, lessons: ls.sort((a, b) => a.test - b.test) }));

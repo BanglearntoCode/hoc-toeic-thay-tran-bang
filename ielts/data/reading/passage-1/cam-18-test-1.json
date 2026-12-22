@@ -1,0 +1,1179 @@
+{
+  "id": "ielts-r-p1-c18-t1",
+  "title": "Urban farming",
+  "book": 18,
+  "test": 1,
+  "passageNumber": 1,
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "status": "published",
+  "types": [
+    "sentence_completion",
+    "table_completion",
+    "true_false_not_given"
+  ],
+  "schemaVersion": 2,
+  "skill": "reading",
+  "revision": 1,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "",
+      "text": "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources. Could it help cities face the threats to our food supplies?"
+    },
+    {
+      "id": "p2",
+      "label": "",
+      "text": "On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit. Strawberries that are small, intensely flavoured and resplendently red sprout abundantly from large plastic tubes. Peer inside and you see the tubes are completely hollow, the roots of dozens of strawberry plants dangling down inside them. From identical vertical tubes nearby burst row upon row of lettuces; near those are aromatic herbs, such as basil, sage and peppermint. Opposite, in narrow, horizontal trays packed not with soil but with coconut fibre, grow cherry tomatoes, shiny aubergines and brightly coloured chards."
+    },
+    {
+      "id": "p3",
+      "label": "",
+      "text": "Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago. The urban rooftop space above the exhibition hall is somewhat bigger: 14,000 square metres and almost exactly the size of a couple of football pitches. Already, the team of young urban farmers who tend it have picked, in one day, 3,000 lettuces and 150 punnets of strawberries. When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day. ‘We’re not ever, obviously, going to feed the whole city this way,’ cautions Hardy. ‘In the urban environment you’re working with very significant practical constraints, clearly, on what you can do and where. But if enough unused space can be developed like this, there’s no reason why you shouldn’t eventually target maybe between 5% and 10% of consumption.’"
+    },
+    {
+      "id": "p4",
+      "label": "",
+      "text": "Perhaps most significantly, however, this is a real-life showcase for the work of Hardy’s flourishing urban agriculture consultancy, Agripolis, which is currently fielding enquiries from around the world to design, build and equip a new breed of soil-free inner-city farm. “The method’s advantages are many,’ he says. ‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different pesticides, or that the intensive farming techniques that produced them are such huge generators of greenhouse gases. I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’"
+    },
+    {
+      "id": "p5",
+      "label": "",
+      "text": "' Produce grown using this soil-free method, on the other hand — which relies solely on a small quantity of water, enriched with organic nutrients, pumped around a closed circuit of pipes, towers and trays — is ‘produced up here, and sold locally, just down there. It barely travels at all,’ Hardy says. “You can select crop varieties for their flavour, not their resistance to the transport and storage chain, and you can pick them when they’re really at their best, and not before.’ No soil is exhausted, and the water that gently showers the plants’ roots every 12 minutes is recycled, so the method uses 90% less water than a classic intensive farm for the same yield."
+    },
+    {
+      "id": "p6",
+      "label": "",
+      "text": "Urban farming is not, of course, a new phenomenon. Inner-city agriculture is booming from Shanghai to Detroit and Tokyo to Bangkok. Strawberries are being grown in disused shipping containers, mushrooms in underground carparks. Aeroponic farming, he says, is ‘virtuous’. The equipment weighs little, can be installed on almost any flat surface and is cheap to buy: roughly €100 to €150 per square metre. It is cheap to run, too, consuming a tiny fraction of the electricity used by some techniques."
+    },
+    {
+      "id": "p7",
+      "label": "",
+      "text": "Produce grown this way typically sells at prices that, while generally higher than those of classic intensive agriculture, are lower than soil-based organic growers. There are limits to what farmers can grow this way, of course, and much of the produce is suited to the summer months. ‘Root vegetables we cannot do, at least not yet,’ he says. ‘Radishes are OK, but carrots, potatoes, that kind of thing — the roots are simply too long. Fruit trees are obviously not an option. And beans tend to take up a lot of space for not much return.’ Nevertheless, urban farming of the kind being practised in Paris is one part of a bigger and fast-changing picture that is bringing food production closer to our lives."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p1-c18-t1-g01",
+      "type": "sentence_completion",
+      "range": [
+        1,
+        3
+      ],
+      "options": [],
+      "questions": [
+        {
+          "id": "ielts-r-p1-c18-t1-q01",
+          "number": 1,
+          "prompt": "Vertical tubes are used to grow strawberries, ___ and herbs.",
+          "acceptedAnswers": [
+            "lettuces"
+          ],
+          "keywords": [
+            "strawberries",
+            "vertical",
+            "herbs"
+          ],
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "From identical vertical tubes nearby burst row upon row of lettuces; near those are aromatic herbs, such as basil, sage and peppermint.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “lettuces”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q02",
+          "number": 2,
+          "prompt": "There will eventually be a daily harvest of as much as ___ in weight of fruit and vegetables.",
+          "acceptedAnswers": [
+            "1,000 kg",
+            "1000 kg",
+            "1000kg",
+            "1,000kg"
+          ],
+          "keywords": [
+            "eventually",
+            "vegetables",
+            "harvest"
+          ],
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “1,000 kg”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q03",
+          "number": 3,
+          "prompt": "It may be possible that the farm’s produce will account for as much as 10% of the city’s ___ overall.",
+          "acceptedAnswers": [
+            "consumption",
+            "food consumption"
+          ],
+          "keywords": [
+            "possible",
+            "account",
+            "overall"
+          ],
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "But if enough unused space can be developed like this, there’s no reason why you shouldn’t eventually target maybe between 5% and 10% of consumption.’",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “consumption”.",
+          "paraphrases": []
+        }
+      ],
+      "unorderedAnswers": [],
+      "allowNumber": true,
+      "maxWords": 2,
+      "sections": [
+        {
+          "title": "Urban farming in Paris",
+          "numbers": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "instruction": "Complete the gaps. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+      "limits": {
+        "maxWords": 2,
+        "maxNumbers": 1
+      }
+    },
+    {
+      "id": "ielts-r-p1-c18-t1-g04",
+      "type": "table_completion",
+      "range": [
+        4,
+        7
+      ],
+      "options": [],
+      "questions": [
+        {
+          "id": "ielts-r-p1-c18-t1-q04",
+          "number": 4,
+          "prompt": "Intensive farming · Growth · A wide range of ___ is used.",
+          "acceptedAnswers": [
+            "pesticides"
+          ],
+          "keywords": [
+            "intensive",
+            "farming",
+            "growth"
+          ],
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different pesticides, or that the intensive farming techniques that produced them are such huge generators of greenhouse gases.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “pesticides”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q05",
+          "number": 5,
+          "prompt": "Intensive farming · Selection · Varieties of fruit and vegetables are chosen that can survive long ___.",
+          "acceptedAnswers": [
+            "journeys"
+          ],
+          "keywords": [
+            "vegetables",
+            "intensive",
+            "selection"
+          ],
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “journeys”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q06",
+          "number": 6,
+          "prompt": "Intensive farming · Sale · ___ receive very little of overall income.",
+          "acceptedAnswers": [
+            "producers"
+          ],
+          "keywords": [
+            "intensive",
+            "farming",
+            "overall"
+          ],
+          "evidence": {
+            "paragraphId": "p4",
+            "quote": "I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “producers”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q07",
+          "number": 7,
+          "prompt": "Aeroponic urban farming · Selection · Produce is chosen because of its ___.",
+          "acceptedAnswers": [
+            "flavour",
+            "flavor"
+          ],
+          "keywords": [
+            "aeroponic",
+            "selection",
+            "because"
+          ],
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "“You can select crop varieties for their flavour, not their resistance to the transport and storage chain, and you can pick them when they’re really at their best, and not before.’ No soil is exhausted, and the water that gently showers the plants’ roots every 12 minutes is recycled, so the method uses 90% less water than a classic intensive farm for the same yield.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “flavour”.",
+          "paraphrases": []
+        }
+      ],
+      "unorderedAnswers": [],
+      "allowNumber": false,
+      "maxWords": 1,
+      "sections": [
+        {
+          "title": "Intensive farming versus aeroponic urban farming",
+          "numbers": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "instruction": "Complete the gaps. Choose ONE WORD ONLY from the passage for each answer.",
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      }
+    },
+    {
+      "id": "ielts-r-p1-c18-t1-g08",
+      "type": "true_false_not_given",
+      "range": [
+        8,
+        13
+      ],
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "questions": [
+        {
+          "id": "ielts-r-p1-c18-t1-q08",
+          "number": 8,
+          "prompt": "Urban farming can take place above or below ground.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "keywords": [
+            "farming",
+            "ground",
+            "above"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "And beans tend to take up a lot of space for not much return.’ Nevertheless, urban farming of the kind being practised in Paris is one part of a bigger and fast-changing picture that is bringing food production closer to our lives.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Có ví dụ cả trên mái nhà và dưới lòng đất.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q09",
+          "number": 9,
+          "prompt": "Some of the equipment used in aeroponic farming can be made by hand.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "keywords": [
+            "aeroponic",
+            "equipment",
+            "farming"
+          ],
+          "evidence": {
+            "paragraphId": "p6",
+            "quote": "Aeroponic farming, he says, is ‘virtuous’.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Bài không nói thiết bị có thể tự làm bằng tay.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q10",
+          "number": 10,
+          "prompt": "Urban farming relies more on electricity than some other types of farming.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "electricity",
+            "farming",
+            "relies"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "And beans tend to take up a lot of space for not much return.’ Nevertheless, urban farming of the kind being practised in Paris is one part of a bigger and fast-changing picture that is bringing food production closer to our lives.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Hệ thống tiêu thụ ít điện hơn các mô hình được so sánh.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q11",
+          "number": 11,
+          "prompt": "Fruit and vegetables grown on an aeroponic urban farm are cheaper than traditionally grown organic produce.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "keywords": [
+            "traditionally",
+            "vegetables",
+            "aeroponic"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "Produce grown this way typically sells at prices that, while generally higher than those of classic intensive agriculture, are lower than soil-based organic growers.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Giá thấp hơn sản phẩm hữu cơ trồng trên đất.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q12",
+          "number": 12,
+          "prompt": "Most produce can be grown on an aeroponic urban farm at any time of the year.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "aeroponic",
+            "produce",
+            "grown"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "Produce grown this way typically sells at prices that, while generally higher than those of classic intensive agriculture, are lower than soil-based organic growers.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Mùa vụ và loại cây đều bị giới hạn.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c18-t1-q13",
+          "number": 13,
+          "prompt": "Beans take longer to grow on an urban farm than other vegetables.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "keywords": [
+            "vegetables",
+            "longer",
+            "beans"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "And beans tend to take up a lot of space for not much return.’ Nevertheless, urban farming of the kind being practised in Paris is one part of a bigger and fast-changing picture that is bringing food production closer to our lives.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Không có so sánh thời gian trồng đậu với các rau khác.",
+          "paraphrases": []
+        }
+      ],
+      "unorderedAnswers": [],
+      "allowNumber": false,
+      "maxWords": null,
+      "sections": [
+        {
+          "title": "Urban farming",
+          "numbers": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts it or NOT GIVEN if the passage does not say."
+    }
+  ],
+  "answerSource": "Cambridge IELTS 18 Academic, Test 1, Reading answer key",
+  "vocabulary": [
+    {
+      "term": "farmer",
+      "meaningEn": "a person who grows crops or raises animals",
+      "meaningVi": "nông dân",
+      "paragraphId": "p1",
+      "offset": 16,
+      "surfaceForm": "farmers",
+      "sourceSentence": "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources.",
+      "review": {
+        "prompt": "In Paris, urban ____ are trying a soil-free approach to agriculture that uses less space and fewer resources.",
+        "answer": "farmers"
+      },
+      "id": "ielts-r-p1-c18-t1-v01",
+      "set": 1
+    },
+    {
+      "term": "soil",
+      "meaningEn": "the upper layer of earth",
+      "meaningVi": "đất",
+      "paragraphId": "p1",
+      "offset": 37,
+      "surfaceForm": "soil",
+      "sourceSentence": "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources.",
+      "review": {
+        "prompt": "In Paris, urban farmers are trying a ____-free approach to agriculture that uses less space and fewer resources.",
+        "answer": "soil"
+      },
+      "id": "ielts-r-p1-c18-t1-v02",
+      "set": 1
+    },
+    {
+      "term": "approach",
+      "meaningEn": "way of dealing with something",
+      "meaningVi": "cách tiếp cận",
+      "paragraphId": "p1",
+      "offset": 47,
+      "surfaceForm": "approach",
+      "sourceSentence": "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources.",
+      "review": {
+        "prompt": "In Paris, urban farmers are trying a soil-free ____ to agriculture that uses less space and fewer resources.",
+        "answer": "approach"
+      },
+      "id": "ielts-r-p1-c18-t1-v03",
+      "set": 1
+    },
+    {
+      "term": "agriculture",
+      "meaningEn": "farming",
+      "meaningVi": "nông nghiệp",
+      "paragraphId": "p1",
+      "offset": 59,
+      "surfaceForm": "agriculture",
+      "sourceSentence": "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources.",
+      "review": {
+        "prompt": "In Paris, urban farmers are trying a soil-free approach to ____ that uses less space and fewer resources.",
+        "answer": "agriculture"
+      },
+      "id": "ielts-r-p1-c18-t1-v04",
+      "set": 1
+    },
+    {
+      "term": "resource",
+      "meaningEn": "useful supply",
+      "meaningVi": "nguồn lực",
+      "paragraphId": "p1",
+      "offset": 102,
+      "surfaceForm": "resources",
+      "sourceSentence": "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources.",
+      "review": {
+        "prompt": "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer ____.",
+        "answer": "resources"
+      },
+      "id": "ielts-r-p1-c18-t1-v05",
+      "set": 1
+    },
+    {
+      "term": "threat",
+      "meaningEn": "source of danger",
+      "meaningVi": "mối đe dọa",
+      "paragraphId": "p1",
+      "offset": 143,
+      "surfaceForm": "threats",
+      "sourceSentence": "Could it help cities face the threats to our food supplies?",
+      "review": {
+        "prompt": "Could it help cities face the ____ to our food supplies?",
+        "answer": "threats"
+      },
+      "id": "ielts-r-p1-c18-t1-v06",
+      "set": 1
+    },
+    {
+      "term": "supply",
+      "meaningEn": "provision of goods",
+      "meaningVi": "nguồn cung",
+      "paragraphId": "p1",
+      "offset": 163,
+      "surfaceForm": "supplies",
+      "sourceSentence": "Could it help cities face the threats to our food supplies?",
+      "review": {
+        "prompt": "Could it help cities face the threats to our food ____?",
+        "answer": "supplies"
+      },
+      "id": "ielts-r-p1-c18-t1-v07",
+      "set": 1
+    },
+    {
+      "term": "exhibition",
+      "meaningEn": "a public display of works",
+      "meaningVi": "triển lãm",
+      "paragraphId": "p2",
+      "offset": 25,
+      "surfaceForm": "exhibition",
+      "sourceSentence": "On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit.",
+      "review": {
+        "prompt": "On top of a striking new ____ hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit.",
+        "answer": "exhibition"
+      },
+      "id": "ielts-r-p1-c18-t1-v08",
+      "set": 1
+    },
+    {
+      "term": "farm",
+      "meaningEn": "a place where crops are grown",
+      "meaningVi": "nông trại",
+      "paragraphId": "p2",
+      "offset": 94,
+      "surfaceForm": "farm",
+      "sourceSentence": "On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit.",
+      "review": {
+        "prompt": "On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop ____ has started to bear fruit.",
+        "answer": "farm"
+      },
+      "id": "ielts-r-p1-c18-t1-v09",
+      "set": 1
+    },
+    {
+      "term": "fruit",
+      "meaningEn": "the seed-bearing part of a plant",
+      "meaningVi": "trái cây",
+      "paragraphId": "p2",
+      "offset": 119,
+      "surfaceForm": "fruit",
+      "sourceSentence": "On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit.",
+      "review": {
+        "prompt": "On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear ____.",
+        "answer": "fruit"
+      },
+      "id": "ielts-r-p1-c18-t1-v10",
+      "set": 1
+    },
+    {
+      "term": "strawberries",
+      "meaningEn": "soft red fruits with small seeds on the outside",
+      "meaningVi": "dâu tây",
+      "paragraphId": "p2",
+      "offset": 126,
+      "surfaceForm": "Strawberries",
+      "sourceSentence": "Strawberries that are small, intensely flavoured and resplendently red sprout abundantly from large plastic tubes.",
+      "review": {
+        "prompt": "____ that are small, intensely flavoured and resplendently red sprout abundantly from large plastic tubes.",
+        "answer": "Strawberries"
+      },
+      "id": "ielts-r-p1-c18-t1-v11",
+      "set": 2
+    },
+    {
+      "term": "root",
+      "meaningEn": "the part of a plant that absorbs water",
+      "meaningVi": "rễ cây",
+      "paragraphId": "p2",
+      "offset": 302,
+      "surfaceForm": "roots",
+      "sourceSentence": "Peer inside and you see the tubes are completely hollow, the roots of dozens of strawberry plants dangling down inside them.",
+      "review": {
+        "prompt": "Peer inside and you see the tubes are completely hollow, the ____ of dozens of strawberry plants dangling down inside them.",
+        "answer": "roots"
+      },
+      "id": "ielts-r-p1-c18-t1-v12",
+      "set": 2
+    },
+    {
+      "term": "lettuce",
+      "meaningEn": "a leafy salad vegetable",
+      "meaningVi": "rau diếp",
+      "paragraphId": "p2",
+      "offset": 425,
+      "surfaceForm": "lettuces",
+      "sourceSentence": "From identical vertical tubes nearby burst row upon row of lettuces; near those are aromatic herbs, such as basil, sage and peppermint.",
+      "review": {
+        "prompt": "From identical vertical tubes nearby burst row upon row of ____; near those are aromatic herbs, such as basil, sage and peppermint.",
+        "answer": "lettuces"
+      },
+      "id": "ielts-r-p1-c18-t1-v13",
+      "set": 2
+    },
+    {
+      "term": "herb",
+      "meaningEn": "a plant used for seasoning",
+      "meaningVi": "rau thơm",
+      "paragraphId": "p2",
+      "offset": 459,
+      "surfaceForm": "herbs",
+      "sourceSentence": "From identical vertical tubes nearby burst row upon row of lettuces; near those are aromatic herbs, such as basil, sage and peppermint.",
+      "review": {
+        "prompt": "From identical vertical tubes nearby burst row upon row of lettuces; near those are aromatic ____, such as basil, sage and peppermint.",
+        "answer": "herbs"
+      },
+      "id": "ielts-r-p1-c18-t1-v14",
+      "set": 2
+    },
+    {
+      "term": "narrow",
+      "meaningEn": "limited in width",
+      "meaningVi": "hẹp",
+      "paragraphId": "p2",
+      "offset": 515,
+      "surfaceForm": "narrow",
+      "sourceSentence": "Opposite, in narrow, horizontal trays packed not with soil but with coconut fibre, grow cherry tomatoes, shiny aubergines and brightly coloured chards.",
+      "review": {
+        "prompt": "Opposite, in ____, horizontal trays packed not with soil but with coconut fibre, grow cherry tomatoes, shiny aubergines and brightly coloured chards.",
+        "answer": "narrow"
+      },
+      "id": "ielts-r-p1-c18-t1-v15",
+      "set": 2
+    },
+    {
+      "term": "horizontal",
+      "meaningEn": "level",
+      "meaningVi": "nằm ngang",
+      "paragraphId": "p2",
+      "offset": 523,
+      "surfaceForm": "horizontal",
+      "sourceSentence": "Opposite, in narrow, horizontal trays packed not with soil but with coconut fibre, grow cherry tomatoes, shiny aubergines and brightly coloured chards.",
+      "review": {
+        "prompt": "Opposite, in narrow, ____ trays packed not with soil but with coconut fibre, grow cherry tomatoes, shiny aubergines and brightly coloured chards.",
+        "answer": "horizontal"
+      },
+      "id": "ielts-r-p1-c18-t1-v16",
+      "set": 2
+    },
+    {
+      "term": "engineer",
+      "meaningEn": "technical specialist",
+      "meaningVi": "kỹ sư",
+      "paragraphId": "p3",
+      "offset": 17,
+      "surfaceForm": "engineer",
+      "sourceSentence": "Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago.",
+      "review": {
+        "prompt": "Pascal Hardy, an ____ and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago.",
+        "answer": "engineer"
+      },
+      "id": "ielts-r-p1-c18-t1-v17",
+      "set": 2
+    },
+    {
+      "term": "development",
+      "meaningEn": "process of growth",
+      "meaningVi": "sự phát triển",
+      "paragraphId": "p3",
+      "offset": 42,
+      "surfaceForm": "development",
+      "sourceSentence": "Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago.",
+      "review": {
+        "prompt": "Pascal Hardy, an engineer and sustainable ____ consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago.",
+        "answer": "development"
+      },
+      "id": "ielts-r-p1-c18-t1-v18",
+      "set": 2
+    },
+    {
+      "term": "tower",
+      "meaningEn": "a tall vertical structure",
+      "meaningVi": "tháp",
+      "paragraphId": "p3",
+      "offset": 130,
+      "surfaceForm": "towers",
+      "sourceSentence": "Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago.",
+      "review": {
+        "prompt": "Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing ____ — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago.",
+        "answer": "towers"
+      },
+      "id": "ielts-r-p1-c18-t1-v19",
+      "set": 2
+    },
+    {
+      "term": "roof",
+      "meaningEn": "the top covering of a building",
+      "meaningVi": "mái nhà",
+      "paragraphId": "p3",
+      "offset": 211,
+      "surfaceForm": "roof",
+      "sourceSentence": "Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block roof five years ago.",
+      "review": {
+        "prompt": "Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers — as the soil-free plastic tubes are known — on his Paris apartment block ____ five years ago.",
+        "answer": "roof"
+      },
+      "id": "ielts-r-p1-c18-t1-v20",
+      "set": 2
+    },
+    {
+      "term": "remain",
+      "meaningEn": "continue to be",
+      "meaningVi": "vẫn còn",
+      "paragraphId": "p3",
+      "offset": 519,
+      "surfaceForm": "remaining",
+      "sourceSentence": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day.",
+      "review": {
+        "prompt": "When the ____ two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day.",
+        "answer": "remaining"
+      },
+      "id": "ielts-r-p1-c18-t1-v21",
+      "set": 3
+    },
+    {
+      "term": "harvest",
+      "meaningEn": "crop gathered",
+      "meaningVi": "vụ thu hoạch",
+      "paragraphId": "p3",
+      "offset": 595,
+      "surfaceForm": "harvest",
+      "sourceSentence": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day.",
+      "review": {
+        "prompt": "When the remaining two thirds of the vast open area are in production, 20 staff will ____ up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day.",
+        "answer": "harvest"
+      },
+      "id": "ielts-r-p1-c18-t1-v22",
+      "set": 3
+    },
+    {
+      "term": "different",
+      "meaningEn": "unlike another",
+      "meaningVi": "khác biệt",
+      "paragraphId": "p3",
+      "offset": 632,
+      "surfaceForm": "different",
+      "sourceSentence": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day.",
+      "review": {
+        "prompt": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 ____ varieties of fruit and vegetables, every day.",
+        "answer": "different"
+      },
+      "id": "ielts-r-p1-c18-t1-v23",
+      "set": 3
+    },
+    {
+      "term": "variety",
+      "meaningEn": "distinct type",
+      "meaningVi": "giống",
+      "paragraphId": "p3",
+      "offset": 642,
+      "surfaceForm": "varieties",
+      "sourceSentence": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day.",
+      "review": {
+        "prompt": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different ____ of fruit and vegetables, every day.",
+        "answer": "varieties"
+      },
+      "id": "ielts-r-p1-c18-t1-v24",
+      "set": 3
+    },
+    {
+      "term": "vegetable",
+      "meaningEn": "a plant grown as food",
+      "meaningVi": "rau củ",
+      "paragraphId": "p3",
+      "offset": 665,
+      "surfaceForm": "vegetables",
+      "sourceSentence": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and vegetables, every day.",
+      "review": {
+        "prompt": "When the remaining two thirds of the vast open area are in production, 20 staff will harvest up to 1,000 kg of perhaps 35 different varieties of fruit and ____, every day.",
+        "answer": "vegetables"
+      },
+      "id": "ielts-r-p1-c18-t1-v25",
+      "set": 3
+    },
+    {
+      "term": "environment",
+      "meaningEn": "surroundings",
+      "meaningVi": "môi trường",
+      "paragraphId": "p3",
+      "offset": 786,
+      "surfaceForm": "environment",
+      "sourceSentence": "‘In the urban environment you’re working with very significant practical constraints, clearly, on what you can do and where.",
+      "review": {
+        "prompt": "‘In the urban ____ you’re working with very significant practical constraints, clearly, on what you can do and where.",
+        "answer": "environment"
+      },
+      "id": "ielts-r-p1-c18-t1-v26",
+      "set": 3
+    },
+    {
+      "term": "significant",
+      "meaningEn": "considerable",
+      "meaningVi": "đáng kể",
+      "paragraphId": "p3",
+      "offset": 823,
+      "surfaceForm": "significant",
+      "sourceSentence": "‘In the urban environment you’re working with very significant practical constraints, clearly, on what you can do and where.",
+      "review": {
+        "prompt": "‘In the urban environment you’re working with very ____ practical constraints, clearly, on what you can do and where.",
+        "answer": "significant"
+      },
+      "id": "ielts-r-p1-c18-t1-v27",
+      "set": 3
+    },
+    {
+      "term": "develop",
+      "meaningEn": "build up",
+      "meaningVi": "phát triển",
+      "paragraphId": "p3",
+      "offset": 931,
+      "surfaceForm": "developed",
+      "sourceSentence": "But if enough unused space can be developed like this, there’s no reason why you shouldn’t eventually target maybe between 5% and 10% of consumption.’",
+      "review": {
+        "prompt": "But if enough unused space can be ____ like this, there’s no reason why you shouldn’t eventually target maybe between 5% and 10% of consumption.’",
+        "answer": "developed"
+      },
+      "id": "ielts-r-p1-c18-t1-v28",
+      "set": 3
+    },
+    {
+      "term": "reason",
+      "meaningEn": "explanation for something",
+      "meaningVi": "lý do",
+      "paragraphId": "p3",
+      "offset": 963,
+      "surfaceForm": "reason",
+      "sourceSentence": "But if enough unused space can be developed like this, there’s no reason why you shouldn’t eventually target maybe between 5% and 10% of consumption.’",
+      "review": {
+        "prompt": "But if enough unused space can be developed like this, there’s no ____ why you shouldn’t eventually target maybe between 5% and 10% of consumption.’",
+        "answer": "reason"
+      },
+      "id": "ielts-r-p1-c18-t1-v29",
+      "set": 3
+    },
+    {
+      "term": "consumption",
+      "meaningEn": "use of resources",
+      "meaningVi": "sự tiêu thụ",
+      "paragraphId": "p3",
+      "offset": 1034,
+      "surfaceForm": "consumption",
+      "sourceSentence": "But if enough unused space can be developed like this, there’s no reason why you shouldn’t eventually target maybe between 5% and 10% of consumption.’",
+      "review": {
+        "prompt": "But if enough unused space can be developed like this, there’s no reason why you shouldn’t eventually target maybe between 5% and 10% of ____.’",
+        "answer": "consumption"
+      },
+      "id": "ielts-r-p1-c18-t1-v30",
+      "set": 3
+    },
+    {
+      "term": "design",
+      "meaningEn": "plan or layout",
+      "meaningVi": "thiết kế",
+      "paragraphId": "p4",
+      "offset": 207,
+      "surfaceForm": "design",
+      "sourceSentence": "Perhaps most significantly, however, this is a real-life showcase for the work of Hardy’s flourishing urban agriculture consultancy, Agripolis, which is currently fielding enquiries from around the world to design, build and equip a new breed of soil-free inner-city farm.",
+      "review": {
+        "prompt": "Perhaps most significantly, however, this is a real-life showcase for the work of Hardy’s flourishing urban agriculture consultancy, Agripolis, which is currently fielding enquiries from around the world to ____, build and equip a new breed of soil-free inner-city farm.",
+        "answer": "design"
+      },
+      "id": "ielts-r-p1-c18-t1-v31",
+      "set": 4
+    },
+    {
+      "term": "build",
+      "meaningEn": "construct",
+      "meaningVi": "xây dựng",
+      "paragraphId": "p4",
+      "offset": 215,
+      "surfaceForm": "build",
+      "sourceSentence": "Perhaps most significantly, however, this is a real-life showcase for the work of Hardy’s flourishing urban agriculture consultancy, Agripolis, which is currently fielding enquiries from around the world to design, build and equip a new breed of soil-free inner-city farm.",
+      "review": {
+        "prompt": "Perhaps most significantly, however, this is a real-life showcase for the work of Hardy’s flourishing urban agriculture consultancy, Agripolis, which is currently fielding enquiries from around the world to design, ____ and equip a new breed of soil-free inner-city farm.",
+        "answer": "build"
+      },
+      "id": "ielts-r-p1-c18-t1-v32",
+      "set": 4
+    },
+    {
+      "term": "method",
+      "meaningEn": "procedure",
+      "meaningVi": "phương pháp",
+      "paragraphId": "p4",
+      "offset": 278,
+      "surfaceForm": "method",
+      "sourceSentence": "“The method’s advantages are many,’ he says.",
+      "review": {
+        "prompt": "“The ____’s advantages are many,’ he says.",
+        "answer": "method"
+      },
+      "id": "ielts-r-p1-c18-t1-v33",
+      "set": 4
+    },
+    {
+      "term": "advantage",
+      "meaningEn": "favourable position",
+      "meaningVi": "lợi thế",
+      "paragraphId": "p4",
+      "offset": 287,
+      "surfaceForm": "advantages",
+      "sourceSentence": "“The method’s advantages are many,’ he says.",
+      "review": {
+        "prompt": "“The method’s ____ are many,’ he says.",
+        "answer": "advantages"
+      },
+      "id": "ielts-r-p1-c18-t1-v34",
+      "set": 4
+    },
+    {
+      "term": "pesticide",
+      "meaningEn": "a substance used to control pests",
+      "meaningVi": "thuốc trừ sâu",
+      "paragraphId": "p4",
+      "offset": 449,
+      "surfaceForm": "pesticides",
+      "sourceSentence": "‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different pesticides, or that the intensive farming techniques that produced them are such huge generators of greenhouse gases.",
+      "review": {
+        "prompt": "‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different ____, or that the intensive farming techniques that produced them are such huge generators of greenhouse gases.",
+        "answer": "pesticides"
+      },
+      "id": "ielts-r-p1-c18-t1-v35",
+      "set": 4
+    },
+    {
+      "term": "technique",
+      "meaningEn": "skilled method",
+      "meaningVi": "kỹ thuật",
+      "paragraphId": "p4",
+      "offset": 491,
+      "surfaceForm": "techniques",
+      "sourceSentence": "‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different pesticides, or that the intensive farming techniques that produced them are such huge generators of greenhouse gases.",
+      "review": {
+        "prompt": "‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different pesticides, or that the intensive farming ____ that produced them are such huge generators of greenhouse gases.",
+        "answer": "techniques"
+      },
+      "id": "ielts-r-p1-c18-t1-v36",
+      "set": 4
+    },
+    {
+      "term": "produce",
+      "meaningEn": "generate",
+      "meaningVi": "tạo ra",
+      "paragraphId": "p4",
+      "offset": 507,
+      "surfaceForm": "produced",
+      "sourceSentence": "‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different pesticides, or that the intensive farming techniques that produced them are such huge generators of greenhouse gases.",
+      "review": {
+        "prompt": "‘First, I don’t much like the fact that most of the fruit and vegetables we eat have been treated with something like 17 different pesticides, or that the intensive farming techniques that ____ them are such huge generators of greenhouse gases.",
+        "answer": "produced"
+      },
+      "id": "ielts-r-p1-c18-t1-v37",
+      "set": 4
+    },
+    {
+      "term": "average",
+      "meaningEn": "typical",
+      "meaningVi": "trung bình",
+      "paragraphId": "p4",
+      "offset": 629,
+      "surfaceForm": "average",
+      "sourceSentence": "I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’",
+      "review": {
+        "prompt": "I don’t much like the fact, either, that they’ve travelled an ____ of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’",
+        "answer": "average"
+      },
+      "id": "ielts-r-p1-c18-t1-v38",
+      "set": 4
+    },
+    {
+      "term": "quality",
+      "meaningEn": "standard of excellence",
+      "meaningVi": "chất lượng",
+      "paragraphId": "p4",
+      "offset": 694,
+      "surfaceForm": "quality",
+      "sourceSentence": "I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’",
+      "review": {
+        "prompt": "I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their ____ is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’",
+        "answer": "quality"
+      },
+      "id": "ielts-r-p1-c18-t1-v39",
+      "set": 4
+    },
+    {
+      "term": "transport",
+      "meaningEn": "move goods",
+      "meaningVi": "vận chuyển",
+      "paragraphId": "p4",
+      "offset": 863,
+      "surfaceForm": "transport",
+      "sourceSentence": "I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.’",
+      "review": {
+        "prompt": "I don’t much like the fact, either, that they’ve travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and ____ companies, not the producers.’",
+        "answer": "transport"
+      },
+      "id": "ielts-r-p1-c18-t1-v40",
+      "set": 4
+    },
+    {
+      "term": "quantity",
+      "meaningEn": "amount",
+      "meaningVi": "số lượng",
+      "paragraphId": "p5",
+      "offset": 96,
+      "surfaceForm": "quantity",
+      "sourceSentence": "' Produce grown using this soil-free method, on the other hand — which relies solely on a small quantity of water, enriched with organic nutrients, pumped around a closed circuit of pipes, towers and trays — is ‘produced up here, and sold locally, just down there.",
+      "review": {
+        "prompt": "' Produce grown using this soil-free method, on the other hand — which relies solely on a small ____ of water, enriched with organic nutrients, pumped around a closed circuit of pipes, towers and trays — is ‘produced up here, and sold locally, just down there.",
+        "answer": "quantity"
+      },
+      "id": "ielts-r-p1-c18-t1-v41",
+      "set": 5
+    },
+    {
+      "term": "nutrient",
+      "meaningEn": "a substance needed for growth",
+      "meaningVi": "chất dinh dưỡng",
+      "paragraphId": "p5",
+      "offset": 137,
+      "surfaceForm": "nutrients",
+      "sourceSentence": "' Produce grown using this soil-free method, on the other hand — which relies solely on a small quantity of water, enriched with organic nutrients, pumped around a closed circuit of pipes, towers and trays — is ‘produced up here, and sold locally, just down there.",
+      "review": {
+        "prompt": "' Produce grown using this soil-free method, on the other hand — which relies solely on a small quantity of water, enriched with organic ____, pumped around a closed circuit of pipes, towers and trays — is ‘produced up here, and sold locally, just down there.",
+        "answer": "nutrients"
+      },
+      "id": "ielts-r-p1-c18-t1-v42",
+      "set": 5
+    },
+    {
+      "term": "pipe",
+      "meaningEn": "a tube that carries liquid",
+      "meaningVi": "đường ống",
+      "paragraphId": "p5",
+      "offset": 182,
+      "surfaceForm": "pipes",
+      "sourceSentence": "' Produce grown using this soil-free method, on the other hand — which relies solely on a small quantity of water, enriched with organic nutrients, pumped around a closed circuit of pipes, towers and trays — is ‘produced up here, and sold locally, just down there.",
+      "review": {
+        "prompt": "' Produce grown using this soil-free method, on the other hand — which relies solely on a small quantity of water, enriched with organic nutrients, pumped around a closed circuit of ____, towers and trays — is ‘produced up here, and sold locally, just down there.",
+        "answer": "pipes"
+      },
+      "id": "ielts-r-p1-c18-t1-v43",
+      "set": 5
+    },
+    {
+      "term": "storage",
+      "meaningEn": "keeping for later use",
+      "meaningVi": "sự lưu trữ",
+      "paragraphId": "p5",
+      "offset": 396,
+      "surfaceForm": "storage",
+      "sourceSentence": "“You can select crop varieties for their flavour, not their resistance to the transport and storage chain, and you can pick them when they’re really at their best, and not before.’ No soil is exhausted, and the water that gently showers the plants’ roots every 12 minutes is recycled, so the method uses 90% less water than a classic intensive farm for the same yield.",
+      "review": {
+        "prompt": "“You can select crop varieties for their flavour, not their resistance to the transport and ____ chain, and you can pick them when they’re really at their best, and not before.’ No soil is exhausted, and the water that gently showers the plants’ roots every 12 minutes is recycled, so the method uses 90% less water than a classic intensive farm for the same yield.",
+        "answer": "storage"
+      },
+      "id": "ielts-r-p1-c18-t1-v44",
+      "set": 5
+    },
+    {
+      "term": "exhaust",
+      "meaningEn": "use up",
+      "meaningVi": "làm cạn kiệt",
+      "paragraphId": "p5",
+      "offset": 496,
+      "surfaceForm": "exhausted",
+      "sourceSentence": "“You can select crop varieties for their flavour, not their resistance to the transport and storage chain, and you can pick them when they’re really at their best, and not before.’ No soil is exhausted, and the water that gently showers the plants’ roots every 12 minutes is recycled, so the method uses 90% less water than a classic intensive farm for the same yield.",
+      "review": {
+        "prompt": "“You can select crop varieties for their flavour, not their resistance to the transport and storage chain, and you can pick them when they’re really at their best, and not before.’ No soil is ____, and the water that gently showers the plants’ roots every 12 minutes is recycled, so the method uses 90% less water than a classic intensive farm for the same yield.",
+        "answer": "exhausted"
+      },
+      "id": "ielts-r-p1-c18-t1-v45",
+      "set": 5
+    },
+    {
+      "term": "equipment",
+      "meaningEn": "tools for a task",
+      "meaningVi": "trang thiết bị",
+      "paragraphId": "p6",
+      "offset": 275,
+      "surfaceForm": "equipment",
+      "sourceSentence": "The equipment weighs little, can be installed on almost any flat surface and is cheap to buy: roughly €100 to €150 per square metre.",
+      "review": {
+        "prompt": "The ____ weighs little, can be installed on almost any flat surface and is cheap to buy: roughly €100 to €150 per square metre.",
+        "answer": "equipment"
+      },
+      "id": "ielts-r-p1-c18-t1-v46",
+      "set": 5
+    },
+    {
+      "term": "consume",
+      "meaningEn": "use up",
+      "meaningVi": "tiêu thụ",
+      "paragraphId": "p6",
+      "offset": 429,
+      "surfaceForm": "consuming",
+      "sourceSentence": "It is cheap to run, too, consuming a tiny fraction of the electricity used by some techniques.",
+      "review": {
+        "prompt": "It is cheap to run, too, ____ a tiny fraction of the electricity used by some techniques.",
+        "answer": "consuming"
+      },
+      "id": "ielts-r-p1-c18-t1-v47",
+      "set": 5
+    },
+    {
+      "term": "electricity",
+      "meaningEn": "energy from electric charge",
+      "meaningVi": "điện năng",
+      "paragraphId": "p6",
+      "offset": 462,
+      "surfaceForm": "electricity",
+      "sourceSentence": "It is cheap to run, too, consuming a tiny fraction of the electricity used by some techniques.",
+      "review": {
+        "prompt": "It is cheap to run, too, consuming a tiny fraction of the ____ used by some techniques.",
+        "answer": "electricity"
+      },
+      "id": "ielts-r-p1-c18-t1-v48",
+      "set": 5
+    },
+    {
+      "term": "limit",
+      "meaningEn": "boundary",
+      "meaningVi": "giới hạn",
+      "paragraphId": "p7",
+      "offset": 176,
+      "surfaceForm": "limits",
+      "sourceSentence": "There are limits to what farmers can grow this way, of course, and much of the produce is suited to the summer months.",
+      "review": {
+        "prompt": "There are ____ to what farmers can grow this way, of course, and much of the produce is suited to the summer months.",
+        "answer": "limits"
+      },
+      "id": "ielts-r-p1-c18-t1-v49",
+      "set": 5
+    },
+    {
+      "term": "bean",
+      "meaningEn": "an edible seed of a legume",
+      "meaningVi": "đậu",
+      "paragraphId": "p7",
+      "offset": 482,
+      "surfaceForm": "beans",
+      "sourceSentence": "And beans tend to take up a lot of space for not much return.’ Nevertheless, urban farming of the kind being practised in Paris is one part of a bigger and fast-changing picture that is bringing food production closer to our lives.",
+      "review": {
+        "prompt": "And ____ tend to take up a lot of space for not much return.’ Nevertheless, urban farming of the kind being practised in Paris is one part of a bigger and fast-changing picture that is bringing food production closer to our lives.",
+        "answer": "beans"
+      },
+      "id": "ielts-r-p1-c18-t1-v50",
+      "set": 5
+    }
+  ]
+}

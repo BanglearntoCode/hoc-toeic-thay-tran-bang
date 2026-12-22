@@ -1,0 +1,189 @@
+{
+  "version": 3,
+  "readingSchemaVersion": 2,
+  "note": "Nhánh từ vựng Passage 1 Cambridge 15–20: bộ từ đọc từ mảng vocabulary của file bài (format reading-embedded), quiz tạo trong trình duyệt. Tạo bằng tools/tao_tu_vung_p1_cambridge.mjs.",
+  "dictionary": "dictionary.json",
+  "config": "../vocabulary/config.json",
+  "lessons": [
+    {
+      "lessonId": "ielts-r-p1-c15-t1",
+      "title": "Nutmeg – a valuable spice",
+      "topic": "Cambridge 15 · Test 1",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-15-test-1.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c15-t2",
+      "title": "Could urban engineers learn from dance?",
+      "topic": "Cambridge 15 · Test 2",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-15-test-2.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c15-t3",
+      "title": "Henry Moore (1898–1986)",
+      "topic": "Cambridge 15 · Test 3",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-15-test-3.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c15-t4",
+      "title": "The return of the huarango",
+      "topic": "Cambridge 15 · Test 4",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-15-test-4.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c16-t1",
+      "title": "Why we need to protect polar bears",
+      "topic": "Cambridge 16 · Test 1",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-16-test-1.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c16-t2",
+      "title": "The White Horse of Uffington",
+      "topic": "Cambridge 16 · Test 2",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-16-test-2.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c16-t3",
+      "title": "Roman shipbuilding and navigation",
+      "topic": "Cambridge 16 · Test 3",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-16-test-3.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c16-t4",
+      "title": "Roman tunnels",
+      "topic": "Cambridge 16 · Test 4",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-16-test-4.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c18-t1",
+      "title": "Urban farming",
+      "topic": "Cambridge 18 · Test 1",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-18-test-1.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c18-t2",
+      "title": "Stonehenge",
+      "topic": "Cambridge 18 · Test 2",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-18-test-2.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c18-t3",
+      "title": "Materials to take us beyond concrete",
+      "topic": "Cambridge 18 · Test 3",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-18-test-3.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c18-t4",
+      "title": "Green roofs",
+      "topic": "Cambridge 18 · Test 4",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-18-test-4.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c19-t1",
+      "title": "How tennis rackets have changed",
+      "topic": "Cambridge 19 · Test 1",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-19-test-1.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c19-t2",
+      "title": "The Industrial Revolution in Britain",
+      "topic": "Cambridge 19 · Test 2",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-19-test-2.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c19-t3",
+      "title": "Archaeologists discover evidence of prehistoric island settlers",
+      "topic": "Cambridge 19 · Test 3",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-19-test-3.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c19-t4",
+      "title": "The impact of climate change on butterflies in Britain",
+      "topic": "Cambridge 19 · Test 4",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-19-test-4.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c20-t1",
+      "title": "The kākāpō",
+      "topic": "Cambridge 20 · Test 1",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-20-test-1.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c20-t2",
+      "title": "Manatees",
+      "topic": "Cambridge 20 · Test 2",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-20-test-2.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c20-t3",
+      "title": "Frozen Food",
+      "topic": "Cambridge 20 · Test 3",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-20-test-3.json",
+      "quiz": null,
+      "count": 50
+    },
+    {
+      "lessonId": "ielts-r-p1-c20-t4",
+      "title": "Georgia O’Keeffe",
+      "topic": "Cambridge 20 · Test 4",
+      "format": "reading-embedded",
+      "lesson": "../reading/passage-1/cam-20-test-4.json",
+      "quiz": null,
+      "count": 50
+    }
+  ]
+}

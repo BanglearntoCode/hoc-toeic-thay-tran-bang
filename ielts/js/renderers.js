@@ -3,8 +3,12 @@
 // Không đưa đáp án, bằng chứng, lời giải hay từ vựng vào DOM ở đây.
 import { el } from './ui.js';
 
+/** Chỗ trống trong prompt: 3 dấu gạch dưới trở lên (P1 cũ / P2 / P3 dùng ____, P1 Cambridge dùng ___). */
+export const BLANK_RE = /_{3,}/;
+const splitBlank = (prompt) => String(prompt).split(BLANK_RE);
+
 /**
- * ctx = { answers, flags, onAnswer(id, value), onFlag(id), include: Set<id>|null, locked: bool }
+ * ctx = { answers, flags, onAnswer(id, value), onFlag(id), include: Set<id>|null, locked: bool, baseUrl?: URL của file bài (để tải hình g.diagram) }
  */
 export function renderGroups(lesson, ctx) {
   return lesson.questionGroups.map((g) => {
@@ -17,8 +21,25 @@ export function renderGroups(lesson, ctx) {
     return el('section', { class: 'ie-group ie-type-' + g.type, 'data-group': g.id, 'aria-labelledby': 'ie-gh-' + g.id },
       el('h3', { class: 'ie-group-range', id: 'ie-gh-' + g.id }, range),
       el('p', { class: 'ie-group-instruction' }, g.instruction),
+      g.diagram ? diagramFigure(g, ctx.baseUrl || lesson.baseUrl) : null,
       fn(g, qs, ctx));
   }).filter(Boolean);
+}
+
+/** Hình minh họa của nhóm (g.diagram, đường dẫn tương đối với file bài). Bấm để phóng to / thu nhỏ; có liên kết mở ảnh gốc. */
+function diagramFigure(g, base) {
+  let src = g.diagram;
+  try { src = new URL(g.diagram, base || document.baseURI).href; } catch (e) { /* giữ nguyên */ }
+  const img = el('img', { src, alt: g.alt || 'Hình minh họa cho câu hỏi', loading: 'lazy', decoding: 'async' });
+  const btn = el('button', { type: 'button', class: 'ie-diagram-zoom', 'aria-pressed': 'false', 'aria-label': 'Phóng to hình minh họa' }, img);
+  const fig = el('figure', { class: 'ie-diagram' }, btn,
+    el('figcaption', { class: 'ie-muted ie-small' }, 'Bấm vào hình để phóng to · ', el('a', { href: src, target: '_blank', rel: 'noopener' }, 'Mở ảnh gốc')));
+  btn.addEventListener('click', () => {
+    const on = !fig.classList.contains('is-zoomed');
+    fig.classList.toggle('is-zoomed', on); btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? 'Thu nhỏ hình minh họa' : 'Phóng to hình minh họa');
+  });
+  return fig;
 }
 
 const byNumber = (qs) => Object.fromEntries(qs.map((q) => [q.number, q]));
@@ -42,9 +63,31 @@ function flagBtn(q, ctx) {
     onclick: (e) => { ctx.onFlag(q.id); const b = e.currentTarget, v = !!ctx.flags[q.id]; b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', v ? 'true' : 'false'); } }, '⚑');
 }
 
-/** Ô nhập đặt đúng tại vị trí ____ trong prompt, có số câu ngay tại chỗ. */
+/** Câu hai ô (splitFields = 2): hai ô nhập, giá trị lưu chung một câu "x and y" (chấm một điểm). */
+const JOIN_RE = /\s*\band\b\s*/i;
+function splitValue(v) { const s = String(v || ''); if (!s.trim()) return ['', '']; const p = s.split(JOIN_RE); return [p[0] || '', p.slice(1).join(' and ') || '']; }
+function splitLine(q, ctx, tag, parts) {
+  const joiner = q.joiner || 'and';
+  const [v0, v1] = splitValue(ctx.answers[q.id]);
+  const mk = (i, v) => {
+    const input = el('input', { type: 'text', class: 'ie-blank-input' + (i ? ' is-second' : ''), id: 'ie-in-' + q.id + (i ? '-2' : ''), 'data-qid': q.id, 'data-split': String(i), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+      maxlength: 40, 'aria-label': `Câu ${q.number}, ô ${i + 1}`, disabled: ctx.locked });
+    input.value = v;
+    return input;
+  };
+  const a = mk(0, v0), b = mk(1, v1);
+  const sync = () => { const x = a.value.trim(), y = b.value.trim(); ctx.onAnswer(q.id, x || y ? `${x} ${joiner} ${y}`.trim() : ''); };
+  a.addEventListener('input', sync); b.addEventListener('input', sync);
+  return el(tag, { class: 'ie-q ie-q-blank ie-q-split', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number },
+    parts[0], el('span', { class: 'ie-blank' }, el('label', { class: 'ie-blank-num', for: a.id, 'aria-hidden': 'true' }, String(q.number)), a),
+    parts[1] ?? ' and ', el('span', { class: 'ie-blank' }, b), parts.slice(2).join(' '), ' ', flagBtn(q, ctx),
+    el('span', { class: 'ie-muted ie-small ie-split-note' }, ' (hai ô, tính một điểm)'));
+}
+
+/** Ô nhập đặt đúng tại vị trí chỗ trống (___ hoặc ____) trong prompt, có số câu ngay tại chỗ. */
 function blankLine(q, ctx, tag = 'span') {
-  const parts = String(q.prompt).split('____');
+  const parts = splitBlank(q.prompt);
+  if (q.splitFields === 2) return splitLine(q, ctx, tag, parts);
   const id = 'ie-in-' + q.id;
   const input = el('input', { type: 'text', class: 'ie-blank-input', id, 'data-qid': q.id, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
     maxlength: 60, 'aria-label': `Câu ${q.number}`, disabled: ctx.locked });
@@ -97,6 +140,8 @@ function renderFlow(g, qs, ctx) {
 }
 
 function renderTable(g, qs, ctx) {
+  // Bảng không khai báo cột (P1 Cambridge: mỗi dòng là một câu có chỗ trống) → hiện như danh sách câu theo tiêu đề bảng.
+  if (!(g.columns && g.columns.length) && !qs.some((q) => q.rowLabel)) return renderSentences(g, qs, ctx);
   const cols = g.columns && g.columns.length ? g.columns : ['', ''];
   return sectionsOf(g, qs).map((s) => el('div', { class: 'ie-table-wrap', role: 'region', 'aria-label': s.title || 'Bảng', tabindex: 0 },
     el('table', { class: 'ie-table' },
@@ -108,7 +153,7 @@ function renderTable(g, qs, ctx) {
 }
 
 // ---------- Passage 2 / Passage 3 ----------
-const hasBlank = (q) => String(q.prompt).split('____').length === 2;
+const hasBlank = (q) => splitBlank(q.prompt).length === 2;
 
 /** Bảng phương án chung của nhóm (hiển thị một lần): mã + nội dung từ g.optionLabels. */
 function optionBank(g) {
@@ -132,7 +177,7 @@ function codeSelect(g, q, ctx) {
 function renderMatching(g, qs, ctx) {
   const bank = g.type === 'matching_information' ? null : optionBank(g);
   const line = (q) => {
-    const parts = String(q.prompt).split('____');
+    const parts = splitBlank(q.prompt);
     const body = hasBlank(q) ? [parts[0], codeSelect(g, q, ctx), parts[1]] : [el('span', { class: 'ie-qtext', lang: 'en' }, q.prompt), ' ', codeSelect(g, q, ctx)];
     return el('p', { class: 'ie-q ie-q-match', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number }, ...body, ' ', flagBtn(q, ctx));
   };
@@ -203,6 +248,7 @@ function renderChooseTwo(g, qs, ctx) {
 export function syncInputs(host, answers) {
   host.querySelectorAll('input[data-qid], select[data-qid]').forEach((i) => {
     const v = answers[i.dataset.qid] || '';
+    if (i.dataset.split != null) { if (document.activeElement !== i) i.value = splitValue(v)[Number(i.dataset.split)]; return; }
     if (i.type === 'radio') i.checked = v === i.value;
     else if (document.activeElement !== i) i.value = v;
   });
