@@ -1,9 +1,6 @@
 // Tiện ích nhỏ dùng chung giữa các trang Reading Full Test.
 import { typeLabel } from '../../js/ui.js';
 
-/** Bảng màu tô cá nhân của Full Test (vàng nhạt mặc định). Xanh lá dành riêng cho DẪN CHỨNG đáp án khi chữa bài. */
-export const HL_COLORS = Object.freeze([['yellow', 'Vàng nhạt'], ['blue', 'Xanh nhạt'], ['pink', 'Hồng nhạt']]);
-
 /** Tên dạng câu hỏi lấy theo type trong database (dùng đúng nhãn của trang luyện từng Passage). */
 export const typeLabelOf = (t) => typeLabel(t);
 

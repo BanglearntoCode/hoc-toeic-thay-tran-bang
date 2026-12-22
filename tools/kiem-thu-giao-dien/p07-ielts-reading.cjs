@@ -57,17 +57,17 @@ const JOBS = {
     const y = await top(p, ".ie-pane-passage", 300); await p.locator(".ie-qbtn").last().click(); await p.waitForTimeout(100);
     check("Bài lẻ: bấm số câu chỉ cuộn cột câu hỏi", (await top(p, ".ie-pane-passage")) === y && (await top(p, ".ie-pane-questions")) > 0 && await visibleAt(p.locator(`#ie-q-${F.qs[F.qs.length - 1].q.number}, .ie-pane-questions [data-qid="${F.qs[F.qs.length - 1].q.id}"]`).first()));
     await p.waitForTimeout(500); await p.reload(); await p.waitForSelector(".ie-qnav"); await p.waitForTimeout(200);
-    check("Bài lẻ: tải lại giữ tỉ lệ cột, vị trí đọc, tô màu, ghi chú", Math.abs(await ratio() - .45) < .02 && (await top(p, ".ie-pane-passage")) === y && (await p.locator(".ie-hl").count()) > 0 && (await p.locator(".ie-notes").count()) === 1);
+    check("Bài lẻ: tải lại giữ tỉ lệ cột, vị trí đọc, tô màu, ghi chú", Math.abs(await ratio() - .45) < .02 && (await top(p, ".ie-pane-passage")) === y && (await p.locator(".an-hl").count()) > 0 && (await p.locator(".an-dot").count()) === 1);
     await p.locator(".ie-submit").click(); await p.locator('dialog [data-value="submit"]').click(); await p.waitForSelector(".ie-rtabs");
     check("Bài lẻ: vẫn có bảng tổng hợp theo dạng câu", (await p.locator(".ie-type-table").count()) === 1);
     await p.locator('[data-rtab="review"]').click(); await p.waitForSelector(".ie-rv-head");
     check("Bài lẻ: Từng câu mở câu sai đầu tiên", (await p.locator(".ie-ritem").count()) === 1);
     // dẫn chứng rồi quay lại
-    const hls = await p.locator(".ie-hl").count(); await top(p, ".ie-pane-passage", 150); await p.waitForTimeout(100);
+    const hls = await p.locator(".an-hl").count(); await top(p, ".ie-pane-passage", 150); await p.waitForTimeout(100);
     await p.locator('.rn-filter[data-filter="all"]').click();
     while (!(await p.locator(".ie-rv-bar .rn-step").last().isDisabled())) await p.locator(".ie-rv-bar .rn-step").last().click();
     await p.locator(".ie-ev-row button").first().click(); await p.waitForTimeout(700);
-    check("Bài lẻ: hiện dẫn chứng, không mất dấu tô", (await p.locator(".ie-ev").count()) > 0 && (await p.locator(".ie-hl").count()) >= hls && await p.locator("[data-ev-start]").evaluate((n) => { const r = n.getBoundingClientRect(); return r.top > 50 && r.top < innerHeight; }));
+    check("Bài lẻ: hiện dẫn chứng, không mất dấu tô", (await p.locator(".ie-ev").count()) > 0 && (await p.locator(".an-hl").count()) >= hls && await p.locator("[data-ev-start]").evaluate((n) => { const r = n.getBoundingClientRect(); return r.top > 50 && r.top < innerHeight; }));
     await shot(p, "p07-le-chua-1366");
     await p.locator('.ie-ev-nav button:has-text("Về chỗ đang đọc")').click();
     check("Bài lẻ: quay lại đúng chỗ đang đọc", Math.abs(await top(p, ".ie-pane-passage") - 150) < 2, await top(p, ".ie-pane-passage"));
@@ -110,9 +110,9 @@ const JOBS = {
       check(`Full Test ${old ? "mã cũ" : "mã mới"}: mở lại bản nháp`, /^(?!0\/)/.test(await p.locator(".rf-prog-v").innerText()), await p.locator(".rf-prog-v").innerText());
       if (!old) {
         await shot(p, "p07-full-lam-1366");
-        await top(p, ".rf-pane-reading", 200); await p.waitForTimeout(100); await p.locator(".rf-ptab").nth(1).click(); check("Full Test: Passage khác có vị trí đọc riêng", (await top(p, ".rf-pane-reading")) === 0 && (await p.locator('.rf-pane-in:not([hidden]) .ie-hl').count()) > 0);
+        await top(p, ".rf-pane-reading", 200); await p.waitForTimeout(100); await p.locator(".rf-ptab").nth(1).click(); check("Full Test: Passage khác có vị trí đọc riêng", (await top(p, ".rf-pane-reading")) === 0 && (await p.locator('.rf-pane-in:not([hidden]) .an-hl').count()) > 0);
         await p.locator('.fs-n:has-text("20")').first().click(); check("Full Test: bấm số câu không cuộn bài đọc", (await top(p, ".rf-pane-reading")) === 0);
-        await p.locator(".rf-ptab").nth(0).click(); check("Full Test: trở lại Passage 1 giữ vị trí đọc, dấu tô, ghi chú", (await top(p, ".rf-pane-reading")) === 200 && (await p.locator('.rf-pane-in:not([hidden]) .ie-notes').count()) === 1);
+        await p.locator(".rf-ptab").nth(0).click(); check("Full Test: trở lại Passage 1 giữ vị trí đọc, dấu tô, ghi chú", (await top(p, ".rf-pane-reading")) === 200 && (await p.locator('.rf-pane-in:not([hidden]) .an-dot').count()) === 1);
         await p.locator(".ie-set-btn").click(); check("Full Test: ⚙ có chế độ tập trung và trợ giúp", /Chế độ tập trung/.test(await p.locator("dialog").innerText())); await p.keyboard.press("Escape");
       }
       await p.locator(".rf-submit").click(); await p.locator('dialog [data-value="ok"]').click(); await p.waitForSelector(".lf-res-actions"); await p.waitForTimeout(300);

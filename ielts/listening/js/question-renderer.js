@@ -5,6 +5,14 @@ import { el } from '../../js/ui.js';
 import { PH_RE, groupRange, placeholdersOf, safeRelative } from './data-loader.js';
 
 // ---------- Tiện ích ----------
+/** Mã ổn định của mẩu chữ có thể tô màu / ghi chú (annotations). Giống nhau ở màn làm bài và màn xem lại. */
+const an = (id, label, q) => ({ 'data-an': id, 'data-an-l': label, 'data-an-q': q || null });
+const anG = (g, sub) => an(g.id + sub, 'Phần đề ' + groupRange(g).replace(/^Questions?\s*/i, 'câu '));
+const anQ = (q, sub = '') => an(q.id + sub, 'Câu ' + q.number, q.number);
+/** Dòng chữ trong blocks: gọi tên theo các câu nằm trên dòng đó; không có câu nào thì theo cả nhóm. */
+const anB = (c, key, text) => { const n = gapsIn(text).filter((x) => c.qByNum.has(x)); return n.length ? an(c.g.id + key, 'Câu ' + n.join(', '), n.join(', ')) : anG(c.g, key); };
+const anSet = (g, sub) => { const n = g.questionNumbers.slice().sort((a, b) => a - b).join(', '); return an(g.id + sub, 'Câu ' + n, n); };
+
 /** In đậm các cụm viết hoa trong instruction (ONE WORD ONLY, NO MORE THAN TWO WORDS…) – vẫn là văn bản gốc. */
 export function instructionNodes(text) {
   const out = [];
@@ -68,8 +76,8 @@ function renderGroup(g, ctx) {
   const gctx = { ...ctx, g, qByNum, placed };
   const sec = el('section', { class: 'il-group', 'data-group': g.id, 'aria-labelledby': 'il-gh-' + g.id },
     el('header', { class: 'il-group-head' },
-      el('h2', { class: 'il-group-range', id: 'il-gh-' + g.id }, groupRange(g)),
-      el('p', { class: 'il-group-ins', lang: 'en' }, instructionNodes(g.instruction))));
+      el('h2', { class: 'il-group-range', id: 'il-gh-' + g.id, ...anG(g, '/range') }, groupRange(g)),
+      el('p', { class: 'il-group-ins', lang: 'en', ...anG(g, '/ins') }, instructionNodes(g.instruction))));
   const body = el('div', { class: 'il-group-body', lang: 'en' });
   const isSet = g.questions.length && g.questions.every((q) => q.inputType === 'checkbox_group');
   const opts = Array.isArray(g.options) ? g.options : [];
@@ -82,7 +90,7 @@ function renderGroup(g, ctx) {
   // Danh sách lựa chọn dùng chung (matching / map / plan) hiển thị một lần.
   // Matching có hai heading: heading đầu là tên hộp lựa chọn, heading sau là tên danh sách câu.
   const headings = blocks.filter((b) => b && b.type === 'heading');
-  let box = opts.length && hasSelect && !(isMap && lettersOnly) ? optionBox(opts) : null;
+  let box = opts.length && hasSelect && !(isMap && lettersOnly) ? optionBox(opts, g) : null;
   if (box && g.type === 'flowchart_completion') {
     // Hộp lựa chọn thu gọn/mở lại được, đặt trên lưu đồ, không nổi đè lên câu hỏi.
     box = el('details', { class: 'il-optdetails', open: true },
@@ -114,7 +122,7 @@ function renderGroup(g, ctx) {
         if (!flow) { flow = el('ol', { class: 'il-flow', 'aria-label': 'Lưu đồ (các bước từ trên xuống)', lang: 'en' }); body.append(flow); }
         const gaps = gapsIn(b.text);
         flow.append(el('li', { class: 'il-flow-step' + (gaps.length ? ' has-gap' : ''), 'data-gaps': gaps.join(',') },
-          el('div', { class: 'il-flow-box' }, inline(b.text, gctx))));
+          el('div', { class: 'il-flow-box', ...anB(gctx, '/b' + blocks.indexOf(b), b.text) }, inline(b.text, gctx))));
         continue;
       }
       flow = null;
@@ -156,14 +164,15 @@ function checkDuplicates(g, c) {
 
 // ---------- Blocks ----------
 function renderBlock(b, c) {
+  const key = '/b' + (c.g.blocks || []).indexOf(b);
   switch (b && b.type) {
-    case 'heading': return el('h3', { class: 'il-b-heading' }, inline(b.text, c));
-    case 'paragraph': return el('p', { class: 'il-b-para' }, inline(b.text, c));
+    case 'heading': return el('h3', { class: 'il-b-heading', ...anB(c, key, b.text) }, inline(b.text, c));
+    case 'paragraph': return el('p', { class: 'il-b-para', ...anB(c, key, b.text) }, inline(b.text, c));
     case 'bullet': {
       const lv = Math.max(1, Math.min(4, Number(b.level) || 1));
-      return el('div', { class: 'il-b-bullet il-lv' + lv, 'data-gaps': gapsIn(b.text).join(',') }, el('span', { class: 'il-b-text' }, inline(b.text, c)));
+      return el('div', { class: 'il-b-bullet il-lv' + lv, 'data-gaps': gapsIn(b.text).join(',') }, el('span', { class: 'il-b-text', ...anB(c, key, b.text) }, inline(b.text, c)));
     }
-    case 'table': return renderTable(b, c);
+    case 'table': return renderTable(b, c, key);
     case 'image': {
       if (!safeRelative(b.src) || !c.baseUrl) return null;
       const src = String(new URL(b.src, c.baseUrl));
@@ -179,7 +188,7 @@ function renderBlock(b, c) {
 }
 const gapsIn = (t) => [...String(t || '').matchAll(PH_RE)].map((m) => Number(m[1]));
 
-function renderTable(b, c) {
+function renderTable(b, c, key) {
   const rows = Array.isArray(b.rows) ? b.rows : [];
   const covered = new Set();   // ô bị rowSpan/colSpan của ô khác che
   const trs = rows.map((row, ri) => {
@@ -191,7 +200,7 @@ function renderTable(b, c) {
       const rs = Math.max(1, Number(cell.rowSpan) || 1), cs = Math.max(1, Number(cell.colSpan) || 1);
       for (let r = 0; r < rs; r++) for (let k = 0; k < cs; k++) if (r || k) covered.add((ri + r) + ':' + (col + k));
       const tag = cell.header ? 'th' : 'td';
-      tr.append(el(tag, { rowspan: rs > 1 ? rs : null, colspan: cs > 1 ? cs : null, scope: cell.header ? 'col' : null, class: 'il-cell' }, inline(cell.text || '', c)));
+      tr.append(el(tag, { rowspan: rs > 1 ? rs : null, colspan: cs > 1 ? cs : null, scope: cell.header ? 'col' : null, class: 'il-cell', ...anB(c, `${key}/r${ri}c${col}`, cell.text) }, inline(cell.text || '', c)));
       col += cs;
     }
     return tr;
@@ -274,8 +283,8 @@ function reviewGap(q, c) {
 // ---------- Dạng lựa chọn (chuẩn bị cho Section 2–4) ----------
 const optsOf = (q, g) => (Array.isArray(q.options) && q.options.length ? q.options : Array.isArray(g.options) ? g.options : []);
 
-function optionBox(opts) {
-  return el('dl', { class: 'il-optbox' }, opts.map((o) => el('div', {}, el('dt', {}, o.id), el('dd', {}, o.text))));
+function optionBox(opts, g) {
+  return el('dl', { class: 'il-optbox' }, opts.map((o) => el('div', { ...anG(g, '/o:' + o.id) }, el('dt', {}, o.id), el('dd', {}, o.text))));
 }
 
 function selectGap(q, c, text) {
@@ -290,7 +299,7 @@ function selectGap(q, c, text) {
   sel.addEventListener('focus', () => c.onFocusQuestion && c.onFocusQuestion(n));
   const dup = c.dupCheck ? el('span', { class: 'il-warn il-dup', id: 'il-dup-' + n, role: 'status', hidden: true }) : null;
   const wrap = el('span', { class: 'il-gap' + (text ? ' il-gap-sel' : '') + (val ? ' is-answered' : ''), 'data-q': n },
-    el('label', { class: 'il-qnum', for: sel.id }, String(n)), text ? el('label', { class: 'il-qtext', for: sel.id }, text) : null, sel, dup);
+    el('label', { class: 'il-qnum', for: sel.id }, String(n)), text ? el('label', { class: 'il-qtext', for: sel.id, ...anQ(q) }, text) : null, sel, dup);
   c.targets.set(n, sel); c.gaps.set(n, wrap);
   return wrap;
 }
@@ -305,8 +314,8 @@ function questionRow(q, c) {
       const keys = (c.review && c.review.keyOf(n)) || [];
       c.placed.add(n);
       return el('div', { class: 'il-qrow il-choice is-review', 'data-gaps': String(n) },
-        el('p', { class: 'il-qtext' }, qnum(n), ' ', q.text),
-        el('ul', { class: 'il-optlist' }, opts.map((o) => optMark(o, mine === o.id, keys.includes(o.id)))),
+        el('p', { class: 'il-qtext', ...anQ(q) }, qnum(n), ' ', q.text),
+        el('ul', { class: 'il-optlist' }, opts.map((o) => optMark(o, mine === o.id, keys.includes(o.id), anQ(q, '/o:' + o.id)))),
         reviewGap(q, c));
     }
     const val = typeof c.responses[q.id] === 'string' ? c.responses[q.id] : '';
@@ -315,7 +324,7 @@ function questionRow(q, c) {
       const r = el('input', { type: 'radio', name: 'il-r-' + q.id, value: o.id, id: `il-q-${n}-${i}`, checked: o.id === val, 'data-q': n });
       r.addEventListener('change', () => { if (r.checked) { clearBtn.hidden = false; c.onInput && c.onInput(q.id, r.value, n); } });
       r.addEventListener('focus', () => c.onFocusQuestion && c.onFocusQuestion(n));
-      return el('label', { class: 'il-opt', for: r.id }, r, el('span', { class: 'il-opt-id' }, o.id), el('span', {}, o.text));
+      return el('label', { class: 'il-opt', for: r.id, ...anQ(q, '/o:' + o.id) }, r, el('span', { class: 'il-opt-id' }, o.id), el('span', {}, o.text));
     });
     clearBtn = el('button', { type: 'button', class: 'il-clear', lang: 'vi', hidden: !val, 'aria-label': `Bỏ chọn câu ${n}` }, 'Bỏ chọn');
     clearBtn.addEventListener('click', () => {
@@ -324,18 +333,18 @@ function questionRow(q, c) {
       c.onInput && c.onInput(q.id, '', n);
       const first = radios[0] && radios[0].querySelector('input'); if (first) first.focus();
     });
-    const fs = el('fieldset', { class: 'il-qrow il-choice', 'data-q': n, 'data-gaps': String(n) }, el('legend', {}, qnum(n), ' ', q.text), radios, clearBtn);
+    const fs = el('fieldset', { class: 'il-qrow il-choice', 'data-q': n, 'data-gaps': String(n) }, el('legend', { ...anQ(q) }, qnum(n), ' ', q.text), radios, clearBtn);
     c.targets.set(n, radios[0] ? radios[0].querySelector('input') : fs); c.gaps.set(n, fs); c.placed.add(n);
     return fs;
   }
   if (q.inputType === 'select') {
     const text = String(q.text).replace(PH_RE, '').trim();
-    if (c.mode === 'review') return el('div', { class: 'il-qrow il-qrow-sel', 'data-gaps': String(n) }, el('span', { class: 'il-qtext' }, text), ' ', selectGap(q, c));
+    if (c.mode === 'review') return el('div', { class: 'il-qrow il-qrow-sel', 'data-gaps': String(n) }, el('span', { class: 'il-qtext', ...anQ(q) }, text), ' ', selectGap(q, c));
     return el('div', { class: 'il-qrow il-qrow-sel', 'data-gaps': String(n) }, selectGap(q, c, text));
   }
   // text
   const hasPh = gapsIn(q.text).includes(n);
-  const line = el('p', { class: 'il-qrow il-qline', 'data-gaps': String(n) }, hasPh ? inline(q.text, c) : [q.text, ' ', gap(q, c)]);
+  const line = el('p', { class: 'il-qrow il-qline', ...anQ(q), 'data-gaps': String(n) }, hasPh ? inline(q.text, c) : [q.text, ' ', gap(q, c)]);
   c.placed.add(n);
   return line;
 }
@@ -355,7 +364,7 @@ function checkboxGroup(g, c) {
     const LB = { correct: 'Đúng cả hai', wrong: 'Sai', blank: 'Bỏ trống', partial: 'Đúng một phần', unknown: 'Chưa chấm' };
     const box = el('div', { class: `il-qrow il-choice is-review il-rset is-${st}` + (st !== 'correct' && st !== 'unknown' ? ' is-bad' : ''), id: 'il-q-' + nums[0], tabindex: -1, 'data-gaps': nums.join(',') },
       el('p', { class: 'il-rset-head' }, qnum(label), ' ', el('strong', { lang: 'vi' }, got == null ? LB.unknown : `${got}/${nums.length} · ${LB[st]}`)),
-      el('ul', { class: 'il-optlist' }, (g.options || []).map((o) => optMark(o, mine.includes(o.id), keys.includes(o.id)))),
+      el('ul', { class: 'il-optlist' }, (g.options || []).map((o) => optMark(o, mine.includes(o.id), keys.includes(o.id), anSet(g, '/o:' + o.id)))),
       el('dl', { class: 'il-rset-sum', lang: 'vi' },
         el('div', {}, el('dt', {}, 'Em chọn'), el('dd', {}, mine.length ? mine.join(', ') : '(bỏ trống)')),
         keys.length ? el('div', {}, el('dt', {}, 'Bộ đáp án đúng'), el('dd', {}, keys.join(', '), el('span', { class: 'il-variants' }, ' (không phân biệt thứ tự)'))) : null,
@@ -386,7 +395,7 @@ function checkboxGroup(g, c) {
       c.onInput && c.onInput(g.id, vals, nums[0]);
     });
     cb.addEventListener('focus', () => c.onFocusQuestion && c.onFocusQuestion(nums[0]));
-    return el('label', { class: 'il-opt', for: cb.id }, cb, el('span', { class: 'il-opt-id' }, o.id), el('span', {}, o.text));
+    return el('label', { class: 'il-opt', for: cb.id, ...anSet(g, '/o:' + o.id) }, cb, el('span', { class: 'il-opt-id' }, o.id), el('span', {}, o.text));
   });
   const fs = el('fieldset', { class: 'il-qrow il-choice il-set', 'data-gaps': nums.join(','), 'data-group': g.id },
     el('legend', {}, qnum(label), el('span', { lang: 'vi' }, ` Chọn ${limit} đáp án (mỗi đáp án đúng được 1 điểm)`)), boxes, counter, note);
@@ -396,9 +405,9 @@ function checkboxGroup(g, c) {
 }
 
 /** Một lựa chọn khi xem lại: ghi rõ bằng chữ (không chỉ dùng màu). */
-function optMark(o, chosen, right) {
-  return el('li', { class: (chosen ? 'is-chosen ' : '') + (right ? 'is-key' : '') }, el('span', { class: 'il-opt-id' }, o.id), ' ', o.text,
-    chosen ? el('em', { lang: 'vi' }, right ? ' (em chọn · đúng)' : ' (em chọn · sai)') : right ? el('em', { lang: 'vi' }, ' (đáp án đúng)') : null);
+function optMark(o, chosen, right, attrs) {
+  return el('li', { class: (chosen ? 'is-chosen ' : '') + (right ? 'is-key' : ''), ...attrs }, el('span', { class: 'il-opt-id' }, o.id), ' ', o.text,
+    chosen ? el('em', { lang: 'vi', 'data-an-skip': true }, right ? ' (em chọn · đúng)' : ' (em chọn · sai)') : right ? el('em', { lang: 'vi', 'data-an-skip': true }, ' (đáp án đúng)') : null);
 }
 
 // ---------- Phóng to hình (bản đồ / sơ đồ) ----------

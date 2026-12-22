@@ -5,7 +5,9 @@
 // - Practice: nghe tự do, không tự nộp. Mock: audio 1.0x phát liên tục S1→S4, sau đó 2 phút kiểm tra, hết giờ tự nộp.
 import { el, modal, toast, closeAllModals } from '../../../js/ui.js';
 import { chooseProfile } from '../../../js/profile.js';
-import { renderTest } from '../question-renderer.js';
+import { renderTest } from '../question-renderer.js?v=20261222h';
+import { createAnnotations, dropAnnotations } from '../../../js/annotations/annotation-engine.js?v=20261222h';
+import { annOptions, fullMeta } from '../listening-annotations.js?v=20261222h';
 import { fmtTime, svgIcon } from '../audio-player.js';
 import { LS, questionBlocks, jumpToQuestion } from '../focus-ui.js';
 import { createTimer } from '../timer.js';
@@ -49,7 +51,7 @@ async function page() {
   if (draft && draft.studentId !== learner.key) draft = null;   // phòng hờ: không dùng bản nháp của học sinh khác
   if (draft) {
     const choice = await askResume(draft);
-    if (choice === 'restart') { store.clearDraft(learner, ft.id); draft = null; }
+    if (choice === 'restart') { store.clearDraft(learner, ft.id); dropAnnotations(fullMeta(learner, ft, draft.mode, draft.attemptId)); draft = null; }
   }
   let mode = draft ? draft.mode : null;
   if (!mode) {
@@ -128,6 +130,13 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   const clockLb = el('span', { class: 'lf-h-lb' });
   const clockEl = el('strong', { class: 'lf-h-clock', 'aria-live': 'off' });
   const submitBtn = el('button', { type: 'button', class: 'btn btn-sm lf-submit' }, 'Nộp bài');
+
+  // ---------- Highlight & Ghi chú (lưu theo Section chứa nội dung, độc lập với Section đang phát) ----------
+  const ann = createAnnotations(annOptions(fullMeta(learner, ft, mode, st.attemptId), parts, {
+    mode, current: () => String(st.viewing),
+    onChange: () => { st.started = true; saveNow(); },
+    reveal: ({ part, q }) => { if (q) goTo(Number(q), false); else if (part) view(Number(part)); },
+  }));
 
   // ---------- Audio ----------
   const seq = createSequencer({
@@ -214,13 +223,13 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
       back: { href: listHref(), text: 'Danh sách', label: 'Thoát, về danh sách đề', onclick: () => saveNow() },
       title: ['Listening Full Test', `Cambridge ${ft.book}`, `Test ${ft.test}`], shortTitle: `C${ft.book} · T${ft.test}`,
       badge: el('span', { class: 'ls-badge lf-mode-badge is-' + mode }, mock ? 'Thi thử' : 'Luyện tập'),
-      status: [progEl, el('span', { class: 'lf-top-clock' }, clockLb, clockEl)], submit: submitBtn,
+      status: [progEl, el('span', { class: 'lf-top-clock' }, clockLb, clockEl)], submit: [ann.button(), submitBtn],
       settings: LS.createSettings({
         sections: [{ title: 'Chế độ nghe', nodes: LS.settingRow(followIn, 'Tự chuyển đến Section đang phát') }, { title: 'Answer Sheet', nodes: legend }],
         guide: mock
           ? ['Thi thử: audio phát liên tục ở tốc độ 1.0x, không tạm dừng, tua hay nghe lại. Em chỉ chỉnh được âm lượng.', `Hết audio còn ${CFG.REVIEW_SECONDS / 60} phút kiểm tra rồi tự động nộp.`]
           : ['Chọn S1–S4 trên thanh audio để nghe riêng từng Section. Xem Section khác không làm audio dừng.', 'Bài không tự nộp khi hết audio.', canStore ? 'Bài làm dở được tự lưu trên trình duyệt này.' : null],
-        shortcuts: [['Enter', 'Sang ô trả lời tiếp theo'], ['← →', 'Đổi Section khi đang ở thanh Section']],
+        shortcuts: [['Bôi chọn chữ', 'Tô màu hoặc ghi chú trong đề'], ['Enter', 'Sang ô trả lời tiếp theo'], ['← →', 'Đổi Section khi đang ở thanh Section']],
       }),
     }),
     player: seq.el, notice: reviewBar,
@@ -228,6 +237,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     aside: sheet.el, bottom: tabBar,
   });
   root.replaceChildren(app.el);
+  for (const p of parts) ann.addRoot(exams.get(p.section).el, { part: p.section });
   document.body.classList.add('il-body-app', 'lf-body');
 
   function toggleSheet(on) {
@@ -243,7 +253,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   function view(s) {
     if (!tabs.has(s)) return;
     const moved = s !== st.viewing;
-    if (moved) scrollOf.set(st.viewing, app.main.scrollTop);
+    if (moved) { ann.settle(); scrollOf.set(st.viewing, app.main.scrollTop); }
     st.viewing = s;
     panels.forEach((p, i) => { p.hidden = parts[i].section !== s; });
     for (const [k, b] of tabs) { b.setAttribute('aria-selected', String(k === s)); b.tabIndex = k === s ? 0 : -1; b.classList.toggle('is-view', k === s); }
@@ -430,6 +440,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     const un = allNumbers.filter((n) => !s.answered.has(n));
     const fl = allNumbers.filter((n) => st.flags.has(n));
     st.submitting = true;
+    ann.settle();
     const v = await modal({
       title: 'XÁC NHẬN NỘP BÀI',
       body: el('div', { class: 'il-confirm lf-confirm' },
@@ -467,6 +478,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
 
   async function submit(auto) {
     if (st.submitting && !auto) return;
+    ann.settle();          // ghi chú đang gõ dở được lưu trước khi chấm
     st.submitting = true;
     seq.stop();
     timer.stop();
@@ -516,6 +528,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     if (attempt.status === 'scored') await sync.enqueue(attempt, learner);   // ghi hàng đợi TRƯỚC khi chuyển trang
     if (saved.ok) { seq.destroy(); location.replace(resultHref(ft.id, attempt.attemptId)); return; }
     // Không lưu được lịch sử trên máy: hiển thị kết quả ngay (trang kết quả đọc từ bộ nhớ tạm của phiên)
+    attempt.annotations = ann.unsaved();
     try { sessionStorage.setItem(CFG.STORAGE_PREFIX + 'last', JSON.stringify(attempt)); } catch (e) { /* bỏ qua */ }
     seq.destroy();
     location.replace(resultHref(ft.id, attempt.attemptId, true));

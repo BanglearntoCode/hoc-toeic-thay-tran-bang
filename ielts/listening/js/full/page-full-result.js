@@ -7,7 +7,7 @@ import { el, modal } from '../../../js/ui.js';
 import * as PS from '../progress-storage.js';
 import { guard, qp, fmtDateTime } from '../common.js';
 import { fmtTime, svgIcon } from '../audio-player.js';
-import { renderTest } from '../question-renderer.js';
+import { renderTest } from '../question-renderer.js?v=20261222h';
 import { LS, questionBlocks } from '../focus-ui.js';
 import { questionStates, keyMap, isSetGroup } from '../scoring.js';
 import { loadAnswers, DataError } from '../data-loader.js';
@@ -18,7 +18,8 @@ import { FULL_CONFIG as CFG } from './full-config.js';
 import { store, sync, listHref, examHref, modeLabel } from './full-shared.js';
 import { renderScoreHero } from '../../../js/full-test/result-summary.js';
 import { newAttemptId } from '../../../js/full-test/attempt-store.mjs';
-import { mountResult } from '../review/result-shell.js?v=20261222c';
+import { fullMeta } from '../listening-annotations.js?v=20261222h';
+import { mountResult } from '../review/result-shell.js?v=20261222h';
 
 const root = document.getElementById('il-root');
 const RLABEL = { correct: 'Đúng', wrong: 'Sai', blank: 'Bỏ trống', unknown: 'Chưa chấm' };
@@ -82,6 +83,7 @@ function renderResultView(ctx) {
 
   ctx.view = mountResult({
     root, scored, responses: attempt.responses || {}, flags: attempt.flaggedQuestions,
+    annotations: { meta: fullMeta(learner, ft, attempt.mode, attempt.attemptId), fallback: attempt.annotations },
     parts: parts.map((p) => ({ section: p.section, meta: p.meta, questions: p.questions, answers: answers.get(p.section), result: scored ? resultOf.get(p.section) || null : null, audioUrl: p.audioUrl, scorerUrl: p.scorerUrl })),
     back: { href: listHref(), label: 'Về danh sách đề' },
     titleParts: ['Listening Full Test', `Cambridge ${ft.book}`, `Test ${ft.test}`], shortTitle: `C${ft.book} · T${ft.test}`,

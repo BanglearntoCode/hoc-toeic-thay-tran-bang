@@ -7,8 +7,8 @@
 // - Không hiển thị đáp án, giải thích, dẫn chứng, từ vựng hay tín hiệu đúng sai trước khi nộp.
 import { el, $, $$, modal, toast, closeAllModals, errorCard, icon, param, fmtClock } from '../../js/ui.js';
 import { chooseProfile } from '../../js/profile.js';
-import { PassageView } from '../../js/passage-view.js?v=20261222p1';
-import { renderGroups, syncInputs } from '../../js/renderers.js?v=20261222p1';
+import { PassageView } from '../../js/passage-view.js?v=20261222h';
+import { renderGroups, syncInputs } from '../../js/renderers.js?v=20261222h';
 import { createAnswerSheet } from '../../js/full-test/answer-sheet.js';
 import { newAttemptId } from '../../js/full-test/attempt-store.mjs';
 import { loadFullTestParts, DataError } from './rf-catalog.js';
@@ -16,7 +16,9 @@ import { gradeFullTest, isAnswered } from './rf-grading.mjs';
 import { RF_CONFIG as CFG } from './rf-config.js';
 import { store, sync, currentLearner, listHref, resultHref, modeLabel, pad2 } from './rf-shared.js';
 import { createSplitLayout } from './rf-layout.js?v=20261222q';
-import { HL_COLORS, typeLabelOf } from './rf-common.js';
+import { typeLabelOf } from './rf-common.js?v=20261222h';
+import { createAnnotations, dropAnnotations } from '../../js/annotations/annotation-engine.js?v=20261222h';
+import { annMeta, annOptions } from './rf-annotations.js?v=20261222h';
 
 const root = document.getElementById('rf-root');
 /** Đồng hồ Mock luôn hiện phút:giây (60:00 → 00:00), không đổi sang giờ. */
@@ -56,7 +58,7 @@ async function boot() {
   if (draft && draft.studentId !== learner.key) draft = null;
   if (draft && !draft.locked && !(draft.mode === 'mock' && Date.now() >= draft.deadline)) {
     const choice = await askResume(draft, data);
-    if (choice === 'restart') { store.clearDraft(learner, ft.id); draft = null; }
+    if (choice === 'restart') { store.clearDraft(learner, ft.id); dropAnnotations(annMeta(draft)); draft = null; }
   }
   let mode = draft ? draft.mode : null;
   if (!mode) {
@@ -167,7 +169,20 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
   const progEl = el('strong', { class: 'rf-prog-v' });
   const submitBtn = el('button', { type: 'button', class: 'btn btn-sm rf-submit' }, 'Nộp bài');
   const pauseBtn = mock ? null : el('button', { type: 'button', class: 'rf-tool', title: 'Tạm dừng', 'aria-label': 'Tạm dừng đồng hồ' }, icon('pause'));
-  const notesBtn = el('button', { type: 'button', class: 'rf-tool rf-notes-btn', title: 'Ghi chú của em' }, '✎ ', el('span', { class: 'rf-notes-n' }, '0'));
+  // Highlight & Ghi chú: một bộ máy cho cả 3 Passage; chỉ cột đang hiện mới nhận vùng chọn
+  const ann = createAnnotations(annOptions({ attemptId: st.attemptId, studentId: learner.key, classCode: learner.classCode, mode, book: ft.book, fullTestId: ft.id, highlights: st.highlights }, items, {
+    mode, current: () => String(layout.passage), bottomSel: '.rf-sheet',
+    onChange: () => {
+      for (const it of items) st.highlights[it.passage] = ann.legacy(it.passage).map((h) => ({ ...h, passageId: it.passageId, sourceId: it.lesson.id }));
+      saveNow();
+    },
+    reveal: ({ part, side, q }) => {
+      if (q) { goTo(Number(q)); return; }
+      if (part && layout.passage !== Number(part)) layout.setPassage(Number(part));
+      if (layout.isNarrow()) layout.setMobileTab(side);
+    },
+  }));
+  const notesBtn = ann.button('rf-notes-btn');
   const settingsHost = el('span', {});
   const exitLink = el('a', { class: 'rf-tool rf-exit', href: listHref(), title: 'Thoát (bài làm được lưu nháp)', 'aria-label': 'Thoát về danh sách đề, bài làm được lưu nháp' }, icon('back'));
   const toolsHost = el('div', { class: 'rf-top-tools' });
@@ -182,7 +197,6 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     el('div', { class: 'rf-top-actions' }, notesBtn, pauseBtn, settingsHost, submitBtn));
 
   // ---------- Bài đọc + câu hỏi từng Passage (vẽ một lần) ----------
-  const views = new Map();
   const qHosts = new Map();
   const rctx = {
     answers: st.responses, flags: st.flags, locked: st.locked, include: null,
@@ -226,22 +240,19 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     current: draft && draft.currentPassage ? draft.currentPassage : 1,
     scroll: draft ? { reading: draft.readingScrollPositions || {}, questions: draft.questionScrollPositions || {} } : null,
     actions: [{ label: () => (layout.app.classList.contains('is-focus') ? 'Tắt chế độ tập trung' : 'Chế độ tập trung'), onclick: () => toggleFocus() },
-      { label: () => `Ghi chú của em (${notesBtn.querySelector('.rf-notes-n').textContent})`, onclick: () => notesBtn.click() }],
-    help: ['Bôi chọn chữ trong bài đọc để tô màu hoặc ghi chú.', 'Bấm ⚑ để đánh dấu câu phân vân.', 'Bấm số câu trong Answer Sheet để tới câu đó, kể cả câu ở Passage khác.',
+      { label: () => `Ghi chú của em ${notesBtn.querySelector('.an-count').textContent}`, onclick: () => notesBtn.click() }],
+    help: ['Bôi chọn chữ trong bài đọc hoặc câu hỏi để tô màu, ghi chú. Bấm vào chỗ đã tô để đổi màu, sửa ghi chú hoặc xóa.', 'Bấm ⚑ để đánh dấu câu phân vân.', 'Bấm số câu trong Answer Sheet để tới câu đó, kể cả câu ở Passage khác.',
       'Kéo thanh ở giữa, hoặc chọn thanh rồi bấm ← →, để đổi độ rộng hai cột.', 'Chế độ tập trung thu gọn tiến độ và Answer Sheet.', 'Tô màu, ghi chú và vị trí đọc của từng Passage được giữ riêng.'],
-    onPassage: () => { refresh(); scheduleSave(); },
+    onPassage: () => { ann.settle(); refresh(); scheduleSave(); },
     onScroll: () => scheduleSave(),
   });
   root.replaceChildren(layout.app);
   document.body.classList.add('rf-body-app');
 
-  // PassageView sau khi đã gắn vào DOM (cần document để tô / chọn chữ)
   for (const p of passages) {
-    const pv = new PassageView(p.pHost, p.it.lesson, {
-      highlights: st.highlights[p.passage], editable: true, colors: HL_COLORS, noteColor: 'blue',
-      onChange: (hs) => { st.highlights[p.passage] = hs.map((h) => ({ ...h, passageId: p.it.passageId, sourceId: p.it.lesson.id })); refreshNotes(); saveNow(); },
-    });
-    views.set(p.passage, pv);
+    new PassageView(p.pHost, p.it.lesson);
+    ann.addRoot(p.pHost, { part: p.passage, side: 'passage' });
+    ann.addRoot(p.questionNode, { part: p.passage, side: 'questions' });
   }
   layout.init();
   if (window.matchMedia('(max-width: 900px)').matches) setSheetOpen(false);
@@ -280,11 +291,6 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     flagBtn.querySelector('.rf-flag-lb').textContent = !r ? 'Chọn một câu để đánh dấu' : st.flags[r.sourceQuestionId] ? `Bỏ đánh dấu câu ${cur}` : `Đánh dấu câu ${cur}`;
     flagBtn.title = flagBtn.querySelector('.rf-flag-lb').textContent;
   }
-  function refreshNotes() {
-    const n = [1, 2, 3].reduce((s, k) => s + (st.highlights[k] || []).filter((h) => h.note).length, 0);
-    notesBtn.querySelector('.rf-notes-n').textContent = String(n);
-    notesBtn.setAttribute('aria-label', `Ghi chú của em: ${n}`);
-  }
   flagBtn.addEventListener('click', () => {
     const r = st.current != null ? map.byNumber.get(st.current) : null; if (!r || st.locked) return;
     rctx.onFlag(r.sourceQuestionId);
@@ -321,33 +327,6 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     const f = node.matches('input, select') ? node : (node.querySelector('input:checked') || node.querySelector('input:not([disabled]), select') || (node.closest('.ie-q-pair') || node).querySelector('input, select'));
     if (f) f.focus({ preventScroll: true });
   }
-
-  // ---------- Ghi chú ----------
-  notesBtn.addEventListener('click', async () => {
-    const list = [];
-    for (const it of items) for (const h of st.highlights[it.passage] || []) if (h.note) {
-      const para = it.lesson.paragraphs.find((x) => x.id === h.pid);
-      list.push({ it, h, quote: para ? para.text.slice(h.start, h.end) : '' });
-    }
-    const body = list.length ? el('ul', { class: 'rf-note-list' }, list.map(({ it, h, quote }) => el('li', {},
-      el('p', { class: 'rf-note-where' }, `Passage ${it.passage}`, ' · ', el('q', {}, quote.length > 90 ? quote.slice(0, 90) + '…' : quote)),
-      el('p', { class: 'rf-note-text' }, h.note),
-      el('div', { class: 'ie-btn-row' },
-        el('button', { type: 'button', class: 'btn btn-sm btn-ghost', 'data-go': `${it.passage}:${h.id}` }, 'Xem trong bài'),
-        el('button', { type: 'button', class: 'btn btn-sm btn-ghost', 'data-edit': `${it.passage}:${h.id}` }, 'Sửa / xóa')))))
-      : el('p', {}, 'Em chưa có ghi chú nào. Bôi chọn chữ trong bài đọc rồi bấm "Ghi chú".');
-    body.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-go],[data-edit]'); if (!b) return;
-      const [p, hid] = (b.dataset.go || b.dataset.edit).split(':');
-      closeAllModals();
-      layout.setPassage(Number(p));
-      if (layout.isNarrow()) layout.setMobileTab('passage');
-      const mark = views.get(Number(p)).host.querySelector(`[data-hl="${CSS.escape(hid)}"]`);
-      if (mark) mark.scrollIntoView({ block: 'center' });
-      if (b.dataset.edit) setTimeout(() => views.get(Number(p)).editNote(hid), 50);
-    });
-    await modal({ title: 'Ghi chú của em (lượt làm này)', body, buttons: [{ label: 'Đóng', value: null }] });
-  });
 
   // ---------- Chế độ tập trung ----------
   function toggleFocus() {
@@ -394,6 +373,7 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
   // ---------- Tạm dừng (Practice) ----------
   function pause() {
     if (mock || st.paused || st.locked) return;
+    ann.settle();
     st.elapsedMs += Date.now() - (st.runningSince || Date.now()); st.runningSince = null; st.paused = true;
     saveNow(); tick(); showPause();
   }
@@ -439,6 +419,7 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     let other = null; try { other = e.newValue ? JSON.parse(e.newValue) : null; } catch (err) { /* bỏ qua */ }
     if (!other || other.attemptId !== st.attemptId) {
       const a = store.findAttempt(learner, st.attemptId);
+      ann.settle();
       st.done = true; clearInterval(iv);
       if (a) location.replace(resultHref(ft.id, a.attemptId));
       else { toast('Bài này vừa được làm mới ở một tab khác.'); setTimeout(() => location.reload(), 800); }
@@ -464,6 +445,7 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     const un = numbers.filter((n) => !s.answered.has(n));
     const fl = numbers.filter((n) => s.flagged.has(n));
     st.submitting = true;
+    ann.settle();
     const v = await modal({
       title: 'XÁC NHẬN NỘP BÀI',
       body: el('div', { class: 'lf-confirm rf-confirm' },
@@ -500,6 +482,7 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
 
   async function submit(auto) {
     if (st.done || st.finishing) return;
+    ann.settle();        // ghi chú đang gõ dở được lưu trước khi chốt bài
     st.finishing = true;
     lock(true);
     const nowMs = Date.now();
@@ -533,14 +516,15 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     window.removeEventListener('pagehide', saveNow);
     if (saved.ok) store.clearDraft(learner, ft.id);
     if (attempt.status === 'scored') await sync.enqueue(attempt, learner);   // vào hàng đợi TRƯỚC khi chuyển trang
-    for (const v of views.values()) v.destroy();
+    ann.destroy();
     if (saved.ok) { location.replace(resultHref(ft.id, attempt.attemptId, auto ? '&timeout=1' : '')); return; }
+    attempt.annotations = ann.unsaved();   // chỉ khi trình duyệt không cho lưu; đi kèm kết quả tạm trong phiên này
     try { sessionStorage.setItem(CFG.STORAGE_PREFIX + 'last', JSON.stringify(attempt)); } catch (e) { /* bỏ qua */ }
     location.replace(resultHref(ft.id, attempt.attemptId, '&tmp=1' + (auto ? '&timeout=1' : '')));
   }
 
   // ---------- Khởi tạo ----------
-  refresh(); refreshNotes(); tick();
+  refresh(); tick();
   if (st.locked || (mock && remaining() <= 0)) { autoSubmit(); return; }
   if (st.paused) showPause();
   saveNow();
