@@ -41,6 +41,7 @@
   const RESULT_KEY = "tb-lesson-result-v1-" + (COURSE.ID || "") + "-" + lessonId;
 
   let entry = null;   // dòng trong danh_sach_buoi.json
+  let nextLesson = null;
   let lesson = null;  // ngân hàng câu hỏi đã kiểm tra
   let draft = null;   // lượt làm hiện tại
 
@@ -106,6 +107,7 @@
     try { course = await Course.loadCourse(COURSE); }
     catch (e) { return renderMessage("Không tải được khóa học", e.message); }
     entry = course.list.find((l) => l.lesson_id === lessonId) || null;
+    nextLesson = course.list[course.list.indexOf(entry) + 1] || null;
     if (!entry) return renderMessage("Không tìm thấy buổi học", "Đường dẫn không đúng hoặc buổi học không tồn tại.");
     document.title = lessonName() + " – Học TIẾNG ANH cùng thầy Trần Bằng";
 
@@ -126,7 +128,11 @@
     renderIntro();
   }
 
+  /** Chế độ tập trung: khi làm bài chỉ còn bài và thanh tiến độ; đầu trang, menu, chân trang được cất đi (shared-navigation.css). */
+  const focusMode = (on) => document.body.classList.toggle("tn-focus", on);
+
   function renderMessage(title, msg, href, linkText) {
+    focusMode(false);
     root.innerHTML = "";
     root.append(el("div", { class: "card center" },
       el("h1", { style: "font-size:1.4rem" }, title), el("p", { class: "muted" }, msg),
@@ -134,6 +140,7 @@
   }
 
   function renderUnavailable(reasons) {
+    focusMode(false);
     root.innerHTML = "";
     root.append(el("div", { class: "card" },
       el("span", { class: "badge badge-coming" }, "Chưa khả dụng"),
@@ -156,6 +163,7 @@
 
   // ================= Giới thiệu buổi + chọn dạng đề =================
   function renderIntro() {
+    focusMode(false);
     root.innerHTML = "";
     window.scrollTo(0, 0);
     const existing = readDraft();
@@ -235,6 +243,7 @@
 
   // ================= Nhập họ tên + lớp (giữ quy trình cũ) =================
   function renderForm(format) {
+    focusMode(false);
     root.innerHTML = "";
     window.scrollTo(0, 0);
     const nameInput = el("input", { class: "input", id: "studentName", type: "text", maxlength: "100", autocomplete: "name", placeholder: "Ví dụ: Nguyễn Văn A" });
@@ -295,6 +304,7 @@
 
   /** resume: mở lại bài dở thì tới câu vừa làm, hoặc câu trống đầu tiên. */
   function renderQuiz(resume) {
+    focusMode(true);
     root.innerHTML = "";
     const format = fmtById(draft.format);
     const parts = TYPES.filter((t) => draft.drawn[t].length);
@@ -347,6 +357,7 @@
 
     root.append(
       el("div", { class: "lx-head" },
+        el("a", { class: "lx-exit", href: LIST_PAGE, title: "Bài đang làm được lưu trên máy này" }, "← Danh sách buổi"),
         el("h1", {}, lessonName()),
         el("p", { class: "muted lx-small" }, `${COURSE.TITLE ? COURSE.TITLE + " · " : ""}${format.label} · ${draft.student.name} · ${draft.student.className} · Mã đề ${draft.attemptCode}`)),
       top, panel,
@@ -591,6 +602,7 @@
 
   /** past: xem lại một lượt đã lưu trên máy (không phải vừa nộp). */
   function renderResult(v, past) {
+    focusMode(false);
     root.innerHTML = "";
     window.scrollTo(0, 0);
     const s = v.scores;
@@ -615,7 +627,8 @@
         retry.length ? el("button", { class: "btn", type: "button", onclick: () => renderRetry(v, retry, past) }, `Luyện lại câu sai (${retry.length})`) : null,
         el("button", { class: "btn" + (retry.length ? " btn-outline" : ""), type: "button", onclick: () => { clearResult(); if (past) renderIntro(); else location.reload(); } }, past ? "Về buổi học" : "Làm đề mới"),
         el("a", { class: "btn btn-ghost", href: `so-tay.html?khoa=${encodeURIComponent(COURSE.KEY)}&bai=${encodeURIComponent(lessonId)}` }, "Sổ tay câu sai"),
-        el("a", { class: "btn btn-ghost", href: LIST_PAGE }, "Về danh sách buổi học")),
+        el("a", { class: "btn btn-ghost", href: LIST_PAGE }, "Về danh sách buổi học"),
+        nextLesson && nextLesson.available ? el("a", { class: "btn btn-ghost", href: Course.lessonUrl(nextLesson) }, "Buổi tiếp theo") : null),
       el("details", { class: "lx-info" }, el("summary", {}, "Thông tin bài nộp"),
         el("dl", { class: "info-list" },
           el("dt", {}, "Học sinh"), el("dd", {}, v.student.name),

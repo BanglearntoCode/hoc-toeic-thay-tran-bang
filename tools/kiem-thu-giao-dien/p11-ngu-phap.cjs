@@ -75,10 +75,10 @@ const JOBS = {
     if (!process.env.OLD) return;
     for (const [c, id, fmt] of [["grammar", "B01", 1], ["tenses", "B04", 0], ["grammar", "B20", 2]]) {
       const out = await Promise.all([true, false].map(async (old) => {
-        const p = await page(b, { old, anon: true, reply: server() }); await seed(p); await start(p, c, id, fmt); if (!old) for (const t of ["multiple_choice", "fill_blank", "translation"]) { await tab(p, t).click(); }
+        const p = await page(b, { old, anon: true, reply: server() }); await seed(p); await start(p, c, id, fmt); for (const t of ["multiple_choice", "fill_blank", "translation"]) { await tab(p, t).click(); }
         const d = await draftOf(p), pick = [...d.drawn.multiple_choice.filter((_, i) => i % 7 === 0), ...d.drawn.fill_blank.filter((_, i) => i % 9 === 0), ...d.drawn.translation.filter((_, i) => i % 4 === 0)];
-        for (const [i, q] of pick.entries()) { const t = /MCQ/.test(q) ? "multiple_choice" : /FILL/.test(q) ? "fill_blank" : "translation"; if (old) await p.locator(".tab").nth(["multiple_choice", "fill_blank", "translation"].indexOf(t)).click(); else { await tab(p, t).click(); await p.locator(`.palette button:text-is("${d.drawn[t].indexOf(q) + 1}")`).click(); } if (t === "multiple_choice") await p.locator(`#q-${q} .choice`).nth(i % 2).click(); else await p.locator(`#q-${q} ${t === "fill_blank" ? "input.input" : "textarea"}`).fill(i % 2 ? " is  going to go " : "bài làm " + i); }
-        if (old) { await p.locator(".quiz-top .btn").click(); await p.locator('.modal .btn:has-text("Nộp bài")').click(); } else await submit(p);
+        for (const [i, q] of pick.entries()) { const t = /MCQ/.test(q) ? "multiple_choice" : /FILL/.test(q) ? "fill_blank" : "translation"; await tab(p, t).click(); await p.locator(`.palette button:text-is("${d.drawn[t].indexOf(q) + 1}")`).click(); if (t === "multiple_choice") await p.locator(`#q-${q} .choice`).nth(i % 2).click(); else await p.locator(`#q-${q} ${t === "fill_blank" ? "input.input" : "textarea"}`).fill(i % 2 ? " is  going to go " : "bài làm " + i); }
+        await submit(p);
         await p.waitForSelector(".score-grid"); const s = JSON.stringify([p.posts, await p.locator(".score-box .score-value").allInnerTexts()], (k, v) => (/^(startedAt|clientSubmittedAt)$/.test(k) ? "t" : v)).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "ID").replace(/(-(?:D30|D50|FULL)-)[0-9A-F]{6}/g, "$1X"); const n = p.posts[0].items.length; await p.context().close(); return [s, n];
       }));
       check(`${c} ${id}: đề, payload (${out[0][1]} câu) và điểm giống hệt mã cũ`, out[0][0] === out[1][0], out.map((x) => x[0].slice(0, 700)));

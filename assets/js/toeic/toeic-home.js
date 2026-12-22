@@ -38,7 +38,7 @@
 
   function skillSection(s) {
     const headId = "toeic-skill-" + s.id;
-    return el("section", { class: "toeic-skill skill-" + s.id, "aria-labelledby": headId },
+    return el("section", { class: "toeic-skill skill-" + s.id, id: s.id, "aria-labelledby": headId },
       el("div", { class: "toeic-skill-head" },
         el("span", { class: "toeic-skill-icon" }, Toeic.icon(s.id === "listening" ? "headphones" : "book")),
         el("div", {},
@@ -52,6 +52,8 @@
   Toeic.loadMeta().then(({ skills }) => {
     root.innerHTML = "";
     skills.forEach((s) => root.append(skillSection(s)));
+    const target = /^#(listening|reading)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();   // breadcrumb "Listening", "Reading" trỏ tới đây; danh sách vẽ sau khi trang đã mở
   }).catch((e) => {
     console.error("[TOEIC]", e);
     root.innerHTML = "";

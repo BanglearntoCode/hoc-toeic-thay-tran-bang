@@ -7,26 +7,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261216d" />
-  <link rel="stylesheet" href="assets/css/touch.css?v=20261222q" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222s" />
+  <link rel="stylesheet" href="assets/css/shared-navigation.css?v=20261222s" />
+  <link rel="stylesheet" href="assets/css/touch.css?v=20261222s" />
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" data-tn="course">
     <div class="inner">
       <a class="logo" href="index.html">
         <img src="assets/images/logo.webp" alt="Học TIẾNG ANH cùng thầy Trần Bằng – Trang chủ" width="760" height="264" />
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Mở menu">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <nav class="nav" id="siteNav" aria-label="Điều hướng chính">
+      <!-- Liên kết dự phòng khi không có JavaScript. Menu thật do shared-navigation.js dựng từ course-registry.js. -->
+      <nav class="tn-nav" id="siteNav" aria-label="Điều hướng chính">
         <a href="index.html">Trang chủ</a>
-        <a href="grammar.html" class="active" aria-current="page">25 chuyên đề ngữ pháp</a>
+        <a href="grammar.html">25 chuyên đề ngữ pháp</a>
         <a href="tenses.html">Luyện tập 12 thì</a>
+        <a href="toeic.html">Luyện đề TOEIC</a>
+        <a href="ielts/index.html">Luyện IELTS</a>
+        <a href="luyen-nghe/index.html">Luyện nghe A1–B2</a>
       </nav>
     </div>
   </header>
+  <script src="assets/js/course-registry.js?v=20261222s"></script>
+  <script src="assets/js/shared-navigation.js?v=20261222s"></script>
 
   <main class="container narrow" id="root">
     <div class="card center muted">Đang tải chuyên đề...</div>
@@ -42,6 +45,10 @@
         <a href="index.html">Trang chủ</a>
         <a href="grammar.html">25 chuyên đề ngữ pháp</a>
         <a href="tenses.html">Luyện tập 12 thì</a>
+        <a href="toeic.html">Luyện đề TOEIC</a>
+        <a href="ielts/index.html">Luyện IELTS</a>
+        <a href="luyen-nghe/index.html">Luyện nghe A1–B2</a>
+        <a href="viec-hoc.html">Việc học của tôi</a>
       </nav>
     </div>
     <p class="footer-copy">© <span data-current-year>2026</span> Học TIẾNG ANH cùng thầy Trần Bằng.</p>
@@ -51,6 +58,5 @@
   <script src="data/topics.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/quiz.js"></script>
-  <script src="assets/js/header.js?v=20261216d"></script>
 </body>
 </html>

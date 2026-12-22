@@ -14,8 +14,6 @@ async function page() {
   const T = await loadTest(sid, tid);
   const { meta, questions, section } = T;
   document.title = `Kết quả ${bookLabel(meta.book)} Test ${meta.test} – IELTS Listening ${section.title}`;
-  const crumbSec = document.getElementById('il-crumb-section');
-  if (crumbSec) { crumbSec.textContent = section.title; crumbSec.setAttribute('href', sectionHref(sid)); }
   const learner = PS.currentLearner();
   const history = PS.getHistory(learner, meta.id);
   const attempt = (aid && history.find((a) => a.attemptId === aid)) || (!aid ? history[history.length - 1] : null);

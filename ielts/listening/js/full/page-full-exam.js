@@ -67,7 +67,7 @@ function chooseMode(ft, parts, pre) {
       el('h2', {}, title), el('ul', {}, lines.map((x) => el('li', {}, x))),
       el('button', { type: 'button', class: 'btn' + (m === 'mock' ? '' : ' btn-outline'), onclick: () => resolve(m) }, cta));
     root.replaceChildren(el('div', { class: 'lf-start' },
-      el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '../../index.html' }, 'Trang chủ'), ' / ', el('a', { href: '../index.html' }, 'IELTS'), ' / ', el('a', { href: 'index.html' }, 'IELTS Listening'), ' / ', el('a', { href: listHref() }, 'Full Test'), ' / ', el('span', { 'aria-current': 'page' }, ft.title)),
+      el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '../../index.html' }, 'Trang chủ'), ' › ', el('a', { href: '../index.html' }, 'IELTS'), ' › ', el('a', { href: 'index.html' }, 'IELTS Listening'), ' › ', el('a', { href: listHref() }, 'Full Test'), ' › ', el('span', { 'aria-current': 'page' }, ft.title)),
       el('header', { class: 'lf-start-head' },
         el('p', { class: 'ie-eyebrow' }, `Đề ${String(ft.displayOrder).padStart(2, '0')} · IELTS Listening Full Test`),
         el('h1', {}, ft.title),

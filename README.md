@@ -14,7 +14,7 @@ Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có 
 Hai khóa ngữ pháp dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
 
 ## Chức năng
-- **Trang chủ** (`index.html`): giới thiệu thương hiệu, thẻ 3 khóa đang mở (25 chuyên đề, 12 thì, Luyện đề TOEIC → `toeic.html`), các khóa IELTS và lớp khác hiển thị "Sắp ra mắt".
+- **Trang chủ** (`index.html`): giới thiệu thương hiệu, khu "Bắt đầu học" vào thẳng 5 khóa, bảng "Bạn muốn học gì hôm nay?", mục Tiếp tục học (chỉ hiện khi máy có bài dở), danh mục khóa theo kỹ năng, giáo viên, phản hồi, liên hệ. Khóa chưa mở hiện "Sắp ra mắt".
 - **Khóa Luyện nghe A1–B2** (`luyen-nghe/index.html`): module riêng (ES module, CSS `.ln-`), đọc `data/listening-a1-b2/manifest.json`. 4 cấp độ A1, A2, B1, B2; A1 mở luyện thử, cấp còn lại "Sắp ra mắt". Học từ theo chủ đề, thanh audio (tốc độ, ±5 giây, lặp A–B), làm bài, chấm và chữa ngay, luyện câu sai. Trang đối chiếu audio cho giáo viên: `luyen-nghe/xem-truoc-giao-vien.html`. Chi tiết: [docs/HUONG-DAN-LUYEN-NGHE-A1-B2.md](docs/HUONG-DAN-LUYEN-NGHE-A1-B2.md).
 - **Khóa Luyện đề TOEIC** (`toeic.html`): 2 nhóm Listening (Part 1–4) và Reading (Part 5–7), đọc từ `data/KHOA_LUYEN_DE_TOEIC/danh_sach_part.json`; mỗi Part có trang riêng `toeic-part.html?part=N` (cả 7 Part đã mở; Part nào chuyển về `updating` sẽ hiển thị "Đang cập nhật").
 - **Danh sách buổi** (`grammar.html`, `tenses.html`): đọc `danh_sach_buoi.json` của khóa, hiện các buổi theo thứ tự trong file; buổi chưa có dữ liệu hiện "Đang cập nhật" và không bấm vào làm bài được.
@@ -41,6 +41,11 @@ bai-tap.html               Trang bài tập dùng chung mọi khóa: ?course=<m�
 assets/css/style.css       Giao diện (tông đỏ – trắng, responsive)
 assets/js/config.js        Cấu hình: URL Apps Script, danh sách lớp, CÁC KHÓA HỌC (COURSES), 3 dạng đề
 assets/js/common.js        Hàm dùng chung + App.Courses (xác định khóa hiện tại, đường dẫn, thanh điều hướng)
+assets/js/course-registry.js  Tên, đường dẫn, trạng thái mọi khóa và mục con: nguồn duy nhất cho menu, trang chủ, breadcrumb
+assets/js/shared-navigation.js  Header, mega menu, menu điện thoại, breadcrumb, thanh chuyển mục, bảng chọn khóa, thanh dưới cùng
+assets/css/shared-navigation.css  Biến màu, kích thước dùng chung và giao diện điều hướng (.tn-)
+assets/js/hoc-tiep.mjs     Mục "Tiếp tục học" ở trang chủ (chỉ đọc bản nháp đã có)
+assets/landing/js/landing-courses.js  Khu "Bắt đầu học" và danh mục khóa ở trang chủ
 assets/js/course-list.js   Vẽ danh sách buổi cho mọi trang danh sách khóa
 assets/js/lesson-store.js  Hồ sơ và lịch sử 3 lượt gần nhất của khóa theo buổi (`tb-lesson-profiles-v1`, `tb-lesson-history-v1-*`)
 assets/js/review-nav.js    Bộ lọc, bảng số câu, nút trước/sau dùng chung khi chữa bài
@@ -127,4 +132,12 @@ Chưa có URL thì website vẫn chạy và học sinh làm bài được, nhưn
 `data/goi_y_ghi_de/<MÃ KHÓA>.json` ghi đè đề bài (prompt) theo ID câu khi hiển thị, dùng cho các gợi ý lộ đáp án như "(Dùng where.)". Mỗi dòng có `goc` (đề cũ) và `moi` (đề hiển thị). Web chỉ dùng `moi` khi đề trong `de_bai.json` còn đúng bằng `goc`, nên đề gốc có đổi thì dòng đó tự bỏ qua. Xóa một dòng để trả lại đề gốc; bỏ `HINT_OVERRIDES` trong `config.js` để tắt hẳn. Thư mục này nằm ngoài `data/KHOA_...` nên `tools/dong_bo_hoc_lieu.py` không xóa nó. Trang xem lại sau khi nộp vẫn hiện đề lấy từ sheet DAP_AN (đề gốc).
 
 ## Khi sửa file JS/CSS: đổi số phiên bản
-Các trang HTML gắn số phiên bản vào file JS/CSS (ví dụ `assets/js/lesson.js?v=20261215a`) để trình duyệt của học sinh tải bản mới ngay, không dùng bản cũ trong bộ nhớ đệm (GitHub Pages cho phép giữ bản cũ tới 10 phút). Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`, hãy đổi số `?v=...` trong **tất cả** các file `index.html`, `grammar.html`, `tenses.html`, `bai-tap.html`, `topic.html`, `toeic.html`, `toeic-part.html` thành cùng một giá trị mới (ví dụ ngày sửa). Trang chủ còn có `assets/css/home.css` và `assets/js/home.js`; mọi trang dùng chung `assets/js/header.js` (menu điện thoại).
+Các trang HTML gắn số phiên bản vào file JS/CSS (ví dụ `assets/js/lesson.js?v=20261215a`) để trình duyệt của học sinh tải bản mới ngay, không dùng bản cũ trong bộ nhớ đệm (GitHub Pages cho phép giữ bản cũ tới 10 phút). Mỗi lần sửa file trong `assets/` hoặc `data/topics.js`, hãy đổi số `?v=...` trong **tất cả** các file `index.html`, `grammar.html`, `tenses.html`, `bai-tap.html`, `topic.html`, `toeic.html`, `toeic-part.html` thành cùng một giá trị mới (ví dụ ngày sửa).
+
+Tệp dùng chung như `shared-navigation.js` được gắn ở mọi trang có header, kể cả trong `ielts/` và `luyen-nghe/`. Sửa xong chạy `node tools/kiem-tra-dieu-huong.cjs`: công cụ báo tệp nào còn lệch phiên bản giữa các trang.
+
+## Thêm hoặc mở một khóa trong menu
+1. Mở khóa bằng trạng thái trong dữ liệu của khóa đó như trước.
+2. Sửa mục tương ứng trong `assets/js/course-registry.js`: bỏ `soon: true`, thêm `path` tính từ gốc website, không có "/" ở đầu. Trang mới thì thêm một dòng trong `resolve()` để menu và breadcrumb nhận đúng mục.
+3. Chạy `node tools/kiem-tra-dieu-huong.cjs`: đối chiếu trạng thái với dữ liệu, tìm đường dẫn hỏng và id trùng.
+4. Sửa liên kết dự phòng trong `<header>` của các trang HTML nếu đổi trang chính của khóa (dùng khi trình duyệt tắt JavaScript).

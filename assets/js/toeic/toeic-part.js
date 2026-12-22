@@ -35,18 +35,7 @@
     document.title = title + " – " + SITE;
     root.innerHTML = "";
     root.append(
-      Toeic.breadcrumb([{ text: "Trang chủ", href: "index.html" }, { text: COURSE_TITLE, href: Toeic.courseUrl() }, { text: title }]),
       Toeic.errorCard(title, message, [backToCourse(), backHome()]));
-  }
-
-  /** Thanh chuyển nhanh giữa 7 Part (chỉ dùng số Part đã kiểm tra). */
-  function partSwitcher(parts, current) {
-    return el("nav", { class: "toeic-switcher", "aria-label": "Chuyển nhanh giữa các Part" },
-      el("span", { class: "toeic-switcher-label" }, "Các Part khác:"),
-      el("ul", {}, parts.map((p) => el("li", {},
-        p.part === current
-          ? el("span", { class: "toeic-chip is-current skill-" + p.skill, "aria-current": "page", title: p.label + " – " + p.title }, "Part " + p.part)
-          : el("a", { class: "toeic-chip skill-" + p.skill, href: Toeic.partUrl(p.part), title: p.label + " – " + p.title }, "Part " + p.part)))));
   }
 
   function updatingNotice() {
@@ -88,12 +77,11 @@
       });
   }
 
-  function render(part, parts) {
+  function render(part) {
     document.title = part.label + " – " + part.title + " | " + COURSE_TITLE + " – " + SITE;
     const practice = el("div", { class: "toeic-practice-body" });
     root.innerHTML = "";
     root.append(
-      Toeic.breadcrumb([{ text: "Trang chủ", href: "index.html" }, { text: COURSE_TITLE, href: Toeic.courseUrl() }, { text: part.label }]),
       el("section", { class: "toeic-part-hero skill-" + part.skill },
         el("div", { class: "toeic-part-hero-text" },
           el("div", { class: "toeic-part-hero-badges" },
@@ -106,9 +94,8 @@
         el("span", { class: "toeic-part-hero-icon" }, Toeic.icon(part.icon))),
       el("section", { class: "card toeic-practice", "aria-labelledby": "toeicPracticeTitle" },
         el("h2", { class: "toeic-practice-title", id: "toeicPracticeTitle" }, "Danh sách đề luyện tập"),
-        practice),
-      el("div", { class: "btn-row toeic-actions" }, backToCourse(), backHome()),
-      partSwitcher(parts, part.part));
+        practice));
+    if (part.status === "available") Toeic.loadTests(String(course.DATA_ROOT || "").replace(/\/+$/, "") + "/" + part.dataRoot);
     renderPractice(practice, part);
   }
 
@@ -124,7 +111,7 @@
   Toeic.loadMeta().then(({ parts }) => {
     const part = parts.find((p) => p.part === n);
     if (!part) return showError("Không tìm thấy Part", "Part " + n + " chưa được khai báo. Em quay lại khóa TOEIC nhé.");
-    render(part, parts);
+    render(part);
   }).catch((e) => {
     console.error("[TOEIC]", e);
     showError("Không tải được thông tin Part", "Em vui lòng kiểm tra kết nối mạng rồi tải lại trang nhé.");

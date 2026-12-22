@@ -81,8 +81,8 @@ function chooseMode({ ft, items }, pre) {
       if (ok === 'go') resolve('mock');
     };
     root.replaceChildren(el('div', { class: 'lf-start rf-start' },
-      el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '../../index.html' }, 'Trang chủ'), ' / ', el('a', { href: '../index.html' }, 'IELTS'), ' / ',
-        el('a', { href: '../reading.html' }, 'IELTS Reading'), ' / ', el('a', { href: listHref() }, 'Full Test'), ' / ', el('span', { 'aria-current': 'page' }, ft.title)),
+      el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '../../index.html' }, 'Trang chủ'), ' › ', el('a', { href: '../index.html' }, 'IELTS'), ' › ',
+        el('a', { href: '../reading.html' }, 'IELTS Reading'), ' › ', el('a', { href: listHref() }, 'Full Test'), ' › ', el('span', { 'aria-current': 'page' }, ft.title)),
       el('header', { class: 'lf-start-head' },
         el('p', { class: 'ie-eyebrow' }, `Đề ${pad2(ft.displayOrder)} · IELTS Academic Reading Full Test`),
         el('h1', {}, ft.title),

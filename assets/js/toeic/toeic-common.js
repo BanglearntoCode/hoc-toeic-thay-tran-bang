@@ -155,16 +155,18 @@
     return svg;
   }
 
-  /** Thanh điều hướng dạng "Trang chủ > Luyện đề TOEIC > ...". items: [{ text, href? }] – mục cuối là trang hiện tại. */
-  function breadcrumb(items) {
-    const ol = App.el("ol", {});
-    items.forEach((it, i) => {
-      const last = i === items.length - 1;
-      ol.append(App.el("li", {}, last || !it.href
-        ? App.el("span", { "aria-current": last ? "page" : null }, it.text)
-        : App.el("a", { href: it.href }, it.text)));
-    });
-    return App.el("nav", { class: "toeic-breadcrumb", "aria-label": "Đường dẫn" }, ol);
+  // ---------- Đề kế tiếp (nút trên thanh kết quả) ----------
+  let tests = [];
+  /** Danh sách đề của Part đang mở. Trang Part nạp một lần từ index.json của Part (chỉ có tên đề, không có câu hỏi). */
+  function loadTests(dataRoot) {
+    return fetch(dataRoot.replace(/\/*$/, "/") + "index.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+      .then((d) => { tests = (Array.isArray(d.tests) ? d.tests : []).filter((t) => Number.isInteger(t.test)).sort((a, b) => a.test - b.test); })
+      .catch((e) => console.warn("[TOEIC] Không đọc được danh sách đề để hiện nút đề tiếp theo:", e.message));
+  }
+  /** { title, href } của đề sau đề đang mở theo hash; null nếu đang ở đề cuối. */
+  function nextTest() {
+    const m = /^#test-(\d{2})/.exec(location.hash), i = m ? tests.findIndex((t) => t.test === Number(m[1])) : -1, t = i >= 0 ? tests[i + 1] : null;
+    return t ? { title: t.title || "Test " + t.test, href: "#test-" + String(t.test).padStart(2, "0") } : null;
   }
 
   /** Thông báo lỗi thân thiện (không để trang trắng). */
@@ -191,7 +193,7 @@
   App.Toeic = {
     COURSE_KEY, PART_MIN, PART_MAX, SKILLS, STATUS,
     course, courseUrl, partUrl, parsePartParam, loadMeta, normalizePart,
-    statusBadge, icon, breadcrumb, errorCard,
+    statusBadge, icon, errorCard, loadTests, nextTest,
     registerPartModule, getPartModule
   };
   window.App = App;

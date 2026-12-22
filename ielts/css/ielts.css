@@ -35,10 +35,7 @@
 .ie-chip { display: inline-block; background: var(--ie-blue-soft); color: var(--ie-blue); border-radius: 6px; padding: 1px 8px; margin: 2px 4px 2px 0; font-size: .9em; }
 
 /* ---------- Trang danh sách ---------- */
-.ie-topnav { display: flex; gap: 4px; }
-.ie-topnav a { text-decoration: none; color: var(--text); font-weight: 600; padding: 9px 12px; border-radius: 10px; }
-.ie-topnav a:hover, .ie-topnav a[aria-current="page"] { background: var(--red-soft); color: var(--red); }
-.ie-page { max-width: 1100px; margin: 0 auto; padding: 20px 16px 32px; }
+.ie-page { max-width: var(--page-max); margin: 0 auto; padding: 20px 16px 32px; }
 .ie-page-narrow { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
 .ie-crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 10px; }
 .ie-crumbs a { color: var(--muted); }
@@ -46,7 +43,7 @@
 .ie-hero h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2rem); }
 .ie-eyebrow { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
 .ie-lead { margin: 0; color: var(--muted); }
-.ie-tiles { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.ie-tiles { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 .ie-tile { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); }
 .ie-tile.is-soon { background: #fafafb; box-shadow: none; }
 .ie-tile.is-soon .ie-tile-title { color: #6b7280; }
@@ -370,5 +367,3 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 .ie-hl-toolbar[hidden] { display: none; }
 .ie-pane :where(input, summary, a, select, button) { scroll-margin-block: 48px; }
 @media (max-width: 420px) { .ie-app:not(.ie-review) .ie-top-title strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* tên bài đã là tiêu đề ngay đầu bài đọc */
-@media (max-width: 420px) { .ie-topnav { gap: 0; } .ie-topnav a { padding-inline: 6px; font-size: .92rem; } }
-@media (max-width: 340px) { .ie-topnav a:not([aria-current]) { display: none; } }   /* đường dẫn đầu trang và chân trang vẫn đủ các liên kết này */

@@ -91,8 +91,8 @@ function showStart(existing, stale) {
   } }, 'Bắt đầu làm bài');
 
   setRoot(el('div', { class: 'ie-page-narrow' },
-    el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '../index.html' }, 'Trang chủ'), ' / ', el('a', { href: 'index.html' }, 'IELTS'), ' / ',
-      el('a', { href: 'reading.html' }, 'Reading'), ' / ', el('a', { href: listHref }, ctx.passage.title)),
+    el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' }, el('a', { href: '../index.html' }, 'Trang chủ'), ' › ', el('a', { href: 'index.html' }, 'IELTS'), ' › ',
+      el('a', { href: 'reading.html' }, 'Reading'), ' › ', el('a', { href: listHref }, ctx.passage.title)),
     el('div', { class: 'ie-card ie-start' },
       el('p', { class: 'ie-eyebrow' }, 'IELTS Academic Reading · ' + ctx.passage.title + (cambridge(lesson) ? ' · ' + cambridge(lesson) : '')),
       el('h1', {}, lesson.title),

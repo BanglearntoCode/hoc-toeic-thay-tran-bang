@@ -22,7 +22,7 @@ Hai loại khóa:
 1. **Theo buổi** (`TYPE` không khai báo = `"lessons"`): 25 chuyên đề ngữ pháp, 12 thì. Dùng `danh_sach_buoi.json`, `de_bai.json`, `bai-tap.html`, `course.js`, `course-list.js`, `lesson.js`, Apps Script.
 2. **Theo Part** (`TYPE: "parts"`): Luyện đề TOEIC. Không dùng các file trên. `course.js`/`course-list.js`/`lesson.js` có chặn khóa `parts` (hiện lời nhắn + nút sang `toeic.html`), nên không có request tới `danh_sach_buoi.json` của TOEIC.
 
-Trang chủ (`index.html`): thẻ TOEIC viết sẵn trong `#courses` (`data-course="toeic"`), `home.js` cập nhật nhãn trạng thái từ `danh_sach_part.json` (có ít nhất một Part `available` → "Đang mở", còn lại "Đang cập nhật"). `assets/landing/js/integration.js` không còn hiện thẻ TOEIC "Coming soon" khi khóa `toeic` đã khai báo; `data/topics.js` đã bỏ mục "Luyện đề TOEIC" trong `OTHER_COURSES`.
+Trang chủ, menu và breadcrumb: tên và đường dẫn 7 Part khai báo trong `assets/js/course-registry.js`; đổi trạng thái Part trong `danh_sach_part.json` thì sửa cả ở đó rồi chạy `node tools/kiem-tra-dieu-huong.cjs`. `data/topics.js` đã bỏ mục "Luyện đề TOEIC" trong `OTHER_COURSES`.
 
 Thanh điều hướng của các trang làm bài (`data-auto-nav`) tự có mục "Luyện đề TOEIC" vì `renderNav()` dựng từ `COURSES`.
 

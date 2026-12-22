@@ -137,7 +137,6 @@ async function passage() {
   const { passage: meta, lessons } = await loadPassage(pid);
   document.title = `IELTS Reading ${meta.title} – Học TIẾNG ANH cùng thầy Trần Bằng`;
   const h1 = document.getElementById('ie-title'); if (h1) h1.textContent = 'IELTS Reading · ' + meta.title;
-  const crumb = document.getElementById('ie-crumb-current'); if (crumb) crumb.textContent = meta.title;
   const lessonHref = (l, extra) => `lesson.html?p=${encodeURIComponent(pid)}&l=${encodeURIComponent(l.id)}${extra || ''}`;
 
   let vocabIds = new Set();
@@ -145,7 +144,10 @@ async function passage() {
   // Passage 1: 8 bài luyện cũ (không có book/test) + bài Cambridge (có book/test) → hai nhóm; Passage 2/3: chỉ nhóm theo sách.
   const camLessons = lessons.filter(isCam), practiceLessons = lessons.filter((l) => !isCam(l));
   const books = byBook(camLessons);
-  let only = '';
+  // Nhóm sách đang lọc sống trong thẻ trình duyệt: làm bài xong quay về vẫn đúng chỗ đang chọn.
+  const saved = window.TTBNav && window.TTBNav.listState('reading:' + pid);
+  let only = String((saved && saved.get()) || '');
+  if (only && !(only === 'practice' ? practiceLessons.length : (books || []).some((b) => String(b.book) === only))) only = '';
   const render = () => {
     const p = S.activeProfile();
     const card = (l, i) => {
@@ -177,7 +179,7 @@ async function passage() {
           pick));
     };
     if (!books) { root.replaceChildren(profileBar(render), el('ol', { class: 'ie-lessons' }, lessons.map(card))); return; }
-    const chip = (v, label) => el('label', { class: 'ie-chip-radio' }, el('input', { type: 'radio', name: 'ie-book', value: v, checked: only === v, onchange: () => { only = v; render(); } }), label);
+    const chip = (v, label) => el('label', { class: 'ie-chip-radio' }, el('input', { type: 'radio', name: 'ie-book', value: v, checked: only === v, onchange: () => { only = v; if (saved) saved.set(v); render(); } }), label);
     const mixed = practiceLessons.length > 0;
     const camSections = books.filter((b) => !only || String(b.book) === only).map((b) => el('section', { class: 'ie-book', 'aria-labelledby': 'ie-book-' + b.book },
       el(mixed ? 'h3' : 'h2', { class: 'ie-book-title', id: 'ie-book-' + b.book }, 'Cambridge IELTS ' + b.book),

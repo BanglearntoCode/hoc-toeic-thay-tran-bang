@@ -1,176 +1,192 @@
 /*
- * BỔ SUNG CHO TRANG CHỦ WEB BÀI TẬP – chỉ tải ở index.html, sau assets/landing/css/styles.css.
- * Mọi quy tắc đều nằm dưới body.landing-home để không ảnh hưởng trang khác.
- * Dùng lại biến màu, bo góc, bóng đổ của Landing Page (styles.css).
+ * TRANG CHỦ – đầu trang, Bắt đầu học, Tiếp tục học, danh mục khóa học. Chỉ tải ở index.html, sau styles.css.
+ * Màu, bo góc, bóng lấy từ assets/css/shared-navigation.css (biến --color-*, --radius-*, --shadow-*).
  */
+.landing-home {
+  --ink: var(--color-text); --text: var(--color-text-secondary); --muted: var(--color-muted); --line: var(--color-border);
+  --bg-tint: var(--color-background); --radius: var(--radius-card); --shadow: var(--shadow-card); --container: 1208px;
+}
+.landing-home h2 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); margin-bottom: .35em; }
 
-/* ----- Header: menu con "Khóa học" ----- */
-.landing-home .nav-group { position: relative; display: flex; align-items: center; }
-.landing-home .nav-parent { display: inline-flex; align-items: center; gap: 4px; }
-.landing-home .nav-caret { width: .9em; height: .9em; transition: transform .2s; }
-.landing-home .nav-sub {
-  position: absolute; top: 100%; left: -16px; min-width: 250px; padding: 10px; margin-top: 8px;
-  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
-  display: flex; flex-direction: column; gap: 2px;
-  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s;
-  z-index: 60;
+/* ----- Header thu gọn khi cuộn. Lề dưới bù phần co lại nên nội dung không bị giật ----- */
+@media (min-width: 961px) {
+  .landing-home .site-header[data-tn] .inner { height: 72px; transition: height var(--ease); }
+  .landing-home .site-header[data-tn].scrolled .inner { height: 60px; }
+  .landing-home .site-header[data-tn].scrolled { margin-bottom: 12px; }
 }
-.landing-home .nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
-.landing-home .nav-group:hover .nav-sub,
-.landing-home .nav-group:focus-within .nav-sub { opacity: 1; visibility: visible; transform: none; }
-.landing-home .nav-group:hover .nav-caret,
-.landing-home .nav-group:focus-within .nav-caret { transform: rotate(180deg); }
-.landing-home .nav .nav-sub a.nav-sub-link {
-  border: 0; padding: 10px 12px; border-radius: 10px; font-size: .98rem; font-weight: 600; white-space: nowrap;
-}
-.landing-home .nav .nav-sub a.nav-sub-link:hover { background: var(--red-soft); color: var(--red); }
+.landing-home .site-header.scrolled { box-shadow: 0 2px 10px rgba(24, 29, 39, .06); }
 
-@media (min-width: 961px) and (max-width: 1240px) {
-  .landing-home .nav { gap: 18px; }
-  .landing-home .nav a:not(.btn) { font-size: .95rem; }
-  .landing-home .nav-cta { padding-inline: 1.05em; }
-  .landing-home .logo-img { height: 54px; }
-}
-@media (min-width: 961px) and (max-width: 1100px) {
-  .landing-home .nav { gap: 14px; }
-  .landing-home .nav a:not(.btn) { font-size: .9rem; }
-  .landing-home .header-inner { gap: 16px; }
-  .landing-home .logo-img { height: 46px; }
-}
+/* ----- Đầu trang ----- */
+.landing-home .hero { background: var(--color-surface); }
+.landing-home .hero-inner { display: grid; grid-template-columns: 55fr 45fr; gap: 40px; align-items: center; padding: 28px 0; }
+.landing-home .hero-title { margin: 0 0 12px; font-size: clamp(2rem, 3.7vw, 3rem); font-weight: 800; line-height: 1.14; letter-spacing: -.02em; }
+.landing-home .hero-key { color: var(--color-primary); }
+.landing-home .hero-sub { margin: 0 0 8px; color: var(--color-text); font-size: 1.15rem; font-weight: 700; }
+.landing-home .hero-lead { margin: 0 0 18px; max-width: 34em; font-size: 1rem; }
+.landing-home .achievements { grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0 0 20px; max-width: 560px; }
+.landing-home .achievements li { padding: 2px 14px; border: 0; border-left: 1px solid var(--color-border); border-radius: 0; box-shadow: none; text-align: left; background: none; }
+.landing-home .achievements li:first-child { padding-left: 0; border-left: 0; }
+.landing-home .achievements strong { font-size: 1.6rem; }
+.landing-home .achievements span { color: var(--color-text-secondary); }
+/* Ảnh có nền trắng: nhân màu với khung hồng nhạt để không lộ viền ảnh */
+.landing-home .hero-media { justify-self: end; width: min(100%, 440px); display: flex; justify-content: center; border-radius: 20px; background: var(--color-primary-soft); overflow: hidden; }
+.landing-home .hero-media::before { content: none; }
+.landing-home .hero-media img { width: auto; height: 380px; aspect-ratio: 4 / 5; border-radius: 0; box-shadow: none; background: none; mix-blend-mode: multiply; }
+.landing-home .btn { border-radius: var(--radius-button); }
+.landing-home .btn:hover { transform: none; }
+.landing-home .btn-lg { min-height: 50px; padding: .7em 1.5em; font-size: 1rem; }
+.landing-home .btn-primary { box-shadow: none; }
 
-@media (max-width: 960px) {
-  .landing-home .nav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; }
-  .landing-home .nav-group { display: block; }
-  .landing-home .nav-caret { display: none; }
-  .landing-home .nav-parent { display: block; }
-  .landing-home .nav-sub {
-    position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0;
-    margin: 0; padding: 0 0 6px 14px; min-width: 0; background: none; border-radius: 0;
-  }
-  .landing-home .nav-sub::before { display: none; }
-  .landing-home .nav .nav-sub a.nav-sub-link {
-    padding: 11px 8px; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 1rem; color: var(--text);
-  }
+/* ----- Bắt đầu học ----- */
+.landing-home .quick, .landing-home .resume { background: var(--color-background); }
+.landing-home .quick { padding: 22px 0 28px; border-top: 1px solid var(--color-border); }
+.landing-home .resume { padding: 0 0 28px; }
+.landing-home :is(.quick, .resume) h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.landing-home .quick-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.landing-home .quick-card {
+  display: flex; flex-direction: column; gap: 2px; min-height: 124px; padding: 18px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card);
+  color: var(--color-text); text-decoration: none; transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
 }
+.landing-home .quick-card:hover { border-color: var(--color-primary); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(24, 29, 39, .08); }
+.landing-home .quick-card .tn-i { width: 26px; height: 26px; margin-bottom: 8px; color: var(--color-primary); }
+.landing-home .quick-card strong { font-size: 1.08rem; line-height: 1.3; }
+.landing-home .quick-card span { font-size: .9rem; line-height: 1.4; color: var(--color-text-secondary); }
 
-/* ----- Hero ----- */
-.landing-home .hero-name { font-size: clamp(2.2rem, 4.6vw, 3.5rem); }
-.landing-home .hero-key { color: var(--red); }
-.landing-home .hero-online {
-  display: flex; align-items: flex-start; gap: 10px; margin: -10px 0 26px; max-width: 36em;
-  background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 12px;
-  padding: 12px 16px; color: var(--ink); font-weight: 600; box-shadow: var(--shadow);
+/* ----- Tiếp tục học ----- */
+.landing-home .resume-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.landing-home .resume-list li { max-width: 560px; }
+.landing-home .resume-card {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text); text-decoration: none; transition: border-color var(--ease);
 }
-.landing-home .hero-online .i { color: var(--red); margin-top: 2px; }
-@media (max-width: 960px) {
-  .landing-home .hero-online { margin-inline: auto; text-align: left; }
+.landing-home .resume-card:hover { border-color: var(--color-primary); }
+.landing-home .resume-card small { color: var(--color-text-secondary); font-size: .86rem; font-weight: 600; }
+.landing-home .resume-card strong { line-height: 1.35; overflow-wrap: anywhere; }
+.landing-home .resume-bar { height: 5px; border-radius: 99px; background: var(--color-border); overflow: hidden; }
+.landing-home .resume-bar i { display: block; height: 100%; background: var(--color-primary); }
+.landing-home .resume-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; color: var(--color-text-secondary); font-size: .88rem; }
+.landing-home .resume-foot b { display: inline-flex; align-items: center; gap: 6px; color: var(--color-primary); white-space: nowrap; }
+.landing-home .resume-foot .tn-i { width: 16px; height: 16px; }
+.landing-home .resume-more { margin: 10px 0 0; font-size: .92rem; }
+.landing-home .resume-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.landing-home .resume-ask {
+  display: flex; align-items: center; gap: 14px; max-width: 560px; min-height: 64px; padding: 10px 16px; border: 1px solid var(--color-border); border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text); text-decoration: none;
 }
+.landing-home .resume-ask:hover { border-color: var(--color-primary); }
+.landing-home .resume-ask .tn-i { color: var(--color-primary); }
+.landing-home .resume-ask span { flex: 1; }
+.landing-home .resume-ask small { display: block; color: var(--color-text-secondary); font-size: .9rem; }
 
-/* ----- Trạng thái khóa học (home.js đặt class badge badge-open / badge-coming) ----- */
-.landing-home .badge {
-  display: inline-flex; align-items: center; gap: .4em; font-size: .85rem; font-weight: 700;
-  padding: 5px 12px; border-radius: 999px; line-height: 1.3;
-}
-.landing-home .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.landing-home .badge-open { background: #fff; color: #138a43; }
-.landing-home .badge-coming { background: rgba(255, 255, 255, .2); color: #fff; }
+/* ----- Các phần của trang ----- */
+.landing-home .section { padding: 48px 0; }
+.landing-home .section-head { max-width: 760px; margin: 0 0 22px; text-align: left; }
+.landing-home .section-head h2::after, .landing-home .contact-info h2::after { content: none; }
+.landing-home .section-head p { margin: 0; color: var(--color-text-secondary); }
+.landing-home .mine-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--color-primary); }
+.landing-home .section-tint { border-color: var(--color-border); }
+.landing-home .sub-head { margin: 0 0 14px; }
 
-/* ----- Hai khóa học trực tuyến đang mở ----- */
-.landing-home .online-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; align-items: stretch; }
-.landing-home .online-course {
-  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line);
-  border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; transition: transform .2s, box-shadow .2s;
-}
-.landing-home .online-course:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-.landing-home .online-head {
-  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); color: #fff; padding: 30px 32px 26px;
-}
-.landing-home .online-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.landing-home .online-title {
-  color: #fff; font-size: clamp(1.5rem, 2.6vw, 1.95rem); font-weight: 800; letter-spacing: -.015em; margin-bottom: .45em;
-}
-.landing-home .online-desc { margin: 0; color: rgba(255, 255, 255, .92); }
-.landing-home .online-body { padding: 26px 32px 32px; display: flex; flex-direction: column; flex: 1; }
-.landing-home .online-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; }
-.landing-home .online-stats div {
-  border: 2px solid var(--red-soft); background: #fffafa; border-radius: 14px; padding: 12px 16px; text-align: center;
-}
-.landing-home .online-stats dt { font-size: .85rem; color: var(--muted); font-weight: 600; }
-.landing-home .online-stats dd { margin: 0; font-size: 1.7rem; font-weight: 800; color: var(--red); line-height: 1.15; }
-.landing-home .online-list { list-style: none; margin: 0 0 22px; padding: 0; }
-.landing-home .online-list li {
-  display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line);
-  color: var(--ink); font-weight: 600;
-}
-.landing-home .online-list li:last-child { border-bottom: 0; }
-.landing-home .online-list .i { color: var(--red); margin-top: 2px; width: 1.1em; height: 1.1em; }
-.landing-home .online-go { margin-top: auto; }
-.landing-home .online-go .i { width: 1.1em; height: 1.1em; }
+/* ----- Danh mục khóa học ----- */
+.landing-home .catalog { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.landing-home .cat-card { display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.landing-home .cat-head { display: flex; gap: 14px; }
+.landing-home .cat-head > .tn-i { width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: var(--color-primary-soft); color: var(--color-primary); }
+.landing-home .cat-card h3 { margin: 0 0 2px; font-size: 1.2rem; }
+.landing-home .cat-card p { margin: 0; font-size: .95rem; line-height: 1.5; }
+.landing-home :is(.cat-items, .cat-links) { list-style: none; margin: 0; padding: 0; }
+.landing-home .cat-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.landing-home .cat-skill { display: grid; grid-template-columns: 104px 1fr; gap: 8px; align-items: start; padding: 8px 0; border-top: 1px solid var(--color-border); }
+.landing-home .cat-name { display: inline-flex; align-items: center; min-height: 40px; color: var(--color-text); font-weight: 700; text-decoration: none; }
+.landing-home a.cat-name:hover { color: var(--color-primary); text-decoration: underline; }
+.landing-home .cat-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 57px; padding: 0 4px; border-top: 1px solid var(--color-border); color: var(--color-text); font-weight: 700; text-decoration: none; }
+.landing-home a.cat-row::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--color-primary); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.landing-home a.cat-row:hover { color: var(--color-primary); }
+.landing-home .cat-row.is-soon { color: var(--color-muted); }
+.landing-home .cat-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 13px; border: 1px solid var(--color-border); border-radius: 9px; background: #fff; color: var(--color-text); font-size: .95rem; font-weight: 600; text-decoration: none; transition: border-color var(--ease), color var(--ease); }
+.landing-home a.cat-link:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.landing-home .cat-link.is-soon { border-style: dashed; color: var(--color-muted); }
+.landing-home .cat-go { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; margin-top: auto; color: var(--color-primary); font-weight: 700; text-decoration: none; }
+.landing-home .cat-go:hover { text-decoration: underline; }
+@media (pointer: coarse) { .landing-home :is(.cat-link, .cat-name) { min-height: 44px; } }
 
-/* ----- Khóa học sắp ra mắt (mức nổi bật thấp hơn) ----- */
-.landing-home .soon-block { margin-top: 64px; }
-.landing-home .soon-block .other-head { margin-top: 0; }
-.landing-home .soon-note { text-align: center; color: var(--muted); max-width: 680px; margin: -8px auto 24px; font-size: .95rem; }
-.landing-home .soon-card { background: var(--bg-tint); box-shadow: none; border-style: dashed; border-color: #e2dcd6; }
+/* ----- Khóa sắp ra mắt: nhỏ hơn khóa đang mở ----- */
+.landing-home .soon-block { margin-top: 32px; }
+.landing-home .other-head { margin: 0 0 4px; font-size: 1.05rem; text-align: left; }
+.landing-home .soon-note { margin: 0 0 14px; font-size: .92rem; }
+@media (min-width: 961px) { .landing-home .soon-grid { grid-template-columns: repeat(4, 1fr); } }
+.landing-home .soon-grid { gap: 14px; }
+.landing-home .soon-card { padding: 14px 16px; border-style: dashed; background: none; box-shadow: none; }
 .landing-home .soon-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
-.landing-home .soon-badge {
-  display: inline-flex; align-items: center; gap: .35em; font-size: .76rem; font-weight: 800; letter-spacing: .06em;
-  text-transform: uppercase; color: #6b6b76; background: #ececf1; border-radius: 999px; padding: 4px 10px;
-}
+.landing-home .soon-card .pill { padding: 2px 10px; font-size: .8rem; }
+.landing-home .soon-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 99px; background: #F2F4F7; color: var(--color-text-secondary); font-size: .8rem; font-weight: 600; }
 .landing-home .soon-badge .i { width: 1em; height: 1em; }
-.landing-home .soon-card h4 { color: #3f3f46; }
-.landing-home .soon-chips { list-style: none; padding: 0; margin: 0 0 .8em; display: flex; flex-wrap: wrap; gap: 6px; }
-.landing-home .soon-chips li {
-  border: 1px solid #e2dcd6; background: #fff; border-radius: 8px; padding: 3px 10px; font-size: .88rem; font-weight: 700; color: var(--text);
-}
-.landing-home .soon-foot { margin: auto 0 0; padding-top: 8px; font-size: .85rem; font-weight: 600; color: #8a8a94; }
+.landing-home .soon-card h4 { margin: 10px 0 2px; font-size: 1rem; }
+.landing-home .soon-card p { margin: 0; font-size: .9rem; line-height: 1.5; }
 
-/* ----- 3 bước bắt đầu học: nhãn "Bước 01" ----- */
-.landing-home .steps li::before {
-  content: "Bước " counter(step, decimal-leading-zero); width: auto; height: auto; padding: 4px 12px;
-  border-radius: 999px; font-size: .85rem; letter-spacing: .02em; display: inline-block;
-}
+/* ----- Giới thiệu, giáo viên, phản hồi, hướng dẫn, liên hệ ----- */
+.landing-home .highlight { padding: 18px; }
+.landing-home .highlight .icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 10px; }
+.landing-home .highlight h3 { margin-bottom: .3em; font-size: 1.05rem; }
+.landing-home .highlight p { font-size: .95rem; }
+.landing-home .teacher-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.landing-home .teacher { flex-direction: row; }
+.landing-home .teacher-photo { flex: 0 0 132px; aspect-ratio: auto; min-height: 190px; }
+.landing-home .teacher-scores { inset: auto 0 10px; flex-direction: column; align-items: center; gap: 4px; }
+.landing-home .teacher-score { font-size: .82rem; padding: 2px 8px; }
+.landing-home .teacher-body { padding: 14px; }
+.landing-home .teacher-more { min-height: 44px; }
+.landing-home .testimonial { padding: 18px; }
+.landing-home .steps { max-width: none; margin-bottom: 22px; }
+.landing-home .steps li { padding: 18px; border: 1px solid var(--color-border); background: var(--color-surface); }
+.landing-home .steps li::before { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 10px; border-radius: 50%; background: var(--color-primary); color: #fff; }
+.landing-home .steps strong { color: var(--color-text); font-size: 1.05rem; }
+.landing-home .steps span { color: var(--color-text-secondary); }
+.landing-home .contact { align-items: stretch; }
+.landing-home .map { aspect-ratio: auto; min-height: 280px; }
+.landing-home .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; margin: 8px 0; }
+.landing-home .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-weight: 600; }
+.landing-home .footer-links a:hover { text-decoration: underline; }
 
-/* ----- Footer: liên kết ----- */
-.landing-home .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 10px 0; }
-.landing-home .footer-links a { color: #fff; text-decoration: none; font-weight: 600; }
-.landing-home .footer-links a:hover { color: var(--gold); text-decoration: underline; }
-
-/* ----- Thanh hành động trên điện thoại: 3 nút ----- */
+/* ----- Máy tính bảng ----- */
 @media (max-width: 960px) {
-  .landing-home .mobile-bar { grid-template-columns: 1.35fr 1fr 1fr; }
-  .landing-home .mobile-bar a { font-size: .92rem; gap: 6px; padding: 0 6px; white-space: nowrap; }
+  html { scroll-padding-top: calc(var(--header-h) + 12px); }
+  .landing-home .hero-inner { grid-template-columns: 1fr auto; gap: 24px; padding: 22px 0; }
+  .landing-home .hero-copy { text-align: left; }
+  .landing-home .hero-copy .cta-row { justify-content: flex-start; }
+  .landing-home .hero-media img { height: 280px; }
+  .landing-home .quick-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
 }
-
-/* ----- Ba khóa trở lên (thêm Luyện đề TOEIC): 3 cột trên máy tính, 2 cột trên máy tính bảng ----- */
-.landing-home .online-grid.is-many { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.landing-home .online-grid.is-many .online-head { padding: 26px 24px 22px; }
-.landing-home .online-grid.is-many .online-body { padding-left: 24px; padding-right: 24px; }
-.landing-home .online-grid.is-many .online-title { font-size: clamp(1.35rem, 2vw, 1.6rem); }
-@media (max-width: 1100px) {
-  .landing-home .online-grid.is-many { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) {
+  .landing-home .catalog { grid-template-columns: 1fr; }
+  .landing-home .course-grid { grid-template-columns: 1fr; }
 }
-
-/* ----- Responsive ----- */
-@media (max-width: 900px) {
-  .landing-home .online-grid.is-many,
-  .landing-home .online-grid { grid-template-columns: 1fr; }
-}
+/* ----- Điện thoại: tiêu đề và ảnh nhỏ trên một hàng, thành tích 2 x 2, khu Bắt đầu học hiện sớm ----- */
 @media (max-width: 640px) {
-  .landing-home .online-head,
-  .landing-home .online-grid.is-many .online-head { padding: 24px 20px 20px; }
-  .landing-home .online-body,
-  .landing-home .online-grid.is-many .online-body { padding: 20px 20px 24px; }
-  .landing-home .soon-block { margin-top: 48px; }
+  .landing-home .section { padding: 32px 0; }
+  .landing-home .hero-inner { display: block; padding: 16px 0 20px; }
+  .landing-home .hero-title { min-height: 104px; margin-bottom: 8px; padding-right: 108px; font-size: clamp(1.45rem, 7vw, 1.75rem); }
+  .landing-home .hero-inner { position: relative; }
+  .landing-home .hero-media { position: absolute; top: 16px; right: 0; width: auto; border-radius: 12px; }
+  .landing-home .hero-media img { height: 120px; }
+  .landing-home .hero-sub { padding-right: 108px; min-height: 2.8em; font-size: 1rem; line-height: 1.4; }
+  .landing-home .hero-lead { margin-bottom: 12px; font-size: .96rem; line-height: 1.5; }
+  .landing-home .achievements { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .landing-home .achievements li, .landing-home .achievements li:first-child { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--color-border); border-radius: 10px; }
+  .landing-home .achievements strong { font-size: 1.2rem; }
+  .landing-home .achievements span { margin: 0; font-size: .84rem; }
+  .landing-home .cta-row { gap: 10px; }
+  .landing-home .hero .cta-row .btn { flex: 1 1 0; width: auto; padding-inline: 10px; white-space: nowrap; }
+  .landing-home .quick { padding: 16px 0 20px; }
+  .landing-home .quick-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .landing-home .quick-card { min-height: 104px; padding: 12px 14px; }
+  .landing-home .quick-card:last-child { grid-column: 1 / -1; min-height: 84px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-content: center; }
+  .landing-home .quick-card:last-child .tn-i { grid-row: 1 / 3; align-self: center; margin: 0; }
+  .landing-home .cat-card { padding: 16px; }
+  .landing-home .cat-skill { grid-template-columns: 1fr; gap: 2px; }
+  .landing-home .highlight { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; padding: 14px; }
+  .landing-home .highlight .icon { grid-row: 1 / 3; }
+  .landing-home .teacher-photo { flex-basis: 116px; }
 }
-@media (max-width: 380px) {
-  .landing-home .mobile-bar a { font-size: .88rem; }
-  .landing-home .mobile-bar a .i { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .landing-home .online-course:hover { transform: none; }
-}
-
-/* ----- Đường vào "Việc học của tôi" ----- */
-.landing-home .section-head .mine-link { margin-top: 6px; }
-.landing-home .mine-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--red); text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .landing-home .quick-card:hover { transform: none; } }

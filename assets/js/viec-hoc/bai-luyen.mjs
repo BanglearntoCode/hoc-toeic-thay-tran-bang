@@ -121,7 +121,7 @@ async function openToeic(e) {
 
 // ---------------------------------------------------------------- IELTS Reading (bài lẻ và Full Test)
 async function openReading(e) {
-  const [{ loadLesson }, { renderGroups }, { PassageView }, { scoreLesson }] = await Promise.all([import('../../../ielts/js/catalog.js'), import('../../../ielts/js/renderers.js'), import('../../../ielts/js/passage-view.js'), import('../../../ielts/js/scoring-select.mjs'), style('ielts/css/ielts.css?v=20261222q')]);
+  const [{ loadLesson }, { renderGroups }, { PassageView }, { scoreLesson }] = await Promise.all([import('../../../ielts/js/catalog.js'), import('../../../ielts/js/renderers.js'), import('../../../ielts/js/passage-view.js'), import('../../../ielts/js/scoring-select.mjs'), style('ielts/css/ielts.css?v=20261222s')]);
   const raw = e.attempt.raw, full = e.course === 'ielts-reading-full';
   const pid = full ? 'passage-' + e.ref.lesson.passage : raw.passageId, lid = full ? e.ref.lesson.sourceId : e.lessonId;
   const { lesson } = await loadLesson(pid, lid);
@@ -145,7 +145,7 @@ async function openReading(e) {
 
 // ---------------------------------------------------------------- IELTS Listening (Section lẻ và Full Test)
 async function openListening(e) {
-  const [D, { renderTest }, S] = await Promise.all([import('../../../ielts/listening/js/data-loader.js'), import('../../../ielts/listening/js/question-renderer.js'), import('../../../ielts/listening/js/scoring.js'), style('ielts/css/ielts.css?v=20261222q'), style('ielts/listening/css/listening.css?v=20261222c')]);
+  const [D, { renderTest }, S] = await Promise.all([import('../../../ielts/listening/js/data-loader.js'), import('../../../ielts/listening/js/question-renderer.js'), import('../../../ielts/listening/js/scoring.js'), style('ielts/css/ielts.css?v=20261222s'), style('ielts/listening/css/listening.css?v=20261222s')]);
   const raw = e.attempt.raw, t = await D.loadTest('section-' + e.ref.section, e.ref.testId);
   if (raw.dbVersion && t.dbVersion !== raw.dbVersion) throw new StaleError();
   const nums = e.ref.ids, g = t.questions.groups.find((x) => nums.every((n) => x.questionNumbers.includes(n)));
@@ -170,7 +170,7 @@ async function openListening(e) {
 
 // ---------------------------------------------------------------- Luyện nghe A1–B2
 async function openNghe(e) {
-  const [D, L, Dom] = await Promise.all([import('../../../luyen-nghe/js/data.js?v=20261220u'), import('../../../luyen-nghe/js/lesson.js?v=20261222q'), import('../../../luyen-nghe/js/dom.js?v=20261222r'), style('luyen-nghe/css/luyen-nghe.css?v=20261222q')]);
+  const [D, L, Dom] = await Promise.all([import('../../../luyen-nghe/js/data.js?v=20261220u'), import('../../../luyen-nghe/js/lesson.js?v=20261222s'), import('../../../luyen-nghe/js/dom.js?v=20261222r'), style('luyen-nghe/css/luyen-nghe.css?v=20261222s')]);
   const raw = e.attempt.raw, man = await D.loadManifest(), level = man.levels.find((l) => l.id === e.course.slice(5));
   if (!level || !D.levelOpen(level)) throw new StaleError();
   const course = await D.loadCourse(level);

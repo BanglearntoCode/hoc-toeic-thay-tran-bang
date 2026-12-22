@@ -65,6 +65,14 @@ Chạy kiểm thử: `node tools/kiem-thu-giao-dien/<tên>.cjs`. Thêm `OLD=<th�
 
 Cần máy thật: bàn phím ảo che ô nhập, Safari trên iPhone, gõ tiếng Việt bằng bộ gõ của máy, khóa màn hình khi đang nghe.
 
+## Prompt 15: trang chủ và điều hướng dùng chung
+- Một cấu hình khóa học (`assets/js/course-registry.js`) và một bộ điều hướng (`assets/js/shared-navigation.js`, `assets/css/shared-navigation.css`) cho trang chủ và mọi trang danh sách. Đã bỏ `header.js`, `home.js`, `home.css`.
+- Trang chủ: hero hai cột thấp hơn, khu Bắt đầu học 5 thẻ, bảng chọn khóa học, danh mục 4 nhóm, Tiếp tục học.
+- Chỉ đổi giao diện và đường đi. Không đổi đề, đáp án, audio, chấm điểm, payload, khóa localStorage, Apps Script. `sessionStorage` có thêm khóa `tn-list:…` (vị trí cuộn, bộ lọc).
+- Học tiếp: chỉ đọc bản nháp có sẵn trên máy đang dùng. Chưa xác nhận đúng người thì không nêu tên hay bài. Không thấy bài làm ở máy khác.
+- Kiểm thử: `node tools/kiem-tra-dieu-huong.cjs` và `node tools/kiem-thu-giao-dien/p15-dieu-huong.cjs [luong|menu|chon|tiep|danhsach|tinh|manhinh]`.
+- Cần máy thật: Safari iPhone, bàn phím ảo, bản đồ Google ở trang chủ.
+
 ## Nguồn dữ liệu của Việc học của tôi và Sổ tay
 | Khóa | Bài đang làm | Lịch sử | Tách người học | Sổ tay câu sai |
 |---|---|---|---|---|

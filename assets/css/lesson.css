@@ -18,6 +18,8 @@
 /* ---------- Làm bài ---------- */
 .lx-head h1 { font-size: 1.3rem; margin: 0; }
 .lx-head { margin-bottom: 4px; }
+.lx-exit { display: inline-flex; align-items: center; min-height: 40px; color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; }
+.lx-exit:hover { color: var(--red); }
 .quiz-top .overall { padding: 6px 8px 6px 14px; }
 .lx-tabs .tab { padding: 7px 12px; min-height: 44px; }
 .lx-tabs .tab strong { display: inline; margin-right: 8px; }

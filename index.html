@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Học TIẾNG ANH cùng thầy Trần Bằng | Luyện ngữ pháp &amp; 12 thì trực tuyến</title>
   <meta name="description" content="Học TIẾNG ANH cùng thầy Trần Bằng (IELTS 8.0, TOEIC 990, Listening/Reading 9.0): luyện 25 chuyên đề ngữ pháp và 12 thì tiếng Anh trực tuyến, làm bài và xem kết quả ngay, không cần tạo tài khoản.">
-  <meta name="theme-color" content="#c8102e">
+  <meta name="theme-color" content="#C90012">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
@@ -23,212 +23,96 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
-  <!-- Trang chủ dùng giao diện Landing Page (assets/landing/). Không tải style.css/home.css của trang làm bài. -->
-  <link rel="stylesheet" href="assets/landing/css/styles.css?v=20261222r">
-  <link rel="stylesheet" href="assets/landing/css/integration.css?v=20261222q">
+  <!-- Trang chủ dùng giao diện Landing Page (assets/landing/). Không tải style.css của trang làm bài. -->
+  <link rel="stylesheet" href="assets/landing/css/styles.css?v=20261222s">
+  <link rel="stylesheet" href="assets/landing/css/integration.css?v=20261222s">
+  <link rel="stylesheet" href="assets/css/shared-navigation.css?v=20261222s">
 </head>
 <body class="landing-home">
   <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Về đầu trang">
-        <img class="logo-img" src="assets/images/logo.webp" width="368" height="128" alt="TOEIC Cùng thầy Bằng">
+  <header class="site-header" id="top" data-tn="landing">
+    <div class="inner">
+      <a class="logo" href="index.html" aria-label="Về trang chủ">
+        <img src="assets/images/logo.webp" width="760" height="264" alt="TOEIC Cùng thầy Bằng">
         <span class="visually-hidden" data-brand-name></span>
       </a>
-      <!-- Không có data-auto-nav: App.Courses.renderNav() của home.js sẽ không dựng lại menu này. -->
-      <nav class="nav" id="nav" aria-label="Điều hướng chính">
+      <!-- Liên kết dự phòng khi không có JavaScript. Menu thật do shared-navigation.js dựng từ course-registry.js. -->
+      <nav class="tn-nav" id="nav" aria-label="Điều hướng chính">
         <a href="#top">Trang chủ</a>
-        <div class="nav-group">
-          <a href="#khoa-hoc" class="nav-parent">Khóa học<svg class="i nav-caret" aria-hidden="true"><use href="#i-caret"/></svg></a>
-          <div class="nav-sub" aria-label="Các khóa học">
-            <a href="grammar.html" class="nav-sub-link">25 chuyên đề ngữ pháp</a>
-            <a href="tenses.html" class="nav-sub-link">Luyện tập 12 thì</a>
-            <a href="toeic.html" class="nav-sub-link">Luyện đề TOEIC</a>
-            <a href="ielts/index.html" class="nav-sub-link">Luyện IELTS</a>
-            <a href="luyen-nghe/index.html" class="nav-sub-link">Luyện nghe A1–B2</a>
-            <a href="#sap-ra-mat" class="nav-sub-link">Các khóa sắp ra mắt</a>
-            <a href="viec-hoc.html" class="nav-sub-link">Việc học của tôi</a>
-          </div>
-        </div>
-        <a href="#vi-sao">Về chúng tôi</a>
-        <a href="#giao-vien">Đội ngũ giáo viên</a>
-        <a href="#phan-hoi" data-nav-testimonials hidden>Phản hồi học viên</a>
+        <a href="#khoa-hoc">Khóa học</a>
+        <a href="#ve-chung-toi">Giới thiệu</a>
         <a href="#lien-he">Liên hệ</a>
-        <a class="btn btn-primary nav-cta" href="#khoa-hoc">Vào học ngay</a>
+        <a class="tn-cta" href="#khoa-hoc">Vào học ngay</a>
       </nav>
-      <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Mở menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
+  <script src="assets/js/course-registry.js?v=20261222s"></script>
+  <script src="assets/js/shared-navigation.js?v=20261222s"></script>
 
   <main id="main">
-    <!-- Trang đầu: thầy Trần Bằng -->
+    <!-- Đầu trang -->
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="audience"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-hero-audience></span></p>
-          <h1 class="hero-title">
-            <span class="hero-name">Học <span class="hero-key">TIẾNG ANH</span><br>cùng thầy Trần Bằng</span>
-            <span class="hero-sub">Luyện ngữ pháp &amp; làm bài tập trực tuyến</span>
-          </h1>
+          <h1 class="hero-title">HỌC <span class="hero-key">TIẾNG ANH</span><br>CÙNG THẦY TRẦN BẰNG</h1>
+          <p class="hero-sub">Luyện TOEIC, IELTS và tiếng Anh nền tảng</p>
+          <p class="hero-lead">Học kiến thức, luyện đề, chấm điểm và xem lời giải chi tiết trên cùng một nền tảng.</p>
           <ul class="achievements" data-achievements aria-label="Thành tích của thầy Trần Bằng"></ul>
-          <p class="hero-lead" data-hero-lead></p>
-          <p class="hero-online">
-            <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-            <span>Chọn khóa học, làm bài và xem kết quả ngay trên trình duyệt – không cần tạo tài khoản.</span>
-          </p>
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="#khoa-hoc">
+            <a class="btn btn-primary btn-lg" href="#khoa-hoc" data-open-picker>
               <svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Vào học ngay
             </a>
-            <a class="btn btn-outline btn-lg" data-consult href="#" target="_blank" rel="noopener">
+            <a class="btn btn-outline btn-lg" data-consult href="https://www.facebook.com/profile.php?id=61596529148581" target="_blank" rel="noopener">
               <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>Đăng ký tư vấn
             </a>
           </div>
         </div>
         <figure class="hero-media">
           <img data-hero-photo src="assets/landing/img/hero-tran-bang-2.webp" width="800" height="1000" alt="Thầy Trần Bằng" fetchpriority="high">
-          <figcaption class="hero-tag">
-            <strong data-hero-name></strong>
-            <span>IELTS 8.0 · TOEIC 990</span>
-          </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Khóa học trực tuyến -->
+    <!-- Truy cập nhanh: landing-courses.js dựng từ course-registry.js; phần viết sẵn dùng khi không có JavaScript -->
+    <section class="quick" id="bat-dau-hoc" aria-labelledby="quick-h">
+      <div class="container">
+        <h2 id="quick-h">Bắt đầu học</h2>
+        <div class="quick-grid" data-quick>
+          <a class="quick-card" href="grammar.html"><strong>Ngữ pháp</strong><span>25 chuyên đề</span></a>
+          <a class="quick-card" href="tenses.html"><strong>Luyện 12 thì</strong><span>12 buổi luyện tập</span></a>
+          <a class="quick-card" href="toeic.html"><strong>TOEIC</strong><span>Listening &amp; Reading</span></a>
+          <a class="quick-card" href="ielts/index.html"><strong>IELTS</strong><span>Listening · Reading · Writing</span></a>
+          <a class="quick-card" href="luyen-nghe/index.html"><strong>Luyện nghe</strong><span>A1 – B2</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tiếp tục học: chỉ hiện khi máy này có bài đang làm dở (assets/js/hoc-tiep.mjs) -->
+    <section class="resume" id="tiep-tuc-hoc" aria-labelledby="resume-h" data-resume hidden>
+      <div class="container">
+        <h2 id="resume-h">Tiếp tục học</h2>
+        <div data-resume-body></div>
+      </div>
+    </section>
+
+    <!-- Danh mục khóa học theo nhóm -->
     <section class="section" id="khoa-hoc">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Chương trình học</p>
           <h2>Khóa học trực tuyến</h2>
-          <p>Lựa chọn khóa học phù hợp và bắt đầu luyện tập cùng thầy ngay hôm nay.</p>
-          <p class="mine-link">Em đang học dở? <a href="viec-hoc.html">Mở Việc học của tôi</a></p>
+          <p>Bấm vào từng kỹ năng để vào thẳng danh sách bài. Không cần tạo tài khoản.</p>
+          <p class="mine-link">Đã học ở đây rồi? <a href="viec-hoc.html">Mở Việc học của tôi</a></p>
         </div>
-
-        <!-- Các khóa đang mở (25 chuyên đề, 12 thì, Luyện đề TOEIC). Trạng thái [data-status] được assets/js/home.js cập nhật từ danh_sach_buoi.json
-             (khóa TOEIC: data/KHOA_LUYEN_DE_TOEIC/danh_sach_part.json).
-             Khóa mới khai báo trong config.js (có HOME, PAGE) được home.js tự thêm vào lưới,
-             rồi assets/landing/js/integration.js chuyển sang giao diện thẻ Landing Page. -->
-        <div class="online-grid is-many" id="courses">
-          <article class="online-course" data-course="grammar">
-            <div class="online-head">
-              <div class="online-badges">
-                <span class="badge badge-open course-status" data-status>Đang mở</span>
-                <span class="pill pill-gold">Bài tập trực tuyến</span>
-              </div>
-              <h3 class="online-title">25 chuyên đề ngữ pháp</h3>
-              <p class="online-desc">Hệ thống kiến thức ngữ pháp tiếng Anh từ cơ bản đến nâng cao thông qua các bài tập thực hành đa dạng, giúp củng cố kiến thức và nâng cao khả năng vận dụng.</p>
-            </div>
-            <div class="online-body">
-              <dl class="online-stats">
-                <div><dt>Buổi học</dt><dd>25</dd></div>
-                <div><dt>Câu hỏi</dt><dd>3.000</dd></div>
-              </dl>
-              <ul class="online-list">
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Trắc nghiệm, tự điền và dịch câu</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Nhiều dạng đề: 30 câu, 50 câu, đề full</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Xem kết quả sau khi nộp bài</li>
-              </ul>
-              <a class="btn btn-primary btn-lg btn-block online-go" href="grammar.html">Vào học ngay<span class="visually-hidden"> khóa 25 chuyên đề ngữ pháp</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-
-          <article class="online-course" data-course="tenses">
-            <div class="online-head">
-              <div class="online-badges">
-                <span class="badge badge-open course-status" data-status>Đang mở</span>
-                <span class="pill pill-gold">Bài tập trực tuyến</span>
-              </div>
-              <h3 class="online-title">Luyện tập 12 thì trong tiếng Anh</h3>
-              <p class="online-desc">Nắm vững cấu trúc, cách sử dụng và dấu hiệu nhận biết của 12 thì thông qua hệ thống bài tập thực hành, phân biệt các thì và kiểm tra tổng hợp.</p>
-            </div>
-            <div class="online-body">
-              <dl class="online-stats">
-                <div><dt>Buổi học</dt><dd>12</dd></div>
-                <div><dt>Câu hỏi</dt><dd>1.440</dd></div>
-              </dl>
-              <ul class="online-list">
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>12 thì: trắc nghiệm, tự điền và dịch câu</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Phân biệt các thì dễ nhầm lẫn</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Kiểm tra tổng hợp cuối khóa</li>
-              </ul>
-              <a class="btn btn-primary btn-lg btn-block online-go" href="tenses.html">Vào học ngay<span class="visually-hidden"> khóa Luyện tập 12 thì</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-          <article class="online-course" data-course="toeic">
-            <div class="online-head">
-              <div class="online-badges">
-                <span class="badge badge-coming course-status" data-status>Đang cập nhật</span>
-                <span class="pill pill-gold">Luyện đề trực tuyến</span>
-              </div>
-              <h3 class="online-title">Luyện đề TOEIC</h3>
-              <p class="online-desc">Luyện tập đầy đủ 7 Part của bài thi TOEIC Listening &amp; Reading theo từng dạng câu hỏi.</p>
-            </div>
-            <div class="online-body">
-              <dl class="online-stats">
-                <div><dt>Listening</dt><dd>4 Part</dd></div>
-                <div><dt>Reading</dt><dd>3 Part</dd></div>
-              </dl>
-              <ul class="online-list">
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>4 phần Listening</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>3 phần Reading</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>7 phần luyện tập riêng biệt</li>
-              </ul>
-              <a class="btn btn-primary btn-lg btn-block online-go" href="toeic.html">Vào khóa học<span class="visually-hidden"> Luyện đề TOEIC</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-          <!-- Khóa IELTS (module độc lập trong ielts/). Có thẻ này thì integration.js không hiện thẻ IELTS "Coming soon". -->
-          <article class="online-course" data-course="ielts">
-            <div class="online-head">
-              <div class="online-badges">
-                <span class="badge badge-open course-status">Đang mở</span>
-                <span class="pill pill-gold">Luyện đề trực tuyến</span>
-              </div>
-              <h3 class="online-title">Luyện IELTS</h3>
-              <p class="online-desc">Luyện IELTS Academic theo từng kỹ năng. Đã mở Listening Section 1–4 (audio gốc Cambridge), Reading Passage 1–3 và Writing Task 2 (20 đề).</p>
-            </div>
-            <div class="online-body">
-              <dl class="online-stats">
-                <div><dt>Listening S1–S4</dt><dd>80 bài</dd></div>
-                <div><dt>Reading P1–P3</dt><dd>48 bài</dd></div>
-              </dl>
-              <ul class="online-list">
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Chế độ Luyện tập và Thi thử</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Tô màu, ghi chú ngay trên bài đọc</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Chữa bài, từ vựng, luyện lại câu sai</li>
-              </ul>
-              <a class="btn btn-primary btn-lg btn-block online-go" href="ielts/index.html">Vào khóa học<span class="visually-hidden"> Luyện IELTS</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-          <!-- Khóa Luyện nghe A1–B2 (module độc lập trong luyen-nghe/, dữ liệu data/listening-a1-b2/). Thẻ tĩnh: home.js và integration.js không đụng tới. -->
-          <article class="online-course" data-course="listening-a1-b2">
-            <div class="online-head">
-              <div class="online-badges">
-                <span class="badge badge-open course-status">Đang mở A1</span>
-                <span class="pill pill-gold">Luyện nghe trực tuyến</span>
-              </div>
-              <h3 class="online-title">Luyện nghe A1–B2</h3>
-              <p class="online-desc">Luyện nghe tiếng Anh theo cấp độ với audio gốc: học từ trước, nghe và làm bài, chấm và chữa ngay. Đã mở cấp A1 để luyện tập, các cấp A2, B1, B2 sắp ra mắt.</p>
-            </div>
-            <div class="online-body">
-              <dl class="online-stats">
-                <div><dt>Cấp độ</dt><dd>A1–B2</dd></div>
-                <div><dt>Đang mở</dt><dd>A1</dd></div>
-              </dl>
-              <ul class="online-list">
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Thẻ từ và quiz Anh – Việt theo chủ đề</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Chỉnh tốc độ, tua 5 giây, lặp đoạn A–B</li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Chữa bài, nghe lại từng đoạn, luyện lại câu sai</li>
-              </ul>
-              <a class="btn btn-primary btn-lg btn-block online-go" href="luyen-nghe/index.html">Vào khóa học<span class="visually-hidden"> Luyện nghe A1–B2</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
+        <div class="catalog" data-catalog>
+          <article class="cat-card"><h3><a href="grammar.html">Tiếng Anh nền tảng</a></h3><p><a href="grammar.html">25 chuyên đề ngữ pháp</a> · <a href="tenses.html">Luyện tập 12 thì</a></p></article>
+          <article class="cat-card"><h3><a href="toeic.html">TOEIC</a></h3><p>Listening Part 1–4, Reading Part 5–7</p></article>
+          <article class="cat-card"><h3><a href="ielts/index.html">IELTS</a></h3><p><a href="ielts/listening/index.html">Listening</a> · <a href="ielts/reading.html">Reading</a> · <a href="ielts/writing/index.html">Writing</a> · <a href="ielts/vocab.html">Vocabulary</a></p></article>
+          <article class="cat-card"><h3><a href="luyen-nghe/index.html">Luyện nghe theo trình độ</a></h3><p>A1 đang mở. A2, B1, B2 sắp ra mắt.</p></article>
         </div>
+        <script src="assets/landing/js/landing-courses.js?v=20261222s"></script>
 
-        <!-- Khóa học sắp ra mắt: dựng bởi integration.js từ content.js (Landing Page) + window.OTHER_COURSES -->
+        <!-- Khóa sắp ra mắt: dựng bởi integration.js từ content.js và window.OTHER_COURSES -->
         <div id="sap-ra-mat" class="soon-block">
           <h3 class="other-head">Khóa học sắp ra mắt</h3>
           <p class="soon-note">Các khóa dưới đây đang được chuẩn bị, chưa mở bài tập trực tuyến. Cần tư vấn lớp học trực tiếp, vui lòng xem mục <a href="#lien-he">Liên hệ</a>.</p>
@@ -238,12 +122,13 @@
     </section>
 
     <!-- Vì sao chọn -->
-    <section class="section section-tint" id="vi-sao">
+    <section class="section section-tint" id="ve-chung-toi">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Điểm nổi bật</p>
-          <h2>Vì sao chọn <span data-brand-team></span>?</h2>
+          <h2>Về chúng tôi</h2>
+          <p data-hero-lead></p>
         </div>
+        <h3 class="sub-head" id="vi-sao">Vì sao lựa chọn khóa học</h3>
         <div class="highlight-grid" data-highlights></div>
       </div>
     </section>
@@ -252,8 +137,7 @@
     <section class="section" id="giao-vien">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Đội ngũ giáo viên</p>
-          <h2 data-brand-team></h2>
+          <h2>Đội ngũ giáo viên</h2>
           <p>Bấm “Xem hồ sơ” để xem ảnh hồ sơ đầy đủ của từng giáo viên.</p>
         </div>
         <div class="teacher-grid" data-teachers></div>
@@ -264,7 +148,6 @@
     <section class="section section-tint" id="phan-hoi" data-testimonials-section hidden>
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Học viên nói gì</p>
           <h2>Phản hồi học viên</h2>
         </div>
         <p class="sample-banner" data-sample-banner hidden>
@@ -275,16 +158,15 @@
     </section>
 
     <!-- Bắt đầu học -->
-    <section class="section section-red" id="dang-ky">
+    <section class="section section-steps" id="dang-ky">
       <div class="container">
-        <div class="section-head on-red">
-          <p class="eyebrow">Hướng dẫn</p>
+        <div class="section-head">
           <h2>Bắt đầu học chỉ với 3 bước</h2>
           <p>Không cần tạo tài khoản. Học sinh làm bài và xem kết quả ngay trên điện thoại hoặc máy tính.</p>
         </div>
         <ol class="steps" data-steps></ol>
-        <div class="cta-row center">
-          <a class="btn btn-white btn-lg" href="#khoa-hoc">
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#khoa-hoc" data-open-picker>
             <svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Vào học ngay
           </a>
         </div>
@@ -295,7 +177,6 @@
     <section class="section" id="lien-he">
       <div class="container contact">
         <div class="contact-info">
-          <p class="eyebrow">Liên hệ</p>
           <h2>Địa chỉ và liên hệ</h2>
           <ul class="contact-list">
             <li>
@@ -340,6 +221,7 @@
         <a href="toeic.html">Luyện đề TOEIC</a>
         <a href="ielts/index.html">Luyện IELTS</a>
         <a href="luyen-nghe/index.html">Luyện nghe A1–B2</a>
+        <a href="viec-hoc.html">Việc học của tôi</a>
         <a href="#giao-vien">Đội ngũ giáo viên</a>
         <a href="#lien-he">Liên hệ</a>
       </nav>
@@ -347,13 +229,6 @@
       <p>© <span data-year></span> <span data-brand-short></span></p>
     </div>
   </footer>
-
-  <!-- Thanh hành động cố định trên điện thoại (chỉ có ở trang chủ) -->
-  <div class="mobile-bar" role="navigation" aria-label="Hành động nhanh">
-    <a class="mobile-bar-main" href="#khoa-hoc"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Vào học ngay</a>
-    <a data-consult href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>Tư vấn</a>
-    <a data-maps href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Chỉ đường</a>
-  </div>
 
   <!-- Cửa sổ xem hồ sơ giáo viên -->
   <dialog class="lightbox" id="lightbox" aria-label="Hồ sơ giáo viên">
@@ -384,11 +259,14 @@
   <script src="data/topics.js?v=20261216d"></script>
   <script src="assets/js/config.js?v=20261216d"></script>
   <script src="assets/js/common.js?v=20261222r"></script>
-  <script src="assets/js/home.js?v=20261216d"></script>
-  <!-- Giao diện Landing Page (chỉ tải ở trang chủ). header.js không tải ở đây vì main.js đã xử lý menu. -->
+  <!-- Giao diện Landing Page (chỉ tải ở trang chủ) -->
   <script src="assets/landing/js/content.js?v=20261216d"></script>
   <script src="assets/landing/js/testimonials.js?v=20261216d"></script>
-  <script src="assets/landing/js/main.js?v=20261216d"></script>
-  <script src="assets/landing/js/integration.js?v=20261217a"></script>
+  <script src="assets/landing/js/main.js?v=20261222s"></script>
+  <script src="assets/landing/js/integration.js?v=20261222s"></script>
+  <script>
+    // Bài đang làm dở: chỉ tải phần đọc dữ liệu học tập khi máy này thật sự có bản nháp.
+    if (window.TTBNav && TTBNav.hasDraft()) { const s = document.createElement("script"); s.type = "module"; s.src = "assets/js/hoc-tiep.mjs?v=20261222s"; document.body.append(s); }
+  </script>
 </body>
 </html>

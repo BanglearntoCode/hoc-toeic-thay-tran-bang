@@ -65,8 +65,8 @@ async function boot() {
 }
 
 const crumbs = (ft, last) => el('nav', { class: 'ie-crumbs', 'aria-label': 'Đường dẫn' },
-  el('a', { href: '../../index.html' }, 'Trang chủ'), ' / ', el('a', { href: '../index.html' }, 'IELTS'), ' / ', el('a', { href: '../reading.html' }, 'IELTS Reading'), ' / ',
-  el('a', { href: listHref() }, 'Full Test'), ' / ', last ? [el('a', { href: resultHref(ft.id, null) }, ft.title), ' / ', el('span', { 'aria-current': 'page' }, last)] : el('span', { 'aria-current': 'page' }, ft.title));
+  el('a', { href: '../../index.html' }, 'Trang chủ'), ' › ', el('a', { href: '../index.html' }, 'IELTS'), ' › ', el('a', { href: '../reading.html' }, 'IELTS Reading'), ' › ',
+  el('a', { href: listHref() }, 'Full Test'), ' › ', last ? [el('a', { href: resultHref(ft.id, null) }, ft.title), ' › ', el('span', { 'aria-current': 'page' }, last)] : el('span', { 'aria-current': 'page' }, ft.title));
 const staleNote = (ctx) => (ctx.attempt.dataVersion && ctx.attempt.dataVersion !== ctx.dataVersion ? el('p', { class: 'ie-alert ie-alert-warn rf-stale' }, 'Dữ liệu đề đã được cập nhật sau lượt làm này; phần chữa bài hiển thị theo nội dung hiện tại.') : null);
 const viewHref = (ctx, v, extra = '') => resultHref(ctx.ft.id, ctx.attempt.attemptId, `&view=${v}${extra}`);
 
