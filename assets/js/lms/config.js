@@ -11,3 +11,14 @@ window.LMS_CONFIG = {
   SUPABASE_KEY: "sb_publishable_9COsR2ujxT39DnShobdy5g_SBjfCmMu",
   FACEBOOK: false
 };
+/*
+ * Chạy thử trên đúng website thật mà học sinh không bị ảnh hưởng: mở trang chủ với ?lms=thu thì CHỈ trình duyệt đó bật LMS,
+ * mở với ?lms=tat để thôi. Không cấp thêm quyền gì: mọi quyền vẫn do máy chủ quyết định.
+ */
+(function (C) {
+  try {
+    var m = /[?&]lms=(thu|tat)(&|$)/.exec(location.search);
+    if (m) { if (m[1] === "thu") localStorage.setItem("lms-preview", "1"); else localStorage.removeItem("lms-preview"); }
+    if (localStorage.getItem("lms-preview") === "1") C.ENABLED = true;
+  } catch (e) { /* trình duyệt chặn lưu trữ: giữ nguyên cấu hình */ }
+})(window.LMS_CONFIG);

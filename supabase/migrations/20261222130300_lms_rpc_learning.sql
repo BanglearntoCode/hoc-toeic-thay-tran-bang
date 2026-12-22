@@ -340,6 +340,11 @@ create function public.svc_put_keys(p_rows jsonb) returns int language plpgsql s
 declare n int; begin insert into private.lesson_keys (exercise_id, question_id, accepted, mode, correct_text, explanation, note)
   select r->>'exercise_id', r->>'question_id', r->'accepted', coalesce(r->>'mode', ''), coalesce(r->>'correct_text', ''), coalesce(r->>'explanation', ''), coalesce(r->>'note', '') from jsonb_array_elements(p_rows) r
   on conflict (exercise_id, question_id) do update set accepted = excluded.accepted, mode = excluded.mode, correct_text = excluded.correct_text, explanation = excluded.explanation, note = excluded.note; get diagnostics n = row_count; return n; end $$;
+/** Admin nhập đáp án hai khóa ngữ pháp từ trình duyệt. Chỉ ghi vào, không có đường đọc lại từ trình duyệt. */
+create function public.import_lesson_keys(p_rows jsonb) returns int language plpgsql security definer set search_path = '' as $$
+declare n int; begin perform app.need(app.is_admin()); perform app.need(jsonb_typeof(p_rows) = 'array' and jsonb_array_length(p_rows) between 1 and 1000, 'Mỗi lần nhập từ 1 đến 1000 câu.');
+  perform app.need(not exists (select 1 from jsonb_array_elements(p_rows) r where coalesce(r->>'question_id', '') = '' or jsonb_typeof(r->'accepted') is distinct from 'array' or not exists (select 1 from public.exercises x where x.id = r->>'exercise_id' and x.kind = 'lesson')), 'Có dòng sai mã chuyên đề hoặc mã câu.');
+  n := public.svc_put_keys(p_rows); perform app.audit('keys.import', '', jsonb_build_object('count', n)); return n; end $$;
 create function public.svc_list_docs() returns table (path text, sha256 text) language sql stable security definer set search_path = '' as $$ select path, sha256 from private.content_docs $$;
 
 create function public.svc_doc_hashes() returns jsonb language sql stable security definer set search_path = '' as $$ select jsonb_agg(path || '|' || sha256) from private.content_docs $$;

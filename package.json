@@ -1,0 +1,20 @@
+{
+  "name": "hoc-tieng-anh-thay-tran-bang",
+  "private": true,
+  "description": "Website tĩnh không cần build. Tệp này chỉ chứa lệnh tắt cho hệ thống LMS.",
+  "scripts": {
+    "lms:setup": "node tools/lms/setup.mjs",
+    "lms:doctor": "node tools/lms/doctor.mjs",
+    "lms:migrate:dry-run": "npx --yes supabase db push --dry-run",
+    "lms:migrate": "npx --yes supabase db push",
+    "lms:catalog": "node tools/lms/catalog.mjs",
+    "lms:import:dry-run": "node tools/lms/import-content.mjs",
+    "lms:import:json": "node tools/lms/import-content.mjs --run --only json",
+    "lms:import:media": "node tools/lms/import-content.mjs --run --only media",
+    "lms:verify": "node tools/lms/import-content.mjs --verify",
+    "lms:test": "bash supabase/tests/run.sh",
+    "lms:test:ui": "bash supabase/tests/run-ui.sh",
+    "lms:build": "node tools/lms/sync-graders.mjs && node tools/lms/build-apps-script.mjs",
+    "check": "node tools/kiem-tra-dieu-huong.cjs"
+  }
+}
