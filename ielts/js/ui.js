@@ -33,6 +33,8 @@ export const TYPE_LABELS = {
   note_completion: 'Note completion',
   flowchart_completion: 'Flow-chart completion',
   table_completion: 'Table completion',
+  diagram_label: 'Diagram label completion',
+  short_answer: 'Short-answer questions',
   // Passage 2 / Passage 3
   matching_information: 'Matching information',
   matching_headings: 'Matching headings',

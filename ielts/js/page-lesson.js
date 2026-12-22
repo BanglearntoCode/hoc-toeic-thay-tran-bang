@@ -2,15 +2,14 @@
 //   lesson.html?p=<passage>&l=<lessonId>                 làm bài (tiếp tục bản nháp nếu có, nếu không: màn hình bắt đầu)
 //   lesson.html?p=<passage>&l=<lessonId>&start=1         màn hình bắt đầu (làm lại)
 //   lesson.html?p=<passage>&l=<lessonId>&view=review[&a=<attemptId>]   xem lại lần nộp
-import { score as scoreP1 } from './grading.mjs';
-// Passage 2/3: chấm bằng score() của gói dữ liệu (có xử lý cặp choose_two không theo thứ tự). Passage 1 giữ bộ chấm cũ.
-import { score as scoreP23 } from './grading-p23.mjs';
-import { loadLesson, DataError, allQuestions } from './catalog.js?v=20261220j1';
+// Chọn bộ chấm theo bài: P2/P3 → grading-p23.mjs, P1 Cambridge → grading-p1c.mjs, 8 bài P1 cũ → grading.mjs (giữ nguyên).
+import { scoreLesson } from './scoring-select.mjs';
+import { loadLesson, DataError, allQuestions } from './catalog.js?v=20261222p1';
 import * as S from './store.js';
 import * as Sync from './sync.js';
 import { chooseProfile } from './profile.js';
-import { PassageView } from './passage-view.js?v=20261220j1';
-import { renderGroups, syncInputs } from './renderers.js?v=20261220j1';
+import { PassageView } from './passage-view.js?v=20261222p1';
+import { renderGroups, syncInputs } from './renderers.js?v=20261222p1';
 import { el, $, $$, modal, closeAllModals, toast, errorCard, icon, param, fmtClock, fmtDuration, fmtDate, pct, typeLabel } from './ui.js';
 
 const root = document.getElementById('ie-root');
@@ -19,7 +18,7 @@ const listHref = 'passage.html?p=' + encodeURIComponent(P);
 const selfHref = (extra) => 'lesson.html?p=' + encodeURIComponent(P) + '&l=' + encodeURIComponent(L) + (extra || '');
 
 let ctx = null;        // { lesson, meta, passage, profile }
-const score = (lesson, answers) => (Number(lesson.passageNumber) >= 2 ? scoreP23 : scoreP1)(lesson, answers);
+const score = scoreLesson;
 const cambridge = (l) => (Number.isInteger(l.book) && Number.isInteger(l.test) ? `Cambridge ${l.book} · Test ${l.test}` : '');
 /** Nội dung của một mã phương án (multiple_choice: q.options; matching/choose_two: g.optionLabels). */
 const optText = (g, q, code) => (g.type === 'matching_information' ? '' : (q.options && q.options[code]) || (g.optionLabels && g.optionLabels[code]) || '');

@@ -71,6 +71,13 @@ ielts/reading-p2/data/, ielts/reading-p3/data/  IELTS Reading Passage 2 và 3 (2
 ielts/listening/full-test*.html, ielts/listening/js/full/  IELTS Listening Full Test (20 đề tổng hợp từ 4 Section, Practice / Mock Test, band theo bảng khóa học);
                            module dùng chung Full Test ở ielts/js/full-test/; kiểm tra: node tools/kiem_tra_listening_full_test.mjs,
                            node --test tools/test_ielts_full_test.mjs; Sheets: apps-script/IeltsFullTest.gs (docs/HUONG-DAN-IELTS-LISTENING-FULL-TEST.md)
+ielts/reading-full/        IELTS Academic Reading Full Test (đề Cambridge ghép lúc chạy từ database Passage 1/2/3 theo book + test, chia đôi màn hình,
+                           Practice / Mock 60 phút, band theo bảng khóa học); kiểm tra: node tools/kiem_tra_reading_full_test.mjs,
+                           node --test tools/test_ielts_reading_full_test.mjs; Sheets: tab READING FULL K1–K5 (docs/HUONG-DAN-IELTS-READING-FULL-TEST.md)
+ielts/data/reading/full-test/index.json  Danh mục 20 đề (3 phần tường minh mỗi đề), dùng để đối chiếu khi ghép đề
+ielts/data/reading/passage-1/cam-*.json  20 bài Passage 1 Cambridge 15–20 (8 bài lesson-0X.json cũ giữ nguyên); nhập bằng
+                           node tools/nhap_ielts_reading_p1_cambridge.mjs <gói>; chấm bằng ielts/js/grading-p1c.mjs (chọn qua ielts/js/scoring-select.mjs)
+ielts/data/vocabulary-p1c/ Từ vựng 20 bài P1 Cambridge (50 thẻ mỗi bài, đọc thẳng từ file bài); dựng lại: node tools/tao_tu_vung_p1_cambridge.mjs
 apps-script/ListeningA1B2.gs  Nhận kết quả Luyện nghe A1–B2 (tab LISTENING A1-B2), doPost action = listening_a1_b2_submit
 assets/js/shared-endpoint.mjs, result-queue.mjs  URL /exec dùng chung (chỉ đọc) và hàng đợi gửi kết quả của IELTS / Luyện nghe
 docs/HUONG-DAN-GOOGLE-SHEETS-IELTS-LUYEN-NGHE.md  Triển khai nhận kết quả IELTS và Luyện nghe (cùng Web App, giữ URL)

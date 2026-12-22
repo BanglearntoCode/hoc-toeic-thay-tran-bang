@@ -9,12 +9,15 @@ export class PassageView {
   /**
    * @param {HTMLElement} host
    * @param {object} lesson
-   * @param {{highlights:Array, editable:boolean, onChange:Function}} opts
+   * @param {{highlights:Array, editable:boolean, onChange:Function, colors?:Array, noteColor?:string}} opts
+   *   colors / noteColor: tùy chọn (Reading Full Test dùng bảng màu riêng). Không truyền → giữ nguyên như cũ.
    */
   constructor(host, lesson, opts) {
     this.host = host; this.lesson = lesson;
     this.highlights = (opts.highlights || []).filter((h) => lesson.paragraphs.some((p) => p.id === h.pid));
     this.editable = !!opts.editable; this.onChange = opts.onChange || (() => {});
+    this.colors = Array.isArray(opts.colors) && opts.colors.length ? opts.colors : COLORS;
+    this.noteColor = opts.noteColor || 'yellow';
     this.evidence = null; // {pid, start, end, role}
     this.textById = Object.fromEntries(lesson.paragraphs.map((p) => [p.id, p.text]));
     this.toolbar = null;
@@ -97,7 +100,7 @@ export class PassageView {
 
   bindSelection() {
     this.toolbar = el('div', { class: 'ie-hl-toolbar', role: 'toolbar', 'aria-label': 'Tô màu đoạn đã chọn', hidden: true },
-      COLORS.map(([c, name]) => el('button', { type: 'button', class: 'ie-swatch ie-hl-' + c, 'data-color': c, 'aria-label': 'Tô ' + name, title: 'Tô ' + name })),
+      this.colors.map(([c, name]) => el('button', { type: 'button', class: 'ie-swatch ie-hl-' + c, 'data-color': c, 'aria-label': 'Tô ' + name, title: 'Tô ' + name })),
       el('button', { type: 'button', class: 'ie-tb-btn', 'data-act': 'note' }, 'Ghi chú'),
       el('button', { type: 'button', class: 'ie-tb-btn', 'data-act': 'clear' }, 'Xóa tô'));
     document.body.append(this.toolbar);
@@ -121,7 +124,7 @@ export class PassageView {
       const r = pending; pending = null;
       if (b.dataset.color) this.addHighlight(r, b.dataset.color);
       else if (b.dataset.act === 'clear') this.clearRange(r);
-      else if (b.dataset.act === 'note') { const h = this.addHighlight(r, 'yellow'); this.hideToolbar(); await this.editNote(h.id); }
+      else if (b.dataset.act === 'note') { const h = this.addHighlight(r, this.noteColor); this.hideToolbar(); await this.editNote(h.id); }
       window.getSelection().removeAllRanges();
       this.hideToolbar();
     });

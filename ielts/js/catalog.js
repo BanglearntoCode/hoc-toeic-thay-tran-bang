@@ -56,6 +56,8 @@ export async function loadLesson(passageId, lessonId) {
   if (!meta) throw new DataError('Không tìm thấy bài học này trong danh mục.');
   const lesson = await getJson(meta.url);
   validateLesson(lesson, meta);
+  // URL của file bài (không liệt kê, không lưu): để tải hình g.diagram tương đối với file bài.
+  Object.defineProperty(lesson, 'baseUrl', { value: meta.url, enumerable: false });
   return { course, passage, meta, lesson, lessons, schemaVersion };
 }
 
@@ -73,7 +75,8 @@ export function validateLesson(d, meta) {
       need(Number.isInteger(q.number), `câu ${q.id} thiếu number.`);
       need(Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length, `câu ${q.number} thiếu acceptedAnswers.`);
       need(!q.evidence || pids.has(q.evidence.paragraphId), `câu ${q.number} trỏ tới đoạn không tồn tại.`);
-      if (g.limits) need(String(q.prompt).split('____').length === 2, `câu ${q.number} phải có đúng một chỗ trống ____.`);
+      // Câu điền: tối đa một chỗ trống ___ (không có thì ô nhập đặt sau câu hỏi, ví dụ short_answer); câu hai ô (splitFields = 2) đúng hai chỗ trống.
+      if (g.limits) { const nb = String(q.prompt).split(/_{3,}/).length - 1; need(q.splitFields === 2 ? nb === 2 : nb <= 1, `câu ${q.number} có ${nb} chỗ trống ___ (cần ${q.splitFields === 2 ? 'đúng 2' : 'tối đa 1'}).`); }
       if (g.type === 'multiple_choice') need(q.options && typeof q.options === 'object', `câu ${q.number} thiếu phương án.`);
     }
     if (g.type === 'choose_two') need(Array.isArray(g.unorderedAnswers) && g.unorderedAnswers.length === g.questions.length && g.optionLabels, `nhóm ${g.id} (chọn hai) thiếu unorderedAnswers hoặc optionLabels.`);

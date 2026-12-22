@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 2,
+  "note": "Danh mục 20 đề Full Test: parts[].file tương đối với chính file này. Tạo bằng tools/nhap_ielts_reading_p1_cambridge.mjs.",
+  "tests": [
+    {
+      "id": "ielts-r-full-c15-t1",
+      "book": 15,
+      "test": 1,
+      "title": "Cambridge 15 · Test 1",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c15-t1",
+          "file": "../passage-1/cam-15-test-1.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Nutmeg – a valuable spice"
+        },
+        {
+          "lessonId": "ielts-r-p2-c15-t1",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-01.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Driverless cars"
+        },
+        {
+          "lessonId": "ielts-r-p3-c15-t1",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-01.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "What is exploration?"
+        }
+      ],
+      "version": "63309d867958d6b1"
+    },
+    {
+      "id": "ielts-r-full-c15-t2",
+      "book": 15,
+      "test": 2,
+      "title": "Cambridge 15 · Test 2",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c15-t2",
+          "file": "../passage-1/cam-15-test-2.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Could urban engineers learn from dance?"
+        },
+        {
+          "lessonId": "ielts-r-p2-c15-t2",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-02.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Should we try to bring extinct species back to life?"
+        },
+        {
+          "lessonId": "ielts-r-p3-c15-t2",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-02.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Having a laugh"
+        }
+      ],
+      "version": "531b3ce2bd538796"
+    },
+    {
+      "id": "ielts-r-full-c15-t3",
+      "book": 15,
+      "test": 3,
+      "title": "Cambridge 15 · Test 3",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c15-t3",
+          "file": "../passage-1/cam-15-test-3.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Henry Moore (1898–1986)"
+        },
+        {
+          "lessonId": "ielts-r-p2-c15-t3",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-03.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "The Desolenator: producing clean water"
+        },
+        {
+          "lessonId": "ielts-r-p3-c15-t3",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-03.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Why fairy tales are really scary tales"
+        }
+      ],
+      "version": "85128457ba686b11"
+    },
+    {
+      "id": "ielts-r-full-c15-t4",
+      "book": 15,
+      "test": 4,
+      "title": "Cambridge 15 · Test 4",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c15-t4",
+          "file": "../passage-1/cam-15-test-4.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "The return of the huarango"
+        },
+        {
+          "lessonId": "ielts-r-p2-c15-t4",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-04.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Silbo Gomero – the whistle ‘language’ of the Canary Islands"
+        },
+        {
+          "lessonId": "ielts-r-p3-c15-t4",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-04.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Environmental practices of big businesses"
+        }
+      ],
+      "version": "4fd4b2fa076fe8c3"
+    },
+    {
+      "id": "ielts-r-full-c16-t1",
+      "book": 16,
+      "test": 1,
+      "title": "Cambridge 16 · Test 1",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c16-t1",
+          "file": "../passage-1/cam-16-test-1.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Why we need to protect polar bears"
+        },
+        {
+          "lessonId": "ielts-r-p2-c16-t1",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-05.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "The Step Pyramid of Djoser"
+        },
+        {
+          "lessonId": "ielts-r-p3-c16-t1",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-05.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "The future of work"
+        }
+      ],
+      "version": "c09dc570e138962e"
+    },
+    {
+      "id": "ielts-r-full-c16-t2",
+      "book": 16,
+      "test": 2,
+      "title": "Cambridge 16 · Test 2",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c16-t2",
+          "file": "../passage-1/cam-16-test-2.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "The White Horse of Uffington"
+        },
+        {
+          "lessonId": "ielts-r-p2-c16-t2",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-06.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "I contain multitudes"
+        },
+        {
+          "lessonId": "ielts-r-p3-c16-t2",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-06.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "How to make wise decisions"
+        }
+      ],
+      "version": "83adb5cd3bbae220"
+    },
+    {
+      "id": "ielts-r-full-c16-t3",
+      "book": 16,
+      "test": 3,
+      "title": "Cambridge 16 · Test 3",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c16-t3",
+          "file": "../passage-1/cam-16-test-3.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Roman shipbuilding and navigation"
+        },
+        {
+          "lessonId": "ielts-r-p2-c16-t3",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-07.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Climate change reveals ancient artefacts in Norway’s glaciers"
+        },
+        {
+          "lessonId": "ielts-r-p3-c16-t3",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-07.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Plant ‘thermometer’ triggers springtime growth by measuring night-time heat"
+        }
+      ],
+      "version": "5910a4152a8f083e"
+    },
+    {
+      "id": "ielts-r-full-c16-t4",
+      "book": 16,
+      "test": 4,
+      "title": "Cambridge 16 · Test 4",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c16-t4",
+          "file": "../passage-1/cam-16-test-4.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Roman tunnels"
+        },
+        {
+          "lessonId": "ielts-r-p2-c16-t4",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-08.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Changes in reading habits"
+        },
+        {
+          "lessonId": "ielts-r-p3-c16-t4",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-08.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Attitudes towards Artificial Intelligence"
+        }
+      ],
+      "version": "03679c5b75ac45fd"
+    },
+    {
+      "id": "ielts-r-full-c18-t1",
+      "book": 18,
+      "test": 1,
+      "title": "Cambridge 18 · Test 1",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c18-t1",
+          "file": "../passage-1/cam-18-test-1.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Urban farming"
+        },
+        {
+          "lessonId": "ielts-r-p2-c18-t1",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-09.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Forest management in Pennsylvania, USA"
+        },
+        {
+          "lessonId": "ielts-r-p3-c18-t1",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-09.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Conquering Earth’s space junk problem"
+        }
+      ],
+      "version": "2fe2cee0e7ccc60b"
+    },
+    {
+      "id": "ielts-r-full-c18-t2",
+      "book": 18,
+      "test": 2,
+      "title": "Cambridge 18 · Test 2",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c18-t2",
+          "file": "../passage-1/cam-18-test-2.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Stonehenge"
+        },
+        {
+          "lessonId": "ielts-r-p2-c18-t2",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-10.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Living with artificial intelligence"
+        },
+        {
+          "lessonId": "ielts-r-p3-c18-t2",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-10.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "An ideal city"
+        }
+      ],
+      "version": "aed2d1a92d0fca1a"
+    },
+    {
+      "id": "ielts-r-full-c18-t3",
+      "book": 18,
+      "test": 3,
+      "title": "Cambridge 18 · Test 3",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c18-t3",
+          "file": "../passage-1/cam-18-test-3.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Materials to take us beyond concrete"
+        },
+        {
+          "lessonId": "ielts-r-p2-c18-t3",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-11.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "The steam car"
+        },
+        {
+          "lessonId": "ielts-r-p3-c18-t3",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-11.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "The case for mixed-ability classes"
+        }
+      ],
+      "version": "458f2457da9bca01"
+    },
+    {
+      "id": "ielts-r-full-c18-t4",
+      "book": 18,
+      "test": 4,
+      "title": "Cambridge 18 · Test 4",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c18-t4",
+          "file": "../passage-1/cam-18-test-4.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Green roofs"
+        },
+        {
+          "lessonId": "ielts-r-p2-c18-t4",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-12.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "The growth mindset"
+        },
+        {
+          "lessonId": "ielts-r-p3-c18-t4",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-12.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Alfred Wegener: science, exploration and the theory of continental drift"
+        }
+      ],
+      "version": "915480de5374a8e8"
+    },
+    {
+      "id": "ielts-r-full-c19-t1",
+      "book": 19,
+      "test": 1,
+      "title": "Cambridge 19 · Test 1",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c19-t1",
+          "file": "../passage-1/cam-19-test-1.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "How tennis rackets have changed"
+        },
+        {
+          "lessonId": "ielts-r-p2-c19-t1",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-13.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "The pirates of the ancient Mediterranean"
+        },
+        {
+          "lessonId": "ielts-r-p3-c19-t1",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-13.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "The persistence and peril of misinformation"
+        }
+      ],
+      "version": "b2a70a50cd14e616"
+    },
+    {
+      "id": "ielts-r-full-c19-t2",
+      "book": 19,
+      "test": 2,
+      "title": "Cambridge 19 · Test 2",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c19-t2",
+          "file": "../passage-1/cam-19-test-2.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "The Industrial Revolution in Britain"
+        },
+        {
+          "lessonId": "ielts-r-p2-c19-t2",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-14.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Athletes and stress"
+        },
+        {
+          "lessonId": "ielts-r-p3-c19-t2",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-14.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "An inquiry into the existence of the gifted child"
+        }
+      ],
+      "version": "a9a40f40c1092aec"
+    },
+    {
+      "id": "ielts-r-full-c19-t3",
+      "book": 19,
+      "test": 3,
+      "title": "Cambridge 19 · Test 3",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c19-t3",
+          "file": "../passage-1/cam-19-test-3.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Archaeologists discover evidence of prehistoric island settlers"
+        },
+        {
+          "lessonId": "ielts-r-p2-c19-t3",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-15.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "The global importance of wetlands"
+        },
+        {
+          "lessonId": "ielts-r-p3-c19-t3",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-15.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Is the era of artificial speech translation upon us?"
+        }
+      ],
+      "version": "d4d8595fdde6ff0c"
+    },
+    {
+      "id": "ielts-r-full-c19-t4",
+      "book": 19,
+      "test": 4,
+      "title": "Cambridge 19 · Test 4",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c19-t4",
+          "file": "../passage-1/cam-19-test-4.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "The impact of climate change on butterflies in Britain"
+        },
+        {
+          "lessonId": "ielts-r-p2-c19-t4",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-16.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Deep-sea mining"
+        },
+        {
+          "lessonId": "ielts-r-p3-c19-t4",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-16.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "The Unselfish Gene"
+        }
+      ],
+      "version": "c02b83db3d75ebdd"
+    },
+    {
+      "id": "ielts-r-full-c20-t1",
+      "book": 20,
+      "test": 1,
+      "title": "Cambridge 20 · Test 1",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c20-t1",
+          "file": "../passage-1/cam-20-test-1.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "The kākāpō"
+        },
+        {
+          "lessonId": "ielts-r-p2-c20-t1",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-17.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Bring elms to Britain"
+        },
+        {
+          "lessonId": "ielts-r-p3-c20-t1",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-17.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "How stress affects our judgement"
+        }
+      ],
+      "version": "acffd375a221f0a7"
+    },
+    {
+      "id": "ielts-r-full-c20-t2",
+      "book": 20,
+      "test": 2,
+      "title": "Cambridge 20 · Test 2",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c20-t2",
+          "file": "../passage-1/cam-20-test-2.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Manatees"
+        },
+        {
+          "lessonId": "ielts-r-p2-c20-t2",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-18.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Procrastination"
+        },
+        {
+          "lessonId": "ielts-r-p3-c20-t2",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-18.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Invasion of the Robot Umpires"
+        }
+      ],
+      "version": "8931fe502bb162c6"
+    },
+    {
+      "id": "ielts-r-full-c20-t3",
+      "book": 20,
+      "test": 3,
+      "title": "Cambridge 20 · Test 3",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c20-t3",
+          "file": "../passage-1/cam-20-test-3.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Frozen Food"
+        },
+        {
+          "lessonId": "ielts-r-p2-c20-t3",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-19.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Can the planet’s coral reefs be saved?"
+        },
+        {
+          "lessonId": "ielts-r-p3-c20-t3",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-19.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "Robots and us"
+        }
+      ],
+      "version": "64db4c90492d701e"
+    },
+    {
+      "id": "ielts-r-full-c20-t4",
+      "book": 20,
+      "test": 4,
+      "title": "Cambridge 20 · Test 4",
+      "durationSeconds": 3600,
+      "questionCount": 40,
+      "parts": [
+        {
+          "lessonId": "ielts-r-p1-c20-t4",
+          "file": "../passage-1/cam-20-test-4.json",
+          "passageNumber": 1,
+          "range": [
+            1,
+            13
+          ],
+          "title": "Georgia O’Keeffe"
+        },
+        {
+          "lessonId": "ielts-r-p2-c20-t4",
+          "file": "../../../reading-p2/data/reading/passage-2/lesson-20.json",
+          "passageNumber": 2,
+          "range": [
+            14,
+            26
+          ],
+          "title": "Adapting to the effects of climate change"
+        },
+        {
+          "lessonId": "ielts-r-p3-c20-t4",
+          "file": "../../../reading-p3/data/reading/passage-3/lesson-20.json",
+          "passageNumber": 3,
+          "range": [
+            27,
+            40
+          ],
+          "title": "A new role for livestock guard dogs"
+        }
+      ],
+      "version": "71393e4b60866ed2"
+    }
+  ]
+}

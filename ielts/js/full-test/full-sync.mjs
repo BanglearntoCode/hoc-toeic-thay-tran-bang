@@ -34,7 +34,7 @@ export function buildFullTestPayload(attempt, learner, { kind }) {
 
 /**
  * opts: { prefix (khóa localStorage riêng của hàng đợi), flagOn(), kind ('IELTS_LISTENING_FULL_TEST'…),
- *         timeoutMs, maxTries, backoffMs, endpoint?, fetchImpl? }
+ *         timeoutMs, maxTries, backoffMs, endpoint?, fetchImpl?, extend?(attempt) → trường bổ sung }
  */
 export function createFullTestSync(opts) {
   const queue = createResultQueue({
@@ -54,7 +54,10 @@ export function createFullTestSync(opts) {
       if (!attempt || attempt.status !== 'scored' || !Number.isInteger(attempt.rawScore)) return { state: 'not_scored' };
       if (!learner || learner.guest || !learner.name || !learner.classCode) return { state: 'guest' };
       if (!opts.flagOn()) return { state: 'off' };
-      try { return await queue.enqueue(buildFullTestPayload(attempt, learner, { kind: opts.kind }), { send }); }
+      // opts.extend(attempt): trường bổ sung riêng của từng kỹ năng (Reading: tổng câu từng Passage, thống kê dạng câu).
+      // Listening không truyền extend → payload giữ nguyên như trước.
+      const extra = typeof opts.extend === 'function' ? opts.extend(attempt) : null;
+      try { return await queue.enqueue({ ...buildFullTestPayload(attempt, learner, { kind: opts.kind }), ...(extra || {}) }, { send }); }
       catch (e) { return { state: 'off' }; }
     },
     state(attemptId, learner) {

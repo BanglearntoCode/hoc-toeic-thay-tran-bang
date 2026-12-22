@@ -1,0 +1,1162 @@
+{
+  "id": "ielts-r-p1-c20-t3",
+  "title": "Frozen Food",
+  "book": 20,
+  "test": 3,
+  "passageNumber": 1,
+  "questionCount": 13,
+  "recommendedTimeSeconds": 1200,
+  "status": "published",
+  "types": [
+    "note_completion",
+    "true_false_not_given"
+  ],
+  "schemaVersion": 2,
+  "skill": "reading",
+  "revision": 1,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "label": "",
+      "text": "A US perspective on the development of the frozen food industry"
+    },
+    {
+      "id": "p2",
+      "label": "",
+      "text": "At some point in history, humans discovered that ice preserved food. There is evidence that winter ice was stored to preserve food in the summer as far back as 10,000 years ago. Two thousand years ago, the inhabitants of South America's Andean mountains had a unique means of conserving potatoes for later consumption. They froze them overnight, then trampled them to squeeze out the moisture, then dried them in the sun. This preserved their nutritional value-if not their aesthetic appeal."
+    },
+    {
+      "id": "p3",
+      "label": "",
+      "text": "Natural ice remained the main form of refrigeration until late in the 19th century. In the early 1800s, ship owners from Boston, USA, had enormous blocks of Arctic ice towed all over the Atlantic for the purpose of food preservation. In 1851, railroads first began putting blocks of ice in insulated rail cars to send butter from Ogdensburg, New York, to Boston."
+    },
+    {
+      "id": "p4",
+      "label": "",
+      "text": "Finally, in 1870, Australian inventors found a way to make 'mechanical ice'. They used a compressor to force a gas-ammonia at first and later Freon-through a condenser. The compressed gas gave up some of its heat as it moved through the condenser. Then the gas was released quickly into a low-pressure evaporator coil where it became liquid and cold. Air was blown over the evaporator coil and then this cooled air passed into an insulated compartment, lowering its temperature to freezing point."
+    },
+    {
+      "id": "p5",
+      "label": "",
+      "text": "Initially, this process was invented to keep Australian beer cool even in hot weather. But Australian cattlemen were quick to realize that, if they could put this new invention on a ship, they could export meat across the oceans. In 1880, a shipment of Australian beef and mutton was sent, frozen, to England. While the food frozen this way was still palatable, there was some deterioration. During the freezing process, crystals formed within the cells of the food, and when the ice expanded and the cells burst, this spoilt the flavor and texture of the food. The modern frozen food industry began with the indigenous Inuit people. In 1912, a biology student in Massachusetts, USA, named Clarence Birdseye, ran out of money and went to Labrador in Canada to trap and trade furs. While he was there, he became fascinated with how the Inuit would quickly freeze fish in the Arctic air. The fish looked and tasted fresh even months later."
+    },
+    {
+      "id": "p6",
+      "label": "",
+      "text": "Birdseye returned to the USA in 1917 and began developing mechanical freezers capable of quick-freezing food. Birdseye methodically kept inventing better freezers and gradually built a business selling frozen fish from Gloucester, Massachusetts. In 1929, his business was sold and became General Foods, but he stayed with the company as director of research, and his division continued to innovate."
+    },
+    {
+      "id": "p7",
+      "label": "",
+      "text": "Birdseye was responsible for several key innovations that made the frozen food industry possible. He developed quick-freezing techniques that reduced the damage that crystals caused, as well as the technique of freezing the product in the package it was to be sold in. He also introduced the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the quality of the product. Birdseye products also came in convenient size packages that could be prepared with a minimum of effort."
+    },
+    {
+      "id": "p8",
+      "label": "",
+      "text": "But there were still obstacles. In the 1930s, few grocery stores could afford to buy freezers for a market that wasn't established yet. So, Birdseye leased inexpensive freezer cases to them. He also leased insulated railroad cars so that he could ship his products nationwide. However, few consumers had freezers large enough or efficient enough to take advantage of the products."
+    },
+    {
+      "id": "p9",
+      "label": "",
+      "text": "Sales increased in the early 1940s, when World War II gave a boost to the frozen food industry because tin was being used for munitions. Canned foods were rationed to save tin for the war effort, while frozen foods were abundant and cheap. Finally, by the 1950s, refrigerator technology had developed far enough to make these appliances affordable for the average family. By 1953, 33 million US families owned a refrigerator, and manufacturers were gradually increasing the size of the freezer compartments in them. 1950s families were also looking for convenience at mealtimes, so the mor right for the arrival of the 'TV Dinner'. Swanson Foods was a large, nationally recognized producer of canned and frozen poultry. In 1954, the company adapted some of Birdseye's freezing techniques, and with the help of a clever name and a huge advertising budget, it launched the first 'TV Dinner'. This consisted of frozen turkey, potatoes and vegetables served in the same segmented aluminum tray that was used by airlines. The product was an instant success. Within a year, Swanson had sold 13 million TV dinners. American consumers couldn't resist the combination of a trusted brand name, a single-serving package and the convenience of a meal that could be ready after only 25 minutes in a hot oven. By 1959, Americans were spending $2.7 billion annually on frozen foods, and half a billion of that was spent on ready-prepared meals such as the TV Dinner."
+    },
+    {
+      "id": "p10",
+      "label": "",
+      "text": "Today, the US frozen food industry has a turnover of over $67 billion annually, with $26.6 billion of that sold to consumers for home consumption. The remaining $40 billion in frozen food sales come through restaurants, cafeterias, hospitals and schools, and that represents a third of the total food service sales."
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "ielts-r-p1-c20-t3-g01",
+      "type": "note_completion",
+      "range": [
+        1,
+        7
+      ],
+      "options": [],
+      "questions": [
+        {
+          "id": "ielts-r-p1-c20-t3-q01",
+          "number": 1,
+          "prompt": "2,000 years ago, South America · People conserved the nutritional value of ___, using a method of freezing then drying.",
+          "acceptedAnswers": [
+            "potatoes"
+          ],
+          "keywords": [
+            "nutritional",
+            "conserved",
+            "freezing"
+          ],
+          "evidence": {
+            "paragraphId": "p2",
+            "quote": "Two thousand years ago, the inhabitants of South America's Andean mountains had a unique means of conserving potatoes for later consumption.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “potatoes”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q02",
+          "number": 2,
+          "prompt": "1851, USA · ___ was kept cool by ice during transportation in specially adapted trains.",
+          "acceptedAnswers": [
+            "butter"
+          ],
+          "keywords": [
+            "transportation",
+            "specially",
+            "adapted"
+          ],
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "In 1851, railroads first began putting blocks of ice in insulated rail cars to send butter from Ogdensburg, New York, to Boston.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “butter”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q03",
+          "number": 3,
+          "prompt": "1880, Australia · Two kinds of ___ were the first frozen food shipped to England.",
+          "acceptedAnswers": [
+            "meat"
+          ],
+          "keywords": [
+            "australia",
+            "england",
+            "shipped"
+          ],
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "But Australian cattlemen were quick to realize that, if they could put this new invention on a ship, they could export meat across the oceans.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “meat”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q04",
+          "number": 4,
+          "prompt": "1917 onwards, USA · Clarence Birdseye introduced quick-freezing methods, so that ___ did not spoil the food.",
+          "acceptedAnswers": [
+            "crystals"
+          ],
+          "keywords": [
+            "introduced",
+            "birdseye",
+            "clarence"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "He developed quick-freezing techniques that reduced the damage that crystals caused, as well as the technique of freezing the product in the package it was to be sold in.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “crystals”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q05",
+          "number": 5,
+          "prompt": "He packaged products with ___ so the product was visible.",
+          "acceptedAnswers": [
+            "cellophane"
+          ],
+          "keywords": [
+            "packaged",
+            "products",
+            "product"
+          ],
+          "evidence": {
+            "paragraphId": "p7",
+            "quote": "He also introduced the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the quality of the product.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “cellophane”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q06",
+          "number": 6,
+          "prompt": "Early 1940s, USA · Frozen food became popular because of a shortage of ___.",
+          "acceptedAnswers": [
+            "tin"
+          ],
+          "keywords": [
+            "shortage",
+            "because",
+            "popular"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "Sales increased in the early 1940s, when World War II gave a boost to the frozen food industry because tin was being used for munitions.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “tin”.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q07",
+          "number": 7,
+          "prompt": "1950s, USA · A large number of homes now had a ___.",
+          "acceptedAnswers": [
+            "refrigerator"
+          ],
+          "keywords": [
+            "number",
+            "homes",
+            "large"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "Finally, by the 1950s, refrigerator technology had developed far enough to make these appliances affordable for the average family.",
+            "role": "hint",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Từ cần điền là “refrigerator”.",
+          "paraphrases": []
+        }
+      ],
+      "unorderedAnswers": [],
+      "allowNumber": false,
+      "maxWords": 1,
+      "sections": [
+        {
+          "title": "The history of frozen food",
+          "numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "instruction": "Complete the gaps. Choose ONE WORD ONLY from the passage for each answer.",
+      "limits": {
+        "maxWords": 1,
+        "maxNumbers": 0
+      }
+    },
+    {
+      "id": "ielts-r-p1-c20-t3-g08",
+      "type": "true_false_not_given",
+      "range": [
+        8,
+        13
+      ],
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "questions": [
+        {
+          "id": "ielts-r-p1-c20-t3-q08",
+          "number": 8,
+          "prompt": "The ice transportation business made some Boston ship owners very wealthy in the early 1800s.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "keywords": [
+            "transportation",
+            "business",
+            "wealthy"
+          ],
+          "evidence": {
+            "paragraphId": "p3",
+            "quote": "In the early 1800s, ship owners from Boston, USA, had enormous blocks of Arctic ice towed all over the Atlantic for the purpose of food preservation.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Bài không cho biết tài sản của chủ tàu.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q09",
+          "number": 9,
+          "prompt": "A disadvantage of the freezing process invented in Australia was that it affected the taste of food.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "keywords": [
+            "disadvantage",
+            "australia",
+            "affected"
+          ],
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "During the freezing process, crystals formed within the cells of the food, and when the ice expanded and the cells burst, this spoilt the flavor and texture of the food.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Tinh thể băng phá vỡ tế bào và làm hỏng hương vị.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q10",
+          "number": 10,
+          "prompt": "Clarence Birdseye travelled to Labrador in order to learn how the Inuit people froze fish.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "travelled",
+            "birdseye",
+            "clarence"
+          ],
+          "evidence": {
+            "paragraphId": "p5",
+            "quote": "In 1912, a biology student in Massachusetts, USA, named Clarence Birdseye, ran out of money and went to Labrador in Canada to trap and trade furs.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Birdseye tới Labrador để săn và buôn bán lông thú.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q11",
+          "number": 11,
+          "prompt": "Swanson Foods invested a great deal of money in the promotion of the TV Dinner.",
+          "acceptedAnswers": [
+            "TRUE"
+          ],
+          "keywords": [
+            "promotion",
+            "invested",
+            "swanson"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "Swanson Foods was a large, nationally recognized producer of canned and frozen poultry.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Công ty chi nhiều tiền quảng bá bữa ăn.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q12",
+          "number": 12,
+          "prompt": "Swanson Foods developed a new style of container for the launch of the TV Dinner.",
+          "acceptedAnswers": [
+            "FALSE"
+          ],
+          "keywords": [
+            "container",
+            "developed",
+            "swanson"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "Swanson Foods was a large, nationally recognized producer of canned and frozen poultry.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Họ dùng loại khay đã có trên máy bay.",
+          "paraphrases": []
+        },
+        {
+          "id": "ielts-r-p1-c20-t3-q13",
+          "number": 13,
+          "prompt": "The US frozen food industry is currently the largest in the world.",
+          "acceptedAnswers": [
+            "NOT GIVEN"
+          ],
+          "keywords": [
+            "currently",
+            "industry",
+            "largest"
+          ],
+          "evidence": {
+            "paragraphId": "p9",
+            "quote": "Sales increased in the early 1940s, when World War II gave a boost to the frozen food industry because tin was being used for munitions.",
+            "role": "context",
+            "verification": "auto_selected"
+          },
+          "explanationVi": "Không có xếp hạng ngành hàng giữa các nước.",
+          "paraphrases": []
+        }
+      ],
+      "unorderedAnswers": [],
+      "allowNumber": false,
+      "maxWords": null,
+      "sections": [
+        {
+          "title": "Frozen Food",
+          "numbers": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts it or NOT GIVEN if the passage does not say."
+    }
+  ],
+  "answerSource": "https://zim.vn/dap-an-cam-20",
+  "vocabulary": [
+    {
+      "term": "development",
+      "meaningEn": "process of growth",
+      "meaningVi": "sự phát triển",
+      "paragraphId": "p1",
+      "offset": 24,
+      "surfaceForm": "development",
+      "sourceSentence": "A US perspective on the development of the frozen food industry",
+      "review": {
+        "prompt": "A US perspective on the ____ of the frozen food industry",
+        "answer": "development"
+      },
+      "id": "ielts-r-p1-c20-t3-v01",
+      "set": 1
+    },
+    {
+      "term": "industry",
+      "meaningEn": "business sector",
+      "meaningVi": "ngành công nghiệp",
+      "paragraphId": "p1",
+      "offset": 55,
+      "surfaceForm": "industry",
+      "sourceSentence": "A US perspective on the development of the frozen food industry",
+      "review": {
+        "prompt": "A US perspective on the development of the frozen food ____",
+        "answer": "industry"
+      },
+      "id": "ielts-r-p1-c20-t3-v02",
+      "set": 1
+    },
+    {
+      "term": "history",
+      "meaningEn": "record of the past",
+      "meaningVi": "lịch sử",
+      "paragraphId": "p2",
+      "offset": 17,
+      "surfaceForm": "history",
+      "sourceSentence": "At some point in history, humans discovered that ice preserved food.",
+      "review": {
+        "prompt": "At some point in ____, humans discovered that ice preserved food.",
+        "answer": "history"
+      },
+      "id": "ielts-r-p1-c20-t3-v03",
+      "set": 1
+    },
+    {
+      "term": "discover",
+      "meaningEn": "find",
+      "meaningVi": "khám phá",
+      "paragraphId": "p2",
+      "offset": 33,
+      "surfaceForm": "discovered",
+      "sourceSentence": "At some point in history, humans discovered that ice preserved food.",
+      "review": {
+        "prompt": "At some point in history, humans ____ that ice preserved food.",
+        "answer": "discovered"
+      },
+      "id": "ielts-r-p1-c20-t3-v04",
+      "set": 1
+    },
+    {
+      "term": "preserve",
+      "meaningEn": "keep intact",
+      "meaningVi": "bảo tồn",
+      "paragraphId": "p2",
+      "offset": 53,
+      "surfaceForm": "preserved",
+      "sourceSentence": "At some point in history, humans discovered that ice preserved food.",
+      "review": {
+        "prompt": "At some point in history, humans discovered that ice ____ food.",
+        "answer": "preserved"
+      },
+      "id": "ielts-r-p1-c20-t3-v05",
+      "set": 1
+    },
+    {
+      "term": "evidence",
+      "meaningEn": "supporting facts",
+      "meaningVi": "bằng chứng",
+      "paragraphId": "p2",
+      "offset": 78,
+      "surfaceForm": "evidence",
+      "sourceSentence": "There is evidence that winter ice was stored to preserve food in the summer as far back as 10,000 years ago.",
+      "review": {
+        "prompt": "There is ____ that winter ice was stored to preserve food in the summer as far back as 10,000 years ago.",
+        "answer": "evidence"
+      },
+      "id": "ielts-r-p1-c20-t3-v06",
+      "set": 1
+    },
+    {
+      "term": "inhabitant",
+      "meaningEn": "resident",
+      "meaningVi": "cư dân",
+      "paragraphId": "p2",
+      "offset": 206,
+      "surfaceForm": "inhabitants",
+      "sourceSentence": "Two thousand years ago, the inhabitants of South America's Andean mountains had a unique means of conserving potatoes for later consumption.",
+      "review": {
+        "prompt": "Two thousand years ago, the ____ of South America's Andean mountains had a unique means of conserving potatoes for later consumption.",
+        "answer": "inhabitants"
+      },
+      "id": "ielts-r-p1-c20-t3-v07",
+      "set": 1
+    },
+    {
+      "term": "unique",
+      "meaningEn": "one of a kind",
+      "meaningVi": "độc nhất",
+      "paragraphId": "p2",
+      "offset": 260,
+      "surfaceForm": "unique",
+      "sourceSentence": "Two thousand years ago, the inhabitants of South America's Andean mountains had a unique means of conserving potatoes for later consumption.",
+      "review": {
+        "prompt": "Two thousand years ago, the inhabitants of South America's Andean mountains had a ____ means of conserving potatoes for later consumption.",
+        "answer": "unique"
+      },
+      "id": "ielts-r-p1-c20-t3-v08",
+      "set": 1
+    },
+    {
+      "term": "consumption",
+      "meaningEn": "use of resources",
+      "meaningVi": "sự tiêu thụ",
+      "paragraphId": "p2",
+      "offset": 306,
+      "surfaceForm": "consumption",
+      "sourceSentence": "Two thousand years ago, the inhabitants of South America's Andean mountains had a unique means of conserving potatoes for later consumption.",
+      "review": {
+        "prompt": "Two thousand years ago, the inhabitants of South America's Andean mountains had a unique means of conserving potatoes for later ____.",
+        "answer": "consumption"
+      },
+      "id": "ielts-r-p1-c20-t3-v09",
+      "set": 1
+    },
+    {
+      "term": "appeal",
+      "meaningEn": "attractiveness",
+      "meaningVi": "sức hấp dẫn",
+      "paragraphId": "p2",
+      "offset": 484,
+      "surfaceForm": "appeal",
+      "sourceSentence": "This preserved their nutritional value-if not their aesthetic appeal.",
+      "review": {
+        "prompt": "This preserved their nutritional value-if not their aesthetic ____.",
+        "answer": "appeal"
+      },
+      "id": "ielts-r-p1-c20-t3-v10",
+      "set": 1
+    },
+    {
+      "term": "natural",
+      "meaningEn": "found in nature",
+      "meaningVi": "tự nhiên",
+      "paragraphId": "p3",
+      "offset": 0,
+      "surfaceForm": "Natural",
+      "sourceSentence": "Natural ice remained the main form of refrigeration until late in the 19th century.",
+      "review": {
+        "prompt": "____ ice remained the main form of refrigeration until late in the 19th century.",
+        "answer": "Natural"
+      },
+      "id": "ielts-r-p1-c20-t3-v11",
+      "set": 2
+    },
+    {
+      "term": "remain",
+      "meaningEn": "continue to be",
+      "meaningVi": "vẫn còn",
+      "paragraphId": "p3",
+      "offset": 12,
+      "surfaceForm": "remained",
+      "sourceSentence": "Natural ice remained the main form of refrigeration until late in the 19th century.",
+      "review": {
+        "prompt": "Natural ice ____ the main form of refrigeration until late in the 19th century.",
+        "answer": "remained"
+      },
+      "id": "ielts-r-p1-c20-t3-v12",
+      "set": 2
+    },
+    {
+      "term": "century",
+      "meaningEn": "a hundred years",
+      "meaningVi": "thế kỷ",
+      "paragraphId": "p3",
+      "offset": 75,
+      "surfaceForm": "century",
+      "sourceSentence": "Natural ice remained the main form of refrigeration until late in the 19th century.",
+      "review": {
+        "prompt": "Natural ice remained the main form of refrigeration until late in the 19th ____.",
+        "answer": "century"
+      },
+      "id": "ielts-r-p1-c20-t3-v13",
+      "set": 2
+    },
+    {
+      "term": "ship",
+      "meaningEn": "a large vessel",
+      "meaningVi": "tàu thủy",
+      "paragraphId": "p3",
+      "offset": 104,
+      "surfaceForm": "ship",
+      "sourceSentence": "In the early 1800s, ship owners from Boston, USA, had enormous blocks of Arctic ice towed all over the Atlantic for the purpose of food preservation.",
+      "review": {
+        "prompt": "In the early 1800s, ____ owners from Boston, USA, had enormous blocks of Arctic ice towed all over the Atlantic for the purpose of food preservation.",
+        "answer": "ship"
+      },
+      "id": "ielts-r-p1-c20-t3-v14",
+      "set": 2
+    },
+    {
+      "term": "enormous",
+      "meaningEn": "huge",
+      "meaningVi": "khổng lồ",
+      "paragraphId": "p3",
+      "offset": 138,
+      "surfaceForm": "enormous",
+      "sourceSentence": "In the early 1800s, ship owners from Boston, USA, had enormous blocks of Arctic ice towed all over the Atlantic for the purpose of food preservation.",
+      "review": {
+        "prompt": "In the early 1800s, ship owners from Boston, USA, had ____ blocks of Arctic ice towed all over the Atlantic for the purpose of food preservation.",
+        "answer": "enormous"
+      },
+      "id": "ielts-r-p1-c20-t3-v15",
+      "set": 2
+    },
+    {
+      "term": "pressure",
+      "meaningEn": "force per unit area",
+      "meaningVi": "áp suất",
+      "paragraphId": "p4",
+      "offset": 293,
+      "surfaceForm": "pressure",
+      "sourceSentence": "Then the gas was released quickly into a low-pressure evaporator coil where it became liquid and cold.",
+      "review": {
+        "prompt": "Then the gas was released quickly into a low-____ evaporator coil where it became liquid and cold.",
+        "answer": "pressure"
+      },
+      "id": "ielts-r-p1-c20-t3-v16",
+      "set": 2
+    },
+    {
+      "term": "temperature",
+      "meaningEn": "a measure of heat",
+      "meaningVi": "nhiệt độ",
+      "paragraphId": "p4",
+      "offset": 466,
+      "surfaceForm": "temperature",
+      "sourceSentence": "Air was blown over the evaporator coil and then this cooled air passed into an insulated compartment, lowering its temperature to freezing point.",
+      "review": {
+        "prompt": "Air was blown over the evaporator coil and then this cooled air passed into an insulated compartment, lowering its ____ to freezing point.",
+        "answer": "temperature"
+      },
+      "id": "ielts-r-p1-c20-t3-v17",
+      "set": 2
+    },
+    {
+      "term": "process",
+      "meaningEn": "series of steps",
+      "meaningVi": "quá trình",
+      "paragraphId": "p5",
+      "offset": 16,
+      "surfaceForm": "process",
+      "sourceSentence": "Initially, this process was invented to keep Australian beer cool even in hot weather.",
+      "review": {
+        "prompt": "Initially, this ____ was invented to keep Australian beer cool even in hot weather.",
+        "answer": "process"
+      },
+      "id": "ielts-r-p1-c20-t3-v18",
+      "set": 2
+    },
+    {
+      "term": "invent",
+      "meaningEn": "create something new",
+      "meaningVi": "phát minh",
+      "paragraphId": "p5",
+      "offset": 28,
+      "surfaceForm": "invented",
+      "sourceSentence": "Initially, this process was invented to keep Australian beer cool even in hot weather.",
+      "review": {
+        "prompt": "Initially, this process was ____ to keep Australian beer cool even in hot weather.",
+        "answer": "invented"
+      },
+      "id": "ielts-r-p1-c20-t3-v19",
+      "set": 2
+    },
+    {
+      "term": "shipment",
+      "meaningEn": "consignment",
+      "meaningVi": "lô hàng",
+      "paragraphId": "p5",
+      "offset": 241,
+      "surfaceForm": "shipment",
+      "sourceSentence": "In 1880, a shipment of Australian beef and mutton was sent, frozen, to England.",
+      "review": {
+        "prompt": "In 1880, a ____ of Australian beef and mutton was sent, frozen, to England.",
+        "answer": "shipment"
+      },
+      "id": "ielts-r-p1-c20-t3-v20",
+      "set": 2
+    },
+    {
+      "term": "expand",
+      "meaningEn": "enlarge",
+      "meaningVi": "mở rộng",
+      "paragraphId": "p5",
+      "offset": 484,
+      "surfaceForm": "expanded",
+      "sourceSentence": "During the freezing process, crystals formed within the cells of the food, and when the ice expanded and the cells burst, this spoilt the flavor and texture of the food.",
+      "review": {
+        "prompt": "During the freezing process, crystals formed within the cells of the food, and when the ice ____ and the cells burst, this spoilt the flavor and texture of the food.",
+        "answer": "expanded"
+      },
+      "id": "ielts-r-p1-c20-t3-v21",
+      "set": 3
+    },
+    {
+      "term": "modern",
+      "meaningEn": "of recent times",
+      "meaningVi": "hiện đại",
+      "paragraphId": "p5",
+      "offset": 566,
+      "surfaceForm": "modern",
+      "sourceSentence": "The modern frozen food industry began with the indigenous Inuit people.",
+      "review": {
+        "prompt": "The ____ frozen food industry began with the indigenous Inuit people.",
+        "answer": "modern"
+      },
+      "id": "ielts-r-p1-c20-t3-v22",
+      "set": 3
+    },
+    {
+      "term": "student",
+      "meaningEn": "learner",
+      "meaningVi": "học sinh",
+      "paragraphId": "p5",
+      "offset": 653,
+      "surfaceForm": "student",
+      "sourceSentence": "In 1912, a biology student in Massachusetts, USA, named Clarence Birdseye, ran out of money and went to Labrador in Canada to trap and trade furs.",
+      "review": {
+        "prompt": "In 1912, a biology ____ in Massachusetts, USA, named Clarence Birdseye, ran out of money and went to Labrador in Canada to trap and trade furs.",
+        "answer": "student"
+      },
+      "id": "ielts-r-p1-c20-t3-v23",
+      "set": 3
+    },
+    {
+      "term": "develop",
+      "meaningEn": "build up",
+      "meaningVi": "phát triển",
+      "paragraphId": "p6",
+      "offset": 47,
+      "surfaceForm": "developing",
+      "sourceSentence": "Birdseye returned to the USA in 1917 and began developing mechanical freezers capable of quick-freezing food.",
+      "review": {
+        "prompt": "Birdseye returned to the USA in 1917 and began ____ mechanical freezers capable of quick-freezing food.",
+        "answer": "developing"
+      },
+      "id": "ielts-r-p1-c20-t3-v24",
+      "set": 3
+    },
+    {
+      "term": "general",
+      "meaningEn": "broad in scope",
+      "meaningVi": "chung",
+      "paragraphId": "p6",
+      "offset": 288,
+      "surfaceForm": "General",
+      "sourceSentence": "In 1929, his business was sold and became General Foods, but he stayed with the company as director of research, and his division continued to innovate.",
+      "review": {
+        "prompt": "In 1929, his business was sold and became ____ Foods, but he stayed with the company as director of research, and his division continued to innovate.",
+        "answer": "General"
+      },
+      "id": "ielts-r-p1-c20-t3-v25",
+      "set": 3
+    },
+    {
+      "term": "research",
+      "meaningEn": "systematic investigation",
+      "meaningVi": "nghiên cứu",
+      "paragraphId": "p6",
+      "offset": 349,
+      "surfaceForm": "research",
+      "sourceSentence": "In 1929, his business was sold and became General Foods, but he stayed with the company as director of research, and his division continued to innovate.",
+      "review": {
+        "prompt": "In 1929, his business was sold and became General Foods, but he stayed with the company as director of ____, and his division continued to innovate.",
+        "answer": "research"
+      },
+      "id": "ielts-r-p1-c20-t3-v26",
+      "set": 3
+    },
+    {
+      "term": "continue",
+      "meaningEn": "carry on",
+      "meaningVi": "tiếp tục",
+      "paragraphId": "p6",
+      "offset": 376,
+      "surfaceForm": "continued",
+      "sourceSentence": "In 1929, his business was sold and became General Foods, but he stayed with the company as director of research, and his division continued to innovate.",
+      "review": {
+        "prompt": "In 1929, his business was sold and became General Foods, but he stayed with the company as director of research, and his division ____ to innovate.",
+        "answer": "continued"
+      },
+      "id": "ielts-r-p1-c20-t3-v27",
+      "set": 3
+    },
+    {
+      "term": "possible",
+      "meaningEn": "able to happen",
+      "meaningVi": "có thể xảy ra",
+      "paragraphId": "p7",
+      "offset": 88,
+      "surfaceForm": "possible",
+      "sourceSentence": "Birdseye was responsible for several key innovations that made the frozen food industry possible.",
+      "review": {
+        "prompt": "Birdseye was responsible for several key innovations that made the frozen food industry ____.",
+        "answer": "possible"
+      },
+      "id": "ielts-r-p1-c20-t3-v28",
+      "set": 3
+    },
+    {
+      "term": "technique",
+      "meaningEn": "skilled method",
+      "meaningVi": "kỹ thuật",
+      "paragraphId": "p7",
+      "offset": 126,
+      "surfaceForm": "techniques",
+      "sourceSentence": "He developed quick-freezing techniques that reduced the damage that crystals caused, as well as the technique of freezing the product in the package it was to be sold in.",
+      "review": {
+        "prompt": "He developed quick-freezing ____ that reduced the damage that crystals caused, as well as the ____ of freezing the product in the package it was to be sold in.",
+        "answer": "techniques"
+      },
+      "id": "ielts-r-p1-c20-t3-v29",
+      "set": 3
+    },
+    {
+      "term": "reduce",
+      "meaningEn": "make smaller",
+      "meaningVi": "giảm",
+      "paragraphId": "p7",
+      "offset": 142,
+      "surfaceForm": "reduced",
+      "sourceSentence": "He developed quick-freezing techniques that reduced the damage that crystals caused, as well as the technique of freezing the product in the package it was to be sold in.",
+      "review": {
+        "prompt": "He developed quick-freezing techniques that ____ the damage that crystals caused, as well as the technique of freezing the product in the package it was to be sold in.",
+        "answer": "reduced"
+      },
+      "id": "ielts-r-p1-c20-t3-v30",
+      "set": 3
+    },
+    {
+      "term": "product",
+      "meaningEn": "something produced",
+      "meaningVi": "sản phẩm",
+      "paragraphId": "p7",
+      "offset": 224,
+      "surfaceForm": "product",
+      "sourceSentence": "He developed quick-freezing techniques that reduced the damage that crystals caused, as well as the technique of freezing the product in the package it was to be sold in.",
+      "review": {
+        "prompt": "He developed quick-freezing techniques that reduced the damage that crystals caused, as well as the technique of freezing the ____ in the package it was to be sold in.",
+        "answer": "product"
+      },
+      "id": "ielts-r-p1-c20-t3-v31",
+      "set": 4
+    },
+    {
+      "term": "introduce",
+      "meaningEn": "bring in",
+      "meaningVi": "đưa vào",
+      "paragraphId": "p7",
+      "offset": 277,
+      "surfaceForm": "introduced",
+      "sourceSentence": "He also introduced the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the quality of the product.",
+      "review": {
+        "prompt": "He also ____ the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the quality of the product.",
+        "answer": "introduced"
+      },
+      "id": "ielts-r-p1-c20-t3-v32",
+      "set": 4
+    },
+    {
+      "term": "material",
+      "meaningEn": "substance used to make things",
+      "meaningVi": "vật liệu",
+      "paragraphId": "p7",
+      "offset": 333,
+      "surfaceForm": "material",
+      "sourceSentence": "He also introduced the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the quality of the product.",
+      "review": {
+        "prompt": "He also introduced the use of cellophane, the first transparent ____ for food packaging, which allowed consumers to see the quality of the product.",
+        "answer": "material"
+      },
+      "id": "ielts-r-p1-c20-t3-v33",
+      "set": 4
+    },
+    {
+      "term": "consumer",
+      "meaningEn": "end user",
+      "meaningVi": "người tiêu dùng",
+      "paragraphId": "p7",
+      "offset": 376,
+      "surfaceForm": "consumers",
+      "sourceSentence": "He also introduced the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the quality of the product.",
+      "review": {
+        "prompt": "He also introduced the use of cellophane, the first transparent material for food packaging, which allowed ____ to see the quality of the product.",
+        "answer": "consumers"
+      },
+      "id": "ielts-r-p1-c20-t3-v34",
+      "set": 4
+    },
+    {
+      "term": "quality",
+      "meaningEn": "standard of excellence",
+      "meaningVi": "chất lượng",
+      "paragraphId": "p7",
+      "offset": 397,
+      "surfaceForm": "quality",
+      "sourceSentence": "He also introduced the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the quality of the product.",
+      "review": {
+        "prompt": "He also introduced the use of cellophane, the first transparent material for food packaging, which allowed consumers to see the ____ of the product.",
+        "answer": "quality"
+      },
+      "id": "ielts-r-p1-c20-t3-v35",
+      "set": 4
+    },
+    {
+      "term": "effort",
+      "meaningEn": "attempt",
+      "meaningVi": "nỗ lực",
+      "paragraphId": "p7",
+      "offset": 518,
+      "surfaceForm": "effort",
+      "sourceSentence": "Birdseye products also came in convenient size packages that could be prepared with a minimum of effort.",
+      "review": {
+        "prompt": "Birdseye products also came in convenient size packages that could be prepared with a minimum of ____.",
+        "answer": "effort"
+      },
+      "id": "ielts-r-p1-c20-t3-v36",
+      "set": 4
+    },
+    {
+      "term": "afford",
+      "meaningEn": "have enough money for",
+      "meaningVi": "có đủ khả năng chi trả",
+      "paragraphId": "p8",
+      "offset": 71,
+      "surfaceForm": "afford",
+      "sourceSentence": "In the 1930s, few grocery stores could afford to buy freezers for a market that wasn't established yet.",
+      "review": {
+        "prompt": "In the 1930s, few grocery stores could ____ to buy freezers for a market that wasn't established yet.",
+        "answer": "afford"
+      },
+      "id": "ielts-r-p1-c20-t3-v37",
+      "set": 4
+    },
+    {
+      "term": "establish",
+      "meaningEn": "set up",
+      "meaningVi": "thiết lập",
+      "paragraphId": "p8",
+      "offset": 119,
+      "surfaceForm": "established",
+      "sourceSentence": "In the 1930s, few grocery stores could afford to buy freezers for a market that wasn't established yet.",
+      "review": {
+        "prompt": "In the 1930s, few grocery stores could afford to buy freezers for a market that wasn't ____ yet.",
+        "answer": "established"
+      },
+      "id": "ielts-r-p1-c20-t3-v38",
+      "set": 4
+    },
+    {
+      "term": "inexpensive",
+      "meaningEn": "affordable",
+      "meaningVi": "ít tốn kém",
+      "paragraphId": "p8",
+      "offset": 156,
+      "surfaceForm": "inexpensive",
+      "sourceSentence": "So, Birdseye leased inexpensive freezer cases to them.",
+      "review": {
+        "prompt": "So, Birdseye leased ____ freezer cases to them.",
+        "answer": "inexpensive"
+      },
+      "id": "ielts-r-p1-c20-t3-v39",
+      "set": 4
+    },
+    {
+      "term": "advantage",
+      "meaningEn": "favourable position",
+      "meaningVi": "lợi thế",
+      "paragraphId": "p8",
+      "offset": 354,
+      "surfaceForm": "advantage",
+      "sourceSentence": "However, few consumers had freezers large enough or efficient enough to take advantage of the products.",
+      "review": {
+        "prompt": "However, few consumers had freezers large enough or efficient enough to take ____ of the products.",
+        "answer": "advantage"
+      },
+      "id": "ielts-r-p1-c20-t3-v40",
+      "set": 4
+    },
+    {
+      "term": "increase",
+      "meaningEn": "grow or raise",
+      "meaningVi": "tăng",
+      "paragraphId": "p9",
+      "offset": 6,
+      "surfaceForm": "increased",
+      "sourceSentence": "Sales increased in the early 1940s, when World War II gave a boost to the frozen food industry because tin was being used for munitions.",
+      "review": {
+        "prompt": "Sales ____ in the early 1940s, when World War II gave a boost to the frozen food industry because tin was being used for munitions.",
+        "answer": "increased"
+      },
+      "id": "ielts-r-p1-c20-t3-v41",
+      "set": 5
+    },
+    {
+      "term": "abundant",
+      "meaningEn": "plentiful",
+      "meaningVi": "dồi dào",
+      "paragraphId": "p9",
+      "offset": 220,
+      "surfaceForm": "abundant",
+      "sourceSentence": "Canned foods were rationed to save tin for the war effort, while frozen foods were abundant and cheap.",
+      "review": {
+        "prompt": "Canned foods were rationed to save tin for the war effort, while frozen foods were ____ and cheap.",
+        "answer": "abundant"
+      },
+      "id": "ielts-r-p1-c20-t3-v42",
+      "set": 5
+    },
+    {
+      "term": "technology",
+      "meaningEn": "applied science",
+      "meaningVi": "công nghệ",
+      "paragraphId": "p9",
+      "offset": 276,
+      "surfaceForm": "technology",
+      "sourceSentence": "Finally, by the 1950s, refrigerator technology had developed far enough to make these appliances affordable for the average family.",
+      "review": {
+        "prompt": "Finally, by the 1950s, refrigerator ____ had developed far enough to make these appliances affordable for the average family.",
+        "answer": "technology"
+      },
+      "id": "ielts-r-p1-c20-t3-v43",
+      "set": 5
+    },
+    {
+      "term": "average",
+      "meaningEn": "typical",
+      "meaningVi": "trung bình",
+      "paragraphId": "p9",
+      "offset": 356,
+      "surfaceForm": "average",
+      "sourceSentence": "Finally, by the 1950s, refrigerator technology had developed far enough to make these appliances affordable for the average family.",
+      "review": {
+        "prompt": "Finally, by the 1950s, refrigerator technology had developed far enough to make these appliances affordable for the ____ family.",
+        "answer": "average"
+      },
+      "id": "ielts-r-p1-c20-t3-v44",
+      "set": 5
+    },
+    {
+      "term": "adapt",
+      "meaningEn": "modify",
+      "meaningVi": "điều chỉnh",
+      "paragraphId": "p9",
+      "offset": 741,
+      "surfaceForm": "adapted",
+      "sourceSentence": "In 1954, the company adapted some of Birdseye's freezing techniques, and with the help of a clever name and a huge advertising budget, it launched the first 'TV Dinner'.",
+      "review": {
+        "prompt": "In 1954, the company ____ some of Birdseye's freezing techniques, and with the help of a clever name and a huge advertising budget, it launched the first 'TV Dinner'.",
+        "answer": "adapted"
+      },
+      "id": "ielts-r-p1-c20-t3-v45",
+      "set": 5
+    },
+    {
+      "term": "launch",
+      "meaningEn": "put into water",
+      "meaningVi": "hạ thủy",
+      "paragraphId": "p9",
+      "offset": 858,
+      "surfaceForm": "launched",
+      "sourceSentence": "In 1954, the company adapted some of Birdseye's freezing techniques, and with the help of a clever name and a huge advertising budget, it launched the first 'TV Dinner'.",
+      "review": {
+        "prompt": "In 1954, the company adapted some of Birdseye's freezing techniques, and with the help of a clever name and a huge advertising budget, it ____ the first 'TV Dinner'.",
+        "answer": "launched"
+      },
+      "id": "ielts-r-p1-c20-t3-v46",
+      "set": 5
+    },
+    {
+      "term": "consist",
+      "meaningEn": "be composed",
+      "meaningVi": "bao gồm",
+      "paragraphId": "p9",
+      "offset": 895,
+      "surfaceForm": "consisted",
+      "sourceSentence": "This consisted of frozen turkey, potatoes and vegetables served in the same segmented aluminum tray that was used by airlines.",
+      "review": {
+        "prompt": "This ____ of frozen turkey, potatoes and vegetables served in the same segmented aluminum tray that was used by airlines.",
+        "answer": "consisted"
+      },
+      "id": "ielts-r-p1-c20-t3-v47",
+      "set": 5
+    },
+    {
+      "term": "vegetable",
+      "meaningEn": "a plant grown as food",
+      "meaningVi": "rau củ",
+      "paragraphId": "p9",
+      "offset": 936,
+      "surfaceForm": "vegetables",
+      "sourceSentence": "This consisted of frozen turkey, potatoes and vegetables served in the same segmented aluminum tray that was used by airlines.",
+      "review": {
+        "prompt": "This consisted of frozen turkey, potatoes and ____ served in the same segmented aluminum tray that was used by airlines.",
+        "answer": "vegetables"
+      },
+      "id": "ielts-r-p1-c20-t3-v48",
+      "set": 5
+    },
+    {
+      "term": "success",
+      "meaningEn": "achievement",
+      "meaningVi": "thành công",
+      "paragraphId": "p9",
+      "offset": 1044,
+      "surfaceForm": "success",
+      "sourceSentence": "The product was an instant success.",
+      "review": {
+        "prompt": "The product was an instant ____.",
+        "answer": "success"
+      },
+      "id": "ielts-r-p1-c20-t3-v49",
+      "set": 5
+    },
+    {
+      "term": "represent",
+      "meaningEn": "stand for",
+      "meaningVi": "đại diện cho",
+      "paragraphId": "p10",
+      "offset": 264,
+      "surfaceForm": "represents",
+      "sourceSentence": "The remaining $40 billion in frozen food sales come through restaurants, cafeterias, hospitals and schools, and that represents a third of the total food service sales.",
+      "review": {
+        "prompt": "The remaining $40 billion in frozen food sales come through restaurants, cafeterias, hospitals and schools, and that ____ a third of the total food service sales.",
+        "answer": "represents"
+      },
+      "id": "ielts-r-p1-c20-t3-v50",
+      "set": 5
+    }
+  ]
+}
