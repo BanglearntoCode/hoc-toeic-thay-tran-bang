@@ -243,10 +243,11 @@ begin
   perform app.need_token('grade'); perform app.need(app.setting('ai_enabled') = 'true', 'Chấm nháp tự động đang tắt.');
   update public.grading_jobs set status = 'failed', error = 'Quá số lần thử', finished_at = now() where status = 'processing' and locked_until < now() and retry_count >= 3;
   with pick as (select id from public.grading_jobs where type = p_type and run_after <= now() and (status in ('pending','retry_scheduled') or (status = 'processing' and locked_until < now())) order by created_at limit greatest(1, least(p_limit, 20)) for update skip locked),
-  got as (update public.grading_jobs j set status = 'processing', lock_id = lock, locked_until = now() + interval '30 minutes', started_at = now(), retry_count = retry_count + 1, provider = 'claude-scheduled', rubric_version = (select version from public.rubrics r where r.kind = p_type and r.active) from pick where j.id = pick.id returning j.*)
-  select jsonb_agg(jsonb_build_object('job_id', g.id, 'type', g.type, 'exercise', x.title,
+  got as (update public.grading_jobs j set status = 'processing', lock_id = lock, locked_until = now() + interval '30 minutes', started_at = now(), retry_count = retry_count + 1, rubric_version = (select version from public.rubrics r where r.kind = p_type and r.active) from pick where j.id = pick.id returning j.*)
+  select jsonb_agg(jsonb_build_object('job_id', g.id, 'type', g.type, 'exercise_id', x.id, 'exercise', x.title,
     'writing', (select jsonb_build_object('prompt', w.prompt, 'image_path', w.image_path, 'essay', w.essay, 'word_count', w.word_count) from public.writing_submissions w where w.submission_id = g.submission_id),
-    'translations', (select jsonb_agg(jsonb_build_object('response_id', t.id, 'source_vi', t.source_vi, 'reference', t.reference, 'student_answer', t.student_answer) order by t.number) from public.translation_responses t where t.submission_id = g.submission_id and t.status in ('pending','needs_review'))))
+    'translations', (select jsonb_agg(jsonb_build_object('response_id', t.id, 'source_vi', t.source_vi, 'reference', t.reference, 'student_answer', t.student_answer,
+        'accepted', (select coalesce(jsonb_agg(b.answer), '[]') from (select answer from public.accepted_translations a where a.exercise_id = s.exercise_id and a.question_id = t.question_id order by approved_at desc limit 8) b)) order by t.number) from public.translation_responses t where t.submission_id = g.submission_id and t.status in ('pending','needs_review'))))
   into o from got g join public.submissions s on s.id = g.submission_id left join public.exercises x on x.id = s.exercise_id;
   update public.writing_submissions set status = 'processing' where submission_id in (select submission_id from public.grading_jobs where lock_id = lock);
   return jsonb_build_object('lock_id', lock, 'rubric', (select jsonb_build_object('version', version, 'body', body) from public.rubrics where kind = p_type and active), 'jobs', coalesce(o, '[]'));
@@ -258,6 +259,10 @@ begin
   perform app.need_token('grade'); select * into j from public.grading_jobs where id = p_job for update;
   perform app.need(found and j.lock_id = p_lock, 'Khóa công việc không đúng.'); if j.status = 'draft_ready' then return '{"ok":true,"duplicate":true}'; end if;
   perform app.need(j.status = 'processing', 'Công việc không còn ở trạng thái đang xử lý.');
+  -- Hết hạn mức giữa chừng: trả việc về hàng chờ, không tính là một lần lỗi.
+  if p_output ? 'release' then
+    update public.grading_jobs set status = 'pending', retry_count = greatest(0, retry_count - 1), lock_id = null, locked_until = null, run_after = now() + interval '30 minutes' where id = j.id;
+    update public.writing_submissions set status = 'waiting' where submission_id = j.submission_id and status = 'processing'; return '{"ok":true}'; end if;
   if p_output ? 'error' then
     update public.grading_jobs set status = case when retry_count >= 3 then 'failed' else 'retry_scheduled' end, error = left(p_output->>'error', 300), run_after = now() + interval '30 minutes' where id = j.id;
     update public.writing_submissions set status = case when j.retry_count >= 3 then 'failed' else 'waiting' end where submission_id = j.submission_id; return '{"ok":true}'; end if;
@@ -278,7 +283,7 @@ begin
     insert into public.writing_reviews (submission_id, version, source, content, rubric_version) values (j.submission_id, v, 'ai', p_output, j.rubric_version);
     update public.writing_submissions set status = 'ai_draft', updated_at = now() where submission_id = j.submission_id and status in ('waiting','processing','failed');
   end if;
-  update public.grading_jobs set status = 'draft_ready', finished_at = now(), error = null, prompt_version = left(p_output->>'prompt_version', 40) where id = j.id;
+  update public.grading_jobs set status = 'draft_ready', finished_at = now(), error = null, provider = left(coalesce(p_output->>'provider', 'claude-scheduled'), 40), prompt_version = left(p_output->>'prompt_version', 40) where id = j.id;
   update public.submissions set status = 'AI_DRAFT_READY' where id = j.submission_id and status = 'PENDING_REVIEW'; return '{"ok":true}';
 end $$;
 create function app.report_data(p_from timestamptz, p_to timestamptz, p_class uuid) returns jsonb language sql stable security definer set search_path = '' as $$
@@ -300,6 +305,20 @@ begin perform app.need_token('report'); perform app.need(p_to > p_from and p_to 
     'translation', (select jsonb_build_object('approved', count(*) filter (where t.status = 'approved' and t.reviewed_at >= p_from and t.reviewed_at < p_to), 'waiting', count(*) filter (where t.status <> 'approved')) from public.translation_responses t),
     'writing', (select jsonb_build_object('drafts', count(*) filter (where status in ('ai_draft','needs_review')), 'waiting', count(*) filter (where status in ('waiting','processing','failed')), 'done', count(*) filter (where status in ('approved','returned') and updated_at >= p_from and updated_at < p_to)) from public.writing_submissions),
     'errors', (select coalesce(jsonb_object_agg(k, n), '{}') from (select k, count(*) n from public.translation_responses t join public.submissions s on s.id = t.submission_id, unnest(t.error_categories) k where s.submitted_at >= p_from and s.submitted_at < p_to group by k order by n desc limit 8) q)); end $$;
+/** Bài Writing đã duyệt mà bản mới nhất chưa có file Word trên Drive. */
+create function public.automation_documents(p_limit int default 10) returns jsonb language plpgsql security definer set search_path = '' as $$
+begin perform app.need_token('report');
+  return (select coalesce(jsonb_agg(d), '[]') from (
+    select b.id submission_id, r.version, b.class_id, c.name class_name, st.code student_code, st.full_name student_name, w.task, x.title, b.exercise_id exercise, b.attempt_no attempt, b.submitted_at, w.word_count, w.prompt, w.image_path, w.essay, r.content, true approved
+    from public.writing_submissions w join public.submissions b on b.id = w.submission_id join public.students st on st.id = b.student_id left join public.classes c on c.id = b.class_id left join public.exercises x on x.id = b.exercise_id
+    cross join lateral (select v.version, v.content from public.writing_reviews v where v.submission_id = w.submission_id and v.approved order by v.version desc limit 1) r
+    where w.status in ('approved','returned') and not exists (select 1 from public.documents d where d.submission_id = b.id and d.version = r.version and d.drive_id is not null)
+    order by b.submitted_at limit greatest(1, least(p_limit, 30))) d); end $$;
+create function public.automation_document_saved(p_kind text, p_class uuid, p_submission uuid, p_version int, p_file_name text, p_drive_id text) returns void language plpgsql security definer set search_path = '' as $$
+begin perform app.need_token('report');
+  perform app.need(p_kind in ('writing_docx','class_pdf') and p_drive_id ~ '^[A-Za-z0-9_-]{10,100}$' and length(p_file_name) between 1 and 200 and (p_kind = 'class_pdf' or p_submission is not null), 'Thông tin tài liệu không hợp lệ.');
+  if exists (select 1 from public.documents where drive_id = p_drive_id and version = p_version) then return; end if;
+  insert into public.documents (kind, class_id, student_id, submission_id, version, file_name, drive_id) values (p_kind, p_class, (select student_id from public.submissions where id = p_submission), p_submission, p_version, p_file_name, p_drive_id); end $$;
 /** Xin quyền chạy báo cáo một lần cho mỗi kỳ, tránh gửi trùng. */
 create function public.automation_report_run(p_kind text, p_period text, p_status text, p_detail jsonb default '{}') returns boolean language plpgsql security definer set search_path = '' as $$
 begin perform app.need_token('report');

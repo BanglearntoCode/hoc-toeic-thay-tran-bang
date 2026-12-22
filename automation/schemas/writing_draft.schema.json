@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bản nháp chữa IELTS Writing, một bài nộp",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scores", "criteria", "corrections", "overall_vi", "strengths", "improvements", "error_repair", "structures", "upgraded_essay", "vocabulary", "next_task"],
+  "properties": {
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "coherence", "lexical", "grammar", "overall"],
+      "properties": {
+        "task": { "$ref": "#/$defs/band" },
+        "coherence": { "$ref": "#/$defs/band" },
+        "lexical": { "$ref": "#/$defs/band" },
+        "grammar": { "$ref": "#/$defs/band" },
+        "overall": { "$ref": "#/$defs/band" }
+      }
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "coherence", "lexical", "grammar"],
+      "properties": {
+        "task": { "$ref": "#/$defs/criterion" },
+        "coherence": { "$ref": "#/$defs/criterion" },
+        "lexical": { "$ref": "#/$defs/criterion" },
+        "grammar": { "$ref": "#/$defs/criterion" }
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "description": "Theo thứ tự trong bài. Câu đúng thì không cần mục nào",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["original", "corrected", "category", "reason_vi"],
+        "properties": {
+          "original": { "type": "string", "description": "Đoạn chép NGUYÊN VĂN từ bài, kể cả lỗi chính tả và dấu câu" },
+          "corrected": { "type": "string", "description": "Đoạn thay thế. Đặt cấu trúc cần nhớ trong **hai dấu sao**" },
+          "category": { "type": "string", "description": "Tên loại lỗi bằng tiếng Việt, ví dụ Hòa hợp chủ vị. Gợi ý thêm ý thì ghi Bổ sung ý" },
+          "reason_vi": { "type": "string" }
+        }
+      }
+    },
+    "overall_vi": { "type": "string" },
+    "strengths": { "type": "array", "items": { "type": "string" } },
+    "improvements": { "type": "array", "items": { "type": "string" } },
+    "error_repair": { "type": "array", "description": "Tối đa 3 lỗi quan trọng nhất", "items": { "type": "string" } },
+    "structures": { "type": "array", "description": "Tối đa 3 cấu trúc nên học lại", "items": { "type": "string" } },
+    "upgraded_essay": { "type": "string", "description": "Bài viết lại từ ý của học sinh, các đoạn cách nhau một dòng trống" },
+    "vocabulary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["word", "meaning_vi", "example"],
+        "properties": { "word": { "type": "string" }, "meaning_vi": { "type": "string" }, "example": { "type": "string" } }
+      }
+    },
+    "next_task": { "type": "string" }
+  },
+  "$defs": {
+    "band": { "type": "number", "enum": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9] },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strength", "weakness", "next"],
+      "properties": { "strength": { "type": "string" }, "weakness": { "type": "string" }, "next": { "type": "string" } }
+    }
+  }
+}

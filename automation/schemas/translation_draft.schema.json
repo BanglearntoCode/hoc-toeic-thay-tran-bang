@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bản nháp chấm câu dịch, một bài nộp",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "Đúng một mục cho mỗi câu trong translations, không thừa, không thiếu",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["response_id", "score", "corrected", "feedback", "errors", "needs_review", "review_reason"],
+        "properties": {
+          "response_id": { "type": "string", "description": "Chép nguyên từ đầu vào" },
+          "score": { "type": "number", "enum": [0, 0.25, 0.5, 0.75, 1] },
+          "corrected": { "type": "string", "description": "Câu sửa ngắn nhất từ câu của học sinh. Để trống nếu câu đã đúng" },
+          "feedback": { "type": "string", "description": "Nhận xét tiếng Việt, xưng thầy và em, tối đa 3 câu" },
+          "errors": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["Tense", "Subject-verb agreement", "Verb form", "Preposition", "Article", "Word order", "Word form", "Missing subject", "Missing verb", "Sentence structure", "Meaning", "Spelling", "Punctuation", "Collocation", "Wrong target grammar"] }
+          },
+          "needs_review": { "type": "boolean" },
+          "review_reason": { "type": "string", "description": "Lý do cần giáo viên xem. Để trống nếu không cần" }
+        }
+      }
+    }
+  }
+}

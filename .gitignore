@@ -25,3 +25,10 @@ Dap_an*.md
 _test_data/
 _thu_nghiem/
 __pycache__/
+# LMS: bài làm học sinh đang chấm, token, báo cáo lỗi nhập liệu
+.lms-jobs/
+.env.*
+!.env.example
+import-errors*
+credentials*.json
+client_secret*.json
