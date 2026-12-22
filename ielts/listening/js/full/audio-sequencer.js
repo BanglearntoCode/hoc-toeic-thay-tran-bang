@@ -59,14 +59,13 @@ export function createSequencer(o) {
   const status = el('p', { class: 'il-audio-status', role: 'status', 'aria-live': 'polite' });
   const contBtn = el('button', { type: 'button', class: 'btn btn-sm lf-seq-cont', hidden: true }, svgIcon('play'), ' Tiếp tục nghe');
   const retryBtn = el('button', { type: 'button', class: 'btn btn-sm btn-outline il-audio-retry', hidden: true }, svgIcon('retry'), 'Thử tải lại audio');
-  const lockNote = mock ? el('span', { class: 'lf-seq-lock' }, 'Thi thử: audio phát liên tục, tốc độ 1.0x') : null;
 
   const root = el('section', { class: 'il-player lf-seq' + (mock ? ' is-mock' : ''), 'aria-label': 'Trình phát audio Full Test' },
     el('div', { class: 'il-player-main' },
       el('div', { class: 'il-player-btns' }, mock ? null : restartBtn, mock ? null : backBtn, mock ? null : playBtn, mock ? null : fwdBtn,
-        mock ? el('span', { class: 'lf-seq-live', 'aria-hidden': 'true' }, el('i', {}), 'LIVE') : null),
+        mock ? el('span', { class: 'lf-seq-live', title: 'Thi thử: audio phát liên tục, tốc độ 1.0x' }, el('i', {}), 'LIVE') : null),
       el('div', { class: 'il-player-track' }, secLb, seek, el('div', { class: 'il-player-times' }, cur, el('span', { 'aria-hidden': 'true' }, ' / '), tot)),
-      el('div', { class: 'il-player-side' }, mock ? lockNote : srcs.length > 1 ? secPick : null, muteBtn, vol, mock ? null : speed)),
+      el('div', { class: 'il-player-side' }, !mock && srcs.length > 1 ? secPick : null, muteBtn, vol, mock ? null : speed)),
     el('div', { class: 'il-player-msg' }, status, contBtn, retryBtn));
   if (mock) { seek.disabled = true; seek.tabIndex = -1; seek.setAttribute('aria-readonly', 'true'); }
 
@@ -213,7 +212,7 @@ export function createSequencer(o) {
     if (section >= last) {
       finished = true; wantPlay = false;
       syncSection(); syncPlay(); tick(); save(true);
-      setStatus(mock ? '' : 'Đã phát hết 4 Section. Em có thể nghe lại hoặc kiểm tra đáp án rồi nộp bài.');
+      setStatus(mock ? '' : 'Đã phát hết audio.');
       o.onAllEnded && o.onAllEnded();
       return;
     }

@@ -7,6 +7,7 @@ import { el, modal, toast, closeAllModals } from '../../../js/ui.js';
 import { chooseProfile } from '../../../js/profile.js';
 import { renderTest } from '../question-renderer.js';
 import { fmtTime, svgIcon } from '../audio-player.js';
+import { LS, questionBlocks, jumpToQuestion } from '../focus-ui.js';
 import { createTimer } from '../timer.js';
 import { answeredNumbers, fillStatus, isSetGroup } from '../scoring.js';
 import * as PS from '../progress-storage.js';
@@ -122,22 +123,10 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   const timer = createTimer({ initialSeconds: draft ? draft.elapsedSeconds || 0 : 0, onTick: () => paintClock() });
 
   // ---------- Header ----------
-  const nowSec = el('strong', { class: 'lf-h-now' });
   const progEl = el('strong', { class: 'lf-h-prog' });
   const clockLb = el('span', { class: 'lf-h-lb' });
   const clockEl = el('strong', { class: 'lf-h-clock', 'aria-live': 'off' });
-  const exitLink = el('a', { class: 'btn btn-sm btn-ghost', href: listHref() }, 'Thoát');
   const submitBtn = el('button', { type: 'button', class: 'btn btn-sm lf-submit' }, 'Nộp bài');
-  const header = el('header', { class: 'lf-top' },
-    el('a', { class: 'il-brand', href: '../../index.html', title: 'Trang chủ' }, el('img', { src: '../../assets/images/logo.webp', alt: 'Học TIẾNG ANH cùng thầy Trần Bằng – Trang chủ', width: 760, height: 264 })),
-    el('div', { class: 'lf-top-meta' },
-      el('span', { class: 'lf-top-skill' }, 'IELTS Listening · Full Test', el('span', { class: 'lf-mode-badge is-' + mode }, modeLabel(mode))),
-      el('span', { class: 'lf-top-title' }, ft.title)),
-    el('dl', { class: 'lf-top-stats' },
-      el('div', {}, el('dt', {}, 'Đang phát'), el('dd', {}, nowSec)),
-      el('div', {}, el('dt', {}, 'Đã làm'), el('dd', {}, progEl)),
-      el('div', { class: 'lf-top-clock' }, el('dt', {}, clockLb), el('dd', {}, clockEl))),
-    el('div', { class: 'lf-top-actions' }, exitLink, submitBtn));
 
   // ---------- Audio ----------
   const seq = createSequencer({
@@ -158,17 +147,18 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   const tabs = new Map(parts.map((p) => {
     const [lo, hi] = [p.section * 10 - 9, p.section * 10];
     const b = el('button', { type: 'button', role: 'tab', class: 'lf-tab', id: 'lf-tab-' + p.section, 'aria-controls': 'lf-panel-' + p.section, 'data-s': p.section },
-      el('span', { class: 'lf-tab-name' }, `Section ${p.section}`), el('span', { class: 'lf-tab-range' }, ` · ${lo}–${hi}`),
+      el('span', { class: 'lf-tab-name' }, 'S', el('span', { class: 'ls-wide' }, 'ection '), String(p.section)), el('span', { class: 'lf-tab-range' }, ` · ${lo}–${hi}`),
       el('span', { class: 'lf-tab-prog' }), el('span', { class: 'lf-tab-live', 'aria-hidden': 'true' }, svgIcon('vol')));
     b.addEventListener('click', () => view(p.section, { top: true }));
     return [p.section, b];
   }));
   const followIn = el('input', { type: 'checkbox', id: 'lf-follow', checked: st.autoFollow });
   const backBtn = el('button', { type: 'button', class: 'btn btn-sm btn-outline lf-back', hidden: true }, 'Về phần đang nghe');
+  // Điện thoại: Answer Sheet thu gọn, mở nổi lên trên thanh dưới khi bấm nút này
+  const sheetBtn = el('button', { type: 'button', class: 'btn btn-sm btn-outline ls-sheet-btn', 'aria-expanded': 'false' }, 'Phiếu trả lời');
   const tabBar = el('div', { class: 'lf-tabs-bar' },
     el('div', { class: 'lf-tabs', role: 'tablist', 'aria-label': 'Các Section' }, [...tabs.values()]),
-    el('div', { class: 'lf-tabs-tools' },
-      el('label', { class: 'il-switch', for: 'lf-follow' }, followIn, el('span', {}, 'Tự chuyển đến Section đang phát')), backBtn));
+    el('div', { class: 'lf-tabs-tools' }, backBtn, sheetBtn));
   followIn.addEventListener('change', () => { st.autoFollow = followIn.checked; saveNow(); if (st.autoFollow) view(seq.section, { top: true }); });
   backBtn.addEventListener('click', () => view(seq.section, { top: true }));
   // Bàn phím trên thanh tab: ← → chuyển tab
@@ -200,13 +190,13 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
 
   // ---------- Answer Sheet ----------
   const flagBtn = el('button', { type: 'button', class: 'btn btn-sm btn-ghost lf-flag', 'aria-pressed': 'false' }, svgIcon('flag'), el('span', { class: 'lf-flag-lb' }, 'Đánh dấu câu'));
-  const sheetSubmit = el('button', { type: 'button', class: 'btn lf-sheet-submit' }, 'Nộp bài');
   const hasSets = parts.some((p) => p.questions.groups.some(isSetGroup));
   const sheet = createAnswerSheet({
     parts: parts.map((p) => ({ part: p.section, label: `Section ${p.section}`, numbers: allNumbers.filter((n) => partOf.get(n) === p.section) })),
-    onPick: (n) => goTo(n), hasSets,
-    footer: el('div', { class: 'lf-sheet-foot' }, flagBtn, sheetSubmit),
+    onPick: (n) => { toggleSheet(false); goTo(n); }, hasSets,
   });
+  tabBar.querySelector('.lf-tabs-tools').insertBefore(flagBtn, sheetBtn);
+  const legend = sheet.el.querySelector('.fs-legend');   // chú thích màu nằm trong menu cài đặt
 
   const banner = !canStore ? el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, 'Trình duyệt đang chặn lưu dữ liệu trên máy nên bài làm sẽ không được lưu khi tải lại trang.')
     : learner.guest ? el('p', { class: 'ie-alert lf-banner', role: 'status' }, 'Chế độ khách: kết quả chỉ lưu trên máy này. Muốn lưu theo học sinh, em chọn hồ sơ ở trang danh sách đề trước khi làm.') : null;
@@ -215,16 +205,35 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   // Màn chờ bắt đầu / tiếp tục (thao tác của học sinh để trình duyệt cho phát audio)
   const gate = el('div', { class: 'lf-gate', hidden: true });
 
-  const app = el('div', { class: 'lf-app' + (mock ? ' is-mock' : '') },
-    header,
-    el('div', { class: 'lf-audio-bar' }, seq.el, tabBar),
-    reviewBar,
-    el('div', { class: 'lf-work' },
-      el('main', { class: 'lf-main', id: 'il-main' }, banner, gate, panels,
-        el('p', { class: 'lf-end ie-muted ie-small' }, 'Em kiểm tra lại các Section rồi bấm Nộp bài.')),
-      sheet.el));
-  root.replaceChildren(app);
+  const app = LS.createApp({
+    className: 'lf-app' + (mock ? ' is-mock' : ''), mainId: 'il-main', blockOf: questionBlocks,
+    header: LS.createHeader({
+      back: { href: listHref(), text: 'Danh sách', label: 'Thoát, về danh sách đề', onclick: () => saveNow() },
+      title: ['Listening Full Test', `Cambridge ${ft.book}`, `Test ${ft.test}`], shortTitle: `C${ft.book} · T${ft.test}`,
+      badge: el('span', { class: 'ls-badge lf-mode-badge is-' + mode }, mock ? 'Thi thử' : 'Luyện tập'),
+      status: [progEl, el('span', { class: 'lf-top-clock' }, clockLb, clockEl)], submit: submitBtn,
+      settings: LS.createSettings({
+        sections: [{ title: 'Chế độ nghe', nodes: LS.settingRow(followIn, 'Tự chuyển đến Section đang phát') }, { title: 'Answer Sheet', nodes: legend }],
+        guide: mock
+          ? ['Thi thử: audio phát liên tục ở tốc độ 1.0x, không tạm dừng, tua hay nghe lại. Em chỉ chỉnh được âm lượng.', `Hết audio còn ${CFG.REVIEW_SECONDS / 60} phút kiểm tra rồi tự động nộp.`]
+          : ['Chọn S1–S4 trên thanh audio để nghe riêng từng Section. Xem Section khác không làm audio dừng.', 'Bài không tự nộp khi hết audio.', canStore ? 'Bài làm dở được tự lưu trên trình duyệt này.' : null],
+        shortcuts: [['Enter', 'Sang ô trả lời tiếp theo'], ['← →', 'Đổi Section khi đang ở thanh Section']],
+      }),
+    }),
+    player: seq.el, notice: reviewBar,
+    main: el('div', { class: 'lf-main' }, banner, gate, panels),
+    aside: sheet.el, bottom: tabBar,
+  });
+  root.replaceChildren(app.el);
   document.body.classList.add('il-body-app', 'lf-body');
+
+  function toggleSheet(on) {
+    app.el.classList.toggle('is-sheet-open', on);
+    sheetBtn.setAttribute('aria-expanded', String(on));
+  }
+  sheetBtn.addEventListener('click', () => toggleSheet(!app.el.classList.contains('is-sheet-open')));
+  app.el.addEventListener('pointerdown', (e) => { if (!app.aside.contains(e.target) && !sheetBtn.contains(e.target)) toggleSheet(false); });
+  app.el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.el.classList.contains('is-sheet-open')) { toggleSheet(false); sheetBtn.focus(); } });
 
   // ---------- Hiển thị ----------
   function view(s, { top = false } = {}) {
@@ -233,10 +242,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     panels.forEach((p, i) => { p.hidden = parts[i].section !== s; });
     for (const [k, b] of tabs) { b.setAttribute('aria-selected', String(k === s)); b.tabIndex = k === s ? 0 : -1; b.classList.toggle('is-view', k === s); }
     paintTabs();
-    if (top) {
-      const y = app.querySelector('.lf-work').getBoundingClientRect().top + window.scrollY - app.querySelector('.lf-audio-bar').offsetHeight - (header.offsetHeight || 0) - 8;
-      if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-    }
+    if (top) app.scrollTop();
     scheduleSave();
   }
   function paintTabs() {
@@ -245,7 +251,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     for (const [s, b] of tabs) {
       // Cùng quy tắc với Answer Sheet: nhóm chọn nhiều đáp án chỉ tính khi đã chọn đủ
       const done = allNumbers.filter((n) => partOf.get(n) === s && ss.answered.has(n)).length;
-      b.querySelector('.lf-tab-prog').textContent = ` · ${done}/10`;
+      b.querySelector('.lf-tab-prog').textContent = `${done}/10`;
       b.classList.toggle('is-playing', s === playing && st.phase !== 'ready');
       b.classList.toggle('is-full', done === 10);
       b.setAttribute('aria-label', `Section ${s}, câu ${s * 10 - 9} đến ${s * 10}, đã làm ${done}/10${s === playing && st.phase !== 'ready' ? ', đang phát' : ''}`);
@@ -288,8 +294,6 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   const refreshAll = () => { for (const p of parts) refreshPart(p.section); };
 
   function paintHeader() {
-    const s = seq.state();
-    nowSec.textContent = st.phase === 'ready' ? 'Chưa bắt đầu' : s.finished ? 'Đã phát hết' : `Section ${s.section} · ${fmtTime(s.time)}`;
     paintClock();
     paintTabs();
   }
@@ -299,7 +303,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
         const left = Math.max(0, Math.ceil((st.reviewEndsAt - Date.now()) / 1000));
         clockLb.textContent = 'Kiểm tra đáp án';
         clockEl.textContent = fmtTime(left);
-        app.classList.toggle('is-urgent', left <= 30);
+        app.el.classList.toggle('is-urgent', left <= 30);
       } else {
         const s = seq.state();
         clockLb.textContent = 'Audio còn lại';
@@ -385,7 +389,6 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   function scheduleSave() { if (!saveT) saveT = setTimeout(saveNow, 400); }
   window.addEventListener('pagehide', saveNow);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
-  exitLink.addEventListener('click', saveNow);
 
   // ---------- Điều hướng câu (không đụng tới audio) ----------
   function goTo(n, focus = true) {
@@ -394,9 +397,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     if (s !== st.viewing) view(s);
     const t = exams.get(s).targets.get(n);
     st.current = n; refreshSheet();
-    if (!t) return;
-    t.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    if (focus) t.focus({ preventScroll: true });
+    jumpToQuestion(t, { focus });
   }
   flagBtn.addEventListener('click', () => {
     const n = st.current; if (n == null || st.locked) return;
@@ -405,16 +406,16 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     refreshPart(partOf.get(n)); saveNow();
     const t = exams.get(partOf.get(n)).targets.get(n); if (t) t.focus({ preventScroll: true });
   });
-  app.querySelector('.lf-main').addEventListener('keydown', (e) => {
+  app.el.querySelector('.lf-main').addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || e.isComposing || !(e.target instanceof HTMLInputElement) || e.target.type !== 'text') return;
     e.preventDefault();
     const n = Number(e.target.dataset.q);
     const nx = allNumbers[allNumbers.indexOf(n) + 1];
-    if (nx != null) goTo(nx); else sheetSubmit.focus();
+    if (nx != null) goTo(nx); else submitBtn.focus();
   });
 
   // ---------- Nộp bài ----------
-  for (const b of [submitBtn, sheetSubmit]) b.addEventListener('click', () => confirmSubmit());
+  submitBtn.addEventListener('click', () => confirmSubmit());
 
   async function confirmSubmit() {
     if (st.submitting || st.locked) return;
@@ -451,9 +452,9 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
 
   function lock(on) {
     st.locked = on;
-    app.classList.toggle('is-locked', on);
-    for (const i of app.querySelectorAll('.lf-main input, .lf-main select, .lf-main button')) { if (i.type === 'text') i.readOnly = on; else i.disabled = on; }
-    for (const b of [submitBtn, sheetSubmit, flagBtn]) b.disabled = on;
+    app.el.classList.toggle('is-locked', on);
+    for (const i of app.el.querySelectorAll('.lf-main input, .lf-main select, .lf-main button')) { if (i.type === 'text') i.readOnly = on; else i.disabled = on; }
+    for (const b of [submitBtn, flagBtn]) b.disabled = on;
     submitBtn.textContent = on ? 'Đang chấm…' : 'Nộp bài';
   }
 
