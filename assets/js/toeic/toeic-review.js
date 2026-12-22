@@ -51,6 +51,13 @@
     return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
   }
 
+  function vocabItem(v) {
+    return el("li", {},
+      el("p", {}, el("strong", { lang: "en" }, v.word), v.ipa ? " " + v.ipa : null, v.type ? el("em", {}, v.type) : null, v.meaning ? ": " + v.meaning : null),
+      v.example ? el("p", { class: "rv-vex", lang: "en" }, v.example) : null,
+      v.exampleTranslation ? el("p", { class: "rv-vi" }, v.exampleTranslation) : null);
+  }
+
   // ================= Nghe một đoạn trên <audio> có sẵn =================
   /** Phát đoạn [start, end] một lần hoặc lặp lại. Học sinh tự tua ra ngoài đoạn → bỏ giới hạn, nghe tự do. */
   function createRange(audio, onChange) {
@@ -293,13 +300,6 @@
           prefs.ex && !isKey && q.ex[L] ? el("p", { class: "rv-ex" }, q.ex[L]) : null),
         tag ? el("span", { class: "rv-tag" }, tag) : null);
     }
-    function vocabItem(v) {
-      return el("li", {},
-        el("p", {}, el("strong", { lang: "en" }, v.word), v.ipa ? " " + v.ipa : null, v.type ? el("em", {}, v.type) : null, v.meaning ? ": " + v.meaning : null),
-        v.example ? el("p", { class: "rv-vex", lang: "en" }, v.example) : null,
-        v.exampleTranslation ? el("p", { class: "rv-vi" }, v.exampleTranslation) : null);
-    }
-
     function render() {
       const empty = !visible().length;
       root.classList.toggle("is-empty", empty);
@@ -398,5 +398,6 @@
       el("details", { class: "rv-more" }, el("summary", {}, "Chi tiết"), el("div", { class: "rv-more-body" }, o.details)));
   }
 
-  App.ToeicReview = { createReview, createSummary };
+  // parts: phần dùng lại cho khu chữa bài theo nhóm của Part 3, Part 4 (toeic-group-review.js)
+  App.ToeicReview = { createReview, createSummary, parts: { SPEEDS, SKIP, STATUS, FILTERS, readPrefs, writePrefs, fmtTime, vocabItem, createRange } };
 })();

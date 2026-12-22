@@ -146,13 +146,23 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
 
 /* ================= 7. TOEIC Part 3, Part 4 ================= */
 .toeic-page .ls-app .p3-gbar { flex-wrap: nowrap; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
-.toeic-page .ls-app .p3-gbar-title { flex-wrap: nowrap; flex-shrink: 0; }
-.toeic-page .ls-app .p3-gnav-btn { min-height: 42px; }
+.toeic-page .ls-app .p3-gbar-title { flex-wrap: nowrap; flex-shrink: 0; align-items: center; }
+.toeic-page .ls-app .p3-group-title { font-size: 16px; }
+.toeic-page .ls-app .p3-group-done { padding: 1px 9px; border-radius: 999px; background: #F2F4F7; font-size: 14px; }
+.toeic-page .ls-app .p3-gbar-btn { flex-shrink: 0; white-space: nowrap; }
+.ls-app .p3-images { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.ls-app .p3-images img { max-width: 100%; max-height: max(180px, calc(var(--listening-content-height, 70vh) * .42)); object-fit: contain; border: 1px solid var(--ls-line); border-radius: 10px; background: #fff; }
+.toeic-page .ls-app .p3-gnav-btn { min-height: 38px; min-width: 42px; }
 .toeic-page .ls-app .p3-gnav-btn.is-playing::after { top: -5px; }
-.toeic-page .ls-app .p3-gbar-btn { min-height: 42px; }
+.toeic-page .ls-app .p3-gbar-btn { min-height: 38px; }
+.toeic-page .ls-app .p3-cols { column-gap: clamp(8px, .8vw, 14px); }
+.toeic-page .ls-app .p3-clear, .toeic-page .ls-app .p3-flag { height: 28px; min-height: 28px; }
 .toeic-page .ls-app .p3-q-text { font-size: calc(17.5px * var(--ls-fs, 1)); }
 .toeic-page .ls-app .p3-opt { font-size: calc(16.5px * var(--ls-fs, 1)); }
-.toeic-page .ls-app .p3-status { margin-top: 12px; }
+.toeic-page .ls-app .p3-status { margin-top: 4px; }
+@media (min-width: 900px) {   /* còn chỗ thì phương án cao hơn cho dễ bấm; nội dung dài vẫn tự giãn */
+  .toeic-page .ls-app .p3-opt { min-height: clamp(44px, calc((var(--listening-content-height, 500px) - 330px) / 4), 56px); }
+}
 .ls-app .p3-status > summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ls-soft); }
 .ls-app .p3-status > summary::before { content: "▸"; margin-right: 6px; }
 .ls-app .p3-status[open] > summary::before { content: "▾"; }
@@ -253,7 +263,7 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
 
 /* ================= 9. Màn hình hẹp ================= */
 @media (max-width: 1099px) {
-  .toeic-page .ls-app .p3-gnav-btn { min-width: 40px; }
+  .toeic-page .ls-app .p3-gnav-btn { min-width: 34px; padding: 2px; }
   .toeic-page .ls-app .p3-gnav-btn small { display: none; }
 }
 @media (max-width: 899px) {
@@ -264,11 +274,15 @@ body.ls-focus .site-header, body.ls-focus .site-footer, body.ls-focus .toeic-bre
   .toeic-page .ls-app .p3-gnav { order: 3; flex: 1 0 100%; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
   .toeic-page .ls-app .p3-gnav-btn { min-width: 0; padding: 0; min-height: 40px; }
   .toeic-page .ls-app .p3-gbar-btn { min-height: 40px; }
+  .toeic-page .ls-app .p3-gbar-btn { min-width: 48px; padding: 4px 8px; font-size: 18px; }
+  .p3-pg-text { display: none; }
 }
 @media (max-width: 480px) {
   .toeic-page .ls-app .p3-gbar .p3-group-title { font-size: 15px; }
-  .toeic-page .ls-app .p3-group-done { display: none; }
-  .toeic-page .ls-app .p3-gbar-btn { padding: 4px 10px; font-size: 14px; }
+  .toeic-page .ls-app .p3-group-done { padding: 1px 5px; font-size: 13px; }
+  .toeic-page .ls-app .p3-gbar { column-gap: 4px; }
+  .toeic-page .ls-app .p3-gbar-title { gap: 5px; }
+  .toeic-page .ls-app .p3-gbar-btn { min-width: 44px; }
   .ls-play.is-first { padding: 0 14px 0 10px; }
   .ls-play.is-first + .ls-track .ls-time-cur { display: none; }
 }
