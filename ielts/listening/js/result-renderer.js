@@ -31,6 +31,7 @@ export function renderResult(o) {
     pending: el('p', { class: 'ie-alert ie-alert-warn', role: 'note' }, 'Bài này chưa đủ dữ liệu đáp án để chấm nên chưa có điểm và không tính vào thống kê.'),
     actions: [
       el('a', { class: 'btn btn-sm btn-outline', 'data-act': 'again', href: practiceHref(sid, meta.id, '&new=1') }, 'Làm lại'),
+      scored ? el('a', { class: 'btn btn-sm btn-ghost', 'data-act': 'notebook', href: '../../so-tay.html?khoa=ielts-listening&bai=' + encodeURIComponent(meta.id) }, 'Sổ tay câu sai') : null,
       next ? el('a', { class: 'btn btn-sm btn-ghost', 'data-act': 'next', href: practiceHref(sid, next.id) }, `Bài tiếp theo: Cambridge ${next.book} Test ${next.test}`) : null],
     panels: [{ id: 'info', title: 'Thông tin lượt làm', node: info }, histList ? { id: 'history', title: `Lịch sử làm bài (${hist.length} lượt trên thiết bị này)`, node: histList } : null].filter(Boolean),
   });

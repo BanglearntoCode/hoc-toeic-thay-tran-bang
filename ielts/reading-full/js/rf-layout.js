@@ -1,5 +1,6 @@
 // Khung giao diện CHIA ĐÔI MÀN HÌNH của Reading Full Test (dùng cho làm bài, chữa bài, luyện lại câu sai).
 //  ┌ header cố định ──────────────────────────────────────────────┐
+//  (Tỉ lệ cột, cỡ chữ mặc định, trợ giúp nằm trong nút ⚙ để thanh trên gọn.)
 //  ├ thanh Passage 1 · 2 · 3 (+ thẻ Bài đọc / Câu hỏi trên điện thoại)┤
 //  ├ cột BÀI ĐỌC (cuộn riêng) ┃ thanh chia ┃ cột CÂU HỎI (cuộn riêng) ┤
 //  └ Answer Sheet phía dưới ───────────────────────────────────────┘
@@ -10,6 +11,7 @@
 import { el, $$ } from '../../js/ui.js';
 import { RF_CONFIG as CFG } from './rf-config.js';
 import { prefs, setPref } from './rf-shared.js';
+import { settingsButton } from '../../js/view-tools.js?v=20261222q';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -18,6 +20,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  *   topbar: HTMLElement           header đã dựng sẵn (layout chèn thêm cụm công cụ hiển thị vào o.toolsHost nếu có)
  *   toolsHost: HTMLElement        nơi đặt nút cỡ chữ / bố cục
  *   passages: [{ passage, label, range:[a,b], passageNode, questionNode }]
+ *   settingsHost: HTMLElement     nơi đặt nút ⚙; actions, help: mục thêm trong hộp cài đặt
  *   footer: HTMLElement|null      Answer Sheet
  *   banner: HTMLElement|null      thông báo dưới thanh Passage
  *   questionsLabel: 'Câu hỏi'
@@ -63,15 +66,14 @@ export function createSplitLayout(o) {
   const work = el('div', { class: 'rf-work', id: 'rf-work' }, readingPane, splitter, questionPane);
 
   // ---------- Công cụ: cỡ chữ + bố cục ----------
-  const fontOut = el('output', { class: 'rf-font-val', 'aria-live': 'polite' });
-  const presetBtns = CFG.SPLIT.PRESETS.map((v) => el('button', { type: 'button', class: 'rf-tool rf-preset', 'data-split': v, title: `Bài đọc ${v}% / Câu hỏi ${100 - v}%`, 'aria-label': `Bài đọc ${v} phần trăm, câu hỏi ${100 - v} phần trăm`, onclick: () => setSplit(v, true) }, `${v}/${100 - v}`));
   const tools = el('div', { class: 'rf-tools' },
     el('span', { class: 'rf-tool-group', role: 'group', 'aria-label': 'Cỡ chữ' },
       el('button', { type: 'button', class: 'rf-tool', 'aria-label': 'Giảm cỡ chữ', title: 'Giảm cỡ chữ', onclick: () => setFont(font - 1) }, 'A−'),
-      el('button', { type: 'button', class: 'rf-tool', 'aria-label': 'Cỡ chữ mặc định', title: 'Cỡ chữ mặc định', onclick: () => setFont(CFG.FONT.DEFAULT) }, 'A'),
-      el('button', { type: 'button', class: 'rf-tool', 'aria-label': 'Tăng cỡ chữ', title: 'Tăng cỡ chữ', onclick: () => setFont(font + 1) }, 'A+'), fontOut),
-    el('span', { class: 'rf-tool-group rf-split-tools', role: 'group', 'aria-label': 'Tỉ lệ hai cột' }, presetBtns,
-      el('button', { type: 'button', class: 'rf-tool', title: 'Khôi phục 50/50', 'aria-label': 'Khôi phục kích thước mặc định 50/50', onclick: () => setSplit(CFG.SPLIT.DEFAULT, true) }, '↺')));
+      el('button', { type: 'button', class: 'rf-tool', 'aria-label': 'Tăng cỡ chữ', title: 'Tăng cỡ chữ', onclick: () => setFont(font + 1) }, 'A+')));
+  if (o.settingsHost) o.settingsHost.append(settingsButton({
+    cls: 'rf-tool', isNarrow: () => isNarrow(), font: { get: () => font, step: (d) => setFont(font + d) },
+    split: { get: () => Math.round(split), set: (v) => setSplit(v, true), presets: CFG.SPLIT.PRESETS }, actions: o.actions || [], help: o.help || [],
+  }));
   if (o.toolsHost) o.toolsHost.append(tools);
 
   const app = el('div', { class: 'rf-app' + (o.className ? ' ' + o.className : ''), 'data-tab': mtab },
@@ -86,7 +88,6 @@ export function createSplitLayout(o) {
     app.style.setProperty('--rf-left', split + '%');
     splitter.setAttribute('aria-valuenow', String(Math.round(split)));
     splitter.setAttribute('aria-valuetext', `Bài đọc ${Math.round(split)}%, câu hỏi ${Math.round(100 - split)}%`);
-    presetBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.split) === Math.round(split))));
   }
   function setSplit(v, save) {
     const keep = rememberRatios();
@@ -102,7 +103,6 @@ export function createSplitLayout(o) {
     const keep = rememberRatios();
     font = clamp(v, CFG.FONT.MIN, CFG.FONT.MAX);
     app.style.setProperty('--rf-fs', font + 'px');
-    fontOut.textContent = font + 'px';
     keep();
     setPref('fontSize', font);
   }
@@ -168,7 +168,6 @@ export function createSplitLayout(o) {
 
   applySplit();
   app.style.setProperty('--rf-fs', font + 'px');
-  fontOut.textContent = font + 'px';
   window.addEventListener('resize', () => setSplit(split, false));
 
   return {

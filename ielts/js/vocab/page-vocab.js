@@ -2,7 +2,7 @@
 //   vocab.html                               Kho từ vựng của tôi
 //   vocab.html?l=<lessonId>                  Tổng quan từ vựng của bài
 //   vocab.html?l=<id>&mode=learn&kind=quick|full   Học nhanh 20 / Học đủ 50
-//   vocab.html?l=<id>&mode=flash             Flashcard (không có l = mọi bài)
+//   vocab.html?l=<id>&mode=flash             Flashcard (không có l = mọi bài); thêm &scope=lesson|all, &status=all|due|hard|fav
 //   vocab.html?l=<id>&mode=quiz              Quiz trước đọc (20 câu)
 //   vocab.html?l=<id>&mode=review&a=<attemptId>   Ôn sau đọc (chỉ mở với lần nộp Reading của chính hồ sơ)
 //   vocab.html?l=<id>&mode=history           Lịch sử
@@ -11,7 +11,7 @@ import { nextReview, rank, quiz20, checkSpelling, shuffle } from '../vocabulary.
 import * as D from './data.js';
 import * as DB from './db.js';
 import * as L from './logic.js';
-import * as SP from './speech.js';
+import * as SP from './speech.js?v=20261222q';
 import * as VS from './vsync.js';
 import * as S from '../store.js';
 import * as C from '../catalog.js?v=20261222p1';
@@ -27,7 +27,7 @@ const LID = param('l');
 const MODE = param('mode') || (LID ? 'overview' : 'bank');
 const href = (mode, extra = '', lid = LID) => 'vocab.html?' + (lid ? 'l=' + encodeURIComponent(lid) + '&' : '') + 'mode=' + mode + extra;
 const overviewHref = (lid = LID) => 'vocab.html?l=' + encodeURIComponent(lid);
-const MODE_LABEL = { quick: 'Học nhanh 20', full: 'Học đủ 50', quiz: 'Quiz trước đọc', quizRetry: 'Luyện lại câu sai (Quiz)', review: 'Ôn sau đọc', reviewRetry: 'Ôn lại từ sai', flash: 'Flashcard' };
+const MODE_LABEL = { quick: 'Học nhanh', full: 'Học đủ', quiz: 'Quiz trước đọc', quizRetry: 'Luyện lại câu sai (Quiz)', review: 'Ôn sau đọc', reviewRetry: 'Ôn lại từ sai', flash: 'Flashcard' };
 const TYPE_TITLE = { en_vi: 'Chọn nghĩa tiếng Việt của từ', vi_en: 'Chọn từ tiếng Anh có nghĩa', paraphrase: 'Chọn cách diễn đạt gần nghĩa nhất với', context: 'Chọn từ phù hợp điền vào chỗ trống' };
 
 let profile = null, dict = null, cfg = null, cards = new Map();
@@ -36,6 +36,7 @@ const onCleanup = (f) => cleanups.push(f);
 function setView(...nodes) {
   cleanups.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); cleanups = [];
   SP.stop();
+  document.body.classList.toggle('iv-session', !!LID && MODE !== 'overview' && MODE !== 'history' || MODE === 'flash');   // phiên học: thu gọn phần đầu trang
   fill(root, storageBar(), ...nodes, el('p', { class: 'ie-muted ie-small iv-device-note' },
     'Tiến độ từ vựng được lưu trên thiết bị này (theo hồ sơ học sinh), không tự đồng bộ sang máy khác.'));
 }
@@ -140,8 +141,11 @@ function crumbs(extra) {
 // ---------- Hiển thị thông tin một mục từ ----------
 function speakBtn(text, label = 'Phát âm') {
   if (!SP.speechSupported()) return null;
-  return el('button', { type: 'button', class: 'btn btn-sm btn-outline iv-speak', onclick: () => { if (!SP.speak(text)) toast('Thiết bị không phát được âm thanh.'); } }, '🔊 ', label);
+  return el('button', { type: 'button', class: 'btn btn-sm btn-outline iv-speak', onclick: () => say(text) }, '🔊 ', label);
 }
+/** Phát âm; thiết bị không có giọng đọc thì chỉ báo, việc học vẫn tiếp tục. */
+const say = (text) => { const fail = () => toast('Thiết bị này chưa phát được giọng đọc tiếng Anh. Em vẫn học tiếp bình thường.'); if (!SP.speak(text, fail)) fail(); };
+const wordAudio = (w) => (w.audio && w.audio.text) || w.lemma;
 function wordHead(w) {
   return el('div', { class: 'iv-word-head' },
     el('span', { class: 'iv-lemma', lang: 'en' }, w.lemma),
@@ -182,31 +186,61 @@ async function viewOverview() {
   const bestQuiz = quizzes.reduce((b, s) => (!b || s.result.correct > b.result.correct ? s : b), null);
   const atts = S.attemptsFor(profile, LID, 'full');
   const best = S.bestOf(atts), lastAtt = atts[atts.length - 1];
-  const activeLearn = (k) => sessions.find((s) => s.mode === k && s.status === 'active');
-  const btn = (label, h, cls = 'btn', extra) => el('a', { class: cls, href: h }, label, extra || null);
+  const active = (m, test = () => true) => sessions.filter((s) => s.mode === m && s.status === 'active' && test(s)).pop();
+  const done = (m, test = () => true) => sessions.filter((s) => s.mode === m && s.status === 'done' && test(s)).pop();
+  const nQuick = L.learnGroups(items, 'quick').flat().length;
+  const reviewQ = lastAtt ? '&a=' + encodeURIComponent(lastAtt.attemptId) : '';
+  const draft = S.draftsFor(profile, LID).find((x) => x.d.mode !== 'retry');
   const stat = (k, v, note) => el('div', {}, el('dt', {}, k), el('dd', {}, String(v)), note ? el('span', { class: 'ie-muted ie-small' }, note) : null);
+
+  // ---------- Lộ trình 4 bước: mỗi bước một nút chính. Tiến độ lấy từ phiên và thẻ đã lưu, không ước lượng. ----------
+  const learnAt = (x) => `đang ở nhóm ${x.gi + 1}/${x.groups.length}` + (x.phase === 'cards' ? `, thẻ ${x.ci + 1}/${x.groups[x.gi].length}` : ', mini quiz');
+  const aq = active('quick'), af = active('full'), al = [aq, af].filter(Boolean).sort((x, y) => (x.updatedAt || '').localeCompare(y.updatedAt || '')).pop();
+  const learnLabel = (k) => (k === 'quick' ? `Học nhanh ${nQuick} từ` : `Học đủ ${items.length} từ`);
+  const kinds = nQuick && nQuick < items.length ? ['quick', 'full'] : ['full'];          // bộ ít từ: chỉ một lựa chọn, ghi đúng số từ
+  const mainKind = al ? al.mode : kinds[0], learnHref = (k) => href('learn', '&kind=' + k);
+  const az = active('quiz'), ar = lastAtt && active('review', (x) => x.attemptId === lastAtt.attemptId), dr = lastAtt && done('review', (x) => x.attemptId === lastAtt.attemptId && !x.parentId);
+  const steps = [
+    { id: 'learn', title: 'Học từ', done: !!done('quick') || !!done('full'), resume: al,
+      info: `Đã xem ${st.seen}/${st.total} từ` + (al ? ` · ${learnAt(al)}` : ''),
+      main: [al ? `Tiếp tục ${learnLabel(al.mode).toLowerCase()}` : learnLabel(mainKind), learnHref(mainKind)],
+      more: [...kinds.filter((k) => k !== mainKind).map((k) => [active(k) ? `Tiếp tục ${learnLabel(k).toLowerCase()}` : learnLabel(k), learnHref(k)]), ['Flashcard', href('flash', '&scope=lesson&status=all')]] },
+    { id: 'quiz', title: 'Quiz', done: !!lastQuiz, resume: az,
+      info: az ? `Đang làm, đã chốt ${Object.keys(az.answers).length}/${az.frozen.length} câu` : lastQuiz ? `Lần gần nhất ${lastQuiz.result.correct}/${lastQuiz.result.total}` : `${Math.min(20, items.length)} câu, chưa làm`,
+      main: [az ? 'Tiếp tục Quiz' : lastQuiz ? 'Làm Quiz mới' : 'Làm Quiz', href('quiz')], more: [] },
+    ref ? { id: 'read', title: 'Làm Reading', done: !!lastAtt, resume: draft && { updatedAt: draft.d.updatedAt },
+      info: draft ? `Đang làm dở, đã trả lời ${Object.keys(draft.d.answers || {}).length} câu` : best ? `Tốt nhất ${best.result.correct}/${best.result.total}, đã nộp ${atts.length} lần` : 'Chưa làm',
+      main: [draft ? 'Tiếp tục bài đọc' : 'Vào bài đọc', lessonHref(ref, LID)],
+      more: [['Thi thử có giờ', lessonHref(ref, LID, '&start=1&m=test')], lastAtt ? ['Xem kết quả gần nhất', lessonHref(ref, LID, '&view=review&a=' + encodeURIComponent(lastAtt.attemptId))] : null].filter(Boolean) } : null,
+    { id: 'review', title: 'Ôn sau đọc', done: !!dr, resume: ar, locked: !lastAtt,
+      info: !lastAtt ? 'Mở sau khi em nộp bài Reading này' : ar ? `Đang ôn, đã làm ${Object.keys(ar.answers).length}/${ar.steps.length} câu` : dr ? `Đúng ${dr.result.correct}/${dr.result.total}` : `Theo lần nộp ${lastAtt.attemptNo}, chưa ôn`,
+      main: [ar ? 'Tiếp tục ôn' : dr ? 'Xem lại, ôn tiếp' : 'Ôn từ sau đọc', href('review', reviewQ)], more: [] },
+  ].filter(Boolean);
+  // Bước nổi bật: phiên dở mới nhất, không có thì bước đầu tiên chưa làm.
+  const resumed = steps.filter((x) => x.resume).sort((x, y) => (x.resume.updatedAt || '').localeCompare(y.resume.updatedAt || '')).pop();
+  const now = resumed || steps.find((x) => !x.done && !x.locked) || null;
+  const path = el('ol', { class: 'iv-path' }, steps.map((x, i) => el('li', { class: 'iv-step' + (x === now ? ' is-now' : '') + (x.done ? ' is-done' : '') + (x.locked ? ' is-locked' : ''), 'data-step': x.id },
+    el('span', { class: 'iv-step-n', 'aria-hidden': 'true' }, x.done ? '✓' : String(i + 1)),
+    el('div', { class: 'iv-step-body' }, el('h3', {}, x.title, x.done ? el('span', { class: 'ie-sr' }, ' (đã làm)') : null), el('p', {}, x.info),
+      x.more.length ? el('p', { class: 'iv-step-more' }, x.more.map(([t, h]) => el('a', { href: h }, t))) : null),
+    x.locked ? el('button', { type: 'button', class: 'btn btn-outline', disabled: true }, 'Chưa mở') : el('a', { class: 'btn' + (x === now ? '' : ' btn-outline'), href: x.main[1] }, x.main[0]))));
+  const chip = (label, n, status) => (n ? el('a', { class: 'iv-chip', href: href('flash', '&scope=lesson&status=' + status) }, label, el('b', {}, String(n))) : el('span', { class: 'iv-chip is-off' }, label, el('b', {}, '0')));
   setView(
     profileBar(onProfileChange),
     el('section', { class: 'ie-card iv-overview' },
       el('p', { class: 'ie-eyebrow' }, (ref ? 'Reading ' + ref.passageTitle + ' · ' : '') + (meta.topic || '')),
-      el('h2', { class: 'iv-h2' }, meta.title),
-      el('p', { class: 'ie-muted' }, `${items.length} từ của bài, chia ${new Set(items.map((x) => x.set)).size} set × ${cfg.setSize || 10} theo thứ tự xuất hiện. Học từ không bật đồng hồ làm bài.`),
-      el('div', { class: 'iv-actions' },
-        btn(activeLearn('quick') ? 'Tiếp tục học nhanh' : 'Học nhanh 20', href('learn', '&kind=quick')),
-        btn(activeLearn('full') ? 'Tiếp tục học đủ' : 'Học đủ 50', href('learn', '&kind=full')),
-        btn('Flashcard', href('flash'), 'btn btn-outline'),
-        btn(sessions.some((s) => s.mode === 'quiz' && s.status === 'active') ? 'Tiếp tục Quiz' : 'Quiz', href('quiz'), 'btn btn-outline'),
-        ref ? btn('Luyện đọc', lessonHref(ref, LID), 'btn btn-outline') : null,
-        ref ? btn('Kiểm tra', lessonHref(ref, LID, '&start=1&m=test'), 'btn btn-outline') : null,
-        lastAtt ? btn('Ôn sau đọc', href('review', '&a=' + encodeURIComponent(lastAtt.attemptId)), 'btn btn-outline')
-          : el('button', { type: 'button', class: 'btn btn-outline', disabled: true, title: 'Mở sau khi em nộp bài Reading này' }, 'Ôn sau đọc 🔒'),
-        btn('Lịch sử', href('history'), 'btn btn-ghost')),
-      lastAtt ? null : el('p', { class: 'ie-muted ie-small' }, '“Ôn sau đọc” mở sau khi em nộp bài Reading này. Em có thể vào thẳng phần đọc mà không cần làm Quiz.'),
+      el('div', { class: 'iv-ov-head' }, el('h2', { class: 'iv-h2' }, meta.title),
+        ref ? el('a', { class: 'iv-go-read', href: lessonHref(ref, LID) }, 'Vào bài đọc ngay →') : null),
+      el('p', { class: 'ie-muted ie-small' }, 'Các bước chỉ là gợi ý, em có thể vào bài đọc bất cứ lúc nào. Học từ không tính giờ và không cộng vào điểm Reading.'),
+      path,
+      el('h3', { class: 'ie-h3' }, `${items.length} từ của bài này`),
+      el('div', { class: 'iv-chips' }, chip('Cần ôn', st.due, 'due'), chip('Chưa nhớ', st.unsure, 'hard'), chip('Đánh sao', st.fav, 'fav')),
+      el('p', { class: 'ie-small iv-ov-links' }, el('a', { href: 'vocab.html' }, 'Kho từ của tôi (mọi bài)'), el('a', { href: href('history') }, 'Lịch sử học từ')),
       el('h3', { class: 'ie-h3' }, 'Tiến độ của ' + profile.name),
       el('dl', { class: 'ie-stat-grid iv-stats' },
         stat('Đã xem', `${st.seen}/${st.total}`, 'đã xem chưa chắc đã nhớ'),
         stat('Chưa chắc / khó', st.unsure),
-        stat('Đã thuộc', st.mastered, 'theo lịch ôn: mức ≥ 6 và lần gần nhất Good/Easy'),
+        stat('Đã thuộc', st.mastered, 'theo lịch ôn, lần gần nhất chọn Nhớ hoặc Dễ'),
         stat('Tự nhận đã biết', st.known),
         stat('Đến hạn ôn', st.due),
         stat('Điểm Quiz', lastQuiz ? `${lastQuiz.result.correct}/${lastQuiz.result.total}` : '–', bestQuiz && quizzes.length > 1 ? `tốt nhất ${bestQuiz.result.correct}/${bestQuiz.result.total}` : 'lần gần nhất'),
@@ -217,23 +251,24 @@ async function viewOverview() {
 
 // =================== Câu hỏi trắc nghiệm dùng chung ===================
 /** Một câu trắc nghiệm. Phương án chỉ mang chỉ số trong DOM; id phương án/đáp án nằm trong bộ nhớ. */
-function mcq(q, { chosen, locked, onLock, promptNode, title }) {
+function mcq(q, { chosen, locked, pending, onPick, onLock, promptNode, title }) {
   const name = 'iv-opt-' + Math.random().toString(36).slice(2, 8);
-  let pick = chosen ? q.options.findIndex((o) => o.id === chosen) : -1;
+  let pick = chosen || pending ? q.options.findIndex((o) => o.id === (chosen || pending)) : -1;
   const list = el('div', { class: 'iv-options', role: 'radiogroup', 'aria-label': 'Các phương án' }, q.options.map((o, i) => {
-    const input = el('input', { type: 'radio', name, value: String(i), checked: i === pick, disabled: locked, onchange: () => { pick = i; lockBtn.disabled = false; } });
+    const input = el('input', { type: 'radio', name, value: String(i), checked: i === pick, disabled: locked, onchange: () => { pick = i; lockBtn.disabled = false; if (onPick) onPick(o.id); } });
     const cls = ['iv-opt'];
     if (locked) { if (o.id === q.answerId) cls.push('is-correct'); else if (i === pick) cls.push('is-wrong'); }
     return el('label', { class: cls.join(' ') }, input, el('span', { class: 'iv-opt-key', 'aria-hidden': 'true' }, 'ABCD'[i]), el('span', { lang: /[ăâđêôơưáàảãạ]/i.test(o.text) ? 'vi' : 'en' }, o.text));
   }));
   const lockBtn = el('button', { type: 'button', class: 'btn', disabled: locked || pick < 0, onclick: () => { if (pick < 0 || lockBtn.dataset.done) return; lockBtn.dataset.done = '1'; lockBtn.disabled = true; onLock(q.options[pick].id); } }, 'Chốt đáp án');
   const ok = locked && L.isCorrect(q, chosen);
-  return el('div', { class: 'iv-q' },
+  const node = el('div', { class: 'iv-q' },
     el('p', { class: 'iv-q-title' }, title || TYPE_TITLE[q.type] || 'Chọn đáp án'),
     promptNode || el('p', { class: 'iv-q-prompt', lang: q.type === 'vi_en' ? 'vi' : 'en' }, q.prompt),
     list,
     locked ? el('p', { class: 'iv-feedback ' + (ok ? 'is-ok' : 'is-bad'), role: 'status' }, ok ? '✓ Đúng' : '✗ Chưa đúng. Đáp án: ', ok ? null : el('strong', {}, (q.options.find((o) => o.id === q.answerId) || {}).text || '')) : null,
-    locked ? null : el('div', { class: 'ie-btn-row' }, lockBtn));
+  );
+  return { node, lockBtn };
 }
 
 /** Chạy danh sách câu trắc nghiệm theo phiên (answers: qid → optionId), lưu sau mỗi lần chốt. */
@@ -242,14 +277,19 @@ function runMcq(host, qs, sess, { save, onDone, label }) {
     const i = Math.min(sess.idx || 0, qs.length - 1), q = qs[i];
     const chosen = sess.answers[q.id];
     const locked = !!chosen;
+    const go = async (j) => { sess.idx = j; await save(); draw(); focusQ(host); };
     const next = el('button', { type: 'button', class: 'btn', onclick: async () => {
-      if (sess.idx >= qs.length - 1) { next.disabled = true; await onDone(); return; }
-      sess.idx = i + 1; await save(); draw(); focusQ(host);
+      if (next.dataset.done) return; next.dataset.done = '1';                 // bấm liên tiếp chỉ tính một lần
+      if (i >= qs.length - 1) { next.disabled = true; await onDone(); return; }
+      await go(i + 1);
     } }, i >= qs.length - 1 ? 'Xem kết quả' : 'Câu tiếp →');
+    const back = el('button', { type: 'button', class: 'btn btn-ghost', disabled: i === 0, onclick: () => go(i - 1) }, '← Câu trước');
+    const q1 = mcq(q, { chosen, locked, pending: (sess.picks || {})[q.id],
+      onPick: async (optId) => { (sess.picks || (sess.picks = {}))[q.id] = optId; await save(); },
+      onLock: async (optId) => { sess.answers[q.id] = optId; if (sess.picks) delete sess.picks[q.id]; await save(); draw(); const n = $('.iv-thumb .btn:not(.btn-ghost)', host); if (n) n.focus({ preventScroll: true }); } });
     fill(host,
       el('p', { class: 'iv-progress' }, `${label || 'Câu'} ${i + 1}/${qs.length}`, el('span', { class: 'iv-bar', 'aria-hidden': 'true' }, el('span', { style: `width:${Math.round((Object.keys(sess.answers).length / qs.length) * 100)}%` }))),
-      mcq(q, { chosen, locked, onLock: async (optId) => { sess.answers[q.id] = optId; await save(); draw(); } }),
-      locked ? el('div', { class: 'ie-btn-row' }, next) : null);
+      q1.node, el('div', { class: 'iv-thumb' }, back, locked ? next : q1.lockBtn));
   };
   draw();
 }
@@ -259,15 +299,16 @@ const focusQ = (host) => { const t = $('.iv-q-title', host); if (t) { t.tabIndex
 async function viewLearn(kind) {
   const { meta, items } = await D.loadLessonVocab(LID);
   const byId = new Map(items.map((x) => [x.wordId, x]));
-  setTitle(MODE_LABEL[kind] + ' · ' + meta.title); setCrumb(MODE_LABEL[kind]);
+  const title = `${MODE_LABEL[kind]} ${L.learnGroups(items, kind, cfg.setSize || 10).flat().length} từ`;
+  setTitle(title + ' · ' + meta.title); setCrumb(title);
   let sess = (await DB.sessionsOf(profile.id, LID)).filter((s) => s.mode === kind && s.status === 'active').pop();
   const fresh = () => ({ profileId: profile.id, lessonId: LID, sessionId: S.uid('vs-'), mode: kind, status: 'active', createdAt: new Date().toISOString(), startedAt: Date.now(),
     groups: L.learnGroups(items, kind, cfg.setSize || 10), gi: 0, ci: 0, phase: 'cards', mini: null, miniResults: [], rated: {} });
   if (!sess) { sess = fresh(); await DB.putSession(sess); }
   const save = () => DB.putSession(sess);
   const host = el('div', { class: 'iv-learn' });
-  setView(crumbs(MODE_LABEL[kind]), el('section', { class: 'ie-card' },
-    el('div', { class: 'iv-learn-top' }, el('h2', { class: 'iv-h2' }, MODE_LABEL[kind]),
+  setView(crumbs(title), el('section', { class: 'ie-card' },
+    el('div', { class: 'iv-learn-top' }, el('h2', { class: 'iv-h2' }, title),
       el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: async () => {
         const v = await modal({ title: 'Học lại từ đầu?', body: el('p', {}, 'Phiên đang học sẽ được đóng lại (tiến độ các thẻ vẫn giữ).'), buttons: [{ label: 'Học lại từ đầu', value: 'ok' }, { label: 'Không', value: null, cls: 'btn-ghost' }] });
         if (v !== 'ok') return; sess.status = 'abandoned'; await save(); sess = fresh(); await save(); draw();
@@ -276,9 +317,9 @@ async function viewLearn(kind) {
 
   const keyHandler = (e) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target) || document.querySelector('dialog[open]')) return;
-    if (sess.phase !== 'cards') return;
+    if (sess.phase !== 'cards' || e.repeat) return;
     const k = e.key.toLowerCase();
-    if (k === 'p') { const w = dict[sess.groups[sess.gi][sess.ci]]; SP.speak(w.audio && w.audio.text || w.lemma); }
+    if (k === 'p') { const w = dict[sess.groups[sess.gi][sess.ci]]; say(wordAudio(w)); }
     else if (k === 's') { const b = $('.iv-fav', host); if (b) b.click(); }
     else if (k === 'arrowleft') { const b = $('[data-act="back"]', host); if (b && !b.disabled) b.click(); }
     else return;
@@ -308,10 +349,10 @@ async function viewLearn(kind) {
         el('span', { class: 'iv-bar', 'aria-hidden': 'true' }, el('span', { style: `width:${Math.round(((sess.ci) / group.length) * 100)}%` }))),
       el('article', { class: 'iv-card-full', 'aria-label': 'Thẻ từ' },
         el('p', { class: 'iv-q-title ie-sr' }, 'Thẻ ' + (sess.ci + 1)),
-        wordHead(w), el('div', { class: 'ie-btn-row' }, speakBtn(w.audio && w.audio.text || w.lemma), favBtn(w.id, LID)),
+        wordHead(w), el('div', { class: 'ie-btn-row' }, speakBtn(wordAudio(w)), favBtn(w.id, LID)),
         wordDetails(w, item),
         c.known ? el('p', { class: 'ie-muted ie-small' }, 'Lần trước em chọn: ' + ({ known: 'Đã biết', unsure: 'Chưa chắc', unknown: 'Chưa biết' })[c.known]) : null),
-      el('div', { class: 'iv-rate3', role: 'group', 'aria-label': 'Em biết từ này chưa?' },
+      el('div', { class: 'iv-rate3 iv-thumb', role: 'group', 'aria-label': 'Em biết từ này chưa?' },
         el('button', { type: 'button', class: 'btn iv-known', onclick: () => rate('known') }, 'Đã biết'),
         el('button', { type: 'button', class: 'btn btn-outline iv-unsure', onclick: () => rate('unsure') }, 'Chưa chắc'),
         el('button', { type: 'button', class: 'btn btn-outline iv-unknown', onclick: () => rate('unknown') }, 'Chưa biết')),
@@ -327,7 +368,7 @@ async function viewLearn(kind) {
     if (!sess.mini) { sess.mini = { items: L.miniQuiz(group, bank, Math.min(5, group.length)), answers: {}, idx: 0 }; await save(); }
     const qs = L.thaw(sess.mini.items.map((x) => ({ qid: x.qid, order: x.order })), bank);
     const box = el('div');
-    fill(host, el('h3', { class: 'ie-h3' }, `Mini quiz nhóm ${sess.gi + 1}`), el('p', { class: 'ie-muted ie-small' }, '5 từ khác nhau trong nhóm vừa học. Chỉ xem đáp án sau khi chốt.'), box);
+    fill(host, el('h3', { class: 'ie-h3' }, `Mini quiz nhóm ${sess.gi + 1}`), el('p', { class: 'ie-muted ie-small' }, `${qs.length} từ khác nhau trong nhóm vừa học. Chỉ xem đáp án sau khi chốt.`), box);
     runMcq(box, qs, sess.mini, { save, label: 'Câu', onDone: async () => {
       const correct = qs.filter((q) => L.isCorrect(q, sess.mini.answers[q.id])).length;
       if (!sess.miniResults[sess.gi]) { // chỉ ghi một lần dù tải lại trang
@@ -359,7 +400,7 @@ async function viewLearn(kind) {
     fill(host,
       el('div', { class: 'ie-alert ie-alert-ok' }, `Em đã học xong ${r.studied} từ. Tự nhận đã biết ${r.remembered}, cần ôn ${r.needReview}. Mini quiz đúng ${sess.result.correct}/${sess.result.total}.`),
       el('p', { class: 'ie-muted ie-small' }, VS.label(VS.stateOf(sess.sessionId))),
-      el('div', { class: 'ie-btn-row' }, el('a', { class: 'btn', href: href('quiz') }, 'Làm Quiz trước đọc'), el('a', { class: 'btn btn-outline', href: href('flash') }, 'Flashcard'),
+      el('div', { class: 'ie-btn-row' }, el('a', { class: 'btn', href: href('quiz') }, 'Làm Quiz trước đọc'), el('a', { class: 'btn btn-outline', href: href('flash', '&scope=lesson') }, 'Flashcard'),
         ref ? el('a', { class: 'btn btn-outline', href: lessonHref(ref, LID) }, 'Luyện đọc') : null,
         el('button', { type: 'button', class: 'btn btn-ghost', onclick: async () => { sess = fresh(); await save(); draw(); } }, 'Học lại'),
         el('a', { class: 'btn btn-ghost', href: overviewHref() }, 'Về tổng quan')));
@@ -387,7 +428,7 @@ async function viewQuiz() {
   const host = el('div', { class: 'iv-quiz' });
   setView(crumbs('Quiz'), el('section', { class: 'ie-card' },
     el('h2', { class: 'iv-h2' }, 'Quiz trước đọc'),
-    el('p', { class: 'ie-muted ie-small' }, '4 dạng × 5 câu: nghĩa Anh → Việt, Việt → Anh, diễn đạt gần nghĩa, điền từ theo gợi ý. Thứ tự giữ nguyên khi tải lại trang. Điểm lưu riêng, không cộng vào Reading. Em có thể bỏ qua Quiz và vào đọc ngay.'),
+    el('p', { class: 'ie-muted ie-small' }, 'Chốt từng câu để xem đúng sai. Điểm lưu riêng, không cộng vào Reading.'),
     host));
   const draw = () => {
     const qs = L.thaw(sess.frozen, bank);
@@ -408,16 +449,16 @@ async function viewQuiz() {
     fill(host,
       el('div', { class: 'iv-result' }, el('span', { class: 'ie-score-big iv-q-title', tabindex: -1 }, `${r.correct}/${r.total}`), el('span', {}, sess.parentId ? ' câu luyện lại đúng' : ' câu đúng')),
       el('p', { class: 'ie-muted ie-small' }, VS.label(VS.stateOf(sess.sessionId))),
-      ...(wrong.length ? [el('h3', { class: 'ie-h3' }, 'Câu chưa đúng'), el('ol', { class: 'iv-wrong-list' }, wrong.map((q) => el('li', {},
-        el('span', { class: 'ie-muted ie-small' }, TYPE_TITLE[q.type] + ': '), el('span', {}, q.prompt), ' → ', el('strong', {}, (q.options.find((o) => o.id === q.answerId) || {}).text),
-        ' · em chọn: ', (q.options.find((o) => o.id === sess.answers[q.id]) || {}).text || '(trống)')))] : [el('p', { class: 'ie-alert ie-alert-ok' }, 'Em đã trả lời đúng tất cả.')]),
       el('div', { class: 'ie-btn-row' },
         wrong.length ? el('button', { type: 'button', class: 'btn', onclick: async () => {
           await create(wrong.map((q) => ({ qid: q.id, order: shuffle(q.options).map((o) => o.id) })), sess.sessionId); draw(); focusQ(host);
-        } }, 'Luyện lại câu sai') : null,
-        el('button', { type: 'button', class: 'btn btn-outline', onclick: async () => { const ids = items.map((x) => x.wordId); await create(L.freezeQuiz(quiz20(items, bank, { states: statesOf(ids), failed: r.wrongWords, now: Date.now() }))); draw(); } }, 'Làm Quiz mới'),
-        ref ? el('a', { class: 'btn btn-outline', href: lessonHref(ref, LID) }, 'Vào bài đọc') : null,
-        el('a', { class: 'btn btn-ghost', href: overviewHref() }, 'Về tổng quan')));
+        } }, `Ôn từ sai (${wrong.length})`) : null,
+        ref ? el('a', { class: 'btn' + (wrong.length ? ' btn-outline' : ''), href: lessonHref(ref, LID) }, 'Quay về bài đọc') : null,
+        el('button', { type: 'button', class: 'btn btn-ghost', onclick: async () => { const ids = items.map((x) => x.wordId); await create(L.freezeQuiz(quiz20(items, bank, { states: statesOf(ids), failed: r.wrongWords, now: Date.now() }))); draw(); } }, 'Làm Quiz mới'),
+        el('a', { class: 'btn btn-ghost', href: overviewHref() }, 'Về tổng quan')),
+      ...(wrong.length ? [el('h3', { class: 'ie-h3' }, 'Câu chưa đúng'), el('ol', { class: 'iv-wrong-list' }, wrong.map((q) => el('li', {},
+        el('span', { class: 'ie-muted ie-small' }, TYPE_TITLE[q.type] + ': '), el('span', {}, q.prompt), ' → ', el('strong', {}, (q.options.find((o) => o.id === q.answerId) || {}).text),
+        ' · em chọn: ', (q.options.find((o) => o.id === sess.answers[q.id]) || {}).text || '(trống)')))] : [el('p', { class: 'ie-alert ie-alert-ok' }, 'Em đã trả lời đúng tất cả.')]));
   };
   draw();
 }
@@ -504,7 +545,8 @@ async function viewReview(attemptId) {
       ];
     } else {
       const q = optionsQ(step, step.kind === 2 ? 'en_vi' : 'paraphrase');
-      body = [mcq(q, { chosen: ans && ans.value, locked: !!ans, title: ' ', promptNode: markSentence(item), onLock: (id) => commit(id, L.isCorrect(q, id)) })];
+      const m = mcq(q, { chosen: ans && ans.value, locked: !!ans, title: ' ', promptNode: markSentence(item), onLock: (id) => commit(id, L.isCorrect(q, id)) });
+      body = [m.node, ans ? null : el('div', { class: 'iv-thumb' }, m.lockBtn)];
     }
     fill(host,
       el('p', { class: 'iv-progress' }, `Phần ${step.kind}/4 · Câu ${i + 1}/${sess.steps.length}`),
@@ -512,7 +554,7 @@ async function viewReview(attemptId) {
       step.kind !== prevKind ? el('p', { class: 'ie-muted ie-small' }, 'Bắt đầu phần ' + step.kind + '.') : null,
       ...[].concat(body).filter(Boolean),
       ans ? reveal(step, ans) : null,
-      ans ? el('div', { class: 'ie-btn-row' }, next) : null);
+      ans ? el('div', { class: 'iv-thumb' }, next) : null);
     if (!ans) { const t = $('#iv-type', host); if (t) setTimeout(() => t.focus(), 0); }
   }
   async function finish() {
@@ -552,22 +594,25 @@ async function viewFlash() {
   let thisLesson = LID ? await D.loadLessonVocab(LID) : null;
   setTitle('Flashcard' + (thisLesson ? ' · ' + thisLesson.meta.title : ' · mọi bài')); setCrumb('Flashcard');
   const saved = S.prefs().vocabFlash || {};
-  const f = { scope: LID ? (saved.scope === 'all' ? 'all' : 'lesson') : 'all', status: param('status') || saved.status || 'all', topic: saved.topic || '', level: saved.level || '', pos: saved.pos || '', dir: saved.dir || 'en_vi', shuffle: saved.shuffle !== false };
+  const f = { scope: LID ? ((param('scope') || saved.scope) === 'all' ? 'all' : 'lesson') : 'all', status: param('status') || saved.status || 'all', topic: saved.topic || '', level: saved.level || '', pos: saved.pos || '', dir: saved.dir || 'en_vi', shuffle: saved.shuffle !== false };
   if (f.dir === 'listen' && !SP.speechSupported()) f.dir = 'en_vi';
   const topics = [...new Set(Object.values(dict).flatMap((w) => w.topics || []))].sort();
   const sel = (id, label, key, opts) => el('label', { class: 'iv-filter' }, el('span', {}, label),
     el('select', { class: 'ie-input ie-input-sm', id, onchange: (e) => { f[key] = e.target.value; } }, opts.map(([v, t]) => el('option', { value: v, selected: f[key] === v }, t))));
   const deckHost = el('div', { class: 'iv-deck' });
-  const form = el('form', { class: 'iv-filters', onsubmit: (e) => { e.preventDefault(); S.setPref('vocabFlash', f); start(); } },
-    LID ? sel('iv-f-scope', 'Phạm vi', 'scope', [['lesson', 'Bài này'], ['all', 'Tất cả bài']]) : null,
-    sel('iv-f-status', 'Thẻ', 'status', [['all', 'Tất cả'], ['due', 'Đến hạn'], ['hard', 'Khó'], ['fav', 'Yêu thích']]),
+  const summary = el('summary', {}), box = el('details', { class: 'iv-filter-box' }, summary);
+  const paintSummary = () => { summary.textContent = 'Bộ lọc: ' + [f.scope === 'lesson' ? 'từ của bài này' : 'kho từ mọi bài', { all: 'tất cả thẻ', due: 'cần ôn', hard: 'chưa nhớ', fav: 'đánh sao' }[f.status], DIRS.find((d) => d[0] === f.dir)[1]].join(' · '); };
+  const form = el('form', { class: 'iv-filters', onsubmit: (e) => { e.preventDefault(); S.setPref('vocabFlash', f); box.open = false; start(); } },
+    LID ? sel('iv-f-scope', 'Phạm vi', 'scope', [['lesson', 'Từ của bài này'], ['all', 'Kho từ mọi bài']]) : null,
+    sel('iv-f-status', 'Thẻ', 'status', [['all', 'Tất cả'], ['due', 'Cần ôn'], ['hard', 'Chưa nhớ'], ['fav', 'Đánh sao']]),
     sel('iv-f-topic', 'Chủ đề', 'topic', [['', 'Mọi chủ đề'], ...topics.map((t) => [t, t])]),
     sel('iv-f-level', 'Mức tham khảo', 'level', [['', 'Mọi mức'], ['B1', 'B1'], ['B2', 'B2'], ['C1', 'C1']]),
     sel('iv-f-pos', 'Từ loại', 'pos', [['', 'Mọi từ loại'], ['N', 'Danh từ'], ['V', 'Động từ'], ['Adj', 'Tính từ']]),
     sel('iv-f-dir', 'Chiều thẻ', 'dir', DIRS.filter(([v]) => v !== 'listen' || SP.speechSupported())),
     el('label', { class: 'iv-filter iv-check' }, el('input', { type: 'checkbox', id: 'iv-f-shuffle', checked: f.shuffle, onchange: (e) => { f.shuffle = e.target.checked; } }), el('span', {}, 'Trộn thẻ')),
     el('button', { type: 'submit', class: 'btn btn-sm' }, 'Áp dụng'));
-  setView(crumbs('Flashcard'), el('section', { class: 'ie-card' }, el('h2', { class: 'iv-h2' }, 'Flashcard'), form, deckHost));
+  setView(crumbs('Flashcard'), el('section', { class: 'ie-card' }, el('h2', { class: 'iv-h2 ie-sr' }, 'Flashcard'), box, deckHost));
+  box.append(form);
 
   let queue = [], current = null, flipped = false, busy = false, sess = null, waitT = 0;
   onCleanup(() => clearInterval(waitT));
@@ -583,10 +628,10 @@ async function viewFlash() {
     return [...map.values()];
   }
   async function start() {
-    clearInterval(waitT);
+    clearInterval(waitT); paintSummary();
     const list = L.filterDeck(await entries(), cards, f);
     if (!list.length) {
-      fill(deckHost, el('div', { class: 'ie-alert ie-alert-warn' }, f.status === 'due' ? 'Chưa có thẻ nào đến hạn. Em có thể học tự do trong lúc chờ.' : 'Không có thẻ nào khớp bộ lọc.',
+      fill(deckHost, el('div', { class: 'ie-alert ie-alert-warn' }, ({ due: 'Chưa có thẻ nào đến hạn. Em có thể học tự do trong lúc chờ.', hard: 'Không có từ nào đang ở mục chưa nhớ.', fav: 'Em chưa đánh sao từ nào.' })[f.status] || 'Không có thẻ nào khớp bộ lọc.',
         el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn btn-sm', onclick: () => { f.status = 'all'; $('#iv-f-status').value = 'all'; start(); } }, 'Học tự do (tất cả thẻ)'))));
       return;
     }
@@ -605,7 +650,7 @@ async function viewFlash() {
     if (i < 0) {
       const at = Math.min(...queue.map((q) => q.notBefore));
       const tick = () => { const s = Math.max(0, Math.ceil((at - Date.now()) / 1000)); const t = $('.iv-wait-count', deckHost); if (t) t.textContent = s + ' giây'; if (s <= 0) next(); };
-      fill(deckHost, el('div', { class: 'ie-alert ie-alert-warn iv-wait' }, `Còn ${queue.length} thẻ “Again” sẽ quay lại lúc ${new Date(at).toLocaleTimeString('vi-VN')} (sau `, el('span', { class: 'iv-wait-count' }, ''), ').',
+      fill(deckHost, el('div', { class: 'ie-alert ie-alert-warn iv-wait' }, `Còn ${queue.length} thẻ “Quên” sẽ quay lại lúc ${new Date(at).toLocaleTimeString('vi-VN')} (sau `, el('span', { class: 'iv-wait-count' }, ''), ').',
         el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn btn-sm', onclick: () => { queue.forEach((q) => { q.notBefore = 0; }); next(); } }, 'Học luôn (tự do)'), el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: () => finish() }, 'Kết thúc phiên'))));
       tick(); waitT = setInterval(tick, 1000);
       return;
@@ -618,9 +663,9 @@ async function viewFlash() {
     switch (f.dir) {
       case 'vi_en': return [el('p', { class: 'iv-front-label' }, 'Từ tiếng Anh nào có nghĩa:'), el('p', { class: 'iv-front-main' }, w.meaningVi), el('p', { class: 'iv-pos' }, L.posLabel(w.pos))];
       case 'def': return [el('p', { class: 'iv-front-label' }, 'Từ nào khớp với diễn giải:'), el('p', { class: 'iv-front-main', lang: 'en' }, w.definitionEn), el('p', { class: 'iv-pos' }, L.posLabel(w.pos))];
-      case 'listen': return [el('p', { class: 'iv-front-label' }, 'Nghe và đoán từ:'), el('button', { type: 'button', class: 'btn iv-listen', onclick: (ev) => { ev.stopPropagation(); SP.speak(w.audio && w.audio.text || w.lemma); } }, '🔊 Nghe'), el('p', { class: 'iv-pos' }, L.posLabel(w.pos))];
+      case 'listen': return [el('p', { class: 'iv-front-label' }, 'Nghe và đoán từ:'), el('button', { type: 'button', class: 'btn iv-listen', onclick: (ev) => { ev.stopPropagation(); say(wordAudio(w)); } }, '🔊 Nghe'), el('p', { class: 'ie-muted ie-small' }, 'Không nghe được thì em lật thẻ để xem từ.'), el('p', { class: 'iv-pos' }, L.posLabel(w.pos))];
       default: return [el('p', { class: 'iv-front-label' }, 'Nghĩa của từ:'), el('p', { class: 'iv-front-main', lang: 'en' }, w.lemma), el('p', { class: 'iv-pos' }, [w.pos, w.ipaGB].filter(Boolean).join(' · ')),
-        speakBtn(w.audio && w.audio.text || w.lemma)];
+        speakBtn(wordAudio(w))];
     }
   }
   function draw() {
@@ -628,22 +673,23 @@ async function viewFlash() {
     const c = card(w.id);
     const done = Object.keys(sess.reviewed).length;
     const preview = (r) => { const n = nextReview(pick(c), r, cfg.intervalMinutes, Date.now()); return fmtIn(n.dueAt - Date.now()); };
-    const rateBtns = el('div', { class: 'iv-rate4', role: 'group', 'aria-label': 'Đánh giá mức nhớ' }, L.RATINGS.map((r, k) =>
-      el('button', { type: 'button', class: 'btn btn-sm iv-r-' + r, 'data-rate': r, onclick: () => rate(r) }, el('span', {}, `${k + 1}. ${({ again: 'Again', hard: 'Hard', good: 'Good', easy: 'Easy' })[r]}`), el('small', {}, preview(r)))));
+    const rateBtns = el('div', { class: 'iv-rate4 iv-thumb', role: 'group', 'aria-label': 'Đánh giá mức nhớ' }, L.RATINGS.map((r, k) =>
+      el('button', { type: 'button', class: 'btn btn-sm iv-r-' + r, 'data-rate': r, onclick: () => rate(r) }, el('span', {}, `${k + 1}. ${({ again: 'Quên', hard: 'Khó', good: 'Nhớ', easy: 'Dễ' })[r]}`), el('small', {}, preview(r)))));
     const cardEl = el('div', { class: 'iv-flash' + (flipped ? ' is-flipped' : ''), tabindex: 0, role: 'button', 'aria-label': flipped ? 'Mặt sau thẻ' : 'Mặt trước thẻ. Chạm hoặc nhấn Space để lật', 'aria-pressed': flipped ? 'true' : 'false',
       onclick: (ev) => { if (ev.target.closest('button,a')) return; flip(); } },
       el('div', { class: 'iv-face iv-front', hidden: flipped }, front(e)),
-      flipped ? el('div', { class: 'iv-face iv-back', 'aria-live': 'polite' }, wordHead(w), el('div', { class: 'ie-btn-row' }, speakBtn(w.audio && w.audio.text || w.lemma)), wordDetails(w, e.item, { lessons: e.lessons })) : null);
+      flipped ? el('div', { class: 'iv-face iv-back', 'aria-live': 'polite' }, wordHead(w), el('div', { class: 'ie-btn-row' }, speakBtn(wordAudio(w))), wordDetails(w, e.item, { lessons: e.lessons })) : null);
     let sx = null;
     cardEl.addEventListener('pointerdown', (ev) => { sx = ev.clientX; });
-    cardEl.addEventListener('pointerup', (ev) => { if (sx != null && Math.abs(ev.clientX - sx) > 60) { ev.preventDefault(); flip(); } sx = null; });
+    cardEl.addEventListener('pointerup', (ev) => { if (sx != null && Math.abs(ev.clientX - sx) > 60 && !String(getSelection())) { ev.preventDefault(); flip(); } sx = null; });
     fill(deckHost,
       el('p', { class: 'iv-progress' }, `Đã đánh giá ${done}/${sess.total} · còn ${queue.length + 1} thẻ trong hàng`, c.dueAt ? el('span', { class: 'ie-muted ie-small' }, ' · lịch cũ: ' + fmtDate(new Date(c.dueAt).toISOString())) : null),
       cardEl,
       el('div', { class: 'ie-btn-row iv-flash-tools' },
-        el('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: flip }, flipped ? 'Xem mặt trước' : 'Lật thẻ'),
+        flipped ? el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: flip }, 'Xem mặt trước') : null,
         favBtn(w.id, e.lessonId || LID), el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: () => finish() }, 'Kết thúc phiên')),
-      flipped ? rateBtns : el('p', { class: 'ie-muted ie-small' }, 'Lật thẻ để đánh giá. Phím: Space lật · S lưu sao · P phát âm · 1–4 đánh giá sau khi lật.'));
+      flipped ? rateBtns : el('div', { class: 'iv-thumb' }, el('button', { type: 'button', class: 'btn iv-flip', onclick: flip }, 'Lật thẻ')),
+      el('p', { class: 'ie-muted ie-small iv-keys' }, 'Phím: Space lật · S lưu sao · P phát âm · 1–4 đánh giá sau khi lật.'));
   }
   function flip() { SP.stop(); flipped = !flipped; draw(); const t = $('.iv-flash', deckHost); if (t) t.focus(); }
   async function rate(r) {
@@ -671,15 +717,18 @@ async function viewFlash() {
     }
     queue = []; current = null;
     const rt = sess ? sess.ratings : { again: 0, hard: 0, good: 0, easy: 0 };
-    fill(deckHost, el('div', { class: 'ie-alert ie-alert-ok' }, `Kết thúc phiên: ${Object.keys(sess ? sess.reviewed : {}).length} thẻ đã đánh giá (Again ${rt.again} · Hard ${rt.hard} · Good ${rt.good} · Easy ${rt.easy}).`),
+    fill(deckHost, el('div', { class: 'ie-alert ie-alert-ok' }, `Kết thúc phiên: ${Object.keys(sess ? sess.reviewed : {}).length} thẻ đã đánh giá (Quên ${rt.again} · Khó ${rt.hard} · Nhớ ${rt.good} · Dễ ${rt.easy}).`),
       el('div', { class: 'ie-btn-row' }, el('button', { type: 'button', class: 'btn btn-sm', onclick: start }, 'Học phiên mới'), el('a', { class: 'btn btn-sm btn-ghost', href: LID ? overviewHref() : 'vocab.html' }, 'Về tổng quan')));
   }
   const keyHandler = (ev) => {
-    if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey || isTyping(ev.target) || document.querySelector('dialog[open]') || !current) return;
+    if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey || isTyping(ev.target) || ev.repeat || document.querySelector('dialog[open]') || !current) return;
     const k = ev.key.toLowerCase();
-    if (ev.key === ' ' || k === 'spacebar') { if (ev.target.closest && ev.target.closest('button,a') && !ev.target.classList.contains('iv-flash')) return; flip(); }
+    // Space/Enter trên nút, liên kết, mục mở bộ lọc: để trình duyệt tự kích hoạt đúng một lần.
+    const onCtl = ev.target.closest && ev.target.closest('button,a,summary');
+    if (ev.key === ' ' || k === 'spacebar') { if (onCtl) return; flip(); }
+    else if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('iv-flash')) flip();
     else if (k === 's') { const b = $('.iv-fav', deckHost); if (b) b.click(); }
-    else if (k === 'p') { if (f.dir === 'en_vi' || f.dir === 'listen' || flipped) SP.speak(current.e.word.audio && current.e.word.audio.text || current.e.word.lemma); }
+    else if (k === 'p') { if (f.dir === 'en_vi' || f.dir === 'listen' || flipped) say(wordAudio(current.e.word)); }
     else if (/^[1-4]$/.test(k) && flipped) rate(L.RATINGS[Number(k) - 1]);
     else return;
     ev.preventDefault();
@@ -716,7 +765,7 @@ async function viewBank() {
     const rows = ids.filter((w) => {
       const c = cards.get(w), d = dict[w];
       if (qq && !(d.lemma.toLowerCase().includes(qq) || d.meaningVi.toLowerCase().includes(qq))) return false;
-      return filter === 'all' || (filter === 'seen' ? L.isSeen(c) : filter === 'learning' ? L.isLearning(c) : filter === 'mastered' ? L.isMastered(c) : filter === 'due' ? L.isDue(c, now) : filter === 'fav' ? c && c.fav : true);
+      return filter === 'all' || (filter === 'seen' ? L.isSeen(c) : filter === 'learning' ? L.isLearning(c) : filter === 'mastered' ? L.isMastered(c) : filter === 'due' ? L.isDue(c, now) : filter === 'fav' ? c && c.fav : filter === 'hard' ? L.isHard(c) : true);
     }).sort((a, b) => dict[a].lemma.localeCompare(dict[b].lemma) || a.localeCompare(b));
     fill(list, el('p', { class: 'ie-muted ie-small' }, `${rows.length} mục`),
       el('div', { class: 'ie-table-wrap', role: 'region', tabindex: 0, 'aria-label': 'Danh sách mục từ' }, el('table', { class: 'ie-type-table iv-bank' },
@@ -739,7 +788,7 @@ async function viewBank() {
     el('section', { class: 'ie-card' },
       el('h2', { class: 'iv-h2' }, 'Kho từ vựng của ' + profile.name),
       el('p', { class: 'ie-muted' }, `${total} lượt từ trong ${lessons.length} bài, gộp thành ${ids.length} mục riêng theo nghĩa và từ loại (một từ nhiều nghĩa hoặc khác từ loại là các mục khác nhau).`),
-      el('dl', { class: 'ie-stat-grid iv-stats' }, stat('Tổng mục riêng', ids.length), stat('Đã gặp', st.seen), stat('Đang học', st.learning), stat('Thành thạo', st.mastered), stat('Cần ôn hôm nay', st.dueToday), stat('Yêu thích', st.fav)),
+      el('dl', { class: 'ie-stat-grid iv-stats' }, stat('Tổng mục riêng', ids.length), stat('Đã gặp', st.seen), stat('Đang học', st.learning), stat('Thành thạo', st.mastered), stat('Cần ôn hôm nay', st.dueToday), stat('Đánh sao', st.fav)),
       el('div', { class: 'ie-btn-row' }, el('a', { class: 'btn', href: 'vocab.html?mode=flash&status=due' }, `Ôn thẻ đến hạn (${st.due})`), el('a', { class: 'btn btn-outline', href: 'vocab.html?mode=flash' }, 'Flashcard mọi bài')),
       el('h3', { class: 'ie-h3' }, 'Từ vựng theo bài'),
       el('ul', { class: 'iv-lesson-links' }, idx.lessons.map((l) => {
@@ -750,7 +799,7 @@ async function viewBank() {
       el('div', { class: 'iv-bank-tools' },
         el('label', { class: 'iv-filter' }, el('span', {}, 'Tìm'), el('input', { class: 'ie-input ie-input-sm', type: 'search', id: 'iv-bank-q', placeholder: 'từ hoặc nghĩa', oninput: (e) => { q = e.target.value; drawList(); } })),
         el('label', { class: 'iv-filter' }, el('span', {}, 'Lọc'), el('select', { class: 'ie-input ie-input-sm', id: 'iv-bank-f', onchange: (e) => { filter = e.target.value; drawList(); } },
-          [['all', 'Tất cả'], ['seen', 'Đã gặp'], ['learning', 'Đang học'], ['mastered', 'Thành thạo'], ['due', 'Cần ôn'], ['fav', 'Yêu thích']].map(([v, t]) => el('option', { value: v }, t))))),
+          [['all', 'Tất cả'], ['seen', 'Đã gặp'], ['learning', 'Đang học'], ['mastered', 'Thành thạo'], ['due', 'Cần ôn'], ['hard', 'Chưa nhớ'], ['fav', 'Đánh sao']].map(([v, t]) => el('option', { value: v }, t))))),
       list),
     el('p', {}, el('a', { href: 'reading.html' }, '← Về IELTS Reading')));
   drawList();

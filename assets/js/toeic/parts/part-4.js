@@ -706,6 +706,7 @@
           percent: Math.round((correct / scored.length) * 1000) / 10
         };
       }
+      if (App.ToeicSubmit && App.ToeicSubmit.stampOwner) App.ToeicSubmit.stampOwner(att, draft, readHistory()[att.testId]);
       const saved = saveAttempt(att);
       submitted = true;
       removeKey(key);

@@ -58,17 +58,38 @@
     toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
   }
 
+  /** Chạm nhanh hai lần vào nút của hộp thoại: hộp thoại đóng ở lần đầu, bỏ lần thứ hai để không bấm nhầm thứ nằm phía sau. */
+  function dropSecondTap(e) {
+    if (!e || !e.detail) return;   // bấm bằng bàn phím
+    const drop = (x) => { if (!x.target.closest("dialog, .modal") && Math.hypot(x.clientX - e.clientX, x.clientY - e.clientY) < 30) { x.preventDefault(); x.stopPropagation(); } };
+    document.addEventListener("click", drop, true);
+    setTimeout(() => document.removeEventListener("click", drop, true), 400);
+  }
   function modal({ title, body, confirmText = "Đồng ý", cancelText = "Hủy" }) {
     return new Promise((resolve) => {
-      const close = (val) => { backdrop.remove(); document.removeEventListener("keydown", onKey); resolve(val); };
-      const onKey = (e) => { if (e.key === "Escape") close(false); };
-      const okBtn = el("button", { class: "btn", onclick: () => close(true) }, confirmText);
-      const backdrop = el("div", { class: "modal-backdrop", onclick: (e) => { if (e.target === backdrop) close(false); } },
-        el("div", { class: "modal", role: "dialog", "aria-modal": "true" },
+      const opener = document.activeElement, openedAt = Date.now();
+      const close = (val) => {
+        backdrop.remove();
+        document.removeEventListener("keydown", onKey);
+        // Trả focus về nút đã mở hộp thoại (nếu nút còn trên trang) để người dùng bàn phím không bị rơi về đầu trang.
+        if (opener && opener !== document.body && opener.isConnected) opener.focus({ preventScroll: true });
+        resolve(val);
+      };
+      const onKey = (e) => {
+        if (e.key === "Escape") return close(false);
+        if (e.key !== "Tab") return;
+        const f = [...backdrop.querySelectorAll("a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex='0']")].filter((x) => x.getClientRects().length);
+        const first = f[0], last = f[f.length - 1], at = document.activeElement;
+        if (!backdrop.contains(at) || (e.shiftKey ? at === first : at === last)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      };
+      const okBtn = el("button", { class: "btn", onclick: (e) => { dropSecondTap(e); close(true); } }, confirmText);
+      const backdrop = el("div", { class: "modal-backdrop", // Lần bấm thứ hai của cú nhấp đúp vào nút mở rơi trúng nền: không coi là bấm ra ngoài để đóng.
+        onclick: (e) => { if (e.target === backdrop && Date.now() - openedAt > 400) close(false); } },
+        el("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-label": title },
           el("h3", {}, title),
           body,
           el("div", { class: "btn-row", style: "justify-content:flex-end;margin-top:16px" },
-            cancelText ? el("button", { class: "btn btn-ghost", onclick: () => close(false) }, cancelText) : null,
+            cancelText ? el("button", { class: "btn btn-ghost", onclick: (e) => { dropSecondTap(e); close(false); } }, cancelText) : null,
             okBtn
           )
         )

@@ -6,13 +6,14 @@
  * Luồng: chọn buổi → chọn dạng đề → nhập họ tên/lớp → bốc đề ngẫu nhiên → làm bài → nộp → kết quả chi tiết.
  * Trình duyệt chỉ có dữ liệu đề (de_bai.json). Đáp án và chấm điểm nằm ở Apps Script (sheet DAP_AN);
  * kết quả từng câu chỉ được trả về sau khi bài đã được ghi vào Google Spreadsheet.
+ * Câu trả lời nằm trong draft.answers theo mã câu; mỗi trang chỉ vẽ một phần câu, nộp bài luôn lấy từ draft.
  */
 (function () {
   "use strict";
 
   // Trình duyệt có thể còn giữ bản cũ của common.js/config.js (bộ nhớ đệm) sau khi website cập nhật.
   // Khi đó báo học sinh tải lại trang thay vì đứng ở "Đang tải...".
-  if (!window.App || !window.App.Courses || !window.SITE_CONFIG || !window.SITE_CONFIG.COURSES) {
+  if (!window.App || !window.App.Courses || !window.App.LessonStore || !window.ReviewNav || !window.SITE_CONFIG || !window.SITE_CONFIG.COURSES) {
     const box = document.getElementById("root");
     if (box) box.innerHTML = '<div class="card center"><h1 style="font-size:1.3rem">Website vừa được cập nhật</h1>' +
       '<p class="muted">Em vui lòng tải lại trang (nhấn Ctrl + F5, hoặc kéo xuống để tải lại trên điện thoại).</p>' +
@@ -20,7 +21,7 @@
     return;
   }
 
-  const { el, toast, modal, uid, storageAvailable, Course, Courses } = window.App;
+  const { el, toast, modal, uid, storageAvailable, Course, Courses, LessonStore } = window.App;
   const CFG = window.SITE_CONFIG || {};
   const RESOLVED = Courses.resolve();          // khóa học hiện tại (?course=... hoặc mặc định)
   const COURSE = RESOLVED.ok ? RESOLVED.course : {};
@@ -31,6 +32,7 @@
   const MAXLEN = { multiple_choice: 1, fill_blank: CFG.MAX_FILL_LENGTH || 200, translation: CFG.MAX_TRANSLATION_LENGTH || 1000 };
   const CAN_STORE = storageAvailable();
   const root = document.getElementById("root");
+  const PAGE_SIZE = { multiple_choice: 10, fill_blank: 10, translation: 5 };
 
   const lessonId = decodeURIComponent((location.hash.slice(1) || new URLSearchParams(location.search).get("buoi") || "").trim());
   // Khóa lưu tạm gồm mã khóa học + mã buổi: B01 của hai khóa khác nhau không bao giờ dùng chung.
@@ -68,7 +70,11 @@
         localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
         const s = document.getElementById("saveStatus");
         if (s) s.textContent = "Đã lưu tạm lúc " + new Date(draft.savedAt).toLocaleTimeString("vi-VN");
-      } catch (e) { /* bộ nhớ đầy */ }
+        if (s) s.classList.remove("is-error");
+      } catch (e) {
+        const s = document.getElementById("saveStatus");
+        if (s) { s.textContent = "Chưa lưu được trên máy này (bộ nhớ đầy hoặc bị chặn). Em đừng đóng trang trước khi nộp."; s.classList.add("is-error"); }
+      }
     };
     clearTimeout(saveTimer);
     if (immediate) write(); else saveTimer = setTimeout(write, 400);
@@ -104,12 +110,19 @@
     document.title = lessonName() + " – Học TIẾNG ANH cùng thầy Trần Bằng";
 
     const saved = readResult();
-    if (saved) return renderResult(saved);
+    const wantsDraft = new URLSearchParams(location.search).get("tiep") === "1" && !!LessonStore.draft(COURSE.ID, lessonId);
+    if (saved && !wantsDraft && !new URLSearchParams(location.search).get("xem")) return renderResult(saved);
 
     if (!entry.available) return renderUnavailable(entry.reasons);
     const res = await Course.loadLesson(entry, COURSE);
     if (!res.ok) return renderUnavailable(res.reasons);
     lesson = res.lesson;
+    // ?xem=<mã lượt>: mở lại một lượt đã nộp của chính hồ sơ đang dùng (từ trang Việc học của tôi). Không tạo lượt mới.
+    const me = LessonStore.active(), seeId = new URLSearchParams(location.search).get("xem");
+    const seen = me && seeId ? LessonStore.attempts(COURSE.ID, lessonId, me.id).find((a) => a.attemptId === seeId && a.items) : null;
+    if (seen) return renderResult(viewOf(seen, me), true);
+    const existing = new URLSearchParams(location.search).get("tiep") === "1" && readDraft();
+    if (existing) { draft = existing; return renderQuiz(true); }
     renderIntro();
   }
 
@@ -160,7 +173,7 @@
         el("strong", {}, "Em có bài làm chưa nộp trên máy này"),
         el("div", {}, `${existing.student.name} – ${existing.student.className} · ${f.label} · Mã đề ${existing.attemptCode}${when ? " · lưu lúc " + when : ""}`),
         el("div", { class: "btn-row", style: "margin-top:10px" },
-          el("button", { class: "btn", onclick: () => { draft = existing; renderQuiz(); } }, "Tiếp tục làm bài"),
+          el("button", { class: "btn", onclick: () => { draft = existing; renderQuiz(true); } }, "Tiếp tục làm bài"),
           el("button", { class: "btn btn-ghost", onclick: async () => {
             const ok = await modal({ title: "Bỏ bài đang làm?", body: el("p", {}, "Bài làm chưa nộp sẽ bị xóa khỏi máy này. Em có thể tạo đề mới ngay sau đó."), confirmText: "Bỏ bài này", cancelText: "Không" });
             if (ok) { clearDraft(); renderIntro(); }
@@ -191,8 +204,33 @@
           TYPES.map((t) => `${lesson.counts[t]} ${INFO[t].short}`).join(", ") + ".") : null,
         existing ? el("p", { class: "muted", style: "font-size:.9rem" }, "Em cần nộp hoặc bỏ bài đang làm trước khi tạo đề mới.") : null,
         cards),
+      historyCard(),
       el("div", {}, el("a", { href: LIST_PAGE }, "← Về danh sách buổi học"))
     );
+  }
+
+  /** Các lượt đã nộp trên máy này của học sinh đang dùng (chỉ xem lại, không gửi gì). */
+  function historyCard() {
+    const me = LessonStore.active();
+    const list = me ? LessonStore.attempts(COURSE.ID, lessonId, me.id).slice().reverse() : [];
+    if (!list.length) return "";
+    return el("div", { class: "card" },
+      el("h2", { class: "lx-h2" }, "Bài đã nộp trên máy này"),
+      el("p", { class: "muted lx-small" }, `Học sinh: ${me.name} · ${me.className}`),
+      el("ul", { class: "lx-history" }, list.map((a) => {
+        const p = a.scores.provisional;
+        return el("li", {},
+          el("span", {}, el("strong", {}, a.formatLabel), " · " + new Date(a.submittedAt).toLocaleString("vi-VN"),
+            el("br"), p.total ? `Điểm tạm tính ${p.correct}/${p.total}` : "Chưa có điểm tạm tính", a.scores.pending ? ` · ${a.scores.pending} câu chờ giáo viên` : ""),
+          a.items ? el("button", { class: "btn btn-sm btn-outline", type: "button", onclick: () => renderResult(viewOf(a, me), true) }, "Xem lại") : null);
+      })));
+  }
+  /** Dựng lại trang kết quả từ một lượt đã lưu: ghép với đề hiện có theo mã câu. */
+  function viewOf(a, me) {
+    return Object.assign({}, a, {
+      courseId: COURSE.ID, courseTitle: COURSE.TITLE || "", lessonId, lessonTitle: lessonName(), receivedAt: a.submittedAt, student: me,
+      items: a.items.filter((it) => lesson.byId[it.id]).map((it) => Object.assign({ prompt: lesson.byId[it.id].prompt, options: lesson.byId[it.id].options || null }, it))
+    });
   }
 
   // ================= Nhập họ tên + lớp (giữ quy trình cũ) =================
@@ -238,6 +276,7 @@
     catch (e) { return modal({ title: "Không tạo được đề", body: el("p", {}, e.message), confirmText: "Đóng", cancelText: null }); }
     const attemptId = uid();
     const short = { de30: "D30", de50: "D50", full: "FULL" }[format.id] || format.id.toUpperCase();
+    LessonStore.use(student);
     draft = {
       version: 1, courseId: COURSE.ID || "", lessonId, format: format.id,
       attemptId,
@@ -254,188 +293,191 @@
   const allIds = () => TYPES.flatMap((t) => draft.drawn[t]);
   const isAnswered = (id) => typeof draft.answers[id] === "string" && draft.answers[id].trim() !== "";
 
-  function renderQuiz() {
+  /** resume: mở lại bài dở thì tới câu vừa làm, hoặc câu trống đầu tiên. */
+  function renderQuiz(resume) {
     root.innerHTML = "";
-    window.scrollTo(0, 0);
     const format = fmtById(draft.format);
     const parts = TYPES.filter((t) => draft.drawn[t].length);
-    if (!parts.includes(draft.currentPart)) draft.currentPart = parts[0];
     const total = allIds().length;
+    const partOf = (id) => parts.find((t) => draft.drawn[t].includes(id));
+    const page = {};                                  // trang đang mở của từng phần
+    parts.forEach((t) => { page[t] = 0; });
+    if (!parts.includes(draft.currentPart)) draft.currentPart = parts[0];
+    const pageCount = (t) => (draft.viewAll ? 1 : Math.ceil(draft.drawn[t].length / PAGE_SIZE[t]));
+    const idsOn = (t) => (draft.viewAll ? draft.drawn[t] : draft.drawn[t].slice(page[t] * PAGE_SIZE[t], (page[t] + 1) * PAGE_SIZE[t]));
+    const rangeText = (t, p) => { const a = p * PAGE_SIZE[t] + 1, b = Math.min(draft.drawn[t].length, a + PAGE_SIZE[t] - 1); return a === b ? "Câu " + a : `Câu ${a}–${b}`; };
 
-    const tabs = el("div", { class: "tabs", role: "tablist" });
-    const tabRefs = {}, sections = {};
-    parts.forEach((t) => {
+    const tabRefs = {};
+    const tabs = el("div", { class: "tabs lx-tabs", role: "tablist", "aria-label": "Các phần của đề", style: `grid-template-columns:repeat(${parts.length},1fr)` }, parts.map((t) => {
       const sub = el("small", {}), bar = el("div", {});
-      const tab = el("button", { class: "tab", type: "button", role: "tab", onclick: () => switchPart(t) },
-        el("strong", {}, INFO[t].part), el("small", {}, INFO[t].label), el("div", {}, sub), el("div", { class: "progress" }, bar));
-      tabs.append(tab);
+      const tab = el("button", { class: "tab", type: "button", role: "tab", id: "lx-tab-" + t, "aria-controls": "lx-panel", onclick: () => go(t, page[t]) },
+        el("strong", {}, INFO[t].part, el("span", { class: "lx-tab-name" }, " · " + INFO[t].label)), sub, el("div", { class: "progress" }, bar));
       tabRefs[t] = { tab, sub, bar };
-      sections[t] = buildSection(t);
+      return tab;
+    }));
+    tabs.addEventListener("keydown", (e) => {
+      const i = parts.indexOf(draft.currentPart), n = parts.length, j = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); go(parts[j], page[parts[j]]); tabRefs[parts[j]].tab.focus();
     });
 
     const overall = el("strong", {});
-    const overallBar = el("div", {});
-    const submitTop = el("button", { class: "btn btn-sm", type: "button", onclick: confirmSubmit }, "Nộp bài");
+    const paletteBtns = {};
+    const palettes = {};
+    parts.forEach((t) => {
+      palettes[t] = el("div", { class: "palette" }, draft.drawn[t].map((id, i) => (paletteBtns[id] = el("button", { type: "button", onclick: () => goTo(id) }, String(i + 1)))));
+    });
+    const paletteBox = el("div", {});
+    const paletteWrap = el("details", { class: "lx-palette", open: window.matchMedia("(min-width: 761px)").matches },
+      el("summary", {}, "Bảng số câu"), paletteBox,
+      el("div", { class: "legend" },
+        el("span", {}, el("i", { style: "background:var(--red)" }), "Đã trả lời"),
+        el("span", {}, el("i", { style: "background:#fff;border:1.5px solid #cfd2d8" }), "Chưa trả lời"),
+        el("span", {}, el("i", { style: "background:#f59e0b;border-radius:50%" }), "Chưa chắc")));
+    const allBtn = el("button", { type: "button", class: "lx-link", onclick: () => { const id = firstVisible(); draft.viewAll = !draft.viewAll; saveDraft(); goTo(id, true); } });
+    const heading = el("h2", { class: "lx-h2", tabindex: "-1" });
+    const guide = el("p", { class: "muted lx-small" });
+    const list = el("div", {});
+    const pager = el("div", { class: "quiz-actions lx-pager" });
+    const panel = el("section", { class: "card", id: "lx-panel", role: "tabpanel" }, el("div", { class: "lx-part-head" }, heading, allBtn), guide, paletteWrap, list, pager);
+    const top = el("div", { class: "quiz-top" },
+      el("div", { class: "overall" }, el("div", { class: "overall-text" }, overall),
+        el("button", { class: "btn btn-sm", type: "button", onclick: () => confirmSubmit(goTo) }, "Nộp bài")),
+      tabs);
 
     root.append(
-      el("div", { class: "card" },
-        el("div", { class: "topic-code" }, (COURSE.TITLE ? COURSE.TITLE + " · " : "") + "Buổi " + String(entry.number).padStart(2, "0") + " · " + format.label),
-        el("h1", { style: "font-size:1.25rem;margin:2px 0 6px" }, entry.title),
-        el("div", { class: "muted", style: "font-size:.9rem" },
-          "Học sinh: ", el("strong", {}, draft.student.name), " · Lớp: ", el("strong", {}, draft.student.className),
-          " · Mã đề: ", el("strong", {}, draft.attemptCode))),
-      el("div", { class: "quiz-top" },
-        el("div", { class: "overall" },
-          el("div", { class: "overall-text" }, overall, el("div", { class: "progress" }, overallBar)),
-          submitTop),
-        tabs),
-      ...parts.map((t) => sections[t].node),
-      el("div", { class: "save-status", id: "saveStatus" },
-        draft.savedAt ? "Đã lưu tạm lúc " + new Date(draft.savedAt).toLocaleTimeString("vi-VN") : "")
-    );
+      el("div", { class: "lx-head" },
+        el("h1", {}, lessonName()),
+        el("p", { class: "muted lx-small" }, `${COURSE.TITLE ? COURSE.TITLE + " · " : ""}${format.label} · ${draft.student.name} · ${draft.student.className} · Mã đề ${draft.attemptCode}`)),
+      top, panel,
+      el("div", { class: "save-status", id: "saveStatus", role: "status" }, draft.savedAt ? "Đã lưu tạm lúc " + new Date(draft.savedAt).toLocaleTimeString("vi-VN") : ""));
 
-    function refresh(only) {
+    function refresh() {
       let done = 0;
       parts.forEach((t) => {
-        const ids = draft.drawn[t];
-        const n = ids.filter(isAnswered).length;
+        const ids = draft.drawn[t], n = ids.filter(isAnswered).length;
         done += n;
-        if (only && only !== t) return;
-        tabRefs[t].sub.textContent = `Đã trả lời ${n}/${ids.length} câu`;
-        tabRefs[t].bar.style.width = (ids.length ? (n / ids.length) * 100 : 0) + "%";
-        sections[t].progress.textContent = `Đã trả lời ${n}/${ids.length} câu`;
-        sections[t].refreshPalette();
+        tabRefs[t].sub.textContent = `${n}/${ids.length}`;
+        tabRefs[t].tab.setAttribute("aria-label", `${INFO[t].part}, ${INFO[t].label}, đã trả lời ${n}/${ids.length} câu`);
+        tabRefs[t].bar.style.width = (n / ids.length) * 100 + "%";
+        ids.forEach((id, i) => {
+          const b = paletteBtns[id], has = isAnswered(id), flag = !!draft.flags[id];
+          b.classList.toggle("answered", has); b.classList.toggle("flagged", flag);
+          b.setAttribute("aria-label", `Câu ${i + 1}, ${has ? "đã trả lời" : "chưa trả lời"}${flag ? ", chưa chắc" : ""}`);
+        });
       });
       overall.textContent = `Đã trả lời ${done}/${total} câu`;
-      overallBar.style.width = (total ? (done / total) * 100 : 0) + "%";
     }
 
-    function switchPart(t) {
+    /** Vẽ một trang của một phần. Câu trả lời luôn đọc từ draft nên đổi trang, đổi tab không mất gì. */
+    function go(t, p) {
       draft.currentPart = t;
-      parts.forEach((p) => {
-        const active = p === t;
-        tabRefs[p].tab.classList.toggle("active", active);
-        tabRefs[p].tab.setAttribute("aria-selected", active);
-        sections[p].node.classList.toggle("hidden", !active);
-      });
+      page[t] = Math.max(0, Math.min(p, pageCount(t) - 1));
+      parts.forEach((x) => { const on = x === t; tabRefs[x].tab.classList.toggle("active", on); tabRefs[x].tab.setAttribute("aria-selected", String(on)); tabRefs[x].tab.tabIndex = on ? 0 : -1; });
+      panel.setAttribute("aria-labelledby", "lx-tab-" + t);
+      heading.textContent = INFO[t].label + (pageCount(t) > 1 ? " · " + rangeText(t, page[t]) : "");
+      guide.textContent = lesson.instructions[t] || "";
+      allBtn.textContent = draft.viewAll ? "Chia trang" : "Xem tất cả";
+      allBtn.hidden = !draft.viewAll && pageCount(t) < 2;
+      paletteBox.replaceChildren(palettes[t]);
+      const shown = idsOn(t);
+      Object.entries(paletteBtns).forEach(([id, b]) => b.classList.toggle("lx-on-page", !draft.viewAll && shown.includes(id)));
+      list.replaceChildren(...shown.map((id) => questionNode(t, id, draft.drawn[t].indexOf(id) + 1)));
+      const i = parts.indexOf(t), last = page[t] >= pageCount(t) - 1;
+      const prev = page[t] > 0 ? [rangeText(t, page[t] - 1), () => turn(t, page[t] - 1)] : i > 0 ? [INFO[parts[i - 1]].part, () => turn(parts[i - 1], pageCount(parts[i - 1]) - 1)] : null;
+      const next = !last ? [rangeText(t, page[t] + 1), () => turn(t, page[t] + 1)] : parts[i + 1] ? [INFO[parts[i + 1]].part, () => turn(parts[i + 1], 0)] : null;
+      pager.replaceChildren(
+        prev ? el("button", { class: "btn btn-ghost", type: "button", onclick: prev[1] }, "← " + prev[0]) : el("span", {}),
+        pageCount(t) > 1 ? el("span", { class: "lx-page" }, `Trang ${page[t] + 1}/${pageCount(t)}`) : "",
+        next ? el("button", { class: "btn btn-outline", type: "button", onclick: next[1] }, next[0] + " →") : el("button", { class: "btn", type: "button", onclick: () => confirmSubmit(goTo) }, "Nộp bài"));
       saveDraft();
     }
+    /** Sang trang bằng nút: về đầu phần câu và đưa focus tới tiêu đề. */
+    function turn(t, p) { go(t, p); scrollBelowBar(panel); heading.focus({ preventScroll: true }); }
+    function scrollBelowBar(node) {
+      const bar = top.getBoundingClientRect().height + (parseFloat(getComputedStyle(top).top) || 0);
+      window.scrollTo(0, Math.max(0, window.scrollY + node.getBoundingClientRect().top - bar - 8));
+    }
+    function goTo(id, keepFocus) {
+      const t = partOf(id);
+      go(t, draft.viewAll ? 0 : Math.floor(draft.drawn[t].indexOf(id) / PAGE_SIZE[t]));
+      const node = document.getElementById("q-" + id);
+      scrollBelowBar(node);
+      const f = node.querySelector(".choices input:checked, .choices input, input.input, textarea");
+      if (f && !keepFocus) f.focus({ preventScroll: true });
+    }
+    const firstVisible = () => { const lim = top.getBoundingClientRect().bottom; const n = [...list.children].find((x) => x.getBoundingClientRect().bottom > lim) || list.firstChild; return n.id.slice(2); };
 
-    function buildSection(t) {
-      const ids = draft.drawn[t];
-      const progress = el("div", { style: "font-weight:700" });
-      const palette = el("div", { class: "palette" });
-      const paletteBtns = {}, qNodes = {};
-      const list = el("div", {});
-
-      ids.forEach((id, i) => {
-        const q = lesson.byId[id];
-        const num = i + 1;
-        const pb = el("button", { type: "button", title: "Câu " + num, onclick: () => qNodes[id].scrollIntoView({ behavior: "smooth", block: "start" }) }, String(num));
-        paletteBtns[id] = pb;
-        palette.append(pb);
-
-        const flag = el("input", { type: "checkbox" });
-        flag.checked = !!draft.flags[id];
-        const qNode = el("div", { class: "q" + (flag.checked ? " is-flagged" : ""), id: "q-" + id });
-        flag.addEventListener("change", () => {
-          if (flag.checked) draft.flags[id] = true; else delete draft.flags[id];
-          qNode.classList.toggle("is-flagged", flag.checked);
-          refresh(t); saveDraft();
-        });
-        qNode.append(el("div", { class: "q-head" },
-          el("div", { class: "q-text" }, el("span", { class: "q-num" }, "Câu " + num + "."), q.prompt),
-          el("label", { class: "flag", title: "Đánh dấu để xem lại" }, flag, "Chưa chắc")));
-
-        if (t === "multiple_choice") {
-          const choices = el("div", { class: "choices", role: "radiogroup" });
-          const labels = [];
-          q.options.forEach((o) => {
-            const radio = el("input", { type: "radio", name: "ans-" + id, value: o.id });
-            radio.checked = draft.answers[id] === o.id;
-            const lab = el("label", { class: "choice" + (radio.checked ? " selected" : "") }, radio, el("b", {}, o.id + "."), el("span", {}, o.text));
-            radio.addEventListener("change", () => {
-              draft.answers[id] = o.id;
-              labels.forEach((l) => l.classList.toggle("selected", l === lab));
-              refresh(t); saveDraft();
-            });
-            labels.push(lab);
-            choices.append(lab);
-          });
-          qNode.append(choices);
-        } else {
-          const max = MAXLEN[t];
-          const input = t === "fill_blank"
-            ? el("input", { class: "input", type: "text", maxlength: max, autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: "Nhập đáp án" })
-            : el("textarea", { class: "input", maxlength: max, placeholder: "Nhập câu dịch tiếng Anh" });
-          input.value = draft.answers[id] || "";
-          const counter = t === "translation" ? el("div", { class: "char-count" }) : null;
-          const upd = () => { if (counter) counter.textContent = `${input.value.length}/${max} ký tự`; };
-          upd();
-          input.addEventListener("input", () => {
-            draft.answers[id] = input.value.slice(0, max);
-            upd(); refresh(t); saveDraft();
-          });
-          qNode.append(input);
-          if (counter) qNode.append(counter); // append(null) sẽ in ra chữ "null"
-        }
-        qNodes[id] = qNode;
-        list.append(qNode);
+    function questionNode(t, id, num) {
+      const q = lesson.byId[id];
+      const flag = el("input", { type: "checkbox" });
+      flag.checked = !!draft.flags[id];
+      const node = el("div", { class: "q" + (flag.checked ? " is-flagged" : ""), id: "q-" + id });
+      const touch = () => { draft.lastId = id; refresh(); saveDraft(); };
+      flag.addEventListener("change", () => {
+        if (flag.checked) draft.flags[id] = true; else delete draft.flags[id];
+        node.classList.toggle("is-flagged", flag.checked);
+        touch();
       });
-
-      const idx = parts.indexOf(t);
-      const prev = parts[idx - 1], next = parts[idx + 1];
-      const nav = el("div", { class: "quiz-actions" },
-        el("div", { class: "btn-row" },
-          prev ? el("button", { class: "btn btn-ghost", type: "button", onclick: () => { switchPart(prev); window.scrollTo(0, 0); } }, "← " + INFO[prev].part) : null),
-        // Phần A, B: chỉ có "Lưu và tiếp tục". Phần cuối: nút "Nộp bài".
-        el("div", { class: "btn-row" },
-          next
-            ? el("button", { class: "btn btn-outline", type: "button", onclick: () => {
-                saveDraft(true);
-                switchPart(next); window.scrollTo(0, 0); toast("Đã lưu. Chuyển sang " + INFO[next].part);
-              } }, "Lưu và tiếp tục →")
-            : el("button", { class: "btn", type: "button", onclick: confirmSubmit }, "Nộp bài")));
-
-      const node = el("section", { class: "card hidden" },
-        el("h2", { style: "font-size:1.2rem;margin-bottom:4px" }, `${INFO[t].part} – ${INFO[t].label}`),
-        lesson.instructions[t] ? el("p", { class: "muted", style: "margin:0 0 6px" }, lesson.instructions[t]) : null,
-        progress, palette,
-        el("div", { class: "legend" },
-          el("span", {}, el("i", { style: "background:var(--red)" }), "Đã trả lời"),
-          el("span", {}, el("i", { style: "background:#fff;border:1.5px solid #cfd2d8" }), "Chưa trả lời"),
-          el("span", {}, el("i", { style: "background:#f59e0b;border-radius:50%" }), "Chưa chắc")),
-        list, nav);
-
-      function refreshPalette() {
-        ids.forEach((id) => {
-          paletteBtns[id].classList.toggle("answered", isAnswered(id));
-          paletteBtns[id].classList.toggle("flagged", !!draft.flags[id]);
-        });
+      const promptId = "p-" + id;
+      node.append(el("div", { class: "q-head" },
+        el("div", { class: "q-text", id: promptId }, el("span", { class: "q-num" }, "Câu " + num + "."), q.prompt),
+        el("label", { class: "flag", title: "Đánh dấu để xem lại" }, flag, "Chưa chắc")));
+      if (t === "multiple_choice") {
+        const labels = [];
+        node.append(el("div", { class: "choices", role: "radiogroup", "aria-labelledby": promptId }, q.options.map((o) => {
+          const radio = el("input", { type: "radio", name: "ans-" + id, value: o.id });
+          radio.checked = draft.answers[id] === o.id;
+          const lab = el("label", { class: "choice" + (radio.checked ? " selected" : "") }, radio, el("b", {}, o.id + "."), el("span", {}, o.text));
+          radio.addEventListener("change", () => { draft.answers[id] = o.id; labels.forEach((l) => l.classList.toggle("selected", l === lab)); touch(); });
+          labels.push(lab);
+          return lab;
+        })));
+      } else {
+        const max = MAXLEN[t];
+        const input = t === "fill_blank"
+          ? el("input", { class: "input", type: "text", maxlength: max, autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: "Nhập đáp án", "aria-labelledby": promptId })
+          : el("textarea", { class: "input", maxlength: max, placeholder: "Nhập câu dịch tiếng Anh", "aria-labelledby": promptId });
+        input.value = draft.answers[id] || "";
+        const counter = t === "translation" ? el("div", { class: "char-count" }) : null;
+        const upd = () => { if (counter) counter.textContent = `${input.value.length}/${max} ký tự`; };
+        upd();
+        input.addEventListener("input", () => { draft.answers[id] = input.value.slice(0, max); upd(); touch(); });
+        node.append(input);
+        if (counter) node.append(counter); // append(null) sẽ in ra chữ "null"
       }
-      return { node, progress, refreshPalette };
+      return node;
     }
 
     refresh();
-    switchPart(draft.currentPart);
+    const blank = allIds().find((id) => !isAnswered(id));
+    const at = resume ? (draft.lastId && partOf(draft.lastId) ? draft.lastId : blank) : null;
+    if (at) { goTo(at, true); toast("Tiếp tục từ câu " + (draft.drawn[partOf(at)].indexOf(at) + 1) + ", " + INFO[partOf(at)].part); }
+    else { go(draft.currentPart, 0); window.scrollTo(0, 0); }
   }
 
   // ================= Nộp bài =================
-  async function confirmSubmit() {
+  let confirming = false;
+  async function confirmSubmit(goTo) {
+    if (confirming || submitting) return;
+    confirming = true;
     saveDraft(true);
+    let jump = null;
     const rows = TYPES.filter((t) => draft.drawn[t].length).map((t) => {
       const ids = draft.drawn[t];
-      return { t, total: ids.length, missing: ids.filter((id) => !isAnswered(id)).length };
+      return { t, total: ids.length, blank: ids.filter((id) => !isAnswered(id)), missing: ids.filter((id) => !isAnswered(id)).length };
     });
     const missing = rows.reduce((s, r) => s + r.missing, 0);
     const flagged = Object.keys(draft.flags).length;
     const body = el("div", {},
       el("p", {}, missing ? `Em còn ${missing} câu bỏ trống:` : "Em đã trả lời tất cả các câu."),
-      missing ? el("ul", {}, rows.filter((r) => r.missing).map((r) => el("li", {}, `${INFO[r.t].part} (${INFO[r.t].short}): ${r.missing}/${r.total} câu`))) : null,
+      missing ? el("ul", { class: "lx-missing" }, rows.filter((r) => r.missing).map((r) => el("li", {}, `${INFO[r.t].part} (${INFO[r.t].short}): ${r.missing}/${r.total} câu`,
+        el("div", {}, r.blank.map((id) => { const n = draft.drawn[r.t].indexOf(id) + 1; return el("button", { type: "button", "aria-label": `Tới câu ${n}, ${INFO[r.t].part}`, onclick: (e) => { jump = id; e.target.closest(".modal").querySelector(".btn-ghost").click(); } }, String(n)); }))))) : null,
       flagged ? el("p", {}, `Có ${flagged} câu em đánh dấu "Chưa chắc".`) : null,
       el("p", { class: "muted" }, "Sau khi nộp, em không sửa được bài này nữa. Em có chắc muốn nộp bài?"));
     const ok = await modal({ title: "Xác nhận nộp bài", body, confirmText: "Nộp bài", cancelText: "Xem lại" });
-    if (ok) submit();
+    confirming = false;
+    if (ok) submit(); else if (jump) goTo(jump);
   }
 
   function buildPayload() {
@@ -500,6 +542,7 @@
     if (result && result.ok === true && result.submissionId === draft.attemptId && result.result && Array.isArray(result.result.items)) {
       const format = fmtById(draft.format);
       const view = {
+        attemptId: draft.attemptId, format: draft.format, flagged: payload.flagged,
         courseId: COURSE.ID || "",
         courseTitle: COURSE.TITLE || "",
         lessonId,
@@ -521,6 +564,7 @@
       clearDraft(); // xóa bài lưu tạm (gồm họ tên) như trước
       draft = null;
       saveResult(view);
+      LessonStore.addAttempt(LessonStore.use(view.student).id, view, view.flagged);
       return renderResult(view);
     }
     if (!errorMsg) errorMsg = (result && result.message) || "Hệ thống chưa ghi nhận được bài. Em bấm \"Nộp lại\" hoặc báo giáo viên.";
@@ -545,48 +589,128 @@
     skipped: { text: "Bỏ trống – chờ giáo viên", cls: "st-pending" }
   };
 
-  function renderResult(v) {
+  /** past: xem lại một lượt đã lưu trên máy (không phải vừa nộp). */
+  function renderResult(v, past) {
     root.innerHTML = "";
     window.scrollTo(0, 0);
     const s = v.scores;
     const pct = s.provisional.total ? s.provisional.percent + "%" : "–";
     const part = (st) => st.graded ? `${st.correct}/${st.graded}` : (st.count ? "Chưa có đáp án" : "–");
+    const flagged = new Set(v.flagged || []);
+    const retry = v.items.filter((it) => (it.status === "incorrect" || it.status === "blank") && LessonStore.canRetry(it));
 
     const summary = el("div", { class: "card" },
-      el("div", { class: "center" },
-        el("div", { class: "result-icon" }, "✅"),
-        el("h1", { style: "font-size:1.45rem;margin:0" }, "Nộp bài thành công!"),
-        v.duplicate ? el("p", { class: "muted" }, "Bài này đã được ghi nhận trước đó, không bị nộp trùng.") : null),
-      el("dl", { class: "info-list" },
-        el("dt", {}, "Học sinh"), el("dd", {}, v.student.name),
-        el("dt", {}, "Lớp"), el("dd", {}, v.student.className),
-        v.courseTitle ? el("dt", {}, "Khóa học") : null, v.courseTitle ? el("dd", {}, v.courseTitle) : null,
-        el("dt", {}, "Buổi học"), el("dd", {}, v.lessonTitle),
-        el("dt", {}, "Dạng đề"), el("dd", {}, v.formatLabel),
-        el("dt", {}, "Mã đề"), el("dd", {}, v.attemptCode),
-        el("dt", {}, "Mã bài nộp"), el("dd", {}, v.submissionCode || ""),
-        el("dt", {}, "Thời gian nộp"), el("dd", {}, v.receivedAt ? new Date(v.receivedAt).toLocaleString("vi-VN") : "")),
+      el("div", { class: "lx-done" },
+        el("h1", {}, past ? "Xem lại bài đã nộp" : "Nộp bài thành công!"),
+        el("p", { class: "muted lx-small" }, `${v.lessonTitle} · ${v.formatLabel} · ${v.student.name}`),
+        v.duplicate ? el("p", { class: "muted lx-small" }, "Bài này đã được ghi nhận trước đó, không bị nộp trùng.") : null),
       el("div", { class: "score-grid" },
         scoreBox("Điểm tạm tính", s.provisional.total ? `${s.provisional.correct}/${s.provisional.total}` : "–", pct, true),
         scoreBox("Trắc nghiệm", part(s.multiple_choice), ""),
         scoreBox("Tự điền (chấm tự động)", part(s.fill_blank), s.fill_blank.pending ? `+${s.fill_blank.pending} câu chờ GV` : ""),
         scoreBox("Câu chờ giáo viên chấm", String(s.pending), s.translation.count ? `${s.translation.pending} câu dịch` : ""),
         scoreBox("Đã trả lời", `${s.answered}/${s.total}`, `${s.unanswered} câu chưa trả lời`)),
-      el("p", { class: "muted", style: "font-size:.9rem" },
-        "Điểm tạm tính chỉ gồm các câu được chấm tự động. Các câu chờ giáo viên chấm (phần dịch và câu chưa thể chấm tự động) chưa được tính vào điểm tạm thời và không bị tính 0 điểm."),
-      el("div", { class: "btn-row", style: "justify-content:center" },
-        el("button", { class: "btn", type: "button", onclick: () => { clearResult(); location.reload(); } }, "Làm đề mới"),
-        el("a", { class: "btn btn-ghost", href: LIST_PAGE }, "Về danh sách buổi học")));
+      el("p", { class: "muted lx-small" }, "Điểm tạm tính chỉ gồm các câu được chấm tự động. Câu chờ giáo viên chưa tính vào điểm và không bị tính 0."),
+      el("div", { class: "btn-row" },
+        retry.length ? el("button", { class: "btn", type: "button", onclick: () => renderRetry(v, retry, past) }, `Luyện lại câu sai (${retry.length})`) : null,
+        el("button", { class: "btn" + (retry.length ? " btn-outline" : ""), type: "button", onclick: () => { clearResult(); if (past) renderIntro(); else location.reload(); } }, past ? "Về buổi học" : "Làm đề mới"),
+        el("a", { class: "btn btn-ghost", href: `so-tay.html?khoa=${encodeURIComponent(COURSE.KEY)}&bai=${encodeURIComponent(lessonId)}` }, "Sổ tay câu sai"),
+        el("a", { class: "btn btn-ghost", href: LIST_PAGE }, "Về danh sách buổi học")),
+      el("details", { class: "lx-info" }, el("summary", {}, "Thông tin bài nộp"),
+        el("dl", { class: "info-list" },
+          el("dt", {}, "Học sinh"), el("dd", {}, v.student.name),
+          el("dt", {}, "Lớp"), el("dd", {}, v.student.className),
+          ...(v.courseTitle ? [el("dt", {}, "Khóa học"), el("dd", {}, v.courseTitle)] : []),
+          el("dt", {}, "Buổi học"), el("dd", {}, v.lessonTitle),
+          el("dt", {}, "Dạng đề"), el("dd", {}, v.formatLabel),
+          el("dt", {}, "Mã đề"), el("dd", {}, v.attemptCode),
+          el("dt", {}, "Mã bài nộp"), el("dd", {}, v.submissionCode || ""),
+          el("dt", {}, "Thời gian nộp"), el("dd", {}, v.receivedAt ? new Date(v.receivedAt).toLocaleString("vi-VN") : ""))));
 
-    const sections = TYPES.map((t) => {
-      const items = v.items.filter((it) => it.type === t);
-      if (!items.length) return null;
-      return el("section", { class: "card" },
-        el("h2", { style: "font-size:1.2rem;margin-bottom:6px" }, `${INFO[t].part} – ${INFO[t].label}`),
-        items.map((it, i) => resultItem(it, i + 1)));
+    // Chữa từng câu: một câu mỗi lần, nút trước/sau đi theo bộ lọc
+    const LETTER = { multiple_choice: "A", fill_blank: "B", translation: "C" };
+    const STATUS = { correct: "correct", incorrect: "wrong", blank: "blank", skipped: "blank", pending: "pending" };
+    const count = {};
+    const items = v.items.map((it) => { const n = count[it.type] = (count[it.type] || 0) + 1; return { id: it.id, it, n, number: LETTER[it.type] + n, label: INFO[it.type].label, status: STATUS[it.status] || "pending", flagged: flagged.has(it.id) }; });
+    const box = el("div", { class: "lx-one" });
+    const nav = window.ReviewNav.create({
+      items, filters: ["all", "wrong", "blank", "pending"].concat(v.flagged ? ["flag"] : []),
+      onShow: (x) => box.replaceChildren(x ? resultItem(x.it, x.n, true) : nav.emptyBox()),
+      start: (items.find((x) => x.status === "wrong") || items.find((x) => x.status === "blank") || items[0] || {}).id
     });
+    const one = el("div", {}, nav.filterBar, nav.grid, nav.legend, box, el("div", { class: "lx-foot" }, nav.stepper));
+    const all = el("div", { hidden: true });
+    const modes = [["one", "Từng câu"], ["all", "Cả bài"]].map(([id, text]) => el("button", { type: "button", class: "lx-mode", "aria-pressed": String(id === "one"), onclick: (e) => {
+      modes.forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+      one.hidden = id !== "one"; all.hidden = id !== "all";
+      if (id === "all" && !all.childElementCount) all.append(...TYPES.filter((t) => count[t]).map((t) => el("section", {},
+        el("h3", { class: "lx-h3" }, `${INFO[t].part} – ${INFO[t].label}`), v.items.filter((it) => it.type === t).map((it, i) => resultItem(it, i + 1)))));
+    } }, text));
+    root.append(summary, el("section", { class: "card lx-review", "aria-label": "Chữa bài" },
+      el("div", { class: "lx-part-head" }, el("h2", { class: "lx-h2" }, "Chữa bài"), el("div", { class: "lx-modes" }, modes)), one, all));
+    nav.start();
+  }
 
-    root.append(summary, ...sections.filter(Boolean));
+  /** So từng từ của bài làm với đáp án gần nhất. Trả về hai dãy nút, phần khác nhau nằm trong <mark>. Chỉ dùng cho câu điền đã chấm sai. */
+  function diffWords(answer, accepted) {
+    const cut = (s) => String(s).trim().split(/\s+/).filter(Boolean), key = LessonStore.normFill;
+    const lcs = (a, b) => {
+      const m = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+      for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) m[i][j] = key(a[i]) === key(b[j]) ? m[i + 1][j + 1] + 1 : Math.max(m[i + 1][j], m[i][j + 1]);
+      return m;
+    };
+    const a = cut(answer);
+    const best = accepted.map((x) => { const b = cut(x), m = lcs(a, b); return { x, b, m, score: m[0][0] / Math.max(a.length, b.length, 1) }; }).sort((p, q) => q.score - p.score)[0];
+    const left = [], right = [];
+    let i = 0, j = 0;
+    const put = (out, w, same) => out.push(same ? w : el("mark", {}, w), " ");
+    while (i < a.length || j < best.b.length) {
+      if (i < a.length && j < best.b.length && key(a[i]) === key(best.b[j])) { put(left, a[i++], true); put(right, best.b[j++], true); }
+      else if (j >= best.b.length || (i < a.length && best.m[i + 1][j] >= best.m[i][j + 1])) put(left, a[i++], false);
+      else put(right, best.b[j++], false);
+    }
+    return { left, right, base: best.x };
+  }
+
+  // ================= Luyện lại câu sai (phiên phụ: không gửi, không lưu, không đổi điểm) =================
+  function renderRetry(v, items, past) {
+    let i = 0, right = 0;
+    const view = () => {
+      root.innerHTML = "";
+      window.scrollTo(0, 0);
+      const back = el("button", { class: "btn btn-ghost", type: "button", onclick: () => renderResult(v, past) }, "Về kết quả");
+      if (i >= items.length) {
+        root.append(el("div", { class: "card center" }, el("h1", { class: "lx-h2", tabindex: "-1" }, `Em làm đúng ${right}/${items.length} câu`),
+          el("p", { class: "muted" }, "Lượt luyện này không gửi cho giáo viên và không đổi điểm bài đã nộp."),
+          el("div", { class: "btn-row", style: "justify-content:center" }, el("button", { class: "btn", type: "button", onclick: () => renderRetry(v, items, past) }, "Luyện lại lần nữa"), back)));
+        return root.querySelector("h1").focus({ preventScroll: true });
+      }
+      const it = items[i];
+      let value = "", checked = false;
+      const result = el("div", { role: "status" });
+      const action = el("button", { class: "btn", type: "submit" }, "Kiểm tra");
+      const field = it.type === "multiple_choice"
+        ? el("div", { class: "choices", role: "radiogroup", "aria-labelledby": "lx-rq" }, it.options.map((o) => { const r = el("input", { type: "radio", name: "lx-r", value: o.id, onchange: (e) => { value = o.id; field.querySelectorAll(".choice").forEach((c) => c.classList.toggle("selected", c.contains(e.target))); } }); return el("label", { class: "choice" }, r, el("b", {}, o.id + "."), el("span", {}, o.text)); }))
+        : el("input", { class: "input", type: "text", maxlength: MAXLEN.fill_blank, autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: "Nhập đáp án", "aria-labelledby": "lx-rq", oninput: (e) => { value = e.target.value; } });
+      root.append(el("form", { class: "card", novalidate: true, onsubmit: (e) => {
+        e.preventDefault();
+        if (checked) { i++; return view(); }
+        if (!value.trim()) { result.replaceChildren(el("p", { class: "field-error" }, "Em trả lời trước rồi kiểm tra nhé.")); return; }
+        checked = true;
+        const ok = LessonStore.isRight(it, value);
+        if (ok) right++;
+        field.querySelectorAll("input").forEach((x) => { x.disabled = true; }); if (field.matches("input")) field.disabled = true;
+        result.replaceChildren(resultItem(Object.assign({}, it, { answer: value.trim(), status: ok ? "correct" : "incorrect" }), i + 1, true));
+        field.hidden = true; head.hidden = true;
+        action.textContent = i + 1 < items.length ? "Câu tiếp →" : "Xem kết quả luyện";
+        action.focus();
+      } },
+        el("div", { class: "lx-part-head" }, el("h1", { class: "lx-h2" }, `Luyện lại câu sai · ${i + 1}/${items.length}`)),
+        ...[(head = el("div", { class: "q-text", id: "lx-rq" }, it.prompt))], field, result, el("div", { class: "quiz-actions" }, back, action)));
+      const f = field.matches("input") ? field : field.querySelector("input"); f.focus({ preventScroll: true });
+    };
+    let head = null;
+    view();
   }
 
   function scoreBox(label, value, sub, main) {
@@ -594,12 +718,14 @@
       el("div", { class: "score-label" }, label), el("div", { class: "score-value" }, value), sub ? el("div", { class: "score-sub" }, sub) : null);
   }
 
-  function resultItem(it, num) {
+  /** Một câu đã chấm. focus: chế độ từng câu (không kẻ vạch trái, không gạch ngăn). */
+  function resultItem(it, num, focus) {
     const sv = STATUS_VIEW[it.status] || STATUS_VIEW.pending;
-    const node = el("div", { class: "q result-q " + sv.cls },
+    const node = el("div", { class: "q result-q " + sv.cls + (focus ? " lx-focus" : "") },
       el("div", { class: "q-head" },
         el("div", { class: "q-text" }, el("span", { class: "q-num" }, "Câu " + num + "."), it.prompt),
         el("span", { class: "status-pill " + sv.cls }, sv.text)));
+    const empty = () => el("em", {}, "(bỏ trống)");
 
     if (it.type === "multiple_choice" && it.options) {
       node.append(el("div", { class: "choices" }, it.options.map((o) => {
@@ -607,26 +733,29 @@
         const isPicked = it.answer === o.id;
         const cls = "choice static" + (isCorrect ? " is-correct" : "") + (isPicked && !isCorrect ? " is-wrong" : "");
         return el("div", { class: cls }, el("b", {}, o.id + "."), el("span", {}, o.text),
-          isPicked ? el("em", { class: "pick-tag" }, "Em chọn") : null);
+          isPicked || isCorrect ? el("em", { class: "pick-tag" }, [isPicked ? "Em chọn" : "", isCorrect ? "Đáp án" : ""].filter(Boolean).join(" · ")) : null);
       })));
-      if (!it.answer) node.append(el("div", { class: "ans-line" }, "Câu trả lời của em: ", el("em", {}, "(bỏ trống)")));
-      if (it.correctOption) node.append(el("div", { class: "ans-line ok" }, "Đáp án đúng: ", el("strong", {}, it.correctOption + (it.correctText ? ". " + it.correctText : ""))));
+      if (!it.answer) node.append(el("div", { class: "ans-line" }, "Câu trả lời của em: ", empty()));
+      if (!it.correctOption) node.append(el("div", { class: "ans-note" }, "Câu này chưa có đáp án trong hệ thống."));
     } else {
-      node.append(el("div", { class: "ans-line" }, "Câu trả lời của em: ", it.answer ? el("strong", {}, it.answer) : el("em", {}, "(bỏ trống)")));
-      if (it.accepted && it.accepted.length) {
-        node.append(el("div", { class: "ans-line ok" }, it.accepted.length > 1 ? "Đáp án được chấp nhận: " : "Đáp án đúng: ",
-          el("strong", {}, it.accepted.join(" / "))));
-      }
-      if (it.samples && it.samples.length) {
-        node.append(el("div", { class: "ans-line sample" }, "Đáp án tham khảo (không phải đáp án duy nhất): ",
-          el("strong", {}, it.samples.join(" / "))));
-      }
+      const acc = it.accepted || [], samples = it.samples || [];
+      const d = it.type === "fill_blank" && it.status === "incorrect" && it.answer && acc.length ? diffWords(it.answer, acc) : null;
+      node.append(el("div", { class: "lx-pair" },
+        el("div", { class: "lx-side " + sv.cls }, el("span", {}, "Bài của em"), it.answer ? el("strong", {}, d ? d.left : it.answer) : empty()),
+        acc.length ? el("div", { class: "lx-side st-correct" }, el("span", {}, "Đáp án"), el("strong", {}, d ? d.right : acc[0]),
+          acc.length > 1 ? el("small", {}, "Cũng được chấp nhận: " + acc.filter((x) => x !== (d ? d.base : acc[0])).join(" / ")) : null) : null,
+        samples.length ? el("div", { class: "lx-side" }, el("span", {}, "Đáp án tham khảo"), el("strong", {}, samples[0]), samples.length > 1 ? el("small", {}, "Cách khác: " + samples.slice(1).join(" / ")) : null,
+          el("small", {}, "Bài khác mẫu vẫn có thể đúng.")) : null,
+        !acc.length && !samples.length ? el("div", { class: "lx-side" }, el("span", {}, "Đáp án"), "Chưa có trong hệ thống") : null));
     }
     if (it.reviewNote) node.append(el("div", { class: "ans-note" }, it.reviewNote));
     if (it.explanation) node.append(el("div", { class: "explain" }, el("b", {}, "Giải thích: "), it.explanation));
     return node;
   }
 
+  // Điện thoại thường không gọi beforeunload: lưu cả khi trang bị ẩn.
+  document.addEventListener("visibilitychange", () => { if (document.hidden && draft) saveDraft(true); });
+  window.addEventListener("pagehide", () => { if (draft) saveDraft(true); });
   window.addEventListener("beforeunload", () => { if (draft) saveDraft(true); });
   window.addEventListener("hashchange", () => location.reload());
 

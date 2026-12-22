@@ -43,7 +43,6 @@ body.rf-body-app { background: #f3f4f6; }
 .rf-app { --rf-fs: 18px; --rf-left: 50%; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); position: relative; }
 .rf-app > .rf-top { grid-row: 1; } .rf-app > .rf-pbar { grid-row: 2; } .rf-app > .rf-banner { grid-row: 3; } .rf-app > .rf-work { grid-row: 4; } .rf-app > .rf-work ~ :not(.ie-pause) { grid-row: 5; }
 .rf-top { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: #fff; border-bottom: 1px solid var(--border); min-height: 54px; }
-.rf-brand img { height: 32px; width: auto; display: block; }
 .rf-top-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; flex: 1 1 auto; }
 .rf-top-skill { font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .rf-top-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -68,11 +67,9 @@ body.rf-body-app { background: #f3f4f6; }
 .rf-tool:disabled { opacity: .45; cursor: not-allowed; }
 .rf-tool .ie-ico { width: 18px; height: 18px; }
 .rf-exit { border: 1px solid var(--border); background: #fff; }
-.rf-font-val { font-size: .72rem; color: var(--muted); padding: 0 4px; min-width: 34px; text-align: center; }
 .rf-top-actions { display: flex; align-items: center; gap: 4px; }
 .rf-notes-btn { border: 1px solid var(--border); background: #fff; }
-.rf-filters { display: flex; gap: 4px; flex-wrap: nowrap; }
-.rf-top .rf-filters .btn, .rf-top-actions .btn:not(.rf-submit) { padding: 5px 10px; font-size: .84rem; white-space: nowrap; min-height: 0; line-height: 1.3; }
+.rf-top-actions .btn:not(.rf-submit) { padding: 5px 10px; font-size: .84rem; white-space: nowrap; min-height: 0; line-height: 1.3; }
 
 /* Thanh Passage */
 .rf-pbar { display: flex; align-items: stretch; gap: 8px; background: #fff; border-bottom: 1px solid var(--border); padding: 0 12px; }
@@ -86,11 +83,12 @@ body.rf-body-app { background: #f3f4f6; }
 .rf-ptab:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 .rf-mtabs { display: none; }
 .rf-banner { margin: 6px 12px 0; }
-.rf-legend { margin: 0; padding: 6px 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; background: #fff; border-bottom: 1px solid var(--border); }
+.rf-legend { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; color: var(--muted); }
+.rf-stale { margin: 6px 12px; }
 .rf-lg::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
 .rf-lg.is-hl::before { background: var(--ie-hl-yellow); }
 .rf-lg.is-ev::before { background: var(--rf-ev); box-shadow: inset 0 -3px 0 var(--rf-ev-line); }
-.rf-lg.is-wrong::before { background: var(--rf-bad-soft); border: 2px solid var(--rf-bad); }
+.rf-lg.is-ctx::before { background: var(--ie-ctx); box-shadow: inset 0 -3px 0 var(--ie-ctx-line); }
 .rf-lg.is-note::before { background: var(--rf-note); }
 
 /* Hai cột */
@@ -129,6 +127,8 @@ body.rf-body-app { background: #f3f4f6; }
 .rf-app .ie-hl-blue { background: var(--rf-note); }
 .rf-app .ie-ev { background-color: var(--rf-ev); box-shadow: inset 0 -3px 0 var(--rf-ev-line); }
 .rf-app .ie-ev.ie-hl { background-image: linear-gradient(var(--rf-ev), var(--rf-ev)); }
+.rf-app .ie-ev-context { background-color: var(--ie-ctx); box-shadow: inset 0 -3px 0 var(--ie-ctx-line); }
+.rf-app .ie-ev-context.ie-hl { background-image: linear-gradient(var(--ie-ctx), var(--ie-ctx)); }
 .rf-app .ie-ev:focus { outline: 2px dashed var(--rf-ev-line); }
 .ie-hl-toolbar .ie-hl-pink { background: var(--rf-pink, #ffd6e7); }
 .ie-hl-toolbar .ie-hl-blue { background: var(--rf-note, #cfe6ff); }
@@ -158,8 +158,8 @@ body.rf-body-app { background: #f3f4f6; }
 @media (max-width: 1439px) { .rf-sheet .fs-n { flex-basis: 25px; min-height: 28px; font-size: .74rem; } .rf-sheet .fs-sheet-grid { gap: 2px; } .rf-sheet .rf-flag-lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 @media (max-width: 1100px) { .rf-sheet .fs-sheet-groups { flex-wrap: wrap; row-gap: 4px; } }
 
-/* Chế độ tập trung: thu gọn logo, công cụ phụ, Answer Sheet */
-.rf-app.is-focus .rf-brand, .rf-app.is-focus .rf-top-skill, .rf-app.is-focus .rf-split-tools, .rf-app.is-focus .rf-prog { display: none; }
+/* Chế độ tập trung: thu gọn tiến độ, Answer Sheet */
+.rf-app.is-focus .rf-top-skill, .rf-app.is-focus .rf-prog { display: none; }
 
 /* Tạm dừng */
 .rf-pause { position: absolute; inset: 0; z-index: 60; background: rgba(243, 244, 246, .97); display: grid; place-items: center; }
@@ -219,20 +219,14 @@ body.rf-body-app { background: #f3f4f6; }
 /* ===================== Máy tính bảng / điện thoại ===================== */
 @media (max-width: 1280px) {
   .rf-top { gap: 6px; padding: 6px 8px; }
-  .rf-brand { display: none; }
-  .rf-split-tools { display: none; }
 }
 @media (max-width: 1100px) {
   .rf-pane { padding: 16px 18px 40px; }
-  .rf-font-val { display: none; }
 }
 @media (max-width: 900px) {
-  .rf-top { flex-wrap: wrap; }
-  .rf-top-meta { flex-basis: calc(100% - 50px); order: 0; }
-  .rf-top-tools { order: 3; }
-  .rf-clock { order: 2; }
-  .rf-prog { order: 2; }
-  .rf-top-actions { order: 4; margin-left: auto; }
+  .rf-top-tools, .rf-top .rf-prog, .rf-top-skill { display: none; }   /* cỡ chữ nằm trong ⚙, tiến độ nằm ở thẻ Passage */
+  .rf-top { min-height: 50px; padding: 4px 8px; }
+  .rf-tool { min-width: 40px; min-height: 40px; }
   .rf-pbar { flex-direction: column; gap: 0; padding: 0; }
   .rf-ptabs { padding: 0 6px; }
   .rf-ptab { padding: 8px 10px 6px; font-size: .9rem; }
@@ -245,7 +239,6 @@ body.rf-body-app { background: #f3f4f6; }
   .rf-pane { padding: 14px 14px 32px; }
   .rf-sheet .fs-sheet-inner { flex-wrap: wrap; gap: 6px; }
   .rf-sheet .fs-sheet-groups { flex-basis: 100%; }
-  .rf-filters .btn { padding: 4px 8px; font-size: .8rem; }
   .rf-sheet .fs-sheet-groups { flex-wrap: wrap; overflow-x: visible; max-height: 42vh; overflow-y: auto; }
   .rf-sheet .fs-sheet-grid { flex-wrap: wrap; }
   .rf-sheet .fs-sheet-group { flex: 1 1 100%; min-width: 0; }
@@ -254,17 +247,11 @@ body.rf-body-app { background: #f3f4f6; }
 }
 @media (max-width: 480px) {
   .rf-app { --rf-fs: 17px; }
-  .rf-clock-v { font-size: 1.1rem; }
-  .rf-prog { display: none; }
-  .rf-top-actions .rf-tool { min-width: 32px; }
-  .rf-top { row-gap: 4px; padding: 4px 8px; }
-  .rf-top-skill { display: none; }
-  .rf-clock { padding: 2px 8px; }
-  .rf-clock-lb { display: none; }
-  .rf-top-tools .rf-tool[aria-label="Cỡ chữ mặc định"] { display: none; }
+  .rf-clock-v { font-size: 1.05rem; }
+  .rf-clock { padding: 2px 7px; gap: 4px; }
+  .rf-clock-lb, .rf-notes-btn { display: none; }   /* ghi chú mở từ ⚙ */
+  .rf-top { gap: 5px; }
   .rf-top-actions { gap: 4px; }
-  .rf-top-actions .rf-tool[title="Chế độ tập trung"] { display: none; }
-  .rf-top { gap: 6px; }
   .rf-submit { padding-inline: 12px; }
   .rf-ptab { padding: 8px 8px 6px; font-size: .84rem; }
 }

@@ -29,8 +29,7 @@ async function list() {
       profileBar(render),
       overview(cat, history, render),
       ...groupByBook(cat.tests).map((g) => bookGroup(g, learner, history)),
-      dataReport(cat),
-      bandInfo(),
+      ...[dataReport(cat), bandInfo()].filter(Boolean),
       el('p', { class: 'ie-muted ie-small lf-local-note' }, store.available()
         ? 'Lịch sử và bản nháp Reading Full Test được lưu trên trình duyệt của máy này theo từng học sinh, tách riêng khỏi Listening Full Test và các bài luyện từng Passage. Đổi máy hoặc xóa dữ liệu trình duyệt sẽ không còn lịch sử.'
           + (sync.flagOn() ? ' Kết quả mỗi lượt đã chấm được gửi một bản tổng hợp cho giáo viên.' : ' Kết quả Reading Full Test hiện chỉ lưu trên máy (chưa bật gửi lên Google Sheets).')

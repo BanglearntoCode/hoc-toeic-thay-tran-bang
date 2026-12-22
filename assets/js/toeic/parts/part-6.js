@@ -33,6 +33,7 @@
   const App = window.App || {};
   if (!App.Toeic || !App.el) return;
   const { el, Toeic } = App;
+  const RD = App.ToeicReading, LS = window.ListeningUI;   // khung làm bài và chữa bài dùng chung của Reading
 
   const PART_ID = "TOEIC_R_P6";
   const CODES = ["A", "B", "C", "D"];
@@ -236,17 +237,12 @@
     if (last < body.length) out.push(document.createTextNode(body.slice(last)));
     return out;
   }
-  function passageHead(ps, i, n, paper, extra) {
-    const nums = ps.questionIds.map((id) => paper.byId.get(id).number);
-    return el("div", { class: "p6-p-head" },
-      el("h3", { class: "p6-p-title" }, "Đoạn " + (i + 1) + (n ? "/" + n : "") + " · Câu " + nums[0] + "–" + nums[nums.length - 1]),
-      ps.genre ? el("span", { class: "p6-genre" }, genreLabel(ps.genre)) : null,
-      ps.source === "supplement" ? el("span", { class: "p6-supp" }, SUPPLEMENT) : null,
-      extra || null);
-  }
-
+  const passageMeta = (ps) => [
+    ps.genre ? el("span", { class: "p6-genre" }, genreLabel(ps.genre)) : null,
+    ps.source === "supplement" ? el("span", { class: "p6-supp" }, SUPPLEMENT) : null];
   // ================= Bộ điều khiển =================
-  let C = null, session = null, routeToken = 0;
+  let C = null, session = null, routeToken = 0, shell = null;
+  function closeShell() { if (shell) { shell.destroy(); shell = null; } }
 
   function mount(container, part, ctx) {
     C = { container, ctx: ctx || {} };
@@ -268,6 +264,7 @@
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 
   function teardown() {
+    closeShell();
     if (inflight) { try { inflight.abort(); } catch (e) { /* bỏ qua */ } inflight = null; } // hủy request cũ
     if (!session) return;
     try { if (session.persist) session.persist(); } catch (e) { /* bỏ qua */ } // lưu nháp trước khi đổi đề
@@ -480,175 +477,45 @@
     document.addEventListener("visibilitychange", onVis);
 
     setFocus(true);
-    const shownLabel = (q, code) => CODES[draft.optOrder[q.id].indexOf(code)];
-    const counter = el("p", { class: "p2-counter", "aria-live": "polite" });
-    const counterBottom = el("p", { class: "p1-progress" });
-
-    // Bảng 12 câu và điều hướng đoạn
-    const boardBtns = {};
-    const board = el("div", { class: "p3-board p6-board", role: "group", "aria-label": "Chuyển tới câu" }, qs.map((q) => {
-      const b = el("button", { class: "p3-board-btn", type: "button" });
-      b.addEventListener("click", () => gotoQuestion(q.id));
-      boardBtns[q.id] = b;
-      return b;
-    }));
-    const pnavBtns = passages.map((ps, i) => {
-      const b = el("button", { class: "p3-gnav-btn p6-pnav-btn", type: "button" });
-      b.addEventListener("click", () => showPassage(i, true));
-      return b;
-    });
-    const pnav = el("div", { class: "p3-gnav p6-pnav", role: "group", "aria-label": "Chuyển đoạn" }, pnavBtns);
-    const prevBtn = el("button", { class: "btn btn-outline", type: "button", onclick: () => showPassage(draft.pos - 1, true) }, "← Đoạn trước");
-    const nextBtn = el("button", { class: "btn btn-outline", type: "button", onclick: () => showPassage(draft.pos + 1, true) }, "Đoạn sau →");
-    const posText = el("span", { class: "p6-pos", "aria-live": "polite" });
-    const stage = el("section", { class: "p6-stage", "aria-label": "Đoạn văn và câu hỏi" });
-
-    function updateStatus() {
-      const a = order.filter((id) => draft.picks[id]).length;
-      const f = order.filter((id) => draft.flags[id]).length;
-      counter.textContent = "Đã làm " + a + "/" + order.length + " câu · Còn trống " + (order.length - a) + " · Đánh dấu: " + f;
-      counterBottom.textContent = "Đã làm " + a + "/" + order.length + " câu";
-      qs.forEach((q) => {
-        const pick = draft.picks[q.id], fl = !!draft.flags[q.id];
-        const b = boardBtns[q.id];
-        b.className = "p3-board-btn" + (pick ? " is-answered" : "") + (fl ? " is-flagged" : "") + (q.passageId === passages[draft.pos].id ? " is-current" : "");
-        b.textContent = "";
-        b.append(el("span", { class: "p3-board-num" }, String(q.number)), el("span", { class: "p3-board-ans" }, (pick ? shownLabel(q, pick) : "–") + (fl ? " ⚑" : "")));
-        b.setAttribute("aria-label", "Câu " + q.number + ": " + (pick ? "đã chọn " + shownLabel(q, pick) : "chưa làm") + (fl ? ", đánh dấu" : ""));
-      });
-      passages.forEach((ps, i) => {
-        const ids = ps.questionIds.filter((id) => inOrder.has(id));
-        const done = ids.filter((id) => draft.picks[id]).length;
-        const b = pnavBtns[i];
-        b.className = "p3-gnav-btn p6-pnav-btn" + (done === ids.length ? " is-done" : "") + (i === draft.pos ? " is-current" : "");
-        b.textContent = "";
-        b.append("Đoạn " + (i + 1), el("small", {}, done + "/" + ids.length));
-        b.setAttribute("aria-label", "Đoạn " + (i + 1) + ": đã làm " + done + "/" + ids.length + (i === draft.pos ? ", đang xem" : ""));
-        if (i === draft.pos) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
-      });
-      prevBtn.disabled = draft.pos <= 0;
-      nextBtn.disabled = draft.pos >= passages.length - 1;
-      posText.textContent = "Đoạn " + (draft.pos + 1) + "/" + passages.length;
-      refreshGaps();
-    }
-
-    // ---- Một đoạn + các câu của đoạn ----
-    let gaps = {}, blocks = {}, textBox = null;
-    function refreshGaps() {
-      Object.keys(gaps).forEach((id) => {
-        const g = gaps[id];
-        if (g.dataset.locked) return;
-        const q = paper.byId.get(id), pick = draft.picks[id];
-        const fill = g.querySelector(".p6-gap-fill");
-        fill.textContent = pick ? q.options[pick] : "______";
-        g.classList.toggle("is-filled", !!pick);
-        g.classList.toggle("is-flagged", !!draft.flags[id]);
-        g.setAttribute("aria-label", "Chỗ trống " + q.number + ": " + (pick ? "đã điền " + q.options[pick] : "chưa chọn") + (draft.flags[id] ? ", đánh dấu" : "") + ". Bấm để tới câu " + q.number + ".");
-      });
-    }
-    function showPassage(i, focusTitle) {
-      if (i < 0 || i >= passages.length) return;
-      draft.pos = i;
-      const ps = passages[i];
-      gaps = {}; blocks = {};
-      const title = passageHead(ps, i, passages.length, paper);
-      title.querySelector(".p6-p-title").setAttribute("tabindex", "-1");
-      textBox = el("div", { class: "p6-text", lang: "en", id: "p6-text" }, passageNodes(ps.body, (id) => {
-        const q = paper.byId.get(id);
+    // ---- Đoạn văn: mỗi chỗ trống gắn với một câu theo ID; bấm chỗ trống tới câu, chọn câu thì chỗ trống nổi lên ----
+    let gaps = {};
+    const gapLabel = (id) => {
+      const q = paper.byId.get(id), pick = draft.picks[id];
+      return "Chỗ trống " + q.number + ": " + (pick ? "đã điền " + q.options[pick] : "chưa chọn") + (draft.flags[id] ? ", đánh dấu" : "") + ". Bấm để tới câu " + q.number + ".";
+    };
+    const passageText = (ps, api) => {
+      gaps = {};
+      return el("div", { class: "p6-text", lang: "en" }, passageNodes(ps.body, (id) => {
+        const q = paper.byId.get(id), num = el("span", { class: "p6-gap-num" }, "(" + q.number + ")");
         if (!inOrder.has(id)) {
           // Ngoài lượt luyện: khóa, điền sẵn đáp án để giữ ngữ cảnh.
-          const code = locked[id];
-          const g = el("span", { class: "p6-gap is-locked", "data-locked": "1", "data-qid": id },
-            el("span", { class: "p6-gap-num" }, "(" + q.number + ")"), " ",
-            el("span", { class: "p6-gap-fill" }, code ? q.options[code] : "______"),
-            el("span", { class: "sr-only" }, " (đã khóa, không thuộc lượt luyện)"));
-          gaps[id] = g;
-          return g;
+          return el("span", { class: "p6-gap is-locked", "data-locked": "1", "data-qid": id }, num, " ",
+            el("span", { class: "p6-gap-fill" }, locked[id] ? q.options[locked[id]] : "______"), el("span", { class: "sr-only" }, " (đã khóa, không thuộc lượt luyện)"));
         }
-        const g = el("button", { class: "p6-gap", type: "button", "data-qid": id },
-          el("span", { class: "p6-gap-num", "aria-hidden": "true" }, "(" + q.number + ")"), " ",
-          el("span", { class: "p6-gap-fill", "aria-hidden": "true" }, "______"));
-        g.addEventListener("click", () => focusQuestion(id));
-        gaps[id] = g;
-        return g;
+        return (gaps[id] = el("button", { class: "p6-gap", type: "button", "data-qid": id, onclick: () => api.goTo(id) }, num, " ", el("span", { class: "p6-gap-fill" }, "______")));
       }));
-      const qBox = el("div", { class: "p6-qs" }, ps.questionIds.filter((id) => inOrder.has(id)).map((id) => questionBlock(paper.byId.get(id))));
-      stage.textContent = "";
-      appendAll(stage,
-        title,
-        el("div", { class: "p6-work" },
-          el("div", { class: "p6-text-col" }, textBox),
-          qBox));
-      updateStatus();
-      persist();
-      if (focusTitle) { stage.scrollIntoView({ block: "start" }); title.querySelector(".p6-p-title").focus({ preventScroll: true }); }
-    }
-
-    function questionBlock(q) {
-      const lgId = "p6-lg-" + q.id;
-      const flagBtn = el("button", { class: "p2-flag p3-flag", type: "button", "aria-pressed": draft.flags[q.id] ? "true" : "false",
-        "aria-label": "Đánh dấu câu " + q.number }, "⚑", el("span", { class: "p3-btn-text" }, " Đánh dấu"));
-      const clearBtn = el("button", { class: "btn btn-sm btn-ghost p3-clear", type: "button", "aria-label": "Xóa lựa chọn câu " + q.number }, "Xóa lựa chọn");
-      const backBtn = el("button", { class: "btn btn-sm btn-ghost p6-back-text", type: "button", "aria-label": "Quay về chỗ trống " + q.number + " trong đoạn văn" }, "↑ Về đoạn văn");
-      const fs = el("fieldset", { class: "p3-q p6-q" + (draft.picks[q.id] ? " is-answered" : "") + (draft.flags[q.id] ? " is-flagged" : ""), "data-number": String(q.number), "data-id": q.id, "aria-labelledby": lgId },
-        el("div", { class: "p3-q-head" },
-          el("p", { class: "p3-q-text", id: lgId }, el("span", { class: "p3-q-num" }, "Câu " + q.number), el("span", { class: "muted p6-q-hint" }, " · chỗ trống (" + q.number + ")")),
-          el("div", { class: "p3-q-tools" }, clearBtn, flagBtn)),
-        el("div", { class: "p3-opts p6-opts", role: "radiogroup", "aria-labelledby": lgId }, draft.optOrder[q.id].map((code, k) => el("label", { class: "p3-opt" },
-          el("input", { type: "radio", name: q.id, value: code, checked: draft.picks[q.id] === code, onchange: () => choose(q, code, fs) }),
-          el("span", { class: "p3-opt-letter", "aria-hidden": "true" }, CODES[k]),
-          el("span", { class: "p3-opt-text", lang: "en" }, el("span", { class: "sr-only" }, "(" + CODES[k] + ") "), q.options[code])))),
-        backBtn);
-      clearBtn.addEventListener("click", () => {
-        if (submitted || submitting || !draft.picks[q.id]) return;
-        delete draft.picks[q.id];
-        fs.querySelectorAll("input[type=radio]").forEach((x) => { x.checked = false; });
-        fs.classList.remove("is-answered");
-        draft.cur = q.id; persist(); updateStatus();
-      });
-      flagBtn.addEventListener("click", () => {
-        if (submitted || submitting) return;
-        if (draft.flags[q.id]) delete draft.flags[q.id]; else draft.flags[q.id] = true;
-        flagBtn.setAttribute("aria-pressed", draft.flags[q.id] ? "true" : "false");
-        fs.classList.toggle("is-flagged", !!draft.flags[q.id]);
-        draft.cur = q.id; persist(); updateStatus();
-      });
-      backBtn.addEventListener("click", () => {
-        const g = gaps[q.id];
-        if (!g) return;
-        g.scrollIntoView({ block: "center", behavior: "smooth" });
-        g.focus({ preventScroll: true });
-      });
-      fs.addEventListener("focusin", () => { draft.cur = q.id; });
-      blocks[q.id] = fs;
-      return fs;
-    }
-    function choose(q, code, fs) {
-      if (submitted || submitting) return;
-      draft.picks[q.id] = code; // lưu MÃ GỐC, không phải nhãn hiển thị
-      fs.classList.add("is-answered");
-      draft.cur = q.id; persist(); updateStatus();
-    }
-    function focusQuestion(id) {
-      const fs = blocks[id];
-      if (!fs) return;
-      fs.scrollIntoView({ block: "center", behavior: "smooth" });
-      const inp = fs.querySelector("input:checked") || fs.querySelector("input");
-      inp.focus({ preventScroll: true });
-      draft.cur = id; persist();
-    }
-    function gotoQuestion(id) {
-      const q = paper.byId.get(id);
-      const i = passages.findIndex((p) => p.id === q.passageId);
-      if (i !== draft.pos || !blocks[id]) showPassage(i, false);
-      focusQuestion(id);
-    }
-    function gotoBlank() {
-      const curIdx = Math.max(0, order.indexOf(draft.cur));
-      const blanks = order.filter((id) => !draft.picks[id]);
-      if (!blanks.length) { App.toast && App.toast("Em đã chọn đáp án cho tất cả các câu."); return; }
-      gotoQuestion(blanks.find((id) => order.indexOf(id) > curIdx) || blanks[0]);
-    }
+    };
+    let shownGap = null;
+    const exam = RD.groupExam({
+      noun: "Đoạn", groups: passages, draft, persist, busy: () => submitted || submitting,
+      questionsOf: (ps) => ps.questionIds.filter((id) => inOrder.has(id)).map((id) => paper.byId.get(id)),
+      meta: passageMeta, text: passageText,
+      prompt: (q) => [el("span", { class: "p3-q-num" }, "Câu " + q.number), el("button", { class: "rd-link p6-to-gap", type: "button", onclick: () => {
+        exam.split.setTab("left");
+        LS.scrollQuestionIntoVisibleArea(gaps[q.id], { scroller: exam.split.left }); gaps[q.id].focus({ preventScroll: true });
+      } }, "Xem chỗ trống (" + q.number + ")")],
+      onUpdate(api) {
+        Object.keys(gaps).forEach((id) => {
+          const g = gaps[id], pick = draft.picks[id];
+          g.querySelector(".p6-gap-fill").textContent = pick ? paper.byId.get(id).options[pick] : "______";
+          g.classList.toggle("is-filled", !!pick);
+          g.classList.toggle("is-flagged", !!draft.flags[id]);
+          g.classList.toggle("is-current", id === draft.cur);
+          g.setAttribute("aria-label", gapLabel(id));
+        });
+        if (draft.cur !== shownGap) { shownGap = draft.cur; if (gaps[shownGap] && api.split.left.clientHeight && document.activeElement !== gaps[shownGap]) LS.scrollQuestionIntoVisibleArea(gaps[shownGap], { scroller: api.split.left }); }
+      }
+    });
 
     const errBox = el("div", { class: "alert alert-error", role: "alert", hidden: true });
     async function confirmSubmit() {
@@ -674,7 +541,7 @@
       // Chốt bài làm tại thời điểm bấm Nộp: khóa lựa chọn trong lúc tải đáp án.
       const picks = {};
       order.forEach((id) => { if (draft.picks[id]) picks[id] = draft.picks[id]; });
-      const lock = (on) => { stage.querySelectorAll(".p6-q input, .p6-q button").forEach((x) => { x.disabled = on; }); };
+      const lock = exam.lock;
       lock(true);
       const unlock = () => { lock(false); submitting = false; submitBtn.disabled = false; submitBtn.textContent = "Nộp bài"; };
       const token = routeToken;
@@ -685,7 +552,6 @@
         unlock();
         errBox.textContent = "Chưa chấm được: " + e.message + " Bài làm của em vẫn được giữ. Em kiểm tra mạng rồi bấm Nộp bài lại nhé.";
         errBox.hidden = false;
-        errBox.scrollIntoView({ block: "center" });
         return;
       }
       if (token !== routeToken) return; // đã rời trang
@@ -709,6 +575,7 @@
         score: { correct: res.correct, wrong: res.wrong, blank: res.blank, total: res.total, percent: res.percent },
         status, keyStatus: k.status || ""
       };
+      if (App.ToeicSubmit && App.ToeicSubmit.stampOwner) App.ToeicSubmit.stampOwner(att, draft, readHistory()[att.testId]);
       const saved = saveAttempt(att);
       submitted = true;
       removeKey(key);
@@ -728,34 +595,29 @@
     }
 
     const submitBtn = el("button", { class: "btn p1-submit", type: "button", onclick: confirmSubmit }, "Nộp bài");
-    const newBtn = mode === "full" ? el("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: async () => {
+    const newBtn = mode === "full" ? el("button", { class: "btn btn-sm btn-outline", type: "button", onclick: async () => {
       const ok = await App.modal({ title: "Bắt đầu lượt mới?", body: el("p", {}, "Bài đang làm dở của đề này sẽ bị xóa."), confirmText: "Bắt đầu lượt mới", cancelText: "Giữ bài đang làm" });
       if (!ok) return;
       submitted = true; removeKey(key); session.persist = null; route();
     } }, "Bỏ bài này, làm lượt mới") : null;
 
-    C.container.innerHTML = "";
-    appendAll(C.container,
-      header(paper, mode === "retry" ? "Luyện lại câu sai và bỏ trống · " + qs.length + " câu trong " + passages.length + " đoạn" : SUBTITLE),
-      resumed && (Object.keys(draft.picks).length || Object.keys(draft.flags).length)
-        ? el("p", { class: "alert alert-ok p1-resume" }, "Em đang tiếp tục bài làm dở (đã chọn " + Object.keys(draft.picks).length + "/" + order.length + " câu).")
-        : null,
-      mode === "retry" ? el("p", { class: "muted p6-retry-note" }, "Chỉ các câu sai hoặc bỏ trống được mở. Các chỗ trống khác đã khóa và điền sẵn đáp án để em đọc đủ ngữ cảnh.") : null,
-      draft.settings && draft.settings.shuffleOptions ? el("p", { class: "muted p5-shuffle-note" }, "Lượt này: đã đảo thứ tự phương án.") : null,
-      storageNote(),
-      el("section", { class: "p3-status p5-status", "aria-label": "Bảng số câu" },
-        el("div", { class: "p2-toolbar" }, counter,
-          el("div", { class: "btn-row" },
-            el("button", { class: "btn btn-sm btn-outline", type: "button", onclick: gotoBlank }, "Tới câu chưa làm"),
-            newBtn)),
-        board,
-        pnav),
-      stage,
-      el("div", { class: "p6-pager btn-row" }, prevBtn, posText, nextBtn),
-      errBox,
-      el("div", { class: "p1-submit-row" }, counterBottom, submitBtn));
-    showPassage(draft.pos, false);
-    if (resumed && draft.cur && inOrder.has(draft.cur)) setTimeout(() => { if (blocks[draft.cur]) focusQuestion(draft.cur); }, 50);
+    shell = RD.openApp(C.container, {
+      part: 6, title: test.title, badge: mode === "retry" ? "Luyện lại" : null, status: exam.counter, submit: submitBtn, sheetMode: "popup", fit: true,
+      settings: LS.createSettings({
+        sections: [exam.settings(), newBtn ? { title: "Bài đang làm", nodes: newBtn } : null],
+        guide: [
+          "Bấm một chỗ trống trong đoạn để tới câu đó. Từ em chọn hiện ngay trong đoạn văn.",
+          draft.settings && draft.settings.shuffleOptions ? "Lượt này đã đảo thứ tự phương án. Thứ tự được giữ cố định trong cả lượt." : null,
+          mode === "retry" ? "Chỉ các câu sai hoặc bỏ trống được mở. Các chỗ trống khác đã khóa và điền sẵn đáp án để em đọc đủ ngữ cảnh." : null,
+          keyNote(), CAN_STORE ? storageNote() : null]
+      }),
+      notice: [errBox, CAN_STORE ? null : storageNote()],
+      main: exam.split.el, sheet: exam.sheet, bottom: exam.bar
+    });
+    exam.closeSheet = shell.closeSheet;
+    exam.start(resumed);
+    const done = Object.keys(draft.picks).length;
+    if (resumed && (done || Object.keys(draft.flags).length) && App.toast) App.toast("Đang làm tiếp bài dở, đã chọn " + done + "/" + order.length + " câu.");
 
     session = { persist, cleanup: () => { document.removeEventListener("visibilitychange", onVis); } };
   }
@@ -801,104 +663,28 @@
       const pIds = Array.isArray(att.passages) && att.passages.length ? att.passages : paper.passages.map((p) => p.id);
       const passages = pIds.map((id) => paper.pById.get(id)).filter(Boolean);
 
-      const chip = (cls, text) => el("li", { class: cls }, text);
-      const scoreSection = el("section", { class: "p1-score", "aria-label": "Điểm" },
-        el("p", { class: "p2-score-label" }, "Điểm luyện tập · " + PRACTICE_MSG),
-        el("div", { class: "p1-score-main" },
-          el("span", { class: "p1-score-num" }, sc.correct + "/" + sc.total),
-          el("span", { class: "p1-score-pct" }, pct(sc) + "%")),
-        el("ul", { class: "p1-score-chips" },
-          chip("is-correct", "Đúng: " + sc.correct),
-          chip("is-wrong", "Sai: " + sc.wrong),
-          chip("is-blank", "Bỏ trống: " + sc.blank)),
-        att.elapsedMs >= 1000 ? el("p", { class: "muted p1-score-note" }, "Thời gian làm: " + fmtDuration(att.elapsedMs)) : null,
-        att.mode === "retry" ? el("p", { class: "muted p1-score-note" }, "Lượt luyện lại chỉ chấm các câu đang luyện và được lưu riêng, không thay kết quả bài làm cả đề.") : null,
-        el("p", { class: "muted p1-score-note" }, "Không quy đổi sang thang điểm TOEIC. Không dùng kết quả này để xếp loại chính thức."));
-
-      const STATUS = { correct: ["Đúng", "is-correct", "✓"], wrong: ["Sai", "is-wrong", "✗"], blank: ["Bỏ trống", "is-blank", "–"] };
-      const optOrder = att.optOrder || {};
-      const shown = (q, code) => { const o = optOrder[q.id] || CODES; return CODES[o.indexOf(code)] || code; };
       const lockedCode = (id) => (att.locked && att.locked[id]) || (k.answers[id] && k.answers[id].correctAnswer);
-
-      /** Đoạn đã điền đáp án đúng, đối chiếu với lựa chọn của học viên. */
-      function reviewText(ps) {
-        return el("div", { class: "p6-text p6-text-review", lang: "en" }, passageNodes(ps.body, (id) => {
-          const q = paper.byId.get(id);
-          if (!inAtt.has(id)) {
-            const c = lockedCode(id);
-            return el("span", { class: "p6-gap is-locked" }, el("span", { class: "p6-gap-num" }, "(" + q.number + ")"), " ", el("span", { class: "p6-gap-fill" }, c ? q.options[c] : "______"));
-          }
-          const d = det[id], st = STATUS[d.status];
-          return el("span", { class: "p6-gap p6-rgap " + st[1], "data-qid": id },
-            el("span", { class: "p6-gap-num" }, "(" + q.number + ")"), " ",
-            el("mark", { class: "p5-fill is-key" }, q.options[d.correctAnswer]),
-            el("span", { class: "p6-rgap-mark", "aria-hidden": "true" }, " " + st[2]),
-            d.status === "wrong" ? el("span", { class: "p6-mine" }, " [em chọn: ", el("del", {}, q.options[d.selected]), "]") : null,
-            d.status === "blank" ? el("span", { class: "p6-mine" }, " [em bỏ trống]") : null,
-            el("span", { class: "sr-only" }, " – " + st[0]));
+      let textMode = RD.prefs("p6", { mode: "done" }).get().mode;
+      /** Ba cách xem đoạn văn. Chỉ thay nội dung tại các chỗ trống đã gắn với câu; phần còn lại của đoạn giữ nguyên. */
+      function reviewText(ps, cur) {
+        return el("div", { class: "p6-text", lang: "en" }, passageNodes(ps.body, (id) => {
+          const q = paper.byId.get(id), d = det[id], num = el("span", { class: "p6-gap-num" }, "(" + q.number + ")");
+          if (!d) { const c = textMode === "blank" ? null : lockedCode(id); return el("span", { class: "p6-gap is-locked" }, num, " ", el("span", { class: "p6-gap-fill" }, c ? q.options[c] : "______")); }
+          let word = "______", cls = "";
+          if (textMode === "mine") { word = d.selected ? q.options[d.selected] : "______"; cls = " is-" + d.status; }
+          else if (textMode === "done" && !d.needsReview) { word = q.options[d.correctAnswer]; cls = " is-key"; }
+          return el("button", { class: "p6-gap p6-rgap" + cls + (id === cur.id ? " is-current" : ""), type: "button", "data-qid": id, onclick: () => { review.nav.show(review.nav.find(id)); review.split.setTab("right"); } },
+            num, " ", el("span", { class: "p6-gap-fill" }, word),
+            textMode === "mine" ? el("span", { class: "p6-rgap-mark", "aria-hidden": "true" }, " " + window.ReviewNav.STATUS[d.status][1]) : null,
+            textMode === "done" && d.needsReview ? el("span", { class: "p6-rgap-mark" }, " ⚠ cần rà soát") : null,
+            el("span", { class: "sr-only" }, " – " + window.ReviewNav.statusText(d.status)));
         }));
       }
-      function reviewItem(q) {
-        const d = det[q.id];
-        const st = STATUS[d.status];
-        const mine = d.selected, keyCode = d.correctAnswer;
-        const order = Array.isArray(optOrder[q.id]) ? optOrder[q.id] : CODES;
-        return el("article", { class: "p3-rq p6-rq " + st[1], "data-number": String(q.number), "data-id": q.id, "data-status": d.status,
-          "data-flag": att.flags && att.flags[q.id] ? "1" : "0", "data-review": d.needsReview ? "1" : "0" },
-          el("div", { class: "p3-rq-head" },
-            el("p", { class: "p3-q-text" }, el("span", { class: "p3-q-num" }, "Câu " + q.number)),
-            el("span", { class: "p1-badge " + st[1] }, st[2] + " " + st[0]),
-            att.flags && att.flags[q.id] ? el("span", { class: "p2-flag-tag" }, "⚑ Đã đánh dấu") : null,
-            d.needsReview ? el("span", { class: "p5-review-tag" }, "⚠ Cần rà soát") : null),
-          el("ul", { class: "p2-sol-opts" }, order.map((code, i) => {
-            const isMine = code === mine, isKey = code === keyCode;
-            const tags = [];
-            if (isMine) tags.push("em chọn");
-            if (isKey) tags.push("đáp án luyện tập");
-            return el("li", { class: "p2-sol-opt" + (isMine ? " is-mine" : "") + (isKey ? " is-key" : "") },
-              el("b", { class: "p2-sol-letter" }, "(" + CODES[i] + ")"),
-              el("div", {}, el("p", { class: "p2-sol-en", lang: "en" }, q.options[code])),
-              tags.length ? el("span", { class: "p2-sol-tag" }, tags.join(" · ")) : null);
-          })),
-          el("p", { class: "p2-rtext" },
-            mine ? "Em chọn (" + shown(q, mine) + ") " + q.options[mine] : "Em bỏ trống",
-            " · Đáp án: (" + shown(q, keyCode) + ") " + q.options[keyCode]),
-          isText(d.explanation) ? el("p", { class: "p6-expl" }, el("strong", {}, "Giải thích: "), d.explanation) : null,
-          d.needsReview ? el("p", { class: "alert alert-warn p5-note" }, "Câu này cần rà soát: đáp án vẫn tính trong điểm luyện tập nhưng có thể có cách hiểu khác.") : null);
-      }
-      const items = [];
-      const pBlocks = passages.map((ps, i) => {
-        const its = ps.questionIds.filter((id) => inAtt.has(id)).map((id) => { const it = reviewItem(paper.byId.get(id)); items.push(it); return it; });
-        return el("article", { class: "p6-rp", "data-pid": ps.id },
-          passageHead(ps, i, 0, paper),
-          el("div", { class: "p6-work" },
-            el("div", { class: "p6-text-col" }, reviewText(ps)),
-            el("div", { class: "p6-qs" }, its)));
-      });
-      const reviewList = el("div", { class: "p3-review p6-review" }, pBlocks);
-      const counts = {
-        all: items.length,
-        wrong: items.filter((x) => x.dataset.status === "wrong").length,
-        blank: items.filter((x) => x.dataset.status === "blank").length,
-        flag: items.filter((x) => x.dataset.flag === "1").length,
-        review: items.filter((x) => x.dataset.review === "1").length
-      };
-      const FILTERS = [["all", "Tất cả"], ["wrong", "Sai"], ["blank", "Bỏ trống"], ["flag", "Đã đánh dấu"], ["review", "Cần rà soát"]];
-      const emptyMsg = el("p", { class: "muted", hidden: true }, "Không có câu nào trong mục này.");
-      const filterBtns = FILTERS.map(([f, label]) => {
-        const b = el("button", { class: "btn btn-sm btn-outline p5-filter", type: "button", "aria-pressed": f === "all" ? "true" : "false", "data-filter": f }, label + " (" + counts[f] + ")");
-        b.addEventListener("click", () => {
-          filterBtns.forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-          items.forEach((x) => {
-            const show = f === "all" || (f === "wrong" && x.dataset.status === "wrong") || (f === "blank" && x.dataset.status === "blank") ||
-              (f === "flag" && x.dataset.flag === "1") || (f === "review" && x.dataset.review === "1");
-            x.hidden = !show;
-          });
-          pBlocks.forEach((p) => { p.hidden = !p.querySelector(".p6-rq:not([hidden])"); });
-          emptyMsg.hidden = items.some((x) => !x.hidden);
-        });
-        return b;
-      });
+      const modeBtns = [["blank", "Đề gốc"], ["mine", "Bài của tôi"], ["done", "Bài hoàn chỉnh"]].map(([m, t]) => el("button", { type: "button", class: "ls-seg-btn", "data-mode": m, onclick: () => {
+        textMode = m; RD.prefs("p6").set({ mode: m }); paintMode(); review.refreshText(null, true);
+      } }, t));
+      const paintMode = () => modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === textMode)));
+      paintMode();
 
       const toRetry = res.details.filter((d) => d.status !== "correct").map((d) => d.id);
       const startRetry = () => {
@@ -911,23 +697,34 @@
         writeJson(draftKey(test.testId, "retry"), d);
         go(hashFor(test, "retry"));
       };
-      C.container.innerHTML = "";
-      appendAll(C.container,
-        header(paper, subtitle),
-        scoreSection,
-        att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
-        keyNote(),
-        el("div", { class: "p1-result-actions btn-row" },
-          el("a", { class: "btn", href: hashFor(test, "full") }, "Làm lại cả đề"),
-          el("button", { class: "btn btn-outline", type: "button", disabled: !toRetry.length, onclick: startRetry },
-            toRetry.length ? "Luyện lại câu sai và bỏ trống (" + toRetry.length + ")" : "Không có câu sai hoặc bỏ trống"),
-          el("a", { class: "btn btn-ghost", href: "#" }, "Quay về danh sách")),
-        historyBlock(test, list, attIndex),
-        el("h3", { class: "p1-review-title" }, "Chữa bài"),
-        el("p", { class: "muted p6-review-hint" }, "Mỗi đoạn được điền đáp án luyện tập (tô màu). ✓ đúng, ✗ sai (kèm lựa chọn của em), – bỏ trống. Nhãn A–D là thứ tự em đã thấy khi làm bài."),
-        el("div", { class: "p5-filters btn-row", role: "group", "aria-label": "Lọc câu" }, filterBtns),
-        emptyMsg,
-        reviewList);
+      const summary = App.ToeicReview.createSummary({
+        main: sc.correct + "/" + sc.total, percent: pct(sc),
+        chips: [["is-correct", "Đúng " + sc.correct], ["is-wrong", "Sai " + sc.wrong], ["is-blank", "Bỏ trống " + sc.blank]],
+        actions: [
+          toRetry.length ? el("button", { class: "btn btn-outline rd-retry", type: "button", onclick: startRetry }, "Luyện câu sai, trống (" + toRetry.length + ")") : null,
+          el("a", { class: "btn btn-outline", href: hashFor(test, "full") }, "Làm lại đề")],
+        status: att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
+        details: [
+          el("p", {}, subtitle + "."),
+          el("p", {}, "Điểm luyện tập. " + PRACTICE_MSG + ". Không quy đổi sang thang điểm TOEIC."),
+          att.elapsedMs >= 1000 ? el("p", {}, "Thời gian làm: " + fmtDuration(att.elapsedMs)) : null,
+          att.mode === "retry" ? el("p", {}, "Lượt luyện lại chỉ chấm các câu đang luyện và được lưu riêng, không thay kết quả bài làm cả đề.") : null,
+          historyBlock(test, list, attIndex)]
+      });
+      const review = RD.groupReview(C.container, {
+        part: 6, title: test.title, att, det, groups: passages, noun: "Đoạn", summary, textPerItem: true,
+        badge: att.mode === "retry" ? "Kết quả luyện lại" : "Kết quả", status: el("span", { class: "ls-count" }, sc.correct + "/" + sc.total),
+        questionsOf: (ps) => ps.questionIds.filter((id) => inAtt.has(id)).map((id) => paper.byId.get(id)),
+        meta: passageMeta, text: reviewText,
+        tools: el("div", { class: "ls-seg p6-modes", role: "group", "aria-label": "Cách xem đoạn văn" }, modeBtns),
+        afterText(x, split) { const g = split.left.querySelector('[data-qid="' + x.id + '"]'); if (g && split.left.clientHeight) LS.scrollQuestionIntoVisibleArea(g, { scroller: split.left, smooth: false }); },
+        prompt: () => null,
+        notes: (d) => [
+          d.needsReview ? el("p", { class: "alert alert-warn p5-note" }, "Câu này cần rà soát: đáp án vẫn tính trong điểm luyện tập nhưng có thể có cách hiểu khác. Bài hoàn chỉnh giữ nguyên chỗ trống này.") : null,
+          isText(d.explanation) ? el("div", { class: "rv-expl" }, el("h3", {}, "Giải thích"), el("p", {}, d.explanation)) : null],
+        guide: ["Bấm một chỗ trống trong đoạn để xem chữa câu đó.", "Chọn bộ lọc thì nút trước, sau chỉ đi qua các câu trong bộ lọc, kể cả ở đoạn khác.", "Nhãn A–D là thứ tự em đã thấy khi làm bài.", keyNote()]
+      });
+      shell = review;
       session = { persist: null, cleanup: null };
     }
   }

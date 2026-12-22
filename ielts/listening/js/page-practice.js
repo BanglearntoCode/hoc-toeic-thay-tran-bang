@@ -8,7 +8,7 @@ import { createTimer } from './timer.js';
 import * as PS from './progress-storage.js';
 import { gradeAttempt, answeredNumbers, fillStatus, ScoreError } from './scoring.js';
 import { createAnswerFilter } from './answer-filter.js?v=20261222c';
-import { renderResult } from './result-renderer.js?v=20261222c';
+import { renderResult } from './result-renderer.js?v=20261222q';
 import * as Sync from './result-sync.js';
 import { chooseProfile } from '../../js/profile.js';
 import { LISTENING_CONFIG as CFG } from './config.js';

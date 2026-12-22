@@ -5,7 +5,7 @@
 // - Gửi lại dùng CÙNG attemptId (máy chủ chống ghi trùng), không tạo lần làm mới.
 // - Payload KHÔNG gồm dàn ý, bài mẫu, bản nháp hay lịch sử cũ. Chế độ khách không gửi.
 import { WRITING_CONFIG as CFG, writingSyncOn } from './config.js?v=20261220w3';
-import { NS } from './store.js?v=20261220w3';
+import { NS } from './store.js?v=20261222q';
 import { countWords } from './words.mjs?v=20261220w3';
 import { createResultQueue } from '../../../assets/js/result-queue.mjs';
 
@@ -51,9 +51,9 @@ export const isDelivered = (st) => st && st.state === 'confirmed';
 export function syncLabel(st) {
   switch (st && st.state) {
     case 'pending': case 'sending': return { cls: 'is-pending', text: 'Đã lưu trên thiết bị · Đang gửi tới giáo viên…' };
-    case 'confirmed': return { cls: 'is-ok', text: 'Giáo viên đã nhận bài' + (st.duplicate ? ' (đã có từ trước)' : '') };
-    case 'error': return { cls: 'is-warn', text: 'Đã lưu trên thiết bị · Chưa gửi tới giáo viên (' + (st.lastError || 'lỗi') + '), sẽ tự thử lại', retry: true };
-    case 'failed': return { cls: 'is-error', text: 'Đã lưu trên thiết bị · Chưa gửi tới giáo viên (' + (st.lastError || 'lỗi') + ')', retry: true };
+    case 'confirmed': return { cls: 'is-ok', text: 'Đã gửi · Giáo viên đã nhận bài' + (st.duplicate ? ' (đã có từ trước)' : '') };
+    case 'error': return { cls: 'is-warn', text: 'Gửi thất bại (' + (st.lastError || 'lỗi') + ') · Bài vẫn lưu trên thiết bị, sẽ tự gửi lại', retry: true };
+    case 'failed': return { cls: 'is-error', text: 'Gửi thất bại (' + (st.lastError || 'lỗi') + ') · Bài vẫn lưu trên thiết bị', retry: true };
     case 'guest': return { cls: 'is-local', text: 'Chế độ khách: chỉ lưu trên thiết bị này, không gửi tới giáo viên' };
     case 'too_long': return { cls: 'is-error', text: 'Đã lưu trên thiết bị · Bài dài quá ' + CFG.ESSAY_MAX_CHARS.toLocaleString('vi-VN') + ' ký tự nên chưa gửi được. Hãy tải .txt gửi giáo viên' };
     default: return { cls: 'is-local', text: 'Đã lưu trên thiết bị, chưa gửi tới giáo viên' };

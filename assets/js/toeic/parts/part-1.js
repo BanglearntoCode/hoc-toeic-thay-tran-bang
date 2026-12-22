@@ -537,6 +537,7 @@
         ids: scope.slice(), answers: Object.assign({}, draft.answers), results,
         total, correct, wrong, blank, percent: total ? Math.round((correct / total) * 1000) / 10 : 0
       };
+      if (App.ToeicSubmit && App.ToeicSubmit.stampOwner) App.ToeicSubmit.stampOwner(attempt, draft, readHistory()[attempt.testId]);
       const saved = saveAttempt(attempt);
       submitted = true;
       removeKey(key);

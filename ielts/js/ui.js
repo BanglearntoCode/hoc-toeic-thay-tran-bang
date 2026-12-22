@@ -62,6 +62,13 @@ export function fmtDuration(sec) {
 export const fmtDate = (iso) => { try { return new Date(iso).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) { return ''; } };
 export const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
 
+/** Chạm nhanh hai lần vào nút của hộp thoại: hộp thoại đóng ở lần đầu, bỏ lần thứ hai để không bấm nhầm thứ nằm phía sau. */
+function dropSecondTap(e) {
+  if (!e || !e.detail) return;   // bấm bằng bàn phím
+  const drop = (x) => { if (!x.target.closest('dialog, .modal') && Math.hypot(x.clientX - e.clientX, x.clientY - e.clientY) < 30) { x.preventDefault(); x.stopPropagation(); } };
+  document.addEventListener('click', drop, true);
+  setTimeout(() => document.removeEventListener('click', drop, true), 400);
+}
 /** Hộp thoại dùng <dialog> gốc của trình duyệt. Trả về Promise<string|null> theo nút được bấm. */
 export function modal({ title, body, buttons, dismissible = true, className = '' }) {
   return new Promise((resolve) => {
@@ -71,7 +78,7 @@ export function modal({ title, body, buttons, dismissible = true, className = ''
       el('h2', { id: 'ie-modal-title', class: 'ie-modal-title' }, title),
       el('div', { class: 'ie-modal-body' }, body),
       el('div', { class: 'ie-modal-actions' }, (buttons || [{ label: 'Đóng', value: null }]).map((b) =>
-        el('button', { type: 'button', class: 'btn ' + (b.cls || ''), onclick: () => done(b.value), 'data-value': b.value ?? '' }, b.label))));
+        el('button', { type: 'button', class: 'btn ' + (b.cls || ''), onclick: (e) => { dropSecondTap(e); done(b.value); }, 'data-value': b.value ?? '' }, b.label))));
     dlg.append(form);
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (dismissible) done(null); });
     dlg.ieClose = () => done(null);

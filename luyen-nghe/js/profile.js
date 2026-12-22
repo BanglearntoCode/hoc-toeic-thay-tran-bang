@@ -1,7 +1,7 @@
 // Hồ sơ học sinh riêng của khóa Luyện nghe (họ tên + lớp tự nhập). Không bắt buộc chọn lớp TOEIC/IELTS.
 import { LN_CONFIG as CFG } from './config.js?v=20261220u';
 import * as S from './store.js?v=20261220u';
-import { el, modal, icon } from './dom.js?v=20261220u';
+import { el, modal, icon } from './dom.js?v=20261222r';
 
 const clean = (s) => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim();
 export function validateName(raw) {

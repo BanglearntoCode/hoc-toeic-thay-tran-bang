@@ -1,0 +1,24 @@
+/* Màn hình cảm ứng: vùng bấm đủ lớn, chữ ô nhập ≥ 16px (iPhone không tự phóng to trang khi chạm vào ô).
+   Nạp sau cùng ở mọi trang trừ trang chủ. Chỉ chạy với ngón tay (pointer: coarse); máy tính dùng chuột giữ nguyên. */
+
+/* Tab tới phần tử nào thì đầu trang cố định không che phần tử đó. :where để mọi scroll-margin riêng của trang vẫn thắng. */
+:where(main) :where(a, button, input, select, textarea, summary) { scroll-margin-top: calc(var(--header-h, 0px) + 12px); }
+
+@media (pointer: coarse) {
+  :root:root :is(input:not([type="radio"], [type="checkbox"], [type="range"]), select, textarea) { font-size: max(16px, 1em); }
+  :root:root :is(.nav a, .ie-topnav a, .ln-topnav a) { min-height: 44px; padding-block: 10px; }
+  :root:root :is(.btn, .rn-filter, .rn-step, .rv-toggle, .rv-filter, .rv-ab, .rv-speed, .gr-tab, .ls-back, .ie-tb-btn, .ie-input-sm, .ie-linkbtn, .ln-linkbtn, summary) { min-height: 44px; }
+  :root:root :is(.ls-speed, .gr-speed, .il-speed, .ln-speed) { min-height: 44px; min-width: 70px; }
+  :root:root :is(.ls-seek, .il-seek, .ln-seek, .ls-vol, .il-vol) { height: 44px; }
+  :root:root :is(.il-ab, .ie-swatch) { min-width: 44px; min-height: 44px; }
+  :root:root :is(.gr-group-btn, .gr-nav .rv-filter) { min-height: 40px; }
+  :root:root summary { padding-block: 10px; }
+  /* Nút nhỏ nằm cạnh chữ: giữ hình cũ, nới vùng nhận chạm ra ngoài */
+  :root:root :is(.p2-flag, .p3-clear, .p6-gap, .rw-n, .p3-gnav-btn) { position: relative; }
+  :root:root .ls-app :is(.p3-clear, .p3-flag) { height: auto; min-height: 40px; min-width: 40px; }
+  :root:root :is(.rv-trybox, .ie-chip-radio, label:has(> input[type="checkbox"])) { min-height: 44px; }
+  :root:root :is(nav ol a, .iv-step-more a, .iv-ov-links a) { display: inline-flex; align-items: center; min-height: 44px; }
+  :root:root .rv-speed { min-width: 40px; }
+  :root:root .rv-loop { white-space: normal; line-height: 1.15; }
+  :root:root :is(.p2-flag, .p6-gap)::after { content: ""; position: absolute; inset: -8px -3px; }
+}

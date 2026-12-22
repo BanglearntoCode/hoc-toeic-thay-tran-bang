@@ -1,7 +1,7 @@
 // Thanh audio gọn, dính đáy màn hình. Chỉ một player trên trang; không tự phát; chỉ tải audio của bài đang mở.
 // destroy(): dừng phát, gỡ mọi listener (AbortController), bỏ src để trình duyệt ngừng tải.
 import { LN_CONFIG as CFG } from './config.js?v=20261220u';
-import { el, icon, mmss } from './dom.js?v=20261220u';
+import { el, icon, mmss } from './dom.js?v=20261222r';
 
 let active = null;
 export function stopActivePlayer() { if (active) active.destroy(); }
@@ -30,6 +30,8 @@ export function createPlayer(o) {
   const aBtn = el('button', { type: 'button', class: 'ln-pb ln-pb-txt', 'aria-label': 'Đặt điểm A (bắt đầu đoạn lặp)', title: 'Đặt điểm A' }, 'A');
   const bBtn = el('button', { type: 'button', class: 'ln-pb ln-pb-txt', 'aria-label': 'Đặt điểm B (kết thúc đoạn lặp)', title: 'Đặt điểm B' }, 'B');
   const clrBtn = el('button', { type: 'button', class: 'ln-pb ln-pb-txt', 'aria-label': 'Xóa điểm lặp', title: 'Xóa điểm lặp', disabled: true }, icon('x'));
+  const abGroup = el('span', { class: 'ln-ab-group', role: 'group', 'aria-label': 'Lặp đoạn A–B', hidden: !o.showAB }, aBtn, bBtn, clrBtn);
+  const abBtn = el('button', { type: 'button', class: 'ln-pb ln-pb-txt ln-ab-toggle', 'aria-expanded': String(!!o.showAB), title: 'Tự chọn đoạn A–B để nghe lặp lại', hidden: !!o.showAB }, 'Lặp A–B');
   const loopInfo = el('span', { class: 'ln-loop-info' });
   const playsInfo = el('span', { class: 'ln-plays', title: 'Số lượt nghe' }, icon('headphones'), el('span', {}, plays));
   const status = el('p', { class: 'ln-pstatus', role: 'status' });
@@ -37,7 +39,7 @@ export function createPlayer(o) {
 
   const root = el('section', { class: 'ln-player', 'aria-label': 'Trình phát audio' + (o.title ? ': ' + o.title : '') },
     el('div', { class: 'ln-prow' }, backBtn, playBtn, fwdBtn, seek, time),
-    el('div', { class: 'ln-prow ln-prow2' }, speed, el('span', { class: 'ln-ab-group', role: 'group', 'aria-label': 'Lặp đoạn A–B' }, aBtn, bBtn, clrBtn), loopInfo, playsInfo),
+    el('div', { class: 'ln-prow ln-prow2' }, speed, abBtn, abGroup, loopInfo, playsInfo),
     status, retryBtn);
 
   const state = () => ({ currentTime: audio.currentTime || pendingSeek, playCount: plays, duration: audio.duration || o.durationHint || 0 });
@@ -60,6 +62,7 @@ export function createPlayer(o) {
     if (!status.classList.contains('is-error')) setStatus('');
     try { s0.onEnd && s0.onEnd(); } catch (e) { /* bỏ qua */ }
   }
+  function clearLoop() { if (loopA == null && loopB == null) return; loopA = loopB = null; fmtLoop(); if (o.onLoopClear) o.onLoopClear(); }
   const setPlaying = (p) => { playBtn.replaceChildren(icon(p ? 'pause' : 'play')); playBtn.setAttribute('aria-label', p ? 'Tạm dừng' : 'Phát'); };
 
   function load() {
@@ -87,7 +90,7 @@ export function createPlayer(o) {
   on(audio, 'error', () => {
     if (destroyed || !audio.getAttribute('src')) return;
     pendingSeek = audio.currentTime || pendingSeek;
-    setPlaying(false);
+    setPlaying(false); cancelSegment();
     setStatus('Không tải được audio (mất mạng hoặc thiếu tệp). Bài làm của em vẫn được giữ.', true);
   });
   on(playBtn, 'click', () => {
@@ -111,13 +114,23 @@ export function createPlayer(o) {
     loopB = t; setStatus(''); fmtLoop();
     if (!audio.paused) audio.currentTime = loopA;
   });
-  on(clrBtn, 'click', () => { loopA = loopB = null; fmtLoop(); });
+  on(clrBtn, 'click', clearLoop);
+  on(abBtn, 'click', () => { abGroup.hidden = !abGroup.hidden; abBtn.setAttribute('aria-expanded', String(!abGroup.hidden)); });
   on(retryBtn, 'click', () => { load(); });
   on(document, 'visibilitychange', () => { if (document.hidden) emit(); });
 
   // Không tải audio cho tới khi cần: chỉ đặt src (preload=metadata) cho bài đang mở.
   load();
   fmtLoop();
+  /** Tua tới t rồi phát; chờ metadata nếu audio chưa sẵn sàng. */
+  let atSeq = 0;
+  function playAt(t) {
+    const seq = ++atSeq;
+    ended = false;
+    if (!audio.getAttribute('src') || audio.error) load();
+    const go = () => { if (destroyed || seq !== atSeq) return; audio.currentTime = t; audio.playbackRate = Number(speed.value) || 1; const pr = audio.play(); if (pr && pr.catch) pr.catch(() => {}); };
+    if (audio.readyState >= 1) go(); else on(audio, 'loadedmetadata', go, { once: true });
+  }
   const api = {
     el: root,
     state,
@@ -132,7 +145,7 @@ export function createPlayer(o) {
       start = Math.max(0, Number(start) || 0); end = Number(end);
       if (!(end > start)) return;
       cancelSegment();
-      loopA = loopB = null; fmtLoop();
+      clearLoop();
       if (!audio.getAttribute('src')) load();
       const go = () => {
         try { audio.currentTime = start; } catch (e) { /* bỏ qua */ }
@@ -140,11 +153,21 @@ export function createPlayer(o) {
         const pr = audio.play(); if (pr && pr.catch) pr.catch(() => { cancelSegment(); });
       };
       seg = { start, end, onEnd, timer: setInterval(() => { if (seg && !audio.paused && audio.currentTime >= seg.end) { audio.pause(); cancelSegment(); } }, 80) };
-      ended = false;
+      ended = false; atSeq += 1;
       setStatus('Đang nghe lại đoạn ' + mmss(start) + ' – ' + mmss(end));
       if (audio.readyState >= 1) go(); else on(audio, 'loadedmetadata', () => { if (seg && seg.start === start) go(); }, { once: true });
     },
     cancelSegment() { cancelSegment(); },
+    /** Lặp một đoạn liên tục bằng chính vòng lặp A–B của trình phát (không tạo audio thứ hai). Tốc độ đang chọn được giữ. */
+    loopSegment(start, end) {
+      if (destroyed || !(end > start)) return;
+      cancelSegment(); clearLoop();
+      loopA = Math.max(0, start); loopB = end; abGroup.hidden = false; abBtn.setAttribute('aria-expanded', 'true'); fmtLoop();
+      playAt(loopA);
+    },
+    /** Dừng phát và bỏ đoạn / vòng lặp cũ (khi đổi câu). Không đụng tốc độ. */
+    reset() { atSeq += 1; audio.pause(); cancelSegment(); clearLoop(); },
+    playAll() { cancelSegment(); clearLoop(); playAt(0); },
     destroy() {
       if (destroyed) return;
       destroyed = true;

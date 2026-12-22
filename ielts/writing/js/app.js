@@ -4,8 +4,8 @@
 // Mọi nội dung (đề, bài mẫu, bài viết học sinh) được chèn bằng textContent qua el(), không dùng innerHTML.
 import { WRITING_CONFIG as CFG, writingSyncOn } from './config.js?v=20261220w3';
 import { loadCatalog, loadStructures, usableGuide, modelOk, lessonStructures, modelHighlights, MODEL_LABELS, TASK_ID, DataError } from './data.js?v=20261221w1';
-import * as W from './store.js?v=20261220w3';
-import * as Sync from './sync.js?v=20261220w3';
+import * as W from './store.js?v=20261222q';
+import * as Sync from './sync.js?v=20261222q';
 import { countWords } from './words.mjs?v=20261220w3';
 import * as P from '../../js/store.js';
 import { chooseProfile, profileBar } from '../../js/profile.js';
@@ -14,7 +14,6 @@ import { el, modal, toast, icon, fmtDate, fmtDuration, fmtClock, errorCard } fro
 const root = document.getElementById('iw-root');
 const heroEl = document.getElementById('iw-hero');
 const TAB_ID = W.uid('tab-');
-const TARGET = CFG.TARGET_WORDS;
 let cat = null;
 let current = null;            // bộ điều khiển của màn hình đang hiện (có leave())
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -278,6 +277,7 @@ function markSentences(text, sentences) {
 function renderWriter(l, { openHistory = false, flash = null } = {}) {
   const lr = learner();
   const lk = lr.key;
+  const TARGET = l.targetWords || cat.targetWords || CFG.TARGET_WORDS;
   const dk = W.draftKey(lk, TASK_ID, l.id, cat.version);
   const idx = cat.lessons.indexOf(l);
   const prev = cat.lessons[idx - 1] || null, next = cat.lessons[idx + 1] || null;
@@ -307,10 +307,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
   const ta = el('textarea', { class: 'iw-essay', id: 'iw-essay', lang: 'en', spellcheck: 'true', autocapitalize: 'sentences', placeholder: 'Write your essay here…', 'aria-describedby': 'iw-count iw-save' });
   ta.value = draft.essay || '';
   const countEl = el('span', { class: 'iw-wc', id: 'iw-count' });
-  const barCount = el('span', { class: 'iw-bar-wc' });
   const saveEl = el('p', { class: 'iw-save', id: 'iw-save', role: 'status', 'aria-live': 'polite' });
-  const barSave = el('span', { class: 'iw-bar-save' });
-  const timerEl = el('span', { class: 'iw-bar-timer', hidden: true });
   const alerts = el('div', { class: 'iw-alerts' });
   const submitBtn = el('button', { type: 'button', class: 'btn iw-submit', onclick: () => submit() }, 'Nộp bài');
   const outlineFields = {};
@@ -319,21 +316,19 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
   function updateCount() {
     const n = countWords(ta.value);
     const txt = `${n} / ${TARGET} từ`;
-    countEl.textContent = txt; barCount.textContent = txt;
-    countEl.classList.toggle('is-ok', n >= TARGET); barCount.classList.toggle('is-ok', n >= TARGET);
+    countEl.textContent = txt;
+    countEl.classList.toggle('is-ok', n >= TARGET);
   }
   function setSave(kind, extra = '') {
     const map = {
       idle: ['', ''], saving: ['Đang lưu…', 'is-pending'],
-      saved: ['Đã lưu trên máy lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }), 'is-ok'],
+      saved: ['Đã lưu trên thiết bị lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }), 'is-ok'],
       empty: ['Chưa có nội dung để lưu', ''],
-      error: ['Chưa lưu được trên máy' + (extra === 'quota' ? ' (bộ nhớ trình duyệt đã đầy)' : ' (trình duyệt chặn lưu)') + '. Hãy bấm "Tải bài .txt" để giữ bài.', 'is-error'],
+      error: ['Chưa lưu được trên thiết bị' + (extra === 'quota' ? ' (bộ nhớ trình duyệt đã đầy)' : ' (trình duyệt chặn lưu)') + '. Hãy bấm "Tải .txt" để giữ bài.', 'is-error'],
       conflict: ['Tạm dừng tự lưu vì bài đang được sửa ở tab khác.', 'is-error'],
     };
     const [t, c] = map[kind] || map.idle;
     saveEl.textContent = t; saveEl.className = 'iw-save ' + c;
-    barSave.textContent = kind === 'saved' ? 'Đã lưu' : kind === 'error' ? 'Chưa lưu được' : kind === 'conflict' ? 'Tạm dừng lưu' : kind === 'saving' ? 'Đang lưu…' : '';
-    barSave.className = 'iw-bar-save ' + c;
   }
 
   function collect() {
@@ -381,7 +376,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
         ? 'Bản nháp của bài này vừa được nộp hoặc xóa ở một tab/cửa sổ khác. Tự lưu đang tạm dừng để không ghi đè âm thầm.'
         : 'Bài này vừa được sửa ở một tab/cửa sổ khác. Tự lưu đang tạm dừng để hai tab không ghi đè lên nhau.'),
       el('div', { class: 'ie-btn-row' },
-        el('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: () => { dead = true; renderWriter(l); } }, kind === 'gone' ? 'Tải lại trang viết' : 'Dùng bản mới nhất'),
+        el('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: () => { dead = true; leaveWriter(); renderWriter(l); } }, kind === 'gone' ? 'Tải lại trang viết' : 'Dùng bản mới nhất'),
         el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: () => {
           const cur = W.readDraft(dk);
           baseRev = cur ? Number(cur.rev) || 0 : 0;
@@ -391,6 +386,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
         el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: () => downloadTxt() }, 'Tải bài .txt')));
     alerts.querySelectorAll('.iw-conflict').forEach((n) => n.remove());
     alerts.prepend(box);
+    if (ui && isNarrow() && pane !== 'write') toast('Tự lưu đang tạm dừng. Mở "Viết bài" để xử lý.');
   }
 
   // Tab khác ghi cùng bản nháp
@@ -400,7 +396,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
     if (nv && nv.writer === TAB_ID) return;
     if (nv && (Number(nv.rev) || 0) === baseRev) return;
     if (!dirty && !conflict) {
-      if (!nv) { if (baseRev > 0) { dead = true; renderWriter(l, { flash: { info: 'Bài này vừa được nộp hoặc xóa ở tab khác. Trang viết đã được tải lại.' } }); } return; }
+      if (!nv) { if (baseRev > 0) { dead = true; leaveWriter(); renderWriter(l, { flash: { info: 'Bài này vừa được nộp hoặc xóa ở tab khác. Trang viết đã được tải lại.' } }); } return; }
       // Tab này không có thay đổi chưa lưu: nhận bản mới nhất, báo rõ.
       const sel = [ta.selectionStart, ta.selectionEnd];
       draft = { ...draft, ...nv, outline: { ...W.EMPTY_OUTLINE, ...(nv.outline || {}) } };
@@ -415,12 +411,15 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
   }
 
   // ---- đồng hồ + thời gian làm
-  function drawTimer() {
-    timerEl.hidden = !timer.on;
-    timerBox.replaceChildren(...timerControls());
-    if (!timer.on) return;
-    timerEl.textContent = timer.remaining > 0 ? '⏱ ' + fmtClock(timer.remaining) + (timer.running ? '' : ' (tạm dừng)') : '⏱ Hết giờ';
-    timerEl.classList.toggle('is-low', timer.remaining <= 300);
+  function drawTimer(tickOnly) {
+    const left = timer.remaining > 0 ? fmtClock(timer.remaining) : 'Hết giờ';
+    timerBtn.replaceChildren(...(timer.on ? ['⏱ ' + left, timer.remaining > 0 && !timer.running ? el('span', { class: 'iw-lbl' }, ' (tạm dừng)') : ''] : ['⏱', el('span', { class: 'iw-lbl' }, ' Đồng hồ')]));
+    timerBtn.setAttribute('aria-label', timer.on ? 'Đồng hồ, còn ' + left : 'Đồng hồ');
+    timerBtn.classList.toggle('is-on', timer.on);
+    timerBtn.classList.toggle('is-low', timer.on && timer.remaining <= 300);
+    const big = timerBox.querySelector('.iw-timer-big');
+    if (tickOnly && big) big.textContent = left;            // chỉ đổi số, không vẽ lại nút (giữ focus)
+    else timerBox.replaceChildren(...timerControls());
   }
   function timerControls() {
     if (!timer.on) return [el('p', { class: 'ie-muted ie-small' }, `Gợi ý: ${CFG.SUGGESTED_MINUTES} phút. Đồng hồ là tùy chọn; hết giờ chỉ nhắc, không tự nộp hay xóa bài.`),
@@ -441,7 +440,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
     if (document.visibilityState === 'visible') activeSec = Math.min(activeSec + 1, 6 * 3600);
     if (timer.on && timer.running && timer.remaining > 0) {
       timer.remaining -= 1;
-      if (timer.remaining <= 0) timeUp(); else drawTimer();
+      if (timer.remaining <= 0) timeUp(); else drawTimer(true);
     }
     if (++tick % 15 === 0 && (timer.on || W.draftHasContent(collect()))) { dirty = true; save(); }
   }, 1000);
@@ -465,7 +464,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
       if (ok !== 'ok') return;
     }
     ta.value = a.essay; draft.parentAttemptId = a.attemptId; draft.startedFrom = 'copy';
-    updateCount(); changed(); save();
+    updateCount(); changed(); save(); setPane('write');
     ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
     toast(`Đã sao chép bài lần ${a.attemptNo}. Lần nộp tới sẽ là một bản mới.`);
   }
@@ -486,7 +485,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
     try {
       const essay = ta.value;
       const wc = countWords(essay);
-      if (!wc) { await modal({ title: 'Chưa có bài để nộp', body: el('p', {}, 'Ô viết bài đang trống. Em viết bài rồi nộp nhé.') }); ta.focus(); return; }
+      if (!wc) { await modal({ title: 'Chưa có bài để nộp', body: el('p', {}, 'Ô viết bài đang trống. Em viết bài rồi nộp nhé.') }); setPane('write'); ta.focus(); return; }
       if (conflict) { await modal({ title: 'Chưa nộp được', body: el('p', {}, 'Bài đang được sửa ở tab khác. Em chọn "Dùng bản mới nhất" hoặc "Giữ bản ở tab này" trước khi nộp.') }); return; }
       const syncOn = !lr.guest && await Sync.syncActive();
       const ok = await modal({
@@ -517,7 +516,7 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
           studentId: lr.id || null, name: lr.name, classCode: lr.classCode, guest: lr.guest, learnerKey: lk,
         };
         const r = W.saveAttemptSnapshot(lk, s);
-        if (!r.ok) { failMsg = 'Chưa lưu được bài nộp trên máy (' + (r.reason === 'quota' ? 'bộ nhớ trình duyệt đã đầy' : 'trình duyệt chặn lưu') + '). Bản nháp vẫn được giữ nguyên. Em hãy bấm "Tải bài .txt" để giữ bài, rồi thử nộp lại.'; return; }
+        if (!r.ok) { failMsg = 'Chưa lưu được bài nộp trên máy (' + (r.reason === 'quota' ? 'bộ nhớ trình duyệt đã đầy' : 'trình duyệt chặn lưu') + '). Bản nháp vẫn được giữ nguyên. Em hãy bấm "Tải .txt" để giữ bài, rồi thử nộp lại.'; return; }
         // Chỉ dọn đúng bản nháp vừa nộp (không xóa nháp khác hay nháp mới của tab khác).
         if (cur && cur.draftId === draft.draftId) W.remove(dk);
         snap = s;
@@ -535,27 +534,36 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
   }
 
   // ---- lịch sử
+  const flashSync = el('p', { class: 'iw-flash-sync' });
   const historyBox = el('div');
   function drawHistory() {
     atts = attempts();
     if (!atts.length) { historyBox.replaceChildren(); return; }
-    const det = el('details', { class: 'ie-card iw-tool iw-history', id: 'iw-history', open: openHistory || !!(flash && flash.attemptId) },
-      el('summary', {}, `Lịch sử nộp bài (${atts.length})`),
+    const opened = new Set([...historyBox.querySelectorAll('.iw-attempt')].filter((n) => n.querySelector('.iw-attempt-body').open).map((n) => n.dataset.attempt));
+    const first = !historyBox.childElementCount;
+    const fresh = flash && flash.attemptId && atts.find((x) => x.attemptId === flash.attemptId);
+    if (fresh) {
+      const lab = Sync.syncLabel(Sync.syncStateOf(fresh)), warn = lab.cls === 'is-warn' || lab.cls === 'is-error';
+      flashSync.textContent = lab.text;
+      if (flashNote) { flashNote.classList.toggle('ie-alert-ok', !warn); flashNote.classList.toggle('ie-alert-warn', warn); }
+    }
+    historyBox.replaceChildren(
+      el('h2', { class: 'iw-panel-h' }, `Lịch sử nộp bài (${atts.length})`),
+      el('ol', { class: 'iw-attempts', reversed: true }, atts.slice().reverse().map((a, i) => attemptItem(a, first ? i === 0 : opened.has(a.attemptId)))),
       el('p', { class: 'ie-muted ie-small' }, lr.guest ? 'Lịch sử chỉ lưu trên trình duyệt của thiết bị này (chế độ khách).'
-        : `Lịch sử chỉ lưu trên trình duyệt của thiết bị này, theo hồ sơ ${lr.name}. Đổi máy hoặc xóa dữ liệu trình duyệt sẽ không còn lịch sử ở đây.`),
-      el('ol', { class: 'iw-attempts', reversed: true }, atts.slice().reverse().map((a) => attemptItem(a))));
-    historyBox.replaceChildren(det);
+        : 'Giáo viên chữa bài và trả riêng cho em. Trang này chưa nhận nhận xét hay điểm của giáo viên. '
+          + `Lịch sử chỉ lưu trên trình duyệt của thiết bị này, theo hồ sơ ${lr.name}; đổi máy hoặc xóa dữ liệu trình duyệt sẽ không còn lịch sử ở đây.`));
   }
-  function attemptItem(a) {
+  function attemptItem(a, open) {
     const st = Sync.syncStateOf(a);
     const lab = Sync.syncLabel(st);
     const isNew = flash && flash.attemptId === a.attemptId;
     return el('li', { class: 'iw-attempt' + (isNew ? ' is-new' : ''), 'data-attempt': a.attemptId },
       el('p', { class: 'iw-attempt-head' }, el('strong', {}, `Lần ${a.attemptNo}`), ` · ${fmtDate(a.submittedAt)} · ${a.wordCount} từ` + (a.durationSec ? ` · ${fmtDuration(a.durationSec)}` : '')),
       el('p', { class: 'iw-sync ' + lab.cls }, lab.text,
-        lab.retry ? el('button', { type: 'button', class: 'ie-linkbtn iw-retry', onclick: () => Sync.retryNow(a.attemptId) }, ' Gửi lại') : null),
-      el('details', { class: 'iw-attempt-body', open: isNew },
-        el('summary', {}, 'Xem bài đã nộp'),
+        lab.retry ? el('button', { type: 'button', class: 'btn btn-sm btn-outline iw-retry', onclick: () => Sync.retryNow(a.attemptId) }, 'Gửi lại') : null),
+      el('details', { class: 'iw-attempt-body', open },
+        el('summary', {}, 'Bài gốc em đã nộp'),
         el('div', { class: 'iw-essay-view', lang: 'en' }, a.essay),
         el('div', { class: 'ie-btn-row' },
           el('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: () => copyFrom(a) }, 'Sao chép bài này để viết lại'),
@@ -563,127 +571,167 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
   }
   const offSync = Sync.onSyncChange(() => { if (!dead) drawHistory(); });
 
-  // ---- khối hỗ trợ (đều mặc định đóng, không bắt buộc)
+  // ---- tài liệu: mỗi loại một tab, chỉ hiện tab có dữ liệu
   const timerBox = el('div', { class: 'iw-timer-box' });
-  const outlineBox = el('details', { class: 'ie-card iw-tool' },
-    el('summary', {}, 'Dàn ý của tôi (tùy chọn)'),
-    el('p', { class: 'ie-muted ie-small' }, 'Lưu riêng với bài viết, không tính vào số từ và không gửi cho giáo viên. Em có thể bỏ qua và viết thẳng.'),
+  const outlinePanel = [
+    el('p', { class: 'ie-muted ie-small' }, 'Tùy chọn. Dàn ý lưu riêng, không tính vào số từ và không gửi cho giáo viên.'),
     OUTLINE.map(([k, t]) => {
-      const f = el('textarea', { class: 'ie-input iw-outline', id: 'iw-ol-' + k, rows: 3, lang: 'en' });
+      const f = el('textarea', { class: 'ie-input iw-outline', id: 'iw-ol-' + k, rows: 3 });
       f.value = draft.outline[k] || '';
       f.addEventListener('input', changed);
       outlineFields[k] = f;
       return el('div', { class: 'iw-field' }, el('label', { for: 'iw-ol-' + k }, t), f);
-    }));
-  const caret = { s: ta.value.length, e: ta.value.length };
-  ta.addEventListener('blur', () => { caret.s = ta.selectionStart; caret.e = ta.selectionEnd; });
-  const backToEssay = () => el('button', { type: 'button', class: 'btn btn-sm btn-ghost', onclick: () => { ta.focus({ preventScroll: false }); try { ta.setSelectionRange(caret.s, caret.e); } catch (e) { /* bỏ qua */ } } }, 'Quay lại chỗ đang viết');
+    })];
 
-  const modelBox = (() => {
+  const modelPanel = (() => {
     const m = l.model;
-    const ok = modelOk(m);
-    const words = ok ? (Number.isInteger(m.words) ? m.words : countWords(m.paragraphs.join(' '))) : 0;
-    const marks = ok ? modelHighlights(l) : [];
-    return el('details', { class: 'ie-card iw-tool iw-model', id: 'iw-model' },
-      el('summary', {}, 'Bài mẫu tham khảo', ok ? el('span', { class: 'iw-summary-note' }, ` · ${words} từ`) : null),
-      ok ? [
-        el('p', { class: 'ie-muted ie-small' }, `Bài mẫu · ${words} từ` + (words < TARGET ? ' · dưới 250 từ' : '') + '. Dùng để tham khảo cách triển khai, không tự điền vào bài của em.'
-          + (marks.some((x) => x.length) ? ' Câu tô màu ở thân bài là các cấu trúc Besides, When, Although.' : '')),
-        m.paragraphs.map((p, i) => el('div', { class: 'iw-model-para' }, el('h4', {}, MODEL_LABELS[i]), el('p', { lang: 'en' }, markSentences(p, marks[i] || [])))),
-        backToEssay(),
-      ] : el('p', { class: 'ie-muted' }, 'Bài mẫu của đề này đang được cập nhật. Em vẫn viết, lưu và nộp bài bình thường.'));
+    if (!modelOk(m)) return el('p', { class: 'ie-muted' }, 'Bài mẫu của đề này đang được cập nhật. Em vẫn viết, lưu và nộp bài bình thường.');
+    const words = Number.isInteger(m.words) ? m.words : countWords(m.paragraphs.join(' '));
+    const marks = modelHighlights(l);
+    return [
+      el('p', { class: 'ie-muted ie-small' }, `Bài mẫu có sẵn của đề · ${words} từ` + (words < TARGET ? ` · dưới ${TARGET} từ` : '') + '. Đây không phải bài giáo viên chữa cho em.'
+        + (marks.some((x) => x.length) ? ' Câu tô màu là các cấu trúc Besides, When, Although.' : '')),
+      m.paragraphs.map((p, i) => el('div', { class: 'iw-model-para' }, el('h3', {}, MODEL_LABELS[i]), el('p', { lang: 'en' }, markSentences(p, marks[i] || [])))),
+    ];
   })();
   const guide = usableGuide(l.guide);
-  const guideBox = guide ? el('details', { class: 'ie-card iw-tool' },
-    el('summary', {}, 'Gợi ý từ vựng và ý tưởng cho đề này'),
-    guide.vocabulary.length ? [el('h4', {}, 'Từ vựng'), el('ul', { class: 'iw-list' }, guide.vocabulary.map((v) => el('li', {}, v)))] : null,
-    guide.ideas.map((x) => [el('h4', {}, x.label || 'Ý tưởng'), el('p', { class: 'iw-pre' }, x.points)]),
-    backToEssay()) : null;
-  const structBox = el('div');
+  const guidePanel = guide ? [
+    guide.vocabulary.length ? [el('h3', {}, 'Từ vựng'), el('ul', { class: 'iw-list' }, guide.vocabulary.map((v) => el('li', {}, v)))] : null,
+    guide.ideas.map((x) => [el('h3', {}, x.label || 'Ý tưởng'), el('p', { class: 'iw-pre' }, x.points)])] : null;
+
+  // Cấu trúc: nhóm riêng của đề (lesson.structures) trước, bảng chung (structures.json) sau. Chỉ mở sẵn nhóm đầu.
+  const lessonStruct = lessonStructures(l);
+  const commonStruct = el('div');
   loadStructures().then((parts) => {
     if (!parts || dead) return;
-    structBox.replaceChildren(el('details', { class: 'ie-card iw-tool' },
-      el('summary', {}, 'Bảng cấu trúc câu chung (mọi đề)'),
-      el('p', { class: 'ie-muted ie-small' }, 'Tài liệu chung cho mọi đề. Không bắt buộc áp dụng.'),
-      parts.map((p) => [el('h4', {}, p.label), el('ul', { class: 'iw-list iw-struct' }, p.rows.map((r) => el('li', {}, el('strong', {}, r[0]), r.slice(1).map((c) => el('span', { class: 'iw-pre' }, c)))))]),
-      backToEssay()));
+    commonStruct.replaceChildren(el('h3', { class: 'iw-struct-h' }, 'Dùng chung cho mọi đề'),
+      ...parts.map((p) => el('details', { class: 'iw-tool' }, el('summary', {}, p.label),
+        el('ul', { class: 'iw-list iw-struct' }, p.rows.map((r) => el('li', {}, el('strong', {}, r[0]), r.slice(1).map((c) => el('span', { class: 'iw-pre' }, c))))))));
   });
-
-  // Khung 9 cấu trúc riêng của đề (lesson.structures), đặt ngay dưới đề, mặc định mở. Chỉ hiển thị, không đụng bài viết.
-  const lessonStruct = lessonStructures(l);
-  const lessonStructBox = el('details', { class: 'ie-card iw-tool iw-lstruct', id: 'iw-lstruct', open: true },
-    el('summary', {}, 'Cấu trúc tham khảo · 9 mẫu'),
+  const structPanel = [
+    el('h3', { class: 'iw-struct-h' }, 'Riêng cho đề này'),
     lessonStruct ? [
-      el('p', { class: 'ie-muted ie-small iw-lstruct-note' }, 'Ký hiệu: S là chủ ngữ, V là động từ, V3 là quá khứ phân từ. Câu ví dụ lấy từ bài mẫu của chính đề này.'),
-      lessonStruct.map((g) => el('section', { class: 'iw-lstruct-group', 'aria-label': g.label },
-        el('h4', {}, g.label),
+      lessonStruct.map((g, i) => el('details', { class: 'iw-tool', open: i === 0 },
+        el('summary', {}, g.label, el('span', { class: 'iw-summary-note' }, ` · ${g.items.length} cấu trúc`)),
         el('ol', { class: 'iw-lstruct-list' }, g.items.map((it) => el('li', { class: 'iw-lstruct-item' },
           el('strong', { class: 'iw-lstruct-formula' }, it.formula),
           el('span', { class: 'iw-lstruct-purpose' }, it.purpose),
           el('span', { class: 'iw-lstruct-example', lang: 'en' }, it.example)))))),
-    ] : el('p', { class: 'ie-muted' }, 'Khung cấu trúc của đề này đang được cập nhật. Em vẫn viết, lưu và nộp bài bình thường.'));
+      el('p', { class: 'ie-muted ie-small' }, 'S là chủ ngữ, V là động từ, V3 là quá khứ phân từ. Câu ví dụ lấy từ bài mẫu của đề.'),
+    ] : el('p', { class: 'ie-muted' }, 'Khung cấu trúc của đề này đang được cập nhật. Em vẫn viết, lưu và nộp bài bình thường.'),
+    commonStruct];
 
   // ---- thanh dính + bố cục
-  const promptPop = el('div', { class: 'iw-bar-prompt', id: 'iw-bar-prompt', hidden: true }, el('p', { lang: 'en' }, l.prompt));
-  const promptBtn = el('button', { type: 'button', class: 'btn btn-sm btn-ghost iw-bar-btn', 'aria-expanded': 'false', 'aria-controls': 'iw-bar-prompt',
-    onclick: () => { const open = promptPop.hidden; promptPop.hidden = !open; promptBtn.setAttribute('aria-expanded', String(open)); } }, 'Đề bài');
+  // Đồng hồ và đề xem nhanh mở thành hộp nổi dưới thanh công cụ, không đẩy ô viết bài.
+  const pops = [];
+  const pop = (id, labelText, body) => {
+    const box = el('div', { class: 'iw-pop', id, hidden: true, role: 'group', 'aria-label': labelText }, body);
+    const btn = el('button', { type: 'button', class: 'iw-tb', 'aria-expanded': 'false', 'aria-controls': id, onclick: () => { const open = box.hidden; closePops(); if (open) { box.hidden = false; btn.setAttribute('aria-expanded', 'true'); } } }, labelText);
+    pops.push({ box, btn });
+    return { box, btn };
+  };
+  function closePops() { for (const p of pops) { p.box.hidden = true; p.btn.setAttribute('aria-expanded', 'false'); } }
+  const { box: timerPop, btn: timerBtn } = pop('iw-pop-timer', 'Đồng hồ', timerBox);
+  const { box: promptPop, btn: promptBtn } = pop('iw-pop-prompt', 'Đề bài', el('p', { class: 'iw-pre', lang: 'en' }, l.prompt));
+  promptBtn.classList.add('iw-tb-prompt');
+  // Bấm nút trên thanh công cụ không lấy focus khỏi ô viết: con trỏ và vùng chọn giữ nguyên.
+  const keepFocus = (e) => { if (document.activeElement === ta) e.preventDefault(); };
+  const ui = W.uiPrefs();
+  let font = Math.min(26, Math.max(15, Number(ui.font) || 17));
+  const setFont = (d) => { font = Math.min(26, Math.max(15, font + d)); editor.style.setProperty('--iw-fs', font + 'px'); fontBtns[0].disabled = font <= 15; fontBtns[1].disabled = font >= 26; if (d) W.setUiPrefs({ font }); };
+  const fontBtns = [['A−', 'Giảm cỡ chữ', -1], ['A+', 'Tăng cỡ chữ', 1]].map(([t, name, d]) => el('button', { type: 'button', class: 'iw-tb', 'aria-label': name, title: name, onmousedown: keepFocus, onclick: () => setFont(d) }, t));
+  const focusBtn = el('button', { type: 'button', class: 'iw-tb', 'aria-pressed': 'false', onmousedown: keepFocus, onclick: () => setFocusMode(!document.body.classList.contains('iw-focus')) });
+  const focusLabel = (on) => { focusBtn.replaceChildren(on ? '✕' : '⛶', el('span', { class: 'iw-lbl' }, on ? ' Thoát tập trung' : ' Tập trung')); focusBtn.setAttribute('aria-label', on ? 'Thoát tập trung' : 'Tập trung'); };
+  focusLabel(false);
+  function setFocusMode(on) {
+    document.body.classList.toggle('iw-focus', on);
+    focusBtn.setAttribute('aria-pressed', String(on));
+    focusLabel(on);
+    closePops();
+    if (on) setPane('write');
+  }
   const bar = el('div', { class: 'iw-bar' },
-    el('div', { class: 'iw-bar-row' },
-      el('a', { class: 'iw-bar-back', href: '#task-2' }, icon('back'), el('span', { class: 'ie-sr' }, 'Về danh sách đề')),
-      el('strong', { class: 'iw-bar-title' }, label(l)), barCount, timerEl, barSave, promptBtn),
-    promptPop);
+    el('a', { class: 'iw-bar-back', href: '#task-2' }, icon('back'), el('span', { class: 'ie-sr' }, 'Về danh sách đề')),
+    el('strong', { class: 'iw-bar-title' }, label(l), el('span', {}, ` · ${l.title}`)),
+    el('div', { class: 'iw-tbs' }, promptBtn, timerBtn, fontBtns, focusBtn),
+    timerPop, promptPop);
+  const onKey = (e) => { if (e.key !== 'Escape') return; const o = pops.find((p) => !p.box.hidden); if (o) { const inside = o.box.contains(document.activeElement); closePops(); if (inside) o.btn.focus(); } };
+  const onOutside = (e) => { if (!e.target.closest('.iw-pop, .iw-tb')) closePops(); };
 
   const lessonNav = el('nav', { class: 'iw-lesson-nav', 'aria-label': 'Chuyển bài' },
     prev ? el('a', { class: 'btn btn-sm btn-ghost', href: lessonHref(prev), rel: 'prev' }, '← ', label(prev)) : el('span', { class: 'btn btn-sm btn-ghost is-disabled', 'aria-disabled': 'true' }, 'Bài đầu tiên'),
     el('a', { class: 'btn btn-sm btn-ghost', href: '#task-2' }, 'Danh sách 20 bài'),
     next ? el('a', { class: 'btn btn-sm btn-ghost', href: lessonHref(next), rel: 'next' }, label(next), ' →') : el('span', { class: 'btn btn-sm btn-ghost is-disabled', 'aria-disabled': 'true' }, 'Bài cuối cùng'));
 
-  const promptCard = el('section', { class: 'ie-card iw-prompt', 'aria-labelledby': 'iw-h1' },
+  const promptPanel = el('section', { class: 'iw-prompt', 'aria-labelledby': 'iw-h1' },
     el('p', { class: 'ie-eyebrow' }, `IELTS Writing Task 2 · ${label(l)}`),
     el('h1', { id: 'iw-h1', class: 'iw-h1', tabindex: -1 }, l.title),
     el('p', { class: 'iw-chips' }, el('span', { class: 'ie-chip' }, l.topic), el('span', { class: 'ie-chip' }, l.type)),
     el('blockquote', { class: 'iw-prompt-text', lang: 'en' }, l.prompt),
     el('p', { class: 'ie-muted ie-small' }, `Gợi ý: ${CFG.SUGGESTED_MINUTES} phút · tối thiểu ${TARGET} từ.`),
-    lessonNav);
+    lessonNav, profileBar(() => route()));
 
   const rewriteNote = atts.length ? el('p', { class: 'ie-alert iw-rewrite' },
     `Em đã nộp bài này ${atts.length} lần. Bài đang viết sẽ là lần ${atts.length + 1}; các bài đã nộp được giữ nguyên.`,
     !ta.value.trim() ? el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => copyFrom(atts[atts.length - 1]) }, ` Sao chép bài lần ${atts.length} để sửa`) : null) : null;
 
+  let flashNote = null;
   if (flash && flash.attemptId) {
     const a = atts.find((x) => x.attemptId === flash.attemptId);
-    if (a) alerts.append(el('div', { class: 'ie-alert ie-alert-ok iw-flash', role: 'status' },
-      el('p', {}, el('strong', {}, `Đã nộp ${label(l)} lần ${a.attemptNo}`), ` · ${a.wordCount} từ.`),
-      el('p', { class: 'iw-flash-sync' }, Sync.syncLabel(Sync.syncStateOf(a)).text),
-      el('p', { class: 'ie-small' }, 'Bài nộp nằm trong "Lịch sử nộp bài". Em có thể xem bài mẫu tham khảo, viết lại thành bản mới hoặc chọn đề khác.')));
+    if (a) flashNote = el('div', { class: 'ie-alert ie-alert-ok iw-flash', role: 'status' },
+      el('p', {}, el('strong', {}, `Đã nộp ${label(l)} lần ${a.attemptNo}`), ` · ${a.wordCount} từ.`), flashSync);
   } else if (flash && flash.info) alerts.append(el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, flash.info));
 
-  const editor = el('section', { class: 'ie-card iw-editor', 'aria-label': 'Bài viết của em' },
+  const editor = el('section', { class: 'ie-card iw-editor', id: 'iw-pane-write', 'aria-label': 'Bài viết của em' },
     alerts, rewriteNote,
-    el('label', { for: 'iw-essay', class: 'iw-editor-label' }, 'Bài viết của em'),
+    el('label', { for: 'iw-essay', class: 'ie-sr' }, 'Bài viết của em'),
     ta,
-    el('div', { class: 'iw-editor-foot' }, countEl, saveEl),
+    el('div', { class: 'iw-foot' }, el('div', { class: 'iw-editor-foot' }, countEl, saveEl),
     el('div', { class: 'iw-actions' },
-      el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => { dirty = true; if (save({ force: true })) toast('Đã lưu nháp trên máy.'); } }, 'Lưu nháp'),
-      el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => downloadTxt() }, 'Tải bài .txt'),
-      submitBtn));
+      el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => { dirty = true; if (save({ force: true })) toast('Đã lưu nháp trên thiết bị.'); } }, 'Lưu nháp'),
+      el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => downloadTxt() }, 'Tải .txt'),
+      el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => clearEssay() }, 'Xóa'),
+      submitBtn)));
 
-  const tools = el('aside', { class: 'iw-tools', 'aria-label': 'Công cụ hỗ trợ (tùy chọn)' },
-    el('details', { class: 'ie-card iw-tool', open: timer.on }, el('summary', {}, 'Đồng hồ (tùy chọn)'), timerBox),
-    outlineBox, structBox, historyBox,
-    el('p', { class: 'iw-danger' }, el('button', { type: 'button', class: 'ie-linkbtn', onclick: () => clearEssay() }, 'Xóa bài đang viết…')));
+  // ---- tab. Khung ẩn dùng visibility (không display:none) để giữ vị trí cuộn, vùng chọn và lịch sử hoàn tác.
+  function tablist(name, cls, items, onPick) {
+    const btns = items.map(([id, text, target]) => el('button', { type: 'button', role: 'tab', id: 'iw-tab-' + id, 'aria-controls': target, 'data-tab': id, onclick: () => onPick(id) }, text));
+    const list = el('div', { class: cls, role: 'tablist', 'aria-label': name }, btns);
+    list.addEventListener('keydown', (e) => {
+      const i = btns.indexOf(document.activeElement), n = btns.length;
+      const j = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (i < 0 || j === undefined) return;
+      e.preventDefault(); btns[j].focus(); onPick(btns[j].dataset.tab);
+    });
+    return { list, set(id) { for (const b of btns) { const on = b.dataset.tab === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && list.scrollWidth > list.clientWidth) list.scrollLeft = b.offsetLeft - 16; } } };
+  }
+  const DOCS = [['prompt', 'Đề bài', promptPanel], ['outline', 'Dàn ý', outlinePanel], ['struct', 'Cấu trúc', structPanel], ['model', 'Bài mẫu', modelPanel],
+    guidePanel ? ['vocab', 'Từ vựng', guidePanel] : null, atts.length ? ['history', `Đã nộp (${atts.length})`, [flashNote, historyBox]] : null].filter(Boolean);
+  const panels = DOCS.map(([id, , body]) => el('div', { class: 'iw-panel', role: 'tabpanel', id: 'iw-panel-' + id, 'aria-labelledby': 'iw-tab-' + id, tabindex: 0 }, body));
+  const docTabs = tablist('Tài liệu của đề', 'iw-doctabs', DOCS.map(([id, text]) => [id, text, 'iw-panel-' + id]), (id) => setDoc(id));
+  const setDoc = (id) => { docTabs.set(id); for (const p of panels) p.classList.toggle('is-off', p.id !== 'iw-panel-' + id); };
+  const docs = el('section', { class: 'ie-card iw-docs', id: 'iw-pane-docs', 'aria-label': 'Đề và tài liệu' }, docTabs.list, el('div', { class: 'iw-panels' }, panels));
+  const paneTabs = tablist('Chuyển vùng', 'iw-panetabs', [['docs', 'Đề và tài liệu', 'iw-pane-docs'], ['write', 'Viết bài', 'iw-pane-write']], (id) => setPane(id));
+  let pane = 'docs';
+  const isNarrow = () => matchMedia('(max-width: 900px)').matches;
+  function setPane(id) { pane = id; paneTabs.set(id); layout.dataset.pane = id; }
+  const layout = el('div', { class: 'iw-layout' }, docs, editor);
 
-  root.replaceChildren(profileBar(() => route()), bar,
-    el('div', { class: 'iw-layout' },
-      el('div', { class: 'iw-lead' }, promptCard, lessonStructBox, guideBox),
-      editor,
-      el('div', { class: 'iw-after' }, modelBox),
-      tools));
+  // Chiều cao trang = vùng thật sự còn thấy được (trừ bàn phím ảo); các khung bên trong tự chia phần còn lại.
+  const vv = window.visualViewport;
+  const fit = () => { const h = Math.round(vv ? vv.height * (vv.scale || 1) : window.innerHeight); document.documentElement.style.setProperty('--iw-vh', h + 'px'); document.body.classList.toggle('iw-short', h < 480); };
+  fit();
+  document.body.classList.add('iw-writing');
+  root.replaceChildren(bar, paneTabs.list, layout);
+  setFont(0);
+  const showHistory = atts.length && (openHistory || !!(flash && flash.attemptId));
+  setDoc(showHistory ? 'history' : 'prompt');
+  setPane(!showHistory && ta.value.trim() ? 'write' : 'docs');
 
   ta.addEventListener('input', () => { updateCount(); changed(); });
   updateCount(); drawTimer(); drawHistory();
   setSave(stored ? 'saved' : 'idle');
-  if (stored) saveEl.textContent = 'Đã khôi phục bản nháp lưu lúc ' + fmtDate(stored.updatedAt);
+  if (stored && !(flash && flash.attemptId)) saveEl.textContent = 'Đã khôi phục bản nháp lưu lúc ' + fmtDate(stored.updatedAt);
 
   // ---- lưu khi rời trang / chuyển nền / đổi hồ sơ
   const onVis = () => { if (document.visibilityState === 'hidden') save(); };
@@ -693,6 +741,9 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
   window.addEventListener('pagehide', onHide);
   window.addEventListener('beforeunload', onBefore);
   window.addEventListener('storage', onStorage);
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('pointerdown', onOutside);
+  (vv || window).addEventListener('resize', fit);
 
   function leaveWriter() {
     save();
@@ -702,11 +753,16 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
     window.removeEventListener('pagehide', onHide);
     window.removeEventListener('beforeunload', onBefore);
     window.removeEventListener('storage', onStorage);
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('pointerdown', onOutside);
+    (vv || window).removeEventListener('resize', fit);
+    document.body.classList.remove('iw-writing', 'iw-focus', 'iw-short');
   }
   current = { leave: leaveWriter };
 
-  if (openHistory || (flash && flash.attemptId)) requestAnimationFrame(() => { const h = document.getElementById('iw-history'); if (h) h.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); });
-  else { window.scrollTo(0, 0); document.getElementById('iw-h1').focus({ preventScroll: true }); }
+  window.scrollTo(0, 0);
+  if (showHistory) document.getElementById('iw-tab-history').focus({ preventScroll: true });
+  else if (pane === 'docs' || !isNarrow()) document.getElementById('iw-h1').focus({ preventScroll: true });
 }
 
 // ---------------------------------------------------------------- khởi động

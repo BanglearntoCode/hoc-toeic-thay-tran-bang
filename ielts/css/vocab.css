@@ -79,3 +79,53 @@
 @media (prefers-reduced-motion: reduce) {
   .iv-flash, .iv-bar > span { transition: none; }
 }
+
+/* ---------- Lộ trình Học từ → Quiz → Làm Reading → Ôn sau đọc ---------- */
+.iv-ov-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.iv-go-read { font-weight: 700; padding: 8px 0; }
+.iv-path { list-style: none; margin: 14px 0 6px; padding: 0; }
+.iv-step { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 12px; border-top: 1px solid var(--border); }
+.iv-step:last-child { border-bottom: 1px solid var(--border); }
+.iv-step.is-now { background: var(--red-soft); }
+.iv-step-n { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid #CFD4DC; border-radius: 50%; background: #fff; font-weight: 800; }
+.iv-step.is-now .iv-step-n { border-color: var(--red); color: var(--red); }
+.iv-step.is-done .iv-step-n { background: var(--ok); border-color: var(--ok); color: #fff; }
+.iv-step h3 { margin: 0; font-size: 1.08rem; }
+.iv-step p { margin: 2px 0 0; color: #475467; }
+.iv-step-more a { display: inline-block; margin-right: 16px; padding: 5px 0; font-weight: 600; font-size: .92rem; }
+.iv-step > .btn { min-width: 190px; justify-content: center; text-align: center; }
+.iv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.iv-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px; border: 1px solid #CFD4DC; border-radius: 8px; background: #fff; color: var(--text); font-weight: 600; text-decoration: none; }
+a.iv-chip:hover { border-color: var(--red); color: var(--red); }
+.iv-chip.is-off { color: var(--muted); background: var(--bg); }
+.iv-ov-links a { display: inline-block; margin-right: 18px; padding: 6px 0; }
+
+/* ---------- Phiên học: gọn phần đầu trang, nút chính trong tầm ngón tay ---------- */
+.iv-session .ie-hero .ie-eyebrow, .iv-session .ie-hero .ie-lead { display: none; }
+.iv-session .ie-hero { padding: 10px 16px; margin-bottom: 10px; }
+.iv-session .ie-hero h1 { margin: 0; font-size: 1.1rem; }
+.iv-session .iv-crumbs { display: none; }
+.iv-session #ie-root > .ie-card { max-width: 820px; margin-inline: auto; }
+.iv-thumb { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+.iv-thumb.iv-rate3, .iv-thumb.iv-rate4 { display: grid; }
+.iv-thumb > .btn { flex: 0 1 260px; justify-content: center; min-height: 48px; }
+.iv-filter-box { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.iv-filter-box summary { min-height: 44px; padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: .94rem; }
+.iv-filter-box .iv-filters { margin: 0; border-radius: 0 0 10px 10px; }
+.iv-lemma, .iv-front-main, .iv-opt > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .iv-step { grid-template-columns: 34px minmax(0, 1fr); padding: 14px 4px; }
+  .iv-step > .btn { grid-column: 2; min-width: 0; min-height: 46px; }
+  .iv-session .ie-page { padding-top: 8px; }
+  .iv-session .ie-page > .ie-crumbs, .iv-session .ie-hero, .iv-session .iv-keys { display: none; }
+  .iv-session .ie-card { padding: 14px; }
+  .iv-session .ie-toast { bottom: 110px; }
+  .iv-thumb { position: sticky; bottom: 0; z-index: 4; margin: 14px -14px 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--border); }
+  .iv-thumb > .btn { flex: 1 1 0; padding-inline: 8px; }
+  .iv-rate3.iv-thumb { grid-template-columns: repeat(3, 1fr); }
+  .iv-rate4.iv-thumb { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .iv-rate4.iv-thumb .btn { padding: 6px 2px; font-size: .92rem; }
+  .iv-flash { min-height: 44vh; }
+}
+@media (max-width: 960px) and (max-height: 480px) { .iv-flash { min-height: 150px; } .iv-front { min-height: 110px; } }
+.iv-deck :where(a, button) { scroll-margin-bottom: 90px; }

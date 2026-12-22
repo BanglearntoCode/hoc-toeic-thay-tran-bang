@@ -24,6 +24,8 @@ Hai khóa ngữ pháp dùng chung một Google Spreadsheet, một Apps Script We
   - Tiến độ "Đã trả lời x/N câu", bảng số câu, đánh dấu "Chưa chắc", tự lưu tạm (tải lại trang vẫn giữ đúng đề đã bốc).
   - Xác nhận trước khi nộp, báo số câu bỏ trống. Chỉ báo thành công khi Apps Script đã ghi; lỗi mạng → "Nộp lại" không bị trùng.
   - **Trang kết quả**: học sinh, lớp, buổi, dạng đề, thời gian nộp, điểm tạm tính, số câu chờ chấm; từng câu có trạng thái Đúng/Sai/Chờ giáo viên chấm, đáp án đúng/được chấp nhận hoặc đáp án tham khảo, và giải thích.
+- **Việc học của tôi** (`viec-hoc.html`): bài đang làm, bài nên ôn và lịch sử của mọi khóa, đọc từ dữ liệu đã lưu trên máy sau khi học sinh xác nhận đúng tên. Không có dữ liệu từ máy khác.
+- **Sổ tay câu sai** (`so-tay.html`): gom câu sai và bỏ trống từ các lượt đã nộp, cho làm lại từng câu. Không gửi Google Sheets, không đổi điểm hay lịch sử cũ. Trạng thái ôn lưu ở `tb-so-tay-v1-<nguồn>-<hồ sơ>`.
 - **Backend** (`apps-script/Code.gs`): kiểm tra mã khóa và đề nộp lên, chấm theo sheet đáp án của đúng khóa (`DAP_AN` hoặc `DAP_AN_12_THI`), ghi mỗi bài nộp thành một dòng trong sheet `TONG_HOP` (có Mã khóa học, Tên khóa học, mã câu sai, bài dịch chờ chấm), trả kết quả của chính bài vừa nộp.
 - **Công cụ đồng bộ học liệu** (`tools/dong_bo_hoc_lieu.py`): chọn khóa (`--khoa grammar|tenses`), kiểm tra JSON, chép đề công khai vào `data/<MÃ KHÓA>/`, xuất CSV đáp án ra ngoài repo; hỗ trợ cập nhật từng buổi (`--chi-buoi`).
 
@@ -40,6 +42,11 @@ assets/css/style.css       Giao diện (tông đỏ – trắng, responsive)
 assets/js/config.js        Cấu hình: URL Apps Script, danh sách lớp, CÁC KHÓA HỌC (COURSES), 3 dạng đề
 assets/js/common.js        Hàm dùng chung + App.Courses (xác định khóa hiện tại, đường dẫn, thanh điều hướng)
 assets/js/course-list.js   Vẽ danh sách buổi cho mọi trang danh sách khóa
+assets/js/lesson-store.js  Hồ sơ và lịch sử 3 lượt gần nhất của khóa theo buổi (`tb-lesson-profiles-v1`, `tb-lesson-history-v1-*`)
+assets/js/review-nav.js    Bộ lọc, bảng số câu, nút trước/sau dùng chung khi chữa bài
+assets/js/viec-hoc/        Module của viec-hoc.html và so-tay.html
+assets/css/touch.css       Vùng bấm và cỡ chữ ô nhập trên màn hình cảm ứng, nạp ở mọi trang trừ trang chủ
+tools/kiem-thu-giao-dien/  Kiểm thử giao diện bằng Playwright, chặn mọi request ra ngoài (xem IMPLEMENTATION_PROGRESS.md)
 assets/js/course.js        Đọc/kiểm tra ngân hàng câu hỏi, bốc đề ngẫu nhiên
 assets/js/lesson.js        Luồng làm bài, nộp bài, trang kết quả
 data/KHOA_NGU_PHAP_25_BUOI/  Bản công khai do công cụ đồng bộ tạo (KHÔNG sửa tay):

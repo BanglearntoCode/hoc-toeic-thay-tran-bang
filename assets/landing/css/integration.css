@@ -170,3 +170,7 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-home .online-course:hover { transform: none; }
 }
+
+/* ----- Đường vào "Việc học của tôi" ----- */
+.landing-home .section-head .mine-link { margin-top: 6px; }
+.landing-home .mine-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--red); text-decoration: underline; }

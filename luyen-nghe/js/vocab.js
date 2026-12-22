@@ -1,7 +1,7 @@
 // Học từ trước theo chủ đề: thẻ lật + quiz Anh–Việt / Việt–Anh từ topic.vocabulary.
 // Kho từ dùng chung cho mọi bài của cùng chủ đề. Không cộng điểm vào bài nghe. Không hiển thị IPA.
 import * as S from './store.js?v=20261220u';
-import { el, icon, toast } from './dom.js?v=20261220u';
+import { el, icon, toast } from './dom.js?v=20261222r';
 
 const voices = () => (typeof speechSynthesis !== 'undefined' ? speechSynthesis.getVoices() : []);
 export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
