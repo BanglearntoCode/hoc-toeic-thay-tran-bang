@@ -254,6 +254,7 @@ export function renderWork(ctx, mode = 'full') {
   const ids = mode === 'wrong' ? [...only] : lesson.groups.flatMap((g) => g.questions.map((q) => q.id));
   const submitBtn = el('button', { type: 'submit', form: 'ln-form', class: 'btn' }, 'Nộp bài');
   const doneNote = el('span', { class: 'ln-done' });
+  if (mode === 'full' && window.LMS && window.LMS.on) window.LMS.track(lesson.id, ids.length, () => ids.filter((id) => String(responses[id] || '').trim()).length);
   // Bảng số câu: cột phải trên máy tính, đóng mở trên điện thoại.
   const jump = (id) => { const t = form.querySelector(`[data-qid="${CSS.escape(id)}"]`); const f = t && (t.matches('input') ? t : t.querySelector('input:checked') || t.querySelector('input')); if (!f) return; toggleNav(false); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' }); };
   const navBtns = new Map(ids.map((id) => [id, el('button', { type: 'button', class: 'rn-n', onclick: () => jump(id) }, String(info.get(id).q.number))]));
@@ -312,11 +313,18 @@ export function renderWork(ctx, mode = 'full') {
       await S.withLock('submit:' + lesson.id, async () => {
         const clean = {};
         for (const id of ids) clean[id] = String(responses[id] ?? '');
+        const lmsId = draft.lmsId || (draft.lmsId = S.uid('ln-'));
+        if (window.LMS && window.LMS.on && mode === 'full') {   // [LMS] máy chủ nhận bài rồi mới mở đáp án
+          persist();
+          const res = await window.LMS.submit(lesson.id, { clientId: lmsId, answers: clean, seconds: elapsedNow() });
+          if (!res.released) { S.clearDraft(version, sid, draftId); dirty = false; clearTimeout(saveTimer); ctx.afterSubmit = true; return window.LMS.submitted(res); }
+          await window.LMS.reload(lesson, resolveAsset(course, entry.meta.file));
+        }
         const r = mode === 'wrong' ? ctx.grade(lesson, clean, ids) : ctx.grade(lesson, clean);
         const st = player.state();
         const fullCount = hist.filter((a) => a.mode === 'full').length;
         const attempt = {
-          submissionId: S.uid('ln-'), submittedAt: new Date().toISOString(), mode,
+          submissionId: lmsId, submittedAt: new Date().toISOString(), mode,
           attemptNo: mode === 'full' ? fullCount + 1 : hist.filter((a) => a.mode === 'wrong').length + 1,
           name: profile.name, classCode: profile.classCode,
           level: level.id, unitId: entry.unit.id, lessonId: lesson.id, version, mappingStatus: lesson.mappingStatus,

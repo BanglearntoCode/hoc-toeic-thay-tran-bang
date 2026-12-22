@@ -202,6 +202,7 @@ class Player {
     this.progressEl = el('span', { class: 'ie-progress', 'aria-live': 'polite' });
     this.submitBtn = el('button', { type: 'button', class: 'btn ie-submit', onclick: () => this.confirmSubmit() }, 'Nộp bài');
     const pauseBtn = d.mode === 'test' ? null : el('button', { type: 'button', class: 'ie-tool', 'aria-label': 'Tạm dừng', title: 'Tạm dừng', onclick: () => this.pause() }, icon('pause'));
+    if (window.LMS && window.LMS.on) window.LMS.track(lesson.id, this.questions().length, () => Object.values(d.answers).filter((x) => String(x || '').trim()).length);
     this.ann = createAnnotations(annOptions(d, {
       mode: d.mode === 'test' ? 'mock' : 'practice', bottomSel: '.ie-qnav',
       onChange: () => { d.highlights = this.ann.legacy(PART); this.save(); },
@@ -413,8 +414,8 @@ class Player {
     $$('input', root).forEach((i) => { i.disabled = true; });
     const { lesson, profile } = ctx;
     const d = this.d;
-    let attempt = null;
-    await S.withLock(lesson.id, async () => {
+    let attempt = null, held = null;
+    try { await S.withLock(lesson.id, async () => {
       const done = S.findAttempt(profile, lesson.id, d.attemptId);
       if (done) { attempt = done; return; }
       const stored = S.readJSON(this.key);
@@ -425,6 +426,11 @@ class Player {
       const durationSec = d.mode === 'test' ? (Math.min(now, d.deadline) - Date.parse(d.startedAt)) / 1000 : d.elapsedMs / 1000;
       const answers = {};
       for (const { q } of allQuestions(lesson)) if (typeof d.answers[q.id] === 'string') answers[q.id] = d.answers[q.id];
+      if (window.LMS && window.LMS.on) {   // [LMS] máy chủ nhận bài rồi mới mở đáp án
+        const r = await window.LMS.submit(lesson.id, { clientId: d.attemptId, answers, seconds: durationSec, mode: d.mode === 'test' ? 'mock' : 'practice' });
+        if (!r.released) { S.remove(this.key); held = r; return; }
+        await window.LMS.reload(lesson, lesson.baseUrl.href);
+      }
       const result = score(lesson, answers);
       const prev = S.attemptsFor(profile, lesson.id, 'full');
       attempt = {
@@ -439,7 +445,12 @@ class Player {
       if (w.ok) S.remove(this.key);
       // Chụp hồ sơ tại thời điểm nộp vào hàng đợi (gửi nền, không chặn hiển thị kết quả).
       Sync.enqueue(attempt);
-    });
+    }); } catch (e) {
+      if (!e.lms) throw e;
+      S.writeJSON(this.key, d);   // giữ nguyên bài làm; mở lại trang là làm tiếp hoặc nộp lại được
+      return window.LMS.notice('Chưa nộp được bài', e.message, [['Tải lại để nộp', () => location.reload()]], true);
+    }
+    if (held) { this.destroy(); return window.LMS.submitted(held); }
     const kept = attempt && this.ann && this.ann.unsaved();
     if (kept) attempt = { ...attempt, annotations: kept };   // trình duyệt không cho lưu: chỉ giữ trong trang này
     this.destroy();

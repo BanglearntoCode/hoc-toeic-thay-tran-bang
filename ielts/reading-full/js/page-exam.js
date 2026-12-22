@@ -488,6 +488,17 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
     const nowMs = Date.now();
     if (!mock && st.runningSince && !st.paused) { st.elapsedMs += nowMs - st.runningSince; st.runningSince = null; }
     saveNow();          // bản nháp (đã khóa) giữ bài làm phòng khi chấm lỗi
+    if (window.LMS && window.LMS.on) {   // [LMS] máy chủ nhận bài rồi mới mở đáp án
+      try {
+        const r = await window.LMS.submit('RF:' + ft.id, { clientId: st.attemptId, answers: st.responses, seconds: mock ? (nowMs - Date.parse(st.startedAt)) / 1000 : st.elapsedMs / 1000, mode });
+        if (!r.released) { st.done = true; clearInterval(iv); store.clearDraft(learner, ft.id); window.removeEventListener('pagehide', saveNow); return window.LMS.submitted(r); }
+        await Promise.all(items.map((it) => window.LMS.reload(it.lesson, it.lesson.baseUrl.href)));
+      } catch (e) {
+        st.finishing = false;
+        if (!(mock && remaining() <= 0)) { lock(false); if (!mock && !st.paused) st.runningSince = Date.now(); }
+        return window.LMS.notice('Chưa nộp được bài', e.message, [['Thử nộp lại', () => submit(auto)], ['Đóng', null]]);
+      }
+    }
     const graded = gradeFullTest(items, st.responses, map);
     const submittedAt = new Date(mock && auto ? Math.min(nowMs, st.deadline) : nowMs).toISOString();
     const prev = store.attemptsFor(learner, ft.id).filter((a) => a.status === 'scored').length;
@@ -528,6 +539,7 @@ function run({ ft, items, map, dataVersion, learner, canStore, draft, mode }) {
   if (st.locked || (mock && remaining() <= 0)) { autoSubmit(); return; }
   if (st.paused) showPause();
   saveNow();
+  if (window.LMS && window.LMS.on) window.LMS.track('RF:' + ft.id, map.rows.length, () => Object.values(st.responses).filter(isAnswered).length);
 }
 
 /** Ghi chú cá nhân của lượt làm (để xem lại) – không gửi Google Sheets. */

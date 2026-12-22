@@ -677,6 +677,16 @@
       });
       if (!ok || submitted || submitting) return;
       submitting = true;
+      submitBtn.disabled = true;
+      // [LMS] Máy chủ nhận và chấm bài trước, sau đó mới mở đáp án cho màn hình kết quả.
+      if (window.LMS && window.LMS.on && mode === "full") {
+        try {
+          const r = await window.LMS.submit(test.id, { clientId: draft.attemptId, answers: draft.answers, startedAt: draft.startedAt });
+          if (!r.released) { submitted = true; removeKey(key); if (session) session.persist = null; return window.LMS.submitted(r); }
+          delete dataCache[test.id];
+          window.LMS.merge(data, await loadTest(test));
+        } catch (e) { submitting = false; submitBtn.disabled = false; return window.LMS.failed(e); }
+      }
       const answers = {}, flags = {};
       scope.forEach((id) => { if (draft.answers[id]) answers[id] = draft.answers[id]; if (draft.flags[id]) flags[id] = true; });
       const answered = Object.keys(answers).length;
@@ -727,6 +737,7 @@
       showResult(data, n > 0 ? n : 0, { attempt: att, player: keep });
     }
 
+    if (window.LMS && window.LMS.on) window.LMS.track(test.id, scope.length, () => Object.keys(draft.answers).length);
     const submitBtn = el("button", { class: "btn p1-submit", type: "button", onclick: confirmSubmit }, "Nộp bài");
     openApp({
       title: data.title, badge: mode === "retry" ? "Luyện lại" : null,

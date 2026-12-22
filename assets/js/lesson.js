@@ -243,6 +243,7 @@
 
   // ================= Nhập họ tên + lớp (giữ quy trình cũ) =================
   function renderForm(format) {
+    if (window.LMS && window.LMS.on) return startAttempt(format, { name: window.LMS.identity.name, className: window.LMS.identity.className }); // [LMS]
     focusMode(false);
     root.innerHTML = "";
     window.scrollTo(0, 0);
@@ -309,6 +310,7 @@
     const format = fmtById(draft.format);
     const parts = TYPES.filter((t) => draft.drawn[t].length);
     const total = allIds().length;
+    if (window.LMS && window.LMS.on) window.LMS.track((COURSE.ID === "KHOA_LUYEN_12_THI" ? "t12:" : "gr:") + lessonId, total, () => allIds().filter(isAnswered).length);
     const partOf = (id) => parts.find((t) => draft.drawn[t].includes(id));
     const page = {};                                  // trang đang mở của từng phần
     parts.forEach((t) => { page[t] = 0; });

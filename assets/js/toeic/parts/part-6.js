@@ -546,7 +546,14 @@
       const unlock = () => { lock(false); submitting = false; submitBtn.disabled = false; submitBtn.textContent = "Nộp bài"; };
       const token = routeToken;
       let k;
-      try { k = await loadKey(test); }
+      try {
+        // [LMS] Máy chủ nhận và chấm bài trước, sau đó mới cho tải đáp án.
+        if (window.LMS && window.LMS.on && mode === "full") {
+          const r = await window.LMS.submit(test.testId, { clientId: draft.attemptId, answers: picks, seconds: (draft.elapsedMs || 0) / 1000 });
+          if (!r.released) { submitted = true; removeKey(key); session.persist = null; return window.LMS.submitted(r); }
+        }
+        k = await loadKey(test);
+      }
       catch (e) {
         if (token !== routeToken) return;
         unlock();
@@ -594,6 +601,7 @@
       showResult(paper, n > 0 ? n : 0, { attempt: att, key: k }, routeToken);
     }
 
+    if (window.LMS && window.LMS.on) window.LMS.track(test.testId, order.length, () => Object.keys(draft.picks).length);
     const submitBtn = el("button", { class: "btn p1-submit", type: "button", onclick: confirmSubmit }, "Nộp bài");
     const newBtn = mode === "full" ? el("button", { class: "btn btn-sm btn-outline", type: "button", onclick: async () => {
       const ok = await App.modal({ title: "Bắt đầu lượt mới?", body: el("p", {}, "Bài đang làm dở của đề này sẽ bị xóa."), confirmText: "Bắt đầu lượt mới", cancelText: "Giữ bài đang làm" });

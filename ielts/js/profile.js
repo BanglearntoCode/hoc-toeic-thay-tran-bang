@@ -21,6 +21,7 @@ export function validateClass(raw) {
 
 /** Hộp chọn/tạo hồ sơ. Trả về hồ sơ đã chọn hoặc null nếu hủy. */
 export async function chooseProfile({ reason = '' } = {}) {
+  if (window.LMS && window.LMS.on) return S.activeProfile();   // [LMS] hồ sơ lấy từ tài khoản đăng nhập
   const list = S.profiles();
   const current = S.activeProfile();
   const nameIn = el('input', { class: 'ie-input', id: 'ie-name', type: 'text', maxlength: CFG.NAME_MAX, autocomplete: 'name', placeholder: 'Ví dụ: Nguyễn Văn A', 'data-autofocus': true });

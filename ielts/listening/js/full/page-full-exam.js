@@ -486,10 +486,16 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
     lock(true);
     saveNow();             // bản nháp (đã khóa) giữ bài làm phòng khi chấm lỗi
     let graded;
-    try { graded = await gradeFullTest(parts, st.responses); }
+    try {
+      if (window.LMS && window.LMS.on) {   // [LMS] máy chủ nhận bài rồi mới cho tải đáp án
+        const r = await window.LMS.submit('LF:' + ft.id, { clientId: st.attemptId, answers: st.responses, seconds: timer.seconds, mode });
+        if (!r.released) { st.done = true; store.clearDraft(learner, ft.id); window.removeEventListener('pagehide', saveNow); return window.LMS.submitted(r); }
+      }
+      graded = await gradeFullTest(parts, st.responses);
+    }
     catch (e) {
       st.submitting = false;
-      const msg = e instanceof ScoreError ? e.message : 'Lỗi không xác định khi chấm bài.';
+      const msg = e instanceof ScoreError || e.lms ? e.message : 'Lỗi không xác định khi chấm bài.';
       // Thi thử đã hết giờ: giữ bài ở trạng thái khóa, chỉ cho chấm lại (không mở lại để làm tiếp).
       const keepLocked = mock && (auto || st.phase === 'review');
       if (!keepLocked) lock(false);
@@ -538,6 +544,7 @@ function run({ ft, parts, learner, canStore, draft, mode }) {
   view(st.viewing);
   refreshAll();
   paintHeader();
+  if (window.LMS && window.LMS.on) window.LMS.track('LF:' + ft.id, allNumbers.length, () => sheetState().answered.size);
   if (st.locked) {
     // Thi thử đã hết giờ nhưng chưa chấm xong lần trước: chỉ chấm lại
     lock(true);
