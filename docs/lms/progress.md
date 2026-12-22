@@ -4,10 +4,10 @@ Cập nhật 22/12/2026.
 
 | Phần | Mã nguồn | Dịch vụ thật |
 |---|---|---|
-| Database, phân quyền, mã kích hoạt | Xong | Chưa cài lên Supabase |
-| Khóa học, nộp bài, chấm trên máy chủ | Xong | Chưa cài |
+| Database, phân quyền, mã kích hoạt | Xong | Đã cài |
+| Khóa học, nộp bài, chấm trên máy chủ | Xong | Đã cài, đã nhập đề và audio. Thiếu đáp án ngữ pháp |
 | Trang Admin, giáo viên, học sinh | Xong | Chưa chạy với dữ liệu thật |
-| Chấm câu dịch, chữa Writing, Word | Xong | Chưa cài |
+| Chấm câu dịch, chữa Writing, Word | Xong | Đã cài, chưa chạy với dữ liệu thật |
 | Google Login | Xong | Chờ OAuth client của thầy |
 | Facebook Login | Xong, đang ẩn | Chưa cấu hình |
 | Google Sheets | Xong, đang tắt | Chờ `SHEET_ENDPOINT` |

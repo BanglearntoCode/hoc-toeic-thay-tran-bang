@@ -2,6 +2,10 @@
 
 Project: `tranbang-english-lms`, mã `doxlfaagtwpewdifkcas`, vùng Singapore, gói miễn phí.
 
+Database, danh mục và hai Edge Function đã được cài ngày 22/12/2026. Phần còn lại là mục Cấu hình trong bảng điều khiển.
+
+Hai hàm trên project lấy mã dùng chung từ commit `2547fd2`. Khi sửa mã trong `supabase/functions`, phải deploy lại thì thay đổi mới có hiệu lực. Hàm `lms-bootstrap` là công cụ cài đặt đã tắt, có thể xóa.
+
 - [Bảng điều khiển](https://supabase.com/dashboard/project/doxlfaagtwpewdifkcas)
 - [SQL Editor](https://supabase.com/dashboard/project/doxlfaagtwpewdifkcas/sql/new)
 - [Đăng nhập, nhà cung cấp](https://supabase.com/dashboard/project/doxlfaagtwpewdifkcas/auth/providers)
@@ -34,4 +38,4 @@ Sau đó dán nội dung `supabase/seed/catalog.sql` vào SQL Editor và chạy.
 
 Theo [bảng giá Supabase](https://supabase.com/pricing): database 500 MB, Storage 1 GB, tải ra 5 GB mỗi tháng cộng 5 GB từ bộ nhớ đệm, 500.000 lượt gọi Edge Function. Project tạm dừng sau 1 tuần không hoạt động và không có sao lưu tự động.
 
-Audio và hình hiện nặng 760 MB, vừa đủ trong 1 GB. Điểm nghẽn là lượng tải ra: một đề IELTS Listening theo Section nặng khoảng 7,5 MB, nên 5 GB chỉ đủ khoảng 650 lượt nghe mỗi tháng. Một lớp 20 học sinh làm 8 bài nghe mỗi tuần đã gần chạm mức này. Theo dõi ở trang Usage trước khi mở cho mọi lớp. Hệ thống không tự nâng gói.
+Audio và hình hiện nặng 767 MB, vừa đủ trong 1 GB. Điểm nghẽn là lượng tải ra: một đề IELTS Listening theo Section nặng khoảng 7,5 MB, nên 5 GB chỉ đủ khoảng 650 lượt nghe mỗi tháng. Một lớp 20 học sinh làm 8 bài nghe mỗi tuần đã gần chạm mức này. Theo dõi ở trang Usage trước khi mở cho mọi lớp. Hệ thống không tự nâng gói.

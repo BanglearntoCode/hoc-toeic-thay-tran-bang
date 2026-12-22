@@ -1,11 +1,13 @@
 # Nhập học liệu vào Supabase
 
+Đã nhập đủ 1.208 tệp lên project thật ngày 22/12/2026, từ commit `2547fd2`. Mỗi tệp được kiểm tra SHA-256. Chỉ còn đáp án hai khóa ngữ pháp, thầy nhập ở trang quản lý. Phần lệnh bên dưới chỉ cần khi thêm đề hoặc dựng lại.
+
 `supabase/seed/catalog.json` liệt kê 1.208 tệp kèm SHA-256. Công cụ nhập chỉ đọc tệp gốc, không xóa hay sửa. Tệp đã nhập đúng thì bỏ qua, nên chạy lại bao nhiêu lần cũng được.
 
 | Phần | Số tệp | Dung lượng | Cách nhập |
 |---|---|---|---|
-| Đề, đáp án, từ vựng (JSON) | 702 | 23 MB | Edge Function `import-content`, hoặc `npm run lms:import:json` |
-| Audio, hình | 506 | 760 MB | Edge Function `import-content`, hoặc `npm run lms:import:media` |
+| Đề, đáp án, từ vựng (JSON) | 667 | 16 MB | Edge Function `import-content`, hoặc `npm run lms:import:json` |
+| Audio, hình | 541 | 767 MB | Edge Function `import-content`, hoặc `npm run lms:import:media` |
 | Đáp án hai khóa ngữ pháp | 4.440 câu | 1,4 MB | Trang quản lý, Trạng thái hệ thống, Nhập đáp án |
 
 Đáp án ngữ pháp không có trong repository. Thầy chọn hai tệp `DAP_AN_KHOA_….csv` trên máy và nhập ngay trong trình duyệt.

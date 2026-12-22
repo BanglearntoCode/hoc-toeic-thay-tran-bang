@@ -1,6 +1,6 @@
 # Kết quả kiểm thử
 
-Ngày 22/12/2026. Mọi kiểm thử dùng dữ liệu giả, trên Postgres, Supabase Auth và PostgREST chạy tại máy thử. **Chưa kiểm thử gì trên Supabase, Google, Gmail hay Claude thật.**
+Ngày 22/12/2026. Mọi kiểm thử dùng dữ liệu giả, trên Postgres, Supabase Auth và PostgREST chạy tại máy thử. Trên Supabase thật mới kiểm tra cài đặt và phân quyền cơ bản, chưa có ai đăng nhập. Google, Gmail và Claude thật chưa kiểm thử.
 
 - **PASS**: đã chạy và đúng.
 - **MOCK VERIFIED**: đúng với dịch vụ giả lập, chưa chạy với dịch vụ thật.
@@ -61,7 +61,9 @@ Audio không bị ngắt, highlight, ghi chú và đồng hồ được kiểm t
 
 | Dịch vụ | Kết quả |
 |---|---|
-| Supabase thật | BLOCKED, database chưa cài |
+| Supabase thật: cài đặt | PASS. Đủ 6 migration, 433 bài, 1.208 tệp đúng dung lượng, mọi bảng bật RLS, kho tệp riêng tư |
+| Supabase thật: phân quyền | PASS. Khách và tài khoản chưa kích hoạt không đọc được đề, đáp án, tệp, bài nộp, không tự cấp Admin |
+| Supabase thật: đăng nhập, làm và nộp bài | BLOCKED, chờ Google Login |
 | Google Sheets, Drive, Gmail | MOCK VERIFIED |
 | PDF trong Apps Script | NOT TESTED. Bản in PDF từ Chromium đã xem và đúng |
 | Word | Mở được bằng LibreOffice. NOT TESTED trên Microsoft Word |

@@ -10,7 +10,7 @@ Tài liệu cho thầy Bằng. Website hiện vẫn chạy như cũ. Hệ thốn
 ## 2. Dịch vụ đã kết nối
 
 - GitHub: mã nguồn nằm trên nhánh `claude/project-thread-87722d`.
-- Supabase: project `tranbang-english-lms` (Singapore, gói miễn phí) đã được tạo. **Database chưa được cài**, project đang trống.
+- Supabase: project `tranbang-english-lms` (Singapore, gói miễn phí) đã cài database, hàm nộp bài và đủ 1.208 tệp đề, audio, hình. Chưa có tài khoản hay học sinh nào.
 
 ## 3. Dịch vụ chưa kết nối
 
@@ -20,12 +20,12 @@ Google Login, Google Sheets, Google Drive, Gmail và lịch chấm của Claude.
 
 | # | Việc | Hướng dẫn |
 |---|---|---|
-| 1 | Cài database và hàm máy chủ. Trả lời "tiếp tục" trong cuộc trò chuyện để Claude làm, hoặc tự chạy lệnh | [supabase-setup.md](docs/lms/supabase-setup.md) |
+| 1 | Cài database, hàm máy chủ, đề và audio | **Đã xong** |
 | 2 | Tạo Google OAuth client, dán vào Supabase | [google-oauth-setup.md](docs/lms/google-oauth-setup.md) |
 | 3 | Đặt Site URL, Redirect URL, tắt nhà cung cấp Email | [supabase-setup.md](docs/lms/supabase-setup.md) |
 | 4 | Xem và merge pull request. Website vẫn chạy như cũ sau khi merge | Mục 13 |
 | 5 | Đăng nhập, nhận quyền Admin, bật xác thực hai lớp | Mục 7 |
-| 6 | Nhập đề, audio và đáp án ngữ pháp | [course-migration.md](docs/lms/course-migration.md) |
+| 6 | Nhập đáp án hai khóa ngữ pháp từ hai tệp CSV | [course-migration.md](docs/lms/course-migration.md) |
 | 7 | Tạo lớp, thêm học sinh thử, tạo mã | Mục 8 và 9 |
 | 8 | Bật Sheets, Claude, báo cáo khi cần | Mục 10, 11, 12 |
 | 9 | Mở cho học sinh | Mục 13 |
