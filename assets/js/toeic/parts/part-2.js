@@ -33,6 +33,7 @@
   if (!App.Toeic || !App.el) return;
   const { el, Toeic } = App;
   const LS = window.ListeningUI;   // khung giao diện tập trung dùng chung của Listening
+  const Review = App.ToeicReview;  // khu chữa bài từng câu, dùng chung với Part 1
 
   const PART_ID = "TOEIC_L_P2";
   const DATA_VERSION = "P2-2026-12-15"; // đổi khi thay bộ câu hỏi (không cần đổi khi chỉ bổ sung đáp án đã duyệt)
@@ -128,7 +129,8 @@
       const questions = d.questions.map((q, i) => {
         if (!q || typeof q.id !== "string" || !q.id || seen[q.id]) throw new Error("Mã câu hỏi bị thiếu hoặc trùng (vị trí " + (i + 1) + ").");
         seen[q.id] = true;
-        const number = Number.isInteger(q.number) ? q.number : 10 + i + 1;
+        const tail = /_Q(\d+)$/.exec(q.id);
+        const number = Number.isInteger(q.number) ? q.number : tail ? Number(tail[1]) : i + 1;
         const opts = Array.isArray(q.options) ? q.options.map(String).filter((x) => LETTERS.indexOf(x) !== -1) : [];
         const options = opts.length ? opts : LETTERS.slice();
         const correctAnswer = options.indexOf(q.correctAnswer) !== -1 ? q.correctAnswer : null;
@@ -177,49 +179,11 @@
   /** Văn bản có thật hay không (bỏ null, chuỗi rỗng). */
   const hasText = (v) => typeof v === "string" && v.trim() !== "";
   const pick = (obj, k) => (obj && typeof obj === "object" && !Array.isArray(obj) && hasText(obj[k]) ? obj[k] : "");
-  /** Phần chữa của một câu, chỉ dựng SAU khi nộp. Mọi chữ đi qua textContent (App.el). Trả về null nếu không có dữ liệu. */
-  function solutionBlock(q, mine, showKey) {
-    const tr = q.raw.transcript, vi = q.raw.translation;
-    const parts = [];
-    if (pick(tr, "prompt") || pick(vi, "prompt")) {
-      parts.push(el("div", { class: "p2-sol-prompt" },
-        pick(tr, "prompt") ? el("p", { class: "p2-sol-en", lang: "en" }, pick(tr, "prompt")) : null,
-        pick(vi, "prompt") ? el("p", { class: "p2-sol-vi" }, pick(vi, "prompt")) : null));
-    }
-    const opts = q.options.filter((L) => pick(tr, L) || pick(vi, L));
-    if (opts.length) {
-      parts.push(el("ul", { class: "p2-sol-opts" }, opts.map((L) => {
-        const isMine = L === mine, isKey = showKey && L === q.correctAnswer;
-        const tags = [];
-        if (isMine) tags.push("em chọn");
-        if (isKey) tags.push(q.scorable ? "đáp án tham khảo" : "đáp án gợi ý");
-        return el("li", { class: "p2-sol-opt" + (isMine ? " is-mine" : "") + (isKey ? " is-key" : "") },
-          el("b", { class: "p2-sol-letter" }, L + "."),
-          el("div", {},
-            pick(tr, L) ? el("p", { class: "p2-sol-en", lang: "en" }, pick(tr, L)) : null,
-            pick(vi, L) ? el("p", { class: "p2-sol-vi" }, pick(vi, L)) : null),
-          tags.length ? el("span", { class: "p2-sol-tag" }, tags.join(" · ")) : null);
-      })));
-    }
-    const sum = pick(q.raw.explanation, "summary");
-    if (sum) parts.push(el("p", { class: "p2-sol-expl" }, el("strong", {}, "Giải thích: "), sum));
-    const vocab = (Array.isArray(q.raw.vocabulary) ? q.raw.vocabulary : []).filter((v) => v && typeof v === "object" && hasText(v.word));
-    if (vocab.length) {
-      parts.push(el("div", { class: "p2-sol-vocab" }, el("strong", {}, "Từ vựng:"),
-        el("ul", {}, vocab.map((v) => el("li", {},
-          el("b", { lang: "en" }, v.word),
-          hasText(v.meaning) ? ": " + v.meaning : null,
-          hasText(v.example) ? el("div", { class: "p2-ex", lang: "en" }, v.example) : null,
-          hasText(v.exampleTranslation) ? el("div", { class: "p2-ex-vi" }, v.exampleTranslation) : null)))));
-    }
-    return parts.length ? el("div", { class: "p2-sol" }, parts) : null;
-  }
-
   // ================= Bộ điều khiển =================
   let C = null, session = null, routeToken = 0;
 
   function mount(container, part, ctx) {
-    if (!LS) throw new Error("Chưa tải được listening-ui.js");
+    if (!LS || !Review) throw new Error("Chưa tải được listening-ui.js hoặc toeic-review.js");
     C = { container, ctx: ctx || {} };
     indexURL = new URL(String(C.ctx.dataRoot || "").replace(/\/*$/, "/") + "index.json", document.baseURI).href;
     baseDir = new URL(".", indexURL).href;
@@ -314,7 +278,7 @@
       if (token !== routeToken) return;
       C.container.innerHTML = "";
       appendAll(C.container,
-        el("p", { class: "p1-intro" }, "Chọn một đề để luyện tập. Mỗi đề có " + (tests[0].totalQuestions || 30) + " câu (câu 11–40) và một file nghe chung cho cả đề."),
+        el("p", { class: "p1-intro" }, "Chọn một đề để luyện tập. Mỗi đề có " + (tests[0].totalQuestions || 30) + " câu và một file nghe chung cho cả đề."),
         storageNote(),
         el("ul", { class: "p1-test-grid" }, tests.map(testCard)));
     }).catch((e) => {
@@ -350,7 +314,7 @@
       el("div", { class: "p1-test-actions" },
         el("a", { class: "btn btn-sm", href: hashFor(t, "full") }, hasDraft ? "Tiếp tục làm" : (full.length ? "Làm lại" : "Bắt đầu"),
           el("span", { class: "sr-only" }, " " + t.title)),
-        all.length ? el("a", { class: "btn btn-sm btn-outline", href: hashFor(t, "result") }, "Xem lại",
+        all.length ? el("a", { class: "btn btn-sm btn-outline", href: hashFor(t, "result") }, "Xem chữa bài",
           el("span", { class: "sr-only" }, " " + t.title)) : null));
   }
 
@@ -363,12 +327,6 @@
       onBlocked: () => App.toast && App.toast("Chưa phát được audio. Em bấm nút phát lần nữa nhé.")
     });
     return { box: bar.el, extra: bar.extra, audio, stop() { try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (e) { /* bỏ qua */ } } };
-  }
-
-  /** Chia câu thành 3 cột theo thứ tự (11–20, 21–30, 31–40). Thứ tự DOM = thứ tự bàn phím 11 → 40. */
-  function columns(list) {
-    const size = Math.ceil(list.length / 3) || 1;
-    return [list.slice(0, size), list.slice(size, size * 2), list.slice(size * 2)].filter((c) => c.length);
   }
 
   // ================= 2. Làm bài =================
@@ -428,6 +386,18 @@
       if (dirty && now - lastSave > 5000) { lastSave = now; persist(); }
     });
     player.audio.addEventListener("pause", persist);
+    // Câu đang phát (theo mốc startSec/endSec trong database; câu không có mốc thì không đánh dấu).
+    let playingId = null;
+    const markPlaying = () => {
+      const t = player.audio.currentTime;
+      const q = t > 0 && !submitted ? scopeQs.find((x) => x.clip && t >= x.clip.start && t < x.clip.end) : null;
+      const id = q ? q.id : null;
+      if (id === playingId) return;
+      if (rows[playingId]) rows[playingId].classList.remove("is-playing");
+      if (id) rows[id].classList.add("is-playing");
+      playingId = id;
+    };
+    ["timeupdate", "seeked"].forEach((ev) => player.audio.addEventListener(ev, markPlaying));
 
     const counter = el("span", { class: "ls-count p2-counter" });
     const rows = {};
@@ -561,7 +531,7 @@
       settings: LS.createSettings({
         guide: [
           mode === "retry" ? "Audio phát đầy đủ cả đề. Em tự tua đến đoạn của câu cần nghe lại." : "Audio chỉ phát khi em bấm Bắt đầu. Chọn đáp án hay đánh dấu không làm audio dừng hoặc phát lại từ đầu.",
-          "Nút ⚑ đánh dấu câu cần nghe lại.",
+          "Nút ⚑ đánh dấu câu cần nghe lại. Hàng viền đậm là câu đang phát.",
           data.gradable ? data.scoreLabel + ". Đề tính điểm trên " + data.scoredCount + " câu; lời thoại và giải thích hiện sau khi nộp." : null,
           CAN_STORE ? storageNote() : null
         ],
@@ -570,10 +540,11 @@
       notice: data.gradable && CAN_STORE ? null : [data.gradable ? null : el("p", { class: "alert alert-warn p2-nokey" }, NO_KEY_MSG), CAN_STORE ? null : storageNote()],
       main: [
         el("div", { class: "p2-toolbar" },
-          data.instructions ? el("p", { class: "p2-instructions", lang: "en" }, data.instructions) : null,
+          data.instructions ? el("p", { class: "p2-instructions" }, data.instructions) : null,
           el("button", { class: "btn btn-sm btn-outline", type: "button", onclick: gotoBlank }, "Tới câu chưa làm")),
-        el("div", { class: "p2-sheet", role: "group", "aria-label": "Phiếu trả lời" },
-          columns(scopeQs).map((col) => el("div", { class: "p2-col" }, col.map(row))))]
+        // Đổ theo cột bằng CSS (3, 2 hoặc 1 cột tùy màn hình); thứ tự DOM = thứ tự số câu nên bàn phím đi đúng thứ tự.
+        el("div", { class: "p2-sheet", role: "group", "aria-label": "Phiếu trả lời",
+          style: "--rows3:" + Math.ceil(scopeQs.length / 3) + ";--rows2:" + Math.ceil(scopeQs.length / 2) }, scopeQs.map(row))]
     });
     if (resumed && (answeredCount() || flaggedCount()) && App.toast) App.toast("Đang làm tiếp bài dở, đã chọn " + answeredCount() + "/" + scope.length + " câu.");
     updateCounter();
@@ -614,119 +585,24 @@
     const graded = !!(att.graded && att.score && att.results);
     const showKey = data.testScoring; // chỉ hiện đáp án tham khảo/gợi ý khi đề ở trạng thái practice/verified
     const player = (passed && passed.player) || createPlayer(data, { startLabel: "Nghe lại" });
-    const audio = player.audio;
 
-    // ---- Nghe lại từng câu: cùng một audio, tua tới startSec, dừng ở endSec ----
-    let clip = null;
-    function stopClip() {
-      if (!clip) return;
-      audio.removeEventListener("timeupdate", clip.onTime);
-      audio.removeEventListener("seeked", clip.onSeek);
-      audio.removeEventListener("ended", stopClip);
-      if (clip.onMeta) audio.removeEventListener("loadedmetadata", clip.onMeta);
-      clip.btn.setAttribute("aria-pressed", "false");
-      clip.btn.classList.remove("is-playing");
-      clip = null;
-      wholeBtn.hidden = true;
-    }
-    function playClip(q, btn) {
-      if (clip && clip.q === q) { stopClip(); audio.pause(); return; }
-      stopClip();
-      const { start, end } = q.clip;
-      const c = { q, btn, seeking: true };
-      c.onTime = () => { if (audio.currentTime >= end) { audio.pause(); stopClip(); } };
-      // Học sinh tự tua ra ngoài đoạn của câu → bỏ giới hạn, nghe tự do.
-      c.onSeek = () => {
-        if (c.seeking) { c.seeking = false; return; }
-        if (audio.currentTime < start - 0.5 || audio.currentTime > end + 0.5) stopClip();
-      };
-      const seek = () => { c.onMeta = null; try { audio.currentTime = start; } catch (e) { stopClip(); } };
-      clip = c;
-      btn.setAttribute("aria-pressed", "true");
-      btn.classList.add("is-playing");
-      wholeBtn.hidden = false;
-      audio.addEventListener("timeupdate", c.onTime);
-      audio.addEventListener("seeked", c.onSeek);
-      audio.addEventListener("ended", stopClip);
-      if (audio.readyState >= 1) seek();
-      else { c.onMeta = seek; audio.addEventListener("loadedmetadata", seek, { once: true }); }
-      const p = audio.play();
-      if (p && p.catch) p.catch(() => { stopClip(); App.toast && App.toast("Chưa phát được audio. Em bấm nút phát trên thanh audio nhé."); });
-    }
-    // Chỉ hiện khi đang nghe một câu (nút Phát chính sẽ dừng ở cuối câu); lúc khác nút Phát đã đủ.
-    const wholeBtn = el("button", { class: "btn btn-sm btn-outline p2-whole", type: "button", hidden: true, onclick: () => {
-      stopClip();
-      const p = audio.play();
-      if (p && p.catch) p.catch(() => {});
-    } }, "Nghe tiếp cả bài");
-    player.extra.replaceChildren(wholeBtn);
-
-    const STATUS = {
-      correct: ["Đúng", "is-correct"], wrong: ["Sai", "is-wrong"], blank: ["Bỏ trống", "is-blank"],
-      unscored: ["Không tính điểm", "is-unscored"]
-    };
-
-    const reviewRow = (id) => {
-      const q = byId[id];
-      const mine = (att.answers && att.answers[id]) || "";
-      const flagged = !!(att.flags && att.flags[id]);
-      const res = graded ? att.results[id] : null;
-      const st = res ? STATUS[res] || null : null;
-      const key = showKey ? q.correctAnswer : null;
-      const sol = solutionBlock(q, mine, !!key);
-      const clipBtn = q.clip
-        ? el("button", { class: "btn btn-sm btn-ghost p2-clip", type: "button", "aria-pressed": "false",
-            "aria-label": "Nghe lại câu " + q.number }, "▶ Nghe câu")
-        : el("span", { class: "p2-noclip muted" }, "Không có mốc thời gian, em tua thủ công");
-      if (q.clip) clipBtn.addEventListener("click", () => playClip(q, clipBtn));
-      let keyText = null;
-      if (key) keyText = res === "unscored" || !q.scorable ? " · Gợi ý: " + key : " · Đáp án tham khảo: " + key;
-      const cls = st ? " " + st[1] : "";
-      return el("li", { class: "p2-rrow" + cls, "data-number": String(q.number) },
-        el("div", { class: "p2-rline" },
-          el("span", { class: "p2-num" }, String(q.number)),
-          el("span", { class: "p2-rchoices", "aria-hidden": "true" }, q.options.map((L) => {
-            const isMine = L === mine, isKey = key === L;
-            const right = isKey && (res === "correct" || res === "wrong" || res === "blank");
-            return el("span", { class: "p2-rchoice" + (isMine ? " is-mine" : "") + (right ? " is-right" : "") +
-              (isKey && !right ? " is-hint" : "") + (isMine && res === "wrong" ? " is-wrong" : "") }, L);
-          })),
-          el("span", { class: "p2-rtext" }, el("span", { class: "sr-only" }, "Câu " + q.number + ": "),
-            mine ? "Em chọn " + mine : "Bỏ trống", keyText),
-          st ? el("span", { class: "p1-badge " + st[1] }, st[0]) : null,
-          flagged ? el("span", { class: "p2-flag-tag", title: "Đã đánh dấu cần nghe lại" }, "⚑ Nghe lại") : null,
-          clipBtn),
-        sol ? el("details", { class: "p2-details", open: res === "wrong" || res === "unscored" ? true : null },
-          el("summary", {}, "Lời thoại, bản dịch, giải thích"), sol) : null);
-    };
-
-    const chip = (cls, text) => el("li", { class: cls }, text);
-    let scoreSection;
-    if (graded) {
-      const sc = att.score;
-      scoreSection = el("section", { class: "p1-score", "aria-label": "Điểm" },
-        el("p", { class: "p2-score-label" }, att.answerStatus === "verified" ? VERIFIED_MSG : PRACTICE_MSG),
-        el("div", { class: "p1-score-main" },
-          el("span", { class: "p1-score-num" }, sc.correct + "/" + sc.total),
-          el("span", { class: "p1-score-pct" }, sc.percent + "%")),
-        el("ul", { class: "p1-score-chips" },
-          chip("is-correct", "Đúng: " + sc.correct),
-          chip("is-wrong", "Sai: " + sc.wrong),
-          chip("is-blank", "Bỏ trống: " + sc.blank),
-          sc.unscored ? chip("is-unscored", "Không tính điểm: " + sc.unscored) : null),
-        sc.unscored ? el("p", { class: "muted p1-score-note" }, "Câu không tính điểm chỉ có đáp án gợi ý, không tính vào đúng, sai hay bỏ trống.") : null,
-        att.mode === "retry" ? el("p", { class: "muted p1-score-note" }, "Lượt luyện lại được lưu riêng, không thay điểm bài làm cả đề.") : null);
-    } else {
-      const oldAttempt = data.gradable; // đề nay đã có đáp án nhưng lượt này nộp khi chưa có
-      scoreSection = el("section", { class: "p1-score p2-ungraded", "aria-label": "Tóm tắt bài làm" },
-        el("p", { class: "p2-ungraded-msg" }, oldAttempt
-          ? "Lượt này được nộp khi đề chưa có đáp án nên không có điểm. Điểm đã lưu không được tính lại; em bấm \"Làm lại đề\" để được chấm."
-          : NO_KEY_MSG),
-        el("ul", { class: "p1-score-chips" },
-          chip("is-blank", "Đã chọn: " + att.answered + "/" + att.total),
-          chip("is-blank", "Bỏ trống: " + att.blank),
-          chip("is-blank", "Đánh dấu: " + att.flagged)));
-    }
+    const review = Review.createReview({
+      kind: "p2", audio: player.audio, canFlag: true,
+      items: ids.map((id) => {
+        const q = byId[id], raw = q.raw;
+        const byLetter = (obj) => { const r = {}; q.options.forEach((L) => { r[L] = pick(obj, L); }); return r; };
+        const status = graded ? att.results[id] || null : null;
+        return {
+          id, number: q.number, options: q.options, mine: (att.answers && att.answers[id]) || "", status,
+          key: (showKey && q.correctAnswer) || "", keyLabel: status && status !== "unscored" && q.scorable ? "Đáp án đúng" : "Đáp án gợi ý",
+          flagged: !!(att.flags && att.flags[id]), clip: q.clip,
+          prompt: pick(raw.transcript, "prompt"), promptVi: pick(raw.translation, "prompt"),
+          en: byLetter(raw.transcript), vi: byLetter(raw.translation), ex: byLetter(raw.explanation),
+          summary: pick(raw.explanation, "summary"),
+          vocab: (Array.isArray(raw.vocabulary) ? raw.vocabulary : []).filter((v) => v && typeof v === "object" && hasText(v.word))
+        };
+      })
+    });
 
     // [Gửi kết quả TOEIC] Trạng thái gửi kết quả cho giáo viên (chỉ hiện với lượt có bản gửi).
     const sendSt = att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null;
@@ -737,30 +613,43 @@
     };
     const restart = () => { removeKey(draftKey(test.id, "full")); go(hashFor(test, "full")); };
 
-    const historyList = list.length > 1 ? el("details", { class: "p2-history" },
-      el("summary", {}, "Lịch sử các lượt nộp (" + list.length + ")"),
-      el("ol", {}, list.map((a, i) => el("li", {},
-        i + 1 === attIndex
-          ? el("strong", {}, "Lượt " + (i + 1) + " (đang xem)")
-          : el("a", { href: hashFor(test, "result", i + 1) }, "Lượt " + (i + 1)),
-        " · " + fmtDate(a.submittedAt) + " · " + (a.mode === "retry" ? "luyện lại · " : "") +
-          (a.score ? "điểm " + fmtScore(a) : "đã chọn " + a.answered + "/" + a.total + " (chưa chấm)"))))) : null;
-
-    scoreSection.append(el("p", { class: "muted p1-score-note" }, (att.mode === "retry" ? "Lượt luyện lại" : "Bài làm cả đề") + (attIndex ? " · lượt " + attIndex : "") + (att.submittedAt ? " · nộp lúc " + fmtDate(att.submittedAt) : "")));
+    const sc = att.score;
+    const oldAttempt = !graded && data.gradable; // đề nay đã có đáp án nhưng lượt này nộp khi chưa có
     openApp({
       result: true, title: data.title, badge: att.mode === "retry" ? "Kết quả luyện lại" : "Kết quả", player,
-      status: el("span", { class: "ls-count" }, graded ? att.score.correct + "/" + att.score.total : att.answered + "/" + att.total),
-      settings: LS.createSettings({ guide: ["Nghe lại cả đề, hoặc bấm \"Nghe câu\" ở từng câu."] }),
-      main: [scoreSection, sendSt,
-      el("div", { class: "p1-result-actions btn-row" },
-        el("button", { class: "btn", type: "button", onclick: restart }, "Làm lại đề"),
-        graded ? el("button", { class: "btn btn-outline", type: "button", disabled: !toRetry.length, onclick: startRetry },
-          toRetry.length ? "Luyện câu sai và bỏ trống (" + toRetry.length + ")" : "Không có câu sai hoặc bỏ trống") : null),
-      historyList,
-      el("h3", { class: "p1-review-title" }, graded ? "Chữa bài" : "Lựa chọn của em"),
-      el("ol", { class: "p2-review p2-rlist" }, ids.map(reviewRow))]
+      status: el("span", { class: "ls-count" }, graded ? sc.correct + "/" + sc.total : att.answered + "/" + att.total),
+      settings: LS.createSettings({
+        sections: review.settings,
+        guide: ["\"Nghe lại câu\" phát đúng đoạn của câu đang xem; \"Lặp đoạn\" phát lặp lại đoạn đó.",
+          "Chọn \"Câu sai\" trong bảng số câu thì nút Câu trước, Câu sau chỉ đi qua các câu sai."],
+        shortcuts: review.shortcuts
+      }),
+      main: [Review.createSummary({
+        main: graded ? sc.correct + "/" + sc.total : att.answered + "/" + att.total, percent: graded ? sc.percent : null,
+        chips: graded
+          ? [["is-correct", "Đúng " + sc.correct], ["is-wrong", "Sai " + sc.wrong], ["is-blank", "Bỏ trống " + sc.blank]].concat(sc.unscored ? [["is-unscored", "Không tính điểm " + sc.unscored]] : [])
+          : [["is-blank", "Đã chọn " + att.answered], ["is-blank", "Bỏ trống " + att.blank], ["is-blank", "Đánh dấu " + att.flagged]],
+        notice: graded ? null : oldAttempt
+          ? "Lượt này được nộp khi đề chưa có đáp án nên không có điểm. Điểm đã lưu không được tính lại; em bấm \"Làm lại đề\" để được chấm."
+          : NO_KEY_MSG,
+        actions: [
+          el("button", { class: "btn rv-goto", type: "button", onclick: review.enter }, "Xem chữa bài"),
+          toRetry.length ? el("button", { class: "btn btn-outline", type: "button", onclick: startRetry }, "Luyện câu sai, trống (" + toRetry.length + ")") : null,
+          el("button", { class: "btn btn-outline", type: "button", onclick: restart }, "Làm lại đề")],
+        status: sendSt,
+        details: [
+          graded ? el("p", {}, att.answerStatus === "verified" ? VERIFIED_MSG : PRACTICE_MSG) : null,
+          graded && sc.unscored ? el("p", {}, "Câu không tính điểm chỉ có đáp án gợi ý, không tính vào đúng, sai hay bỏ trống.") : null,
+          att.mode === "retry" ? el("p", {}, "Lượt luyện lại được lưu riêng, không thay điểm bài làm cả đề.") : null,
+          att.submittedAt ? el("p", {}, "Nộp lúc " + fmtDate(att.submittedAt)) : null,
+          list.length ? el("ol", {}, list.map((a, i) => el("li", {},
+            i + 1 === attIndex ? el("strong", {}, "Lượt " + (i + 1) + " (đang xem)") : el("a", { href: hashFor(test, "result", i + 1) }, "Lượt " + (i + 1)),
+            " · " + fmtDate(a.submittedAt) + " · " + (a.mode === "retry" ? "luyện lại · " : "") +
+              (a.score ? "điểm " + fmtScore(a) : "đã chọn " + a.answered + "/" + a.total + " (chưa chấm)")))) : null]
+      }), review.el]
     });
-    session = { persist: null, cleanup: () => { stopClip(); player.stop(); } };
+    if (!passed) review.enter(); // mở từ "Xem chữa bài" hoặc lịch sử: vào thẳng khu chữa bài
+    session = { persist: null, cleanup: () => { review.destroy(); player.stop(); } };
   }
 
   Toeic.registerPartModule(PART_ID, { mount });

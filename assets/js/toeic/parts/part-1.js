@@ -35,6 +35,7 @@
   if (!App.Toeic || !App.el) return;
   const { el, Toeic } = App;
   const LS = window.ListeningUI;   // khung giao diện tập trung dùng chung của Listening
+  const Review = App.ToeicReview;  // khu chữa bài từng câu, dùng chung với Part 2
 
   const PART_ID = "TOEIC_L_P1";
   // Đổi giá trị này khi thay database Part 1: bài đang làm của bản cũ sẽ không được khôi phục nhầm.
@@ -44,6 +45,8 @@
   const HISTORY_KEY = "tb-toeic-history-v1-" + PART_ID;
   const MAX_HISTORY_PER_TEST = 20;
   const SPEEDS = [0.75, 0.9, 1, 1.1, 1.25];
+  // Câu hướng dẫn giống nhau ở mọi câu: chỉ nêu một lần trong menu Hướng dẫn. Câu hỏi có nội dung riêng vẫn hiện.
+  const GENERIC_QUESTION = /^look at the picture marked number \d+ in your test book\.?$/i;
   const CAN_STORE = typeof App.storageAvailable === "function" ? App.storageAvailable() : false;
 
   // ================= Lưu trữ =================
@@ -150,15 +153,10 @@
 
   // ================= Tiện ích giao diện =================
   const fmtScore = (a) => a.correct + "/" + a.total + " (" + a.percent + "%)";
-  function fmtTime(sec) {
-    sec = Math.max(0, Math.floor(sec || 0));
-    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
-  }
   function fmtDate(iso) {
     const d = new Date(iso);
     return isNaN(d) ? "" : d.toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
   }
-  const txt = (v) => (v == null ? "" : String(v));
   function pick(obj, k) { return obj && typeof obj === "object" && obj[k] != null ? String(obj[k]) : ""; }
 
   // ================= Bộ điều khiển chính =================
@@ -166,7 +164,7 @@
   let session = null;  // màn hình làm bài / kết quả đang mở
 
   function mount(container, part, ctx) {
-    if (!LS) throw new Error("Chưa tải được listening-ui.js");
+    if (!LS || !Review) throw new Error("Chưa tải được listening-ui.js hoặc toeic-review.js");
     C = { container, ctx: ctx || {} };
     indexURL = new URL(String(C.ctx.dataRoot || "").replace(/\/*$/, "/") + "index.json", document.baseURI).href;
     baseDir = new URL(".", indexURL).href;
@@ -293,7 +291,7 @@
       el("div", { class: "p1-test-actions" },
         el("a", { class: "btn btn-sm", href: hashFor(t, "full") }, hasDraft ? "Tiếp tục làm" : (last ? "Làm lại" : "Bắt đầu"),
           el("span", { class: "sr-only" }, " " + t.title)),
-        last ? el("a", { class: "btn btn-sm btn-outline", href: hashFor(t, "full", true) }, "Xem kết quả",
+        last ? el("a", { class: "btn btn-sm btn-outline", href: hashFor(t, "full", true) }, "Xem chữa bài",
           el("span", { class: "sr-only" }, " " + t.title)) : null));
   }
 
@@ -450,7 +448,7 @@
           figure(q),
           el("div", { class: "p1-q-side" },
             el("p", { class: "p1-q-num" }, "Câu " + q.number, el("span", {}, " / " + allIds.length)),
-            q.question ? el("p", { class: "p1-q-text" }, q.question) : null,
+            q.question && !GENERIC_QUESTION.test(q.question.trim()) ? el("p", { class: "p1-q-text" }, q.question) : null,
             el("fieldset", { class: "p1-choices" },
               el("legend", { class: "sr-only" }, "Chọn đáp án cho câu " + q.number),
               q.options.map((L) => {
@@ -459,12 +457,13 @@
               })),
             el("div", { class: "p1-q-move" },
               el("button", { class: "btn btn-ghost", type: "button", disabled: cur === 0, onclick: () => moveTo(cur - 1) }, "← Câu trước"),
-              el("button", { class: "btn btn-outline", type: "button", disabled: cur === scope.length - 1, onclick: () => moveTo(cur + 1) }, "Câu sau →")))));
+              el("button", { class: "btn btn-outline", type: "button", disabled: cur === scope.length - 1, onclick: () => moveTo(cur + 1) }, "Câu sau →")),
+            nav)));
     }
 
     function renderNav() {
       nav.innerHTML = "";
-      nav.append(el("ul", {}, scope.map((id, i) => {
+      nav.append(el("p", { class: "p1-nav-count" }, "Đã chọn " + answeredCount() + "/" + scope.length + " câu"), el("ul", {}, scope.map((id, i) => {
         const q = byId[id];
         const a = draft.answers[id];
         const isCur = i === cur;
@@ -563,14 +562,15 @@
       settings: LS.createSettings({
         guide: [
           mode === "retry" ? "Audio phát đầy đủ cả đề như bài gốc. Em tự tua đến đoạn của câu cần nghe." : "Audio chỉ phát khi em bấm Bắt đầu. Chuyển câu hay chọn đáp án không làm audio phát lại từ đầu.",
-          "Thanh số câu: ô viền đậm là câu đang xem, ô đỏ nhạt là câu đã chọn, ô nét đứt là câu chưa chọn.",
+          "Look at the picture marked number … in your test book: nhìn tranh, nghe bốn câu A, B, C, D rồi chọn câu tả đúng tranh nhất.",
+          "Bảng số câu: ô viền đậm là câu đang xem, ô đỏ nhạt là câu đã chọn, ô nét đứt là câu chưa chọn.",
           "Bấm vào tranh để phóng to.",
           CAN_STORE ? "Bài làm dở được tự lưu trên trình duyệt này." : null
         ],
         shortcuts: [["A B C D", "Chọn đáp án"], ["← →", "Câu trước, câu sau"]]
       }),
       notice: CAN_STORE ? null : el("p", { class: "alert alert-warn" }, "Trình duyệt đang chặn bộ nhớ cục bộ nên bài làm dở sẽ không được lưu."),
-      main: qBox, bottom: nav
+      main: qBox
     });
     if (resumed && Object.keys(draft.answers).length && App.toast) App.toast("Đang làm tiếp bài dở, đã chọn " + answeredCount() + "/" + scope.length + " câu.");
     renderQuestion();
@@ -604,84 +604,21 @@
     setFocus(true);
 
     const player = (passed && passed.player) || createPlayer(data, { startLabel: "Nghe lại" });
-    let cur = 0;
-    const reviewBox = el("div", { class: "p1-question-box" });
-    const nav = el("nav", { class: "p1-nav", "aria-label": "Chọn câu để xem lại" });
-    const STATUS = {
-      correct: { label: "Đúng", cls: "is-correct" },
-      wrong: { label: "Sai", cls: "is-wrong" },
-      blank: { label: "Bỏ trống", cls: "is-blank" }
-    };
-    const statusOf = (id) => STATUS[att.results && att.results[id]] || STATUS.blank;
-
-    function renderNav() {
-      nav.innerHTML = "";
-      nav.append(el("ul", {}, ids.map((id, i) => {
-        const s = statusOf(id);
-        return el("li", {}, el("button", {
-          type: "button",
-          class: "p1-nav-btn " + s.cls + (i === cur ? " is-current" : ""),
-          "aria-current": i === cur ? "step" : null,
-          "aria-label": "Câu " + byId[id].number + ", " + s.label,
-          onclick: () => reviewMove(i)
-        }, String(byId[id].number), el("small", { "aria-hidden": "true" }, s.cls === "is-correct" ? "✓" : s.cls === "is-wrong" ? "✗" : "–")));
-      })));
-    }
-
-    function renderReview() {
-      const q = byId[ids[cur]];
-      const raw = q.raw || {};
-      const mine = (att.answers && att.answers[q.id]) || "";
-      const right = q.correctAnswer;
-      const s = statusOf(q.id);
-      const vocab = Array.isArray(raw.vocabulary) ? raw.vocabulary.filter((v) => v && typeof v === "object") : [];
-      const summary = pick(raw.explanation, "summary");
-      reviewBox.innerHTML = "";
-      reviewBox.append(el("div", { class: "p1-q-layout" },
-        figure(q),
-        el("div", { class: "p1-q-side" },
-          el("p", { class: "p1-q-num" }, "Câu " + q.number, el("span", {}, " / " + data.questions.length),
-            el("span", { class: "p1-badge " + s.cls }, s.label)),
-          el("p", { class: "p1-verdict" },
-            mine ? ["Em chọn: ", el("strong", { class: s.cls }, mine)] : el("strong", { class: "is-blank" }, "Em bỏ trống câu này"),
-            el("br"), "Đáp án đúng: ", el("strong", { class: "is-correct" }, right || "(chưa có)")),
-          summary ? el("p", { class: "p1-summary" }, el("strong", {}, "Giải thích: "), summary) : null)),
-      el("ol", { class: "p1-review-options", "aria-label": "Lời nghe, bản dịch và giải thích từng phương án" },
-        q.options.map((L) => {
-          const isRight = L === right, isMine = L === mine;
-          const tags = [];
-          if (isRight) tags.push(el("span", { class: "p1-tag tag-right" }, "Đáp án đúng"));
-          if (isMine) tags.push(el("span", { class: "p1-tag " + (isRight ? "tag-right" : "tag-wrong") }, "Em chọn"));
-          const tr = pick(raw.transcript, L), vi = pick(raw.translation, L), ex = pick(raw.explanation, L);
-          return el("li", { class: "p1-opt" + (isRight ? " is-right" : "") + (isMine && !isRight ? " is-picked-wrong" : "") },
-            el("div", { class: "p1-opt-head" }, el("span", { class: "p1-opt-letter" }, L), tags),
-            el("p", { class: "p1-opt-en", lang: "en" }, tr || "(chưa có lời chép)"),
-            vi ? el("p", { class: "p1-opt-vi" }, vi) : null,
-            ex ? el("p", { class: "p1-opt-ex" }, ex) : null);
-        })),
-      vocab.length ? el("section", { class: "p1-vocab", "aria-label": "Từ vựng" },
-        el("h3", {}, "Từ vựng"),
-        el("ul", {}, vocab.map((v) => el("li", { class: "p1-vocab-card" },
-          el("p", { class: "p1-vocab-word" }, el("strong", { lang: "en" }, txt(v.word)),
-            v.ipa ? el("span", { class: "p1-vocab-ipa" }, " " + txt(v.ipa)) : null,
-            v.type ? el("span", { class: "p1-vocab-type" }, txt(v.type)) : null),
-          v.meaning ? el("p", { class: "p1-vocab-meaning" }, txt(v.meaning)) : null,
-          v.example ? el("p", { class: "p1-vocab-ex", lang: "en" }, txt(v.example)) : null,
-          v.exampleTranslation ? el("p", { class: "p1-vocab-extr" }, txt(v.exampleTranslation)) : null)))) : null,
-      el("div", { class: "p1-q-move" },
-        el("button", { class: "btn btn-ghost", type: "button", disabled: cur === 0, onclick: () => reviewMove(cur - 1) }, "← Câu trước"),
-        el("button", { class: "btn btn-outline", type: "button", disabled: cur === ids.length - 1, onclick: () => reviewMove(cur + 1) }, "Câu sau →")));
-    }
-
-    function reviewMove(i) {
-      if (i < 0 || i >= ids.length) return;
-      const keep = focusMemo();
-      cur = i;
-      renderReview();
-      renderNav();
-      keep(reviewBox, nav);
-      LS.scrollQuestionIntoVisibleArea(reviewBox);
-    }
+    const review = Review.createReview({
+      kind: "p1", audio: player.audio, media: (item) => figure(byId[item.id]),
+      items: ids.map((id) => {
+        const q = byId[id], raw = q.raw || {};
+        const byLetter = (obj) => { const r = {}; q.options.forEach((L) => { r[L] = pick(obj, L); }); return r; };
+        return {
+          id, number: q.number, options: q.options, mine: (att.answers && att.answers[id]) || "",
+          status: (att.results && att.results[id]) || "blank", key: q.correctAnswer, keyLabel: "Đáp án đúng",
+          clip: null, // database Part 1 không có mốc thời gian từng câu
+          en: byLetter(raw.transcript), vi: byLetter(raw.translation), ex: byLetter(raw.explanation),
+          summary: pick(raw.explanation, "summary"),
+          vocab: (Array.isArray(raw.vocabulary) ? raw.vocabulary : []).filter((v) => v && typeof v === "object" && v.word)
+        };
+      })
+    });
 
     const toRetry = ids.filter((id) => att.results && att.results[id] !== "correct");
     const startRetry = () => {
@@ -691,33 +628,34 @@
     };
     const restartFull = () => { removeKey(draftKey(test.id, "full")); go(hashFor(test, "full")); };
 
+    const history = attemptsOf(test.id);
     openApp({
       result: true, title: data.test.title, badge: att.mode === "retry" ? "Kết quả luyện lại" : "Kết quả", player,
       status: el("span", { class: "ls-count" }, att.correct + "/" + att.total),
-      settings: LS.createSettings({ guide: ["Nghe lại audio của cả đề, em có thể tua đến đoạn cần nghe.", "Thanh số câu bên dưới: ✓ đúng, ✗ sai, – bỏ trống. Bấm vào số để xem chữa câu đó."] }),
-      main: [el("section", { class: "p1-score", "aria-label": "Điểm" },
-        el("div", { class: "p1-score-main" },
-          el("span", { class: "p1-score-num" }, att.correct + "/" + att.total),
-          el("span", { class: "p1-score-pct" }, att.percent + "%")),
-        el("ul", { class: "p1-score-chips" },
-          el("li", { class: "is-correct" }, "Đúng: " + att.correct),
-          el("li", { class: "is-wrong" }, "Sai: " + att.wrong),
-          el("li", { class: "is-blank" }, "Bỏ trống: " + att.blank)),
-        att.mode === "retry" ? el("p", { class: "muted p1-score-note" }, "Điểm luyện lại được lưu riêng, không thay điểm bài làm cả đề.") : null,
-        att.submittedAt ? el("p", { class: "muted p1-score-note" }, "Nộp lúc " + fmtDate(att.submittedAt)) : null),
-      el("div", { class: "p1-result-actions btn-row" },
-        el("button", { class: "btn", type: "button", onclick: restartFull }, "Làm lại cả đề"),
-        el("button", { class: "btn btn-outline", type: "button", disabled: !toRetry.length, onclick: startRetry },
-          toRetry.length ? "Luyện câu sai và bỏ trống (" + toRetry.length + ")" : "Không có câu sai hoặc bỏ trống")),
-      reviewBox],
-      bottom: nav
+      settings: LS.createSettings({
+        guide: ["Đề này chưa có mốc thời gian từng câu, nên em nghe cả bài rồi tua đến đoạn cần nghe. Muốn lặp một đoạn: bấm \"Lặp: đặt điểm đầu\" ở đầu đoạn, rồi bấm lần nữa ở cuối đoạn.",
+          "Bảng số câu: ✓ đúng, ✗ sai, – bỏ trống. Chọn \"Câu sai\" thì nút Câu trước, Câu sau chỉ đi qua các câu sai."],
+        shortcuts: review.shortcuts
+      }),
+      main: [Review.createSummary({
+        main: att.correct + "/" + att.total, percent: att.percent,
+        chips: [["is-correct", "Đúng " + att.correct], ["is-wrong", "Sai " + att.wrong], ["is-blank", "Bỏ trống " + att.blank]],
+        actions: [
+          el("button", { class: "btn rv-goto", type: "button", onclick: review.enter }, "Xem chữa bài"),
+          toRetry.length ? el("button", { class: "btn btn-outline", type: "button", onclick: startRetry }, "Luyện câu sai, trống (" + toRetry.length + ")") : null,
+          el("button", { class: "btn btn-outline", type: "button", onclick: restartFull }, "Làm lại cả đề")],
+        // [Gửi kết quả TOEIC] Trạng thái gửi kết quả cho giáo viên (chỉ hiện với lượt có bản gửi).
+        status: att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
+        details: [
+          att.submittedAt ? el("p", {}, "Nộp lúc " + fmtDate(att.submittedAt)) : null,
+          att.mode === "retry" ? el("p", {}, "Điểm luyện lại được lưu riêng, không thay điểm bài làm cả đề.") : null,
+          history.length ? el("ol", {}, history.map((a) => el("li", {},
+            fmtDate(a.submittedAt) + " · " + (a.mode === "retry" ? "luyện lại · " : "") + "điểm " + fmtScore(a),
+            a.attemptId === att.attemptId ? el("strong", {}, " (đang xem)") : null))) : null]
+      }), review.el]
     });
-    renderNav();
-    renderReview();
-    // [Gửi kết quả TOEIC] Trạng thái gửi kết quả cho giáo viên (chỉ hiện với lượt có bản gửi).
-    const sendSt = att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null;
-    if (sendSt) C.container.querySelector(".p1-score").after(sendSt);
-    session = { persist: null, cleanup: () => { player.stop(); if (zoomDialog && zoomDialog.open) zoomDialog.close(); } };
+    if (!passed) review.enter(); // mở từ "Xem chữa bài": vào thẳng khu chữa bài
+    session = { persist: null, cleanup: () => { review.destroy(); player.stop(); if (zoomDialog && zoomDialog.open) zoomDialog.close(); } };
   }
 
   Toeic.registerPartModule(PART_ID, { mount });
