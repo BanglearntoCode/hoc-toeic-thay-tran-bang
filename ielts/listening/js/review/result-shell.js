@@ -6,7 +6,9 @@ import { el } from '../../../js/ui.js';
 import { svgIcon } from '../audio-player.js';
 import { LS } from '../focus-ui.js';
 import { STATUS, FILTERS, buildUnits, filterTotal, optionText, isChoice } from './review-model.js?v=20261222c';
-import { createWorkspace } from './review-workspace.js?v=20261222c';
+import { createAnnotations } from '../../../js/annotations/annotation-engine.js?v=20261222h';
+import { annOptions, numberOf } from '../listening-annotations.js?v=20261222h';
+import { createWorkspace } from './review-workspace.js?v=20261222h';
 
 const HASH = /^#cau-(\d{1,2})$/;
 let live = null;     // { stop() } của trang kết quả đang mở
@@ -21,6 +23,7 @@ let live = null;     // { stop() } của trang kết quả đang mở
  *   practiceWrong  hàm luyện lại câu sai riêng (Full Test). Không có thì mở chữa bài ở chế độ nghe và thử lại.
  *   actions        [node] nút thêm (làm lại, bài tiếp theo…)
  *   panels         [{ id, title, node }] mục thu gọn (thống kê, lịch sử…)
+ *   annotations    { meta, fallback } highlight và ghi chú của lượt làm (chỉ xem)
  *   notice         node; pending: node thay cho điểm khi lượt chưa chấm
  */
 export function mountResult(o) {
@@ -28,6 +31,14 @@ export function mountResult(o) {
   const units = buildUnits({ parts: o.parts, responses: o.responses, flags: o.flags });
   const count = (id) => filterTotal(units, FILTERS.find((f) => f.id === id));
   let ws = null;
+  const ann = createAnnotations(annOptions(o.annotations.meta, o.parts, {
+    mode: 'review', fallback: o.annotations.fallback, current: () => String(ws ? ws.section : o.parts[0].section),
+    reveal: ({ part, item }) => {
+      const p = o.parts.find((x) => String(x.section) === part); if (!p) return;
+      go(numberOf(p.questions, item) || p.questions.groups[0].questionNumbers[0]);
+    },
+  }));
+  const notesBtn = ann.button();
 
   const openReview = (start = {}) => {
     const n = start.number || (HASH.exec(location.hash) || [])[1];
@@ -80,7 +91,7 @@ export function mountResult(o) {
     title: o.titleParts, shortTitle: o.shortTitle,
     badge: el('span', { class: 'ls-badge' }, inReview ? 'Chữa bài' : 'Kết quả'),
     status: o.score ? el('span', { class: 'ls-count' }, o.score.main) : null,
-    submit: inReview ? el('button', { type: 'button', class: 'btn btn-outline rw-table-btn', onclick: openTable }, 'Bảng đáp án') : null,
+    submit: [notesBtn, inReview ? el('button', { type: 'button', class: 'btn btn-outline rw-table-btn', onclick: openTable }, 'Bảng đáp án') : null],
     settings: LS.createSettings({
       guide: inReview
         ? ['Bấm một dòng transcript để nghe từ dòng đó.', 'Nền xanh lá: dòng chứa dẫn chứng. Nền vàng: dòng đang phát. Vạch bên trái: phần sẽ nghe lại.', 'Bấm số câu khác trong đề để chuyển sang chữa câu đó.', 'Mọi thao tác ở đây không đổi điểm và không gửi gì cho giáo viên.']
@@ -99,13 +110,14 @@ export function mountResult(o) {
   }
 
   function showSummary() {
+    ann.settle();
     if (ws) { ws.destroy(); ws = null; }
     o.root.replaceChildren(LS.createApp({ className: 'is-result', mainId: 'il-result-main', header: header(false), main: summary() }).el);
   }
   function showWorkspace(start) {
     if (ws) ws.destroy();
     ws = createWorkspace({
-      units, parts: o.parts, responses: o.responses, scored: !!o.score, start,
+      units, parts: o.parts, responses: o.responses, scored: !!o.score, start, ann,
       onShow: (n) => history.replaceState(history.state, '', '#cau-' + n),
     });
     o.root.replaceChildren(LS.createApp({ className: 'is-review', mainId: 'il-result-main', header: header(true), main: ws.el, bottom: ws.bottom }).el);
@@ -122,7 +134,7 @@ export function mountResult(o) {
   }
   window.addEventListener('popstate', route);
   live = {
-    stop() { window.removeEventListener('popstate', route); if (ws) { ws.destroy(); ws = null; } live = null; },
+    stop() { window.removeEventListener('popstate', route); if (ws) { ws.destroy(); ws = null; } ann.destroy(); live = null; },
   };
   route();
   return live;

@@ -1,14 +1,16 @@
 // Trang làm bài IELTS Listening: practice.html?s=<section>&t=<testId>[&new=1]
 import { el, modal, toast } from '../../js/ui.js';
 import { loadTest, allQuestions, DataError } from './data-loader.js';
-import { renderTest } from './question-renderer.js';
+import { renderTest } from './question-renderer.js?v=20261222h';
+import { createAnnotations, dropAnnotations } from '../../js/annotations/annotation-engine.js?v=20261222h';
+import { annOptions, sectionMeta } from './listening-annotations.js?v=20261222h';
 import { createAudioPlayer, fmtTime, svgIcon } from './audio-player.js';
 import { LS, questionBlocks, jumpToQuestion } from './focus-ui.js';
 import { createTimer } from './timer.js';
 import * as PS from './progress-storage.js';
 import { gradeAttempt, answeredNumbers, fillStatus, ScoreError } from './scoring.js';
 import { createAnswerFilter } from './answer-filter.js?v=20261222c';
-import { renderResult } from './result-renderer.js?v=20261222q';
+import { renderResult } from './result-renderer.js?v=20261222h';
 import * as Sync from './result-sync.js';
 import { chooseProfile } from '../../js/profile.js';
 import { LISTENING_CONFIG as CFG } from './config.js';
@@ -40,10 +42,15 @@ async function page() {
   if (draft && !(draft.dbVersion === T.dbVersion)) draft = null;     // database đổi phiên bản → bản nháp cũ không dùng
   if (draft) {
     const choice = await askResume(draft, wantsNew);
-    if (choice === 'restart') { PS.clearDraft(learner, meta.id); draft = null; }
+    if (choice === 'restart') {
+      PS.clearDraft(learner, meta.id);
+      if (draft.attemptId && !PS.findAttempt(learner, meta.id, draft.attemptId)) dropAnnotations(sectionMeta(learner, meta, draft.attemptId));
+      draft = null;
+    }
   }
 
   const st = {
+    attemptId: (draft && draft.attemptId) || PS.newId(),      // có từ lúc bắt đầu để highlight và ghi chú gắn đúng lượt làm
     responses: draft && draft.responses && typeof draft.responses === 'object' ? { ...draft.responses } : {},
     flags: new Set(draft && Array.isArray(draft.flags) ? draft.flags.filter(Number.isInteger) : []),
     startedAt: (draft && draft.startedAt) || null,
@@ -58,6 +65,13 @@ async function page() {
   const answeredEl = el('span', { class: 'il-top-count' });
   const clockEl = el('span', { class: 'il-top-clock', 'aria-live': 'off' });
   const submitBtn = el('button', { type: 'button', class: 'btn btn-sm il-submit' }, 'Nộp bài');
+
+  // ---------- Highlight & Ghi chú ----------
+  const ann = createAnnotations(annOptions(sectionMeta(learner, meta, st.attemptId), [{ section: meta.section, questions }], {
+    mode: 'practice', current: () => String(meta.section),
+    onChange: () => { st.started = true; saveNow(); },
+    reveal: ({ q }) => { if (q) goTo(Number(q), false); },
+  }));
 
   const timer = createTimer({ initialSeconds: draft ? draft.elapsedSeconds : 0, onTick: (s) => { clockEl.textContent = fmtTime(s); } });
   clockEl.textContent = fmtTime(timer.seconds);
@@ -110,10 +124,10 @@ async function page() {
     header: LS.createHeader({
       back: { href: sectionHref(sid), text: 'Danh sách', label: 'Thoát, về danh sách đề', onclick: () => saveNow() },
       title: [`Cambridge ${meta.book}`, `Test ${meta.test}`, `Section ${meta.section}`], shortTitle: `C${meta.book} · T${meta.test} · S${meta.section}`,
-      status: [answeredEl, clockEl], submit: submitBtn,
+      status: [answeredEl, clockEl], submit: [ann.button(), submitBtn],
       settings: LS.createSettings({
         sections: [{ title: 'Bảng câu hỏi', nodes: legend }],
-        guide: ['Audio không tự phát. Nhập hay sửa đáp án, chuyển câu không làm audio dừng hoặc phát lại từ đầu.', canStore ? 'Bài làm dở được tự lưu trên trình duyệt này.' : null],
+        guide: ['Audio không tự phát. Nhập hay sửa đáp án, chuyển câu không làm audio dừng hoặc phát lại từ đầu.', canStore ? 'Bài làm dở được tự lưu trên trình duyệt này.' : null, 'Bôi chọn chữ trong đề để tô màu hoặc ghi chú. Bấm vào chỗ đã tô để đổi màu, sửa ghi chú hoặc xóa.'],
         shortcuts: [['Enter', 'Sang ô trả lời tiếp theo'], ['Tab', 'Chuyển ô']],
       }),
     }),
@@ -122,6 +136,7 @@ async function page() {
     aside: nav,
   });
   root.replaceChildren(app.el);
+  ann.addRoot(exam.el, { part: meta.section });
 
   // ---------- Trạng thái ----------
   function begin() {
@@ -163,7 +178,7 @@ async function page() {
   function snapshot() {
     const a = player.state();
     return {
-      schemaVersion: CFG.STORAGE_SCHEMA, dbVersion: T.dbVersion, testId: meta.id, sectionId: section.id,
+      schemaVersion: CFG.STORAGE_SCHEMA, dbVersion: T.dbVersion, attemptId: st.attemptId, testId: meta.id, sectionId: section.id,
       book: meta.book, test: meta.test, section: meta.section,
       responses: st.responses, flags: [...st.flags].sort((x, y) => x - y),
       audioTime: Math.round((a.time || 0) * 10) / 10, audioRate: a.rate, elapsedSeconds: timer.seconds,
@@ -217,6 +232,7 @@ async function page() {
     const lack = fill.sets.filter((x) => x.picked < x.need);
     const fl = numbers.filter((n) => st.flags.has(n));
     st.submitting = true;
+    ann.settle();
     const v = await modal({
       title: 'XÁC NHẬN NỘP BÀI',
       body: el('div', { class: 'il-confirm' },
@@ -241,6 +257,7 @@ async function page() {
   }
 
   async function submit() {
+    ann.settle();                   // ghi chú đang gõ dở được lưu trước khi chấm
     saveNow();                      // giữ bản nháp phòng khi chấm lỗi
     player.pause();
     timer.stop();
@@ -263,8 +280,9 @@ async function page() {
       return;
     }
     const prevScored = PS.getHistory(learner, meta.id).filter((a) => a.status === 'scored').length;
+    if (PS.findAttempt(learner, meta.id, st.attemptId)) { st.attemptId = PS.newId(); ann.moveTo(st.attemptId); }   // lượt này đã được nộp ở một thẻ khác
     const attempt = {
-      attemptId: PS.newId(), attemptNo: prevScored + 1, testId: meta.id, book: meta.book, test: meta.test, section: meta.section, sectionId: section.id, title: meta.title,
+      attemptId: st.attemptId, attemptNo: prevScored + 1, testId: meta.id, book: meta.book, test: meta.test, section: meta.section, sectionId: section.id, title: meta.title,
       submittedAt: new Date().toISOString(), startedAt: st.startedAt, durationSeconds: timer.seconds,
       status: result.status, correctCount: result.correctCount, maxScore: result.maxScore,
       percentage: result.percentage == null ? null : Math.round(result.percentage * 10) / 10,
@@ -285,10 +303,12 @@ async function page() {
     if (saved.ok) { location.replace(resultHref(sid, meta.id, attempt.attemptId)); return; }
     // Không lưu được lịch sử: vẫn hiển thị kết quả ngay trên trang này
     if (!pending) Sync.flushNow();   // ở lại trang này nên gửi ngay tại đây
+    attempt.annotations = ann.unsaved();
+    ann.destroy();
     player.destroy();
     document.body.classList.remove('il-body-app');
     renderResult({
-      root, sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history: [attempt],
+      root, sec: T, meta, questions, answers, attempt, learner, audioUrl: T.audioUrl, history: [attempt],
       notice: el('div', {}, el('p', { class: 'ie-alert ie-alert-warn', role: 'status' }, pending
         ? 'Bài này chưa đủ dữ liệu đáp án để chấm nên không có điểm và lượt này không được lưu vào lịch sử. Bài làm của em vẫn được giữ trên máy để làm tiếp.'
         : 'Trình duyệt không cho lưu dữ liệu nên kết quả này chỉ xem được bây giờ (không có trong lịch sử).'),

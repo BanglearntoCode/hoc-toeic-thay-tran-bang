@@ -2,7 +2,7 @@
 // Dùng chung cho Section 1–4 (10 câu) và Full Test (40 câu). Style: css/review-workspace.css (tiền tố .rw-).
 // Chỉ đọc lượt đã nộp: không ghi localStorage, không đổi điểm, không gửi Google Sheets.
 import { el } from '../../../js/ui.js';
-import { renderTest } from '../question-renderer.js';
+import { renderTest } from '../question-renderer.js?v=20261222h';
 import { fmtTime, svgIcon } from '../audio-player.js';
 import { gradeAttempt, questionStates } from '../scoring.js';
 import { prefs as readPrefs, setPref } from '../progress-storage.js';
@@ -17,12 +17,13 @@ const two = (n) => String(n).padStart(2, '0');
 /**
  * @param {object} o
  *   units, parts, responses, scored
+ *   ann                 highlight và ghi chú của học sinh (chỉ xem)
  *   start: { number, filter, trying, play }
  *   onShow(number)      câu đang chữa đổi (để cập nhật địa chỉ trang)
  * @returns {{ el, bottom, start(), show(number, {play}), destroy() }}  start() gọi sau khi el và bottom đã nằm trong trang
  */
 export function createWorkspace(o) {
-  const { units, parts, responses } = o;
+  const { units, parts, responses, ann } = o;
   const unitOf = new Map(units.flatMap((u) => u.nums.map((n) => [n, u])));
   const multi = parts.length > 1;
   const filters = FILTERS.filter((f) => o.scored || ['all', 'flag'].includes(f.id));
@@ -131,6 +132,7 @@ export function createWorkspace(o) {
     const shown = cues.length ? excerptOf(L.segments, cues) : null;     // không có mốc: hiện cả bài, không đoán dẫn chứng
     const inCue = new Set(cues.flatMap((c) => c.segmentIds));
     const proof = new Map(cues.filter((c) => c.anchorId).map((c) => [c.anchorId, c.number]));
+    if ([...L.cues.values()].some((c) => c.anchorId)) proofLayer.hidden = false;
     const nodes = [];
     let speaker = null, prev = -1;
     L.segments.forEach((s, i) => {
@@ -202,6 +204,8 @@ export function createWorkspace(o) {
   const tools = el('div', { class: 'rw-tools' },
     el('label', { class: 'rw-check' }, tryIn, el('span', {}, 'Nghe lại trước khi xem đáp án')),
     el('button', { type: 'button', class: 'rw-toggle rw-open-full', onclick: openFull }, 'Xem toàn bộ đề'));
+  const layers = ann.layers({ evidence: true }), proofLayer = layers.querySelector('.an-off-ev');
+  proofLayer.hidden = true;        // chỉ hiện khi bài có mốc dẫn chứng
   const paper = el('div', { class: 'rw-paper il-paper', tabindex: 0, role: 'region', 'aria-label': 'Câu hỏi trong đề' });
   const revealBtn = el('button', { type: 'button', class: 'btn rw-reveal', onclick: reveal }, 'Xem đáp án và transcript');
   const revealBar = el('div', { class: 'rw-reveal-bar' }, revealBtn, el('span', {}, 'Lượt thử không đổi điểm đã nộp.'));
@@ -256,6 +260,7 @@ export function createWorkspace(o) {
         for (const i of view.el.querySelectorAll('input, select, .il-clear')) if (!u.nums.some((n) => (view.gaps.get(n) || view.el).contains(i))) i.disabled = true;
       } else view = renderTest(q, { mode: 'review', baseUrl, responses, review: review(u) });
       for (const img of view.el.querySelectorAll('img')) { img.loading = 'eager'; img.addEventListener('load', () => centre(paper, view, cur), { once: true }); }
+      ann.addRoot(view.el, { part: u.part.section, temp: true });
       paper.replaceChildren(view.el);
       paper.scrollTop = 0;
     }
@@ -317,6 +322,7 @@ export function createWorkspace(o) {
       const v = renderTest(p.questions, hide ? { mode: 'practice', baseUrl: p.meta.questionsUrl, responses: { ...responses, [u.key]: undefined } }
         : { mode: 'review', baseUrl: p.meta.questionsUrl, responses, review: review(unitOf.get(p.questions.groups[0].questionNumbers[0])) });
       views.push(v);
+      ann.addRoot(v.el, { part: p.section, temp: true });
       if (p === u.part) mark(v, u);
       for (const n of v.el.querySelectorAll('[id]')) n.removeAttribute('id');       // đề đang hiện hai lần, tránh trùng id
       if (hide) for (const n of v.el.querySelectorAll('input, select, .il-clear')) n.disabled = true;
@@ -384,7 +390,7 @@ export function createWorkspace(o) {
 
   // ================= Lắp ghép =================
   const root = el('div', { class: 'rw', 'data-pane': 'q' },
-    el('div', { class: 'rw-left' }, qhead, verdict, el('div', { class: 'rw-qpane' }, tools, paper, revealBar)),
+    el('div', { class: 'rw-left' }, qhead, verdict, el('div', { class: 'rw-qpane' }, tools, layers, paper, revealBar)),
     el('div', { class: 'rw-right' }, audioBox, tabs, script), au.audio);
 
   function render() {
@@ -395,7 +401,7 @@ export function createWorkspace(o) {
   function show(target, { play = false } = {}) {
     const u = typeof target === 'object' ? target : unitOf.get(target);
     if (!u) return;
-    if (u !== cur) { au.release(); whole = false; paused = false; }
+    if (u !== cur) { ann.settle(); au.release(); whole = false; paused = false; }
     cur = u;
     num = typeof target === 'number' ? target : u.nums[0];
     if (!matchCount(u, filter)) filter = FILTERS[0];
@@ -414,7 +420,7 @@ export function createWorkspace(o) {
   window.addEventListener('pagehide', onHide);
 
   return {
-    el: root, bottom: nav,
+    el: root, bottom: nav, get section() { return cur ? cur.part.section : parts[0].section; },
     start() {
       setPane('q');
       const first = filterUnits(units, filter)[0] || units[0];

@@ -3,9 +3,10 @@ import { el } from '../../js/ui.js';
 import { tally } from './scoring.js';
 import { fmtTime } from './audio-player.js';
 import { fmtPct, fmtDateTime, sectionHref, practiceHref, resultHref } from './common.js';
-import { mountResult } from './review/result-shell.js?v=20261222c';
+import { mountResult } from './review/result-shell.js?v=20261222h';
+import { sectionMeta } from './listening-annotations.js?v=20261222h';
 
-/** @param {object} o { root, sec, meta, questions, answers, attempt, audioUrl, history, notice } */
+/** @param {object} o { root, sec, meta, questions, answers, attempt, learner, audioUrl, history, notice } */
 export function renderResult(o) {
   const { sec, meta, questions, answers, attempt } = o;
   const sid = sec.section.id;
@@ -23,6 +24,7 @@ export function renderResult(o) {
 
   return mountResult({
     root: o.root, scored, responses: attempt.responses || {}, flags: attempt.flags, notice: o.notice,
+    annotations: { meta: sectionMeta(o.learner, meta, attempt.attemptId), fallback: attempt.annotations },
     parts: [{ section: meta.section, meta, questions, answers, result: scored ? attempt : null, audioUrl: o.audioUrl, scorerUrl: sec.scorerUrl }],
     back: { href: sectionHref(sid), label: 'Về danh sách đề' },
     titleParts: [`Cambridge ${meta.book}`, `Test ${meta.test}`, `Section ${meta.section}`], shortTitle: `C${meta.book} · T${meta.test} · S${meta.section}`,

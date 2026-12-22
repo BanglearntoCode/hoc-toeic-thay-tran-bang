@@ -8,7 +8,7 @@ import { bandTable, BAND_NOTE } from '../../js/full-test/band-score.mjs';
 import { loadFullCatalog, DataError } from './rf-catalog.js';
 import { groupByBook } from './rf-aggregate.mjs';
 import { store, sync, currentLearner, examHref, resultHref, modeLabel, pad2 } from './rf-shared.js';
-import { fmtDateTime, fmt1, typeLabelOf } from './rf-common.js';
+import { fmtDateTime, fmt1, typeLabelOf } from './rf-common.js?v=20261222h';
 
 const root = document.getElementById('rf-root');
 let statMode = '';

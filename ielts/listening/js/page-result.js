@@ -2,7 +2,7 @@
 import { el } from '../../js/ui.js';
 import { loadTest, loadAnswers, DataError } from './data-loader.js';
 import * as PS from './progress-storage.js';
-import { renderResult } from './result-renderer.js?v=20261222q';
+import { renderResult } from './result-renderer.js?v=20261222h';
 import { guard, qp, sectionHref, practiceHref, bookLabel } from './common.js';
 import * as Sync from './result-sync.js';
 
@@ -27,7 +27,7 @@ async function page() {
   const answers = await loadAnswers(meta);    // đáp án chỉ tải khi xem kết quả
   Sync.startSync();                           // tiếp tục gửi lần nộp vừa xếp hàng ở trang làm bài (nếu đã bật)
   const notice = attempt.status === 'scored' ? syncStatusEl(attempt.attemptId, learner) : null;
-  renderResult({ root, sec: T, meta, questions, answers, attempt, audioUrl: T.audioUrl, history, notice });
+  renderResult({ root, sec: T, meta, questions, answers, attempt, learner, audioUrl: T.audioUrl, history, notice });
 }
 
 /** Trạng thái gửi kết quả của lần nộp đang xem: đã gửi / đang chờ / chỉ lưu máy / lỗi (có nút Gửi lại). */

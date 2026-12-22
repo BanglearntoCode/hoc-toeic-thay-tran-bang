@@ -4,7 +4,7 @@
 
 body.rf-body [hidden], .rf-entry [hidden] { display: none !important; }
 .rf-body { --rf-ok: #15803d; --rf-ok-soft: #e7f6ec; --rf-bad: #b91c1c; --rf-bad-soft: #fdecec; --rf-blank: #b45309; --rf-blank-soft: #fff4e0;
-  --rf-ev: #c9f2d0; --rf-ev-line: #15803d; --rf-note: #cfe6ff; --rf-pink: #ffd6e7; }
+  --rf-ev-line: #15803d; }
 .rf-narrow { max-width: 760px; margin: 24px auto; padding: 0 16px; }
 
 /* ---------- Thẻ IELTS ACADEMIC READING FULL TEST ở trang IELTS Reading ---------- */
@@ -68,7 +68,6 @@ body.rf-body-app { background: #f3f4f6; }
 .rf-tool .ie-ico { width: 18px; height: 18px; }
 .rf-exit { border: 1px solid var(--border); background: #fff; }
 .rf-top-actions { display: flex; align-items: center; gap: 4px; }
-.rf-notes-btn { border: 1px solid var(--border); background: #fff; }
 .rf-top-actions .btn:not(.rf-submit) { padding: 5px 10px; font-size: .84rem; white-space: nowrap; min-height: 0; line-height: 1.3; }
 
 /* Thanh Passage */
@@ -86,10 +85,10 @@ body.rf-body-app { background: #f3f4f6; }
 .rf-legend { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; color: var(--muted); }
 .rf-stale { margin: 6px 12px; }
 .rf-lg::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
-.rf-lg.is-hl::before { background: var(--ie-hl-yellow); }
-.rf-lg.is-ev::before { background: var(--rf-ev); box-shadow: inset 0 -3px 0 var(--rf-ev-line); }
-.rf-lg.is-ctx::before { background: var(--ie-ctx); box-shadow: inset 0 -3px 0 var(--ie-ctx-line); }
-.rf-lg.is-note::before { background: var(--rf-note); }
+.rf-lg.is-hl::before { background: #ffeb81; }
+.rf-lg.is-ev::before { background: #ecfdf3; box-shadow: inset 0 -3px 0 #15803d; }
+.rf-lg.is-ctx::before { background: #f3f0ff; box-shadow: inset 0 -3px 0 #6d28d9; }
+.rf-lg.is-note::before { height: 0; border-top: 2px dashed #7c3aed; border-radius: 0; vertical-align: 2px; }
 
 /* Hai cột */
 .rf-work { display: grid; grid-template-columns: minmax(0, var(--rf-left)) 12px minmax(0, 1fr); min-height: 0; }
@@ -122,16 +121,8 @@ body.rf-body-app { background: #f3f4f6; }
 .rf-q-end { display: flex; justify-content: flex-end; padding: 8px 0 24px; }
 .rf-app.is-locked .rf-q-host { opacity: .75; }
 
-/* Tô màu cá nhân (bảng màu riêng của Full Test) + dẫn chứng xanh lá khi chữa bài */
-.rf-app .ie-hl-pink { background: var(--rf-pink); }
-.rf-app .ie-hl-blue { background: var(--rf-note); }
-.rf-app .ie-ev { background-color: var(--rf-ev); box-shadow: inset 0 -3px 0 var(--rf-ev-line); }
-.rf-app .ie-ev.ie-hl { background-image: linear-gradient(var(--rf-ev), var(--rf-ev)); }
-.rf-app .ie-ev-context { background-color: var(--ie-ctx); box-shadow: inset 0 -3px 0 var(--ie-ctx-line); }
-.rf-app .ie-ev-context.ie-hl { background-image: linear-gradient(var(--ie-ctx), var(--ie-ctx)); }
+/* Màu tô, ghi chú và dẫn chứng: ielts/css/annotations.css */
 .rf-app .ie-ev:focus { outline: 2px dashed var(--rf-ev-line); }
-.ie-hl-toolbar .ie-hl-pink { background: var(--rf-pink, #ffd6e7); }
-.ie-hl-toolbar .ie-hl-blue { background: var(--rf-note, #cfe6ff); }
 
 /* Answer Sheet phía dưới (dùng lại createAnswerSheet + lớp .fs- của Listening, bố trí ngang) */
 .rf-sheet { background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -4px 14px rgba(20, 20, 30, .05); position: relative; z-index: 5; }
@@ -168,10 +159,6 @@ body.rf-body-app { background: #f3f4f6; }
 .rf-confirm .lf-confirm-nums { list-style: none; padding: 0; display: flex; gap: 14px; flex-wrap: wrap; }
 
 /* Danh sách ghi chú */
-.rf-note-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: 60vh; overflow: auto; }
-.rf-note-list li { border: 1px solid var(--border); border-left: 4px solid var(--rf-note, #cfe6ff); border-radius: 8px; padding: 8px 10px; }
-.rf-note-where { margin: 0; font-size: .85rem; color: var(--muted); }
-.rf-note-text { margin: 4px 0; white-space: pre-wrap; }
 
 /* ===================== CHỮA BÀI ===================== */
 .rf-review-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
@@ -249,7 +236,7 @@ body.rf-body-app { background: #f3f4f6; }
   .rf-app { --rf-fs: 17px; }
   .rf-clock-v { font-size: 1.05rem; }
   .rf-clock { padding: 2px 7px; gap: 4px; }
-  .rf-clock-lb, .rf-notes-btn { display: none; }   /* ghi chú mở từ ⚙ */
+  .rf-clock-lb { display: none; }
   .rf-top { gap: 5px; }
   .rf-top-actions { gap: 4px; }
   .rf-submit { padding-inline: 12px; }

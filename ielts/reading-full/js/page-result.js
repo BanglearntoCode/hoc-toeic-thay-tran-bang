@@ -5,8 +5,8 @@
 //                 KHÔNG gửi Google Sheets, không tính vào thành tích Full Test.
 //   view=vocab    Ôn tập từ vựng của đề (dữ liệu Vocabulary v3 có sẵn của từng Passage). p=1|2|3|all
 import { el, $$, modal, toast, errorCard, param, typeLabel } from '../../js/ui.js';
-import { PassageView } from '../../js/passage-view.js?v=20261222p1';
-import { renderGroups } from '../../js/renderers.js?v=20261222p1';
+import { PassageView } from '../../js/passage-view.js?v=20261222h';
+import { renderGroups } from '../../js/renderers.js?v=20261222h';
 import { renderScoreHero } from '../../js/full-test/result-summary.js';
 import { BAND_NOTE } from '../../js/full-test/band-score.mjs';
 import { loadFullTestParts, DataError } from './rf-catalog.js';
@@ -15,7 +15,10 @@ import { RF_CONFIG as CFG } from './rf-config.js';
 import { prefs, setPref, store, sync, currentLearner, listHref, examHref, resultHref, modeLabel, pad2 } from './rf-shared.js';
 import { createEvidenceNav, createReviewer, reviewEntries, pairCard, paraphraseList } from '../../js/view-tools.js?v=20261222q';
 import { createSplitLayout } from './rf-layout.js?v=20261222q';
-import { HL_COLORS, fmtDateTime, fmtMinSec, fmt1, typeLabelOf } from './rf-common.js';
+import { createAnnotations } from '../../js/annotations/annotation-engine.js?v=20261222h';
+import { annotatedQuestion, questionOf } from '../../js/annotations/annotation-reading.js?v=20261222h';
+import { annOptions, notesOfAttempt } from './rf-annotations.js?v=20261222h';
+import { fmtDateTime, fmtMinSec, fmt1, typeLabelOf } from './rf-common.js?v=20261222h';
 
 const root = document.getElementById('rf-root');
 const STATUS = { correct: ['Đúng', 'is-correct'], incorrect: ['Sai', 'is-wrong'], over_limit: ['Sai (vượt giới hạn từ)', 'is-wrong'], blank: ['Bỏ trống', 'is-blank'] };
@@ -140,8 +143,11 @@ function showOverview(ctx) {
     el('ul', { class: 'rf-time-list' }, [1, 2, 3].map((p) => el('li', {}, el('span', {}, `Passage ${p}`), el('strong', {}, fmtMinSec(secs[p] || 0))))),
     el('p', { class: 'ie-muted ie-small' }, 'Đo bằng thời gian Passage đó đang mở trên màn hình (không tính lúc tạm dừng hoặc khi tab bị ẩn). Đây là ước tính phân bổ thời gian đọc, không phải thời gian trả lời từng câu.')) : null;
 
-  const notes = (a.notes || []).length ? el('details', { class: 'ie-card rf-notes-sum' }, el('summary', {}, `Ghi chú của em trong lượt này (${a.notes.length})`),
-    el('ul', {}, a.notes.map((n) => el('li', {}, el('strong', {}, `Passage ${n.passage}: `), el('q', {}, n.selectedText.length > 80 ? n.selectedText.slice(0, 80) + '…' : n.selectedText), ' – ', n.note)))) : null;
+  const mine = notesOfAttempt(a, ctx.items);
+  const notes = mine.length ? el('details', { class: 'ie-card rf-notes-sum' }, el('summary', {}, `Ghi chú của em trong lượt này (${mine.length})`),
+    el('ul', {}, mine.map((n) => el('li', {}, el('strong', {}, [n.part ? `Passage ${n.part}` : 'Cả đề', n.kind === 'quick' ? (n.q ? 'Câu ' + n.q : null) : n.label].filter(Boolean).join(' · ') + ': '),
+      n.text ? [el('q', {}, n.text.length > 80 ? n.text.slice(0, 80) + '…' : n.text), ' – '] : null, el('span', { class: 'an-note-text' }, n.note)))),
+    el('p', { class: 'ie-muted ie-small' }, 'Bấm Xem toàn bộ bài để thấy ghi chú và phần đã tô ngay trên đề.')) : null;
 
   const history = store.attemptsFor(ctx.learner, ft.id);
   const hist = history.length > 1 ? el('section', { class: 'ie-card lf-hist' }, el('h2', { class: 'ie-h3' }, 'Các lượt làm đề này'),
@@ -164,13 +170,22 @@ function showReview(ctx, filter) {
   if (a.status !== 'scored') return showOverview(ctx);
   const flagged = new Set(a.flaggedQuestions || []), total = a.maxScore || (a.rows || []).length;
   const rows = Object.fromEntries((a.rows || []).map((r) => [r.id, r]));
+  const ann = createAnnotations(annOptions(a, items, {
+    mode: 'review', fallback: a.annotations, current: () => String(layout.passage), bottomSel: '.ie-rv-foot',
+    reveal: ({ part, side, item }) => {
+      const p = Number(part), it = itemOf.get(p);
+      const q = side === 'questions' && it && questionOf(it.view, item);
+      if (q) rv.show(q.id); else if (p) go(p);
+      if (layout.isNarrow()) layout.setMobileTab(side);
+    },
+  }));
   const back = el('a', { class: 'rf-tool rf-exit', href: resultHref(ft.id, a.attemptId), 'aria-label': 'Về trang kết quả' }, '←');
   const toolsHost = el('div', { class: 'rf-top-tools' }), settingsHost = el('span', {});
   const topbar = el('header', { class: 'rf-top' }, back,
     el('div', { class: 'rf-top-meta' }, el('span', { class: 'rf-top-skill' }, 'Chữa bài · Reading Full Test', el('span', { class: 'lf-mode-badge is-' + a.mode }, modeLabel(a.mode))),
       el('span', { class: 'rf-top-title' }, `${ft.title} · ${a.rawScore}/${total} · Band ${a.bandLabel}`)),
     toolsHost,
-    el('div', { class: 'rf-top-actions' }, settingsHost, a.wrongNumbers.length + a.blankNumbers.length ? el('a', { class: 'btn btn-sm btn-outline', href: viewHref(ctx, 'retry') }, 'Luyện lại câu sai') : null));
+    el('div', { class: 'rf-top-actions' }, ann.button('rf-notes-btn'), settingsHost, a.wrongNumbers.length + a.blankNumbers.length ? el('a', { class: 'btn btn-sm btn-outline', href: viewHref(ctx, 'retry') }, 'Luyện lại câu sai') : null));
 
   const list = items.flatMap((it) => it.view.questionGroups.flatMap((g) => g.questions.map((q) => ({ g, q, passage: it.passage }))).sort((m, n) => m.q.number - n.q.number));
   const entries = reviewEntries(list, rows, a.responses || {}, (q) => flagged.has(q.number));
@@ -184,10 +199,12 @@ function showReview(ctx, filter) {
   let rv = null, ev = null, moving = false, haveVocab = new Set();
   const legend = el('p', { class: 'rf-legend', 'aria-label': 'Chú thích màu' },
     el('span', { class: 'rf-lg is-hl' }, 'Tô của em'), el('span', { class: 'rf-lg is-ev' }, 'Dẫn chứng đáp án'), el('span', { class: 'rf-lg is-ctx' }, 'Đoạn liên quan'), el('span', { class: 'rf-lg is-note' }, 'Ghi chú'));
+  const layers = ann.layers({ evidence: list.some(({ q, passage }) => evidenceOf(itemOf.get(passage).lesson, q)) });
   const foot = el('div', { class: 'ie-rv-foot' });
   const layout = createSplitLayout({ topbar, toolsHost, settingsHost, passages, banner: staleNote(ctx), footer: foot, className: 'rf-review', questionsLabel: 'Chữa bài', current: 1,
     help: ['Bộ lọc áp dụng cho cả đề. Nút Trước, Sau và phím ← → tự sang Passage khác khi cần.', 'Bấm Xem dẫn chứng để tô đoạn trong bài đọc, rồi bấm Về chỗ đang đọc để quay lại.', 'Phần em tự tô và ghi chú khi làm bài vẫn được giữ nguyên.'],
     onPassage: (p) => {
+      ann.settle();
       if (moving) return;
       // Bấm thẻ Passage: tới câu đầu tiên của Passage đó theo bộ lọc đang chọn.
       const x = rv.nav.visible().find((e) => e.passage === p);
@@ -197,19 +214,22 @@ function showReview(ctx, filter) {
     } });
   root.replaceChildren(layout.app);
   document.body.classList.add('rf-body-app');
-  for (const p of passages) views.set(p.passage, new PassageView(p.pHost, p.it.lesson, { highlights: (a.highlights || {})[p.passage] || [], editable: false, colors: HL_COLORS }));
+  for (const p of passages) {
+    views.set(p.passage, new PassageView(p.pHost, p.it.lesson, { onPaint: (node) => ann.repaint(node) }));
+    ann.addRoot(p.pHost, { part: p.passage, side: 'passage' });
+  }
   layout.init();
   ev = createEvidenceNav({ pane: layout.readingPane, key: () => layout.passage, isNarrow: layout.isNarrow,
     toPassage: (p) => { go(p); if (layout.isNarrow()) layout.setMobileTab('passage'); }, toQuestions: () => layout.setMobileTab('questions') });
 
   /** Khu chữa bài dùng chung cho cả đề, đặt vào cột câu hỏi của Passage đang mở. */
-  function place(p) { hosts.get(p).append(rv.head, rv.body, legend); }
+  function place(p) { hosts.get(p).append(rv.head, layers, rv.body, legend); }
   function go(p) { const was = moving; moving = true; if (layout.passage !== p) layout.setPassage(p); if (!hosts.get(p).contains(rv.head)) place(p); moving = was; }
   function jump(p) { const n = rv.body.querySelector(`[data-passage="${p}"]`); layout.questionPane.scrollTop = n ? n.getBoundingClientRect().top - layout.questionPane.getBoundingClientRect().top + layout.questionPane.scrollTop - 8 : 0; }
   rv = createReviewer({
     entries, filter, mode: prefs().reviewMode === 'list' ? 'list' : 'one', onMode: (m) => setPref('reviewMode', m),
     onFilter: (f) => { history.replaceState(null, '', viewHref(ctx, 'review', '&f=' + f)); },
-    card: (x) => entryCard(ctx, x, rows, itemOf.get(x.passage), views.get(x.passage), ev),
+    card: (x) => entryCard(ctx, x, rows, itemOf.get(x.passage), views.get(x.passage), ev, ann),
     onShow: (x, mode) => {
       ev.clear();
       if (layout.isNarrow()) layout.setMobileTab('questions');
@@ -235,12 +255,13 @@ function showReview(ctx, filter) {
 }
 
 /** Một mục chữa bài: trạng thái, đáp án của em, đáp án đúng, giải thích, nút Xem dẫn chứng (chỉ khi dẫn chứng có thật trong bài). */
-function entryCard(ctx, x, rows, it, pv, evNav) {
+function entryCard(ctx, x, rows, it, pv, evNav, ann) {
   const { g, q } = x;
   const evidenceRow = (qq, number = x.number) => {
     const ev = evidenceOf(it.lesson, qq);
     if (!ev) return null;
     return el('div', { class: 'ie-ev-row' }, el('button', { type: 'button', class: 'btn btn-sm btn-outline rf-ev-btn', onclick: (e) => {
+      ann.showEvidenceLayer();
       if (!evNav.open({ pv, ev, passage: it.passage, number, from: e.currentTarget })) toast('Không tìm thấy đoạn dẫn chứng trong bài đọc.');
     } }, ev.role === 'context' ? 'Xem đoạn liên quan' : 'Xem dẫn chứng'),
     ev.role === 'context' ? el('p', { class: 'ie-muted ie-small' }, 'Đoạn liên quan: bài đọc không nêu thông tin cần để kết luận câu này; đoạn được tô là nơi cần đối chiếu.') : null,
@@ -270,6 +291,8 @@ function entryCard(ctx, x, rows, it, pv, evNav) {
       paraphraseList(q),
       evidenceRow(q));
   }
+  const sheet = annotatedQuestion({ ann, part: it.passage, lesson: it.view, g, qs: x.qs || [q], answers: ctx.attempt.responses });
+  if (sheet) li.append(sheet);
   li.dataset.passage = it.passage;
   return li;
 }
@@ -316,7 +339,12 @@ function showRetry(ctx) {
   const layout = createSplitLayout({ topbar, toolsHost, settingsHost, passages, banner, className: 'rf-retry', current: passages[0].passage });
   root.replaceChildren(layout.app);
   document.body.classList.add('rf-body-app');
-  for (const p of passages) views.set(p.passage, new PassageView(p.pHost, p.it.lesson, { highlights: (a.highlights || {})[p.passage] || [], editable: false, colors: HL_COLORS }));
+  // Phần đã tô trong bài đọc vẫn hiện để đọc lại; đây là luyện thêm nên không ghi highlight mới.
+  const ann = createAnnotations(annOptions(a, items, { mode: 'review', fallback: a.annotations, current: () => String(layout.passage) }));
+  for (const p of passages) {
+    views.set(p.passage, new PassageView(p.pHost, p.it.lesson));
+    ann.addRoot(p.pHost, { part: p.passage, side: 'passage' });
+  }
   layout.init();
   function paint() {
     const done = [...targetIds].filter((id) => isAnswered(answers[id])).length;

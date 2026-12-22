@@ -126,25 +126,8 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 .ie-para { display: grid; grid-template-columns: 30px 1fr; gap: 6px; margin-bottom: 12px; }
 .ie-para-label { font-weight: 800; color: var(--red); }
 .ie-para-text { margin: 0; }
-.ie-hl { border-radius: 2px; cursor: pointer; }
-.ie-hl-yellow { background: var(--ie-hl-yellow); }
-.ie-hl-green { background: var(--ie-hl-green); }
-.ie-hl-blue { background: var(--ie-hl-blue); }
-.ie-ev { box-shadow: inset 0 -3px 0 var(--ie-ev-line); background-color: var(--ie-ev); }
-.ie-ev.ie-hl { background-image: linear-gradient(var(--ie-ev), var(--ie-ev)); background-size: 100% 40%; background-position: bottom; background-repeat: no-repeat; }
-.ie-ev.ie-hl-yellow { background-color: var(--ie-hl-yellow); }
-.ie-ev.ie-hl-green { background-color: var(--ie-hl-green); }
-.ie-ev.ie-hl-blue { background-color: var(--ie-hl-blue); }
-.ie-ev-context { box-shadow: inset 0 -3px 0 var(--ie-ctx-line); background-color: var(--ie-ctx); }
 .ie-ev[data-ev-start] { scroll-margin: 80px; }
 .ie-ev:focus { outline: 2px dashed var(--ie-ev-line); }
-.ie-note-mark { border: 0; background: #fde68a; border-radius: 4px; font-size: .75em; padding: 0 4px; margin: 0 2px; cursor: pointer; vertical-align: super; }
-.ie-notes { margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 10px; font-size: .9em; }
-.ie-notes h3 { font-size: 1em; margin: 0 0 6px; }
-.ie-notes ul { margin: 0; padding-left: 18px; }
-.ie-hl-toolbar { position: fixed; z-index: 70; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 12px; background: #1f2937; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-.ie-swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
-.ie-tb-btn { background: transparent; color: #fff; border: 1px solid #4b5563; border-radius: 8px; padding: 5px 10px; font: inherit; font-size: .85rem; cursor: pointer; }
 
 /* Câu hỏi */
 .ie-qhead p { margin: 0 0 8px; }
@@ -363,7 +346,5 @@ dialog.ie-modal::backdrop { background: rgba(15, 20, 30, .45); }
 }
 @media print { .ie-splitter, .ie-rv-foot, .ie-ev-nav { display: none; } }
 .rf-submit, .ie-submit { white-space: nowrap; }
-/* Thanh tô màu đang ẩn thì phím Tab không được vào */
-.ie-hl-toolbar[hidden] { display: none; }
 .ie-pane :where(input, summary, a, select, button) { scroll-margin-block: 48px; }
 @media (max-width: 420px) { .ie-app:not(.ie-review) .ie-top-title strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* tên bài đã là tiêu đề ngay đầu bài đọc */

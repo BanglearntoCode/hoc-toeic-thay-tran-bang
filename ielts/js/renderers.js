@@ -5,6 +5,11 @@ import { el } from './ui.js';
 
 /** Chỗ trống trong prompt: 3 dấu gạch dưới trở lên (P1 cũ / P2 / P3 dùng ____, P1 Cambridge dùng ___). */
 export const BLANK_RE = /_{3,}/;
+/** Gắn mã ổn định cho mẩu chữ có thể tô màu / ghi chú (annotations). q: số câu liên quan, dùng để gọi tên trong danh sách ghi chú. */
+const an = (id, label, q) => ({ 'data-an': id, 'data-an-l': label, 'data-an-q': q == null ? null : q });
+const anQ = (q, sub = '') => an(q.id + sub, 'Câu ' + q.number, q.number);
+const anG = (g, sub) => an(g.id + sub, g.range ? 'Phần đề câu ' + (g.range[0] === g.range[1] ? g.range[0] : g.range[0] + '–' + g.range[1]) : 'Phần đề');
+const anPair = (g, sub) => { const n = g.questions.map((q) => q.number).sort((a, b) => a - b); return an(g.id + sub, 'Câu ' + n.join(', '), n.join(', ')); };
 const splitBlank = (prompt) => String(prompt).split(BLANK_RE);
 
 /**
@@ -19,8 +24,8 @@ export function renderGroups(lesson, ctx) {
     const range = ctx.include ? (nums.length > 1 ? `Câu ${nums.join(', ')}` : `Câu ${nums[0]}`)
       : (g.range && g.range[0] !== g.range[1] ? `Questions ${g.range[0]}–${g.range[1]}` : `Question ${g.range ? g.range[0] : nums[0]}`);
     return el('section', { class: 'ie-group ie-type-' + g.type, 'data-group': g.id, 'aria-labelledby': 'ie-gh-' + g.id },
-      el('h3', { class: 'ie-group-range', id: 'ie-gh-' + g.id }, range),
-      el('p', { class: 'ie-group-instruction' }, g.instruction),
+      el('h3', { class: 'ie-group-range', id: 'ie-gh-' + g.id, ...anG(g, '/range') }, range),
+      el('p', { class: 'ie-group-instruction', ...anG(g, '/ins') }, g.instruction),
       g.diagram ? diagramFigure(g, ctx.baseUrl || lesson.baseUrl) : null,
       fn(g, qs, ctx));
   }).filter(Boolean);
@@ -46,10 +51,10 @@ const byNumber = (qs) => Object.fromEntries(qs.map((q) => [q.number, q]));
 /** Nhóm câu theo sections[].numbers (thứ tự liên kết với question.number). Câu không thuộc section nào → nhóm cuối không tiêu đề. */
 function sectionsOf(g, qs) {
   const map = byNumber(qs), used = new Set(), out = [];
-  for (const s of g.sections || []) {
+  for (const [i, s] of (g.sections || []).entries()) {
     const items = (s.numbers || []).map((n) => map[n]).filter(Boolean);
     items.forEach((q) => used.add(q.id));
-    if (items.length) out.push({ title: s.title || '', items });
+    if (items.length) out.push({ title: s.title || '', an: anG(g, '/s' + i), items });
   }
   const rest = qs.filter((q) => !used.has(q.id));
   if (rest.length) out.push({ title: '', items: rest });
@@ -78,10 +83,10 @@ function splitLine(q, ctx, tag, parts) {
   const a = mk(0, v0), b = mk(1, v1);
   const sync = () => { const x = a.value.trim(), y = b.value.trim(); ctx.onAnswer(q.id, x || y ? `${x} ${joiner} ${y}`.trim() : ''); };
   a.addEventListener('input', sync); b.addEventListener('input', sync);
-  return el(tag, { class: 'ie-q ie-q-blank ie-q-split', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number },
+  return el(tag, { class: 'ie-q ie-q-blank ie-q-split', ...anQ(q), 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number },
     parts[0], el('span', { class: 'ie-blank' }, el('label', { class: 'ie-blank-num', for: a.id, 'aria-hidden': 'true' }, String(q.number)), a),
     parts[1] ?? ' and ', el('span', { class: 'ie-blank' }, b), parts.slice(2).join(' '), ' ', flagBtn(q, ctx),
-    el('span', { class: 'ie-muted ie-small ie-split-note' }, ' (hai ô, tính một điểm)'));
+    el('span', { class: 'ie-muted ie-small ie-split-note', 'data-an-skip': true }, ' (hai ô, tính một điểm)'));
 }
 
 /** Ô nhập đặt đúng tại vị trí chỗ trống (___ hoặc ____) trong prompt, có số câu ngay tại chỗ. */
@@ -94,7 +99,7 @@ function blankLine(q, ctx, tag = 'span') {
   input.value = ctx.answers[q.id] || '';
   input.addEventListener('input', () => ctx.onAnswer(q.id, input.value));
   const blank = el('span', { class: 'ie-blank' }, el('label', { class: 'ie-blank-num', for: id, 'aria-hidden': 'true' }, String(q.number)), input);
-  return el(tag, { class: 'ie-q ie-q-blank', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number },
+  return el(tag, { class: 'ie-q ie-q-blank', ...anQ(q), 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number },
     parts[0], blank, parts[1] ?? '', ' ', flagBtn(q, ctx));
 }
 
@@ -102,31 +107,31 @@ function renderChoice(g, qs, ctx) {
   return el('div', { class: 'ie-choice-list' }, qs.map((q) => {
     const name = 'ie-r-' + q.id;
     return el('fieldset', { class: 'ie-q ie-q-choice', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number },
-      el('legend', {}, el('span', { class: 'ie-qnum' }, String(q.number)), el('span', { class: 'ie-qtext' }, q.prompt)),
+      el('legend', {}, el('span', { class: 'ie-qnum' }, String(q.number)), el('span', { class: 'ie-qtext', ...anQ(q) }, q.prompt)),
       el('div', { class: 'ie-options' }, (g.options || []).map((o) => {
         const input = el('input', { type: 'radio', name, value: o, 'data-qid': q.id, disabled: ctx.locked });
         input.checked = ctx.answers[q.id] === o;
         input.addEventListener('change', () => { if (input.checked) ctx.onAnswer(q.id, o); });
-        return el('label', { class: 'ie-option' }, input, el('span', {}, o));
+        return el('label', { class: 'ie-option' }, input, el('span', { ...anQ(q, '/o:' + o) }, o));
       }), flagBtn(q, ctx)));
   }));
 }
 
 function renderSentences(g, qs, ctx) {
   return sectionsOf(g, qs).map((s) => el('div', { class: 'ie-sec' },
-    s.title ? el('h4', { class: 'ie-sec-title' }, s.title) : null,
+    s.title ? el('h4', { class: 'ie-sec-title', ...s.an }, s.title) : null,
     el('ol', { class: 'ie-sentences' }, s.items.map((q) => el('li', {}, blankLine(q, ctx, 'p'))))));
 }
 
 function renderSummary(g, qs, ctx) {
   return el('div', { class: 'ie-summary' }, sectionsOf(g, qs).map((s) => el('div', { class: 'ie-sec' },
-    s.title ? el('h4', { class: 'ie-sec-title' }, s.title) : null,
+    s.title ? el('h4', { class: 'ie-sec-title', ...s.an }, s.title) : null,
     el('p', { class: 'ie-summary-text' }, s.items.map((q, i) => [i ? ' ' : '', blankLine(q, ctx)])))));
 }
 
 function renderNotes(g, qs, ctx) {
   return el('ul', { class: 'ie-note-tree' }, sectionsOf(g, qs).map((s) => el('li', { class: 'ie-note-sec' },
-    s.title ? el('strong', { class: 'ie-sec-title' }, s.title) : null,
+    s.title ? el('strong', { class: 'ie-sec-title', ...s.an }, s.title) : null,
     el('ul', {}, s.items.map((q) => el('li', {}, blankLine(q, ctx)))))));
 }
 
@@ -134,7 +139,7 @@ function renderFlow(g, qs, ctx) {
   const secs = sectionsOf(g, qs);
   return el('ol', { class: 'ie-flow', 'aria-label': 'Sơ đồ các bước' }, secs.map((s, i) => el('li', { class: 'ie-flow-step' },
     el('div', { class: 'ie-flow-box' },
-      s.title ? el('p', { class: 'ie-sec-title' }, s.title) : null,
+      s.title ? el('p', { class: 'ie-sec-title', ...s.an }, s.title) : null,
       s.items.map((q) => blankLine(q, ctx, 'p'))),
     i < secs.length - 1 ? el('span', { class: 'ie-flow-arrow', 'aria-hidden': 'true' }, '↓') : null)));
 }
@@ -145,10 +150,10 @@ function renderTable(g, qs, ctx) {
   const cols = g.columns && g.columns.length ? g.columns : ['', ''];
   return sectionsOf(g, qs).map((s) => el('div', { class: 'ie-table-wrap', role: 'region', 'aria-label': s.title || 'Bảng', tabindex: 0 },
     el('table', { class: 'ie-table' },
-      s.title ? el('caption', {}, s.title) : null,
-      el('thead', {}, el('tr', {}, cols.map((c) => el('th', { scope: 'col' }, c)))),
+      s.title ? el('caption', { ...s.an }, s.title) : null,
+      el('thead', {}, el('tr', {}, cols.map((c, i) => el('th', { scope: 'col', ...anG(g, '/c' + i) }, c)))),
       el('tbody', {}, s.items.map((q) => el('tr', {},
-        el('th', { scope: 'row' }, q.rowLabel || ''),
+        el('th', { scope: 'row', ...anQ(q, '/row') }, q.rowLabel || ''),
         el('td', {}, blankLine(q, ctx))))))));
 }
 
@@ -160,7 +165,7 @@ function optionBank(g) {
   const labels = g.optionLabels || {};
   const codes = (g.options || []).filter((c) => labels[c] != null);
   if (!codes.length) return null;
-  return el('dl', { class: 'ie-bank', 'aria-label': 'Danh sách phương án' }, codes.map((c) => el('div', { class: 'ie-bank-row' },
+  return el('dl', { class: 'ie-bank', 'aria-label': 'Danh sách phương án' }, codes.map((c) => el('div', { class: 'ie-bank-row', ...anG(g, '/o:' + c) },
     el('dt', { class: 'ie-bank-code' }, c), el('dd', { lang: 'en' }, labels[c]))));
 }
 
@@ -179,10 +184,10 @@ function renderMatching(g, qs, ctx) {
   const line = (q) => {
     const parts = splitBlank(q.prompt);
     const body = hasBlank(q) ? [parts[0], codeSelect(g, q, ctx), parts[1]] : [el('span', { class: 'ie-qtext', lang: 'en' }, q.prompt), ' ', codeSelect(g, q, ctx)];
-    return el('p', { class: 'ie-q ie-q-match', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number }, ...body, ' ', flagBtn(q, ctx));
+    return el('p', { class: 'ie-q ie-q-match', ...anQ(q), 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number }, ...body, ' ', flagBtn(q, ctx));
   };
   const list = g.type === 'summary_word_bank'
-    ? sectionsOf(g, qs).map((s) => el('div', { class: 'ie-sec' }, s.title ? el('h4', { class: 'ie-sec-title' }, s.title) : null,
+    ? sectionsOf(g, qs).map((s) => el('div', { class: 'ie-sec' }, s.title ? el('h4', { class: 'ie-sec-title', ...s.an }, s.title) : null,
       el('div', { class: 'ie-summary-text' }, s.items.map(line))))
     : el('div', { class: 'ie-match-list' }, qs.map(line));
   return [bank, list];
@@ -194,12 +199,12 @@ function renderMultipleChoice(g, qs, ctx) {
     const name = 'ie-r-' + q.id, opts = q.options || {};
     const codes = (g.options || []).filter((c) => opts[c] != null);
     return el('fieldset', { class: 'ie-q ie-q-choice ie-q-mc', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number },
-      el('legend', {}, el('span', { class: 'ie-qnum' }, String(q.number)), el('span', { class: 'ie-qtext', lang: 'en' }, q.prompt)),
+      el('legend', {}, el('span', { class: 'ie-qnum' }, String(q.number)), el('span', { class: 'ie-qtext', lang: 'en', ...anQ(q) }, q.prompt)),
       el('div', { class: 'ie-mc-options' }, codes.map((c) => {
         const input = el('input', { type: 'radio', name, value: c, 'data-qid': q.id, disabled: ctx.locked });
         input.checked = ctx.answers[q.id] === c;
         input.addEventListener('change', () => { if (input.checked) ctx.onAnswer(q.id, c); });
-        return el('label', { class: 'ie-mc-option' }, input, el('span', { class: 'ie-mc-code' }, c), el('span', { lang: 'en' }, opts[c]));
+        return el('label', { class: 'ie-mc-option', ...anQ(q, '/o:' + c) }, input, el('span', { class: 'ie-mc-code' }, c), el('span', { lang: 'en' }, opts[c]));
       })), flagBtn(q, ctx));
   }));
 }
@@ -227,7 +232,7 @@ function renderChooseTwo(g, qs, ctx) {
   };
   const labels = g.optionLabels || {};
   const fs = el('fieldset', { class: 'ie-q ie-q-pair', 'data-qid': slots[0].id, 'data-number': slots[0].number, id: 'ie-q-' + slots[0].number, 'data-pair': g.id },
-    el('legend', {}, el('span', { class: 'ie-qnum' }, slots.map((q) => q.number).join('–')), el('span', { class: 'ie-qtext', lang: 'en' }, g.stem || slots[0].prompt)),
+    el('legend', {}, el('span', { class: 'ie-qnum' }, slots.map((q) => q.number).join('–')), el('span', { class: 'ie-qtext', lang: 'en', ...anPair(g, '/stem') }, g.stem || slots[0].prompt)),
     slots.slice(1).map((q) => el('span', { class: 'ie-anchor', 'data-qid': q.id, 'data-number': q.number, id: 'ie-q-' + q.number })),
     el('div', { class: 'ie-mc-options' }, (g.options || []).filter((c) => labels[c] != null).map((c) => {
       const cb = el('input', { type: 'checkbox', value: c, 'data-pair': g.id, disabled: ctx.locked });
@@ -236,7 +241,7 @@ function renderChooseTwo(g, qs, ctx) {
         const cur = picked();
         write(cb.checked ? (cur.length >= max ? cur : [...cur, c]) : cur.filter((x) => x !== c));
       });
-      return el('label', { class: 'ie-mc-option' }, cb, el('span', { class: 'ie-mc-code' }, c), el('span', { lang: 'en' }, labels[c]));
+      return el('label', { class: 'ie-mc-option', ...anPair(g, '/o:' + c) }, cb, el('span', { class: 'ie-mc-code' }, c), el('span', { lang: 'en' }, labels[c]));
     })),
     note, el('span', { class: 'ie-pair-flags' }, slots.map((q) => flagBtn(q, ctx))));
   fs._refresh = refresh;
