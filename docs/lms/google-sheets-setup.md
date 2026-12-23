@@ -4,10 +4,11 @@ Bài nộp chính thức nằm trong Supabase. Sheets là bản sao để các b
 
 ## Bật đồng bộ
 
-1. Mở `assets/js/config.js`, chép giá trị `APPS_SCRIPT_URL`.
-2. Vào [bí mật của Edge Function](https://supabase.com/dashboard/project/doxlfaagtwpewdifkcas/functions/secrets), thêm `SHEET_ENDPOINT` với giá trị vừa chép.
-3. Trang quản lý, mục **Google Sheets**, bấm Bật.
-4. Nộp một bài thử bằng học sinh thử. Bảng phải hiện "Đã gửi" và Sheet có đúng một dòng mới. Dòng này là dữ liệu thử, thầy tự xóa trong Sheet.
+Địa chỉ Apps Script đã có sẵn trong hàm `submit`. Chỉ cần đặt `SHEET_ENDPOINT` trong [bí mật của Edge Function](https://supabase.com/dashboard/project/doxlfaagtwpewdifkcas/functions/secrets) khi đổi sang địa chỉ khác.
+
+1. Trang quản lý, mở lớp và điền "Tên lớp trong Google Sheets" đúng tên trong Sheet, ví dụ `IELTS K1`.
+2. Mục **Đồng bộ Google Sheets**, bấm Bật.
+3. Nộp một bài thử bằng học sinh thử. Bảng phải hiện "Đã gửi" và Sheet có đúng một dòng mới. Dòng này là dữ liệu thử, thầy tự xóa trong Sheet.
 
 ## Khi có lỗi
 
