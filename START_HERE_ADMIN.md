@@ -1,6 +1,6 @@
 # Bắt đầu từ đây
 
-Tài liệu cho thầy Bằng. Website hiện vẫn chạy như cũ. Hệ thống mới chỉ mở cho học sinh khi thầy làm xong mục 13.
+Tài liệu cho thầy Bằng. Website đã bật đăng nhập: trang chủ xem tự do, trang học cần đăng nhập và mã kích hoạt. Muốn quay lại bản cũ, xem mục 14.
 
 ## 1. Đã hoàn thành
 
@@ -10,11 +10,11 @@ Tài liệu cho thầy Bằng. Website hiện vẫn chạy như cũ. Hệ thốn
 ## 2. Dịch vụ đã kết nối
 
 - GitHub: mã nguồn nằm trên nhánh `claude/project-thread-87722d`.
-- Supabase: project `tranbang-english-lms` (Singapore, gói miễn phí) đã cài database, hàm nộp bài và đủ 1.208 tệp đề, audio, hình. Chưa có tài khoản hay học sinh nào.
+- Supabase: project `tranbang-english-lms` (Singapore, gói miễn phí) đã cài database, hàm nộp bài và đủ 1.208 tệp đề, audio, hình. Google Login và tài khoản Admin đã chạy.
 
 ## 3. Dịch vụ chưa kết nối
 
-Google Login, Google Sheets, Google Drive, Gmail và lịch chấm của Claude. Facebook Login chưa cấu hình và không bắt buộc.
+Google Drive, Gmail và lịch chấm của Claude. Google Login và Google Sheets đã chạy. Facebook Login chưa cấu hình và không bắt buộc.
 
 ## 4. Các bước cần làm, theo thứ tự
 
@@ -77,7 +77,7 @@ Làm theo [daily-reports.md](docs/lms/daily-reports.md). Phải tắt trợ lý 
 ## 13. Mở cho học sinh
 
 1. Xem xong [production-checklist.md](docs/lms/production-checklist.md).
-2. Trên GitHub, mở `assets/js/lms/config.js`, đổi `ENABLED: false` thành `ENABLED: true`, commit vào `main`.
+2. `ENABLED` trong `assets/js/lms/config.js` đã là `true`.
 3. Gửi mã kích hoạt cho học sinh.
 
 **Đề và đáp án hiện vẫn công khai.** GitHub Pages còn phục vụ các tệp gốc, và lịch sử Git vẫn giữ chúng. Hệ thống mới không tự che được phần này. Khi đã chạy ổn, thầy quyết định có gỡ khỏi bản công khai hay không. Những gì đã công khai thì coi như đã lộ.

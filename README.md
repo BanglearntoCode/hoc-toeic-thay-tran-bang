@@ -13,7 +13,7 @@ Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có 
 
 Hai khóa ngữ pháp dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
 
-## Hệ thống LMS (đang tắt)
+## Hệ thống LMS (đang bật)
 
 Đăng nhập, mã kích hoạt, phân quyền, giao bài và chấm bài trên Supabase nằm sau cờ `ENABLED` trong `assets/js/lms/config.js`. Khi cờ là `false`, website chạy như mô tả bên dưới. Bắt đầu từ [START_HERE_ADMIN.md](START_HERE_ADMIN.md), chi tiết ở [docs/lms](docs/lms/README.md).
 

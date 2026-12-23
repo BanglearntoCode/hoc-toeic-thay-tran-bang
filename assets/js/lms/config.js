@@ -6,7 +6,7 @@
  * Chỉ bật ENABLED theo đúng thứ tự trong START_HERE_ADMIN.md.
  */
 window.LMS_CONFIG = {
-  ENABLED: false,
+  ENABLED: true,
   SUPABASE_URL: "https://doxlfaagtwpewdifkcas.supabase.co",
   SUPABASE_KEY: "sb_publishable_9COsR2ujxT39DnShobdy5g_SBjfCmMu",
   FACEBOOK: false

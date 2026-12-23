@@ -16,6 +16,11 @@ http.createServer((req, res) => {
   if (!f.startsWith(base) || /(^|\/)\.git(\/|$)/.test(f)) return fail(403);
   let st;
   try { st = fs.statSync(f); if (st.isDirectory()) { f = path.join(f, "index.html"); st = fs.statSync(f); } } catch (e) { return fail(404); }
+  // Bộ kiểm thử này chạy website ở chế độ không đăng nhập. Phần có đăng nhập nằm ở supabase/tests.
+  if (p.endsWith("/assets/js/lms/config.js")) {
+    res.writeHead(200, { "Content-Type": TYPES[".js"] });
+    return res.end(fs.readFileSync(f, "utf8").replace("ENABLED: true", "ENABLED: false"));
+  }
   const head = { "Content-Type": TYPES[path.extname(f).toLowerCase()] || "application/octet-stream", "Accept-Ranges": "bytes" };
   const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || "");
   if (m) {
