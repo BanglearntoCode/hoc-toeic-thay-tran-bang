@@ -223,3 +223,9 @@ test('69 hết số lần làm: bài nộp thêm vẫn lưu nhưng không tính 
   const a = ok(await submit(S.s1, 'P6_T02', {})), b = ok(await submit(S.s1, 'P6_T02', all)), of = (r) => sql(`select coalesce(assignment_id::text, '') from public.submissions where id = '${r.submission.id}'`);
   assert.equal(of(a), id); assert.equal(of(b), ''); assert.equal(await report(), 0);
 });
+test('70 sửa tên lớp trong Google Sheets rồi gửi lại: dùng tên mới', async () => {
+  const cls = (v) => sql(`update public.classes set sheet_name = '${v}' where id in ('${w.c1}', '${w.c2}')`), sent = (c) => mock.sheet.filter((x) => (x.submissionId || x.attemptId) === c); sql(`update public.settings set value = '"live"' where key = 'sheet_sync'`);
+  mock.mode = 'fail'; const jobs = [[S.s1, 'P5_T09', {}], [S.s1, 'gr:B06', lessonAns('gr:B06')], [S.s4, 'ielts-r-p1-02', {}]].map((x) => [...x, uuid()]); for (const [s, ex, a, c] of jobs) ok(await submit(s, ex, a, { client_id: c })); const n = () => +sql(`select count(*) from public.sync_jobs j join public.submissions s on s.id = j.submission_id where client_id in (${jobs.map((x) => `'${x[3]}'`)}) and j.status = 'pending' and j.tries > 0`); await settle(() => n() === 3);
+  cls('IELTS K5'); mock.mode = 'ok'; sql('update public.sync_jobs set run_after = now()'); await flush(); const last = jobs.map((x) => sent(x[3]).at(-1)); cls('');
+  assert.deepEqual(last.map((p) => p.className || p.classCode || p.student.className), ['IELTS K5', 'IELTS K5', 'IELTS K5']);
+});
