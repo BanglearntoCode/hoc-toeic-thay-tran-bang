@@ -10,7 +10,7 @@ Cập nhật 22/12/2026.
 | Chấm câu dịch, chữa Writing, Word | Xong | Đã cài, chưa chạy với dữ liệu thật |
 | Google Login | Xong | Chờ OAuth client của thầy |
 | Facebook Login | Xong, đang ẩn | Chưa cấu hình |
-| Google Sheets | Xong, đang tắt | Chờ `SHEET_ENDPOINT` |
+| Google Sheets | Xong, đang tắt | Đã nối địa chỉ Apps Script, chờ thầy bấm Bật |
 | Drive, PDF, Gmail | Xong, đang tắt | Chờ dự án Apps Script mới |
 | Claude chấm nháp | Xong, đang tắt | Chờ tạo lịch |
 

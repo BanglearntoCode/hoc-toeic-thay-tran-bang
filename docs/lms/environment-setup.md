@@ -4,7 +4,7 @@
 |---|---|---|---|
 | `SUPABASE_URL`, `SUPABASE_KEY` | `assets/js/lms/config.js` | Không, publishable key được phép công khai | Website |
 | Google Client ID, Client Secret | Supabase, Providers | Có | Đăng nhập |
-| `SHEET_ENDPOINT` | Supabase, Edge Function secrets | Không hẳn, đã có trong `config.js` | Đồng bộ Sheets |
+| `SHEET_ENDPOINT` | Supabase, Edge Function secrets | Không hẳn, đã có trong `config.js` | Chỉ khi đổi địa chỉ Apps Script, mặc định đã có trong hàm `submit` |
 | `ALLOWED_ORIGINS` | Supabase, Edge Function secrets | Không | Chỉ khi đổi tên miền |
 | `LMS_TOKEN` (chấm nháp) | Môi trường của tác vụ Claude | Có | Claude chấm nháp |
 | `LMS_TOKEN` (báo cáo) | Script Properties của Apps Script | Có | Báo cáo |
