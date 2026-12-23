@@ -135,11 +135,16 @@
     return "TOEIC " + (part <= 4 ? "Listening" : "Reading") + " – Part " + part + " – Test " + pad2(testNumber);
   }
 
+  const lmsStudent = () => ({ name: normalizeName(window.LMS.identity.name), className: window.LMS.identity.className });
   let fieldSeq = 0;
   /* Khối nhập thông tin (dùng trong màn hình bắt đầu của Part 5–7 và trong ask()).
      read(): kiểm tra, hiện lỗi, lưu tb-toeic-student-v1; trả về {name, className} hoặc null. */
   function fields(opts) {
     const o = opts || {};
+    if (window.LMS && window.LMS.on) {
+      const me = lmsStudent();
+      return { node: el("p", { class: "tsub-note" }, "Học sinh: " + me.name + " · " + me.className), read: () => me, focus: () => {} };
+    }
     const n = ++fieldSeq;
     const prev = savedStudent();
     const nameId = "tsub-name-" + n, classId = "tsub-class-" + n;
@@ -184,6 +189,7 @@
      Không bắt đầu lượt làm, không phát audio, không bấm giờ cho đến khi thông tin hợp lệ. */
   function ask(container, opts, onOk) {
     const o = opts || {};
+    if (window.LMS && window.LMS.on) return onOk(lmsStudent()); // [LMS] tên và lớp lấy từ tài khoản, không hỏi lại
     const f = fields({ part: o.part, testNumber: o.testNumber,
       note: o.resumed ? "Em đang có bài làm dở của đề này. Sau khi xác nhận thông tin, em làm tiếp từ chỗ đã dừng." : "" });
     const form = el("form", { class: "card tsub-form", novalidate: true },

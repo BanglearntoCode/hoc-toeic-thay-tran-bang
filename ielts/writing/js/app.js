@@ -301,6 +301,8 @@ function renderWriter(l, { openHistory = false, flash = null } = {}) {
   const outlineFields = {};
   const OUTLINE = [['introduction', 'Introduction'], ['body1', 'Body 1'], ['body2', 'Body 2'], ['conclusion', 'Conclusion']];
 
+  if (window.LMS && window.LMS.on) window.LMS.track(l.id, TARGET, () => countWords(ta.value));
+
   function updateCount() {
     const n = countWords(ta.value);
     const txt = `${n} / ${TARGET} từ`;

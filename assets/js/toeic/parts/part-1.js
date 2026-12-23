@@ -425,6 +425,7 @@
 
     const qBox = el("div", { class: "p1-question-box" });
     const nav = el("nav", { class: "p1-nav", "aria-label": "Chọn câu" });
+    if (window.LMS && window.LMS.on) window.LMS.track(test.id, scope.length, () => Object.keys(draft.answers).length);
     const submitBtn = el("button", { class: "btn p1-submit", type: "button", onclick: confirmSubmit }, "Nộp bài");
 
     function setAnswer(id, letter) {
@@ -521,6 +522,15 @@
       if (!ok || submitted || submitting) return;
       submitting = true;
       submitBtn.disabled = true;
+      // [LMS] Máy chủ nhận và chấm bài trước, sau đó mới mở đáp án cho màn hình kết quả.
+      if (window.LMS && window.LMS.on && mode === "full") {
+        try {
+          const r = await window.LMS.submit(test.id, { clientId: draft.attemptId, answers: draft.answers, startedAt: draft.startedAt });
+          if (!r.released) { submitted = true; removeKey(key); if (session) session.persist = null; return window.LMS.submitted(r); }
+          delete dataCache[test.id];
+          window.LMS.merge(data, await loadTest(test));
+        } catch (e) { submitting = false; submitBtn.disabled = false; return window.LMS.failed(e); }
+      }
       const results = {};
       let correct = 0, wrong = 0, blank = 0;
       scope.forEach((id) => {

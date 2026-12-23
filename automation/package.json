@@ -1,0 +1,7 @@
+{
+  "name": "lms-automation",
+  "private": true,
+  "type": "module",
+  "description": "Chỉ cần cài khi dùng provider claude-api (tính phí riêng). Lịch chạy bằng gói Claude không cần cài gì.",
+  "dependencies": { "@anthropic-ai/sdk": "^1.24.0" }
+}

@@ -1,0 +1,8 @@
+# Cấu hình cho Supabase CLI. Hai hàm tự kiểm tra phiên hoặc token nên tắt verify_jwt ở cổng.
+project_id = "doxlfaagtwpewdifkcas"
+
+[functions.submit]
+verify_jwt = false
+
+[functions.import-content]
+verify_jwt = false

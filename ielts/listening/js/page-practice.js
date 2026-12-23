@@ -223,6 +223,7 @@ async function page() {
 
   // ---------- Nộp bài ----------
   submitBtn.addEventListener('click', () => confirmSubmit());
+  if (window.LMS && window.LMS.on) window.LMS.track(meta.id, numbers.length, () => answeredNumbers(questions, st.responses).size);
 
   async function confirmSubmit() {
     if (st.submitting || st.locked) return;
@@ -264,10 +265,14 @@ async function page() {
     lock(true);
     let graded;
     try {
+      if (window.LMS && window.LMS.on) {   // [LMS] máy chủ nhận bài rồi mới cho tải đáp án
+        const r = await window.LMS.submit(meta.id, { clientId: st.attemptId, answers: st.responses, seconds: timer.seconds });
+        if (!r.released) { PS.clearDraft(learner, meta.id); window.removeEventListener('pagehide', saveNow); return window.LMS.submitted(r); }
+      }
       graded = await gradeAttempt({ meta, questions, scorerUrl: T.scorerUrl, responses: st.responses });
     } catch (e) {
       lock(false); st.submitting = false;
-      const msg = e instanceof ScoreError ? e.message : 'Lỗi không xác định khi chấm bài.';
+      const msg = e instanceof ScoreError || e.lms ? e.message : 'Lỗi không xác định khi chấm bài.';
       const again = await modal({ title: 'Chưa chấm được bài', body: el('div', {}, el('p', {}, msg), el('p', {}, 'Bài làm của em vẫn được giữ nguyên. Em kiểm tra kết nối mạng rồi thử nộp lại.')),
         buttons: [{ label: 'Tiếp tục làm bài', value: null, cls: 'btn-ghost' }, { label: 'Thử nộp lại', value: 'retry' }] });
       if (again === 'retry') { st.submitting = true; return submit(); }

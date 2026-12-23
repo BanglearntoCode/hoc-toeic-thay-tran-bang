@@ -170,7 +170,7 @@ async function openListening(e) {
 
 // ---------------------------------------------------------------- Luyện nghe A1–B2
 async function openNghe(e) {
-  const [D, L, Dom] = await Promise.all([import('../../../luyen-nghe/js/data.js?v=20261220u'), import('../../../luyen-nghe/js/lesson.js?v=20261222s'), import('../../../luyen-nghe/js/dom.js?v=20261222r'), style('luyen-nghe/css/luyen-nghe.css?v=20261222s')]);
+  const [D, L, Dom] = await Promise.all([import('../../../luyen-nghe/js/data.js?v=20261220u'), import('../../../luyen-nghe/js/lesson.js?v=20261222t'), import('../../../luyen-nghe/js/dom.js?v=20261222r'), style('luyen-nghe/css/luyen-nghe.css?v=20261222s')]);
   const raw = e.attempt.raw, man = await D.loadManifest(), level = man.levels.find((l) => l.id === e.course.slice(5));
   if (!level || !D.levelOpen(level)) throw new StaleError();
   const course = await D.loadCourse(level);

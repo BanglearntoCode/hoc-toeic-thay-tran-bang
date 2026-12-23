@@ -13,6 +13,10 @@ Khóa **Luyện đề TOEIC** tổ chức theo 7 Part (không theo buổi), có 
 
 Hai khóa ngữ pháp dùng chung một Google Spreadsheet, một Apps Script Web App và sheet `TONG_HOP`. Bài nộp được ghi vào Google Spreadsheet của giáo viên qua Google Apps Script.
 
+## Hệ thống LMS (đang tắt)
+
+Đăng nhập, mã kích hoạt, phân quyền, giao bài và chấm bài trên Supabase nằm sau cờ `ENABLED` trong `assets/js/lms/config.js`. Khi cờ là `false`, website chạy như mô tả bên dưới. Bắt đầu từ [START_HERE_ADMIN.md](START_HERE_ADMIN.md), chi tiết ở [docs/lms](docs/lms/README.md).
+
 ## Chức năng
 - **Trang chủ** (`index.html`): giới thiệu thương hiệu, khu "Bắt đầu học" vào thẳng 5 khóa, bảng "Bạn muốn học gì hôm nay?", mục Tiếp tục học (chỉ hiện khi máy có bài dở), danh mục khóa theo kỹ năng, giáo viên, phản hồi, liên hệ. Khóa chưa mở hiện "Sắp ra mắt".
 - **Khóa Luyện nghe A1–B2** (`luyen-nghe/index.html`): module riêng (ES module, CSS `.ln-`), đọc `data/listening-a1-b2/manifest.json`. 4 cấp độ A1, A2, B1, B2; A1 mở luyện thử, cấp còn lại "Sắp ra mắt". Học từ theo chủ đề, thanh audio (tốc độ, ±5 giây, lặp A–B), làm bài, chấm và chữa ngay, luyện câu sai. Trang đối chiếu audio cho giáo viên: `luyen-nghe/xem-truoc-giao-vien.html`. Chi tiết: [docs/HUONG-DAN-LUYEN-NGHE-A1-B2.md](docs/HUONG-DAN-LUYEN-NGHE-A1-B2.md).
