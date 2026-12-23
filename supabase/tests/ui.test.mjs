@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { rpc, sql } from './gateway.mjs';
+import { user } from './seed.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 const W = JSON.parse(readFileSync(process.env.WORLD || '/tmp/lms-world.json', 'utf8')), S = W.site, SHOTS = process.env.SHOTS;
 const b = await chromium.launch(); test.after(() => b.close());
@@ -27,6 +28,13 @@ test.describe('Trình duyệt', { concurrency: 5 }, () => {
   });
   test('Chưa kích hoạt: chỉ thấy ô nhập mã, mã sai có báo lỗi', async () => {
     const p = await login('moi1@test.invalid'); await p.waitForSelector('text=Kích hoạt khóa học'); await p.fill('#code', 'TB-AAAA-AAAA-AAAA-AAAA'); await p.click('button:text-is("Kích hoạt")'); await p.waitForSelector('text=không hợp lệ'); await shot(p, 'kich-hoat'); await go(p, 'bai-tap.html?course=grammar#B01'); await p.waitForURL(/hoc-tap/); clean(p);
+  });
+  test('Nhập mã đúng: vào thẳng danh sách khóa học', async () => {
+    const A = async (fn, x) => { const r = await rpc(W.admin.token, fn, x); assert.ok(r.status < 300, JSON.stringify(r.data)); return r.data; };
+    const id = await A('save_student', { p: { full_name: 'Học Sinh Mới' } }), { code } = await A('create_code', { p_student: id, p_grants: [{ class_id: W.c1 }] });
+    await user('Mới Ba', 'moi3@test.invalid'); const p = await login('moi3@test.invalid'); await p.waitForSelector('text=Kích hoạt khóa học'); await p.fill('#code', code); await p.click('button:text-is("Kích hoạt")');
+    await p.waitForURL(/hoc-tap\.html#khoa-hoc$/); await p.waitForSelector('.tabs a[href="#khoa-hoc"][aria-current="page"]'); await p.waitForSelector('text=Luyện đề TOEIC'); await shot(p, 'sau-kich-hoat');
+    await p.locator('details.mod summary').first().click(); await p.locator('details.mod[open] a:has-text("Làm bài")').first().click(); await p.waitForURL(/bai-tap\.html/); clean(p);
   });
   test('Đăng xuất: quay lại phải đăng nhập, tải lại trang thì phiên vẫn còn', async () => {
     const p = await login('hs3@test.invalid'); await p.reload(); await p.waitForSelector('text=Xin chào'); await p.click('text=Đăng xuất'); await p.waitForURL(/dang-nhap|index|\/$/); await go(p, 'hoc-tap.html'); await p.waitForURL(/dang-nhap/); clean(p);
