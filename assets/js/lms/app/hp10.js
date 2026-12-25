@@ -1,7 +1,7 @@
 // Khóa ôn thi vào 10 trên trang quản lý: báo cáo của lớp chung, duyệt đề theo từng câu, liên kết lớp chung.
 import { rpc, h, btn, chip, table, run, toast, dialog, confirmBox, dt, dur, n1, download, empty, slug, ROOT } from './ui.js?v=20261225b';
 import { isAdmin, can, liveClasses, membersOf, cls } from './core.js?v=20261225b';
-import { newAssignment } from './work.js?v=20261225b';
+import { newAssignment } from './work.js?v=20261225d';
 import { writeXlsx } from '../lib/xlsx.mjs?v=20261222t';
 import { TYPES, typeName, rich } from '../../vao10/kit.js?v=20261225a';
 const pt = (x) => x == null ? '' : n1(x / 10), redraw = () => window.dispatchEvent(new Event('lms-draw')), pct = (c, n) => n ? `${c}/${n} (${Math.round(c / n * 100)}%)` : '';
@@ -44,7 +44,7 @@ async function reports() {
 function print(title, sub, list) {
   const w = window.open('', '_blank'); if (!w) return toast('Trình duyệt đang chặn cửa sổ in. Hãy cho phép rồi thử lại.', true); const D = w.document, add = (n) => D.body.append(D.importNode(n, true)); D.title = slug(title + ' ' + sub); const wide = Math.max(...list.map((x) => x.head.length)) > 7;
   D.head.append(D.importNode(h('style', {}, `@page{size:A4 ${wide ? 'landscape' : 'portrait'};margin:14mm 12mm 16mm;@bottom-center{content:"Trang " counter(page) "/" counter(pages);font:9pt Arial}}body{font:10pt/1.4 "Be Vietnam Pro",Arial,sans-serif;color:#1F2430;margin:0}h1{font-size:15pt;margin:0;color:#C90012}h2{font-size:12pt;margin:14px 0 6px}p{margin:4px 0}table{width:100%;border-collapse:collapse}thead{display:table-header-group}tr{break-inside:avoid}th,td{border:1px solid #CBD0D9;padding:5px 6px;text-align:left;vertical-align:top}th{background:#F3F4F7}`), true));
-  add(h('h1', {}, title)); add(h('p', {}, sub)); add(h('p', {}, `Học TIẾNG ANH cùng thầy Trần Bằng. Lập lúc ${dt(new Date())}.`)); list.forEach((x) => { add(h('h2', {}, x.name)); add(x.rows.length ? h('table', {}, h('thead', {}, h('tr', {}, x.head.map((t) => h('th', {}, t)))), h('tbody', {}, x.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c)))))) : h('p', {}, 'Chưa có dữ liệu.')); });
+  add(h('h1', {}, title)); add(h('p', {}, sub)); add(h('p', {}, `Tiếng Anh cùng thầy Trần Bằng. Lập lúc ${dt(new Date())}.`)); list.forEach((x) => { add(h('h2', {}, x.name)); add(x.rows.length ? h('table', {}, h('thead', {}, h('tr', {}, x.head.map((t) => h('th', {}, t)))), h('tbody', {}, x.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c)))))) : h('p', {}, 'Chưa có dữ liệu.')); });
   setTimeout(() => { w.focus(); w.print(); }, 400);
 }
 

@@ -19,7 +19,7 @@ function show(t, wait) { msg.textContent = t; msg.className = wait ? 'muted' : '
 const G = 'http://www.w3.org/2000/svg', svg = document.createElementNS(G, 'svg'); svg.setAttribute('viewBox', '0 0 48 48'); svg.setAttribute('width', '20'); svg.setAttribute('height', '20'); svg.setAttribute('aria-hidden', 'true');
 [['#EA4335', 'M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z'], ['#4285F4', 'M47 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.6z'], ['#FBBC05', 'M10.5 28.6a14.500 14.500 0 0 1 0-9.200l-7.900-6.200a24 24 0 0 0 0 21.600l7.900-6.200z'], ['#34A853', 'M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.200C6.500 42.600 14.600 48 24 48z']].forEach(([c, d]) => { const p = document.createElementNS(G, 'path'); p.setAttribute('fill', c); p.setAttribute('d', d); svg.append(p); });
 
-const kids = [h('a', { class: 'brand', href: './' }, 'Học TIẾNG ANH cùng thầy Trần Bằng'), h('h1', {}, 'Chào mừng bạn đến với lớp học!')];
+const kids = [h('a', { class: 'brand', href: './' }, h('img', { src: ROOT + 'assets/branding/logo-full-640.webp', alt: 'Tiếng Anh cùng thầy Trần Bằng', width: 640, height: 204 })), h('h1', {}, 'Chào mừng bạn đến với lớp học!')];
 if (!C.ENABLED) kids.push(h('p', {}, 'Hệ thống tài khoản chưa mở. Bạn vẫn vào học bình thường từ trang chủ.'), h('a', { class: 'btn main', href: './' }, 'Về trang chủ'));
 else {
   // Google chặn đăng nhập trong trình duyệt nhúng của Zalo, Facebook, Messenger.

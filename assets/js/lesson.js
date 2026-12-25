@@ -109,7 +109,7 @@
     entry = course.list.find((l) => l.lesson_id === lessonId) || null;
     nextLesson = course.list[course.list.indexOf(entry) + 1] || null;
     if (!entry) return renderMessage("Không tìm thấy buổi học", "Đường dẫn không đúng hoặc buổi học không tồn tại.");
-    document.title = lessonName() + " – Học TIẾNG ANH cùng thầy Trần Bằng";
+    document.title = lessonName() + " – Tiếng Anh cùng thầy Trần Bằng";
 
     const saved = readResult();
     const wantsDraft = new URLSearchParams(location.search).get("tiep") === "1" && !!LessonStore.draft(COURSE.ID, lessonId);

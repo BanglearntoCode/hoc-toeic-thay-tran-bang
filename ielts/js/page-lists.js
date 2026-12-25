@@ -135,7 +135,7 @@ function profilesTable(allLessonIds) {
 async function passage() {
   const pid = param('p');
   const { passage: meta, lessons } = await loadPassage(pid);
-  document.title = `IELTS Reading ${meta.title} – Học TIẾNG ANH cùng thầy Trần Bằng`;
+  document.title = `IELTS Reading ${meta.title} – Tiếng Anh cùng thầy Trần Bằng`;
   const h1 = document.getElementById('ie-title'); if (h1) h1.textContent = 'IELTS Reading · ' + meta.title;
   const lessonHref = (l, extra) => `lesson.html?p=${encodeURIComponent(pid)}&l=${encodeURIComponent(l.id)}${extra || ''}`;
 

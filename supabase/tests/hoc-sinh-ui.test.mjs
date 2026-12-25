@@ -108,14 +108,14 @@ test.describe('Làm thử', { concurrency: 3 }, () => {
 });
 
 test.describe('Bố cục', { concurrency: 4 }, () => {
-  for (const [w, h, z] of [[320, 640], [375, 812], [390, 844], [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1920, 1080], [1093, 614, 1.25]]) test(`${w}px${z ? ' (1366 phóng 125%)' : ''}: header, thanh dưới, không tràn`, async () => {
+  for (const [w, h, z] of [[320, 640], [375, 812], [390, 844], [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [1093, 614, 1.25]]) test(`${w}px${z ? ' (1366 phóng 125%)' : ''}: header, thanh dưới, không tràn`, async () => {
     const c = await browser([w, h], z || 1), g = await c.newPage(); await g.goto(S);
     const look = (p) => p.evaluate(() => {
       const vis = (n) => n && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden', H = document.querySelector('.site-header .inner'), kids = [...H.children].filter(vis).map((n) => n.getBoundingClientRect()), top = [...document.querySelectorAll('.tn-nav > a, .tn-nav > .tn-drop > .tn-top')].filter(vis), cs = top[0] && getComputedStyle(top[0]);
       return { over: document.documentElement.scrollWidth - innerWidth, h: H.getBoundingClientRect().height, logo: document.querySelector('.site-header .logo img').getBoundingClientRect().width, menu: cs && [cs.fontSize, cs.fontWeight], rows: new Set(top.map((n) => Math.round(n.getBoundingClientRect().top))).size, touch: kids.some((r, i) => i && r.left < kids[i - 1].right - 0.5), burger: !!vis(document.querySelector('.tn-burger')), bottom: [...document.querySelectorAll('.tn-bottom')].filter(vis).length };
     });
-    const check = (x, who) => { assert.ok(x.over <= 0 && !x.touch && x.rows <= 1, who + JSON.stringify(x)); assert.equal(Math.round(x.h), x.burger || w < 1024 ? 64 : w < 1280 ? 72 : 80, who + JSON.stringify(x)); };
-    let x = await look(g); check(x, 'khách '); if (w >= 1280) { assert.deepEqual(x.menu, ['18px', '700']); assert.ok(x.logo === 200); } if (w < 1024) assert.ok(x.burger && x.bottom === 0 && x.logo >= 127.5 && x.logo <= 164.5, JSON.stringify(x));
+    const check = (x, who) => { assert.ok(x.over <= 0 && !x.touch && x.rows <= 1, who + JSON.stringify(x)); assert.equal(Math.round(x.h), w < 1024 ? 64 : w < 1280 ? 72 : w < 1440 ? 80 : 88, who + JSON.stringify(x)); };
+    let x = await look(g); check(x, 'khách '); if (w >= 1280) { assert.deepEqual(x.menu, ['18px', '700']); } assert.ok(x.burger || w >= 1024); if (w < 1024) assert.equal(x.bottom, 0); assert.ok(Math.abs(x.logo - (w >= 1440 ? 220 : w >= 1280 ? 200 : w > 640 ? 176 : w > 352 ? Math.min(164, Math.max(145, w * .41)) : 128)) < 1, JSON.stringify(x));
     await g.goto(S + 'dang-nhap.html'); await fill(g, 'vao10-4@test.invalid');
     for (const u of ['hoc-tap.html', 'hoc-tap.html#khoa-hoc', 'hoc-tap.html#ket-qua', 'vao10.html', 'vao10.html#de', 'vao10.html#chuyen-de/cloze', 'index.html']) { await go(g, u); await g.waitForSelector('.ta-btn'); await g.waitForSelector('.hs-now, .hs-course, .hs-filters, .v-card, .v-exam, .v-lots, .cc'); await g.waitForTimeout(120); x = await look(g); check(x, u + ' '); if (u !== 'index.html') { assert.equal(x.bottom, w < 1024 ? 1 : 0, u); assert.ok(!x.burger); if (w >= 1280) assert.deepEqual(x.menu, ['18px', '700']); } }
     if (w === 390) { await go(g, 'vao10.html'); await g.waitForSelector('.v-card'); assert.equal(await g.locator('.v-cards').evaluate((n) => getComputedStyle(n).gridTemplateColumns.split(' ').length), 1); }

@@ -47,7 +47,7 @@ function storageBar() {
 }
 DB.onStorageIssue(() => $$('.iv-storage-warn').forEach((b) => { b.hidden = false; }));
 
-const setTitle = (t) => { const h = document.getElementById('ie-title'); if (h) h.textContent = t; document.title = t + ' – IELTS – Học TIẾNG ANH cùng thầy Trần Bằng'; };
+const setTitle = (t) => { const h = document.getElementById('ie-title'); if (h) h.textContent = t; document.title = t + ' – IELTS – Tiếng Anh cùng thầy Trần Bằng'; };
 
 // ---------- Thẻ ----------
 const card = (w) => cards.get(w) || { profileId: profile.id, wordId: w };

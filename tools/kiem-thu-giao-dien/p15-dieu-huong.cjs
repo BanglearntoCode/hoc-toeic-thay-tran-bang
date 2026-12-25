@@ -214,7 +214,7 @@ async function screens(b) {
           scrollTo({ top: 1e6, behavior: "instant" }); const last = [...document.querySelectorAll("footer.site-footer a")].pop(), lr = last && last.getBoundingClientRect(), br = shown(bar) && bar.getBoundingClientRect();
           return { small, narrow: innerWidth < 1024, land, bar: shown(bar), hd, wrap, cover: !!(lr && br && lr.bottom > br.top + 1) };
         });
-        if (o > 0 || (m.narrow && !m.small) || m.bar !== (m.narrow && !m.land) || m.hd > (m.small ? 65 : vp[0] < 1280 ? 73 : 81) || m.wrap || m.cover) bad.push([u, o, m]);
+        if (o > 0 || (m.narrow && !m.small) || m.bar !== (m.narrow && !m.land) || m.hd > (m.small ? 65 : vp[0] < 1280 ? 73 : vp[0] < 1440 ? 81 : 89) || m.wrap || m.cover) bad.push([u, o, m]);
       }
       if (vp[0] === 1366 || vp[0] === 1440 || vp[0] === 1280) { await go(p, "index.html"); const y = await p.locator(".cc h3").nth(2).evaluate((n) => [n.getBoundingClientRect().bottom, innerHeight]); check(`${vp.join("x")}: tiêu đề danh mục và hàng tên khóa đầu tiên thấy ngay ở màn hình đầu`, y[0] <= y[1], y); }
       check(`${vp.join("x")}: ${pages.length} trang không tràn ngang, header một hàng đúng chiều cao, thanh dưới không che chân trang`, !bad.length, bad); await p.context().close();

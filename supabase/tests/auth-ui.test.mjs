@@ -113,7 +113,7 @@ test.describe('Trạng thái đăng nhập', { concurrency: 5 }, () => {
   for (const [w, h] of [[390, 844], [320, 640], [820, 1180], [1000, 700], [1240, 800]]) test(`Bố cục ${w}px: không đè logo, menu không tràn`, async () => {
     const p = await login('hs2@test.invalid', [w, h]), box = (s) => p.locator(s).first().boundingBox();
     for (const u of ['', 'toeic.html', 'hoc-tap.html', 'vao10.html']) {
-      await p.goto(S + u); await inAs(p, 'Học Sinh Bình'); assert.ok(await wide(p) <= 1, u); const l = await box('.site-header .logo img, .top .brand'), a = await box('.ta-btn'); assert.ok(l.x + l.width <= a.x || l.y + l.height <= a.y, 'đè logo ' + u); if (w < 1240) assert.ok(await p.locator('.ta-name').isHidden());
+      await p.goto(S + u); await inAs(p, 'Học Sinh Bình'); assert.ok(await wide(p) <= 1, u); const l = await box('.site-header .logo img'), a = await box('.ta-btn'); assert.ok(l.x + l.width <= a.x || l.y + l.height <= a.y, 'đè logo ' + u); if (w < 1240) assert.ok(await p.locator('.ta-name').isHidden());
       const tops = await p.locator('.site-header .tn-nav > *:visible').evaluateAll((l) => l.map((n) => n.getBoundingClientRect().right)); if (tops.length) assert.ok(Math.max(...tops) <= a.x + 1, 'đè menu ' + u);
       await items(p); const m = await box('.ta-panel'); assert.ok(m.x >= 0 && m.x + m.width <= w && m.y + m.height <= h, JSON.stringify([u, m])); if (w === 390) await shot(p, 'mobile-' + (u.split('.')[0] || 'trang-chu')); await p.touchscreen?.tap(5, h - 80).catch(() => p.mouse.click(5, h - 80)); 
     } clean(p);

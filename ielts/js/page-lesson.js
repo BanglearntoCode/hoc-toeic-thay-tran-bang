@@ -51,7 +51,7 @@ async function boot() {
       errorCard(e instanceof DataError ? e.message : 'Lỗi không xác định khi tải bài.', boot),
       el('p', {}, el('a', { href: listHref }, '← Về danh sách bài'))));
   }
-  document.title = ctx.lesson.title + ' – IELTS Reading – Học TIẾNG ANH cùng thầy Trần Bằng';
+  document.title = ctx.lesson.title + ' – IELTS Reading – Tiếng Anh cùng thầy Trần Bằng';
   let profile = S.activeProfile();
   if (!profile) profile = await chooseProfile({ reason: 'Trước khi bắt đầu, em nhập họ tên và chọn lớp. Thông tin dùng để lưu kết quả của riêng em trên máy này.' });
   if (!profile) {

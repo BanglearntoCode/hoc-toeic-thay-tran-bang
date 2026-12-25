@@ -31,7 +31,7 @@ function setHero({ eyebrow, title, lead, hidden = false }) {
   heroEl.querySelector('h1').textContent = title;
   heroEl.querySelector('.ie-lead').textContent = lead;
 }
-function setTitle(t) { document.title = t + ' – Học TIẾNG ANH cùng thầy Trần Bằng'; }
+function setTitle(t) { document.title = t + ' – Tiếng Anh cùng thầy Trần Bằng'; }
 
 function parseRoute(hash) {
   const h = String(hash || '');
