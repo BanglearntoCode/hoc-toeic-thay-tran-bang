@@ -44,11 +44,12 @@ window.SITE = {
     lead:
       "Team IELTS 8.0 cùng thầy Trần Bằng nhận học viên các chương trình TOEIC, IELTS, lớp nền tảng, lớp giao tiếp và tiếng Anh chương trình sách giáo khoa.",
     achievements: [
-      { value: "8.0", label: "IELTS Overall" },
+      { value: "8.0", label: "IELTS" },
       { value: "990", label: "TOEIC" },
-      { value: "9.0", label: "IELTS Listening" },
-      { value: "9.0", label: "IELTS Reading" },
+      { value: "9.0", label: "Listening" },
+      { value: "9.0", label: "Reading" },
     ],
+    achievementsNote: "(kỹ năng IELTS)", // Listening và Reading ở trên là hai kỹ năng của bài thi IELTS
   },
 
   /*
@@ -202,8 +203,8 @@ window.SITE = {
 
   // [Tích hợp trang chủ web bài tập] 3 bước bắt đầu học trực tuyến (bản gốc Landing Page: Nhắn tin / Trao đổi / Chọn lớp).
   steps: [
-    { title: "Chọn khóa học", text: "Lựa chọn khóa học và buổi học mà bạn muốn luyện tập." },
-    { title: "Làm bài tập", text: "Nhập họ tên, chọn lớp và bắt đầu làm bài với dạng đề phù hợp." },
-    { title: "Xem kết quả", text: "Nộp bài, xem kết quả tạm tính và ôn lại những câu chưa đúng." },
+    { title: "Đăng nhập bằng Google", text: "Bấm Đăng nhập ở đầu trang và chọn tài khoản Google của em." },
+    { title: "Nhập mã học sinh lần đầu", text: "Nhập mã thầy gửi để mở khóa học. Mã này chỉ dùng một lần." },
+    { title: "Chọn khóa và bắt đầu luyện", text: "Vào khóa được cấp, làm bài, nộp bài rồi xem lại câu sai." },
   ],
 };

@@ -9,3 +9,4 @@ trap 'kill $site 2>/dev/null' EXIT
 for _ in $(seq 60); do grep -q "Sẵn sàng" "$log" && break; kill -0 $site || { cat "$log"; exit 1; }; sleep 1; done
 node --test ${1:+--test-name-pattern="$1"} supabase/tests/ui.test.mjs
 node --test ${1:+--test-name-pattern="$1"} supabase/tests/auth-ui.test.mjs
+node --test ${1:+--test-name-pattern="$1"} supabase/tests/hoc-sinh-ui.test.mjs

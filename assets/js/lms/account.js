@@ -90,6 +90,25 @@
     const pic = m.avatar_url || m.picture;
     return { name, email: u.email || "", pic: /^https:\/\//.test(pic || "") ? pic : "" };
   }
+  /** Trạng thái gọn cho các phần khác của trang: wait, out, load, fail, mfa, admin, teacher, locked, new (chưa nhập mã), student. */
+  function role() {
+    const me = st.me;
+    if (st.phase !== "in") return st.phase;
+    if (!me) return st.perm === "fail" ? "fail" : "load";
+    if (me.needs_mfa) return "mfa";
+    if (me.admin) return "admin";
+    if (me.teacher) return "teacher";
+    if (me.status === "locked" || (me.student && me.student.status !== "active")) return "locked";
+    return me.student && me.student.active ? "student" : "new";
+  }
+  let told = "";
+  /** Báo cho nút chính, danh mục khóa ở trang chủ… mỗi khi tài khoản hoặc quyền đổi. */
+  function tell() {
+    const now = role() + "|" + (st.user ? st.user.id : "");
+    if (now === told) return;
+    told = now; document.dispatchEvent(new CustomEvent("ttb:account", { detail: state() }));
+  }
+  const state = () => ({ role: C && C.ENABLED ? role() : "off", id: st.user ? st.user.id : null });
   /** [vai trò, [[chữ, đường dẫn, nổi bật]], ghi chú] */
   function menu() {
     const me = st.me, S = "hoc-tap.html", Q = "quan-ly.html";
@@ -98,8 +117,8 @@
     if (me.admin) return ["Quản trị viên", [["Trang quản trị", Q, true], ["Quản lý lớp học", Q + "#lop"], ["Quản lý học sinh", Q + "#hoc-sinh"], ["Quản lý kết quả học tập", Q + "#bai-nop"], ["Thông tin tài khoản", Q + "#tai-khoan"]], ""];
     if (me.teacher) return ["Giáo viên", [["Quản lý lớp học được phân công", Q + "#lop", true], ["Thông tin tài khoản", Q + "#tai-khoan"]], ""];
     if (me.status === "locked" || (me.student && me.student.status !== "active")) return ["", [], "Tài khoản đang bị khóa. Em liên hệ thầy để được mở lại."];
-    if (!me.student || !me.student.active) return ["Chưa kích hoạt", [["Nhập mã kích hoạt", S, true]], "Em đã đăng nhập. Nhập mã thầy gửi để mở khóa học."];
-    return ["Học sinh", [["Thông tin tài khoản", S + "#tai-khoan"], ["Khóa học của tôi", S + "#khoa-hoc"], ["Lịch sử học tập", S + "#ket-qua"], ["Tiến độ học tập", S + "#tien-do"]], ""];
+    if (!me.student || !me.student.active) return ["Chưa kích hoạt", [["Nhập mã học sinh", S, true]], "Em đã đăng nhập. Nhập mã thầy gửi để mở khóa học."];
+    return ["Học sinh", [["Học tập", S + "#tong-quan"], ["Kết quả", S + "#ket-qua"], ["Tài khoản", S + "#tai-khoan"]], ""];
   }
 
   // ---------------------------------------------------------------- vẽ
@@ -114,6 +133,7 @@
   }
   function paint() {
     if (!wrap) return;
+    tell();
     const d = st.phase === "in" ? display() : null, m = d && menu(), sig = JSON.stringify([st.phase, d, m]);
     if (sig === drawn) return;
     const active = wrap.contains(document.activeElement) ? document.activeElement.className : "";
@@ -165,6 +185,9 @@
   const onShow = (e) => { if (!e.persisted) return; toggle(false); if (!window.LMS) start(); };
 
   window.TTBAccount = {
+    state, retry, client,
+    /** Vẽ lại các phần phụ thuộc quyền khi quay lại trang, dù tài khoản không đổi. */
+    refresh() { told = ""; tell(); },
     /** Đặt menu vào một chỗ trong trang. Gọi lại khi trang vẽ lại header: menu được chuyển sang chỗ mới, giữ nguyên trạng thái. */
     mount(host) {
       if (!C || !C.ENABLED) return;

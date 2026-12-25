@@ -29,7 +29,7 @@ const session = (p, fn, arg) => p.evaluate(([f, a]) => { const s = JSON.parse(lo
 const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.png` });
 const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 const clean = (p) => assert.deepEqual(p.context().errs, []);
-const ACCOUNT = ['Thông tin tài khoản', 'Khóa học của tôi', 'Lịch sử học tập', 'Tiến độ học tập', 'Đăng xuất'];
+const ACCOUNT = ['Học tập', 'Kết quả', 'Tài khoản', 'Đăng xuất'];
 const course = 'toeic-part.html?part=5#test-06';
 const startTest = async (p, u = course) => { await p.goto(S + u); await p.locator('button:has-text("Bắt đầu làm bài")').click(); await p.waitForSelector('.p1-submit'); await p.locator('input[type=radio]').nth(1).evaluate((x) => x.click()); await p.waitForTimeout(300); };
 
@@ -41,8 +41,8 @@ test.describe('Trạng thái đăng nhập', { concurrency: 5 }, () => {
   test('Đăng nhập rồi về trang chủ bằng logo, tải lại, mở tab mới: vẫn là tài khoản đó, nút Đăng nhập không lóe lên', async () => {
     const p = await login('hs2@test.invalid'), c = p.context(); await inAs(p, 'Học Sinh Bình');
     await c.addInitScript(() => { window.__seen = 0; new MutationObserver(() => { if (document.querySelector('.ta-login')) window.__seen++; }).observe(document, { childList: true, subtree: true }); });
-    await p.click('.brand'); await inAs(p, 'Học Sinh Bình'); assert.ok(await p.locator('.ta-btn img').evaluate((i) => i.complete && i.naturalWidth > 0)); await p.reload(); await inAs(p, 'Học Sinh Bình');
-    const q = await c.newPage(); await q.goto(S); await inAs(q, 'Học Sinh Bình'); assert.deepEqual([await p.evaluate(() => __seen), await q.evaluate(() => __seen)], [0, 0]); assert.equal(await p.locator('a:text-is("Đăng nhập")').count(), 0);
+    await p.click('.site-header .logo'); await inAs(p, 'Học Sinh Bình'); assert.ok(await p.locator('.ta-btn img').evaluate((i) => i.complete && i.naturalWidth > 0)); await p.reload(); await inAs(p, 'Học Sinh Bình');
+    const q = await c.newPage(); await q.goto(S); await inAs(q, 'Học Sinh Bình'); assert.deepEqual([await p.evaluate(() => __seen), await q.evaluate(() => __seen)], [0, 0]); assert.equal(await p.locator('a:visible:text-is("Đăng nhập")').count(), 0);
     await shot(p, 'da-dang-nhap-desktop'); assert.deepEqual(await items(p), ACCOUNT); await shot(p, 'menu-hoc-sinh-desktop'); clean(p);
   });
   test('Mọi khóa học đều hiện tài khoản, logo đưa về trang chủ vẫn đăng nhập', async () => {
@@ -50,8 +50,8 @@ test.describe('Trạng thái đăng nhập', { concurrency: 5 }, () => {
     for (const u of ['grammar.html', 'tenses.html', 'toeic.html', 'toeic-part.html?part=5', 'ielts/index.html', 'ielts/reading.html', 'ielts/listening/index.html', 'ielts/reading-full/index.html', 'ielts/writing/index.html', 'luyen-nghe/index.html', 'vao10.html', 'viec-hoc.html', 'so-tay.html', 'hoc-tap.html']) { await p.goto(S + u); await inAs(p, 'Học Sinh Bình'); assert.equal(await p.locator('.ta').count(), 1, u); assert.equal(await p.locator('.lms-chip').count(), 0); assert.ok(await wide(p) <= 1, u); }
     await p.goto(S + 'toeic.html'); await p.waitForSelector('.ta-btn'); await shot(p, 'trang-khoa-hoc-desktop'); await p.click('.site-header .logo'); await p.waitForURL(/index\.html/); await inAs(p, 'Học Sinh Bình'); clean(p);
   });
-  test('Bốn mục của học sinh mở đúng chỗ', async () => {
-    const p = await login('hs2@test.invalid'); for (const [t, sel] of [['Thông tin tài khoản', 'text=Mã học sinh'], ['Khóa học của tôi', 'details.mod'], ['Lịch sử học tập', '.tabs a[href="#ket-qua"][aria-current]'], ['Tiến độ học tập', '#tien-do']]) { await p.goto(S); await inAs(p, 'Học Sinh Bình'); await items(p); await p.click(`.ta-item:text-is("${t}")`); await p.waitForURL(/hoc-tap/); await p.waitForSelector(sel); } clean(p);
+  test('Các mục của học sinh mở đúng chỗ', async () => {
+    const p = await login('hs2@test.invalid'); for (const [t, sel] of [['Học tập', '.hs-now'], ['Kết quả', '.tn-nav a[href$="#ket-qua"][aria-current]'], ['Tài khoản', 'text=Mã học sinh HS']]) { await p.goto(S); await inAs(p, 'Học Sinh Bình'); await items(p); await p.click(`.ta-item:text-is("${t}")`); await p.waitForURL(/hoc-tap/); await p.waitForSelector(sel); } clean(p);
   });
   test('Admin và giáo viên: đúng mục theo vai trò, liên kết mở được', async () => {
     const p = await login('admin@test.invalid'); await p.goto(S); await p.waitForSelector('.ta-btn'); assert.deepEqual(await items(p), ['Trang quản trị', 'Quản lý lớp học', 'Quản lý học sinh', 'Quản lý kết quả học tập', 'Thông tin tài khoản', 'Đăng xuất']); await shot(p, 'menu-admin-desktop');
@@ -65,7 +65,7 @@ test.describe('Trạng thái đăng nhập', { concurrency: 5 }, () => {
     const p = await login('hs2@test.invalid'); await session(p, 's.user.role = "admin"; s.user.app_metadata = { role: "admin" }; s.user.user_metadata.role = "admin"; s.user.user_metadata.admin = true;'); await p.goto(S); await inAs(p, 'Học Sinh Bình'); assert.deepEqual(await items(p), ACCOUNT);
   });
   test('Chưa kích hoạt: vẫn là đã đăng nhập, có ô nhập mã, không bắt đăng nhập lại, không lặp chuyển trang', async () => {
-    const p = await login('moi4@test.invalid'); await p.goto(S); await inAs(p, 'Chưa Kích Hoạt Bốn'); assert.deepEqual(await items(p), ['Nhập mã kích hoạt', 'Đăng xuất']); await shot(p, 'menu-chua-kich-hoat-desktop'); await p.click('.ta-item.is-main'); await p.waitForSelector('#code');
+    const p = await login('moi4@test.invalid'); await p.goto(S); await inAs(p, 'Chưa Kích Hoạt Bốn'); assert.deepEqual(await items(p), ['Nhập mã học sinh', 'Đăng xuất']); await shot(p, 'menu-chua-kich-hoat-desktop'); await p.click('.ta-item.is-main'); await p.waitForSelector('#code');
     const nav = []; p.on('framenavigated', (f) => nav.push(f.url())); await p.goto(S + 'toeic.html'); await p.waitForURL(/hoc-tap/); await p.waitForSelector('#code'); await p.waitForTimeout(800); assert.ok(nav.length <= 3, nav.join()); clean(p);
   });
   test('Tài khoản bị khóa: báo rõ, vẫn đăng xuất được', async () => { const p = await login('hs8@test.invalid'); await p.goto(S); await p.waitForSelector('.ta-btn'); assert.deepEqual(await items(p), ['Đăng xuất']); assert.match(await p.innerText('.ta-note'), /bị khóa/); });
@@ -88,7 +88,7 @@ test.describe('Trạng thái đăng nhập', { concurrency: 5 }, () => {
     await p.goto(S + 'assets/js/config.js'); await p.evaluate((x) => localStorage.setItem('lms-auth', x), keep); await die(); await p.goto(S + 'toeic.html'); await p.waitForURL(/dang-nhap/); await p.waitForSelector('#t-email'); await p.waitForTimeout(600); assert.match(p.url(), /dang-nhap/);
   });
   test('Mất mạng tạm thời: vẫn đăng nhập, có mạng lại thì tải tiếp quyền', async () => {
-    const p = await login('hs3@test.invalid'), c = p.context(); await c.route(/:54321/, (r) => r.abort()); await p.evaluate(() => sessionStorage.clear()); await p.goto(S); await p.waitForSelector('.ta-btn'); await p.click('.ta-btn'); await p.waitForSelector('.ta-note:has-text("mất kết nối")'); assert.equal(await p.locator('.ta-login').count(), 0); await c.unroute(/:54321/); await p.click('text=Thử lại'); await p.waitForSelector('.ta-item:text-is("Khóa học của tôi")');
+    const p = await login('hs3@test.invalid'), c = p.context(); await c.route(/:54321/, (r) => r.abort()); await p.evaluate(() => sessionStorage.clear()); await p.goto(S); await p.waitForSelector('.ta-btn'); await p.click('.ta-btn'); await p.waitForSelector('.ta-note:has-text("mất kết nối")'); assert.equal(await p.locator('.ta-login').count(), 0); await c.unroute(/:54321/); await p.click('text=Thử lại'); await p.waitForSelector('.ta-item:text-is("Kết quả")');
     await p.goto(S + 'assets/js/config.js'); await session(p, 's.expires_at = 1;'); await c.route(/:54321/, (r) => r.abort()); await p.goto(S); await p.waitForSelector('.ta[data-state="in"]'); assert.ok(await p.evaluate(() => !!localStorage.getItem('lms-auth')));
   });
   test('Mất mạng khi phiên cần gia hạn: trang học báo mất kết nối, không đẩy sang đăng nhập', async () => {

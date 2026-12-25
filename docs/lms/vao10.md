@@ -60,6 +60,19 @@ Bài đã nộp và bài đang làm luôn chấm theo phiên bản lúc bắt đ
 - Điểm luyện chuyên đề lưu riêng, không vào bảng điểm.
 - Bài giao có lịch mở đáp án thì học sinh chỉ thấy điểm cho tới lịch đó. Ô "Giới hạn phút" của nhiệm vụ không đổi 60 phút của đề thi.
 
+## Làm thử cho Admin và giáo viên
+
+Admin và giáo viên phụ trách lớp chung thấy nút **Làm thử** ở từng lượt luyện và từng đề đang mở trong `vao10.html`. Bài được chấm trên máy chủ rồi trả thẳng về trình duyệt: không tạo học sinh, không ghi điểm, tiến độ, báo cáo hay hàng đợi đồng bộ. Đề đang rà soát không làm thử được, Admin xem ở mục Duyệt đề.
+
+Phần này cần migration `20261225160000_hp10_try.sql`. **Chưa chạy trên hệ thống thật.** Website chạy bình thường khi chưa có nó, chỉ thiếu nút Làm thử. Các bước:
+
+1. Sao lưu database, xem [backup-restore.md](backup-restore.md).
+2. `npm run lms:migrate:dry-run` phải liệt kê đúng một tệp `20261225160000_hp10_try`, rồi `npm run lms:migrate`. Hoặc dán tệp đó vào SQL Editor.
+3. Đăng nhập Admin, mở `vao10.html`, bấm Làm thử một lượt và một đề. Kiểm tra trang Báo cáo không có thêm dòng nào.
+4. Đăng nhập một giáo viên không phụ trách lớp chung: không thấy nút Làm thử.
+
+Gỡ riêng phần này: chạy [`supabase/rollback-vao10-lam-thu.sql`](../../supabase/rollback-vao10-lam-thu.sql) trong SQL Editor. Không cần revert website.
+
 ## Kiểm tra sau khi đưa lên
 
 - [ ] Tài khoản học sinh trong lớp thấy đúng hai mục và 90 đề, đề chưa duyệt ghi "Đang rà soát".

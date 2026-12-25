@@ -25,7 +25,7 @@ items.forEach((x) => {
   // Nhóm chỉ có một trang chung với mục đầu tiên (Ngữ pháp), hoặc mục mở vào mục con mặc định: chấp nhận mục nằm trong nhánh
   need(at === x.id || trail.includes(x.id) || R.trailOf(x.id).some((t) => t.id === at), `${x.id}: mở ${x.path} lại nhận là "${at}"`);
 });
-[...R.ENTRIES, ...Object.values(R.PAGES)].forEach((x) => need(fs.existsSync(path.join(ROOT, fileOf(x.path))), `Không có tệp ${x.path}`));
+[...R.ENTRIES, ...R.STUDENT, ...Object.values(R.PAGES)].forEach((x) => need(fs.existsSync(path.join(ROOT, fileOf(x.path))), `Không có tệp ${x.path}`));
 
 // ---------------------------------------------------------------- trạng thái so với dữ liệu
 const item = (id) => R.trailOf(id).slice(-1)[0];
@@ -42,6 +42,19 @@ status("ielts-l-full", skill.listening.fullTest.status === "available");
 skill.reading.passages.forEach((p) => status(p.id === "full-test" ? "ielts-r-full" : "ielts-r-" + p.id.slice(-1), p.status === "available"));
 J("ielts/writing/data/catalog.json").tasks.forEach((t) => status("ielts-w-" + t.id.slice(-1), t.status === "available"));
 J("data/listening-a1-b2/manifest.json").levels.forEach((l) => status("nghe-" + l.id, l.status === "available"));
+
+need(new RegExp(`trình độ ${J("data/listening-a1-b2/manifest.json").levels.filter((l) => l.status === "available").map((l) => l.id.toUpperCase()).join(", ")}$`).test(entry("nghe").sub), `Luyện nghe: thẻ ghi "${entry("nghe").sub}"`);
+
+// ---------------------------------------------------------------- sáu thẻ viết sẵn ở trang chủ (khi không có JavaScript)
+const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8"), plain = (x) => x.replace(/<[^>]+>/g, "").trim();
+const cards = [...home.matchAll(/<article class="cc" id="khoa-([\w-]+)">([\s\S]*?)<\/article>/g)];
+need(cards.map((c) => c[1]).join() === R.ENTRIES.map((x) => x.id).join(), "Trang chủ: thẻ viết sẵn khác danh mục hoặc sai thứ tự");
+cards.forEach(([, id, html]) => {
+  const x = entry(id); if (!x) return;
+  const got = [/<h3>(.*?)<\/h3>/, /cc-desc">(.*?)<\/p>/, /cc-sub">(.*?)<\/p>/].map((q) => plain((q.exec(html) || [])[1] || ""));
+  need(got.join("|") === [x.title, x.desc, x.sub].join("|"), `Trang chủ, thẻ ${id}: "${got.join(" | ")}" khác danh mục`);
+  [x.path, ...x.detail.map(item).filter((i) => i.path).map((i) => i.path)].forEach((p) => need(html.includes(`href="${p}"`), `Trang chủ, thẻ ${id}: thiếu liên kết ${p}`));
+});
 
 // ---------------------------------------------------------------- các trang HTML
 const SKIP = new Set([".git", "node_modules", "data"]);

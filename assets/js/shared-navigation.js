@@ -1,11 +1,12 @@
 /*
- * ĐIỀU HƯỚNG DÙNG CHUNG – header, mega menu, menu điện thoại, breadcrumb, thanh chuyển mục trong khóa, bảng chọn khóa học
- * và thanh dưới cùng trên điện thoại. Mọi tên mục và đường dẫn lấy từ course-registry.js (nạp ngay trước tệp này).
+ * ĐIỀU HƯỚNG DÙNG CHUNG – header, menu khóa học, menu điện thoại, breadcrumb, thanh chuyển mục trong khóa và thanh dưới cùng. Mọi tên mục và đường dẫn lấy từ course-registry.js (nạp ngay trước tệp này).
  * ----------------------------------------------------------------------------------------------------------------
  *  - Nạp ngay sau </header>, chạy đồng bộ: menu và breadcrumb có mặt từ lần vẽ đầu tiên nên trang không bị giật.
  *    Không có JavaScript thì các liên kết viết sẵn trong <header> và chân trang vẫn dùng được.
  *  - Chỉ hiển thị. Không đọc nội dung bài làm, không ghi localStorage, không đụng audio, đồng hồ hay bản nháp.
  *    sessionStorage chỉ giữ vị trí cuộn và bộ lọc của trang danh sách (khóa "tn-list:…").
+ *  - data-tn trên <header>: landing (trang chủ), course (trang khóa học), portal (góc học tập, chờ student.js gọi TTBNav.student()).
+ *    Học sinh đã đăng nhập thấy bốn mục của góc học tập ở mọi trang, không thấy menu toàn bộ khóa.
  *  - Trang làm bài ẩn toàn bộ phần này qua lớp trên <body>: tn-focus, ls-focus, toeic-focus, iw-writing, iv-session (xem shared-navigation.css).
  */
 (function () {
@@ -22,7 +23,8 @@
     ? decodeURIComponent(location.pathname).slice(decodeURIComponent(ROOT.pathname).length) : "";
   const PREFIX = "../".repeat((rel.match(/\//g) || []).length);
   const url = (path) => PREFIX + path;
-  const LANDING = header.dataset.tn === "landing";
+  const LANDING = header.dataset.tn === "landing", PORTAL = header.dataset.tn === "portal";
+  const L_ = window.LMS, STUDENT = !!(!LANDING && !PORTAL && L_ && L_.on && !L_.staff), STAFF = !!(L_ && L_.on && L_.staff);
   const here = () => R.resolve(rel, location.search, location.hash);
 
   // ---------------------------------------------------------------- tiện ích
@@ -51,6 +53,9 @@
     close: "M6 6l12 12M18 6L6 18",
     caret: "M6 9l6 6 6-6",
     arrow: "M5 12h14M13 6l6 6-6 6",
+    check: "M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19M12 6h8M12 13h8M12 20h8",
+    bell: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4",
+    info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01",
     note: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"
   };
   function icon(name, cls) {
@@ -98,7 +103,7 @@
      Trang chủ thay bằng bài gần nhất sau khi biết chắc người học (assets/js/hoc-tiep.mjs). */
   let resume = hasDraft() ? { href: url(R.PAGES.study.path), title: "" } : null;
 
-  // ---------------------------------------------------------------- hộp thoại: menu điện thoại, bảng chọn khóa học
+  // ---------------------------------------------------------------- hộp thoại: menu điện thoại
   let scrollLocks = 0;
   function lockScroll(on) {
     scrollLocks += on ? 1 : -1;
@@ -130,16 +135,6 @@
     };
   }
   const closeBtn = (close) => el("button", { type: "button", class: "tn-close", "aria-label": "Đóng", onclick: close }, icon("close"));
-
-  const picker = dialog("tn-dialog tn-picker", "Chọn khóa học", (close) => {
-    const row = (ic, text, sub, href, cls, first) => el("li", {}, el("a", { class: "tn-pick" + (cls || ""), href, "data-first": first }, el("span", { class: "tn-pick-i" }, icon(ic)),
-      el("span", { class: "tn-pick-t" }, text, sub ? el("small", {}, sub) : null), icon("arrow", "tn-pick-go")));
-    return el("div", { class: "tn-dialog-in" },
-      el("div", { class: "tn-dialog-head" }, el("h2", {}, "Bạn muốn học gì hôm nay?"), closeBtn(close)),
-      el("ul", { class: "tn-picks" },
-        resume ? row("play", "Tiếp tục bài đang học", resume.title, resume.href, " is-resume", true) : null,
-        R.ENTRIES.map((x, i) => row(x.icon, x.label, "", url(x.path), "", !resume && i === 0))));
-  });
 
   // ---------------------------------------------------------------- nội dung menu
   /** Một nhóm khóa trong menu xổ xuống: từng mục, mục con là các nút nhỏ. */
@@ -201,24 +196,24 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(); });
 
   // ---------------------------------------------------------------- header
-  const nav = header.querySelector(".tn-nav");
-  const hash = (h) => (LANDING ? h : url(R.PAGES.home.path) + h);
+  const nav = header.querySelector(".tn-nav"), inner = nav.parentElement;
   const resumeLink = (cls) => { const a = el("a", { class: cls, href: resume ? resume.href : url(R.PAGES.study.path), "data-tn-resume": true }, icon("play"), "Học tiếp"); a.hidden = !resume; return a; };
+  /** Sáu khóa trong danh mục trang chủ: mỗi tên dẫn tới đúng thẻ, thẻ tự mở phần nội dung (landing-courses.js). */
+  const cards = (cls) => R.ENTRIES.map((x) => el("li", {}, el("a", { class: cls, href: "#khoa-" + x.id }, icon(x.icon), x.title)));
   if (LANDING) {
-    const mega = dropdown("Khóa học", "tn-mega", el("div", { class: "tn-mega-in" }, R.GROUPS.map((g) => el("div", { class: "tn-col", "data-group": g.id },
-      el("a", { class: "tn-col-h", href: url(g.path) }, icon(g.icon), g.title), groupBody(g)))), "tn-menu-khoa-hoc");
-    const about = dropdown("Giới thiệu", "tn-small", el("ul", { class: "tn-items" }, R.LANDING.about.map((x) => el("li", {}, el("a", { class: "tn-item", href: x.hash }, x.label)))), "tn-menu-gioi-thieu");
+    const all = dropdown("Khóa học", "tn-courses", [el("ul", { class: "tn-items" }, cards("tn-item")), el("a", { class: "tn-item tn-all", href: "#khoa-hoc" }, "Xem tất cả khóa học", icon("arrow"))], "tn-menu-khoa-hoc");
+    const about = dropdown("Giới thiệu", "tn-about", el("ul", { class: "tn-items" }, R.LANDING.about.map((x) => el("li", {}, el("a", { class: "tn-item", href: x.hash }, x.label)))), "tn-menu-gioi-thieu");
+    all.btn.dataset.spy = "khoa-hoc"; about.btn.dataset.spy = "ve-chung-toi giao-vien";
     nav.replaceChildren(
-      el("a", { class: "tn-top", href: "#top" }, "Trang chủ"), mega.wrap, about.wrap,
-      el("a", { class: "tn-top", href: R.LANDING.students.hash }, R.LANDING.students.nav),
-      el("a", { class: "tn-top", href: R.LANDING.contact.hash }, R.LANDING.contact.label),
-      el("a", { class: "tn-cta", href: "#khoa-hoc", "data-open-picker": true }, "Vào học ngay"));
-  } else {
+      el("a", { class: "tn-top", href: "#top", "data-spy": "top" }, "Trang chủ"), all.wrap, about.wrap,
+      el("a", { class: "tn-top", href: R.LANDING.students.hash, "data-spy": "phan-hoi" }, R.LANDING.students.label),
+      el("a", { class: "tn-top", href: R.LANDING.contact.hash, "data-spy": "lien-he" }, R.LANDING.contact.label));
+  } else if (!STUDENT && !PORTAL) {
     nav.replaceChildren(
       el("a", { class: "tn-top", href: url(R.PAGES.home.path) }, R.PAGES.home.label),
       ...R.GROUPS.map((g) => { const d = dropdown(g.nav, "tn-one", [el("a", { class: "tn-col-h", href: url(g.path) }, icon(g.icon), g.title), groupBody(g)], "tn-menu-" + g.id); d.btn.dataset.group = g.id; return d.wrap; }),
       resumeLink("tn-top tn-resume"));
-  }
+  } else nav.replaceChildren();
 
   // ---------------------------------------------------------------- menu điện thoại và máy tính bảng
   const drawer = dialog("tn-dialog tn-drawer", "Menu", (close) => {
@@ -230,33 +225,82 @@
       return el("div", { class: "tn-acc" }, btn, box);
     };
     const link = (ic, text, href) => el("a", { class: "tn-line", href }, icon(ic), text);
-    const L = R.LANDING;
-    const box = el("div", { class: "tn-dialog-in" },
-      el("div", { class: "tn-dialog-head" }, el("h2", {}, "Menu"), closeBtn(close)),
-      el("div", { class: "tn-drawer-body" },
-        resume ? link("play", "Học tiếp", resume.href) : null,
-        link("home", R.PAGES.home.label, LANDING ? "#top" : url(R.PAGES.home.path)),
+    const L = R.LANDING, go = cta && !cta.hidden && !cta.classList.contains("is-wait") ? el("a", { class: "tn-cta", href: cta.getAttribute("href") }, cta.textContent) : null;
+    const body = LANDING
+      ? [link("home", R.PAGES.home.label, "#top"),
+        acc("tn-acc-khoa", [icon("courses"), "Khóa học"], el("ul", { class: "tn-items" }, cards("tn-item"), el("li", {}, el("a", { class: "tn-item tn-all", href: "#khoa-hoc" }, "Xem tất cả khóa học"))), true),
+        acc("tn-acc-gt", [icon("info"), "Giới thiệu"], el("ul", { class: "tn-items" }, L.about.map((x) => el("li", {}, el("a", { class: "tn-item", href: x.hash }, x.label))))),
+        link("chat", L.students.label, L.students.hash), link("note", L.contact.label, L.contact.hash)]
+      : [resume ? link("play", "Học tiếp", resume.href) : null,
+        link("home", R.PAGES.home.label, url(R.PAGES.home.path)),
         el("p", { class: "tn-cap" }, "Khóa học"),
         R.GROUPS.map((g) => acc("tn-acc-" + g.id, [icon(g.icon), g.title], [g.items.some((x) => x.path === g.path) ? null : el("a", { class: "tn-item tn-all", href: url(g.path) }, "Tổng quan " + g.nav), groupBody(g)], cur && cur.id === g.id)),
-        el("p", { class: "tn-cap" }, "Của em"),
-        link("chart", R.PAGES.study.label, url(R.PAGES.study.path)), link("note", R.PAGES.notebook.label, url(R.PAGES.notebook.path)),
-        LANDING ? [el("p", { class: "tn-cap" }, "Giới thiệu"), L.about.map((x) => el("a", { class: "tn-line", href: x.hash }, x.label)), el("a", { class: "tn-line", href: L.students.hash }, L.students.label), el("a", { class: "tn-line", href: L.contact.hash }, L.contact.label)] : null));
+        STAFF ? null : [el("p", { class: "tn-cap" }, "Của em"), link("chart", R.PAGES.study.label, url(R.PAGES.study.path)), link("note", R.PAGES.notebook.label, url(R.PAGES.notebook.path))]];
+    const box = el("div", { class: "tn-dialog-in" }, el("div", { class: "tn-dialog-head" }, el("h2", {}, "Menu"), closeBtn(close)), el("div", { class: "tn-drawer-body" }, body, go));
     mark(box);
     return box;
   });
   nav.dataset.ready = "";
   // Nút Đăng nhập hoặc menu tài khoản: assets/js/lms/account.js tự vẽ và tự cập nhật theo phiên đăng nhập.
   const accountSlot = el("div", { class: "ta-host" });
-  if (window.TTBAccount) window.TTBAccount.mount(accountSlot);
-  nav.after(accountSlot, el("button", { type: "button", class: "tn-burger", "aria-label": "Mở menu", "aria-haspopup": "dialog", onclick: () => drawer.open() }, icon("menu")));
+  if (window.TTBAccount && !PORTAL) window.TTBAccount.mount(accountSlot);   // góc học tập: student.js gắn sau khi đã mở phiên
+  const burger = el("button", { type: "button", class: "tn-burger", "aria-label": "Mở menu", "aria-haspopup": "dialog", onclick: () => drawer.open() }, icon("menu"));
+  nav.after(accountSlot);
+
+  /** Nút đỏ ở cuối header và nút chính đầu trang chủ: theo đúng vai trò mà máy chủ trả về. */
+  const CTA = {
+    out: ["Xem khóa học", "#khoa-hoc"], off: ["Xem khóa học", "#khoa-hoc"], fail: ["Xem khóa học", "#khoa-hoc"], locked: ["Xem khóa học", "#khoa-hoc"],
+    student: ["Vào học", "hoc-tap.html"], new: ["Nhập mã học sinh", "hoc-tap.html"], admin: ["Quản lý lớp", "quan-ly.html#lop"], teacher: ["Quản lý lớp", "quan-ly.html#lop"], mfa: ["Quản lý lớp", "quan-ly.html"]
+  };
+  const ctaOf = (role) => { const x = CTA[role]; return x && { text: x[0], href: x[1][0] === "#" ? x[1] : url(x[1]) }; };
+  let cta = null;
+  function paintCta() {
+    if (!cta) return;
+    const x = ctaOf(window.TTBAccount ? window.TTBAccount.state().role : "off");
+    cta.classList.toggle("is-wait", !x);                              // đang hỏi quyền: giữ chỗ, chưa hiện chữ để không nháy
+    if (x) { cta.textContent = x.text; cta.href = x.href; }
+    fit();
+  }
+  if (LANDING || STAFF) { cta = el("a", { class: "tn-cta", href: "#khoa-hoc" }, "Xem khóa học"); accountSlot.after(cta); }
+  if (!STUDENT && !PORTAL) inner.append(burger);
+
+  // ---------------------------------------------------------------- điều hướng của học sinh: bốn mục, chuông, ảnh đại diện
+  let bell = null, bottom = null;
+  const tabOf = () => (PORTAL ? (location.hash.slice(1).split("/")[0] || "tong-quan") : here().id ? "khoa-hoc" : "");
+  const studentLinks = (make) => R.STUDENT.map((x) => { const a = make(x); if (tabOf() === x.id) a.setAttribute("aria-current", PORTAL ? "page" : "true"); return a; });
+  function student(unread) {
+    document.body.classList.add("tn-student");
+    nav.replaceChildren(...studentLinks((x) => el("a", { class: "tn-top", href: url(x.path) }, x.label)));
+    if (!bell) { bell = el("a", { class: "tn-bell", href: url("hoc-tap.html#thong-bao") }, icon("bell")); accountSlot.before(bell); }
+    if (unread != null) {
+      bell.setAttribute("aria-label", unread ? `Thông báo, ${unread} chưa đọc` : "Thông báo"); bell.title = "Thông báo";
+      bell.replaceChildren(icon("bell"), ...(unread ? [el("b", {}, unread > 9 ? "9+" : String(unread))] : []));
+    } else if (!bell.hasAttribute("aria-label")) bell.setAttribute("aria-label", "Thông báo");
+    bell.toggleAttribute("aria-current", PORTAL && tabOf() === "thong-bao");
+    setBottom(); fit();
+  }
+  /** Màn hình hẹp hoặc chữ được phóng to: thu gọn dần thay vì ép chữ nhỏ hay xuống hai dòng. Đo lại khi phông chữ tải xong và khi đổi cỡ. */
+  function fit() {
+    const root = document.documentElement, over = () => inner.scrollWidth > inner.clientWidth + 1;
+    root.classList.remove("tn-tight", "tn-compact");
+    if (innerWidth < 1024) return root.classList.add("tn-compact");
+    if (!over()) return;
+    root.classList.add("tn-tight");
+    if (over()) { root.classList.remove("tn-tight"); root.classList.add("tn-compact"); }
+  }
+  function setBottom() {
+    if (document.readyState === "loading" && !PORTAL) return;           // DOMContentLoaded sẽ gọi lại
+    const n = bottomBar(); if (bottom) bottom.remove(); bottom = n;
+    document.body.classList.toggle("tn-has-bottom", !!n); if (n) document.body.append(n);
+  }
 
   // ---------------------------------------------------------------- breadcrumb và thanh chuyển mục trong khóa
-  const bar = LANDING ? null : el("div", { class: "tn-bar" });
+  const bar = LANDING || PORTAL ? null : el("div", { class: "tn-bar" });
   let extra = null;                 // breadcrumb riêng của trang: [{ text, href }]
   const notes = new Map();          // ghi chú cạnh tab: mã mục → chữ (vd số bài đã làm)
   function crumbs(w) {
     const trail = R.trailOf(w.id).map((x) => ({ text: x.nav || x.tab || x.short || x.label, href: x.path && url(x.path) }));
-    const items = [{ text: R.PAGES.home.label, href: url(R.PAGES.home.path) }, ...trail, ...(extra || (w.leaf ? [{ text: w.leaf }] : []))];
+    const items = [STUDENT ? { text: "Học tập", href: url("hoc-tap.html") } : { text: R.PAGES.home.label, href: url(R.PAGES.home.path) }, ...trail, ...(extra || (w.leaf ? [{ text: w.leaf }] : []))];
     if (items.length < 2) return null;
     const ol = el("ol", {}, items.map((x, i) => {
       const last = i === items.length - 1;
@@ -304,18 +348,13 @@
 
   // ---------------------------------------------------------------- thanh dưới cùng trên điện thoại
   function bottomBar() {
-    const w = here();
+    if (LANDING || STAFF) return null;                                  // đã có nút Menu, không thêm thanh thứ hai
     const btn = (ic, text, href, attrs) => el("a", { href, ...attrs }, icon(ic), el("span", {}, text));
-    const kids = LANDING
-      ? [btn("home", "Trang chủ", "#top"), btn("courses", "Khóa học", "#khoa-hoc", { "data-open-picker": true, class: "is-main" }),
-        btn("play", "Học tiếp", resume ? resume.href : "#", { "data-tn-resume": true }),
-        btn("chat", "Tư vấn", "#lien-he", { "data-consult": true, target: "_blank", rel: "noopener" })]
-      : [btn("home", "Trang chủ", url(R.PAGES.home.path)), btn("courses", "Khóa học", url(R.PAGES.home.path) + "#khoa-hoc", { "data-open-picker": true }),
-        resume ? btn("play", "Học tiếp", resume.href, { "data-tn-resume": true }) : identityKnown() ? null : btn("play", "Việc học", url(R.PAGES.study.path)),
-        identityKnown() ? btn("chart", "Kết quả", url(R.PAGES.study.path)) : null];
-    const n = el("nav", { class: "tn-bottom", "aria-label": "Điều hướng nhanh" }, kids.filter(Boolean));
-    n.querySelectorAll("[data-tn-resume]").forEach((a) => { a.hidden = !resume; });
-    if (!w.id && !LANDING) n.querySelector("a:nth-child(3)").setAttribute("aria-current", "page");
+    if (STUDENT || PORTAL) return el("nav", { class: "tn-bottom", "aria-label": "Điều hướng của học sinh" }, studentLinks((x) => btn(x.icon, x.label, url(x.path))));
+    const n = el("nav", { class: "tn-bottom", "aria-label": "Điều hướng nhanh" }, [btn("home", "Trang chủ", url(R.PAGES.home.path)), btn("courses", "Khóa học", url(R.PAGES.home.path) + "#khoa-hoc"),
+      resume ? btn("play", "Học tiếp", resume.href, { "data-tn-resume": true }) : identityKnown() ? null : btn("play", "Việc học", url(R.PAGES.study.path)),
+      identityKnown() ? btn("chart", "Kết quả", url(R.PAGES.study.path)) : null].filter(Boolean));
+    if (!here().id) n.querySelector("a:nth-child(3)").setAttribute("aria-current", "page");
     return n;
   }
 
@@ -352,20 +391,23 @@
   }, true);
 
   // ---------------------------------------------------------------- khởi động
-  document.addEventListener("click", (e) => {
-    const t = e.target.closest && e.target.closest("[data-open-picker]");
-    if (!t || e.ctrlKey || e.metaKey || e.shiftKey || typeof HTMLDialogElement !== "function") return;   // trình duyệt cũ: đi theo liên kết #khoa-hoc
-    e.preventDefault();
-    closeMenus();
-    picker.open();
-  });
   if (bar) header.after(bar);
   drawBar();
   mark(header);
-  addEventListener("hashchange", () => { if (LANDING) return; extra = null; drawBar(); mark(header); restoreScroll(); });
-  document.body.classList.add("tn-has-bottom");
+  if (STUDENT) {
+    student();
+    // Nhớ khóa vừa mở trên máy này để góc học tập xếp khóa đó lên đầu. Chỉ là thứ tự hiển thị, không phải quyền hay tiến độ.
+    const trail = R.trailOf(here().id), c = trail[0] && (trail[0].id === "nen-tang" ? trail[1] && trail[1].id : trail[0].id);
+    if (c) try { const k = "lms-last-course", o = JSON.parse(localStorage.getItem(k)) || {}, mine = o.uid === L_.user.id ? o.at : {}; localStorage.setItem(k, JSON.stringify({ uid: L_.user.id, at: { ...mine, [c]: new Date().toISOString() } })); } catch (e) { /* bỏ qua */ }
+    L_.sb.from("notifications").select("id", { count: "exact", head: true }).is("read_at", null).then((r) => { if (!r.error) student(r.count || 0); }, () => { /* chỉ mất con số trên chuông */ });
+  }
+  paintCta(); fit();
+  document.addEventListener("ttb:account", paintCta);
+  addEventListener("resize", fit);   // trình duyệt gọi tối đa một lần mỗi khung hình; đo ngay để không lóe thanh menu tràn
+  if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener("loadingdone", fit); }
+  addEventListener("hashchange", () => { if (LANDING || PORTAL) return; extra = null; drawBar(); mark(header); restoreScroll(); });
   document.addEventListener("DOMContentLoaded", () => {
-    document.body.append(bottomBar());
+    if (!PORTAL) setBottom();
     document.querySelectorAll("[data-current-year]").forEach((n) => { n.textContent = String(new Date().getFullYear()); });
     restoreScroll();
   });
@@ -376,7 +418,8 @@
 
   window.TTBNav = {
     url, icon, el, itemLink, registry: R,
-    openPicker: () => picker.open(),
+    /** Góc học tập gọi mỗi khi đổi mục: vẽ bốn mục, số thông báo chưa đọc. */
+    student, ctaOf,
     hasDraft, identityKnown,
     /** Trang chủ gọi sau khi biết chắc người học. null = không có bài dở. */
     setResume(r) {
