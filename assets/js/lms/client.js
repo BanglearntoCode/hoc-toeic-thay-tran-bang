@@ -77,6 +77,33 @@
     try { sessionStorage.removeItem("lms-next"); sessionStorage.removeItem("lms-name"); sessionStorage.removeItem("tb-viec-hoc-xac-nhan-v1"); } catch (e) { /* bỏ qua */ }
   }
 
+  // ============ Khóa được cấp ============
+  async function rows(table, cols) {
+    for (var out = [], i = 0; ; i += 1000) {
+      var r = await sb.from(table).select(cols).order("id").range(i, i + 999);
+      if (r.error) throw err("Chưa tải được khóa học. Em thử lại nhé.");
+      out = out.concat(r.data); if (r.data.length < 1000) return out;
+    }
+  }
+  /**
+   * Nguồn duy nhất cho "em được học gì": góc học tập, danh mục ở trang chủ. Quyền từng bài do máy chủ tính (my_exercises), ở đây chỉ gom nhóm.
+   * → { uid, ex: Map mã bài → bài, mods, hp10, courses: [{ id, title, mods: [{ id, title, xs: [bài đang mở] }], practice, exams }] }
+   * courses chỉ gồm khóa có ít nhất một phần học được. hp10: tổng quan khóa vào 10, null nếu không thuộc khóa đó.
+   */
+  async function access() {
+    var uid = LMS.user && LMS.user.id, ord = function (a, b) { return a.ord - b.ord; };
+    var d = await Promise.all([rpc("my_exercises"), rows("exercises", "id,module_id,title,ord,kind,question_count,url"), rows("course_modules", "id,course_id,title,ord"), rows("courses", "id,title,ord"),
+      rpc("hp10_overview").catch(function (e) { if (e.code === "42501" || e.code === "PGRST202") return null; throw e; })]);
+    var mine = new Map(d[0].map(function (m) { return [m.id, m]; })), ex = new Map(d[1].map(function (e) { return [e.id, Object.assign({}, e, mine.get(e.id), { id: e.id })]; }));
+    var by = {}, hp = d[4] && !d[4].staff ? d[4] : null; ex.forEach(function (x) { if (x.open) (by[x.module_id] = by[x.module_id] || []).push(x); });
+    var mods = d[2].sort(ord), courses = d[3].sort(ord).map(function (c) {
+      var v = c.id === "vao10";
+      return { id: c.id, title: c.title, practice: !!(v && hp && hp.practice), exams: v && hp ? hp.exams.filter(function (e) { return e.open; }).length : 0,
+        mods: mods.filter(function (m) { return m.course_id === c.id && by[m.id]; }).map(function (m) { return { id: m.id, title: m.title, xs: by[m.id].sort(ord) }; }) };
+    }).filter(function (c) { return c.mods.length || c.practice; });
+    return { uid: uid, ex: ex, mods: mods, hp10: hp, courses: courses };
+  }
+
   // ============ Khởi động ============
   async function boot() {
     var me = await openSession("course");
@@ -330,6 +357,6 @@
     }); return n;
   }
 
-  var LMS = window.LMS = { on: false, staff: false, me: null, user: null, identity: null, sb: sb, rpc: rpc, openSession: openSession, loadMe: loadMe, onAuth: onAuth, resync: resync, login: toLogin, logout: logout, boot: boot, bind: bind, submit: submit, submitted: submitted, failed: failed, merge: merge, reload: reload, track: track, notice: notice, push: push, claimDevice: claimDevice, legacy: legacy, importLegacy: importLegacy, root: ROOT, err: err };
+  var LMS = window.LMS = { on: false, staff: false, me: null, user: null, identity: null, sb: sb, rpc: rpc, openSession: openSession, loadMe: loadMe, access: access, onAuth: onAuth, resync: resync, login: toLogin, logout: logout, boot: boot, bind: bind, submit: submit, submitted: submitted, failed: failed, merge: merge, reload: reload, track: track, notice: notice, push: push, claimDevice: claimDevice, legacy: legacy, importLegacy: importLegacy, root: ROOT, err: err };
   listen();
 })();

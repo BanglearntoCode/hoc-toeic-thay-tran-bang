@@ -1,5 +1,5 @@
 /*
- * CẤU HÌNH KHÓA HỌC VÀ ĐIỀU HƯỚNG – nguồn DUY NHẤT cho header, mega menu, bảng chọn khóa học, truy cập nhanh,
+ * CẤU HÌNH KHÓA HỌC VÀ ĐIỀU HƯỚNG – nguồn DUY NHẤT cho header, menu khóa học,
  * danh mục khóa ở trang chủ, thanh chuyển mục trong khóa, breadcrumb và menu điện thoại (assets/js/shared-navigation.js).
  * ----------------------------------------------------------------------------------------------------------------
  *  - Mọi path tính từ gốc website, KHÔNG có "/" ở đầu. shared-navigation.js tự thêm "../" theo độ sâu của trang nên chạy
@@ -16,22 +16,22 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  const part = (n, name) => ({ id: "toeic-" + n, label: "Part " + n, name, path: "toeic-part.html?part=" + n });
-  const section = (n) => ({ id: "ielts-l-" + n, label: "Section " + n, path: "ielts/listening/section.html?s=section-" + n });
-  const passage = (n) => ({ id: "ielts-r-" + n, label: "Passage " + n, path: "ielts/passage.html?p=passage-" + n });
+  const part = (n, name) => ({ id: "toeic-" + n, label: "Part " + n, name, path: "toeic-part.html?part=" + n, mod: "toeic-p" + n });
+  const section = (n) => ({ id: "ielts-l-" + n, label: "Section " + n, path: "ielts/listening/section.html?s=section-" + n, mod: "ielts-l-s" + n });
+  const passage = (n) => ({ id: "ielts-r-" + n, label: "Passage " + n, path: "ielts/passage.html?p=passage-" + n, mod: "ielts-r-p" + n });
 
   /*
    * Cây khóa học: nhóm → mục → mục con.
    *  nav: tên ngắn trên header và breadcrumb · label: tên đầy đủ · tab: tên trên thanh chuyển mục (mặc định = label)
-   *  tabPath: trang mở khi bấm tab (mặc định = path)
+   *  tabPath: trang mở khi bấm tab (mặc định = path) · mod: mã học phần trên máy chủ (course_modules.id), dùng để đối chiếu quyền học
    */
   const GROUPS = [
     {
       id: "nen-tang", nav: "Ngữ pháp", title: "Tiếng Anh nền tảng", icon: "grammar", path: "grammar.html",
       desc: "Ngữ pháp và 12 thì: trắc nghiệm, tự điền, dịch câu.",
       items: [
-        { id: "grammar", label: "25 chuyên đề ngữ pháp", short: "25 chuyên đề", path: "grammar.html" },
-        { id: "tenses", label: "Luyện tập 12 thì", short: "12 thì", path: "tenses.html" }
+        { id: "grammar", label: "25 chuyên đề ngữ pháp", short: "25 chuyên đề", path: "grammar.html", mod: "grammar" },
+        { id: "tenses", label: "Luyện tập 12 thì", short: "12 thì", path: "tenses.html", mod: "tenses" }
       ]
     },
     {
@@ -50,12 +50,12 @@
       items: [
         { id: "ielts-l", label: "Listening", path: "ielts/listening/index.html",
           items: [section(1), section(2), section(3), section(4),
-            { id: "ielts-l-full", label: "Full Test", menu: "Full Test Listening", path: "ielts/listening/full-test.html" }] },
+            { id: "ielts-l-full", label: "Full Test", menu: "Full Test Listening", path: "ielts/listening/full-test.html", mod: "ielts-l-full" }] },
         { id: "ielts-r", label: "Reading", path: "ielts/reading.html",
           items: [passage(1), passage(2), passage(3),
-            { id: "ielts-r-full", label: "Full Test", menu: "Full Test Reading", path: "ielts/reading-full/index.html" }] },
+            { id: "ielts-r-full", label: "Full Test", menu: "Full Test Reading", path: "ielts/reading-full/index.html", mod: "ielts-r-full" }] },
         { id: "ielts-w", label: "Writing", path: "ielts/writing/index.html", tabPath: "ielts/writing/index.html#task-2",
-          items: [{ id: "ielts-w-1", label: "Task 1", soon: true }, { id: "ielts-w-2", label: "Task 2", path: "ielts/writing/index.html#task-2" }] },
+          items: [{ id: "ielts-w-1", label: "Task 1", soon: true }, { id: "ielts-w-2", label: "Task 2", path: "ielts/writing/index.html#task-2", mod: "ielts-w-2" }] },
         { id: "ielts-v", label: "Vocabulary", path: "ielts/vocab.html",
           items: [
             { id: "ielts-v-bank", label: "Kho từ vựng", path: "ielts/vocab.html" },
@@ -67,7 +67,7 @@
       id: "nghe", nav: "Luyện nghe", title: "Luyện nghe theo trình độ", icon: "headphones", path: "luyen-nghe/index.html#/",
       desc: "Học từ trước, nghe audio, làm bài theo từng Unit.",
       items: [
-        { id: "nghe-a1", label: "Luyện nghe A1", tab: "A1", path: "luyen-nghe/index.html#/a1" },
+        { id: "nghe-a1", label: "Luyện nghe A1", tab: "A1", path: "luyen-nghe/index.html#/a1", mod: "nghe-a1" },
         { id: "nghe-a2", label: "Luyện nghe A2", tab: "A2", soon: true },
         { id: "nghe-b1", label: "Luyện nghe B1", tab: "B1", soon: true },
         { id: "nghe-b2", label: "Luyện nghe B2", tab: "B2", soon: true }
@@ -78,19 +78,29 @@
       desc: "Luyện theo từng dạng câu hỏi, rồi làm trọn đề 60 phút.",
       items: [
         { id: "vao10-cd", label: "Luyện theo chuyên đề", path: "vao10.html#chuyen-de" },
-        { id: "vao10-de", label: "Luyện đề", path: "vao10.html#de" }
+        { id: "vao10-de", label: "Luyện đề", path: "vao10.html#de", mod: "vao10" }
       ]
     }
   ];
 
-  /* Sáu đường vào chính: khu "Bắt đầu học" ở trang chủ (title, sub) và bảng chọn khóa học (label). Thứ tự cố định. */
+  /* Danh mục sáu khóa ở trang chủ và menu "Khóa học". Thứ tự cố định.
+   *  course: mã khóa trên máy chủ (courses.id) · desc: một câu mô tả · sub: dòng thông tin · detail: các mục hiện khi bấm "Xem nội dung" */
+  const openLevels = GROUPS.find((g) => g.id === "nghe").items.filter((x) => !x.soon).map((x) => x.tab).join(", ");
   const ENTRIES = [
-    { id: "grammar", icon: "grammar", title: "Ngữ pháp", sub: "25 chuyên đề", label: "25 chuyên đề ngữ pháp", path: "grammar.html" },
-    { id: "tenses", icon: "clock", title: "Luyện 12 thì", sub: "12 buổi luyện tập", label: "Luyện tập 12 thì", path: "tenses.html" },
-    { id: "toeic", icon: "target", title: "TOEIC", sub: "Listening & Reading", label: "Luyện đề TOEIC", path: "toeic.html" },
-    { id: "ielts", icon: "academic", title: "IELTS", sub: "Listening · Reading · Writing", label: "Luyện IELTS", path: "ielts/index.html" },
-    { id: "nghe", icon: "headphones", title: "Luyện nghe", sub: "A1 – B2", label: "Luyện nghe A1–B2", path: "luyen-nghe/index.html" },
-    { id: "vao10", icon: "note", title: "Ôn thi vào 10", sub: "Chuyên đề · Luyện đề", label: "Ôn thi vào 10 Hải Phòng", path: "vao10.html" }
+    { id: "vao10", course: "vao10", icon: "note", title: "Ôn thi vào 10 Hải Phòng", desc: "Luyện từng dạng câu hỏi rồi làm đề trong 60 phút.", sub: "8 chuyên đề · 90 đề tham khảo", path: "vao10.html", detail: ["vao10-cd", "vao10-de"] },
+    { id: "toeic", course: "toeic", icon: "target", title: "TOEIC", desc: "Luyện nghe và đọc theo từng phần của bài thi.", sub: "Listening · Reading · Part 1–7", path: "toeic.html", detail: ["toeic-l", "toeic-r"] },
+    { id: "ielts", course: "ielts", icon: "academic", title: "IELTS", desc: "Luyện từng kỹ năng và làm bài thi thử.", sub: "Listening · Reading · Writing", path: "ielts/index.html", detail: ["ielts-l", "ielts-r", "ielts-w", "ielts-v"] },
+    { id: "grammar", course: "grammar", icon: "grammar", title: "Ngữ pháp nền tảng", desc: "Ôn từng chủ điểm qua trắc nghiệm, điền từ và dịch câu.", sub: "25 chuyên đề", path: "grammar.html", detail: ["grammar"] },
+    { id: "tenses", course: "tenses", icon: "clock", title: "Luyện 12 thì", desc: "Học cách dùng, phân biệt và phối hợp các thì.", sub: "12 buổi luyện tập", path: "tenses.html", detail: ["tenses"] },
+    { id: "nghe", course: "nghe", icon: "headphones", title: "Luyện nghe theo trình độ", desc: "Học từ mới, nghe và làm bài theo từng chủ đề.", sub: `Đang mở trình độ ${openLevels}`, path: "luyen-nghe/index.html", detail: ["nghe-a1", "nghe-a2", "nghe-b1", "nghe-b2"] }
+  ];
+
+  /* Điều hướng của học sinh: góc học tập (hoc-tap.html) và header mọi trang khóa học khi học sinh đã đăng nhập */
+  const STUDENT = [
+    { id: "tong-quan", label: "Học tập", icon: "home", path: "hoc-tap.html#tong-quan" },
+    { id: "bai-tap", label: "Bài tập", icon: "check", path: "hoc-tap.html#bai-tap" },
+    { id: "khoa-hoc", label: "Khóa học", icon: "courses", path: "hoc-tap.html#khoa-hoc" },
+    { id: "ket-qua", label: "Kết quả", icon: "chart", path: "hoc-tap.html#ket-qua" }
   ];
 
   /* Trang dùng chung, không thuộc khóa nào */
@@ -107,7 +117,7 @@
       { label: "Đội ngũ giáo viên", hash: "#giao-vien" },
       { label: "Vì sao lựa chọn khóa học", hash: "#vi-sao" }
     ],
-    students: { label: "Phản hồi học viên", nav: "Học viên", hash: "#phan-hoi" },
+    students: { label: "Cảm nhận", hash: "#phan-hoi" },
     contact: { label: "Liên hệ", hash: "#lien-he" }
   };
 
@@ -137,7 +147,8 @@
         return at(q.get("course") === "tenses" ? "tenses" : "grammar", b ? "Buổi " + b : "Bài tập");
       }
       case "vao10.html": {
-        const m = /^#(chuyen-de|de|lam|ket-qua)(\/.+)?$/.exec(h), k = m && m[1];
+        const m = /^#(chuyen-de|de|lam|ket-qua|thu)(\/.+)?$/.exec(h), k = m && m[1];
+        if (k === "thu") return at(/^#thu\/de\//.test(h) ? "vao10-de" : "vao10-cd", "Làm thử");
         if (k === "lam" || k === "ket-qua") return at("vao10", k === "lam" ? "Làm bài" : "Kết quả");
         return at(k === "de" ? "vao10-de" : "vao10-cd", m && m[2] ? (k === "de" ? "Đề thi" : "Dạng bài") : "", !(m && m[2]));
       }
@@ -185,5 +196,5 @@
     }
   }
 
-  return { GROUPS, ENTRIES, PAGES, LANDING, trailOf, resolve };
+  return { GROUPS, ENTRIES, STUDENT, PAGES, LANDING, trailOf, resolve };
 });

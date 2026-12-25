@@ -61,8 +61,8 @@
   setText("[data-hero-lead]", h.lead);
   var hp = $("[data-hero-photo]");
   if (hp) { hp.src = h.photo; hp.width = h.photoWidth; hp.height = h.photoHeight; }
-  fill("[data-achievements]", h.achievements, function (a) {
-    return el("li", {}, [el("strong", { text: a.value }), el("span", { text: a.label })]);
+  $$("[data-achievements]").forEach(function (n) {
+    n.replaceChildren(h.achievements.map(function (a) { return a.label + " " + a.value; }).join(" · ") + " ", el("small", { text: h.achievementsNote || "" }));
   });
 
   // Ưu đãi: còn hạn hay không (hết ngày endDate theo giờ máy người xem)
@@ -190,29 +190,25 @@
     lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
   }
 
-  // Tô sáng mục menu của phần đang xem
-  var nav = $("#nav");
-  var navLinks = $$('a[href^="#"]:not([data-open-picker])', nav).filter(function (a) { return a.getAttribute("href").length > 1; });
-  if ("IntersectionObserver" in window) {
-    var byId = {};
-    navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        navLinks.forEach(function (a) { a.classList.remove("active"); a.removeAttribute("aria-current"); });
-        var link = byId[en.target.id];
-        if (link) { link.classList.add("active"); link.setAttribute("aria-current", "true"); }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    $$("main [id]").forEach(function (sec) { if (byId[sec.id]) io.observe(sec); });
+  // Tô sáng mục menu của phần đang xem. shared-navigation.js ghi mã các phần của từng mục ở data-spy.
+  var spies = $$("#nav [data-spy]");
+  function spy(id) {
+    spies.forEach(function (a) {
+      var on = a.getAttribute("data-spy").split(" ").indexOf(id) >= 0;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
   }
-
-  // Đổ bóng thanh điều hướng khi cuộn
-  var header = $(".site-header");
+  var header = $(".site-header"), current = "";
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { current = en.target.id; onScroll(); } });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    $$("main > section").forEach(function (sec) { io.observe(sec); });
+  }
   function onScroll() {
     header.classList.toggle("scrolled", window.scrollY > 8);
-    // Ở đầu trang: chưa tô sáng mục nào
-    if (window.scrollY < 300) navLinks.forEach(function (a) { a.classList.remove("active"); a.removeAttribute("aria-current"); });
+    spy(window.scrollY < 200 ? "top" : current);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();

@@ -1,5 +1,5 @@
 /*
- * TRANG CHỦ: khu "Khóa học sắp ra mắt" – chỉ tải ở index.html, sau content.js. Chỉ đọc, không ghi localStorage.
+ * TRANG CHỦ: phần mở rộng "Khóa học sắp ra mắt" sau sáu thẻ khóa học – chỉ tải ở index.html, sau content.js. Chỉ đọc, không ghi localStorage.
  * Lấy các lớp trong content.js (window.SITE.courses) và window.OTHER_COURSES (data/topics.js). TOEIC, IELTS đã mở nên không hiện ở đây.
  * Khóa đang mở nằm trong assets/js/course-registry.js, dựng bởi landing-courses.js.
  */
@@ -54,8 +54,10 @@
     host.appendChild(card);
   });
 
-  if (!items.length) {
-    var block = document.getElementById("sap-ra-mat");
-    if (block) block.hidden = true;
-  }
+  var block = document.getElementById("sap-ra-mat");
+  if (block && !items.length) block.hidden = true;
+  // Liên kết cũ tới #sap-ra-mat: mở sẵn phần này
+  function reveal() { if (block && location.hash === "#sap-ra-mat") block.open = true; }
+  addEventListener("hashchange", reveal);
+  reveal();
 })();

@@ -35,9 +35,11 @@ run("Prompt 12 – Việc học của tôi", async (b) => {
   if (on("home")) for (const vp of [[1366, 768], [390, 844]]) {
     const p = await page(b, { vp, touch: vp[0] < 500, storage: seed() });
     await p.goto(p.base + "index.html");
-    check(`trang chủ ${vp[0]}: có đường vào, không lộ tên hay điểm`, (await p.locator('.mine-link a[href="viec-hoc.html"]').isVisible()) && !(await p.textContent("body")).includes(PROFILE.name));
+    check(`trang chủ ${vp[0]}: không lộ tên hay điểm`, !(await p.textContent("body")).includes(PROFILE.name));
     check(`trang chủ ${vp[0]}: không tràn ngang`, (await overflowX(p)) <= 0);
-    await p.locator(".mine-link").scrollIntoViewIfNeeded(); await shot(p, "p12-trangchu-" + vp[0]);
+    // Trang chủ mới dẫn học sinh vào Học tập; lịch sử cũ trên máy vẫn mở được từ chân trang của từng khóa.
+    await p.goto(p.base + "toeic.html"); await p.locator('footer a[href="viec-hoc.html"]').click(); await p.waitForSelector("#vhRoot h2");
+    check(`khóa cũ ${vp[0]}: chân trang mở được Việc học của tôi`, /viec-hoc\.html/.test(p.url())); await shot(p, "p12-trangchu-" + vp[0]);
     await p.context().close();
   }
   if (on("empty")) {
