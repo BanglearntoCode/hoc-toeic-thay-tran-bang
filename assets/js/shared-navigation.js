@@ -245,7 +245,10 @@
     return box;
   });
   nav.dataset.ready = "";
-  nav.after(el("button", { type: "button", class: "tn-burger", "aria-label": "Mở menu", "aria-haspopup": "dialog", onclick: () => drawer.open() }, icon("menu")));
+  // Nút Đăng nhập hoặc menu tài khoản: assets/js/lms/account.js tự vẽ và tự cập nhật theo phiên đăng nhập.
+  const accountSlot = el("div", { class: "ta-host" });
+  if (window.TTBAccount) window.TTBAccount.mount(accountSlot);
+  nav.after(accountSlot, el("button", { type: "button", class: "tn-burger", "aria-label": "Mở menu", "aria-haspopup": "dialog", onclick: () => drawer.open() }, icon("menu")));
 
   // ---------------------------------------------------------------- breadcrumb và thanh chuyển mục trong khóa
   const bar = LANDING ? null : el("div", { class: "tn-bar" });

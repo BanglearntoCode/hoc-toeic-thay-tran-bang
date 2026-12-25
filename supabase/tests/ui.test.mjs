@@ -37,9 +37,9 @@ test.describe('Trình duyệt', { concurrency: 5 }, () => {
     await p.locator('details.mod summary').first().click(); await p.locator('details.mod[open] a:has-text("Làm bài")').first().click(); await p.waitForURL(/bai-tap\.html/); clean(p);
   });
   test('Đăng xuất: quay lại phải đăng nhập, tải lại trang thì phiên vẫn còn', async () => {
-    const p = await login('hs3@test.invalid'); await p.reload(); await p.waitForSelector('text=Xin chào'); await p.click('text=Đăng xuất'); await p.waitForURL(/dang-nhap|index|\/$/); await go(p, 'hoc-tap.html'); await p.waitForURL(/dang-nhap/); clean(p);
+    const p = await login('hs3@test.invalid'); await p.reload(); await p.waitForSelector('text=Xin chào'); await p.click('.ta-btn'); await p.click('.ta-out'); await p.waitForURL(/dang-nhap|index|\/$/); await go(p, 'hoc-tap.html'); await p.waitForURL(/dang-nhap/); clean(p);
   });
-  test('Tài khoản bị khóa', async () => { const p = await login('hs8@test.invalid'); await p.waitForSelector('text=Tài khoản đang bị khóa'); });
+  test('Tài khoản bị khóa', async () => { const p = await login('hs8@test.invalid'); await p.waitForSelector('h1:text-is("Tài khoản đang bị khóa")'); });
   test('Ngữ pháp: làm, nộp, xem đáp án, câu dịch chờ chấm', async () => {
     const p = await login('hs1@test.invalid'); await go(p, 'bai-tap.html?course=grammar#B01'); await p.waitForSelector('.format-card'); await p.locator('.format-card').last().click(); await p.waitForSelector('.quiz-top'); await p.locator('.q .choice').first().click();
     const types = p.locator('.lx-tabs button'); for (let i = 0; i < await types.count(); i++) { await types.nth(i).click(); const t = p.locator('#lx-panel textarea, #lx-panel input.input'); if (await t.count()) await t.first().fill('I am a student.'); }

@@ -22,7 +22,7 @@
   }
   function load(rel) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = new URL(rel, window.LMS_ROOT).href; s.onload = ok; s.onerror = function () { no(new Error("Không tải được " + rel)); }; document.head.append(s); }); }
   var v = new URL(src).search;
-  load("assets/vendor/supabase-js-2.121.0.js").then(function () { return load("assets/js/lms/client.js" + v); })
+  load("assets/vendor/supabase-js-2.121.0.js").then(function () { return load("assets/js/lms/client.js" + v); }).then(function () { return load("assets/js/lms/account.js" + v); })
     .then(function () { return window.LMS.boot(); })
     .then(function (go) {
       if (!go) return;                                                     // đang chuyển sang trang đăng nhập hoặc kích hoạt

@@ -1,10 +1,12 @@
-import { LMS, sb, h, btn, session, ROOT, copy } from './ui.js?v=20261222t';
+import { LMS, sb, h, btn, session, ROOT, copy } from './ui.js?v=20261225b';
 const C = window.LMS_CONFIG, box = document.getElementById('login');
 /** Chỉ quay lại trang thuộc chính website này. */
 function next() { let n = null; try { n = sessionStorage.getItem('lms-next'); sessionStorage.removeItem('lms-next'); if (n) n = new URL(n).href; } catch { n = null; } return n && n.startsWith(ROOT) && !/\/dang-nhap\.html/.test(n) ? n : null; }
+let gone = false;
 function go(me) {
+  if (gone) return;
   if (me.status === 'locked') return show('Tài khoản này đang bị khóa. Em liên hệ thầy để được hỗ trợ.');
-  if (me.needs_mfa) return location.replace(ROOT + 'quan-ly.html');
+  gone = true; if (me.needs_mfa) return location.replace(ROOT + 'quan-ly.html');
   const to = next(); location.replace(me.admin || me.teacher ? to || ROOT + 'quan-ly.html' : me.student?.active ? to || ROOT + 'hoc-tap.html' : ROOT + 'hoc-tap.html');
 }
 async function oauth(provider) {
@@ -25,7 +27,7 @@ else {
   kids.push(h('button', { type: 'button', class: 'btn', onclick: () => oauth('google') }, svg, 'Tiếp tục với Google'), C.FACEBOOK ? h('button', { type: 'button', class: 'btn', onclick: () => oauth('facebook') }, 'Tiếp tục với Facebook') : null, msg);
   if (C.TEST_PASSWORD_LOGIN && /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {   // chỉ dùng cho kiểm thử trên máy cục bộ
     const e = h('input', { type: 'email', id: 't-email', 'aria-label': 'Email thử' }), p = h('input', { type: 'password', id: 't-pass', 'aria-label': 'Mật khẩu thử' });
-    kids.push(h('form', { onsubmit: async (x) => { x.preventDefault(); const r = await sb.auth.signInWithPassword({ email: e.value, password: p.value }); if (r.error) return show(r.error.message); go(await session()); } }, e, p, h('button', { class: 'btn main' }, 'Đăng nhập thử')));
+    kids.push(h('form', { onsubmit: async (x) => { x.preventDefault(); const r = await sb.auth.signInWithPassword({ email: e.value, password: p.value }); if (r.error) return show(r.error.message); const me = await session(null); if (me) go(me); } }, e, p, h('button', { class: 'btn main' }, 'Đăng nhập thử')));
   }
   kids.push(h('p', { class: 'muted small' }, 'Chưa có mã kích hoạt? Liên hệ giáo viên.'));
 }
@@ -33,5 +35,11 @@ box.replaceChildren(...kids.filter(Boolean));
 if (C.ENABLED) {
   const q = new URLSearchParams(location.search), e = q.get('error_description') || q.get('error');
   if (e) { show(/denied/i.test(e) ? 'Bạn đã hủy đăng nhập. Bấm nút để thử lại.' : 'Đăng nhập chưa thành công. Hãy thử lại sau ít phút.'); history.replaceState(null, '', location.pathname); }
-  else { if (q.get('code')) show('Đang đăng nhập…', true); try { const me = await session(); if (me) go(me); else if (q.get('code')) { show('Phiên đăng nhập đã hết hạn. Hãy bấm đăng nhập lại.'); history.replaceState(null, '', location.pathname); } } catch (x) { show(x.message); } }
+  else { if (q.get('code')) show('Đang đăng nhập…', true); try { const me = await session(null); if (me) go(me); else if (q.get('code')) { show('Phiên đăng nhập đã hết hạn. Hãy bấm đăng nhập lại.'); history.replaceState(null, '', location.pathname); } } catch (x) { show(x.message); } }
+}
+if (C.ENABLED) {
+  // Đăng nhập xong ở tab khác, hoặc bấm Back về trang này khi đã đăng nhập: đi tiếp luôn, không bắt đăng nhập lần nữa.
+  const enter = () => session(null).then((me) => me && go(me)).catch((x) => show(x.message));
+  LMS.onAuth((ev, user) => { if (user && !gone && ev !== 'INITIAL_SESSION') enter(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; msg.textContent = ''; } });
 }

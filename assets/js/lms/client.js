@@ -16,13 +16,71 @@
     return r.data;
   }
 
+  // ============ Phiên đăng nhập ============
+  /** Bản phiên Supabase đang giữ trong máy: chỉ để biết máy này đang là tài khoản nào, không dùng để suy ra quyền. */
+  function stored() { try { var s = JSON.parse(LSraw.getItem("lms-auth")); return s && s.user ? s : null; } catch (e) { return null; } }
+  /** Phiên hiện tại. null = chưa đăng nhập. Mất mạng lúc cần gia hạn thì báo lỗi mạng, KHÔNG coi là đã đăng xuất. */
+  async function getSession() {
+    var r = await sb.auth.getSession();
+    if (r.data.session) return r.data.session;
+    if (r.error && stored()) throw err("Mất kết nối tới hệ thống lớp học. Em kiểm tra mạng rồi thử lại.", { network: true });
+    return null;
+  }
+  /** Hồ sơ và quyền do máy chủ trả lời. Thẻ truy cập vừa hết hạn thì gia hạn một lần rồi hỏi lại. */
+  async function loadMe() {
+    try { return await rpc("me"); } catch (e) {
+      if (!/^PGRST30[1-3]$/.test(e.code || "")) throw e;
+      var r = await sb.auth.refreshSession();
+      if (r.data.session) return rpc("me");
+      if (stored()) throw err("Mất kết nối tới hệ thống lớp học. Em kiểm tra mạng rồi thử lại.", { network: true });
+      return null;
+    }
+  }
+  /** Mở phiên cho trang cần đăng nhập. kind: "course" (trang học) hoặc "portal" (góc học tập, trang quản lý). */
+  async function openSession(kind) {
+    var s = await getSession(); if (!s) return null;
+    var me = await loadMe(); if (!me) { await sb.auth.signOut({ scope: "local" }); return null; }
+    LMS.user = s.user; LMS.me = me; LMS.staff = !!(me.admin || me.teacher); guarded = kind; return me;
+  }
+  var guarded = null, leaving = false, told = null, watchers = [];
+  function onAuth(fn) { watchers.push(fn); }
+  // Không gọi hàm nào của Supabase ngay trong callback này: thư viện đang giữ khóa phiên, gọi vào sẽ treo.
+  sb.auth.onAuthStateChange(function (ev, s) {
+    setTimeout(function () { var now = stored(); if ((s && s.user.id) === (now ? now.user.id : null)) settleAuth(ev, s); else resync(ev); }, 0);
+  });
+  function resync(ev) { return getSession().then(function (s) { settleAuth(ev || "RESYNC", s); }, function () { /* mất mạng: giữ nguyên trạng thái đang có */ }); }
+  function settleAuth(ev, s) {
+    if (leaving) return;
+    var uid = s ? s.user.id : null; LMS.user = s ? s.user : null;
+    watchers.forEach(function (fn) { fn(ev, LMS.user); });
+    if (!guarded || !document.body) return;
+    if (uid === LMS.me.id) { if (told) { told = null; var d = document.querySelector("dialog.lms-notice[data-auth]"); if (d) { d.close(); d.remove(); } if (LMS.on) schedule(); } return; }
+    if (ev === "RESTORE") { leaving = true; location.reload(); return; }
+    if (told === (uid || "out")) return; told = uid || "out";
+    stopTrack();
+    var kept = guarded === "course" ? " Phần bài em đã làm vẫn được giữ trên máy này." : "";
+    var n = uid ? notice("Đã đổi tài khoản", "Trình duyệt này vừa đăng nhập bằng tài khoản khác ở tab khác." + kept + " Tải lại trang để tiếp tục bằng tài khoản mới.", [["Tải lại trang", function () { told = null; location.reload(); }]], true)
+      : notice("Phiên đăng nhập đã kết thúc", "Tài khoản đã đăng xuất hoặc phiên đã hết hạn." + kept + " Đăng nhập lại để học tiếp và nộp bài.", [["Đăng nhập lại", toLogin]].concat(guarded === "course" ? [["Ở lại trang", null]] : []), true);
+    n.setAttribute("data-auth", "");
+  }
+  /** Gắn lại được nhiều lần: trang học được dựng lại bằng document.open nên trình lắng nghe cũ bị xóa. */
+  function listen() { window.addEventListener("storage", onStorage); window.addEventListener("pageshow", onShow); window.addEventListener("online", onOnline); }
+  function onStorage(e) { if (e.key === "lms-auth" || e.key === null) resync(); }
+  function onShow(e) { if (e.persisted) { leaving = false; told = null; resync("RESTORE"); } }
+  function onOnline() { resync("ONLINE"); }
+  /** Đăng xuất chỉ trên trình duyệt này, sau khi gửi nốt tiến độ. Mất mạng vẫn đăng xuất được; phần chưa gửi còn trên máy. */
+  async function logout() {
+    leaving = true; var wait = function () { return new Promise(function (ok) { setTimeout(ok, 4000); }); };
+    try { await Promise.race([push(), wait()]); } catch (e) { /* bản nháp còn trên máy */ }
+    try { await Promise.race([sb.auth.signOut({ scope: "local" }), wait()]); } catch (e) { /* xóa phiên ở dưới */ }
+    if (stored()) rawDel.call(LSraw, "lms-auth");
+    try { sessionStorage.removeItem("lms-next"); sessionStorage.removeItem("lms-name"); sessionStorage.removeItem("tb-viec-hoc-xac-nhan-v1"); } catch (e) { /* bỏ qua */ }
+  }
+
   // ============ Khởi động ============
   async function boot() {
-    var s = (await sb.auth.getSession()).data.session;
-    if (!s) { toLogin(); return false; }
-    var me = await rpc("me");
-    if (!me) { await sb.auth.signOut({ scope: "local" }); toLogin(); return false; }
-    LMS.me = me; LMS.staff = !!(me.admin || me.teacher);
+    var me = await openSession("course");
+    if (!me) { toLogin(); return false; }
     if (me.needs_mfa) { location.replace(ROOT + "quan-ly.html"); return false; }
     if (!LMS.staff && !(me.student && me.student.active)) { location.replace(ROOT + "hoc-tap.html"); return false; }
     LMS.on = true;
@@ -55,16 +113,10 @@
     window.addEventListener("hashchange", function (e) {
       if (isResultUrl() && Object.keys(locked).some(function (k) { return /KHOA_LUYEN_DE_TOEIC/.test(k) && k.indexOf("/test_" + (location.hash.match(/test-(\d+)/) || [])[1] + "/") > 0; })) { e.stopImmediatePropagation(); notice("Đáp án đang khóa", "Đáp án của bài này sẽ mở theo lịch của thầy."); }
     });
-    document.addEventListener("DOMContentLoaded", function () { chip(); if (conflictKey) showConflict(); });
+    document.addEventListener("DOMContentLoaded", function () { if (conflictKey) showConflict(); resync(); });
+    listen();
     sb.auth.startAutoRefresh();
   }
-  function chip() {
-    var a = el("a", { href: ROOT + (LMS.staff ? "quan-ly.html" : "hoc-tap.html"), class: "lms-chip", title: LMS.identity.name }, LMS.staff ? "Quản lý lớp" : "Góc học tập");
-    a.style.cssText = "display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#C90012;color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap";
-    var h = document.querySelector(".site-header .header-inner, .site-header .container, .site-header > div");
-    if (h) h.append(a);
-  }
-
   // ============ Hồ sơ dùng chung cho các khóa ============
   function setJson(k, v) { rawSet.call(LSraw, k, JSON.stringify(v)); }
   function fillProfiles() {
@@ -125,8 +177,9 @@
   // ============ Nộp bài ============
   async function submit(exerciseId, o) {
     if (LMS.staff) return { released: true, staff: true };
-    var s = (await sb.auth.getSession()).data.session;
+    var s; try { s = await getSession(); } catch (e) { throw err("Chưa gửi được bài vì mất kết nối. Bài làm vẫn được giữ, em thử nộp lại nhé.", { network: true }); }
     if (!s) throw err("Phiên đăng nhập đã hết. Bài làm vẫn được giữ, em đăng nhập lại rồi nộp nhé.", { login: true });
+    if (s.user.id !== LMS.me.id) throw err("Trình duyệt đã chuyển sang tài khoản khác nên bài chưa được nộp. Bài làm vẫn được giữ, em đăng nhập lại đúng tài khoản rồi nộp nhé.", { login: true });
     var sec = o.seconds != null ? o.seconds : o.startedAt ? (Date.now() - Date.parse(o.startedAt)) / 1000 : 0, r, j;
     try {
       r = await realFetch(C.SUPABASE_URL + "/functions/v1/submit", { method: "POST", headers: { "Content-Type": "application/json", apikey: C.SUPABASE_KEY, Authorization: "Bearer " + s.access_token }, signal: AbortSignal.timeout ? AbortSignal.timeout(45000) : undefined,
@@ -170,7 +223,7 @@
   function stopTrack() { clearInterval(timer); timer = null; }
   function track(exerciseId, total, answered) {
     if (LMS.staff) return; stopTrack();
-    var beat = function () { if (document.visibilityState === "visible") rpc("open_attempt", { p_exercise: exerciseId, p_total: total, p_answered: answered() || 0 }).catch(function () { /* mất mạng tạm thời */ }); };
+    var beat = function () { if (document.visibilityState === "visible" && mine()) rpc("open_attempt", { p_exercise: exerciseId, p_total: total, p_answered: answered() || 0 }).catch(function () { /* mất mạng tạm thời */ }); };
     beat(); timer = setInterval(beat, 60000);
   }
 
@@ -180,10 +233,19 @@
   function readMap(k) { try { return JSON.parse(LSraw.getItem(k)) || {}; } catch (e) { return {}; } }
   function dirty() { return readMap("lms-dirty"); }
   function mark(k) { var d = dirty(); if (!d[k]) { d[k] = 1; setJson("lms-dirty", d); } schedule(); }
+  /** Máy vẫn đang là tài khoản đã mở trang này. Sai thì không gửi gì lên: dữ liệu người này không được lẫn sang người kia. */
+  function mine() { var s = stored(); return !!(LMS.me && s && s.user.id === LMS.me.id && LSraw.getItem("lms-owner") === LMS.me.id); }
+  /** Tab cũ còn mở sau khi máy đã sang tài khoản khác: bản nháp ghi vào ngăn riêng của chủ cũ, lần sau họ đăng nhập sẽ có lại. */
+  function aside(k, v) {
+    var o = LSraw.getItem("lms-owner"); if (!o || o === LMS.me.id || !synced(k)) return false;
+    if (!/draft/.test(k) && k.indexOf(LMS.identity.id) < 0) return true;
+    var pre = "lms-stash|" + LMS.me.id + "|", d = readMap(pre + "lms-dirty"); d[k] = 1; setJson(pre + "lms-dirty", d);
+    if (v == null) rawDel.call(LSraw, pre + k); else rawSet.call(LSraw, pre + k, v); return true;
+  }
   function patchStorage() {
     if (LMS.staff) return;
-    P.setItem = function (k, v) { var same = this === LSraw && LSraw.getItem(k) === String(v); rawSet.call(this, k, v); if (this === LSraw && !same && synced(k)) mark(k); };
-    P.removeItem = function (k) { var had = this === LSraw && LSraw.getItem(k) != null; rawDel.call(this, k); if (had && synced(k)) mark(k); };
+    P.setItem = function (k, v) { if (this === LSraw && aside(k, v)) return; var same = this === LSraw && LSraw.getItem(k) === String(v); rawSet.call(this, k, v); if (this === LSraw && !same && synced(k)) mark(k); };
+    P.removeItem = function (k) { if (this === LSraw && aside(k, null)) return; var had = this === LSraw && LSraw.getItem(k) != null; rawDel.call(this, k); if (had && synced(k)) mark(k); };
   }
   function rename(from, to) { var v = LSraw.getItem(from); rawDel.call(LSraw, from); rawSet.call(LSraw, to, v); }
   function allKeys() { return Object.keys(LSraw); }
@@ -199,6 +261,7 @@
     for (;;) {
       var r = await sb.from("client_state").select("key,value,version,updated_at").gt("updated_at", last).order("updated_at").limit(200);
       if (r.error) throw err("Chưa lấy được tiến độ từ tài khoản.");
+      if (!mine()) return;
       r.data.forEach(function (x) { if (!d[x.key] && ver[x.key] !== x.version) { if (x.value == null) rawDel.call(LSraw, x.key); else rawSet.call(LSraw, x.key, x.value); ver[x.key] = x.version; } last = x.updated_at; });
       if (r.data.length < 200) break;
     }
@@ -208,10 +271,10 @@
   function schedule() { if (!pushT) pushT = setTimeout(function () { pushT = null; push(); }, 3000); }
   function push() { if (!pushing) pushing = doPush().finally(function () { pushing = null; }); return pushing; }
   async function doPush() {
-    if (LMS.staff) return;
+    if (LMS.staff || !mine()) return;
     var d = dirty(), keys = Object.keys(d);
     for (var i = 0; i < keys.length; i++) {
-      var k = keys[i], v = LSraw.getItem(k), ver = readMap("lms-ver"), r; if (k === conflictKey) continue;
+      var k = keys[i], v = LSraw.getItem(k), ver = readMap("lms-ver"), r; if (k === conflictKey) continue; if (!mine()) return;
       try { r = await rpc("save_state", { p_key: k, p_value: v, p_base: ver[k] || 0, p_force: false }); } catch (e) { if (e.network) setTimeout(schedule, 20000); else console.warn("[LMS] chưa lưu được", k, e.message); return; }
       if (!r.ok) {
         var m = /history/.test(k) ? mergeHistory(r.value, v) : null;
@@ -240,7 +303,7 @@
   }
   function settle(k, v) { var ver = readMap("lms-ver"), d = dirty(); ver[k] = v; delete d[k]; setJson("lms-ver", ver); setJson("lms-dirty", d); conflictKey = conflictData = null; }
   function flushOnLeave() {
-    if (LMS.staff) return; var t; try { t = JSON.parse(LSraw.getItem("lms-auth")).access_token; } catch (e) { return; }
+    if (LMS.staff || !mine()) return; var t; try { t = JSON.parse(LSraw.getItem("lms-auth")).access_token; } catch (e) { return; }
     var ver = readMap("lms-ver"), left = 60000;
     Object.keys(dirty()).forEach(function (k) {
       var b = JSON.stringify({ p_key: k, p_value: LSraw.getItem(k), p_base: ver[k] || 0, p_force: false }); if (b.length > left || k === conflictKey) return; left -= b.length;
@@ -267,5 +330,6 @@
     }); return n;
   }
 
-  var LMS = window.LMS = { on: false, staff: false, me: null, identity: null, sb: sb, rpc: rpc, boot: boot, bind: bind, submit: submit, submitted: submitted, failed: failed, merge: merge, reload: reload, track: track, notice: notice, push: push, claimDevice: claimDevice, legacy: legacy, importLegacy: importLegacy, root: ROOT, err: err };
+  var LMS = window.LMS = { on: false, staff: false, me: null, user: null, identity: null, sb: sb, rpc: rpc, openSession: openSession, loadMe: loadMe, onAuth: onAuth, resync: resync, login: toLogin, logout: logout, boot: boot, bind: bind, submit: submit, submitted: submitted, failed: failed, merge: merge, reload: reload, track: track, notice: notice, push: push, claimDevice: claimDevice, legacy: legacy, importLegacy: importLegacy, root: ROOT, err: err };
+  listen();
 })();

@@ -1,5 +1,5 @@
 // Dữ liệu dùng chung của trang quản lý. Quyền thật nằm ở máy chủ; ở đây chỉ ẩn những gì không dùng được.
-import { LMS, all, h, chip } from './ui.js?v=20261222t';
+import { LMS, all, h, chip } from './ui.js?v=20261225b';
 export const S = { me: null, classes: [], students: new Map(), enr: [], ex: new Map(), mods: [], courses: [] };
 export const PERM = [['students', 'Thêm, sửa, chuyển học sinh'], ['codes', 'Tạo và thu hồi mã kích hoạt'], ['access', 'Cấu hình khóa học của lớp'], ['assignments', 'Giao bài'], ['submissions', 'Xem bài đã nộp'], ['grade_translation', 'Chấm bài dịch'], ['grade_writing', 'Chữa Writing'], ['return', 'Trả bài'], ['export', 'Xuất Word, Excel'], ['reports', 'Xem báo cáo lớp']];
 export const isAdmin = () => S.me.admin;

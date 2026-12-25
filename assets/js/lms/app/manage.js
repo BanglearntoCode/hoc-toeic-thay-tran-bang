@@ -1,11 +1,11 @@
 // Khung trang quản lý cho Admin và giáo viên: kiểm tra phiên, xác thực hai lớp, menu, chuyển trang.
-import { LMS, sb, h, btn, session, logout, ROOT, ERR, run } from './ui.js?v=20261222t';
-import { S, loadBase, can, isAdmin } from './core.js?v=20261222t';
-import * as P from './people.js?v=20261225a';
-import * as W from './work.js?v=20261225a';
-import * as G from './grade.js?v=20261222t';
-import * as V from './hp10.js?v=20261225a';
-import * as Y from './system.js?v=20261222t';
+import { LMS, sb, h, btn, session, logout, account, ROOT, ERR, run } from './ui.js?v=20261225b';
+import { S, loadBase, can, isAdmin } from './core.js?v=20261225b';
+import * as P from './people.js?v=20261225b';
+import * as W from './work.js?v=20261225b';
+import * as G from './grade.js?v=20261225b';
+import * as V from './hp10.js?v=20261225b';
+import * as Y from './system.js?v=20261225b';
 const app = document.getElementById('app'), A = isAdmin, any = () => true;
 const MENU = [
   ['TỔNG QUAN', [['tong-quan', 'Dashboard', any, W.overview], ['truc-tiep', 'Hoạt động trực tiếp', any, W.live], ['thong-bao', 'Thông báo', any, Y.notices]]],
@@ -27,7 +27,7 @@ async function draw() {
 }
 function shell() {
   const side = h('aside', { class: 'side', id: 'side' }, h('a', { class: 'brand', href: './' }, 'Học TIẾNG ANH cùng thầy Trần Bằng'), h('nav', { 'aria-label': 'Quản lý' }, MENU.map(([t, l]) => { const on = l.filter((p) => p[2]()); return on.length ? [h('h3', {}, t), on.map((p) => h('a', { href: '#' + p[0] }, p[1]))] : null; })));
-  app.replaceChildren(h('div', { class: 'shell' }, side, h('div', { class: 'main' }, h('header', { class: 'bar-top' }, h('div', { class: 'row' }, btn('Menu', () => side.classList.toggle('open'), 'sm menu-btn'), h('h1', { id: 'title', style: 'font-size:1.2rem' })), h('div', { class: 'row' }, h('span', { class: 'muted small' }, S.me.teacher && !S.me.admin ? S.me.teacher.name : S.me.name || S.me.email), btn('Đăng xuất', logout, 'sm'))), h('main', { class: 'view', id: 'view' }))));
+  app.replaceChildren(h('div', { class: 'shell' }, side, h('div', { class: 'main' }, h('header', { class: 'bar-top' }, h('div', { class: 'row' }, btn('Menu', () => side.classList.toggle('open'), 'sm menu-btn'), h('h1', { id: 'title', style: 'font-size:1.2rem' })), account()), h('main', { class: 'view', id: 'view' }))));
   document.addEventListener('click', (e) => { if (side.classList.contains('open') && !side.contains(e.target) && !e.target.closest('.menu-btn')) side.classList.remove('open'); });
   let last = ''; addEventListener('hashchange', async () => { const k = location.hash.split('/')[0]; if (k !== last) { last = k; scrollTo(0, 0); } await loadBase().catch(() => {}); draw(); }); addEventListener('lms-draw', () => loadBase().then(draw, draw));
 }

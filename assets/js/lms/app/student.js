@@ -1,5 +1,5 @@
-import { LMS, sb, rpc, h, btn, chip, empty, toast, run, dialog, all, dt, day, dur, n1, score, subChip, table, session, logout, ROOT, ERR, download } from './ui.js?v=20261222t';
-import { writingView, downloadWriting } from './writing.js?v=20261222t';
+import { LMS, sb, rpc, h, btn, chip, empty, toast, run, dialog, all, dt, day, dur, n1, score, subChip, table, session, logout, account, ROOT, ERR, download } from './ui.js?v=20261225b';
+import { writingView, downloadWriting } from './writing.js?v=20261225b';
 const app = document.getElementById('app'); let me, D = {};
 if (!window.LMS_CONFIG.ENABLED) location.replace(ROOT + 'dang-nhap.html'); else main().catch((e) => { console.error(e); app.replaceChildren(h('div', { class: 'page' }, ERR(e))); });
 
@@ -11,7 +11,7 @@ async function main() {
   LMS.identity = { id: 'lms-' + me.student.id, name: me.student.name, className: ok ? ok.name : 'Tự học' }; LMS.claimDevice(me.id);
   await load(); window.addEventListener('hashchange', draw); draw(); offerLegacy();
 }
-const topbar = () => h('header', { class: 'top' }, h('div', {}, h('a', { class: 'brand', href: './' }, 'Học TIẾNG ANH cùng thầy Trần Bằng'), h('div', { class: 'row' }, h('span', { class: 'muted small' }, me.student?.name || me.name || me.email), btn('Đăng xuất', logout, 'sm'))));
+const topbar = () => h('header', { class: 'top' }, h('div', {}, h('a', { class: 'brand', href: './' }, 'Học TIẾNG ANH cùng thầy Trần Bằng'), account()));
 
 // ---------- Kích hoạt ----------
 function codeForm(done) {
@@ -22,8 +22,8 @@ function codeForm(done) {
 function activated() { toast('Kích hoạt thành công.'); setTimeout(() => { history.replaceState(null, '', '#khoa-hoc'); location.reload(); }, 700); }
 function activation() {
   const locked = me.status === 'locked' || (me.student && me.student.status !== 'active');
-  app.replaceChildren(topbar(), h('main', { class: 'page', style: 'max-width:560px' }, locked ? h('div', { class: 'card stack' }, h('h1', {}, 'Tài khoản đang bị khóa'), h('p', {}, 'Kết quả học của em vẫn được giữ. Em liên hệ thầy để được mở lại.'))
-    : h('div', { class: 'card stack' }, h('h1', {}, 'Kích hoạt khóa học'), h('p', {}, 'Em đang đăng nhập bằng ', h('b', {}, me.email || me.name), '. Nhập mã thầy gửi để mở khóa học. Những lần sau em chỉ cần đăng nhập đúng tài khoản này, trên máy nào cũng được.'), codeForm(activated), h('p', { class: 'muted small' }, 'Chưa có mã kích hoạt? Liên hệ giáo viên. Nếu em đăng nhập nhầm tài khoản, bấm Đăng xuất rồi chọn lại.'))));
+  app.replaceChildren(topbar(), h('main', { class: 'page', style: 'max-width:560px' }, locked ? h('div', { class: 'card stack' }, h('h1', {}, 'Tài khoản đang bị khóa'), h('p', {}, 'Kết quả học của em vẫn được giữ. Em liên hệ thầy để được mở lại.'), h('div', { class: 'row' }, btn('Đăng xuất', logout, 'sm')))
+    : h('div', { class: 'card stack' }, h('h1', {}, 'Kích hoạt khóa học'), h('p', {}, 'Em đang đăng nhập bằng ', h('b', {}, me.email || me.name), '. Nhập mã thầy gửi để mở khóa học. Những lần sau em chỉ cần đăng nhập đúng tài khoản này, trên máy nào cũng được.'), codeForm(activated), h('p', { class: 'muted small' }, 'Chưa có mã kích hoạt? Liên hệ giáo viên. Nếu em đăng nhập nhầm tài khoản, bấm Đăng xuất rồi chọn lại.'), h('div', { class: 'row' }, btn('Đăng xuất', logout, 'sm')))));
 }
 
 // ---------- Dữ liệu ----------
@@ -40,9 +40,10 @@ const link = (x, t = 'Làm bài') => h('a', { class: 'btn sm main', href: x.url 
 // ---------- Trang ----------
 const TABS = [['tong-quan', 'Trang học tập'], ['bai-tap', 'Bài tập'], ['khoa-hoc', 'Khóa học'], ['ket-qua', 'Kết quả'], ['thong-bao', 'Thông báo'], ['tai-khoan', 'Tài khoản']];
 function draw() {
-  const cur = TABS.some((t) => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'tong-quan', unread = D.noti.filter((n) => !n.read_at).length;
+  const at = location.hash.slice(1), cur = TABS.some((t) => t[0] === at) ? at : 'tong-quan', unread = D.noti.filter((n) => !n.read_at).length;
   app.replaceChildren(topbar(), h('main', { class: 'page' }, h('div', {}, h('h1', {}, `Xin chào, ${me.student.name}!`), h('p', { class: 'muted' }, `Mã học sinh ${me.student.code}. `, me.student.classes.length ? 'Lớp: ' + me.student.classes.map((c) => c.name + (c.ok ? '' : ' (chưa mở hoặc đã hết hạn)')).join(', ') : 'Em chưa ở lớp nào.')),
     h('nav', { class: 'tabs', 'aria-label': 'Góc học tập' }, TABS.map(([id, t]) => h('a', { href: '#' + id, 'aria-current': id === cur ? 'page' : null }, t, id === 'thong-bao' && unread ? ` (${unread})` : ''))), VIEW[cur]()));
+  if (at === 'tien-do') document.getElementById('tien-do').scrollIntoView();
 }
 const asgCard = (a) => h('article', { class: 'card stack' }, h('div', { class: 'row between' }, h('h2', {}, a.title), a.finished ? chip('Đã nộp đủ', 'ok') : a.overdue ? chip('Quá hạn', 'bad') : chip(`${a.done}/${a.list.length} bài`, 'warn')),
   h('p', { class: 'muted small' }, a.due_at ? 'Hạn nộp ' + dt(a.due_at) + (a.allow_late ? ', có nhận nộp muộn. ' : '. ') : 'Không đặt hạn. ', a.max_attempts ? `Tối đa ${a.max_attempts} lần làm. ` : '', a.time_limit_min ? `Giới hạn ${a.time_limit_min} phút. ` : '', a.status === 'closed' ? 'Nhiệm vụ đã đóng.' : ''), a.note ? h('p', { class: 'pre' }, a.note) : null,
@@ -57,7 +58,7 @@ const VIEW = {
       h('h2', {}, 'Bài tập sắp đến hạn'), open.length ? open.slice(0, 3).map(asgCard) : h('div', { class: 'card' }, empty('Hiện không có bài tập nào phải nộp.')),
       wip.length ? [h('h2', {}, 'Tiếp tục học'), h('div', { class: 'card' }, wip.slice(0, 5).map((x) => h('div', { class: 'todo' }, h('div', {}, h('b', {}, x.title), h('p', { class: 'muted small' }, modOf(x.id))), link(x, 'Làm tiếp'))))] : null,
       back.length ? [h('h2', {}, 'Bài vừa được chữa'), subTable(back.slice(0, 5))] : null, h('h2', {}, 'Kết quả gần đây'), subTable(D.subs.slice(0, 5)),
-      h('h2', {}, 'Tiến độ'), h('div', { class: 'card stack' }, prog.length ? prog.map((p) => h('div', {}, h('div', { class: 'row between' }, h('b', {}, p.c.title), h('span', { class: 'num muted' }, `${p.d}/${p.n} bài`)), h('div', { class: 'bar' }, h('i', { style: `width:${p.d / p.n * 100}%` })))) : empty('Lớp của em chưa được mở khóa học nào.')));
+      h('h2', { id: 'tien-do' }, 'Tiến độ'), h('div', { class: 'card stack' }, prog.length ? prog.map((p) => h('div', {}, h('div', { class: 'row between' }, h('b', {}, p.c.title), h('span', { class: 'num muted' }, `${p.d}/${p.n} bài`)), h('div', { class: 'bar' }, h('i', { style: `width:${p.d / p.n * 100}%` })))) : empty('Lớp của em chưa được mở khóa học nào.')));
   },
   'bai-tap': () => h('div', { class: 'stack' }, D.asg.length ? D.asg.map(asgCard) : h('div', { class: 'card' }, empty('Thầy chưa giao bài nào.'))),
   'khoa-hoc': () => h('div', { class: 'stack' }, D.courses.map((c) => h('section', { class: 'card' }, h('h2', {}, c.title), D.mods.filter((m) => m.course_id === c.id).map((m) => { const xs = [...D.ex.values()].filter((x) => x.module_id === m.id).sort((a, b) => a.ord - b.ord), open = xs.filter((x) => x.open); if (!xs.length) return null;

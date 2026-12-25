@@ -1,6 +1,6 @@
 // Trợ lý AI, đồng bộ Sheets, tự động hóa, nhật ký, cài đặt, trạng thái hệ thống, nhập điểm cũ, tài khoản đăng nhập.
-import { LMS, rpc, sb, h, btn, chip, table, run, toast, dialog, formDialog, confirmBox, all, dt, n1, download, empty, logout, copy, field, today } from './ui.js?v=20261222t';
-import { S, isAdmin, PERM, clsName, stu, exo } from './core.js?v=20261222t';
+import { LMS, rpc, sb, h, btn, chip, table, run, toast, dialog, formDialog, confirmBox, all, dt, n1, download, empty, logout, copy, field, today } from './ui.js?v=20261225b';
+import { S, isAdmin, PERM, clsName, stu, exo } from './core.js?v=20261225b';
 import { readXlsx, readCsv, writeXlsx } from '../lib/xlsx.mjs?v=20261222t';
 const redraw = () => window.dispatchEvent(new Event('lms-draw')), settings = async () => Object.fromEntries((await all('settings')).map((x) => [x.key, x.value])), set = (k, v, ok = 'Đã lưu.') => run(null, async () => { await rpc('save_setting', { p_key: k, p_value: v }); redraw(); }, ok);
 const stats = (o) => h('div', { class: 'cards' }, o.map(([t, v]) => h('div', { class: 'stat' }, h('b', {}, v ?? 0), h('span', {}, t))));
