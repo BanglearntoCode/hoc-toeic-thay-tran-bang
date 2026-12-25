@@ -158,3 +158,21 @@ test('25 tệp hiệu đính: chạy thử không ghi, mở đề đã xác minh
   const y = await call(w.admin, 'admin_exam', { p_exercise: B4 }), q9 = y.content.sections.flatMap((s) => s.questions).find((q) => q.number === 9); assert.equal(y.key.answers[q9.id].source, 'Câu biên soạn bổ sung');
   assert.equal((await call(w.admin, 'admin_save', { p_exercise: B4, p_base: 2, p: { questions: [fix(9)] } })).valid, true); await call(w.admin, 'admin_open', { p_exercise: B4, p_open: true }); const t = await taken(S.c, B4); assert.equal(qs(t.res).find((q) => q.number === 9).source, 'Câu biên soạn bổ sung'); assert.equal(t.v.sections.flatMap((s) => s.questions).some((q) => q.source), false);
 });
+test('26 làm thử: chỉ Admin và giáo viên phụ trách, không lộ đáp án trước khi chấm, không ghi gì', async () => {
+  const state = () => sql(`select (select md5(coalesce(string_agg(x::text, '|' order by x::text), '')) from public.submissions x) || (select md5(coalesce(string_agg(x::text, '|' order by x::text), '')) from private.hp10_sessions x) || (select md5(coalesce(string_agg(x::text, '|' order by x::text), '')) from private.hp10_progress x) || (select count(*) || ',' from public.attempts) || (select count(*) || ',' from public.submission_details) || (select count(*) || ',' from public.sync_jobs) || (select count(*) from public.students)`), before_ = state();
+  assert.equal(await call(w.admin, 'try_open'), true); assert.equal(await call(w.t1, 'try_open'), true);                                       // gv1 vừa được phân công lớp chung ở bài 21
+  for (const u of [w.t2, S.c, S.a, w.new1]) { assert.equal(await call(u, 'try_open'), false); denied(await rpc(u.token, 'hp10_try', { p_exercise: A1 })); denied(await rpc(u.token, 'hp10_try', { p_type: 'grammar_vocab', p_lot: 1 })); denied(await rpc(u.token, 'hp10_try_grade', { p_exercise: A1, p_stamp: 'x', p_answers: {} })); }
+  denied(await rpc(ANON, 'hp10_try_open')); denied(await rpc(ANON, 'hp10_try', { p_exercise: A1 })); denied(await rpc(w.admin.token, 'hp10_try_ok'));
+  const v = await call(w.t1, 'try', { p_exercise: B1 }); clean(v); assert.deepEqual([v.trial, v.kind, v.total, qs(v).length], [true, 'exam', 40, 40]);
+  const r = await call(w.t1, 'try_grade', { p_exercise: B1, p_stamp: v.stamp, p_answers: { ...key(v, 3), [qs(v)[39].id]: null } }); assert.deepEqual([r.correct, r.blank, r.score], [36, 1, 90]); assert.ok(qs(r).every((q) => q.correct && q.explanation));
+  const l = await call(w.admin, 'try', { p_type: 'reading', p_lot: 1 }); clean(l); const g = await call(w.admin, 'try_grade', { p_type: 'reading', p_lot: 1, p_stamp: l.stamp, p_answers: key(l) }); assert.deepEqual([g.correct, g.score, g.kind], [l.total, null, 'practice']);
+  denied(await rpc(w.admin.token, 'hp10_try', { p_type: 'reading', p_lot: 999 })); denied(await rpc(w.admin.token, 'hp10_try', {})); denied(await rpc(w.admin.token, 'hp10_try_grade', { p_exercise: B1, p_stamp: 'cu', p_answers: {} }), 'đề đã đổi'); denied(await rpc(w.admin.token, 'hp10_try_grade', { p_exercise: B1, p_stamp: v.stamp, p_answers: { la: 'A' } }));
+  await call(w.admin, 'admin_open', { p_exercise: A2, p_open: false }); denied(await rpc(w.admin.token, 'hp10_try', { p_exercise: A2 }), 'đề đang đóng'); await call(w.admin, 'admin_open', { p_exercise: A2, p_open: true });
+  assert.equal(state(), before_, 'làm thử không được thay đổi dữ liệu');
+  assert.equal(sql(`select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where p.proname like 'hp10\\_try%' and p.provolatile = 'v'`), '0');
+});
+test('27 gỡ phần làm thử không ảnh hưởng khóa học', async () => {
+  const file = (f) => sql(readFileSync(new URL('../' + f, import.meta.url), 'utf8')); file('rollback-vao10-lam-thu.sql'); sql(`notify pgrst, 'reload schema'`); await new Promise((r) => setTimeout(r, 800));
+  denied(await rpc(w.admin.token, 'hp10_try_open')); assert.equal((await call(w.admin, 'overview')).staff, true); await call(S.c, 'overview');
+  file('migrations/20261225160000_hp10_try.sql'); sql(`notify pgrst, 'reload schema'`); await new Promise((r) => setTimeout(r, 800)); assert.equal(await call(w.admin, 'try_open'), true);
+});
