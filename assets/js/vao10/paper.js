@@ -50,7 +50,7 @@ export function paper(d, o) {
         o.review && !note ? null : h("button", { type: "button", class: "v-mini", "aria-expanded": String(!!note), onclick: (e) => { noteBox.hidden = !noteBox.hidden; e.currentTarget.setAttribute("aria-expanded", String(!noteBox.hidden)); if (!noteBox.hidden) area.focus(); } }, "Ghi chú")),
       q.stem ? text("q:" + q.id, q.stem) : null,
       h("div", { class: "v-opts" + (Object.values(q.options).every((t) => t.replace(/<\/?u>/g, "").length <= 18) ? " is-short" : ""), role: "radiogroup", "aria-label": `Phương án câu ${no}` }, Object.entries(q.options).sort((a, b) => a[0].localeCompare(b[0])).map(opt)), noteBox,
-      o.review ? h("div", { class: "v-why" }, h("h4", {}, `Đáp án ${q.correct}`), (q.explanation || []).map((t) => h("p", {}, rich(t))),
+      o.review ? h("div", { class: "v-why" }, h("h4", {}, `Đáp án ${q.correct}`), q.source ? h("p", { class: "v-sub" }, q.source) : null, (q.explanation || []).map((t) => h("p", {}, rich(t))),
         (q.vocab || []).length ? h("dl", { class: "v-vocab" }, h("dt", { class: "v-vocab-h" }, "Từ vựng"), q.vocab.map((v) => h("dd", {}, h("b", {}, v.word), v.ipa ? ` /${String(v.ipa).replace(/^\/|\/$/g, "")}/` : "", v.meaning ? ": " + v.meaning : ""))) : null) : null);
     if (o.review) area.readOnly = true; return card;
   }

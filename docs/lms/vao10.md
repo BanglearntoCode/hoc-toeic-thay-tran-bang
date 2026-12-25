@@ -27,6 +27,17 @@ Làm đúng thứ tự. Bước 1 đến 3 làm trước khi gộp pull request 
 
 Nhập lại nhiều lần không nhân đôi. Đề không đổi thì bỏ qua, đề có nguồn mới thì thành phiên bản mới, đề Admin đã sửa thì không bị ghi đè trừ khi thêm `--force`. Cả lô nằm trong một giao dịch, lỗi giữa chừng thì không ghi gì.
 
+## Hiệu đính theo tệp
+
+Khi sửa nhiều đề một lúc, đặt các sửa đổi trong một tệp JSON ngoài kho mã (tệp có nội dung đề, không commit):
+
+```
+npm run vao10:review -- ~/hieu-dinh.json          # chạy thử rồi hủy giao dịch
+npm run vao10:review -- ~/hieu-dinh.json --run    # ghi thật
+```
+
+Mỗi đề thành một phiên bản mới, nhãn "Hiệu đính theo tệp" trong lịch sử. Đề đã được sửa sau lần nhập thì bỏ qua, và lần nhập gói sau cũng không ghi đè. Câu biên soạn thêm có trường `source` (hiện trên màn hình duyệt và khi chữa bài) cùng một cảnh báo chờ duyệt, nên đề vẫn khóa tới khi Admin duyệt.
+
 ## Duyệt đề
 
 Đề chỉ thi được khi đủ 40 câu hợp lệ và không còn cảnh báo. Đề khác hiện "Đang rà soát" và không thi, không giao được. Trong phần luyện, câu có cảnh báo bị loại; với ba dạng có văn bản, một câu lỗi thì cả văn bản bị loại.

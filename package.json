@@ -15,6 +15,7 @@
     "vao10:check": "node tools/lms/import-hp10.mjs",
     "vao10:import:dry-run": "node tools/lms/import-hp10.mjs --dry-run",
     "vao10:import": "node tools/lms/import-hp10.mjs --run",
+    "vao10:review": "node tools/lms/import-hp10.mjs --review",
     "lms:test": "bash supabase/tests/run.sh",
     "lms:test:ui": "bash supabase/tests/run-ui.sh",
     "lms:build": "node tools/lms/sync-graders.mjs && node tools/lms/build-apps-script.mjs",

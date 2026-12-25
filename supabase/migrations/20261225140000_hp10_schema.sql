@@ -7,7 +7,7 @@ alter table public.exercises add constraint exercises_kind_check check (kind in 
 alter table public.classes add column code text check (code ~ '^[A-Z0-9_]{3,30}$');
 create unique index classes_code on public.classes (code) where code is not null;
 
-insert into public.courses (id, title, ord) values ('vao10', 'Ôn thi vào 10 Hải Phòng', 6) on conflict (id) do nothing;
+insert into public.courses (id, title, ord) values ('vao10', 'Ôn thi Tiếng Anh vào 10 Hải Phòng', 6) on conflict (id) do nothing;
 insert into public.course_modules (id, course_id, title, ord) values ('vao10', 'vao10', 'Luyện đề vào 10', 30) on conflict (id) do nothing;
 
 create table private.hp10_exams (
@@ -19,7 +19,7 @@ create table private.hp10_exams (
 -- Mỗi lần nhập hoặc sửa là một phiên bản mới. Bài đã làm luôn chấm và xem lại theo phiên bản lúc bắt đầu.
 create table private.hp10_versions (
   exercise_id text not null references private.hp10_exams(exercise_id) deferrable initially deferred, version int not null,
-  content jsonb not null, key jsonb not null, sha256 text not null default '', origin text not null check (origin in ('import','admin')),
+  content jsonb not null, key jsonb not null, sha256 text not null default '', origin text not null check (origin in ('import','admin','review')),
   note text not null default '', created_by uuid references public.profiles(id) on delete set null, created_at timestamptz not null default now(),
   primary key (exercise_id, version)
 );

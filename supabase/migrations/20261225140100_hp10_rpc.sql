@@ -56,7 +56,7 @@ end $$;
 create function app.hp10_render(s private.hp10_sessions, p_key boolean) returns jsonb language sql stable security definer set search_path = '' as $$
   with ids as (select id, n from unnest(s.question_ids) with ordinality u(id, n)),
   v as (select r.*, e as ex from private.hp10_versions r join private.hp10_exams e using (exercise_id) where r.version = (s.versions->>r.exercise_id)::int),
-  q as (select v.exercise_id, v.ex, sec.v - 'questions' sec, sec.n sn, ids.n, x.v || case when p_key then jsonb_build_object('correct', v.key->'answers'->ids.id->'correct', 'explanation', v.key->'answers'->ids.id->'explanation', 'vocab', coalesce(v.key->'vocab'->ids.id, '[]')) else '{}' end
+  q as (select v.exercise_id, v.ex, sec.v - 'questions' sec, sec.n sn, ids.n, x.v || case when p_key then jsonb_build_object('correct', v.key->'answers'->ids.id->'correct', 'explanation', v.key->'answers'->ids.id->'explanation', 'vocab', coalesce(v.key->'vocab'->ids.id, '[]'), 'source', v.key->'answers'->ids.id->'source') else '{}' end
       || case when s.kind = 'practice' then jsonb_build_object('from', app.hp10_label(v.ex) || ', câu ' || (x.v->>'number')) else '{}' end q,
       case when p_key then coalesce(v.key->'passage_notes'->(sec.v->>'type'), '[]') end notes
     from v, jsonb_array_elements(v.content->'sections') with ordinality sec(v, n), jsonb_array_elements(sec.v->'questions') x(v), ids where ids.id = x.v->>'id'),
@@ -210,7 +210,7 @@ create function public.hp10_link_class(p_class uuid default null) returns uuid l
 declare c uuid := coalesce(p_class, app.hp10_class());
 begin
   perform app.need(app.is_admin()); perform pg_advisory_xact_lock(hashtextextended('hp10-class', 0)); c := coalesce(p_class, app.hp10_class());
-  if c is null then c := public.save_class(jsonb_build_object('name', 'Ôn thi vào 10 Hải Phòng', 'program', 'Ôn thi vào 10')); end if;
+  if c is null then c := public.save_class(jsonb_build_object('name', 'Ôn thi vào 10 Hải Phòng', 'program', 'Ôn thi Tiếng Anh vào 10 Hải Phòng')); end if;
   perform app.need(exists (select 1 from public.classes where id = c and status <> 'archived'), 'Không có lớp này hoặc lớp đã lưu trữ.');
   update public.classes set code = null where code = 'VAO10_HP' and id <> c; update public.classes set code = 'VAO10_HP', updated_at = now() where id = c;
   insert into public.access_rules (class_id, scope_type, scope_id, mode, created_by) select c, 'course', 'vao10', 'open', auth.uid() where not exists (select 1 from public.access_rules where class_id = c and (scope_type = 'all' or scope_id = 'vao10'));
@@ -229,11 +229,11 @@ declare e private.hp10_exams; begin perform app.need(app.is_admin()); select * i
     'original', (select jsonb_build_object('content', content, 'key', key) from private.hp10_versions v where v.exercise_id = e.exercise_id and origin = 'import' order by version desc limit 1),
     'versions', (select jsonb_agg(jsonb_build_object('version', v.version, 'origin', v.origin, 'note', v.note, 'at', v.created_at, 'by', p.display_name) order by v.version desc) from private.hp10_versions v left join public.profiles p on p.id = v.created_by where v.exercise_id = e.exercise_id),
     'matches', (select coalesce(jsonb_object_agg(question_id, l), '{}') from (select question_id, jsonb_agg(other_id) l from (select question_id, other_id from private.hp10_matches union select other_id, question_id from private.hp10_matches) m where question_id like p_exercise || '\_Q%' group by question_id) z)); end $$;
-/** Lưu bản duyệt thành phiên bản mới. p.questions: [{number, type, stem, options, correct, explanation[], review[]}], p.passages: {dạng: [đoạn]}. */
-create function public.hp10_admin_save(p_exercise text, p_base int, p jsonb, p_note text default '') returns jsonb language plpgsql security definer set search_path = '' as $$
+/** Áp bản sửa thành phiên bản mới (origin admin: Admin sửa trên web; review: hiệu đính theo tệp). p.questions: [{number, type, stem, options, correct, explanation[], review[], source}], p.passages: {dạng: [đoạn]}. */
+create function app.hp10_patch(p_exercise text, p_base int, p jsonb, p_note text, p_origin text) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare e private.hp10_exams; v private.hp10_versions; c jsonb; k jsonb; q jsonb; id_ text; ty text; body jsonb;
 begin
-  perform app.need(app.is_admin()); select * into e from private.hp10_exams where exercise_id = p_exercise for update; perform app.need(found, 'Không có đề này.');
+  select * into e from private.hp10_exams where exercise_id = p_exercise for update; perform app.need(found, 'Không có đề này.');
   perform app.need(e.version = p_base, 'Đề vừa được sửa ở nơi khác. Hãy tải lại rồi sửa tiếp.');
   select * into v from private.hp10_versions where exercise_id = p_exercise and version = e.version; c := v.content; k := v.key;
   for q in select * from jsonb_array_elements(coalesce(p->'questions', '[]')) loop
@@ -245,15 +245,17 @@ begin
     body := jsonb_build_object('id', id_, 'number', (q->>'number')::int, 'stem', coalesce(q->>'stem', ''), 'options', q->'options');
     if not exists (select 1 from jsonb_array_elements(c->'sections') s where s->>'type' = ty) then c := jsonb_set(c, '{sections}', c->'sections' || jsonb_build_array(jsonb_build_object('type', ty, 'instruction', '', 'passage', '[]'::jsonb, 'questions', '[]'::jsonb))); end if;
     c := jsonb_set(c, '{sections}', (select jsonb_agg(jsonb_set(s.v, '{questions}', (select coalesce(jsonb_agg(z.x order by (z.x->>'number')::int), '[]') from (select x from jsonb_array_elements(s.v->'questions') x where x->>'id' <> id_ union all select body where s.v->>'type' = ty) z)) order by s.n) from jsonb_array_elements(c->'sections') with ordinality s(v, n)));
-    k := jsonb_set(k, array['answers', id_], coalesce(k->'answers'->id_, '{}') || jsonb_build_object('correct', q->>'correct', 'explanation', q->'explanation', 'review', coalesce(q->'review', '[]')));
+    k := jsonb_set(k, array['answers', id_], coalesce(k->'answers'->id_, '{}') || jsonb_build_object('correct', q->>'correct', 'explanation', q->'explanation', 'review', coalesce(q->'review', '[]')) || case when coalesce(q->>'source', '') <> '' then jsonb_build_object('source', left(q->>'source', 200)) else '{}' end);
     k := jsonb_set(k, '{missing}', (select coalesce(jsonb_agg(m), '[]') from jsonb_array_elements(coalesce(k->'missing', '[]')) m where (m->>'number')::int <> (q->>'number')::int));
   end loop;
   c := jsonb_set(c, '{sections}', (select jsonb_agg(case when p->'passages' ? (s.v->>'type') then jsonb_set(s.v, '{passage}', p->'passages'->(s.v->>'type')) else s.v end order by s.n) from jsonb_array_elements(c->'sections') with ordinality s(v, n) where jsonb_array_length(s.v->'questions') > 0));
-  insert into private.hp10_versions (exercise_id, version, content, key, origin, note, created_by) values (p_exercise, e.version + 1, c, k, 'admin', left(coalesce(p_note, ''), 500), auth.uid());
+  insert into private.hp10_versions (exercise_id, version, content, key, origin, note, created_by) values (p_exercise, e.version + 1, c, k, p_origin, left(coalesce(p_note, ''), 500), auth.uid());
   update private.hp10_exams set version = e.version + 1, reviewed_by = auth.uid(), reviewed_at = now() where exercise_id = p_exercise;
-  perform app.hp10_apply(p_exercise); perform app.hp10_lots(); perform app.audit('hp10.review', p_exercise, jsonb_build_object('version', e.version + 1, 'questions', (select jsonb_agg(x->'number') from jsonb_array_elements(coalesce(p->'questions', '[]')) x)));
+  perform app.hp10_apply(p_exercise); perform app.hp10_lots(); perform app.audit('hp10.review', p_exercise, jsonb_build_object('origin', p_origin, 'version', e.version + 1, 'questions', (select jsonb_agg(x->'number') from jsonb_array_elements(coalesce(p->'questions', '[]')) x)));
   select * into e from private.hp10_exams where exercise_id = p_exercise; return jsonb_build_object('version', e.version, 'valid', e.valid, 'problems', e.problems);
 end $$;
+create function public.hp10_admin_save(p_exercise text, p_base int, p jsonb, p_note text default '') returns jsonb language plpgsql security definer set search_path = '' as $$
+begin perform app.need(app.is_admin()); return app.hp10_patch(p_exercise, p_base, p, p_note, 'admin'); end $$;
 create function public.hp10_admin_open(p_exercise text, p_open boolean) returns void language plpgsql security definer set search_path = '' as $$
 declare e private.hp10_exams; begin perform app.need(app.is_admin()); select * into e from private.hp10_exams where exercise_id = p_exercise for update; perform app.need(found, 'Không có đề này.');
   perform app.need(not p_open or e.valid, 'Đề chưa đủ 40 câu hợp lệ hoặc còn cảnh báo.');
@@ -300,7 +302,7 @@ begin
         select * into cur from private.hp10_versions where exercise_id = x and version = e.version;
         select sha256 into last_sha from private.hp10_versions where exercise_id = x and origin = 'import' order by version desc limit 1;
         if last_sha = r->>'sha256' then same := same + 1; continue; end if;
-        if cur.origin = 'admin' and not p_force then kept := kept || to_jsonb(x); continue; end if;
+        if cur.origin <> 'import' and not p_force then kept := kept || to_jsonb(x); continue; end if;
         insert into private.hp10_versions (exercise_id, version, content, key, sha256, origin) values (x, e.version + 1, r->'content', r->'key', r->>'sha256', 'import');
         update private.hp10_exams set version = e.version + 1, opened = opened or (r->>'eligible')::boolean where exercise_id = x; changed := changed + 1;
       end if;
@@ -313,6 +315,28 @@ begin
     if p_dry then raise exception 'hp10-dry' using errcode = 'P0D01'; end if;
   exception when sqlstate 'P0D01' then null; end;
   delete from private.hp10_staging where batch = p_batch;
+  return res || jsonb_build_object('dry', p_dry);
+end $$;
+
+/** Hiệu đính theo tệp. p_rows: [{exercise_id, note, open, questions, passages}]. Đề đã có bản sửa sau lần nhập thì bỏ qua, nên chạy lại không nhân đôi. */
+create function public.svc_hp10_review(p_rows jsonb, p_dry boolean) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare r jsonb; e private.hp10_exams; o text; done jsonb := '[]'; skipped jsonb := '[]'; res jsonb;
+begin
+  perform pg_advisory_xact_lock(hashtextextended('hp10-import', 0));
+  begin
+    for r in select * from jsonb_array_elements(p_rows) loop
+      select * into e from private.hp10_exams where exercise_id = r->>'exercise_id' for update; perform app.need(found, 'Không có đề ' || coalesce(r->>'exercise_id', '?'));
+      select origin into o from private.hp10_versions where exercise_id = e.exercise_id and version = e.version;
+      if o <> 'import' then skipped := skipped || to_jsonb(e.exercise_id); continue; end if;
+      res := app.hp10_patch(e.exercise_id, e.version, r, r->>'note', 'review');
+      if (r->>'open')::boolean then
+        perform app.need((res->>'valid')::boolean, 'Chưa mở được ' || e.exercise_id || ': ' || (res->>'problems'));
+        update private.hp10_exams set opened = true where exercise_id = e.exercise_id; update public.exercises set active = true where id = e.exercise_id;
+      end if; done := done || jsonb_build_object('id', e.exercise_id, 'valid', res->'valid', 'problems', jsonb_array_length(res->'problems'));
+    end loop;
+    res := jsonb_build_object('done', done, 'skipped', skipped, 'usable', (select count(*) from private.hp10_questions where lot is not null), 'open', (select count(*) from private.hp10_exams where valid and opened));
+    if p_dry then raise exception 'hp10-dry' using errcode = 'P0D01'; end if;
+  exception when sqlstate 'P0D01' then null; end;
   return res || jsonb_build_object('dry', p_dry);
 end $$;
 
