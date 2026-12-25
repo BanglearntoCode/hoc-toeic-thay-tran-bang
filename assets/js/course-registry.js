@@ -72,16 +72,25 @@
         { id: "nghe-b1", label: "Luyện nghe B1", tab: "B1", soon: true },
         { id: "nghe-b2", label: "Luyện nghe B2", tab: "B2", soon: true }
       ]
+    },
+    {
+      id: "vao10", nav: "Vào 10", title: "Ôn thi vào 10 Hải Phòng", icon: "note", path: "vao10.html",
+      desc: "Luyện theo từng dạng câu hỏi, rồi làm trọn đề 60 phút.",
+      items: [
+        { id: "vao10-cd", label: "Luyện theo chuyên đề", path: "vao10.html#chuyen-de" },
+        { id: "vao10-de", label: "Luyện đề", path: "vao10.html#de" }
+      ]
     }
   ];
 
-  /* Năm đường vào chính: khu "Bắt đầu học" ở trang chủ (title, sub) và bảng chọn khóa học (label). Thứ tự cố định. */
+  /* Sáu đường vào chính: khu "Bắt đầu học" ở trang chủ (title, sub) và bảng chọn khóa học (label). Thứ tự cố định. */
   const ENTRIES = [
     { id: "grammar", icon: "grammar", title: "Ngữ pháp", sub: "25 chuyên đề", label: "25 chuyên đề ngữ pháp", path: "grammar.html" },
     { id: "tenses", icon: "clock", title: "Luyện 12 thì", sub: "12 buổi luyện tập", label: "Luyện tập 12 thì", path: "tenses.html" },
     { id: "toeic", icon: "target", title: "TOEIC", sub: "Listening & Reading", label: "Luyện đề TOEIC", path: "toeic.html" },
     { id: "ielts", icon: "academic", title: "IELTS", sub: "Listening · Reading · Writing", label: "Luyện IELTS", path: "ielts/index.html" },
-    { id: "nghe", icon: "headphones", title: "Luyện nghe", sub: "A1 – B2", label: "Luyện nghe A1–B2", path: "luyen-nghe/index.html" }
+    { id: "nghe", icon: "headphones", title: "Luyện nghe", sub: "A1 – B2", label: "Luyện nghe A1–B2", path: "luyen-nghe/index.html" },
+    { id: "vao10", icon: "note", title: "Ôn thi vào 10", sub: "Chuyên đề · Luyện đề", label: "Ôn thi vào 10 Hải Phòng", path: "vao10.html" }
   ];
 
   /* Trang dùng chung, không thuộc khóa nào */
@@ -126,6 +135,11 @@
       case "bai-tap.html": {
         const b = num(h, /^#[A-Za-z]+0*(\d+)$/) || num(q.get("buoi"), /^[A-Za-z]+0*(\d+)$/);
         return at(q.get("course") === "tenses" ? "tenses" : "grammar", b ? "Buổi " + b : "Bài tập");
+      }
+      case "vao10.html": {
+        const m = /^#(chuyen-de|de|lam|ket-qua)(\/.+)?$/.exec(h), k = m && m[1];
+        if (k === "lam" || k === "ket-qua") return at("vao10", k === "lam" ? "Làm bài" : "Kết quả");
+        return at(k === "de" ? "vao10-de" : "vao10-cd", m && m[2] ? (k === "de" ? "Đề thi" : "Dạng bài") : "", !(m && m[2]));
       }
       case "toeic.html": return at("toeic", "", true);
       case "toeic-part.html": {

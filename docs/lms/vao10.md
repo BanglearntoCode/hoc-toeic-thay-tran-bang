@@ -1,0 +1,68 @@
+# Khóa Ôn thi vào 10 Hải Phòng (90 đề)
+
+Học sinh vào `vao10.html`, có đúng hai mục: **Luyện theo chuyên đề** (8 dạng) và **Luyện đề** (Đề 01–40 là bộ A, Đề 41–90 là bộ B). Admin và giáo viên dùng mục **Ôn thi vào 10** trong trang quản lý.
+
+Toàn bộ dữ liệu nằm ở Supabase. Khóa này không gửi gì tới Google Sheets hay Apps Script: trigger `hp10_no_sheet` chặn ngay ở hàng đợi, và báo cáo tự động gửi email cũng bỏ qua khóa này.
+
+## Cài đặt trên hệ thống thật
+
+Làm đúng thứ tự. Bước 1 đến 3 làm trước khi gộp pull request để trang mới có sẵn dữ liệu.
+
+1. **Sao lưu** database, xem [backup-restore.md](backup-restore.md).
+2. **Migration.** `npm run lms:migrate:dry-run` phải liệt kê đúng hai tệp `20261225140000_hp10_schema` và `20261225140100_hp10_rpc`, rồi chạy `npm run lms:migrate`. Hoặc dán từng tệp trong `supabase/migrations/` vào SQL Editor, đúng thứ tự.
+3. **Nhập đề.** Giải nén gói đề ra ngoài thư mục website (ví dụ `~/hp10`, bên trong có `A/`, `B/`, `topics.json`). Khai báo trong `.env`, lấy khóa ở Supabase, Project Settings, API Keys:
+
+   ```
+   SUPABASE_URL=https://doxlfaagtwpewdifkcas.supabase.co
+   SUPABASE_SECRET_KEY=            # chỉ để trên máy của Admin, không commit, không đưa ra trình duyệt
+   ```
+   ```
+   npm run vao10:check -- ~/hp10            # chỉ kiểm tra trên máy
+   npm run vao10:import:dry-run -- ~/hp10   # chạy thử trên máy chủ rồi hủy giao dịch
+   npm run vao10:import -- ~/hp10           # ghi thật
+   ```
+4. **Gộp pull request** để GitHub Pages cập nhật website.
+5. **Lớp chung.** Trang quản lý, Ôn thi vào 10, Lớp chung: tạo lớp hoặc liên kết lớp có sẵn. Hệ thống không tự chuyển học sinh nào.
+6. **Giáo viên, học sinh.** Phân công giáo viên ở mục Giáo viên. Thêm từng em trong lớp hoặc nhập Excel/CSV ở Nhập danh sách học sinh. Mỗi em nhận một mã riêng dùng một lần, đã gắn sẵn lớp.
+
+Nhập lại nhiều lần không nhân đôi. Đề không đổi thì bỏ qua, đề có nguồn mới thì thành phiên bản mới, đề Admin đã sửa thì không bị ghi đè trừ khi thêm `--force`. Cả lô nằm trong một giao dịch, lỗi giữa chừng thì không ghi gì.
+
+## Duyệt đề
+
+Đề chỉ thi được khi đủ 40 câu hợp lệ và không còn cảnh báo. Đề khác hiện "Đang rà soát" và không thi, không giao được. Trong phần luyện, câu có cảnh báo bị loại; với ba dạng có văn bản, một câu lỗi thì cả văn bản bị loại.
+
+1. Mở Ôn thi vào 10, Duyệt đề, chọn đề. Bấm vào từng cảnh báo để tới đúng câu.
+2. Cột trái là bản nhập từ nguồn, cột phải là bản đang dùng. Sửa câu dẫn, phương án, đáp án, lời giải; câu thiếu có sẵn ô Thêm câu.
+3. Đánh dấu "Đã xử lý cảnh báo", ghi chú rồi Lưu phiên bản mới. Hệ thống lưu người duyệt và thời điểm.
+4. Bấm Mở đề cho học sinh thi.
+
+Bài đã nộp và bài đang làm luôn chấm theo phiên bản lúc bắt đầu. Nhãn "Trùng" chỉ cho biết câu dẫn và phương án giống nhau sau chuẩn hóa; bấm "So với…" để xem cả văn bản trước khi kết luận. Câu trùng vẫn nằm trong đề gốc, chỉ được xếp vào các lượt luyện khác nhau.
+
+## Quy tắc làm bài
+
+- Thi 60 phút theo giờ máy chủ, 0,25 điểm mỗi câu đúng. Câu trả lời lưu từng câu; mất mạng thì giữ trên máy rồi gửi lại. Hết giờ thì chốt theo bản đã lưu trên máy chủ, có 10 giây dung sai cho đường truyền.
+- Mỗi học sinh chỉ có một bài thi đang mở. Trong lúc thi, không hàm nào trả đáp án: luyện chuyên đề và xem lại bài cũ đều bị khóa tới khi nộp.
+- Điểm luyện chuyên đề lưu riêng, không vào bảng điểm.
+- Bài giao có lịch mở đáp án thì học sinh chỉ thấy điểm cho tới lịch đó. Ô "Giới hạn phút" của nhiệm vụ không đổi 60 phút của đề thi.
+
+## Kiểm tra sau khi đưa lên
+
+- [ ] Tài khoản học sinh trong lớp thấy đúng hai mục và 90 đề, đề chưa duyệt ghi "Đang rà soát".
+- [ ] Làm thử một đề, tải lại trang giữa chừng, nộp, xem lời giải.
+- [ ] Tài khoản ở lớp khác mở `vao10.html` thấy "Chưa mở được".
+- [ ] Giáo viên không phụ trách lớp này không mở được báo cáo.
+- [ ] Thu hồi quyền một em, em đó mất quyền ngay, em khác vẫn học bình thường.
+- [ ] Bảng `sync_jobs` không có dòng nào của khóa này:
+      `select count(*) from sync_jobs j join submissions s on s.id = j.submission_id join exercises x on x.id = s.exercise_id where x.kind = 'hp10';`
+- [ ] Mở thử một bài ngữ pháp, TOEIC, IELTS, luyện nghe.
+
+## Quay lại bản cũ
+
+- **Tạm dừng khóa:** Khóa học và quyền, lớp chung, khóa "Ôn thi vào 10". Không mất dữ liệu.
+- **Gỡ hẳn:** Revert pull request trước, rồi chạy [`supabase/rollback-vao10.sql`](../../supabase/rollback-vao10.sql) trong SQL Editor. Tệp này trả ba hàm dùng chung về bản cũ và bỏ các hàm của khóa. Lớp, học sinh, bài đã nộp và đề vẫn còn nguyên.
+
+## Dành cho người phát triển
+
+- Đề, đáp án, phiên bản: `private.hp10_exams`, `hp10_versions`, `hp10_questions`, `hp10_matches`. Bài làm: `private.hp10_sessions`, `hp10_progress`; bài thi đã nộp ghi vào `public.submissions` như mọi khóa khác.
+- Schema `private` không mở qua API. Trình duyệt chỉ gọi các hàm `hp10_*`, mỗi hàm tự kiểm tra quyền.
+- Kiểm thử dùng đề giả trong `supabase/tests/hp10-fixture.mjs`: `npm run lms:test`, `npm run lms:test:ui`. Không đưa gói đề thật vào repo.

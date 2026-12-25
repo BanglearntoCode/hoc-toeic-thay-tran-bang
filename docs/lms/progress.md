@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật 22/12/2026.
+Cập nhật 25/12/2026.
 
 | Phần | Mã nguồn | Dịch vụ thật |
 |---|---|---|
@@ -13,6 +13,7 @@ Cập nhật 22/12/2026.
 | Google Sheets | Xong, đang tắt | Đã nối địa chỉ Apps Script, chờ thầy bấm Bật |
 | Drive, PDF, Gmail | Xong, đang tắt | Chờ dự án Apps Script mới |
 | Claude chấm nháp | Xong, đang tắt | Chờ tạo lịch |
+| Khóa Ôn thi vào 10, 90 đề | Xong | Chưa cài. Chờ chạy 2 migration, nhập đề, liên kết lớp chung. Xem [vao10.md](vao10.md) |
 
 ## Giới hạn đã biết
 

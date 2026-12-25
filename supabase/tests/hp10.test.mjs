@@ -1,0 +1,152 @@
+// Khóa ôn thi vào 10: nhập đề, quyền, thi, luyện, duyệt đề, báo cáo. Dữ liệu giả trên Postgres, Auth và PostgREST thật chạy cục bộ.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { start, rpc, http_, sql, mock, SERVICE, ANON } from './gateway.mjs';
+import { seedPeople, user } from './seed.mjs';
+import { writeFixture, correctOf } from './hp10-fixture.mjs';
+import { readPackage, pushPackage } from '../../tools/lms/hp10-package.mjs';
+
+let stop, w, S, dir, cls; const A1 = 'HP10_001', A2 = 'HP10_002', B1 = 'HP10B_001', B2 = 'HP10B_002', B3 = 'HP10B_003', B4 = 'HP10B_004';
+const ok = (r) => { assert.ok(r.status < 300, r.status + ' ' + JSON.stringify(r.data)); return r.data; };
+const denied = (r, m) => assert.ok(r.status >= 400, (m || 'phải bị từ chối') + ': ' + r.status + ' ' + JSON.stringify(r.data).slice(0, 200));
+const push = (o) => pushPackage(readPackage(dir).rows, async (f, a) => ok(await rpc(SERVICE, f, a)), o);
+const call = async (u, f, a) => ok(await rpc(u.token, 'hp10_' + f, a));
+const qs = (v) => v.sections.flatMap((s) => s.questions), key = (v, wrong = 0) => Object.fromEntries(qs(v).map((q, i) => [q.id, i < wrong ? 'ABC'[(q.number + 1) % 3] : correctOf(q.number)]));
+const clean = (v) => assert.doesNotMatch(JSON.stringify(v), /"correct"|"explanation"|Giải thích giả|nghĩa giả|Dịch bài giả/);
+const expire = (id) => sql(`update private.hp10_sessions set started_at = now() - interval '61 minutes', deadline = now() - interval '1 minute' where id = '${id}'`);
+const taken = async (u, ex, wrong = 0) => { const v = await call(u, 'start', { p_exercise: ex }); const r = await call(u, 'submit', { p_id: v.id, p_answers: key(v, wrong) }); return { v, r, res: await call(u, 'result', { p_id: v.id }) }; };
+before(async () => {
+  stop = await start(); w = await seedPeople(); S = w.students; dir = writeFixture(); sql(`update public.settings set value = '"live"' where key = 'sheet_sync'`);
+}, { timeout: 60000 });
+after(() => stop());
+
+test('01 kiểm tra gói đề bắt được lỗi mã, đáp án lộ và chỉ mục lệch', () => {
+  assert.deepEqual(readPackage(dir).errors, []); const f = join(dir, 'A/content/HP10_001.json'), raw = readFileSync(f, 'utf8'), d = JSON.parse(raw);
+  d.sections[0].questions[0].correct = 'A'; d.sections[0].questions[1].id = 'HP10_009_Q002'; writeFileSync(f, JSON.stringify(d)); const e = readPackage(dir).errors.join('\n'); writeFileSync(f, raw);
+  assert.match(e, /công khai có đáp án/); assert.match(e, /Sai mã câu/); assert.match(e, /practice\.json/);
+});
+test('02 chạy thử không ghi, nhập hai lần không nhân đôi', async () => {
+  const n = () => sql('select (select count(*) from private.hp10_versions) || \',\' || (select count(*) from private.hp10_questions) || \',\' || (select count(*) from public.exercises where kind = \'hp10\')');
+  const d = await push({ dry: true }); assert.equal(d.added, 7); assert.equal(n(), '0,0,0');
+  const r = await push({ dry: false }); assert.deepEqual([r.added, r.same, r.questions], [7, 0, 278]); assert.deepEqual(r.open, [A1, A2, 'HP10_003', B1, B3]); assert.equal(n(), '7,278,7');
+  const z = await push({ dry: false }); assert.deepEqual([z.added, z.changed, z.same], [0, 0, 7]); assert.equal(n(), '7,278,7'); assert.equal(sql('select count(*) from private.hp10_staging'), '0');
+});
+test('03 lô thiếu đề hoặc sai mã thì không ghi gì', async () => {
+  const rows = readPackage(dir).rows, id = crypto.randomUUID(); ok(await rpc(SERVICE, 'svc_hp10_stage', { p_batch: id, p_rows: rows.slice(0, 2) })); denied(await rpc(SERVICE, 'svc_hp10_commit', { p_batch: id, p_expect: 3, p_dry: false }));
+  const x = structuredClone(rows[0]); x.sha256 = 'khac'; x.content.sections[0].questions[0].id = 'HP10_002_Q001'; await assert.rejects(pushPackage([x], async (f, a) => ok(await rpc(SERVICE, f, a)), { dry: false }), /Sai mã câu/); assert.equal(sql('select max(version) from private.hp10_exams'), '1');
+});
+test('04 chưa có lớp chung thì không ai vào được; Admin tạo một lần', async () => {
+  denied(await rpc(S.s1.token, 'hp10_overview')); denied(await rpc(S.s1.token, 'hp10_link_class', {})); denied(await rpc(w.t1.token, 'hp10_link_class', {}));
+  cls = await call(w.admin, 'link_class', {}); assert.equal(await call(w.admin, 'link_class', {}), cls); assert.equal(sql(`select name || '|' || code from public.classes where code is not null`), 'Ôn thi vào 10 Hải Phòng|VAO10_HP');
+  assert.equal(sql(`select count(*) from public.enrollments where class_id = '${cls}'`), '0', 'không tự chuyển học sinh');
+});
+test('05 mã cá nhân gắn sẵn lớp: dùng một lần, đăng nhập lại không cần mã, không giành được mã đã dùng', async () => {
+  for (const [k, mail] of [['a', 'v1@test.invalid'], ['b', 'v2@test.invalid'], ['c', 'v3@test.invalid']]) {
+    const u = await user('Vào Mười ' + k, mail); u.studentId = ok(await rpc(w.admin.token, 'save_student', { p: { full_name: u.name } })); u.code = ok(await rpc(w.admin.token, 'create_code', { p_student: u.studentId, p_grants: [{ class_id: cls }] })).code;
+    denied(await rpc(u.token, 'hp10_overview')); assert.equal(ok(await rpc(u.token, 'activate_code', { p_code: u.code })).ok, true); S[k] = u; assert.equal((await call(u, 'overview')).exams.length, 7);
+  }
+  assert.equal(ok(await rpc(w.new1.token, 'activate_code', { p_code: S.a.code })).ok, false); const { login } = await import('./seed.mjs'); S.a.token = await login('v1@test.invalid'); assert.equal((await call(S.a, 'overview')).staff, false);
+  assert.equal(sql(`select count(*) from private.access_codes where code_hash::text like '%${S.a.code}%'`), '0');
+});
+test('06 khách, học sinh lớp khác và bảng private đều bị chặn', async () => {
+  for (const [f, a] of [['overview', {}], ['start', { p_exercise: A1 }], ['topic', { p_type: 'reading' }], ['practice', { p_type: 'reading', p_lot: 1 }]]) { denied(await rpc(ANON, 'hp10_' + f, a), 'khách ' + f); denied(await rpc(S.s1.token, 'hp10_' + f, a), 'lớp khác ' + f); }
+  for (const f of ['admin_list', 'admin_exam', 'admin_save', 'admin_open', 'report']) denied(await rpc(S.a.token, 'hp10_' + f, { admin_exam: { p_exercise: A1 }, admin_save: { p_exercise: A1, p_base: 1, p: {} }, admin_open: { p_exercise: A1, p_open: true } }[f] || {}), f);
+  for (const f of ['svc_hp10_stage', 'svc_hp10_commit']) denied(await rpc(S.a.token, f, f.endsWith('stage') ? { p_batch: crypto.randomUUID(), p_rows: [] } : { p_batch: crypto.randomUUID(), p_expect: 0, p_dry: false }));
+  for (const t of ['hp10_versions', 'hp10_sessions', 'hp10_questions']) { denied(await http_('/rest/v1/' + t, { token: S.a.token })); denied(await http_('/rest/v1/' + t, { token: S.a.token, headers: { 'Accept-Profile': 'private' } })); }
+});
+test('07 quyền mở khóa cho lớp khác không qua được lớp chung', async () => {
+  ok(await rpc(w.admin.token, 'save_access', { p_class: w.c2, p_student: null, p_rules: [{ scope_type: 'all', scope_id: '', mode: 'open' }] })); denied(await rpc(S.s4.token, 'hp10_start', { p_exercise: A1 }));
+  assert.equal(ok(await rpc(S.s4.token, 'my_exercises')).find((x) => x.id === A1).open, false);
+});
+test('08 đề đang rà soát hiện trạng thái và không thi được', async () => {
+  const o = await call(S.a, 'overview'), by = Object.fromEntries(o.exams.map((e) => [e.id, e])); assert.deepEqual([by[B2].ready, by[B4].ready, by[B2].questions, by[B1].label, by[A1].label], [false, false, 38, 'Đề 41 · B01', 'Đề 01']); assert.equal(o.topics.dialogue.total, 12);
+  for (const e of [B2, B4]) denied(await rpc(S.a.token, 'hp10_start', { p_exercise: e }));
+});
+test('09 đề gửi xuống không có đáp án; bấm bắt đầu hai lần vẫn một lượt', async () => {
+  const [x, y] = await Promise.all([call(S.a, 'start', { p_exercise: A1 }), call(S.a, 'start', { p_exercise: A1 })]); assert.equal(x.id, y.id); assert.equal(qs(x).length, 40); clean(x); assert.equal(Math.round((Date.parse(x.deadline) - Date.parse(x.started_at)) / 6e4), 60);
+  assert.deepEqual(x.sections.map((s) => s.type), ['pronunciation', 'dialogue', 'grammar_vocab', 'combine', 'announcement', 'reading', 'cloze', 'equivalent']);
+});
+test('10 lưu theo từng câu, gộp hai máy, khôi phục sau khi tải lại, chặn câu lạ', async () => {
+  const v = await call(S.a, 'start', { p_exercise: A1 }), [p, q, r] = qs(v).map((x) => x.id); await Promise.all([call(S.a, 'save', { p_id: v.id, p_answers: { [p]: 'A', [q]: 'B' } }), call(S.a, 'save', { p_id: v.id, p_answers: { [r]: 'C' }, p_ui: { marks: { [p]: 1 }, notes: { [q]: 'ghi chú' } } })]);
+  await call(S.a, 'save', { p_id: v.id, p_answers: { [q]: null } }); const z = await call(S.a, 'start', { p_exercise: A1 }); assert.deepEqual(z.answers, { [p]: 'A', [r]: 'C' }); assert.equal(z.ui.notes[q], 'ghi chú');
+  for (const a of [{ 'HP10_002_Q001': 'A' }, { [p]: 'E' }, { [p]: { x: 1 } }]) denied(await rpc(S.a.token, 'hp10_save', { p_id: v.id, p_answers: a }));
+});
+test('11 đang thi: không có đường nào lấy được đáp án', async () => {
+  const v = await call(S.a, 'start', { p_exercise: A1 }); denied(await rpc(S.a.token, 'hp10_result', { p_id: v.id })); denied(await rpc(S.a.token, 'hp10_practice', { p_type: 'reading', p_lot: 1 })); denied(await rpc(S.b.token, 'hp10_save', { p_id: v.id, p_answers: {} })); denied(await rpc(S.b.token, 'hp10_resume', { p_id: v.id }));
+  assert.equal((await call(S.a, 'start', { p_exercise: A2 })).other.exercise_id, A1); denied(await rpc(S.a.token, 'hp10_admin_exam', { p_exercise: A1 }));
+  denied(await http_('/functions/v1/submit', { token: S.a.token, body: { action: 'submit', exercise_id: A1, client_id: crypto.randomUUID(), answers: {}, duration: 1 } }), 'cổng nộp chung'); assert.equal(sql(`select count(*) from public.submissions where exercise_id = '${A1}'`), '0');
+});
+test('12 nộp đôi chỉ có một bài; 40/40, 39/40 và 0/40 đúng điểm', async () => {
+  const v = await call(S.a, 'start', { p_exercise: A1 }), a = key(v), l = await Promise.all([1, 2, 3].map(() => call(S.a, 'submit', { p_id: v.id, p_answers: a }))); assert.equal(new Set(l.map((x) => x.submission_id)).size, 1);
+  assert.equal(sql(`select count(*) || '|' || max(score) || '|' || max(correct) from public.submissions where exercise_id = '${A1}'`), '1|100.00|40');
+  const r = await call(S.a, 'result', { p_id: v.id }); assert.equal(r.correct, 40); assert.equal(qs(r)[0].explanation.length, 2); assert.equal(qs(r)[0].vocab[0].word, 'gia'); assert.equal(r.sections[5].notes[0], 'Dịch bài giả.');
+  const n = (await taken(S.a, A2, 1)).res; assert.deepEqual([n.correct, n.score], [39, 97.5]); const z = await call(S.b, 'start', { p_exercise: B3 }); assert.equal(Object.keys(qs(z).find((q) => q.number === 30).options).length, 3); await call(S.b, 'submit', { p_id: z.id }); const zr = await call(S.b, 'result', { p_id: z.id }); assert.deepEqual([zr.correct, zr.blank, zr.score], [0, 40, 0]);
+  assert.equal(JSON.parse(sql(`select result->'by_type'->'reading' from public.submission_details d join public.submissions s on s.id = d.submission_id where s.exercise_id = '${A2}'`)).total, 6);
+});
+test('13 hai bạn cùng lớp không xem được bài nhau', async () => {
+  const id = sql(`select id from public.submissions where exercise_id = '${A1}'`); denied(await rpc(S.b.token, 'hp10_result', { p_id: id })); assert.deepEqual(ok(await http_('/rest/v1/submissions?id=eq.' + id, { token: S.b.token })), []); assert.equal((await call(S.a, 'result', { p_id: id })).correct, 40);
+  assert.equal((await call(S.b, 'overview')).exams.find((e) => e.id === A1).n, 0); assert.deepEqual(ok(await http_('/rest/v1/students?select=full_name', { token: S.b.token })).length, 1);
+});
+test('14 hết giờ: chốt bản đã lưu, câu gửi muộn không tính, quay lại lúc nào cũng có kết quả', async () => {
+  const v = await call(S.b, 'start', { p_exercise: A1 }), a = key(v), ids = Object.keys(a); await call(S.b, 'save', { p_id: v.id, p_answers: Object.fromEntries(ids.slice(0, 10).map((k) => [k, a[k]])) }); expire(v.id);
+  const r = await call(S.b, 'submit', { p_id: v.id, p_answers: a }); assert.equal(r.expired, true); const z = await call(S.b, 'result', { p_id: v.id }); assert.deepEqual([z.correct, z.blank, z.seconds], [10, 30, 3600]);
+  const u = await call(S.b, 'start', { p_exercise: A2 }); expire(u.id); const o = await call(S.b, 'overview'); assert.equal(o.active, null); assert.equal(o.exams.find((e) => e.id === A2).n, 1);
+});
+test('15 thi lại đề cũ thì đáp án lần trước bị khóa trong giờ thi', async () => {
+  const old = sql(`select id from public.submissions where exercise_id = '${A1}' and student_id = '${S.a.studentId}'`), d = () => http_('/rest/v1/submission_details?submission_id=eq.' + old, { token: S.a.token }); assert.equal(ok(await d()).length, 1);
+  const v = await call(S.a, 'start', { p_exercise: A1 }); denied(await rpc(S.a.token, 'hp10_result', { p_id: old })); assert.equal(ok(await d()).length, 0); await call(S.a, 'submit', { p_id: v.id }); assert.equal(ok(await d()).length, 1);
+  const o = (await call(S.a, 'overview')).exams.find((e) => e.id === A1); assert.deepEqual([o.n, o.best, o.last], [2, 100, 0]);
+});
+test('16 luyện chuyên đề: bỏ câu có cảnh báo, khóa cả nhóm đọc, câu trùng nằm khác lượt', async () => {
+  const o = await call(S.c, 'overview'), t = o.topics; assert.deepEqual([t.pronunciation.available, t.grammar_vocab.available, t.reading.available, t.combine.available, t.cloze.available], [13, 85, 30, 34, 35]); assert.equal(t.reading.lots, 5); assert.equal(t.reading.total, 41);
+  const list = await call(S.c, 'topic', { p_type: 'reading' }); assert.ok(!list.lots.some((l) => /B02|B04/.test(l.label))); const v = await call(S.c, 'practice', { p_type: 'reading', p_lot: 1 }); clean(v); assert.equal(v.sections.length, 1); assert.equal(v.total, 6); assert.ok(v.sections[0].passage.length); assert.equal(v.deadline, null);
+  const g = await call(S.c, 'practice', { p_type: 'grammar_vocab', p_lot: 2 }); assert.ok(g.total <= 20); assert.equal(sql(`select count(*) from (select lot, dup from private.hp10_questions where lot is not null and not app.hp10_grouped(type) group by type, lot, dup having count(*) > 1) z`), '0');
+  assert.equal(sql(`select count(distinct lot) from private.hp10_questions where id in ('HP10_002_Q005','HP10_003_Q005')`), '2');
+});
+test('17 điểm luyện tách khỏi điểm thi; lọc chưa làm, làm lại câu sai', async () => {
+  const before_ = sql('select count(*) from public.submissions'), v = await call(S.c, 'practice', { p_type: 'pronunciation', p_lot: 1 }), a = key(v, 2); delete a[qs(v)[9].id]; assert.equal((await call(S.c, 'practice', { p_type: 'pronunciation', p_lot: 1 })).id, v.id);
+  const r = await call(S.c, 'submit', { p_id: v.id, p_answers: a }); assert.equal(r.submission_id, null); const z = await call(S.c, 'result', { p_id: v.id }); assert.deepEqual([z.correct, z.total, z.score, z.blank], [7, 10, null, 1]); assert.equal(sql('select count(*) from public.submissions'), before_);
+  const t = (await call(S.c, 'overview')).topics.pronunciation; assert.deepEqual([t.done, t.wrong], [9, 2]); const x = await call(S.c, 'practice', { p_type: 'pronunciation', p_filter: 'wrong' }); assert.equal(x.total, 2); await call(S.c, 'submit', { p_id: x.id, p_answers: key(x) });
+  assert.equal((await call(S.c, 'overview')).topics.pronunciation.wrong, 0); denied(await rpc(S.c.token, 'hp10_practice', { p_type: 'pronunciation', p_filter: 'wrong' })); const n = await call(S.c, 'practice', { p_type: 'pronunciation', p_filter: 'new' }); assert.equal(n.total, 4); assert.ok(!Object.keys(a).some((k) => qs(n).some((q) => q.id === k)));
+  assert.equal((await call(S.c, 'topic', { p_type: 'pronunciation', p_filter: 'new' })).total, 2);
+});
+test('18 Admin duyệt: sửa, bổ sung câu thiếu, chỉ mở khi đủ 40 câu sạch', async () => {
+  const x = await call(w.admin, 'admin_exam', { p_exercise: B2 }); assert.deepEqual(x.key.missing.map((m) => m.type), ['reading', 'combine']); const add = (number, type) => ({ number, type, stem: 'Câu bổ sung giả', options: { A: 'một', B: 'hai', C: 'ba', D: 'bốn' }, correct: correctOf(number), explanation: ['Lời giải giả'] });
+  denied(await rpc(w.admin.token, 'hp10_admin_open', { p_exercise: B2, p_open: true })); denied(await rpc(w.admin.token, 'hp10_admin_save', { p_exercise: B2, p_base: 1, p: { questions: [{ ...add(25, 'reading'), correct: 'E' }] } })); denied(await rpc(w.t1.token, 'hp10_admin_list'));
+  const r = await call(w.admin, 'admin_save', { p_exercise: B2, p_base: 1, p: { questions: [add(25, 'reading')] }, p_note: 'thử' }); assert.equal(r.valid, false); denied(await rpc(w.admin.token, 'hp10_admin_save', { p_exercise: B2, p_base: 1, p: {} }), 'phiên bản cũ');
+  assert.equal((await call(w.admin, 'admin_save', { p_exercise: B2, p_base: 2, p: { questions: [add(37, 'combine')] } })).valid, true); denied(await rpc(S.c.token, 'hp10_start', { p_exercise: B2 }), 'chưa bấm mở'); await call(w.admin, 'admin_open', { p_exercise: B2, p_open: true });
+  const t = await taken(S.c, B2); assert.equal(t.res.correct, 40); assert.deepEqual(qs(t.v).map((q) => q.number), Array.from({ length: 40 }, (_, i) => i + 1)); assert.equal((await call(S.c, 'overview')).topics.reading.available, 36);
+  const again = await push({ dry: false }); assert.equal(again.same, 7, 'nhập lại không ghi đè bản duyệt');
+});
+test('19 sửa key sau khi nộp: bài cũ giữ phiên bản cũ, bài đang làm chấm theo bản lúc bắt đầu', async () => {
+  const v = await call(S.c, 'start', { p_exercise: A1 }), x = await call(w.admin, 'admin_exam', { p_exercise: A1 }), q = x.content.sections[2].questions[0], other = 'ABC'.split('').find((c) => c !== correctOf(q.number));
+  await call(w.admin, 'admin_save', { p_exercise: A1, p_base: 1, p: { questions: [{ ...q, type: 'grammar_vocab', correct: other, explanation: ['Sửa'] }] } }); await call(S.c, 'submit', { p_id: v.id, p_answers: key(v) }); assert.equal((await call(S.c, 'result', { p_id: v.id })).correct, 40);
+  const n = await call(S.c, 'start', { p_exercise: A1 }); await call(S.c, 'submit', { p_id: n.id, p_answers: key(n) }); assert.equal((await call(S.c, 'result', { p_id: n.id })).correct, 39); assert.equal(sql(`select string_agg(distinct exercise_version, ',' order by exercise_version) from public.submissions where exercise_id = '${A1}'`), '1,2');
+  const src = readPackage(dir).rows[0]; src.sha256 = 'nguon-moi'; const r = await pushPackage([src], async (f, a) => ok(await rpc(SERVICE, f, a)), { dry: false }); assert.deepEqual(r.kept, [A1]);
+});
+test('20 giao bài, giữ đáp án tới hạn, danh sách chưa nộp lấy từ sĩ số thật', async () => {
+  const id = ok(await rpc(w.admin.token, 'save_assignment', { p: { class_id: cls, title: 'Giao thử', exercise_ids: [B1], due_at: new Date(Date.now() + 864e5).toISOString(), answers_release: 'after_due' } })), t = await taken(S.a, B1); assert.equal(t.res.locked, true); assert.equal(t.res.sections, undefined); assert.equal(t.res.correct, 40);
+  assert.equal(ok(await http_('/rest/v1/submission_details?submission_id=eq.' + t.r.submission_id, { token: S.a.token })).length, 0); const r = await call(w.admin, 'report'), a = r.assignments.find((x) => x.id === id); assert.deepEqual(a.rows.map((x) => x.status).sort(), ['missing', 'missing', 'submitted']);
+  assert.equal(r.students.length, 3); const m = r.subs.find((x) => x.s === S.a.studentId && x.e === A1); assert.deepEqual([m.n, m.first, m.best, m.latest], [2, 100, 100, 0]); assert.ok(r.practice.some((x) => x.s === S.c.studentId && x.t === 'pronunciation'));
+});
+test('21 giáo viên chỉ xem lớp phụ trách', async () => {
+  const sub = sql(`select id from public.submissions where exercise_id = '${B1}'`); denied(await rpc(w.t1.token, 'hp10_report')); denied(await rpc(w.t1.token, 'hp10_result', { p_id: sub }));
+  ok(await rpc(w.admin.token, 'save_teacher', { p: { id: w.t1.teacherId, class_ids: [w.c1, cls] } })); assert.equal((await call(w.t1, 'report')).students.length, 3); assert.equal((await call(w.t1, 'result', { p_id: sub })).student.name, S.a.name); denied(await rpc(w.t2.token, 'hp10_report'));
+});
+test('22 thu hồi một bạn không ảnh hưởng bạn khác; mở lại thì còn nguyên lịch sử', async () => {
+  const v = await call(S.a, 'start', { p_exercise: A2 }); ok(await rpc(w.admin.token, 'set_enrollment', { p_student: S.a.studentId, p_class: cls, p: { status: 'suspended' } }));
+  for (const [f, a] of [['overview', {}], ['save', { p_id: v.id }], ['submit', { p_id: v.id }], ['result', { p_id: v.id }]]) denied(await rpc(S.a.token, 'hp10_' + f, a), f); await call(S.b, 'overview');
+  ok(await rpc(w.admin.token, 'set_enrollment', { p_student: S.a.studentId, p_class: cls, p: { status: 'active' } })); assert.equal((await call(S.a, 'overview')).active.id, v.id); await call(S.a, 'submit', { p_id: v.id });
+  ok(await rpc(w.admin.token, 'move_student', { p_student: S.b.studentId, p_from: cls, p_to: w.c3 })); denied(await rpc(S.b.token, 'hp10_overview')); assert.ok(+sql(`select count(*) from public.submissions where student_id = '${S.b.studentId}' and class_id = '${cls}'`) >= 3);
+});
+test('23 không có gì gửi sang Google Sheets hay Apps Script', async () => {
+  assert.ok(+sql(`select count(*) from public.submissions s join public.exercises x on x.id = s.exercise_id where x.kind = 'hp10'`) > 5); assert.equal(sql('select count(*) from public.sync_jobs'), '0'); assert.equal(mock.sheet.length, 0);
+  sql(`insert into public.sync_jobs (submission_id, payload) select id, '{}' from public.submissions where exercise_id = '${B1}'`); assert.equal(sql('select count(*) from public.sync_jobs'), '0', 'chặn cả khi có mã khác cố thêm');
+  const tk = ok(await rpc(w.admin.token, 'create_service_token', { p_name: 'bc', p_scopes: ['report'], p_days: 1 })), rep = ok(await rpc(ANON, 'automation_report', { p_from: new Date(Date.now() - 864e5).toISOString(), p_to: new Date(Date.now() + 864e5).toISOString() }, { 'x-lms-token': tk })); assert.doesNotMatch(JSON.stringify(rep), /HP10|Vào Mười [ac]|Hải Phòng/); // bạn b đã chuyển sang LỚP PHỤ ở ca 22
+  const day = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); assert.ok(ok(await rpc(w.admin.token, 'class_report', { p_class: cls, p_from: day, p_to: day })).submissions.length > 0);
+});
+test('24 đổi lớp chung không chuyển học sinh, quyền theo lớp mới', async () => {
+  await call(w.admin, 'link_class', { p_class: w.c1 }); denied(await rpc(S.c.token, 'hp10_overview')); assert.equal((await call(S.s1, 'overview')).staff, false); assert.equal(sql(`select count(*) from public.enrollments where class_id = '${cls}' and left_at is null`), '2'); await call(w.admin, 'link_class', { p_class: cls }); await call(S.c, 'overview');
+});
