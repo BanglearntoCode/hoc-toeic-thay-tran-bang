@@ -26,7 +26,8 @@
   <!-- Trang chủ dùng giao diện Landing Page (assets/landing/). Không tải style.css của trang làm bài. -->
   <link rel="stylesheet" href="assets/landing/css/styles.css?v=20261222s">
   <link rel="stylesheet" href="assets/landing/css/integration.css?v=20261225a">
-  <link rel="stylesheet" href="assets/css/shared-navigation.css?v=20261222s">
+  <link rel="stylesheet" href="assets/css/shared-navigation.css?v=20261225b">
+  <link rel="stylesheet" href="assets/css/account.css?v=20261225b">
 </head>
 <body class="landing-home">
   <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
@@ -47,8 +48,11 @@
       </nav>
     </div>
   </header>
+  <!-- Trạng thái đăng nhập. Trang chủ vẫn công khai: chỉ tải thư viện Supabase khi máy này có phiên đăng nhập. -->
+  <script src="assets/js/lms/config.js?v=20261223b"></script>
+  <script src="assets/js/lms/account.js?v=20261225b"></script>
   <script src="assets/js/course-registry.js?v=20261225a"></script>
-  <script src="assets/js/shared-navigation.js?v=20261222s"></script>
+  <script src="assets/js/shared-navigation.js?v=20261225b"></script>
 
   <main id="main">
     <!-- Đầu trang -->
@@ -267,11 +271,6 @@
   <script src="assets/landing/js/testimonials.js?v=20261216d"></script>
   <script src="assets/landing/js/main.js?v=20261222s"></script>
   <script src="assets/landing/js/integration.js?v=20261222s"></script>
-  <script src="assets/js/lms/config.js?v=20261223b"></script>
-  <script>
-    // Hệ thống tài khoản: chỉ hiện lối đăng nhập khi đã bật trong assets/js/lms/config.js.
-    if (window.LMS_CONFIG && LMS_CONFIG.ENABLED) document.querySelectorAll(".tn-nav > .tn-cta").forEach((cta) => { const a = document.createElement("a"); a.href = "dang-nhap.html"; a.textContent = "Đăng nhập"; cta.before(a); });
-  </script>
   <script>
     // Bài đang làm dở: chỉ tải phần đọc dữ liệu học tập khi máy này thật sự có bản nháp.
     if (window.TTBNav && TTBNav.hasDraft()) { const s = document.createElement("script"); s.type = "module"; s.src = "assets/js/hoc-tiep.mjs?v=20261222s"; document.body.append(s); }

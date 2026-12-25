@@ -1,6 +1,6 @@
 // Tổng quan, hoạt động trực tiếp, giao bài, bài đã nộp, bảng điểm và báo cáo.
-import { rpc, sb, h, btn, chip, table, run, toast, dialog, formDialog, confirmBox, all, dt, day, dur, today, fromLocal, toLocal, n1, score, subChip, ROW, download, field, empty, slug } from './ui.js?v=20261222t';
-import { S, isAdmin, can, clsName, cls, stu, exo, modOf, membersOf, classOptions, liveClasses, who, exercisePicker } from './core.js?v=20261222t';
+import { rpc, sb, h, btn, chip, table, run, toast, dialog, formDialog, confirmBox, all, dt, day, dur, today, fromLocal, toLocal, n1, score, subChip, ROW, download, field, empty, slug } from './ui.js?v=20261225b';
+import { S, isAdmin, can, clsName, cls, stu, exo, modOf, membersOf, classOptions, liveClasses, who, exercisePicker } from './core.js?v=20261225b';
 import { writeXlsx } from '../lib/xlsx.mjs?v=20261222t';
 const redraw = () => window.dispatchEvent(new Event('lms-draw'));
 const NS = 'http://www.w3.org/2000/svg';

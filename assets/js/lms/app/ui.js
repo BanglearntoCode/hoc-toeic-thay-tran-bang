@@ -79,11 +79,9 @@ export const subChip = (s) => chip(...(SUB[s] || [s])); export const ROW = { mis
 export async function copy(t, ok = 'Đã sao chép.') { try { await navigator.clipboard.writeText(t); toast(ok); } catch { const a = h('textarea', { value: t }); dialog('Sao chép nội dung', a); a.select(); } }
 export function download(name, blob) { const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); }
 export const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
-export async function logout() { try { await LMS.push(); } catch { /* vẫn đăng xuất; bản nháp còn trên máy */ } await sb.auth.signOut({ scope: 'local' }); location.href = ROOT + 'dang-nhap.html'; }
+export async function logout() { await LMS.logout(); location.href = ROOT + 'dang-nhap.html'; }
 /** Phiên và quyền luôn hỏi máy chủ, không suy ra từ email hay dữ liệu trong trình duyệt. */
-export async function session() {
-  const s = (await sb.auth.getSession()).data.session; if (!s) return null;
-  const me = await rpc('me'); if (!me) { await sb.auth.signOut({ scope: 'local' }); return null; }
-  LMS.me = me; LMS.staff = !!(me.admin || me.teacher); return me;
-}
+export const session = (kind = 'portal') => LMS.openSession(kind);
+/** Menu tài khoản dùng chung (assets/js/lms/account.js). */
+export function account() { const n = h('div', { class: 'ta-host' }); window.TTBAccount.mount(n); return n; }
 export const ERR = (e) => h('div', { class: 'card stack' }, h('h2', {}, 'Chưa tải được trang'), h('p', {}, e.message || String(e)), h('div', { class: 'row' }, btn('Thử lại', () => location.reload(), 'main'), btn('Đăng xuất', logout)));

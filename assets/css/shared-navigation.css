@@ -46,7 +46,7 @@
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
 .site-header[data-tn] .logo img { width: auto; height: 46px; }
-.tn-nav { display: flex; align-items: center; gap: 2px; }
+.tn-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 /* Có JavaScript: giấu liên kết dự phòng trong lúc chờ menu thật để không thấy nhảy chỗ; script hỏng thì tự hiện lại sau 3 giây */
 @media (scripting: enabled) { .tn-nav:not([data-ready]) { animation: tn-wait 3s step-end; } }
 @keyframes tn-wait { from { visibility: hidden; } }
@@ -184,6 +184,7 @@ a.tn-tab:hover { border-color: var(--color-primary); color: var(--color-primary)
   .tn-nav { display: none; }
   .tn-burger { display: inline-flex; }
   .site-header[data-tn] .inner { gap: 12px; }
+  .site-header[data-tn] .ta-host { margin-left: auto; }
   .site-header[data-tn] .logo img { height: 40px; }
 }
 @media (max-width: 640px) {

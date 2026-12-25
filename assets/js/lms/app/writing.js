@@ -1,5 +1,5 @@
 // Hiển thị và xuất Word bài IELTS Writing, dùng chung cho học sinh và giáo viên.
-import { h, sb, download, chip, dt } from './ui.js?v=20261222t';
+import { h, sb, download, chip, dt } from './ui.js?v=20261225b';
 import { writingDocx, docxName, rowsOf } from '../lib/writing-docx.mjs?v=20261222t';
 export const CRIT = (task) => [['task', task === 'task-1' ? 'Task Achievement' : 'Task Response'], ['coherence', 'Coherence and Cohesion'], ['lexical', 'Lexical Resource'], ['grammar', 'Grammatical Range and Accuracy']];
 export const mark = (s) => String(s || '').split(/\*\*(.+?)\*\*/gs).map((x, i) => i % 2 ? h('b', { style: 'color:#C90012' }, x) : x);

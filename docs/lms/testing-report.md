@@ -70,3 +70,16 @@ Audio không bị ngắt, highlight, ghi chú và đồng hồ được kiểm t
 | Claude theo lịch | MOCK VERIFIED |
 | Khôi phục từ bản sao lưu | NOT TESTED |
 | iPhone, Android thật | NOT TESTED, mới thử kích thước 390 px |
+
+## Trạng thái đăng nhập toàn website (25/12/2026)
+
+`bash supabase/tests/run-ui.sh` chạy thêm `supabase/tests/auth-ui.test.mjs`: 29 kịch bản trên Chromium với Supabase Auth cục bộ, tài khoản giả.
+
+| Nhóm | Kết quả |
+|---|---|
+| Trang chủ, tải lại, tab mới, logo, chuyển khóa, Back và Forward | PASS |
+| Gia hạn token, phiên hết hạn, mất mạng, đăng xuất và đăng nhập ở tab khác | PASS |
+| Đổi tài khoản khi tab cũ đang làm bài: không lẫn, không mất bản nháp | PASS |
+| Menu theo vai trò Admin, giáo viên, học sinh, chưa kích hoạt, bị khóa | PASS |
+| Bố cục 320, 390, 820, 1000, 1240, 1366 px, bàn phím | PASS |
+| Đăng nhập Google thật sau khi triển khai; iPhone, Android thật | NOT TESTED |
