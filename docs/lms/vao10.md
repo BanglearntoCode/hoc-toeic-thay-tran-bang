@@ -4,6 +4,10 @@ Học sinh vào `vao10.html`, có đúng hai mục: **Luyện theo chuyên đề
 
 Toàn bộ dữ liệu nằm ở Supabase. Khóa này không gửi gì tới Google Sheets hay Apps Script: trigger `hp10_no_sheet` chặn ngay ở hàng đợi, và báo cáo tự động gửi email cũng bỏ qua khóa này.
 
+## Trạng thái hệ thống thật (25/12/2026)
+
+Đã chạy 2 migration, nhập 90 đề, áp tệp hiệu đính và tạo lớp `VAO10_HP`. Không cần làm lại các bước bên dưới, chúng dành cho lần cài mới. Bản sao lưu trước khi chạy nằm ở schema `backup_20261225` (trình duyệt không đọc được); xóa khi không cần nữa. Hàm Edge `hp10-setup` đã gỡ nội dung, có thể xóa trong Dashboard.
+
 ## Cài đặt trên hệ thống thật
 
 Làm đúng thứ tự. Bước 1 đến 3 làm trước khi gộp pull request để trang mới có sẵn dữ liệu.
