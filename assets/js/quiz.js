@@ -57,7 +57,7 @@
   async function init() {
     topic = findTopic(topicId);
     if (!topic) return renderMessage("Không tìm thấy chuyên đề", "Đường dẫn không đúng hoặc chuyên đề không tồn tại.");
-    document.title = topic.title + " – Học TIẾNG ANH cùng thầy Trần Bằng";
+    document.title = topic.title + " – Tiếng Anh cùng thầy Trần Bằng";
 
     if (!canStart(topic)) {
       const msg = topic.status === "done"

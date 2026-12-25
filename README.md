@@ -1,4 +1,4 @@
-# Học TIẾNG ANH cùng thầy Trần Bằng – Website bài tập tiếng Anh
+# Tiếng Anh cùng thầy Trần Bằng – Website bài tập tiếng Anh
 
 Website tĩnh (HTML/CSS/JavaScript thuần, không cần cài đặt hay build) để học sinh làm bài tập và nộp bài. Hiện có hai khóa độc lập dùng chung một hệ thống làm bài:
 

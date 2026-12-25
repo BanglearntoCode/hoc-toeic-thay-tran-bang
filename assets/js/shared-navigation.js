@@ -281,7 +281,7 @@
   }
   /** Màn hình hẹp hoặc chữ được phóng to: thu gọn dần thay vì ép chữ nhỏ hay xuống hai dòng. Đo lại khi phông chữ tải xong và khi đổi cỡ. */
   function fit() {
-    const root = document.documentElement, over = () => inner.scrollWidth > inner.clientWidth + 1;
+    const root = document.documentElement, over = () => inner.scrollWidth > inner.clientWidth;
     root.classList.remove("tn-tight", "tn-compact");
     if (innerWidth < 1024) return root.classList.add("tn-compact");
     if (!over()) return;

@@ -1,4 +1,4 @@
-/* ===== Học TIẾNG ANH cùng thầy Trần Bằng – giao diện chung ===== */
+/* ===== Tiếng Anh cùng thầy Trần Bằng – giao diện chung ===== */
 :root {
   --red: #C90012;        /* đỏ thương hiệu; cùng giá trị với --color-primary trong shared-navigation.css */
   --red-dark: #A5000F;   /* đỏ khi hover */
@@ -289,9 +289,7 @@ a.topic-card:hover .lesson-foot .btn { background: var(--red-dark); }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
 }
 .footer-brand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.footer-brand .logo img { width: 132px; }
-.footer-tagline { margin: 0; color: var(--text); font-weight: 600; }
-.footer-tagline strong { color: var(--red); font-weight: 800; }
+.footer-brand .logo img { width: 180px; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .footer-nav a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 10px 0; }
 .footer-nav a:hover { color: var(--red); }

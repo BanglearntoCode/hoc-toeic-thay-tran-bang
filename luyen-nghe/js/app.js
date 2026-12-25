@@ -45,7 +45,7 @@ function show(node, title) {
   current = node;
   document.body.classList.toggle('tn-focus', node.classList.contains('ln-work'));   // làm bài: cất đầu trang và menu
   root.replaceChildren(node);
-  document.title = (title ? title + ' – ' : '') + 'Luyện nghe A1–B2 – Học TIẾNG ANH cùng thầy Trần Bằng';
+  document.title = (title ? title + ' – ' : '') + 'Luyện nghe A1–B2 – Tiếng Anh cùng thầy Trần Bằng';
   if (!firstRender) main.focus({ preventScroll: true });
   firstRender = false;
 }

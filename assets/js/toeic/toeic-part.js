@@ -26,7 +26,7 @@
   Courses.renderNav(Toeic.COURSE_KEY);
   const course = Toeic.course() || {};
   const COURSE_TITLE = course.TITLE || "Luyện đề TOEIC";
-  const SITE = "Học TIẾNG ANH cùng thầy Trần Bằng";
+  const SITE = "Tiếng Anh cùng thầy Trần Bằng";
 
   const backToCourse = () => el("a", { class: "btn", href: Toeic.courseUrl() }, Toeic.icon("back"), "Quay lại khóa TOEIC");
   const backHome = () => el("a", { class: "btn btn-outline", href: "index.html" }, Toeic.icon("home"), "Về trang chủ");

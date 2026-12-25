@@ -12,8 +12,8 @@
  */
 window.SITE = {
   brand: {
-    name: "IELTS/TOEIC Cùng thầy Trần Bằng 8.0/990",
-    shortName: "Thầy Trần Bằng",
+    name: "Tiếng Anh cùng thầy Trần Bằng",
+    shortName: "Tiếng Anh cùng thầy Trần Bằng",
     team: "Team IELTS 8.0 cùng thầy Trần Bằng",
   },
 

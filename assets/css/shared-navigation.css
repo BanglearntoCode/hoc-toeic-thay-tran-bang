@@ -31,11 +31,14 @@
   --red-soft: var(--color-primary-soft);
   --page-max: 1240px;
   --header-h: 80px;
+  --logo-w: 200px;            /* tệp logo tỷ lệ 640 x 204, đã cắt lề thừa */
   --tn-bottom-h: 0px;
 }
-@media (max-width: 1279px) { :root { --header-h: 72px; } }
+@media (min-width: 1440px) { :root { --header-h: 88px; --logo-w: 220px; } }
+@media (max-width: 1279px) { :root { --header-h: 72px; --logo-w: 176px; } }
 @media (max-width: 1023px) { :root { --header-h: 64px; } }
-:root.tn-compact { --header-h: 64px; }
+@media (max-width: 640px) { :root { --logo-w: clamp(145px, 41vw, 164px); } }
+@media (max-width: 352px) { :root { --logo-w: 128px; } }
 /* Bảng màu mới: chỉ cho điều hướng, trang chủ, góc học tập và khóa Vào 10. Trang làm bài của các khóa khác giữ nguyên. */
 :is([data-tn], .tn-bar, .tn-dialog, .tn-bottom, .landing-home, .hs-page, .vao10-page) {
   --color-primary: #BE0016; --color-primary-hover: #970012; --color-primary-soft: #FFF0F2; --color-text: #27364B; --color-heading: #14283F;
@@ -52,8 +55,8 @@
   width: auto; max-width: var(--page-max); height: var(--header-h); margin: 0 auto; padding: 0 24px;
   display: flex; align-items: center; gap: 12px;
 }
-.site-header[data-tn] .logo { flex: none; }
-.site-header[data-tn] .logo img { width: 200px; height: auto; }
+.site-header[data-tn] .logo { display: block; flex: none; }
+.site-header[data-tn] .logo img { display: block; width: var(--logo-w); height: auto; }
 .tn-nav { display: flex; flex: none; align-items: center; gap: 6px; margin-left: auto; }
 /* Có JavaScript: giấu liên kết dự phòng trong lúc chờ menu thật để không thấy nhảy chỗ; script hỏng thì tự hiện lại sau 3 giây */
 @media (scripting: enabled) { .tn-nav:not([data-ready]) { animation: tn-wait 3s step-end; } }
@@ -175,11 +178,11 @@ a.tn-tab:hover { border-color: var(--color-primary); color: var(--color-primary)
 /* ---------- 6. Thanh dưới cùng (điện thoại, máy tính bảng dọc) ---------- */
 .tn-bottom { display: none; }
 @media (max-width: 1279px) {
-  .site-header[data-tn] .logo img { width: 176px; }
   .tn-nav > a, .tn-top { padding: 0 8px; font-size: 1.0625rem; }
 }
-.tn-tight .site-header[data-tn] .logo img { width: 176px; }
-.tn-tight :is(.tn-nav > a, .tn-top) { padding: 0 8px; font-size: 1.0625rem; }
+/* Thiếu chỗ: chỉ bớt khoảng cách, không thu nhỏ chữ hay logo; vẫn thiếu thì chuyển sang nút Menu */
+.tn-tight .tn-nav { gap: 2px; }
+.tn-tight :is(.tn-nav > a, .tn-top) { padding: 0 7px; }
 .tn-tight .site-header .ta-name { display: none; }
 @media (max-width: 1023px) {
   .tn-has-bottom { --tn-bottom-h: calc(60px + env(safe-area-inset-bottom)); padding-bottom: var(--tn-bottom-h); }
@@ -199,7 +202,6 @@ a.tn-tab:hover { border-color: var(--color-primary); color: var(--color-primary)
 .tn-compact .tn-nav, .tn-compact .site-header .tn-cta { display: none; }
 .tn-compact .tn-burger { display: inline-flex; }
 .tn-compact .site-header[data-tn] .logo { margin-right: auto; }
-.tn-compact .site-header[data-tn] .logo img { width: clamp(128px, 41vw, 164px); }
 .tn-compact .ta-name { display: none; }
 @media (max-width: 359px) { .site-header[data-tn] .inner { gap: 8px; padding: 0 12px; } .site-header .ta-login { padding: 0 10px; font-size: 15px; } }
 /* Dưới 1024px ẩn ngay bằng CSS, không chờ JS đo lại khi xoay máy */

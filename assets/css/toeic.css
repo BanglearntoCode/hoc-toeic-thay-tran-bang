@@ -777,8 +777,7 @@
 }
 /* Laptop thấp: header trang gọn hơn để dành chỗ cho câu hỏi (chỉ ở trang làm bài Part 3) */
 @media (min-width: 761px) and (max-height: 820px) {
-  .toeic-page.p3-wide { --header-h: 56px; }
-  .toeic-page.p3-wide .site-header .logo img { width: 140px; }
+  .toeic-page.p3-wide { --header-h: 64px; --logo-w: 170px; }
 }
 /* Máy tính bảng: 2 cột */
 @media (max-width: 899px) {

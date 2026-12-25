@@ -22,7 +22,7 @@ async function page() {
   const data = await loadSection(sid);
   const { section, tests } = data;
   const title = `IELTS Listening – ${section.title}`;
-  document.title = `${title} – Học TIẾNG ANH cùng thầy Trần Bằng`;
+  document.title = `${title} – Tiếng Anh cùng thầy Trần Bằng`;
   const h1 = document.getElementById('il-title'); if (h1) h1.textContent = title;
   const sub = document.getElementById('il-subtitle'); if (sub && section.subtitle) sub.textContent = section.subtitle + ' · ' + (section.description || '');
   const sum = summarizeSection(tests);
