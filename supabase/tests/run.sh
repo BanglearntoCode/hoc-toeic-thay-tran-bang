@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../.."
 node tools/lms/sync-graders.mjs --check
 node tools/lms/catalog.mjs --check >/dev/null
 node tools/lms/build-apps-script.mjs --check
-for suite in api automation; do
+for suite in api automation hp10; do
   bash supabase/tests/stack.sh
   node --test ${1:+--test-name-pattern="$1"} "supabase/tests/$suite.test.mjs"
 done

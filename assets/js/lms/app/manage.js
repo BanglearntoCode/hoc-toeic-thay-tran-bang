@@ -1,15 +1,17 @@
 // Khung trang quản lý cho Admin và giáo viên: kiểm tra phiên, xác thực hai lớp, menu, chuyển trang.
 import { LMS, sb, h, btn, session, logout, ROOT, ERR, run } from './ui.js?v=20261222t';
 import { S, loadBase, can, isAdmin } from './core.js?v=20261222t';
-import * as P from './people.js?v=20261223a';
-import * as W from './work.js?v=20261223a';
+import * as P from './people.js?v=20261225a';
+import * as W from './work.js?v=20261225a';
 import * as G from './grade.js?v=20261222t';
+import * as V from './hp10.js?v=20261225a';
 import * as Y from './system.js?v=20261222t';
 const app = document.getElementById('app'), A = isAdmin, any = () => true;
 const MENU = [
   ['TỔNG QUAN', [['tong-quan', 'Dashboard', any, W.overview], ['truc-tiep', 'Hoạt động trực tiếp', any, W.live], ['thong-bao', 'Thông báo', any, Y.notices]]],
   ['QUẢN LÝ ĐÀO TẠO', [['lop', 'Lớp học', any, (id, tab) => id ? P.klass(id, tab) : P.classes()], ['giao-vien', 'Giáo viên', A, P.teachers], ['hoc-sinh', 'Học sinh', any, (id) => id ? P.student(id) : P.students()], ['ma-kich-hoat', 'Mã kích hoạt', () => can('codes'), P.codes], ['phan-quyen', 'Khóa học và quyền', () => can('access'), () => P.access()]]],
   ['BÀI TẬP VÀ CHẤM BÀI', [['giao-bai', 'Giao bài tập', any, () => W.assignments()], ['bai-nop', 'Bài đã nộp', () => can('submissions'), () => W.submissions()], ['cham-dich', 'Chấm bài dịch', () => can('grade_translation'), G.translation], ['chua-writing', 'Chữa IELTS Writing', () => can('grade_writing'), G.writing], ['cho-duyet', 'Bài chờ duyệt', () => can('submissions'), () => W.submissions(null, 'wait')], ['kho-dap-an', 'Kho đáp án', () => can('grade_translation'), G.bank]]],
+  ['ÔN THI VÀO 10', [['vao10', 'Báo cáo và duyệt đề', () => can('reports'), V.page]]],
   ['BÁO CÁO', [['bang-diem', 'Bảng điểm', () => can('submissions'), () => W.gradebook()], ['bao-cao', 'Báo cáo lớp', () => can('reports'), () => W.report()], ['ca-nhan', 'Báo cáo cá nhân', () => can('reports'), W.personal], ['thong-ke', 'Thống kê lỗi sai', () => can('submissions'), W.stats], ['tai-lieu', 'Kho tài liệu', () => can('export'), W.documents]]],
   ['HỆ THỐNG', [['tro-ly-ai', 'Trợ lý AI', A, Y.ai], ['google-sheets', 'Đồng bộ Google Sheets', A, Y.sheets], ['tu-dong-hoa', 'Tự động hóa', A, Y.automation], ['nhat-ky', 'Nhật ký hoạt động', A, Y.audit], ['cai-dat', 'Cài đặt', A, Y.config], ['trang-thai', 'Trạng thái hệ thống', A, Y.status], ['tai-khoan', 'Tài khoản', any, Y.account]]],
 ];

@@ -12,6 +12,7 @@ Bài đã nộp trong LMS vẫn an toàn trong Supabase. Bật lại là thấy 
 |---|---|
 | Google Sheets | Mục Google Sheets, Tắt. Bài vẫn được lưu |
 | Claude chấm nháp | Mục Trợ lý AI, Tắt, hoặc thu hồi token |
+| Khóa Ôn thi vào 10 | Xem [vao10.md](vao10.md#quay-lại-bản-cũ) |
 | Email báo cáo | Mục Tự động hóa, Tắt, hoặc chạy `xoaLich` trong Apps Script |
 
 Database chỉ sửa bằng migration mới. Không xóa bảng, không chạy lệnh reset trên project thật.
