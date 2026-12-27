@@ -2,6 +2,8 @@
 
 Admin tạo giáo viên, chọn lớp và quyền, rồi gửi mã. Giáo viên đăng nhập bằng Google và nhập mã một lần. Giáo viên chỉ thấy lớp của mình.
 
+**Xem đề và lời giải**: mở bài ở mọi khóa như học sinh, bấm nộp (để trống cũng được) là thấy đáp án và lời giải. Khóa Ôn thi vào 10 dùng nút Làm thử. Bài làm thử không ghi vào điểm, tiến độ hay báo cáo. IELTS Writing không có lời giải tự động, giáo viên xem đề và tài liệu cấu trúc.
+
 **Giao bài**: chọn lớp, chọn bài, đặt hạn, số lần làm, cách tính điểm (lần đầu, cao nhất, gần nhất, trung bình) và lúc mở đáp án: ngay sau khi nộp, sau hạn, hoặc khi giáo viên bấm mở.
 
 **Chấm bài dịch**: theo từng học sinh, hoặc theo từng câu của cả lớp. Những câu viết giống nhau được gộp thành một nhóm, chấm một lần. Đánh dấu "Đúng hoàn toàn, thêm vào kho đáp án" thì lần sau hệ thống tự chấm đúng câu đó.

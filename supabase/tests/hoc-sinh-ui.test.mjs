@@ -101,8 +101,8 @@ test.describe('Làm thử', { concurrency: 3 }, () => {
     const p = await login('admin@test.invalid', [390, 844]); await go(p, 'vao10.html#de'); await p.click('a.v-exam:has-text("Đề 01")'); await p.click('text=Bắt đầu làm thử'); await p.waitForSelector('.v-clock'); assert.match(await p.locator('.v-clock').innerText(), /^(60:00|59:5)/); assert.ok(await wide(p) <= 0); await p.click('.v-send'); await p.locator('.v-dialog .btn').first().click(); await p.waitForSelector('.v-table'); assert.match(await p.locator('.v-score .is-main').innerText(), /0\/10/);
     await go(p, 'vao10.html#thu/de/HP10B_004'); await p.waitForSelector('text=đang rà soát nên chưa làm thử được'); assert.equal(state(), '0,0,0,0'); clean(p);
   });
-  test('Giáo viên không phụ trách và máy chủ chưa có hàm mới: không có nút Làm thử, trang vẫn dùng được', async () => {
-    const g = await login('gv2@test.invalid'); await go(g, 'vao10.html'); await g.waitForSelector('.v-card'); assert.equal(await g.locator('text=Làm thử').count(), 0); await go(g, 'vao10.html#thu/de/HP10_001'); await g.waitForSelector('text=Chỉ Admin và giáo viên phụ trách'); clean(g);
+  test('Giáo viên không phụ trách lớp vẫn làm thử được; máy chủ chưa có hàm mới thì không có nút, trang vẫn dùng được', async () => {
+    const g = await login('gv2@test.invalid'); await go(g, 'vao10.html'); await g.waitForSelector('.v-card'); assert.ok(await g.locator('text=Làm thử').count() > 0); await go(g, 'vao10.html#de/HP10_001'); await g.click('text=Bắt đầu làm thử'); await g.waitForSelector('.v-opt'); await g.click('.v-send'); await g.locator('.v-dialog .btn').first().click(); await g.waitForSelector('.v-score'); assert.match(await g.locator('.v-why').first().innerText(), /Giải thích giả/); clean(g);
     const p = await login('admin@test.invalid'); await p.context().route(/rpc\/hp10_try_open$/, (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{"code":"PGRST202","message":"Could not find the function"}' })); await go(p, 'vao10.html#de'); await p.waitForSelector('.v-exam'); assert.equal(await p.locator('text=Làm thử').count(), 0); clean(p);
   });
 });

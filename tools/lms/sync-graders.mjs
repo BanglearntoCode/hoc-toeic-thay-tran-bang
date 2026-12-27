@@ -25,6 +25,11 @@ for (const [f, fix] of Object.entries(FILES)) {
   const dst = join(ROOT, OUT, f);
   if (check) { let cur = ''; try { cur = readFileSync(dst, 'utf8'); } catch { /* thiếu tệp */ } if (cur !== want) { console.error('LỆCH: ' + f); bad++; } } else { mkdirSync(dirname(dst), { recursive: true }); writeFileSync(dst, want); }
 }
+// Chiều ngược lại: bộ chấm bài theo buổi gốc nằm ở máy chủ, website dùng bản chép khi giáo viên làm thử.
+{
+  const src = readFileSync(join(ROOT, 'supabase/functions/_shared/lesson-grade.mjs'), 'utf8'), dst = join(ROOT, 'assets/js/lms/lib/lesson-grade.mjs');
+  if (check) { let cur = ''; try { cur = readFileSync(dst, 'utf8'); } catch { /* thiếu tệp */ } if (cur !== src) { console.error('LỆCH: assets/js/lms/lib/lesson-grade.mjs'); bad++; } } else writeFileSync(dst, src);
+}
 const one = readFileSync(join(ROOT, 'ielts/data/ielts-listening/section-1/tools/score.mjs'), 'utf8');
 for (const n of [2, 3, 4]) if (readFileSync(join(ROOT, `ielts/data/ielts-listening/section-${n}/tools/score.mjs`), 'utf8') !== one) { console.error(`Bộ chấm Section ${n} khác Section 1`); bad++; }
 if (bad) process.exit(1);
