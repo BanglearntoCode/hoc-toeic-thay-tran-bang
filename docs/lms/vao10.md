@@ -64,7 +64,7 @@ Bài đã nộp và bài đang làm luôn chấm theo phiên bản lúc bắt đ
 
 Admin và mọi giáo viên đang hoạt động thấy nút **Làm thử** ở từng lượt luyện và từng đề đang mở trong `vao10.html`, không cần phụ trách lớp chung. Bài được chấm trên máy chủ rồi trả thẳng về trình duyệt: không tạo học sinh, không ghi điểm, tiến độ, báo cáo hay hàng đợi đồng bộ. Đề đang rà soát không làm thử được, Admin xem ở mục Duyệt đề. Báo cáo và bài làm của học sinh vẫn chỉ mở cho giáo viên phụ trách lớp chung.
 
-Phần này cần hai migration `20261225160000_hp10_try.sql` và `20261227030000_staff_answers.sql`. Migration thứ hai cũng mở lời giải Ngữ pháp 25 buổi và 12 thì cho giáo viên. **Chưa chạy trên hệ thống thật.** Website chạy bình thường khi chưa có chúng: trang vào 10 thiếu nút Làm thử, còn bài ngữ pháp báo phần xem lời giải chưa bật. Các bước:
+Phần này cần hai migration `20261225160000_hp10_try.sql` và `20261227030000_staff_answers.sql`. Migration thứ hai cũng mở lời giải Ngữ pháp 25 buổi và 12 thì cho giáo viên. **Đã chạy cả hai trên hệ thống thật ngày 27/12/2026**, các bước dưới dành cho lần cài mới. Website chạy bình thường khi chưa có chúng: trang vào 10 thiếu nút Làm thử, còn bài ngữ pháp báo phần xem lời giải chưa bật. Các bước:
 
 1. Sao lưu database, xem [backup-restore.md](backup-restore.md).
 2. `npm run lms:migrate:dry-run` phải liệt kê đúng hai tệp trên, rồi `npm run lms:migrate`. Hoặc dán từng tệp vào SQL Editor, đúng thứ tự.
