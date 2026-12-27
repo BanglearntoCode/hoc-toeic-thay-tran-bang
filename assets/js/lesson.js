@@ -607,7 +607,7 @@
     focusMode(false);
     root.innerHTML = "";
     window.scrollTo(0, 0);
-    const s = v.scores;
+    const s = v.scores, trial = !!(window.LMS && window.LMS.on && window.LMS.staff);   // giáo viên làm thử, máy chủ không lưu bài
     const pct = s.provisional.total ? s.provisional.percent + "%" : "–";
     const part = (st) => st.graded ? `${st.correct}/${st.graded}` : (st.count ? "Chưa có đáp án" : "–");
     const flagged = new Set(v.flagged || []);
@@ -615,9 +615,10 @@
 
     const summary = el("div", { class: "card" },
       el("div", { class: "lx-done" },
-        el("h1", {}, past ? "Xem lại bài đã nộp" : "Nộp bài thành công!"),
+        el("h1", {}, trial ? "Kết quả làm thử" : past ? "Xem lại bài đã nộp" : "Nộp bài thành công!"),
         el("p", { class: "muted lx-small" }, `${v.lessonTitle} · ${v.formatLabel} · ${v.student.name}`),
-        v.duplicate ? el("p", { class: "muted lx-small" }, "Bài này đã được ghi nhận trước đó, không bị nộp trùng.") : null),
+        v.duplicate ? el("p", { class: "muted lx-small" }, "Bài này đã được ghi nhận trước đó, không bị nộp trùng.") : null,
+        trial ? el("p", { class: "muted lx-small" }, "Bài làm thử không ghi vào điểm, tiến độ hay báo cáo của học sinh.") : null),
       el("div", { class: "score-grid" },
         scoreBox("Điểm tạm tính", s.provisional.total ? `${s.provisional.correct}/${s.provisional.total}` : "–", pct, true),
         scoreBox("Trắc nghiệm", part(s.multiple_choice), ""),
@@ -639,7 +640,7 @@
           el("dt", {}, "Buổi học"), el("dd", {}, v.lessonTitle),
           el("dt", {}, "Dạng đề"), el("dd", {}, v.formatLabel),
           el("dt", {}, "Mã đề"), el("dd", {}, v.attemptCode),
-          el("dt", {}, "Mã bài nộp"), el("dd", {}, v.submissionCode || ""),
+          ...(v.submissionCode ? [el("dt", {}, "Mã bài nộp"), el("dd", {}, v.submissionCode)] : []),
           el("dt", {}, "Thời gian nộp"), el("dd", {}, v.receivedAt ? new Date(v.receivedAt).toLocaleString("vi-VN") : ""))));
 
     // Chữa từng câu: một câu mỗi lần, nút trước/sau đi theo bộ lọc

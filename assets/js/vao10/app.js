@@ -10,7 +10,7 @@ const banner = () => { const t = flash; flash = ""; return t ? h("p", { class: "
 const err = (e) => h("div", { class: "card", role: "alert" }, h("h2", {}, e.code === "42501" ? "Chưa mở được" : e.network ? "Mất kết nối" : "Chưa tải được dữ liệu"), h("p", {}, e.message, e.network ? " Kiểm tra mạng rồi bấm Thử lại." : ""), h("div", { class: "btn-row" }, btn("Thử lại", draw), h("a", { class: "btn btn-ghost", href: "hoc-tap.html" }, "Về góc học tập")));
 /** Bấm nút gọi máy chủ: khóa nút, báo lỗi bằng hộp thoại, có nút thử lại đúng việc vừa hỏng. */
 const act = (label, fn, cls) => { const b = btn(label, async () => { b.disabled = true; try { await fn(); } catch (e) { LMS.notice("Chưa làm được", e.message, [["Thử lại", () => b.click()], ["Đóng", null]]); } finally { b.disabled = false; } }, cls); return b; };
-/** Giáo viên phụ trách và Admin được làm thử hay không: máy chủ quyết định. Máy chủ chưa có hàm này thì coi như không. */
+/** Admin và giáo viên được làm thử hay không: máy chủ quyết định. Máy chủ chưa có hàm này thì coi như không. */
 let trying = null; const canTry = (o) => !o.staff ? Promise.resolve(false) : (trying ||= rpc("try_open").catch((e) => { if (e.network) trying = null; return false; }));
 const live_ = (d) => { live = d; focus(true); put(runner(d, { done: (id, msg) => { live = null; flash = msg; go("ket-qua/" + id); }, back: () => { live = null; go(d.kind === "exam" ? "de" : "chuyen-de/" + d.type); } })); scrollTo(0, 0); };
 const openRun = (d) => { if (d.done) return go("ket-qua/" + d.id); live = d; go("lam/" + d.id); };
@@ -68,7 +68,7 @@ function exams(o, tryIt) {
 async function exam(id, mine) {
   const o = await rpc("overview"); if (mine !== turn) return; const tryIt = await canTry(o); if (mine !== turn) return; const e = o.exams.find((x) => x.id === id), s = e && stateOf(o, e), begin = async () => { const d = await rpc("start", { p_exercise: id }); if (d.other) return LMS.notice("Em đang thi đề khác", `Nộp ${d.other.label} xong rồi mới bắt đầu đề này nhé.`, [["Mở " + d.other.label, () => go("de/" + d.other.exercise_id)], ["Đóng", null]]); openRun(d); };
   put(banner(), h("a", { class: "v-back", href: "#de" }, "Tất cả đề"), !e ? h("p", { class: "v-empty" }, "Không có đề này.") : h("div", { class: "card v-intro" }, h("h1", {}, e.label), h("span", { class: "v-chip is-" + s }, o.staff && s !== "review" ? "Đang mở" : STATE[s]),
-    o.staff ? [tryIt && s !== "review" ? [h("p", {}, `Làm thử giống học sinh: ${e.questions} câu, 60 phút, chấm và xem lời giải ngay. Không ghi điểm, tiến độ hay báo cáo.`), h("div", { class: "btn-row" }, h("a", { class: "btn", href: "#thu/de/" + id }, "Bắt đầu làm thử"))] : h("p", {}, s === "review" ? "Đề này đang rà soát nên chưa làm thử được." : "Chỉ Admin và giáo viên phụ trách lớp Ôn thi vào 10 được làm thử."), LMS.me.admin ? h("p", {}, h("a", { href: "quan-ly.html#vao10/de/" + id }, "Xem nội dung đề ở trang quản lý")) : null] : s === "review" ? h("p", {}, "Đề này đang được thầy rà soát nên chưa thi được.") : s === "closed" ? h("p", {}, "Thầy chưa mở đề này cho em.") : [h("ul", {}, h("li", {}, `${e.questions} câu trắc nghiệm, 60 phút tính từ lúc bấm bắt đầu.`), h("li", {}, "Mỗi câu đúng 0,25 điểm. Câu sai hoặc bỏ trống không có điểm."), h("li", {}, "Bài tự lưu. Tải lại trang hoặc đổi máy vẫn làm tiếp được, đồng hồ không dừng."), h("li", {}, "Hết giờ bài tự nộp. Đáp án và lời giải chỉ hiện sau khi nộp.")),
+    o.staff ? [tryIt && s !== "review" ? [h("p", {}, `Làm thử giống học sinh: ${e.questions} câu, 60 phút, chấm và xem lời giải ngay. Không ghi điểm, tiến độ hay báo cáo.`), h("div", { class: "btn-row" }, h("a", { class: "btn", href: "#thu/de/" + id }, "Bắt đầu làm thử"))] : h("p", {}, s === "review" ? "Đề này đang rà soát nên chưa làm thử được." : "Phần làm thử chưa bật trên máy chủ. Hãy báo Admin."), LMS.me.admin ? h("p", {}, h("a", { href: "quan-ly.html#vao10/de/" + id }, "Xem nội dung đề ở trang quản lý")) : null] : s === "review" ? h("p", {}, "Đề này đang được thầy rà soát nên chưa thi được.") : s === "closed" ? h("p", {}, "Thầy chưa mở đề này cho em.") : [h("ul", {}, h("li", {}, `${e.questions} câu trắc nghiệm, 60 phút tính từ lúc bấm bắt đầu.`), h("li", {}, "Mỗi câu đúng 0,25 điểm. Câu sai hoặc bỏ trống không có điểm."), h("li", {}, "Bài tự lưu. Tải lại trang hoặc đổi máy vẫn làm tiếp được, đồng hồ không dừng."), h("li", {}, "Hết giờ bài tự nộp. Đáp án và lời giải chỉ hiện sau khi nộp.")),
       e.n ? h("p", { class: "v-sub" }, `Em đã làm ${e.n} lần, cao nhất ${point(e.best)}, gần nhất ${point(e.last)}.`) : null, h("div", { class: "btn-row" }, act(s === "live" ? "Làm tiếp" : e.n ? "Thi lại" : "Bắt đầu làm bài", begin))]));
 }
 
@@ -87,7 +87,7 @@ function showResult(d, again) {
     h("h2", { class: "v-review-h" }, "Chữa bài"), paper(d, { review: true, choose() {}, changed() {}, locked: () => true }).node);
 }
 
-// ---------- Làm thử (Admin, giáo viên phụ trách) ----------
+// ---------- Làm thử (Admin, giáo viên) ----------
 /**
  * #thu/de/<mã đề> hoặc #thu/chuyen-de/<dạng>/<lượt>. Máy chủ chỉ trả đề và chấm, không lưu gì.
  * Bài đang làm và kết quả giữ trong sessionStorage của thẻ này nên tải lại trang không mất; đóng thẻ là hết.

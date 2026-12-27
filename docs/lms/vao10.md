@@ -62,16 +62,16 @@ Bài đã nộp và bài đang làm luôn chấm theo phiên bản lúc bắt đ
 
 ## Làm thử cho Admin và giáo viên
 
-Admin và giáo viên phụ trách lớp chung thấy nút **Làm thử** ở từng lượt luyện và từng đề đang mở trong `vao10.html`. Bài được chấm trên máy chủ rồi trả thẳng về trình duyệt: không tạo học sinh, không ghi điểm, tiến độ, báo cáo hay hàng đợi đồng bộ. Đề đang rà soát không làm thử được, Admin xem ở mục Duyệt đề.
+Admin và mọi giáo viên đang hoạt động thấy nút **Làm thử** ở từng lượt luyện và từng đề đang mở trong `vao10.html`, không cần phụ trách lớp chung. Bài được chấm trên máy chủ rồi trả thẳng về trình duyệt: không tạo học sinh, không ghi điểm, tiến độ, báo cáo hay hàng đợi đồng bộ. Đề đang rà soát không làm thử được, Admin xem ở mục Duyệt đề. Báo cáo và bài làm của học sinh vẫn chỉ mở cho giáo viên phụ trách lớp chung.
 
-Phần này cần migration `20261225160000_hp10_try.sql`. **Chưa chạy trên hệ thống thật.** Website chạy bình thường khi chưa có nó, chỉ thiếu nút Làm thử. Các bước:
+Phần này cần hai migration `20261225160000_hp10_try.sql` và `20261227030000_staff_answers.sql`. Migration thứ hai cũng mở lời giải Ngữ pháp 25 buổi và 12 thì cho giáo viên. **Đã chạy cả hai trên hệ thống thật ngày 27/12/2026**, các bước dưới dành cho lần cài mới. Website chạy bình thường khi chưa có chúng: trang vào 10 thiếu nút Làm thử, còn bài ngữ pháp báo phần xem lời giải chưa bật. Các bước:
 
 1. Sao lưu database, xem [backup-restore.md](backup-restore.md).
-2. `npm run lms:migrate:dry-run` phải liệt kê đúng một tệp `20261225160000_hp10_try`, rồi `npm run lms:migrate`. Hoặc dán tệp đó vào SQL Editor.
-3. Đăng nhập Admin, mở `vao10.html`, bấm Làm thử một lượt và một đề. Kiểm tra trang Báo cáo không có thêm dòng nào.
-4. Đăng nhập một giáo viên không phụ trách lớp chung: không thấy nút Làm thử.
+2. `npm run lms:migrate:dry-run` phải liệt kê đúng hai tệp trên, rồi `npm run lms:migrate`. Hoặc dán từng tệp vào SQL Editor, đúng thứ tự.
+3. Đăng nhập một giáo viên không phụ trách lớp chung, mở `vao10.html`, bấm Làm thử một lượt và một đề, rồi nộp thử một bài ngữ pháp: đều thấy lời giải. Trang Báo cáo không có thêm dòng nào.
+4. Đăng nhập một học sinh: không thấy nút Làm thử, bài ngữ pháp nộp như cũ.
 
-Gỡ riêng phần này: chạy [`supabase/rollback-vao10-lam-thu.sql`](../../supabase/rollback-vao10-lam-thu.sql) trong SQL Editor. Không cần revert website.
+Gỡ riêng phần này, chạy trong SQL Editor theo thứ tự: [`rollback-giao-vien-xem-loi-giai.sql`](../../supabase/rollback-giao-vien-xem-loi-giai.sql) rồi [`rollback-vao10-lam-thu.sql`](../../supabase/rollback-vao10-lam-thu.sql). Chỉ chạy tệp đầu thì Làm thử vào 10 trở lại dành riêng cho Admin và giáo viên phụ trách lớp chung. Không cần revert website.
 
 ## Kiểm tra sau khi đưa lên
 

@@ -10,7 +10,7 @@ create function app.hp10_try_ok() returns boolean language sql stable security d
 create function app.hp10_try_session(p_exercise text, p_type text, p_lot int) returns private.hp10_sessions language plpgsql stable security definer set search_path = '' as $$
 declare s private.hp10_sessions; e private.hp10_exams;
 begin
-  perform app.need(app.hp10_try_ok(), 'Chỉ Admin và giáo viên phụ trách lớp Ôn thi vào 10 được làm thử.');
+  perform app.need(app.hp10_try_ok(), 'Chỉ Admin và giáo viên được làm thử.');
   if p_exercise is not null then
     select * into e from private.hp10_exams where exercise_id = p_exercise; perform app.need(found and e.valid and e.opened, 'Đề này đang rà soát nên chưa làm thử được. Admin xem nội dung ở mục Duyệt đề.');
     s.kind := 'exam'; s.exercise_id := p_exercise; s.versions := jsonb_build_object(p_exercise, e.version);

@@ -193,13 +193,25 @@
   async function oldEndpoint(body) {
     var p = JSON.parse(body), id = p.submissionId || p.attemptId, ok = { ok: true, submissionId: p.submissionId, attemptId: p.attemptId };
     if (p.action !== "submit_lesson" && p.action !== "ielts_writing_submit") return json(ok);
-    if (LMS.staff) return json({ ok: false, message: "Tài khoản giáo viên chỉ xem thử, không nộp bài." });
+    if (LMS.staff && p.action === "ielts_writing_submit") return json({ ok: false, message: "Tài khoản giáo viên chỉ xem thử, không nộp bài viết." });
     try {
+      if (LMS.staff) return json(Object.assign(ok, await tryLesson(p)));
       if (p.action === "ielts_writing_submit") { await submit(p.lessonId, { clientId: id, answers: { essay: p.essay }, seconds: p.durationSec }); return json(ok); }
-      var r = await submit((p.courseId === "KHOA_LUYEN_12_THI" ? "t12:" : "gr:") + p.lessonId, { clientId: id, answers: { format: p.format, attemptCode: p.attemptCode, items: p.items }, startedAt: p.startedAt });
+      var r = await submit(lessonExercise(p), { clientId: id, answers: { format: p.format, attemptCode: p.attemptCode, items: p.items }, startedAt: p.startedAt });
       return json(Object.assign(ok, r.lesson, { duplicate: !!r.duplicate }));
     } catch (e) { if (e.network) throw new TypeError(e.message); return json({ ok: false, message: e.message, retry: !e.final }); }
   }
+
+  /** Giáo viên làm thử bài theo buổi: máy chủ trả đáp án của đúng các câu đã làm, chấm ngay tại đây bằng bộ chấm của máy chủ. Không lưu lên hệ thống. */
+  async function tryLesson(p) {
+    var keys, m;
+    try { keys = await rpc("staff_lesson_keys", { p_exercise: lessonExercise(p), p_ids: p.items.map(function (i) { return i.id; }) }); }
+    catch (e) { if (e.code === "PGRST202") throw err("Phần xem lời giải cho giáo viên chưa bật trên máy chủ. Hãy báo Admin."); throw e; }
+    try { m = await import(ROOT + "assets/js/lms/lib/lesson-grade.mjs?v=20261227a"); } catch (e) { throw err("Chưa tải được bộ chấm.", { network: true }); }
+    var g = m.gradeLesson(p.items, keys);
+    return { submissionCode: "", receivedAt: new Date().toISOString(), result: { scores: g.scores, items: g.items.map(function (i) { return m.publicItem(i, true); }) } };
+  }
+  function lessonExercise(p) { return (p.courseId === "KHOA_LUYEN_12_THI" ? "t12:" : "gr:") + p.lessonId; }
 
   // ============ Nộp bài ============
   async function submit(exerciseId, o) {
