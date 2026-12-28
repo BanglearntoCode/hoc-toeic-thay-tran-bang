@@ -1,4 +1,4 @@
--- Gỡ migration 20261228040000_quyen_theo_lop.sql. Chạy tay trong SQL Editor khi cần.
+-- Gỡ migration 20261228040820_quyen_theo_lop.sql. Chạy tay trong SQL Editor khi cần.
 -- Khóa vào 10 trở lại chỉ mở cho lớp chung. Bài đã làm, điểm và các lớp đã được mở vẫn giữ nguyên.
 begin;
 create or replace function app.hp10_member(p_student uuid) returns boolean language sql stable security definer set search_path = '' as $$

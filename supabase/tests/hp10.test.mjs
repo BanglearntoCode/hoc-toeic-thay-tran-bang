@@ -200,5 +200,5 @@ test('28 gỡ và chạy lại migration quyền theo lớp: giữ bài làm, m�
   const file = async (f) => { sql(readFileSync(new URL('../' + f, import.meta.url), 'utf8')); sql(`notify pgrst, 'reload schema'`); await new Promise((r) => setTimeout(r, 800)); }, n = () => sql('select (select count(*) from public.submissions) || \',\' || (select count(*) from private.hp10_sessions)'), had = n(), st = (c) => sql(`select status from public.enrollments where student_id = '${S.c.studentId}' and class_id = '${c}' and left_at is null`);
   await file('rollback-quyen-theo-lop.sql'); denied(await rpc(S.s1.token, 'hp10_overview'), 'bản cũ chỉ mở cho lớp chung'); await call(S.c, 'overview'); assert.equal((await call(w.admin, 'report')).class.id, cls);
   for (const c of [w.c1, w.c3]) ok(await rpc(w.admin.token, 'set_enrollment', { p_student: S.c.studentId, p_class: c, p: { status: 'pending' } })); ok(await rpc(w.admin.token, 'create_code', { p_student: S.c.studentId, p_grants: [{ class_id: w.c3 }] }));
-  await file('migrations/20261228040000_quyen_theo_lop.sql'); assert.deepEqual([st(w.c1), st(w.c3)], ['active', 'pending']); await call(S.s1, 'overview'); assert.equal(n(), had);
+  await file('migrations/20261228040820_quyen_theo_lop.sql'); assert.deepEqual([st(w.c1), st(w.c3)], ['active', 'pending']); await call(S.s1, 'overview'); assert.equal(n(), had);
 });

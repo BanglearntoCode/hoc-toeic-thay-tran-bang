@@ -33,7 +33,7 @@ Nhập lại nhiều lần không nhân đôi. Đề không đổi thì bỏ qua
 
 ## Quyền theo lớp
 
-Từ migration `20261228040000_quyen_theo_lop.sql` (đã chạy trên hệ thống thật ngày 28/12/2026), khóa này mở theo quyền của lớp như mọi khóa khác. Trước đó khóa chỉ mở cho một "lớp chung" (`classes.code = 'VAO10_HP'`), nên lớp khác chọn "Mở hết" vẫn bị chặn.
+Từ migration `20261228040820_quyen_theo_lop.sql` (đã chạy trên hệ thống thật ngày 28/12/2026), khóa này mở theo quyền của lớp như mọi khóa khác. Trước đó khóa chỉ mở cho một "lớp chung" (`classes.code = 'VAO10_HP'`), nên lớp khác chọn "Mở hết" vẫn bị chặn.
 
 - Học sinh vào được khi lớp đang học có quyền, khi có quyền riêng, hoặc khi được giao một đề. Lớp đóng khóa thì hết quyền làm bài, vẫn xem lại được bài cũ nếu còn ở lớp đó.
 - Bài làm và báo cáo ghi theo lớp của từng em. Em ở cả lớp riêng và lớp chung cũ thì ghi vào lớp riêng. Trang Ôn thi vào 10, Báo cáo có ô chọn lớp; giáo viên chỉ thấy lớp mình phụ trách.
