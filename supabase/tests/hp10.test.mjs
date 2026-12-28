@@ -56,9 +56,13 @@ test('06 khách, học sinh lớp khác và bảng private đều bị chặn', 
   for (const f of ['svc_hp10_stage', 'svc_hp10_commit']) denied(await rpc(S.a.token, f, f.endsWith('stage') ? { p_batch: crypto.randomUUID(), p_rows: [] } : { p_batch: crypto.randomUUID(), p_expect: 0, p_dry: false }));
   for (const t of ['hp10_versions', 'hp10_sessions', 'hp10_questions']) { denied(await http_('/rest/v1/' + t, { token: S.a.token })); denied(await http_('/rest/v1/' + t, { token: S.a.token, headers: { 'Accept-Profile': 'private' } })); }
 });
-test('07 quyền mở khóa cho lớp khác không qua được lớp chung', async () => {
-  ok(await rpc(w.admin.token, 'save_access', { p_class: w.c2, p_student: null, p_rules: [{ scope_type: 'all', scope_id: '', mode: 'open' }] })); denied(await rpc(S.s4.token, 'hp10_start', { p_exercise: A1 }));
-  assert.equal(ok(await rpc(S.s4.token, 'my_exercises')).find((x) => x.id === A1).open, false);
+test('07 lớp nào được mở khóa thì học sinh lớp đó vào được, đóng lại thì mất quyền ngay', async () => {
+  ok(await rpc(w.admin.token, 'save_access', { p_class: w.c2, p_student: null, p_rules: [{ scope_type: 'all', scope_id: '', mode: 'open' }] }));
+  const rule = (r) => rpc(w.admin.token, 'save_access', { p_class: w.c3, p_student: null, p_rules: r }), u = S.rieng = await user('Lớp Riêng', 'rieng@test.invalid'), sees = async () => ok(await rpc(u.token, 'my_exercises')).filter((x) => x.open && x.id.startsWith('HP10')).length;
+  u.studentId = ok(await rpc(w.admin.token, 'save_student', { p: { full_name: u.name } })); const { code } = ok(await rpc(w.admin.token, 'create_code', { p_student: u.studentId, p_grants: [{ class_id: w.c3 }] })); assert.equal(ok(await rpc(u.token, 'activate_code', { p_code: code })).ok, true);
+  denied(await rpc(u.token, 'hp10_overview'), 'lớp chưa mở khóa'); ok(await rule([{ scope_type: 'course', scope_id: 'vao10', mode: 'open' }]));
+  const o = await call(u, 'overview'); assert.equal(o.practice, true); assert.equal(o.exams.filter((e) => e.open).length, 5); assert.equal(await sees(), 5); assert.equal(sql(`select code is null from public.classes where id = '${w.c3}'`), 't');
+  await rule([]); denied(await rpc(u.token, 'hp10_overview')); denied(await rpc(u.token, 'hp10_start', { p_exercise: A1 })); assert.equal(await sees(), 0); denied(await rpc(S.s1.token, 'hp10_overview'), 'lớp khác vẫn đóng');
 });
 test('08 đề đang rà soát hiện trạng thái và không thi được', async () => {
   const o = await call(S.a, 'overview'), by = Object.fromEntries(o.exams.map((e) => [e.id, e])); assert.deepEqual([by[B2].ready, by[B4].ready, by[B2].questions, by[B1].label, by[A1].label], [false, false, 38, 'Đề 41 · B01', 'Đề 01']); assert.equal(o.topics.dialogue.total, 12);
@@ -132,8 +136,9 @@ test('20 giao bài, giữ đáp án tới hạn, danh sách chưa nộp lấy t�
   assert.equal(r.students.length, 3); const m = r.subs.find((x) => x.s === S.a.studentId && x.e === A1); assert.deepEqual([m.n, m.first, m.best, m.latest], [2, 100, 100, 0]); assert.ok(r.practice.some((x) => x.s === S.c.studentId && x.t === 'pronunciation'));
 });
 test('21 giáo viên chỉ xem lớp phụ trách', async () => {
-  const sub = sql(`select id from public.submissions where exercise_id = '${B1}'`); denied(await rpc(w.t1.token, 'hp10_report')); denied(await rpc(w.t1.token, 'hp10_result', { p_id: sub }));
-  ok(await rpc(w.admin.token, 'save_teacher', { p: { id: w.t1.teacherId, class_ids: [w.c1, cls] } })); assert.equal((await call(w.t1, 'report')).students.length, 3); assert.equal((await call(w.t1, 'result', { p_id: sub })).student.name, S.a.name); denied(await rpc(w.t2.token, 'hp10_report'));
+  const sub = sql(`select id from public.submissions where exercise_id = '${B1}'`); assert.equal(await call(w.t1, 'report'), null, 'chưa phụ trách lớp nào có khóa'); denied(await rpc(w.t1.token, 'hp10_report', { p_class: cls })); denied(await rpc(w.t1.token, 'hp10_result', { p_id: sub }));
+  ok(await rpc(w.admin.token, 'save_teacher', { p: { id: w.t1.teacherId, class_ids: [w.c1, cls] } })); assert.equal((await call(w.t1, 'report')).students.length, 3); assert.equal((await call(w.t1, 'result', { p_id: sub })).student.name, S.a.name);
+  denied(await rpc(w.t2.token, 'hp10_report', { p_class: cls })); assert.ok(!(await call(w.t2, 'report')).classes.some((c) => c.id === cls)); denied(await rpc(S.a.token, 'hp10_report', { p_class: cls }));
 });
 test('22 thu hồi một bạn không ảnh hưởng bạn khác; mở lại thì còn nguyên lịch sử', async () => {
   const v = await call(S.a, 'start', { p_exercise: A2 }); ok(await rpc(w.admin.token, 'set_enrollment', { p_student: S.a.studentId, p_class: cls, p: { status: 'suspended' } }));
@@ -147,8 +152,23 @@ test('23 không có gì gửi sang Google Sheets hay Apps Script', async () => {
   const tk = ok(await rpc(w.admin.token, 'create_service_token', { p_name: 'bc', p_scopes: ['report'], p_days: 1 })), rep = ok(await rpc(ANON, 'automation_report', { p_from: new Date(Date.now() - 864e5).toISOString(), p_to: new Date(Date.now() + 864e5).toISOString() }, { 'x-lms-token': tk })); assert.doesNotMatch(JSON.stringify(rep), /HP10|Vào Mười [ac]|Hải Phòng/); // bạn b đã chuyển sang LỚP PHỤ ở ca 22
   const day = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); assert.ok(ok(await rpc(w.admin.token, 'class_report', { p_class: cls, p_from: day, p_to: day })).submissions.length > 0);
 });
-test('24 đổi lớp chung không chuyển học sinh, quyền theo lớp mới', async () => {
-  await call(w.admin, 'link_class', { p_class: w.c1 }); denied(await rpc(S.c.token, 'hp10_overview')); assert.equal((await call(S.s1, 'overview')).staff, false); assert.equal(sql(`select count(*) from public.enrollments where class_id = '${cls}' and left_at is null`), '2'); await call(w.admin, 'link_class', { p_class: cls }); await call(S.c, 'overview');
+test('24 mở khóa cho thêm lớp không ảnh hưởng học sinh lớp cũ', async () => {
+  await call(w.admin, 'link_class', { p_class: w.c1 }); await call(S.c, 'overview'); assert.equal((await call(S.s1, 'overview')).staff, false); assert.equal(sql(`select count(*) from public.enrollments where class_id = '${cls}' and left_at is null`), '2'); await call(w.admin, 'link_class', { p_class: cls }); await call(S.c, 'overview');
+});
+test('24b bài làm và báo cáo ghi đúng lớp của học sinh, không dồn về lớp chung', async () => {
+  const u = S.rieng; ok(await rpc(w.admin.token, 'save_access', { p_class: w.c3, p_student: null, p_rules: [{ scope_type: 'course', scope_id: 'vao10', mode: 'open' }] })); ok(await rpc(w.admin.token, 'set_enrollment', { p_student: u.studentId, p_class: cls, p: { status: 'active' } }));
+  await taken(u, A1); const v = await call(u, 'practice', { p_type: 'pronunciation', p_lot: 1 }); await call(u, 'submit', { p_id: v.id, p_answers: key(v) });
+  assert.equal(sql(`select string_agg(distinct class_id::text, ',') from (select class_id from public.submissions where student_id = '${u.studentId}' union all select class_id from private.hp10_sessions where student_id = '${u.studentId}' union all select class_id from public.attempts where student_id = '${u.studentId}') z`), w.c3);
+  const r = await call(w.t2, 'report', { p_class: w.c3 }); assert.equal(r.class.id, w.c3); assert.equal(r.subs.filter((x) => x.s === u.studentId).length, 1); assert.equal(r.practice.filter((x) => x.s === u.studentId).length, 1); assert.ok(r.classes.some((c) => c.id === w.c3) && !r.classes.some((c) => c.id === cls));
+  assert.ok(!(await call(w.admin, 'report', { p_class: cls })).subs.some((x) => x.s === u.studentId)); assert.equal((await call(w.admin, 'report')).classes.filter((c) => [cls, w.c1, w.c2, w.c3].includes(c.id)).length, 4);
+  ok(await rpc(w.admin.token, 'save_access', { p_class: w.c3, p_student: null, p_rules: [] })); ok(await rpc(w.admin.token, 'set_enrollment', { p_student: u.studentId, p_class: cls, p: { leave: true } }));
+  assert.equal((await call(u, 'overview')).practice, false, 'khóa đóng: hết quyền làm bài'); denied(await rpc(u.token, 'hp10_start', { p_exercise: A1 })); assert.equal((await call(u, 'result', { p_id: v.id })).total, v.total, 'vẫn xem lại được bài cũ');
+});
+test('24c quyền riêng của học sinh và đề được giao cũng mở được khóa', async () => {
+  const mk = async (n) => { const u = await user(n, `${crypto.randomUUID()}@test.invalid`); u.studentId = ok(await rpc(w.admin.token, 'save_student', { p: { full_name: n } })); const { code } = ok(await rpc(w.admin.token, 'create_code', { p_student: u.studentId, p_grants: [{ class_id: w.c3 }] })); ok(await rpc(u.token, 'activate_code', { p_code: code })); denied(await rpc(u.token, 'hp10_overview')); return u; }, p = await mk('Quyền Riêng'), g = await mk('Được Giao');
+  ok(await rpc(w.admin.token, 'save_access', { p_class: null, p_student: p.studentId, p_rules: [{ scope_type: 'exercise', scope_id: A1, mode: 'open' }] })); assert.deepEqual((await call(p, 'overview')).exams.filter((e) => e.open).map((e) => e.id), [A1]); await taken(p, A1);
+  ok(await rpc(w.admin.token, 'save_assignment', { p: { class_id: w.c3, title: 'Giao lớp riêng', exercise_ids: [A2], student_ids: [g.studentId], max_attempts: 1 } })); assert.deepEqual((await call(g, 'overview')).exams.filter((e) => e.open).map((e) => e.id), [A2]); const t = await taken(g, A2); assert.equal(t.res.correct, 40);
+  denied(await rpc(g.token, 'hp10_start', { p_exercise: A2 })); assert.equal((await call(g, 'result', { p_id: t.v.id })).correct, 40, 'hết lượt vẫn xem lại được bài');
 });
 test('25 tệp hiệu đính: chạy thử không ghi, mở đề đã xác minh, câu biên soạn vẫn khóa, chạy lại thì bỏ qua', async () => {
   const x = await call(w.admin, 'admin_exam', { p_exercise: B4 }), fix = (n, extra = {}) => { const s = x.content.sections.find((z) => z.questions.some((q) => q.number === n)), q = s.questions.find((z) => z.number === n); return { number: n, type: s.type, stem: q.stem, options: q.options, correct: correctOf(n), explanation: ['Đã đối chiếu'], review: [], ...extra }; }, svc = async (rows, dry) => ok(await rpc(SERVICE, 'svc_hp10_review', { p_rows: rows, p_dry: dry }));
@@ -175,4 +195,10 @@ test('27 gỡ phần làm thử không ảnh hưởng khóa học', async () => 
   const file = (f) => sql(readFileSync(new URL('../' + f, import.meta.url), 'utf8')); file('rollback-vao10-lam-thu.sql'); sql(`notify pgrst, 'reload schema'`); await new Promise((r) => setTimeout(r, 800));
   denied(await rpc(w.admin.token, 'hp10_try_open')); assert.equal((await call(w.admin, 'overview')).staff, true); await call(S.c, 'overview');
   file('migrations/20261225160000_hp10_try.sql'); file('rollback-giao-vien-xem-loi-giai.sql'); assert.equal(await call(w.t2, 'overview').then((o) => o.staff), true); file('migrations/20261227030000_staff_answers.sql'); sql(`notify pgrst, 'reload schema'`); await new Promise((r) => setTimeout(r, 800)); assert.equal(await call(w.admin, 'try_open'), true); assert.equal(await call(w.t2, 'try_open'), true);
+});
+test('28 gỡ và chạy lại migration quyền theo lớp: giữ bài làm, mở cho em đang kẹt, chừa em còn mã chưa dùng', async () => {
+  const file = async (f) => { sql(readFileSync(new URL('../' + f, import.meta.url), 'utf8')); sql(`notify pgrst, 'reload schema'`); await new Promise((r) => setTimeout(r, 800)); }, n = () => sql('select (select count(*) from public.submissions) || \',\' || (select count(*) from private.hp10_sessions)'), had = n(), st = (c) => sql(`select status from public.enrollments where student_id = '${S.c.studentId}' and class_id = '${c}' and left_at is null`);
+  await file('rollback-quyen-theo-lop.sql'); denied(await rpc(S.s1.token, 'hp10_overview'), 'bản cũ chỉ mở cho lớp chung'); await call(S.c, 'overview'); assert.equal((await call(w.admin, 'report')).class.id, cls);
+  for (const c of [w.c1, w.c3]) ok(await rpc(w.admin.token, 'set_enrollment', { p_student: S.c.studentId, p_class: c, p: { status: 'pending' } })); ok(await rpc(w.admin.token, 'create_code', { p_student: S.c.studentId, p_grants: [{ class_id: w.c3 }] }));
+  await file('migrations/20261228040000_quyen_theo_lop.sql'); assert.deepEqual([st(w.c1), st(w.c3)], ['active', 'pending']); await call(S.s1, 'overview'); assert.equal(n(), had);
 });

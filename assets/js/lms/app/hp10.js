@@ -1,6 +1,6 @@
-// Khóa ôn thi vào 10 trên trang quản lý: báo cáo của lớp chung, duyệt đề theo từng câu, liên kết lớp chung.
+// Khóa ôn thi vào 10 trên trang quản lý: báo cáo theo từng lớp, duyệt đề theo từng câu.
 import { rpc, h, btn, chip, table, run, toast, dialog, confirmBox, dt, dur, n1, download, empty, slug, ROOT } from './ui.js?v=20261225b';
-import { isAdmin, can, liveClasses, membersOf, cls } from './core.js?v=20261225b';
+import { isAdmin, can } from './core.js?v=20261225b';
 import { newAssignment } from './work.js?v=20261225d';
 import { writeXlsx } from '../lib/xlsx.mjs?v=20261222t';
 import { TYPES, typeName, rich } from '../../vao10/kit.js?v=20261225a';
@@ -8,8 +8,8 @@ const pt = (x) => x == null ? '' : n1(x / 10), redraw = () => window.dispatchEve
 const select = (label, opts, cur, on) => { const s = h('select', { 'aria-label': label, onchange: (e) => on(e.target.value) }, opts.map(([v, t]) => h('option', { value: v }, t))); s.value = cur; return s; };
 
 export async function page(tab = 'bao-cao', ...a) {
-  const T = [['bao-cao', 'Báo cáo'], ...(isAdmin() ? [['duyet-de', 'Duyệt đề'], ['lop-chung', 'Lớp chung']] : [])], on = tab === 'de' ? 'duyet-de' : T.some((t) => t[0] === tab) ? tab : 'bao-cao';
-  const body = { 'bao-cao': reports, 'duyet-de': tab === 'de' ? () => exam(a[0]) : review, 'lop-chung': shared }[on];
+  const T = [['bao-cao', 'Báo cáo'], ...(isAdmin() ? [['duyet-de', 'Duyệt đề']] : [])], on = tab === 'de' ? 'duyet-de' : T.some((t) => t[0] === tab) ? tab : 'bao-cao';
+  const body = { 'bao-cao': reports, 'duyet-de': tab === 'de' ? () => exam(a[0]) : review }[on];
   return h('div', { class: 'stack' }, h('nav', { class: 'tabs', 'aria-label': 'Ôn thi vào 10' }, T.map(([k, t]) => h('a', { href: '#vao10/' + k, 'aria-current': k === on ? 'page' : null }, t))), await body(...a));
 }
 
@@ -29,8 +29,10 @@ function sheets(R, who, ex) {
     luyen: { name: 'Luyện chuyên đề', head: ['Mã', 'Họ tên', 'Dạng', 'Số lượt', 'Đúng', 'Luyện gần nhất'], rows: TYPES.flatMap(([t, n]) => R.practice.filter((x) => x.t === t && ids.has(x.s)).map((x) => [...S(x.s), n, x.runs, pct(x.c, x.n), dt(x.at)])) },
   };
 }
-async function reports() {
-  const R = await rpc('hp10_report'); if (!R) return empty(isAdmin() ? 'Chưa có lớp chung. Mở thẻ Lớp chung để liên kết hoặc tạo lớp.' : 'Khóa này chưa có lớp.');
+/** Địa chỉ: #vao10/bao-cao/<mã lớp>. Không có mã lớp thì máy chủ chọn lớp có nhiều bài làm nhất. */
+async function reports(id) {
+  const R = await rpc('hp10_report', id ? { p_class: id } : {}); if (!R) return empty(isAdmin() ? 'Chưa lớp nào được mở khóa này. Vào Khóa học và quyền, chọn "Mở hết" ở dòng Ôn thi Tiếng Anh vào 10 Hải Phòng.' : 'Bạn chưa phụ trách lớp nào có khóa này.');
+  const list = R.classes?.length ? R.classes : [R.class];
   let v = 'hs', who = '', ex = ''; const out = h('div', { class: 'stack' }), scope = () => [R.class.name, who && R.students.find((s) => s.id === who).name, ex && R.exams.find((e) => e.id === ex).label].filter(Boolean).join(', ');
   const paint = () => {
     const X = sheets(R, who, ex)[v], num = (x) => { const n = Number(String(x).replace(',', '.')); return x !== '' && !Number.isNaN(n) ? n : x; };
@@ -38,7 +40,7 @@ async function reports() {
     out.replaceChildren(v === 'dang' ? h('p', { class: 'muted small' }, 'Tính trên mọi lượt thi, không gồm luyện chuyên đề.') : '', table(cols, X.rows.map((c, i) => ({ c, link: X.links?.[i] })), { none: 'Chưa có dữ liệu cho lựa chọn này.', page: 100 }));
   }; paint();
   return h('div', { class: 'stack' }, h('div', { class: 'cards' }, [['Học sinh', R.students.length], ['Đề đang mở', R.exams.filter((e) => e.ready).length + '/' + R.exams.length], ['Lượt thi', R.subs.reduce((n, x) => n + x.n, 0)], ['Lượt luyện', R.practice.reduce((n, x) => n + x.runs, 0)]].map(([t, n]) => h('div', { class: 'stat' }, h('b', {}, n), h('span', {}, t)))),
-    h('div', { class: 'filters' }, select('Loại báo cáo', VIEWS, v, (x) => { v = x; paint(); }), select('Học sinh', [['', 'Mọi học sinh'], ...R.students.map((s) => [s.id, `${s.name} (${s.code})`])], who, (x) => { who = x; paint(); }), select('Đề', [['', 'Mọi đề'], ...R.exams.map((e) => [e.id, e.label])], ex, (x) => { ex = x; paint(); }),
+    h('div', { class: 'filters' }, list.length > 1 ? select('Lớp', list.map((c) => [c.id, c.name]), R.class.id, (x) => { location.hash = 'vao10/bao-cao/' + x; }) : null, select('Loại báo cáo', VIEWS, v, (x) => { v = x; paint(); }), select('Học sinh', [['', 'Mọi học sinh'], ...R.students.map((s) => [s.id, `${s.name} (${s.code})`])], who, (x) => { who = x; paint(); }), select('Đề', [['', 'Mọi đề'], ...R.exams.map((e) => [e.id, e.label])], ex, (x) => { ex = x; paint(); }),
       btn('In hoặc lưu PDF', () => print('BÁO CÁO ÔN THI VÀO 10', scope(), [sheets(R, who, ex)[v]]), 'main'), can('export') ? btn('Xuất Excel', async (e) => run(e.currentTarget, async () => download(`Vao10_${slug(scope())}.xlsx`, await writeXlsx(Object.values(sheets(R, who, ex)).map((x) => ({ name: x.name, rows: [x.head, ...x.rows] })))))) : null, can('assignments') ? btn('Giao đề cho lớp', () => newAssignment(R.class.id)) : null), out);
 }
 function print(title, sub, list) {
@@ -46,15 +48,6 @@ function print(title, sub, list) {
   D.head.append(D.importNode(h('style', {}, `@page{size:A4 ${wide ? 'landscape' : 'portrait'};margin:14mm 12mm 16mm;@bottom-center{content:"Trang " counter(page) "/" counter(pages);font:9pt Arial}}body{font:10pt/1.4 "Be Vietnam Pro",Arial,sans-serif;color:#1F2430;margin:0}h1{font-size:15pt;margin:0;color:#C90012}h2{font-size:12pt;margin:14px 0 6px}p{margin:4px 0}table{width:100%;border-collapse:collapse}thead{display:table-header-group}tr{break-inside:avoid}th,td{border:1px solid #CBD0D9;padding:5px 6px;text-align:left;vertical-align:top}th{background:#F3F4F7}`), true));
   add(h('h1', {}, title)); add(h('p', {}, sub)); add(h('p', {}, `Tiếng Anh cùng thầy Trần Bằng. Lập lúc ${dt(new Date())}.`)); list.forEach((x) => { add(h('h2', {}, x.name)); add(x.rows.length ? h('table', {}, h('thead', {}, h('tr', {}, x.head.map((t) => h('th', {}, t)))), h('tbody', {}, x.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c)))))) : h('p', {}, 'Chưa có dữ liệu.')); });
   setTimeout(() => { w.focus(); w.print(); }, 400);
-}
-
-// ---------- Lớp chung ----------
-async function shared() {
-  const R = await rpc('hp10_report'), cur = R && cls(R.class.id), pick = h('select', { 'aria-label': 'Lớp có sẵn' }, liveClasses().filter((c) => c.id !== cur?.id).map((c) => h('option', { value: c.id }, `${c.name} (${membersOf(c.id).length} học sinh)`)));
-  const link = async (e, id, q) => { const b = e.currentTarget; if (await confirmBox('Lớp chung của khóa', q)) run(b, async () => { await rpc('hp10_link_class', id ? { p_class: id } : {}); redraw(); }, 'Đã liên kết lớp chung.'); };
-  return h('div', { class: 'stack' }, h('div', { class: 'card stack' }, h('h2', {}, cur ? 'Lớp chung: ' + cur.name : 'Chưa có lớp chung'), h('p', {}, 'Mọi học sinh của khóa học trong một lớp. Chỉ thành viên đang hoạt động của lớp này mới mở được khóa. Đổi lớp không tự chuyển học sinh.'),
-    cur ? h('div', { class: 'row' }, h('a', { class: 'btn main', href: '#lop/' + cur.id }, 'Mở lớp: học sinh, mã cá nhân'), h('a', { class: 'btn', href: '#nhap-danh-sach' }, 'Nhập danh sách Excel hoặc CSV'), h('a', { class: 'btn', href: '#giao-vien' }, 'Phân công giáo viên'), h('a', { class: 'btn', href: '#phan-quyen' }, 'Quyền của lớp')) : h('div', { class: 'row' }, btn('Tạo lớp Ôn thi vào 10 Hải Phòng', (e) => link(e, null, 'Tạo lớp mới và dùng làm lớp chung của khóa ôn thi vào 10?'), 'main'))),
-  pick.options.length ? h('div', { class: 'card stack' }, h('h2', {}, cur ? 'Đổi sang lớp khác' : 'Hoặc liên kết lớp có sẵn'), h('div', { class: 'row' }, pick, btn('Liên kết lớp này', (e) => link(e, pick.value, `Dùng lớp ${pick.selectedOptions[0].textContent} làm lớp chung?${cur ? ` Học sinh lớp ${cur.name} sẽ không mở được khóa cho tới khi được chuyển sang lớp mới.` : ''} Lịch sử bài làm giữ nguyên.`)))) : null);
 }
 
 // ---------- Duyệt đề ----------
