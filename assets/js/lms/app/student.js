@@ -20,8 +20,12 @@ function codeForm(done) {
   const i = h('input', { id: 'code', placeholder: 'TB-XXXX-XXXX-XXXX-XXXX', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: 40 }), err = h('p', { class: 'err', role: 'alert' }), b = h('button', { class: 'btn main' }, 'Kích hoạt');
   return h('form', { class: 'stack', onsubmit: async (e) => { e.preventDefault(); err.textContent = ''; if (!i.value.trim()) { err.textContent = 'Em nhập mã thầy gửi nhé.'; return; } b.disabled = true; try { const r = await rpc('activate_code', { p_code: i.value }); if (!r.ok) err.textContent = r.error; else { i.value = ''; done(); } } catch (x) { err.textContent = x.message; } finally { b.disabled = false; } } }, h('label', { class: 'field' }, h('span', {}, 'Mã học sinh'), i, h('small', {}, 'Mã chỉ dùng một lần. Không chia sẻ mã cho người khác.')), err, b);
 }
-/** Nhập mã xong thì vào thẳng danh sách khóa học để học sinh chọn bài. */
-function activated() { toast('Kích hoạt thành công.'); setTimeout(() => { history.replaceState(null, '', '#khoa-hoc'); location.reload(); }, 700); }
+/** Nhập mã xong: mã mở đúng một khóa thì vào thẳng khóa đó, mở nhiều khóa thì tới danh sách để học sinh chọn. */
+async function activated() {
+  toast('Kích hoạt thành công.'); const had = new Set(D ? D.courses.map((c) => c.id) : []); let to = '';
+  try { const fresh = (await LMS.access()).courses.filter((c) => !had.has(c.id)); if (fresh.length === 1) { const go = entries(fresh[0]); to = go.length === 1 ? go[0][1] : REG.ENTRIES.find((e) => e.course === fresh[0].id)?.path || ''; } } catch (e) { console.warn('[Góc học tập]', e.message); }
+  setTimeout(() => { history.replaceState(null, '', '#khoa-hoc'); if (to) location.assign(ROOT + to); else location.reload(); }, 700);
+}
 function activation() {
   const locked = me.status === 'locked' || (me.student && me.student.status !== 'active');
   app.replaceChildren(h('main', { class: 'page', id: 'main', style: 'max-width:560px' }, locked ? h('div', { class: 'card stack' }, h('h1', {}, 'Tài khoản đang bị khóa'), h('p', {}, 'Kết quả học của em vẫn được giữ. Em liên hệ thầy để được mở lại.'), h('div', { class: 'row' }, btn('Đăng xuất', logout)))

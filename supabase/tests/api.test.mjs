@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/lms/catalog.mjs';
 import { start, http_, rpc, sql, mock, SERVICE, ANON } from './gateway.mjs';
-import { seedContent, seedPeople, login } from './seed.mjs';
+import { seedContent, seedPeople, login, user } from './seed.mjs';
 import { scoreLesson } from '../../ielts/js/scoring-select.mjs';
 import { scoreTest } from '../../ielts/data/ielts-listening/section-1/tools/score.mjs';
 
@@ -103,6 +103,14 @@ test('26 bị khóa: mất quyền ngay dù phiên còn hạn', async () => { de
 test('27 rời lớp mất quyền lớp, lịch sử còn nguyên; chuyển lớp giữ hạn', async () => {
   ok(await submit(S.s3, 'P5_T09', {})); ok(await rpc(w.admin.token, 'set_enrollment', { p_student: S.s3.studentId, p_class: w.c1, p: { leave: true } })); denied(await content(S.s3, P5('01') + 'questions.json')); assert.equal(ok(await get(S.s3.token, 'submissions?exercise_id=eq.P5_T09')).length, 1);
   ok(await rpc(w.admin.token, 'set_enrollment', { p_student: S.s3.studentId, p_class: w.c2, p: { expires_on: '2099-01-01' } })); ok(await rpc(w.admin.token, 'move_student', { p_student: S.s3.studentId, p_from: w.c2, p_to: w.c1 })); assert.equal(sql(`select expires_on from public.enrollments where student_id='${S.s3.studentId}' and left_at is null`), '2099-01-01'); ok(await content(S.s3, P5('01') + 'questions.json'));
+});
+test('27b chuyển lớp hoặc thêm lớp trước khi nhập mã: nhập mã xong vào học được ngay lớp mới', async () => {
+  const mk = async (cls) => { const u = await user('Chờ Mã', `cho-${uuid()}@test.invalid`); u.studentId = ok(await rpc(w.admin.token, 'save_student', { p: { full_name: u.name, class_id: cls } })); u.code = ok(await rpc(w.admin.token, 'create_code', { p_student: u.studentId, p_grants: [{ class_id: cls }] })).code; return u; };
+  const state = (u) => sql(`select string_agg(c.name || ':' || e.status || case when e.left_at is null then '' else ':rời' end, ',' order by c.name) from public.enrollments e join public.classes c on c.id = e.class_id where e.student_id = '${u.studentId}'`), enter = async (u) => assert.equal(ok(await rpc(u.token, 'activate_code', { p_code: u.code })).ok, true);
+  const a = await mk(w.c3); ok(await rpc(w.admin.token, 'move_student', { p_student: a.studentId, p_from: w.c3, p_to: w.c1 })); await enter(a); assert.equal(state(a), 'LỚP PHỤ:ended:rời,TOEIC GEN 1:active'); ok(await content(a, P5('01') + 'questions.json'));
+  const b = await mk(w.c3); ok(await rpc(w.admin.token, 'set_enrollment', { p_student: b.studentId, p_class: w.c1, p: { status: 'pending' } })); await enter(b); assert.equal(state(b), 'LỚP PHỤ:active,TOEIC GEN 1:active');
+  const c = await mk(w.c1); ok(await rpc(w.admin.token, 'set_enrollment', { p_student: c.studentId, p_class: w.c1, p: { status: 'suspended' } })); await enter(c); assert.equal(state(c), 'TOEIC GEN 1:suspended', 'lớp thầy tạm khóa thì không tự mở'); denied(await content(c, P5('01') + 'questions.json'));
+  const d = await mk(w.c1); ok(await rpc(w.admin.token, 'link_student', { p_student: d.studentId, p_email: d.email })); assert.equal(state(d), 'TOEIC GEN 1:active', 'gắn tài khoản bằng email cũng mở lớp');
 });
 
 // ===== Khóa đáp án và nội dung

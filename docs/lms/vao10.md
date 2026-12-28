@@ -26,10 +26,19 @@ Làm đúng thứ tự. Bước 1 đến 3 làm trước khi gộp pull request 
    npm run vao10:import -- ~/hp10           # ghi thật
    ```
 4. **Gộp pull request** để GitHub Pages cập nhật website.
-5. **Lớp chung.** Trang quản lý, Ôn thi vào 10, Lớp chung: tạo lớp hoặc liên kết lớp có sẵn. Hệ thống không tự chuyển học sinh nào.
+5. **Mở khóa cho lớp.** Khóa học và quyền, chọn "Mở hết" ở dòng Ôn thi Tiếng Anh vào 10 Hải Phòng cho mọi lớp cần học. Không giới hạn số lớp.
 6. **Giáo viên, học sinh.** Phân công giáo viên ở mục Giáo viên. Thêm từng em trong lớp hoặc nhập Excel/CSV ở Nhập danh sách học sinh. Mỗi em nhận một mã riêng dùng một lần, đã gắn sẵn lớp.
 
 Nhập lại nhiều lần không nhân đôi. Đề không đổi thì bỏ qua, đề có nguồn mới thì thành phiên bản mới, đề Admin đã sửa thì không bị ghi đè trừ khi thêm `--force`. Cả lô nằm trong một giao dịch, lỗi giữa chừng thì không ghi gì.
+
+## Quyền theo lớp
+
+Từ migration `20261228040000_quyen_theo_lop.sql`, khóa này mở theo quyền của lớp như mọi khóa khác. Trước đó khóa chỉ mở cho một "lớp chung" (`classes.code = 'VAO10_HP'`), nên lớp khác chọn "Mở hết" vẫn bị chặn.
+
+- Học sinh vào được khi lớp đang học có quyền, khi có quyền riêng, hoặc khi được giao một đề. Lớp đóng khóa thì hết quyền làm bài, vẫn xem lại được bài cũ nếu còn ở lớp đó.
+- Bài làm và báo cáo ghi theo lớp của từng em. Em ở cả lớp riêng và lớp chung cũ thì ghi vào lớp riêng. Trang Ôn thi vào 10, Báo cáo có ô chọn lớp; giáo viên chỉ thấy lớp mình phụ trách.
+- Migration này cũng sửa việc nhập mã: lớp được thêm hoặc chuyển trước khi nhập mã sẽ mở ngay, không kẹt ở "Chờ kích hoạt". Lớp đang "Tạm khóa" giữ nguyên.
+- Gỡ: [`rollback-quyen-theo-lop.sql`](../../supabase/rollback-quyen-theo-lop.sql). Bài đã làm và điểm giữ nguyên.
 
 ## Hiệu đính theo tệp
 
@@ -62,7 +71,7 @@ Bài đã nộp và bài đang làm luôn chấm theo phiên bản lúc bắt đ
 
 ## Làm thử cho Admin và giáo viên
 
-Admin và mọi giáo viên đang hoạt động thấy nút **Làm thử** ở từng lượt luyện và từng đề đang mở trong `vao10.html`, không cần phụ trách lớp chung. Bài được chấm trên máy chủ rồi trả thẳng về trình duyệt: không tạo học sinh, không ghi điểm, tiến độ, báo cáo hay hàng đợi đồng bộ. Đề đang rà soát không làm thử được, Admin xem ở mục Duyệt đề. Báo cáo và bài làm của học sinh vẫn chỉ mở cho giáo viên phụ trách lớp chung.
+Admin và mọi giáo viên đang hoạt động thấy nút **Làm thử** ở từng lượt luyện và từng đề đang mở trong `vao10.html`, không cần phụ trách lớp nào có khóa này. Bài được chấm trên máy chủ rồi trả thẳng về trình duyệt: không tạo học sinh, không ghi điểm, tiến độ, báo cáo hay hàng đợi đồng bộ. Đề đang rà soát không làm thử được, Admin xem ở mục Duyệt đề. Báo cáo và bài làm của học sinh vẫn chỉ mở cho giáo viên phụ trách lớp đó.
 
 Phần này cần hai migration `20261225160000_hp10_try.sql` và `20261227030000_staff_answers.sql`. Migration thứ hai cũng mở lời giải Ngữ pháp 25 buổi và 12 thì cho giáo viên. **Đã chạy cả hai trên hệ thống thật ngày 27/12/2026**, các bước dưới dành cho lần cài mới. Website chạy bình thường khi chưa có chúng: trang vào 10 thiếu nút Làm thử, còn bài ngữ pháp báo phần xem lời giải chưa bật. Các bước:
 
@@ -77,7 +86,7 @@ Gỡ riêng phần này, chạy trong SQL Editor theo thứ tự: [`rollback-gia
 
 - [ ] Tài khoản học sinh trong lớp thấy đúng hai mục và 90 đề, đề chưa duyệt ghi "Đang rà soát".
 - [ ] Làm thử một đề, tải lại trang giữa chừng, nộp, xem lời giải.
-- [ ] Tài khoản ở lớp khác mở `vao10.html` thấy "Chưa mở được".
+- [ ] Tài khoản ở lớp chưa được mở khóa mở `vao10.html` thấy "Chưa mở được".
 - [ ] Giáo viên không phụ trách lớp này không mở được báo cáo.
 - [ ] Thu hồi quyền một em, em đó mất quyền ngay, em khác vẫn học bình thường.
 - [ ] Bảng `sync_jobs` không có dòng nào của khóa này:
@@ -86,7 +95,7 @@ Gỡ riêng phần này, chạy trong SQL Editor theo thứ tự: [`rollback-gia
 
 ## Quay lại bản cũ
 
-- **Tạm dừng khóa:** Khóa học và quyền, lớp chung, khóa "Ôn thi vào 10". Không mất dữ liệu.
+- **Tạm dừng khóa:** Khóa học và quyền, chọn "Đóng" ở dòng Ôn thi vào 10 cho từng lớp. Không mất dữ liệu.
 - **Gỡ hẳn:** Revert pull request trước, rồi chạy [`supabase/rollback-vao10.sql`](../../supabase/rollback-vao10.sql) trong SQL Editor. Tệp này trả ba hàm dùng chung về bản cũ và bỏ các hàm của khóa. Lớp, học sinh, bài đã nộp và đề vẫn còn nguyên.
 
 ## Dành cho người phát triển
