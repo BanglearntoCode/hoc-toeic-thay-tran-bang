@@ -205,6 +205,7 @@
       lessonHeader(el("div", {},
         el("strong", {}, "Ngân hàng câu hỏi của buổi:"), bank,
         resumeBox)),
+      theoryCard(),
       el("div", { class: "card" },
         el("h2", { style: "font-size:1.2rem;margin:0 0 4px" }, "Chọn dạng đề"),
         el("p", { class: "muted", style: "margin:0 0 12px" }, "Mỗi lần tạo đề, câu hỏi được bốc ngẫu nhiên từ ngân hàng của buổi này."),
@@ -215,6 +216,16 @@
       historyCard(),
       el("div", {}, el("a", { href: LIST_PAGE }, "← Về danh sách buổi học"))
     );
+  }
+
+  /** Tài liệu lý thuyết (PDF) của khóa 25 chuyên đề ngữ pháp: tai-lieu/ngu-phap/Buoi_NN_Ly_thuyet.pdf */
+  function theoryCard() {
+    const n = /^B(\d{2})$/.exec(lessonId);
+    if (COURSE.ID !== "KHOA_NGU_PHAP_25_BUOI" || !n || +n[1] < 1 || +n[1] > 25) return "";
+    return el("div", { class: "card" },
+      el("h2", { style: "font-size:1.2rem;margin:0 0 4px" }, "Lý thuyết"),
+      el("p", { class: "muted", style: "margin:0 0 12px" }, "Đọc lý thuyết trước khi làm bài."),
+      el("a", { class: "btn", href: "tai-lieu/ngu-phap/Buoi_" + n[1] + "_Ly_thuyet.pdf", target: "_blank", rel: "noopener" }, "Đọc lý thuyết (PDF)"));
   }
 
   /** Các lượt đã nộp trên máy này của học sinh đang dùng (chỉ xem lại, không gửi gì). */
