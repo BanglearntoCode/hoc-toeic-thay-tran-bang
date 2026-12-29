@@ -87,6 +87,15 @@ async function review(p, n, t, F, num) {
     const strip = (s) => words(s).replace(/\(\d+\) .*?(?= – (Đúng|Sai|Bỏ trống))/g, "#").replace(/ – (Đúng|Sai|Bỏ trống)/g, "");
     check("Part 6: ba chế độ xem đúng nội dung", /______/.test(o) && mine.includes(q.options[F.d.picks[q.id]]) && done.includes(q.options[F.K[q.id].correctAnswer]));
     check("Part 6: ngoài chỗ trống, ba chế độ giống nhau và khớp dữ liệu gốc", strip(o) === strip(mine) && strip(mine) === strip(done) && strip(o).trim() === words(ps.body.replace(/\{\{.*?\}\}/g, "#")).trim(), [strip(o), strip(mine), strip(done), words(ps.body.replace(/\{\{.*?\}\}/g, "#"))]);
+    const key = JSON.parse(fs.readFileSync(`${ROOT}/PART_6/test_${t}/answers.json`)), sol = await p.locator(".rd-sol").innerText(), a = key.answers[q.id];
+    check("Part 6: có giải thích và từ vựng của câu", sol.includes(a.explanation) && a.vocabulary.every((v) => sol.includes(v.word + ": " + v.meaning)), sol);
+    const vi = p.locator(".rd-vi");
+    check("Part 6: bản dịch bài đọc mặc định đóng", (await vi.count()) === 1 && !(await vi.evaluate((x) => x.open)));
+    await vi.locator("summary").click(); await p.waitForTimeout(100);
+    check("Part 6: mở ra đúng bản dịch của đoạn", (await vi.locator("p").allInnerTexts()).join("|") === key.passageNotes[ps.id].translation.join("|"));
+    await shot(p, "p06-part6-ban-dich-1366");
+    await p.locator(".rn-stepper .rn-step").first().click(); await p.waitForTimeout(100);
+    check("Part 6: chuyển câu vẫn giữ bản dịch đang mở", await p.locator(".rd-vi").evaluate((x) => x.open));
   } else check("Part 7: ghi Đáp án tham khảo", /Đáp án tham khảo/i.test(await p.locator(".rd-sol").innerText()));
   const posts = p.posts.length; await p.reload(); await p.waitForSelector(".rd-sol");
   check(`Part ${n}: xem lại không thêm lượt, không gửi`, Object.values(await ls(p, hk(n)))[0].length === 1 && p.posts.length === posts);

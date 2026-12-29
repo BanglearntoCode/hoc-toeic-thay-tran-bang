@@ -447,5 +447,24 @@
     return { supported, paint, destroy() { clearTimeout(timer); document.removeEventListener("selectionchange", onSelect); box.remove(); if (supported) CSS.highlights.delete("rd-mark"); } };
   }
 
-  App.ToeicReading = { openApp, splitPane, optionList, groupExam, groupReview, marker, prefs, NARROW };
+  // ----- Lời giải tiếng Việt trong answers.json: translation, vocabulary của câu và passageNotes của bài đọc -----
+  const hasText = (s) => typeof s === "string" && s.trim() !== "";
+  /** Bản dịch và từ vựng của một câu. Trả mảng rỗng nếu đề chưa có. */
+  function answerNotes(d) {
+    const vocab = (Array.isArray(d.vocabulary) ? d.vocabulary : []).filter((v) => v && hasText(v.word) && hasText(v.meaning));
+    return [
+      hasText(d.translation) ? el("p", {}, el("strong", {}, "Bản dịch: "), d.translation) : null,
+      vocab.length ? el("section", { class: "rv-vocab", "aria-label": "Từ vựng" }, el("h3", {}, "Từ vựng"), el("ul", {}, vocab.map((v) => el("li", {}, el("strong", { lang: "en" }, v.word), ": " + v.meaning)))) : null];
+  }
+  /** Bản dịch cả bài đọc, mặc định đóng, nhớ trạng thái mở khi chuyển câu. Trả null nếu đề chưa có. */
+  function passageTranslation(key, id) {
+    const n = key && key.passageNotes && key.passageNotes[id], lines = n && Array.isArray(n.translation) ? n.translation.filter(hasText) : [];
+    if (!lines.length) return null;
+    const P = prefs("vi", { open: false });
+    const d = el("details", { class: "rd-extra rd-vi", open: P.get().open === true }, el("summary", {}, "Bản dịch tiếng Việt"), lines.map((t) => el("p", {}, t)));
+    d.addEventListener("toggle", () => { if (d.isConnected) P.set({ open: d.open }); });
+    return d;
+  }
+
+  App.ToeicReading = { openApp, splitPane, optionList, groupExam, groupReview, marker, prefs, answerNotes, passageTranslation, NARROW };
 })();

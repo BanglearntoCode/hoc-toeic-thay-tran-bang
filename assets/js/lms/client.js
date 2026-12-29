@@ -170,18 +170,21 @@
     return d.locked ? d.body : withNotes(path, d.body);
   }
   /**
-   * Lời giải, bản dịch, từ vựng TOEIC Part 5 đang nằm trong answers.json công khai trên GitHub, chưa nhập lên máy chủ.
-   * Chỉ bổ sung khi máy chủ đã mở đáp án và bản trên máy chủ chưa có lời giải; đáp án và điểm luôn lấy từ máy chủ.
+   * Lời giải, bản dịch, từ vựng TOEIC Part 5, 6, 7 đang nằm trong answers.json công khai trên GitHub, chưa nhập lên máy chủ.
+   * Chỉ bổ sung khi máy chủ đã mở đáp án và bản trên máy chủ chưa đủ: Part 5 thiếu lời giải, Part 6 và 7 thiếu bản dịch bài đọc
+   * (máy chủ có thể đang giữ lời giải Part 6 bản cũ). Đáp án và điểm luôn lấy từ máy chủ.
    */
-  var NOTES = /^data\/KHOA_LUYEN_DE_TOEIC\/READING\/PART_5\/test_\d+\/answers\.json$/;
+  var NOTES = /^data\/KHOA_LUYEN_DE_TOEIC\/READING\/PART_[567]\/test_\d+\/answers\.json$/;
   async function withNotes(path, body) {
-    if (!NOTES.test(path) || !body || !body.answers || Object.keys(body.answers).some(function (id) { return body.answers[id].explanation; })) return body;
+    if (!NOTES.test(path) || !body || !body.answers) return body;
+    if (/PART_5/.test(path) ? Object.keys(body.answers).some(function (id) { return body.answers[id].explanation; }) : body.passageNotes) return body;
     try {
       var r = await realFetch(ROOT + path, { cache: "no-cache" }), pub = r.ok ? await r.json() : null;
       if (pub && pub.testId === body.testId && pub.version === body.version) Object.keys(body.answers).forEach(function (id) {
         var a = body.answers[id], n = pub.answers[id];
         if (n && n.correctAnswer === a.correctAnswer) ["explanation", "translation", "vocabulary", "needsReview"].forEach(function (k) { if (n[k] != null) a[k] = n[k]; });
       });
+      if (pub && pub.testId === body.testId && pub.version === body.version && pub.passageNotes) body.passageNotes = pub.passageNotes;   // bản dịch cả bài đọc
     } catch (e) { /* không tải được lời giải: vẫn chữa bài bằng đáp án */ }
     return body;
   }
