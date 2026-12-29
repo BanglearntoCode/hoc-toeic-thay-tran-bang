@@ -83,7 +83,7 @@ Theo dõi ở Giao bài tập (bấm tên nhiệm vụ), hoặc báo cáo "Bài 
 - Danh sách câu được chốt lúc giao. Admin duyệt thêm đề làm các lượt xếp lại thì bài đã giao không đổi câu; câu được sửa lỗi thì em nào bắt đầu sau sẽ thấy bản đúng.
 - Chọn mở đáp án "Sau hạn nộp" hoặc "Khi thầy bấm mở" thì tự luyện trúng các câu đó cũng chưa xem được đáp án. Riêng đề thi 40 câu có chứa các câu này vẫn mở đáp án theo lịch của đề.
 
-Cần migration `20261229020000_hp10_giao_chuyen_de.sql`, **chưa chạy trên hệ thống thật**. Chạy trước hay sau khi gộp pull request đều được: thiếu migration thì phần tích chuyên đề báo "chưa bật trên máy chủ", phần khác chạy như cũ. Sao lưu rồi `npm run lms:migrate`, hoặc dán cả tệp vào SQL Editor. Tắt: [`rollback-giao-chuyen-de.sql`](../../supabase/rollback-giao-chuyen-de.sql), bài đã nộp và điểm giữ nguyên. Nếu từng chạy `rollback-quyen-theo-lop.sql` rồi chạy lại migration đó, hãy chạy lại cả tệp này.
+Cần migration `20261229020000_hp10_giao_chuyen_de.sql`, **đã chạy trên hệ thống thật ngày 29/12/2026**. Với lần cài mới: chạy trước hay sau khi gộp pull request đều được: thiếu migration thì phần tích chuyên đề báo "chưa bật trên máy chủ", phần khác chạy như cũ. Sao lưu rồi `npm run lms:migrate`, hoặc dán cả tệp vào SQL Editor. Tắt: [`rollback-giao-chuyen-de.sql`](../../supabase/rollback-giao-chuyen-de.sql), bài đã nộp và điểm giữ nguyên. Nếu từng chạy `rollback-quyen-theo-lop.sql` rồi chạy lại migration đó, hãy chạy lại cả tệp này.
 
 ## Làm thử cho Admin và giáo viên
 
