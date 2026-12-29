@@ -10,7 +10,7 @@
  *   test_XX/questions.json   {testId, version, passages[] {id, position, genre, body, source, questionIds},
  *                             questions[] {id, passageId, number, options {A,B,C,D}}}
  *                            body chứa đúng một dấu {{<id câu>}} cho mỗi câu của đoạn (vd {{P6_T01_Q141}}).
- *   test_XX/answers.json     {testId, version, status, answers {id: {correctAnswer, explanation, needsReview}}}
+ *   test_XX/answers.json     {testId, version, status, answers {id: {correctAnswer, explanation, vocabulary, needsReview}}, passageNotes {mã đoạn: {translation[]}}}
  * URL: indexURL tuyệt đối (document.baseURI) → new URL(t.questions, indexURL), new URL(t.answers, indexURL).
  * answers.json CHỈ được tải khi nộp bài (hoặc xem lại bài đã nộp). Web tĩnh: ai cũng mở được tệp này qua mạng.
  *
@@ -741,13 +741,13 @@
         part: 6, title: test.title, att, det, groups: passages, noun: "Đoạn", summary, textPerItem: true,
         badge: V ? "Bài đã nộp" : att.mode === "retry" ? "Kết quả luyện lại" : "Kết quả", status: el("span", { class: "ls-count" }, sc.correct + "/" + sc.total),
         questionsOf: (ps) => ps.questionIds.filter((id) => inAtt.has(id)).map((id) => paper.byId.get(id)),
-        meta: passageMeta, text: reviewText,
+        meta: passageMeta, text: (ps, cur) => el("div", {}, reviewText(ps, cur), RD.passageTranslation(k, ps.id)),
         tools: el("div", { class: "ls-seg p6-modes", role: "group", "aria-label": "Cách xem đoạn văn" }, modeBtns),
         afterText(x, split) { const g = split.left.querySelector('[data-qid="' + x.id + '"]'); if (g && split.left.clientHeight) LS.scrollQuestionIntoVisibleArea(g, { scroller: split.left, smooth: false }); },
         prompt: () => null,
         notes: (d) => [
           d.needsReview ? el("p", { class: "alert alert-warn p5-note" }, "Câu này cần rà soát: đáp án vẫn tính trong điểm luyện tập nhưng có thể có cách hiểu khác. Bài hoàn chỉnh giữ nguyên chỗ trống này.") : null,
-          isText(d.explanation) ? el("div", { class: "rv-expl" }, el("h3", {}, "Giải thích"), el("p", {}, d.explanation)) : null],
+          isText(d.explanation) ? el("div", { class: "rv-expl" }, el("h3", {}, "Giải thích"), el("p", {}, d.explanation)) : null].concat(RD.answerNotes(d)),
         guide: ["Bấm một chỗ trống trong đoạn để xem chữa câu đó.", "Chọn bộ lọc thì nút trước, sau chỉ đi qua các câu trong bộ lọc, kể cả ở đoạn khác.", V ? V.guide : "Nhãn A–D là thứ tự em đã thấy khi làm bài.", V ? null : keyNote()]
       });
       shell = review;

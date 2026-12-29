@@ -883,12 +883,12 @@
           textRoot = el("div", { class: "p7-body" }, passageText(g, "nhóm " + g.no), ocrNote(g));
           font.apply();
           requestAnimationFrame(marker.paint);
-          return textRoot;
+          return el("div", {}, textRoot, RD.passageTranslation(k, g.id));
         },
         prompt: (q) => el("p", { class: "rd-sol-q", lang: "en" }, q.question),
         notes: (d) => [
           d.needsReview ? el("p", { class: "alert alert-warn p5-note" }, "Câu này cần rà soát: đáp án tham khảo vẫn tính trong điểm luyện tập nhưng có thể chưa chính xác.") : null,
-          isText(d.explanation) ? el("div", { class: "rv-expl" }, el("h3", {}, "Giải thích"), el("p", {}, d.explanation)) : el("p", { class: "rd-sol-note" }, "Bộ đề chưa có lời giải và dẫn chứng. " + (V ? "Bạn" : "Em") + " đối chiếu với văn bản nhé.")],
+          isText(d.explanation) ? el("div", { class: "rv-expl" }, el("h3", {}, "Giải thích"), el("p", {}, d.explanation)) : el("p", { class: "rd-sol-note" }, "Bộ đề chưa có lời giải và dẫn chứng. " + (V ? "Bạn" : "Em") + " đối chiếu với văn bản nhé.")].concat(RD.answerNotes(d)),
         notice: legacy ? el("p", { class: "alert alert-ok p7-legacy-note" }, "Lượt này làm trên bản bài đọc dạng ảnh. Câu hỏi, phương án và đáp án không đổi nên phần này dùng bài đọc văn bản. Điểm giữ nguyên như lúc nộp.") : null,
         guide: ["Chọn bộ lọc thì nút trước, sau chỉ đi qua các câu trong bộ lọc, văn bản đổi theo đúng nhóm.", V ? V.guide : "Nhãn A–D là thứ tự em đã thấy khi làm bài.", V ? null : keyNote()]
       });
