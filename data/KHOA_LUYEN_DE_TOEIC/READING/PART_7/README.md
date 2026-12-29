@@ -10,7 +10,7 @@
 - `test_XX/questions.json`: `passages[]` (`id`, `position`, `kind`, `questionIds`, `reviewStatus`, `blocks[]`) và `questions[]` (`id`, `passageId`, `number` 153–200, `question`, `options` A–D).
   - `blocks[]` theo đúng thứ tự đọc: `{ "type": "paragraph", "text": "..." }` (giữ ký tự xuống dòng) hoặc `{ "type": "table", "rows": [["ô", "ô"], ...] }` (mỗi hàng là mảng ô văn bản, hàng đầu không mặc định là tiêu đề).
   - `reviewStatus: "ocr_unverified"`: văn bản nhận dạng từ bản quét, chưa đối chiếu từng chữ.
-- `test_XX/answers.json`: `status: "practice"`, `answers{id: {correctAnswer, needsReview}}`. Chỉ tải khi nộp bài hoặc xem lại.
+- `test_XX/answers.json`: `status: "practice"`, `answers{id: {correctAnswer, explanation, translation, vocabulary[], needsReview}}`, `passageNotes{mã nhóm: {translation[]}}` (bản dịch bài đọc). Test 07–10 hiện chỉ có `correctAnswer`, `needsReview`. Chỉ tải khi nộp bài hoặc xem lại.
 
 Tổng: 10 đề, 134 nhóm, 480 câu, 21 bảng. Không còn ảnh, PDF hay `searchText`.
 
@@ -24,6 +24,6 @@ Làm trong gói nguồn (ngoài repo):
 4. Mở thử `toeic-part.html?part=7#test-XX`. Nếu một nhóm thiếu `blocks`, trang sẽ báo mã đề và mã nhóm để sửa.
 
 ## Đáp án
-`status: "practice"`: đáp án tham khảo, chưa đối chiếu khóa chính thức, không có lời giải. 24 câu `needsReview` vẫn tính điểm và hiện "⚠ Cần rà soát" khi xem lại.
+`status: "practice"`: đáp án tham khảo, chưa đối chiếu khóa chính thức. Test 01–06 đã có lời giải, từ vựng và bản dịch; Test 07–10 chưa có. 13 câu `needsReview` (Test 07–10) vẫn tính điểm và hiện "⚠ Cần rà soát" khi xem lại.
 
 Lưu ý: repo và website là **công khai** (web tĩnh, không có máy chủ chấm), ai cũng có thể mở `answers.json` qua mạng. Tài liệu nguồn là Economy TOEIC: cần kiểm tra quyền sử dụng trước khi công khai. Xem `docs/HUONG-DAN-PHAT-TRIEN-TOEIC.md` mục 18.

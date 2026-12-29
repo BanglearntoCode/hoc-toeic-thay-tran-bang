@@ -54,17 +54,18 @@
 
   // Bản ảnh cũ → bản văn bản: [phiên bản cũ, dấu vân tay đề, dấu vân tay khóa]. Đã đối chiếu: cùng ID nhóm,
   // ID câu, số câu, nội dung câu, 4 phương án và khóa. Dấu vân tay được kiểm lại khi tải đề/khóa.
+  // Phần tử thứ tư (nếu có): dấu vân tay của cùng khóa đáp án sau khi đã bỏ nhãn "cần rà soát".
   const LEGACY = {
-    P7_T01: ["a050502d01d84ff1", "575fd04ca9c26ea8", "b712606512cf02fb"],
-    P7_T02: ["0e1ab97bd61ae226", "8207ea202db64767", "dd9a07d33fa00f7e"],
-    P7_T03: ["029164495eaa393d", "c10d95d25e6f3549", "6fd0db9d57c2d797"],
-    P7_T04: ["df945326c5240540", "07bba7f021c41ba2", "58db91765e774136"],
-    P7_T05: ["1662a8731d2f9fbf", "ebdfb86b8498162b", "2d5725a229172f60"],
+    P7_T01: ["a050502d01d84ff1", "575fd04ca9c26ea8", "b712606512cf02fb", "21ea9ce7b56071c3"],
+    P7_T02: ["0e1ab97bd61ae226", "8207ea202db64767", "dd9a07d33fa00f7e", "7dd36655d94de9f6"],
+    P7_T03: ["029164495eaa393d", "c10d95d25e6f3549", "6fd0db9d57c2d797", "bbf4f4df31d7e33b"],
+    P7_T04: ["df945326c5240540", "07bba7f021c41ba2", "58db91765e774136", "ffac4c71fdb57ee8"],
+    P7_T05: ["1662a8731d2f9fbf", "ebdfb86b8498162b", "2d5725a229172f60", "7f05bc08eb451f8a"],
     P7_T06: ["142897bbdeb88b64", "4773dea8e1603481", "aed567121f52a865"],
-    P7_T07: ["3e6a198d4b3ad818", "1e3ff0946f3ba070", "8af55f39c5c81777"],
-    P7_T08: ["1e69155b1e7cb3d3", "b5bb4b4017082bab", "317d9bc97fa8a268"],
-    P7_T09: ["09552e952920755c", "d56d9640848b8a0d", "3b3989cf59a61218"],
-    P7_T10: ["7fe94baf56234c41", "2cdea7294ddbdd8a", "9984132ef02c2aab"]
+    P7_T07: ["3e6a198d4b3ad818", "1e3ff0946f3ba070", "8af55f39c5c81777", "0fd968299f074519"],
+    P7_T08: ["1e69155b1e7cb3d3", "b5bb4b4017082bab", "317d9bc97fa8a268", "048e6b9cb9798cbb"],
+    P7_T09: ["09552e952920755c", "d56d9640848b8a0d", "3b3989cf59a61218", "0a54d1b82dce62e0"],
+    P7_T10: ["7fe94baf56234c41", "2cdea7294ddbdd8a", "9984132ef02c2aab", "53b8cf2c88ab7976"]
   };
   function hash(str) {
     let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -87,7 +88,7 @@
   /** Phiên bản cũ `v` có cùng nội dung câu hỏi (và khóa, nếu truyền k) với đề đang tải không. */
   function legacyOk(paper, v, k) {
     const L = LEGACY[paper.testId];
-    return !!(L && v === L[0] && paper.print === L[1] && (!k || keyPrint(k) === L[2]));
+    return !!(L && v === L[0] && paper.print === L[1] && (!k || L.indexOf(keyPrint(k), 2) > 1));
   }
 
   /** Dựng bài đọc từ blocks đúng thứ tự: đoạn văn (giữ xuống dòng) và bảng (mỗi hàng là mảng ô). Chỉ textContent. */
