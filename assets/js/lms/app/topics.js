@@ -1,6 +1,6 @@
 // Chọn bài theo chuyên đề của khóa Ôn thi vào 10: tích dạng bài, xem các lượt bên trong rồi tích từng lượt để giao.
-import { rpc, h, btn, chip, run, dialog, day, empty } from './ui.js?v=20261229a';
-import { clsName } from './core.js?v=20261229a';
+import { rpc, h, btn, chip, run, dialog, day, empty } from './ui.js?v=20261229b';
+import { clsName } from './core.js?v=20261229b';
 import { TYPES, typeName, isGroup, rich } from '../../vao10/kit.js?v=20261225a';
 
 const unit = (t) => isGroup(t) ? 'văn bản' : 'lượt', nameOf = (t, l) => isGroup(t) ? l.label : 'Lượt ' + l.lot;

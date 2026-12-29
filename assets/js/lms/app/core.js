@@ -1,5 +1,5 @@
 // Dữ liệu dùng chung của trang quản lý. Quyền thật nằm ở máy chủ; ở đây chỉ ẩn những gì không dùng được.
-import { LMS, all, h, chip } from './ui.js?v=20261229a';
+import { LMS, all, h, chip } from './ui.js?v=20261229b';
 export const S = { me: null, classes: [], students: new Map(), enr: [], ex: new Map(), mods: [], courses: [] };
 /** Phần chứa bài chuyên đề Vào 10 đã giao. Bài sinh ra khi giao nên tải lại mỗi lần, và chỉ mở theo nhiệm vụ nên không hiện ở chỗ cấp quyền hay kho bài. */
 export const SETS = 'vao10_cd';

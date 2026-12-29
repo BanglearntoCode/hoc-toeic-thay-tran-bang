@@ -1,6 +1,6 @@
 // Khóa Ôn thi vào 10: hai mục Luyện theo chuyên đề và Luyện đề. Mọi dữ liệu đọc và ghi qua các hàm hp10_* trên Supabase.
 import { LMS, TYPES, typeName, isGroup, h, btn, pick, bar, num, point, clock, spent, when } from "./kit.js?v=20261225a";
-import { runner, leave } from "./run.js?v=20261229a";
+import { runner, leave } from "./run.js?v=20261229b";
 import { paper } from "./paper.js?v=20261225a";
 const root = document.getElementById("vao10"), rpc = (f, a) => LMS.rpc("hp10_" + f, a), go = (x) => { if (location.hash === "#" + x) draw(); else location.hash = x; };
 const view = { set: "all", status: "all", topic: {} }; let turn = 0, flash = "", ticker = null, live = null;
