@@ -1,6 +1,6 @@
 // Khóa Ôn thi vào 10: hai mục Luyện theo chuyên đề và Luyện đề. Mọi dữ liệu đọc và ghi qua các hàm hp10_* trên Supabase.
 import { LMS, TYPES, typeName, isGroup, h, btn, pick, bar, num, point, clock, spent, when } from "./kit.js?v=20261225a";
-import { runner, leave } from "./run.js?v=20261225c";
+import { runner, leave } from "./run.js?v=20261229a";
 import { paper } from "./paper.js?v=20261225a";
 const root = document.getElementById("vao10"), rpc = (f, a) => LMS.rpc("hp10_" + f, a), go = (x) => { if (location.hash === "#" + x) draw(); else location.hash = x; };
 const view = { set: "all", status: "all", topic: {} }; let turn = 0, flash = "", ticker = null, live = null;
@@ -12,7 +12,7 @@ const err = (e) => h("div", { class: "card", role: "alert" }, h("h2", {}, e.code
 const act = (label, fn, cls) => { const b = btn(label, async () => { b.disabled = true; try { await fn(); } catch (e) { LMS.notice("Chưa làm được", e.message, [["Thử lại", () => b.click()], ["Đóng", null]]); } finally { b.disabled = false; } }, cls); return b; };
 /** Admin và giáo viên được làm thử hay không: máy chủ quyết định. Máy chủ chưa có hàm này thì coi như không. */
 let trying = null; const canTry = (o) => !o.staff ? Promise.resolve(false) : (trying ||= rpc("try_open").catch((e) => { if (e.network) trying = null; return false; }));
-const live_ = (d) => { live = d; focus(true); put(runner(d, { done: (id, msg) => { live = null; flash = msg; go("ket-qua/" + id); }, back: () => { live = null; go(d.kind === "exam" ? "de" : "chuyen-de/" + d.type); } })); scrollTo(0, 0); };
+const live_ = (d) => { live = d; focus(true); put(runner(d, { done: (id, msg) => { live = null; flash = msg; go("ket-qua/" + id); }, back: () => { live = null; go(d.kind === "exam" ? "de" : d.task ? "bai/" + d.task : "chuyen-de/" + d.type); } })); scrollTo(0, 0); };
 const openRun = (d) => { if (d.done) return go("ket-qua/" + d.id); live = d; go("lam/" + d.id); };
 
 // ---------- Đầu trang khóa ----------
@@ -27,6 +27,19 @@ function head(o) {
   return [banner(), h("section", { class: "v-hero", "aria-labelledby": "v-h1" }, h("div", {}, h("h1", { id: "v-h1" }, "Ôn thi vào 10 Hải Phòng"), h("p", {}, "Luyện từng dạng câu hỏi rồi làm trọn đề 60 phút.")),
     o.staff ? h("p", { class: "v-role" }, h("span", { class: "v-chip" }, LMS.me.admin ? "Quản trị viên" : "Giáo viên"), h("a", { href: "quan-ly.html#vao10" }, "Quản lý đề và báo cáo"))
       : h("dl", {}, stat("Đề đã làm", `${did}/${ready.length}`), stat("Câu đã luyện", `${done}/${av}`), best >= 0 ? stat("Điểm cao nhất", point(best)) : null)), act_];
+}
+
+// ---------- Bài chuyên đề thầy giao ----------
+const dueOf = (t) => (t.due_at ? (Date.parse(t.due_at) < Date.now() ? "Quá hạn " : "Hạn nộp ") + when(t.due_at) : "Không đặt hạn");
+function given(o) {
+  const l = (o.tasks || []).filter((t) => !t.n && (t.open || t.session)); if (!l.length) return null;
+  return h("section", { class: "v-given", "aria-labelledby": "v-g" }, h("h2", { id: "v-g" }, `Bài thầy giao (${l.length})`), h("ul", { class: "v-lots" }, l.map((t) => h("li", {}, h("div", {}, h("strong", {}, t.title), h("span", { class: "v-sub" }, `${t.assignment}. ${t.total} câu. ${dueOf(t)}`)), t.session ? bar(t.answered, t.total, "Đã làm") : null, h("a", { class: "btn" + (t.session ? "" : " btn-outline"), href: "#bai/" + t.id, "aria-label": `${t.session ? "Làm tiếp" : "Làm bài"}: ${t.title}` }, t.session ? "Làm tiếp" : "Làm bài")))));
+}
+async function task(id, mine) {
+  const o = await rpc("overview"); if (mine !== turn) return; const l = (o.tasks || []).filter((t) => t.id === id), t = l.find((x) => x.open && !x.n) || l.find((x) => x.open || x.session) || l[0], on = t && (t.open || t.session), begin = async () => openRun(await rpc("task", { p_exercise: id }));
+  put(banner(), h("a", { class: "v-back", href: "hoc-tap.html#bai-tap" }, "Bài tập thầy giao"), !t ? h("p", { class: "v-empty" }, o.staff ? "Trang này dành cho học sinh được giao bài. Thầy cô xem câu hỏi ở mục Luyện theo chuyên đề." : "Bài này không còn được giao. Em xem lại bài đã nộp ở mục Kết quả trong Góc học tập.") : h("div", { class: "card v-intro" }, h("h1", {}, t.title), h("span", { class: "v-chip is-" + (t.session ? "live" : t.n ? "done" : "new") }, t.session ? "Đang làm" : t.n ? "Đã nộp" : "Chưa làm"),
+    h("ul", {}, h("li", {}, `Nhiệm vụ: ${t.assignment}. ${dueOf(t)}${t.due_at && t.allow_late ? ", có nhận nộp muộn" : ""}.`), h("li", {}, `${t.total} câu trắc nghiệm, không giới hạn thời gian.${t.max_attempts ? ` Tối đa ${t.max_attempts} lần làm.` : ""}`), h("li", {}, "Bài tự lưu. Tải lại trang hoặc đổi máy vẫn làm tiếp được. Nộp rồi thì điểm được gửi cho thầy.")), t.note ? h("p", {}, "Thầy nhắn: " + t.note) : null,
+    t.n ? h("p", { class: "v-sub" }, `Em đã nộp ${t.n} lần, cao nhất ${num(t.best)}/${t.total} câu đúng.`) : null, on ? null : h("p", {}, t.n ? "Em đã dùng hết số lần làm hoặc bài đã hết hạn." : "Bài đã hết hạn nộp."), h("div", { class: "btn-row" }, on ? act(t.session ? "Làm tiếp" : t.n ? "Làm lại" : "Bắt đầu làm bài", begin) : null, t.last_id ? h("a", { class: "btn btn-outline", href: "#ket-qua/" + t.last_id }, "Xem bài đã nộp") : null)));
 }
 
 // ---------- 1. Luyện theo chuyên đề ----------
@@ -44,7 +57,7 @@ async function topic(type, mine) {
   put(banner(), h("a", { class: "v-back", href: "#chuyen-de" }, "Tất cả chuyên đề"), h("h1", {}, typeName(type)), h("p", {}, `${x.available} câu dùng được trên ${x.total} câu của dạng này.`, x.available < x.total ? " Câu còn lại đang rà soát." : ""),
     o.staff ? null : h("div", { class: "v-panel" }, bar(x.done, x.available, "Tiến độ"), h("p", { class: "v-sub" }, `Đã luyện ${x.done}/${x.available}, còn ${x.wrong} câu sai. Điểm luyện không tính vào điểm thi.`), h("div", { class: "btn-row" }, x.resume ? act(`Tiếp tục (${x.resume.answered}/${x.resume.total})`, async () => openRun({ ...(await rpc("resume", { p_id: x.resume.id })), id: x.resume.id })) : null, x.done < x.available ? act("Luyện câu chưa làm", start({ p_filter: "new" }), x.resume ? "btn-outline" : "") : null, x.wrong ? act("Làm lại câu sai", start({ p_filter: "wrong" }), "btn-outline") : null)),
     o.staff ? null : pick("Lọc lượt luyện", [["all", "Tất cả"], ["new", "Chưa làm"], ["wrong", "Có câu sai"]], s.filter, (v) => { s.filter = v; draw(); }), d.total ? list : h("p", { class: "v-empty" }, s.filter === "wrong" ? "Em không còn câu sai nào ở dạng này." : s.filter === "new" ? "Em đã làm hết các lượt ở dạng này." : "Dạng này chưa có lượt luyện nào mở."), more,
-    d.runs.length ? h("section", {}, h("h2", {}, "Lượt đã chấm gần đây"), h("ul", { class: "v-runs" }, d.runs.map((r) => h("li", {}, h("a", { href: "#ket-qua/" + r.id }, r.lot ? "Lượt " + r.lot : r.filter === "wrong" ? "Câu sai" : "Câu chưa làm"), h("span", {}, `${r.correct}/${r.total} (${Math.round((r.correct / r.total) * 100)}%)`), h("span", { class: "v-sub" }, when(r.submitted_at)))))) : null);
+    d.runs.length ? h("section", {}, h("h2", {}, "Lượt đã chấm gần đây"), h("ul", { class: "v-runs" }, d.runs.map((r) => h("li", {}, h("a", { href: "#ket-qua/" + r.id }, r.filter === "task" ? `Lượt ${r.lot}, bài thầy giao` : r.lot ? "Lượt " + r.lot : r.filter === "wrong" ? "Câu sai" : "Câu chưa làm"), h("span", {}, `${r.correct}/${r.total} (${Math.round((r.correct / r.total) * 100)}%)`), h("span", { class: "v-sub" }, when(r.submitted_at)))))) : null);
 }
 
 // ---------- 2. Luyện đề ----------
@@ -79,11 +92,11 @@ async function result(id, mine) {
 /** again: phần nút thay cho nút của học sinh khi đây là bài làm thử. */
 function showResult(d, again) {
   const isExam = d.kind === "exam", wrong = d.total - d.correct - d.blank, cell = (t, v, c) => h("div", { class: c || "" }, h("dt", {}, t), h("dd", {}, v));
-  const top = [banner(), h("a", { class: "v-back", href: isExam ? "#de" : "#chuyen-de/" + d.type }, isExam ? "Tất cả đề" : typeName(d.type)), h("h1", {}, d.trial ? "Kết quả làm thử " : "Kết quả ", isExam ? d.label : typeName(d.type) + (d.lot ? ", lượt " + d.lot : "")), d.student ? h("p", {}, `${d.student.name} (${d.student.code})`) : null,
-    h("dl", { class: "v-score" }, isExam ? cell("Điểm", h("span", {}, point(d.score), h("small", {}, "/10")), "is-main") : cell("Kết quả luyện", h("span", {}, `${d.correct}/${d.total}`, h("small", {}, ` ${Math.round((d.correct / d.total) * 100)}%`)), "is-main"), cell("Đúng", String(d.correct)), cell("Sai", String(wrong)), cell("Bỏ trống", String(d.blank)), cell("Thời gian", spent(d.seconds))), h("p", { class: "v-sub" }, d.trial ? "Bài làm thử, không ghi vào điểm, tiến độ hay báo cáo." : "Nộp lúc " + when(d.submitted_at), d.late ? ", nộp muộn so với hạn giao" : ""), again];
-  if (d.locked) return put(top, h("p", { class: "alert alert-warn" }, "Bài đã được lưu. Đáp án và lời giải sẽ mở theo lịch của thầy."));
+  const top = [banner(), h("a", { class: "v-back", href: isExam ? "#de" : d.task ? "hoc-tap.html#bai-tap" : "#chuyen-de/" + d.type }, isExam ? "Tất cả đề" : d.task ? "Bài tập thầy giao" : typeName(d.type)), h("h1", {}, d.trial ? "Kết quả làm thử " : "Kết quả ", isExam || d.task ? d.label : typeName(d.type) + (d.lot ? ", lượt " + d.lot : "")), d.student ? h("p", {}, `${d.student.name} (${d.student.code})`) : null,
+    h("dl", { class: "v-score" }, isExam ? cell("Điểm", h("span", {}, point(d.score), h("small", {}, "/10")), "is-main") : cell(d.task ? "Kết quả" : "Kết quả luyện", h("span", {}, `${d.correct}/${d.total}`, h("small", {}, ` ${Math.round((d.correct / d.total) * 100)}%`)), "is-main"), cell("Đúng", String(d.correct)), cell("Sai", String(wrong)), cell("Bỏ trống", String(d.blank)), cell("Thời gian", spent(d.seconds))), h("p", { class: "v-sub" }, d.trial ? "Bài làm thử, không ghi vào điểm, tiến độ hay báo cáo." : "Nộp lúc " + when(d.submitted_at), d.late ? ", nộp muộn so với hạn giao" : ""), again];
+  if (d.locked) return put(top, h("p", { class: "alert alert-warn" }, d.task || isExam ? "Bài đã được lưu. Đáp án và lời giải sẽ mở theo lịch của thầy." : "Lượt này có câu nằm trong bài thầy đang giao. Đáp án và lời giải sẽ mở theo lịch của thầy."));
   const by = d.sections.map((s) => { const n = s.questions.filter((q) => d.answers[q.id] === q.correct).length, b = s.questions.filter((q) => !d.answers[q.id]).length; return h("tr", {}, h("th", { scope: "row" }, typeName(s.type)), h("td", {}, `${n}/${s.questions.length}`), h("td", {}, String(s.questions.length - n - b)), h("td", {}, String(b)), h("td", {}, bar(n, s.questions.length, "Tỉ lệ đúng " + typeName(s.type)))); });
-  put(top, isExam ? h("div", { class: "v-scroll" }, h("table", { class: "v-table" }, h("caption", {}, "Kết quả theo dạng câu"), h("thead", {}, h("tr", {}, ["Dạng", "Đúng", "Sai", "Bỏ trống", "Tỉ lệ đúng"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, by))) : d.trial ? null : h("div", { class: "btn-row" }, wrong ? act("Làm lại câu sai", async () => openRun(await rpc("practice", { p_type: d.type, p_filter: "wrong" }))) : null, h("a", { class: "btn btn-outline", href: "#chuyen-de/" + d.type }, "Chọn lượt khác")),
+  put(top, isExam ? h("div", { class: "v-scroll" }, h("table", { class: "v-table" }, h("caption", {}, "Kết quả theo dạng câu"), h("thead", {}, h("tr", {}, ["Dạng", "Đúng", "Sai", "Bỏ trống", "Tỉ lệ đúng"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, by))) : d.trial || d.student ? null : h("div", { class: "btn-row" }, d.again ? h("a", { class: "btn btn-outline", href: "#bai/" + d.task }, "Làm lại bài này") : null, wrong && d.self !== false ? act("Làm lại câu sai", async () => openRun(await rpc("practice", { p_type: d.type, p_filter: "wrong" }))) : null, d.self === false ? null : h("a", { class: "btn btn-outline", href: "#chuyen-de/" + d.type }, d.task ? "Tự luyện thêm" : "Chọn lượt khác")),
     h("h2", { class: "v-review-h" }, "Chữa bài"), paper(d, { review: true, choose() {}, changed() {}, locked: () => true }).node);
 }
 
@@ -113,7 +126,7 @@ async function draw() {
   try {
     if (page === "lam") { const d = await rpc("resume", { p_id: id }); if (mine !== turn) return; if (d.done) return location.replace("#ket-qua/" + id); return live_(d); }
     if (page === "thu" && (rest[0] === "de" || rest[0] === "chuyen-de")) return await trial(rest[0], rest[1], rest[2], mine);
-    focus(false); if (page === "ket-qua") await result(id, mine); else if (page === "de" && id) await exam(id, mine); else if (page === "chuyen-de" && TYPES.some((t) => t[0] === id)) await topic(id, mine); else { const o = await rpc("overview"), tryIt = await canTry(o); if (mine !== turn) return; put(head(o), page === "de" ? exams(o, tryIt) : topics(o, tryIt)); }
+    focus(false); if (page === "ket-qua") await result(id, mine); else if (page === "bai" && id) await task(id, mine); else if (page === "de" && id) await exam(id, mine); else if (page === "chuyen-de" && TYPES.some((t) => t[0] === id)) await topic(id, mine); else { const o = await rpc("overview"), tryIt = await canTry(o); if (mine !== turn) return; put(head(o), given(o), page === "de" ? exams(o, tryIt) : topics(o, tryIt)); }
   } catch (e) { if (mine !== turn) return; console.warn("[Vào 10]", e.message); focus(false); put(err(e)); }
 }
 let last = location.hash; addEventListener("hashchange", () => { if (location.hash !== last) scrollTo(0, 0); last = location.hash; draw(); }); draw();

@@ -1,12 +1,15 @@
 // Dữ liệu dùng chung của trang quản lý. Quyền thật nằm ở máy chủ; ở đây chỉ ẩn những gì không dùng được.
-import { LMS, all, h, chip } from './ui.js?v=20261225b';
+import { LMS, all, h, chip } from './ui.js?v=20261229a';
 export const S = { me: null, classes: [], students: new Map(), enr: [], ex: new Map(), mods: [], courses: [] };
+/** Phần chứa bài chuyên đề Vào 10 đã giao. Bài sinh ra khi giao nên tải lại mỗi lần, và chỉ mở theo nhiệm vụ nên không hiện ở chỗ cấp quyền hay kho bài. */
+export const SETS = 'vao10_cd';
+export const openMods = () => S.mods.filter((m) => m.id !== SETS);
 export const PERM = [['students', 'Thêm, sửa, chuyển học sinh'], ['codes', 'Tạo và thu hồi mã kích hoạt'], ['access', 'Cấu hình khóa học của lớp'], ['assignments', 'Giao bài'], ['submissions', 'Xem bài đã nộp'], ['grade_translation', 'Chấm bài dịch'], ['grade_writing', 'Chữa Writing'], ['return', 'Trả bài'], ['export', 'Xuất Word, Excel'], ['reports', 'Xem báo cáo lớp']];
 export const isAdmin = () => S.me.admin;
 export const can = (p) => S.me.admin || (S.me.teacher?.permissions || []).includes(p);
 export async function loadBase() {
-  const [c, st, en, ex, m, co] = await Promise.all([all('classes', '*', undefined, 'name'), all('students', '*', undefined, 'full_name'), all('enrollments', '*'), S.ex.size ? null : all('exercises', '*', undefined, 'ord'), S.mods.length ? null : all('course_modules', '*', undefined, 'ord'), S.courses.length ? null : all('courses', '*', undefined, 'ord')]);
-  S.classes = c; S.students = new Map(st.map((s) => [s.id, s])); S.enr = en; if (ex) S.ex = new Map(ex.map((e) => [e.id, e])); if (m) S.mods = m; if (co) S.courses = co;
+  const [c, st, en, ex, m, co] = await Promise.all([all('classes', '*', undefined, 'name'), all('students', '*', undefined, 'full_name'), all('enrollments', '*'), S.ex.size ? all('exercises', '*', (q) => q.eq('module_id', SETS), 'ord') : all('exercises', '*', undefined, 'ord'), S.mods.length ? null : all('course_modules', '*', undefined, 'ord'), S.courses.length ? null : all('courses', '*', undefined, 'ord')]);
+  S.classes = c; S.students = new Map(st.map((s) => [s.id, s])); S.enr = en; ex.forEach((e) => S.ex.set(e.id, e)); if (m) S.mods = m; if (co) S.courses = co;
 }
 export const cls = (id) => S.classes.find((c) => c.id === id);
 export const clsName = (id) => cls(id)?.name || 'Chưa gắn lớp';
@@ -24,5 +27,5 @@ export const enrChip = (e) => e.expires_on && e.expires_on < new Date(Date.now()
 export function exercisePicker(sel = []) {
   const chosen = new Set(sel), out = h('p', { class: 'small', role: 'status' }), paint = () => { out.textContent = chosen.size ? `Đã chọn ${chosen.size} bài: ` + [...chosen].slice(0, 8).map((i) => exo(i).title).join('; ') + (chosen.size > 8 ? '…' : '') : 'Chưa chọn bài nào.'; };
   const mod = (m) => { const xs = [...S.ex.values()].filter((e) => e.module_id === m.id && e.active); if (!xs.length) return null; const box = h('div', {}); return h('details', { ontoggle: (e) => { if (e.currentTarget.open && !box.children.length) box.append(...xs.map((x) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: chosen.has(x.id), onchange: (ev) => { ev.target.checked ? chosen.add(x.id) : chosen.delete(x.id); paint(); } }), x.title))); } }, h('summary', {}, m.title, h('span', { class: 'muted small' }, ` (${xs.length})`)), box); };
-  paint(); return { node: h('div', { class: 'stack' }, h('b', {}, 'Bài tập *'), h('div', { class: 'pick' }, S.courses.map((c) => [h('p', { class: 'muted small' }, c.title), S.mods.filter((m) => m.course_id === c.id).map(mod)])), out), get: () => [...chosen] };
+  paint(); return { node: h('div', { class: 'stack' }, h('b', {}, 'Bài tập *'), h('div', { class: 'pick' }, S.courses.map((c) => [h('p', { class: 'muted small' }, c.title), openMods().filter((m) => m.course_id === c.id).map(mod)])), out), get: () => [...chosen] };
 }

@@ -1,4 +1,4 @@
-import { LMS, sb, h, btn, session, ROOT, copy } from './ui.js?v=20261225b';
+import { LMS, sb, h, btn, session, ROOT, copy } from './ui.js?v=20261229a';
 const C = window.LMS_CONFIG, box = document.getElementById('login');
 /** Chỉ quay lại trang thuộc chính website này. */
 function next() { let n = null; try { n = sessionStorage.getItem('lms-next'); sessionStorage.removeItem('lms-next'); if (n) n = new URL(n).href; } catch { n = null; } return n && n.startsWith(ROOT) && !/\/dang-nhap\.html/.test(n) ? n : null; }

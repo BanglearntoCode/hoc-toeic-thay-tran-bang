@@ -1,6 +1,6 @@
 // Góc học tập của học sinh. Khóa được cấp lấy từ LMS.access(); phần chưa mở không được đưa vào trang.
-import { LMS, sb, rpc, h, btn, chip, empty, toast, run, dialog, all, dt, day, dur, n1, score as rawScore, subChip as rawChip, table, session, logout, ROOT, ERR } from './ui.js?v=20261225b';
-import { writingView, downloadWriting } from './writing.js?v=20261225b';
+import { LMS, sb, rpc, h, btn, chip, empty, toast, run, dialog, all, dt, day, dur, n1, score as rawScore, subChip as rawChip, table, session, logout, ROOT, ERR } from './ui.js?v=20261229a';
+import { writingView, downloadWriting } from './writing.js?v=20261229a';
 const app = document.getElementById('app'), NAV = window.TTBNav, REG = NAV.registry; let me, D = null;
 if (!window.LMS_CONFIG.ENABLED) location.replace(ROOT + 'dang-nhap.html'); else main().catch(failed);
 function failed(e) { console.error(e); app.replaceChildren(h('main', { class: 'page', id: 'main' }, ERR(e))); }
@@ -75,6 +75,7 @@ function doing(course) {
   const out = [], hp = D.hp10, TYPE = { pronunciation: 'Phát âm', dialogue: 'Sắp xếp hội thoại', grammar_vocab: 'Ngữ pháp và từ vựng', combine: 'Kết hợp câu', announcement: 'Điền từ thông báo', reading: 'Đọc hiểu', cloze: 'Điền từ đoạn văn', equivalent: 'Câu đồng nghĩa' };
   if (hp?.active) out.push({ course: 'vao10', title: hp.active.label, sub: 'Đang trong giờ thi', href: 'vao10.html#lam/' + hp.active.id });
   if (hp?.practice) Object.keys(TYPE).forEach((t) => { const r = hp.topics[t]?.resume; if (r) out.push({ course: 'vao10', title: TYPE[t], sub: `Đã làm ${r.answered}/${r.total} câu`, href: 'vao10.html#lam/' + r.id }); });
+  new Map((hp?.tasks || []).filter((t) => t.session).map((t) => [t.session, t])).forEach((t) => out.push({ course: 'vao10', title: t.title, sub: `Bài thầy giao, đã làm ${t.answered}/${t.total} câu`, href: 'vao10.html#lam/' + t.session }));
   D.courses.forEach((c) => c.mods.forEach((m) => m.xs.forEach((x) => { if (x.in_progress && x.kind !== 'hp10') out.push({ course: c.id, title: x.title, sub: m.title, href: x.url }); })));
   return course ? out.filter((x) => x.course === course) : out;
 }
@@ -83,7 +84,7 @@ function finished() { const by = new Map(); D.subs.forEach((s) => { const o = by
 const openAsg = () => D.asg.filter((a) => !a.finished && a.status === 'open');
 /** Lối vào của một khóa, chỉ gồm phần đã mở. Một kỹ năng mở nhiều phần thì gộp thành một nút. */
 function entries(c) {
-  if (c.id === 'vao10') return [c.practice && ['Luyện theo chuyên đề', 'vao10.html#chuyen-de'], (c.exams || c.mods.length) && ['Luyện đề', 'vao10.html#de']].filter(Boolean);
+  if (c.id === 'vao10') return [c.tasks && !c.practice && ['Bài thầy giao', 'vao10.html#chuyen-de'], c.practice && ['Luyện theo chuyên đề', 'vao10.html#chuyen-de'], (c.exams || c.mods.length) && ['Luyện đề', 'vao10.html#de']].filter(Boolean);
   const mods = new Set(c.mods.map((m) => m.id)), out = [];
   REG.GROUPS.forEach((g) => g.items.forEach((i) => {
     if (i.mod) return mods.has(i.mod) && out.push([g.items.length > 1 && c.mods.length > 1 ? i.label : 'Vào học', i.path]);
@@ -169,7 +170,7 @@ async function detail(s) {
   if (s.translation_count) body.append(tr.data?.length ? h('div', { class: 'stack' }, h('h2', {}, 'Câu dịch'), table([{ t: 'Câu', v: (t) => t.number }, { t: 'Đề', v: (t) => t.source_vi }, { t: 'Bài của em', v: (t) => t.student_answer }, { t: 'Câu sửa', v: (t) => t.corrected || '' }, { t: 'Nhận xét', v: (t) => t.teacher_feedback || '' }, { t: 'Điểm', v: (t) => n1(t.teacher_score) }], tr.data)) : h('p', { class: 'note' }, 'Phần câu dịch đang chờ thầy chấm. Điểm tổng sẽ cập nhật sau khi thầy trả bài.'));
   const lost = [...(det.data?.wrong || []).map((q) => [q, 'Sai']), ...(det.data?.blank || []).map((q) => [q, 'Bỏ trống'])];
   body.append(!det.data ? h('p', { class: 'note' }, 'Câu sai và đáp án sẽ mở theo lịch của thầy.') : lost.length ? h('p', {}, h('b', {}, 'Câu cần xem lại: '), lost.map(([q, t]) => `${typeof q === 'object' ? q.number ?? q.id : q} (${t.toLowerCase()})`).join(', ')) : h('p', {}, 'Không có câu sai.'));
-  if (x) body.append(h('div', { class: 'row' }, h('a', { class: 'btn', href: x.url }, 'Mở bài này')));
+  if (x) body.append(h('div', { class: 'row' }, isHp(s) ? h('a', { class: 'btn main', href: 'vao10.html#ket-qua/' + s.id }, 'Xem từng câu') : null, h('a', { class: 'btn', href: x.url }, 'Mở bài này')));
 }
 /** Bài đã làm trên máy trước khi có tài khoản: chỉ nhập khi tên trùng và học sinh đồng ý. */
 function offerLegacy() {

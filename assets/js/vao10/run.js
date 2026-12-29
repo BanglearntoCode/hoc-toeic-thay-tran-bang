@@ -11,7 +11,7 @@ export function leave() { if (current) { current.stop(); current = null; } }
  */
 export function runner(d, { done, back, trial }) {
   leave();
-  const KEY = "hp10:pending:" + d.id, exam = d.kind === "exam", skew = Date.parse(d.now) - Date.now(), end = d.deadline ? Date.parse(d.deadline) : null, left = () => (end - skew - Date.now()) / 1000;
+  const KEY = "hp10:pending:" + d.id, exam = d.kind === "exam", given = exam || !!d.task, skew = Date.parse(d.now) - Date.now(), end = d.deadline ? Date.parse(d.deadline) : null, left = () => (end - skew - Date.now()) / 1000;
   let dirty = {}, uiDirty = false, sending = null, timer = null, wait = 0, over = false, stopped = false, warned = false, finishing = false;
   if (!trial) try { const p = JSON.parse(localStorage.getItem(KEY)); if (p) { dirty = p.answers || {}; if (p.ui) { d.ui = p.ui; uiDirty = true; } Object.entries(dirty).forEach(([k, v]) => { if (v) d.answers[k] = v; else delete d.answers[k]; }); } } catch (e) { /* trình duyệt chặn lưu: chỉ mất phần dự phòng */ }
   const keep = () => { if (trial) return trial.keep(); try { if (Object.keys(dirty).length || uiDirty) localStorage.setItem(KEY, JSON.stringify({ answers: dirty, ui: uiDirty ? d.ui : null })); else localStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ } };
@@ -19,9 +19,9 @@ export function runner(d, { done, back, trial }) {
   const say = (t) => { warn.textContent = t; warn.hidden = !t; }, status = (t, bad) => { saved.textContent = t; saved.classList.toggle("is-bad", !!bad); };
   const changed = () => { uiDirty = true; later(1200); };
   const sheet = paper(d, { choose: (id, k) => { d.answers[id] = k; dirty[id] = k; count(); later(600); }, changed, locked: () => over });
-  const send = btn(exam ? "Nộp bài" : "Chấm bài", () => ask(), "v-send"), left_ = h("span", { class: "v-left" });
+  const send = btn(given ? "Nộp bài" : "Chấm bài", () => ask(), "v-send"), left_ = h("span", { class: "v-left" });
   const count = () => { left_.textContent = `${d.total - sheet.blank()}/${d.total} câu`; };
-  const node = h("div", { class: "v-run" }, h("div", { class: "v-top" }, h("div", { class: "v-top-in" }, btn("Thoát", out, "btn-ghost v-out"), h("h1", {}, exam ? d.label : typeName(d.type) + (d.lot ? ", lượt " + d.lot : d.filter === "wrong" ? ", câu sai" : ", câu chưa làm")), saved, left_, exam ? time : null, send)), h("div", { class: "v-wrap" }, warn, sheet.node));
+  const node = h("div", { class: "v-run" }, h("div", { class: "v-top" }, h("div", { class: "v-top-in" }, btn("Thoát", out, "btn-ghost v-out"), h("h1", {}, given ? d.label : typeName(d.type) + (d.lot ? ", lượt " + d.lot : d.filter === "wrong" ? ", câu sai" : ", câu chưa làm")), saved, left_, exam ? time : null, send)), h("div", { class: "v-wrap" }, warn, sheet.node));
   count();
 
   function later(ms) { keep(); if (trial) return; if (stopped || finishing) return; status("Đang lưu…"); clearTimeout(timer); timer = setTimeout(push, ms); }
@@ -48,9 +48,9 @@ export function runner(d, { done, back, trial }) {
     }
   }
   function ask() {
-    const b = sheet.blank(), m = sheet.flagged(), box = h("dialog", { class: "v-dialog", "aria-labelledby": "v-ask" }, h("h2", { id: "v-ask" }, trial ? "Chấm bài làm thử?" : exam ? "Nộp bài thi?" : "Chấm lượt luyện này?"),
-      h("p", {}, b ? `${trial ? "Còn" : "Em còn"} ${b} câu bỏ trống.` : trial ? "Đã trả lời hết các câu." : "Em đã trả lời hết các câu.", m ? ` Có ${m} câu đang đánh dấu xem lại.` : "", trial ? " Kết quả không được lưu vào hệ thống." : exam ? " Nộp rồi thì không sửa được nữa." : ""),
-      h("div", { class: "btn-row" }, btn(exam ? "Nộp bài" : "Chấm bài", () => { box.close(); submit(false); }), btn("Làm tiếp", () => box.close(), "btn-ghost")));
+    const b = sheet.blank(), m = sheet.flagged(), box = h("dialog", { class: "v-dialog", "aria-labelledby": "v-ask" }, h("h2", { id: "v-ask" }, trial ? "Chấm bài làm thử?" : exam ? "Nộp bài thi?" : given ? "Nộp bài cho thầy?" : "Chấm lượt luyện này?"),
+      h("p", {}, b ? `${trial ? "Còn" : "Em còn"} ${b} câu bỏ trống.` : trial ? "Đã trả lời hết các câu." : "Em đã trả lời hết các câu.", m ? ` Có ${m} câu đang đánh dấu xem lại.` : "", trial ? " Kết quả không được lưu vào hệ thống." : given ? " Nộp rồi thì không sửa được nữa." : ""),
+      h("div", { class: "btn-row" }, btn(given ? "Nộp bài" : "Chấm bài", () => { box.close(); submit(false); }), btn("Làm tiếp", () => box.close(), "btn-ghost")));
     box.addEventListener("close", () => box.remove()); document.body.append(box); box.showModal();
   }
   /** Lưu xong mới rời trang để danh sách hiện đúng số câu đã làm; mạng chậm thì chờ tối đa 2,5 giây (bản trên máy vẫn còn). */
