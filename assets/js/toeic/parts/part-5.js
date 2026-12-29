@@ -32,6 +32,7 @@
   const { el, Toeic } = App;
   const RD = App.ToeicReading, LS = window.ListeningUI;   // khung làm bài và chữa bài dùng chung của Reading
 
+  const V = App.ToeicStaffView || null;   // giáo viên đang xem một bài học sinh đã nộp (?bai-nop=)
   const PART_ID = "TOEIC_R_P5";
   const CODES = ["A", "B", "C", "D"];
   const DRAFT_PREFIX = "tb-toeic-draft-v1-" + PART_ID + "-";
@@ -239,6 +240,7 @@
   function route() {
     teardown();
     const token = ++routeToken;
+    if (V) return showSubmission(token);
     const r = parseHash();
     if (r.view === "list") return showList(token);
     showLoading(r.view === "result" ? "Đang tải kết quả..." : "Đang tải đề...");
@@ -260,19 +262,34 @@
     });
   }
 
+  /** [Giáo viên] Dựng màn hình chữa bài từ bài học sinh đã nộp trên hệ thống. */
+  function showSubmission(token) {
+    setFocus(true);
+    showLoading("Đang tải bài đã nộp...");
+    Promise.all([V.load(), loadIndex()]).then(([s, { tests, skills }]) => {
+      const test = tests.find((t) => t.testId === s.exerciseId);
+      if (!test) throw new Error("Bài nộp này không thuộc Part 5.");
+      return loadPaper(test).then((paper) => { if (token === routeToken) showResult(paper, skills, 0, { attempt: s.attempt(paper) }, token); });
+    }).catch((e) => {
+      if (token !== routeToken) return;
+      console.warn("[TOEIC Part 5]", e);
+      showError("Không mở được bài đã nộp", e.message, route);
+    });
+  }
+
   function setFocus(on) { if (C.ctx.setFocus) C.ctx.setFocus(on); if (on) window.scrollTo(0, 0); }
   function showLoading(msg) {
     C.container.innerHTML = "";
     C.container.append(el("div", { class: "p1-state", role: "status" }, el("span", { class: "p1-spinner", "aria-hidden": "true" }), msg));
   }
   function showError(title, msg, retry) {
-    setFocus(false);
+    setFocus(!!V);
     C.container.innerHTML = "";
     C.container.append(el("div", { class: "p1-state p1-state-error", role: "alert" },
       el("strong", {}, title), el("p", {}, msg),
       el("div", { class: "btn-row" },
         retry ? el("button", { class: "btn", type: "button", onclick: retry }, "Tải lại") : null,
-        el("a", { class: "btn btn-outline", href: "#" }, "Về danh sách đề"))));
+        V ? V.backLink() : el("a", { class: "btn btn-outline", href: "#" }, "Về danh sách đề"))));
   }
   const storageNote = () => el("p", { class: "p2-store-note" + (CAN_STORE ? "" : " alert alert-warn") }, CAN_STORE
     ? "Bài làm và lịch sử được lưu trên trình duyệt này (website chưa có tài khoản học sinh). Đổi máy, dùng trình duyệt khác hoặc xóa dữ liệu trình duyệt sẽ không thấy bài đã lưu."
@@ -334,7 +351,7 @@
 
   function header(paper, subtitle) {
     return el("div", { class: "p1-head" },
-      el("a", { class: "btn btn-ghost btn-sm p1-back", href: "#" }, "← Danh sách đề"),
+      V ? V.backLink("btn btn-ghost btn-sm p1-back") : el("a", { class: "btn btn-ghost btn-sm p1-back", href: "#" }, "← Danh sách đề"),
       el("div", { class: "p1-head-text" },
         el("h2", { class: "p1-title" }, paper.test.title),
         el("p", { class: "p1-subtitle" }, subtitle)));
@@ -703,7 +720,7 @@
   // ================= 3. Kết quả và chữa bài =================
   function showResult(paper, skills, n, passed, token) {
     const test = paper.test;
-    const list = attemptsOf(test.testId);
+    const list = V ? [] : attemptsOf(test.testId);   // giáo viên xem bài đã nộp: không trộn lượt làm thử trên máy này
     let att = passed && passed.attempt;
     if (!att) att = n ? list[n - 1] : list[list.length - 1];
     if (!att) return showError("Chưa có bài đã nộp", "Em chưa nộp bài đề này trên trình duyệt này.", null);
@@ -718,7 +735,7 @@
         el("p", { class: "alert alert-warn" }, "Lượt này làm trên phiên bản đề cũ. Đề đã được cập nhật nên không hiển thị chữa bài chi tiết."),
         att.score ? el("p", {}, "Kết quả đã lưu: ", el("strong", {}, fmtScore(att))) : null,
         historyBlock(test, list, attIndex),
-        el("div", { class: "btn-row" }, el("a", { class: "btn", href: hashFor(test, "full") }, "Làm đề này"), el("a", { class: "btn btn-ghost", href: "#" }, "Quay về danh sách")));
+        V ? V.backLink() : el("div", { class: "btn-row" }, el("a", { class: "btn", href: hashFor(test, "full") }, "Làm đề này"), el("a", { class: "btn btn-ghost", href: "#" }, "Quay về danh sách")));
       return;
     }
     if (passed && passed.key) return render(passed.key);
@@ -771,7 +788,7 @@
             d.needsReview ? el("span", { class: "p5-review-tag" }, "⚠ Cần rà soát") : null),
           el("p", { class: "rd-sol-q", lang: "en" }, sentence(q.question)),
           App.ToeicReading.optionList({ order: orderOf(q), text: (c) => q.options[c], mine, key: keyCode }),
-          mine ? null : el("p", { class: "rd-sol-blank" }, "Em bỏ trống câu này."),
+          mine ? null : el("p", { class: "rd-sol-blank" }, (V ? "Học sinh" : "Em") + " bỏ trống câu này."),
           d.needsReview ? el("p", { class: "alert alert-warn p5-note" }, "Câu này cần rà soát: đáp án vẫn tính trong điểm luyện tập nhưng có thể có cách hiểu khác." + (isText(d.note) ? " Ghi chú: " + d.note : "")) : null,
           isText(d.explanation) ? el("div", { class: "rv-expl" }, el("h3", {}, "Giải thích"), el("p", {}, d.explanation)) : null,
           el("p", { class: "p5-completed" }, el("strong", {}, "Câu hoàn chỉnh: "), el("span", { lang: "en" }, sentence(q.question, q.options[keyCode], "is-key"))),
@@ -787,7 +804,7 @@
       const stage = el("div", { class: "rd-stage" });
       let listMode = false;
       const nav = window.ReviewNav.create({
-        items, filters: ["all", "wrong", "blank", "flag", "review"], start: (items.find((x) => x.status === "wrong") || items[0]).id,
+        items, filters: V ? ["all", "wrong", "blank", "review"] : ["all", "wrong", "blank", "flag", "review"], start: (items.find((x) => x.status === "wrong") || items[0]).id,
         onShow(x) {
           if (shell) shell.closeSheet();
           if (!x) stage.replaceChildren(nav.emptyBox());
@@ -801,7 +818,7 @@
         return el("li", {}, el("button", { type: "button", class: "rd-row is-" + x.status + (x === nav.current ? " is-current" : ""), "data-id": x.id, onclick: () => { setList(false); nav.show(x); const h = stage.querySelector(".rd-sol-num"); if (h) h.focus({ preventScroll: true }); } },
           el("b", {}, String(x.number)),
           el("span", { class: "rd-row-q", lang: "en" }, sentence(x.q.question)),
-          el("span", { class: "rd-row-a" }, d.selected ? ["Em chọn ", pick(x.q, d.selected, "is-" + x.status)] : "Bỏ trống",
+          el("span", { class: "rd-row-a" }, d.selected ? [V ? "Học sinh chọn " : "Em chọn ", pick(x.q, d.selected, "is-" + x.status)] : "Bỏ trống",
             x.status === "correct" ? null : [el("br"), "Đáp án ", pick(x.q, d.correctAnswer, "is-correct")])));
       }));
       const listBtn = el("button", { type: "button", class: "btn btn-sm btn-outline rd-list-btn", onclick: () => { setList(!listMode); nav.show(nav.current || nav.visible()[0] || null); } });
@@ -816,19 +833,20 @@
         go(hashFor(test, "retry"));
       };
       shell = RD.openApp(C.container, {
-        part: 5, title: test.title, result: true, badge: att.mode === "retry" ? "Kết quả làm lại" : "Kết quả",
+        part: 5, title: test.title, result: true, badge: V ? "Bài đã nộp" : att.mode === "retry" ? "Kết quả làm lại" : "Kết quả",
         status: el("span", { class: "ls-count" }, sc.correct + "/" + sc.total),
         settings: LS.createSettings({
-          guide: ["Chọn một bộ lọc thì nút trước, sau chỉ đi qua các câu trong bộ lọc đó.", "Nhãn A–D là thứ tự em đã thấy khi làm bài.", keyNote()],
+          guide: ["Chọn một bộ lọc thì nút trước, sau chỉ đi qua các câu trong bộ lọc đó.", V ? V.guide : "Nhãn A–D là thứ tự em đã thấy khi làm bài.", V ? null : keyNote()],
           shortcuts: [["← →", "Câu trước, câu sau"]]
         }),
         main: [App.ToeicReview.createSummary({
           main: sc.correct + "/" + sc.total, percent: pct(sc),
           chips: [["is-correct", "Đúng " + sc.correct], ["is-wrong", "Sai " + sc.wrong], ["is-blank", "Bỏ trống " + sc.blank]],
-          actions: [
+          actions: V ? V.backLink() : [
             toRetry.length ? el("button", { class: "btn btn-outline rd-retry", type: "button", onclick: startRetry }, "Làm lại câu sai, trống (" + toRetry.length + ")") : null,
             el("a", { class: "btn btn-outline", href: hashFor(test, "full") }, "Làm lại đề")],
-          status: att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
+          notice: V ? V.info : null,
+          status: !V && att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
           details: [
             el("p", {}, subtitle + "."),
             el("p", {}, "Điểm luyện tập. " + PRACTICE_MSG + ". Không quy đổi sang thang 990."),

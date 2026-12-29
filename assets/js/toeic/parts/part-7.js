@@ -37,6 +37,7 @@
   const { el, Toeic } = App;
   const RD = App.ToeicReading, LS = window.ListeningUI;   // khung làm bài và chữa bài dùng chung của Reading
 
+  const V = App.ToeicStaffView || null;   // giáo viên đang xem một bài học sinh đã nộp (?bai-nop=)
   const PART_ID = "TOEIC_R_P7";
   const CODES = ["A", "B", "C", "D"];
   const DRAFT_PREFIX = "tb-toeic-draft-v1-" + PART_ID + "-";
@@ -413,6 +414,7 @@
   function route() {
     teardown();
     const token = ++routeToken;
+    if (V) return showSubmission(token);
     const r = parseHash();
     if (r.view === "list") return showList(token);
     showLoading(r.view === "result" ? "Đang tải kết quả..." : "Đang tải đề...");
@@ -434,19 +436,34 @@
     });
   }
 
+  /** [Giáo viên] Dựng màn hình chữa bài từ bài học sinh đã nộp trên hệ thống. */
+  function showSubmission(token) {
+    setFocus(true);
+    showLoading("Đang tải bài đã nộp...");
+    Promise.all([V.load(), loadIndex()]).then(([s, { tests }]) => {
+      const test = tests.find((t) => t.testId === s.exerciseId);
+      if (!test) throw new Error("Bài nộp này không thuộc Part 7.");
+      return loadPaper(test).then((paper) => { if (token === routeToken) showResult(paper, 0, { attempt: s.attempt(paper) }, token); });
+    }).catch((e) => {
+      if (token !== routeToken) return;
+      console.warn("[TOEIC Part 7]", e);
+      showError("Không mở được bài đã nộp", e.message, route);
+    });
+  }
+
   function setFocus(on) { if (C.ctx.setFocus) C.ctx.setFocus(on); if (on) window.scrollTo(0, 0); }
   function showLoading(msg) {
     C.container.innerHTML = "";
     C.container.append(el("div", { class: "p1-state", role: "status" }, el("span", { class: "p1-spinner", "aria-hidden": "true" }), msg));
   }
   function showError(title, msg, retry) {
-    setFocus(false);
+    setFocus(!!V);
     C.container.innerHTML = "";
     C.container.append(el("div", { class: "p1-state p1-state-error", role: "alert" },
       el("strong", {}, title), el("p", {}, msg),
       el("div", { class: "btn-row" },
         retry ? el("button", { class: "btn", type: "button", onclick: retry }, "Thử lại") : null,
-        el("a", { class: "btn btn-outline", href: "#" }, "Về danh sách đề"))));
+        V ? V.backLink() : el("a", { class: "btn btn-outline", href: "#" }, "Về danh sách đề"))));
   }
   const storageNote = () => el("p", { class: "p2-store-note" + (CAN_STORE ? "" : " alert alert-warn") }, CAN_STORE
     ? "Bài làm và lịch sử được lưu trên trình duyệt này (website chưa có tài khoản học sinh). Đổi máy, dùng trình duyệt khác hoặc xóa dữ liệu trình duyệt sẽ không thấy bài đã lưu."
@@ -511,7 +528,7 @@
 
   function header(paper, subtitle) {
     return el("div", { class: "p1-head" },
-      el("a", { class: "btn btn-ghost btn-sm p1-back", href: "#" }, "← Danh sách đề"),
+      V ? V.backLink("btn btn-ghost btn-sm p1-back") : el("a", { class: "btn btn-ghost btn-sm p1-back", href: "#" }, "← Danh sách đề"),
       el("div", { class: "p1-head-text" },
         el("h2", { class: "p1-title" }, paper.test.title),
         el("p", { class: "p1-subtitle" }, subtitle)));
@@ -772,7 +789,7 @@
   // ================= 3. Kết quả và xem lại =================
   function showResult(paper, n, passed, token) {
     const test = paper.test;
-    const list = attemptsOf(test.testId);
+    const list = V ? [] : attemptsOf(test.testId);   // giáo viên xem bài đã nộp: không trộn lượt làm thử trên máy này
     let att = passed && passed.attempt;
     if (!att) att = n ? list[n - 1] : list[list.length - 1];
     if (!att) return showError("Chưa có bài đã nộp", "Em chưa nộp bài đề này trên trình duyệt này.", null);
@@ -787,7 +804,7 @@
         el("p", { class: "alert alert-warn" }, "Lượt này làm trên phiên bản đề cũ. Đề đã được cập nhật nên không hiển thị xem lại chi tiết."),
         att.score ? el("p", {}, "Kết quả đã lưu: ", el("strong", {}, fmtScore(att))) : null,
         historyBlock(test, list, attIndex),
-        el("div", { class: "btn-row" }, el("a", { class: "btn", href: hashFor(test, "full") }, "Làm đề này"), el("a", { class: "btn btn-ghost", href: "#" }, "Quay về danh sách")));
+        V ? V.backLink() : el("div", { class: "btn-row" }, el("a", { class: "btn", href: hashFor(test, "full") }, "Làm đề này"), el("a", { class: "btn btn-ghost", href: "#" }, "Quay về danh sách")));
     }
     if (att.version !== paper.version && !legacy) return showOld();
     if (passed && passed.key) return render(passed.key);
@@ -841,10 +858,11 @@
       const summary = App.ToeicReview.createSummary({
         main: sc.correct + "/" + sc.total, percent: pct(sc),
         chips: [["is-correct", "Đúng " + sc.correct], ["is-wrong", "Sai " + sc.wrong], ["is-blank", "Bỏ trống " + sc.blank]],
-        actions: [
+        actions: V ? V.backLink() : [
           toRetry.length ? el("button", { class: "btn btn-outline rd-retry", type: "button", onclick: startRetry }, "Luyện câu sai, trống (" + toRetry.length + ")") : null,
           el("a", { class: "btn btn-outline", href: hashFor(test, "full") }, "Làm lại đề")],
-        status: att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
+        notice: V ? V.info : null,
+        status: !V && att.mode === "full" && App.ToeicSubmit ? App.ToeicSubmit.statusNode(att.attemptId) : null,
         details: [
           el("p", {}, subtitle + "."),
           el("p", {}, "Điểm luyện tập. " + PRACTICE_MSG + ". Không quy đổi sang thang điểm TOEIC."),
@@ -857,7 +875,7 @@
       const font = fontTools(() => (textRoot ? [textRoot] : []));
       const review = RD.groupReview(C.container, {
         part: 7, title: test.title, att, det, groups, noun: "Nhóm", summary, keyLabel: KEY_LABEL,
-        badge: att.mode === "retry" ? "Kết quả luyện lại" : "Kết quả", status: el("span", { class: "ls-count" }, sc.correct + "/" + sc.total),
+        badge: V ? "Bài đã nộp" : att.mode === "retry" ? "Kết quả luyện lại" : "Kết quả", status: el("span", { class: "ls-count" }, sc.correct + "/" + sc.total),
         questionsOf: (g) => idsOf(g).map((id) => paper.byId.get(id)),
         meta: (g) => [el("span", { class: "p6-genre" }, KIND[g.kind] || g.kind), docNav(g, () => review.split.left)],
         tools: font.node,
@@ -870,9 +888,9 @@
         prompt: (q) => el("p", { class: "rd-sol-q", lang: "en" }, q.question),
         notes: (d) => [
           d.needsReview ? el("p", { class: "alert alert-warn p5-note" }, "Câu này cần rà soát: đáp án tham khảo vẫn tính trong điểm luyện tập nhưng có thể chưa chính xác.") : null,
-          isText(d.explanation) ? el("div", { class: "rv-expl" }, el("h3", {}, "Giải thích"), el("p", {}, d.explanation)) : el("p", { class: "rd-sol-note" }, "Bộ đề chưa có lời giải và dẫn chứng. Em đối chiếu với văn bản nhé.")],
-        notice: legacy ? el("p", { class: "alert alert-ok p7-legacy-note" }, "Lượt này làm trên bản bài đọc dạng ảnh. Câu hỏi, phương án và đáp án không đổi nên em xem lại bằng bài đọc văn bản. Điểm giữ nguyên như lúc nộp.") : null,
-        guide: ["Chọn bộ lọc thì nút trước, sau chỉ đi qua các câu trong bộ lọc, văn bản đổi theo đúng nhóm.", "Nhãn A–D là thứ tự em đã thấy khi làm bài.", keyNote()]
+          isText(d.explanation) ? el("div", { class: "rv-expl" }, el("h3", {}, "Giải thích"), el("p", {}, d.explanation)) : el("p", { class: "rd-sol-note" }, "Bộ đề chưa có lời giải và dẫn chứng. " + (V ? "Bạn" : "Em") + " đối chiếu với văn bản nhé.")],
+        notice: legacy ? el("p", { class: "alert alert-ok p7-legacy-note" }, "Lượt này làm trên bản bài đọc dạng ảnh. Câu hỏi, phương án và đáp án không đổi nên phần này dùng bài đọc văn bản. Điểm giữ nguyên như lúc nộp.") : null,
+        guide: ["Chọn bộ lọc thì nút trước, sau chỉ đi qua các câu trong bộ lọc, văn bản đổi theo đúng nhóm.", V ? V.guide : "Nhãn A–D là thứ tự em đã thấy khi làm bài.", V ? null : keyNote()]
       });
       shell = review;
       session = { persist: null, cleanup: () => marker.destroy() };

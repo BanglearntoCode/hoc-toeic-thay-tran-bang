@@ -818,6 +818,7 @@
 .ls-app .rv-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
 .ls-app .rv-actions .btn { min-height: 36px; padding: 5px 11px; font-size: 14px; }
 .ls-app .rv-notice { flex: 1 0 100%; margin: 0; font-size: 14px; font-weight: 600; color: var(--warn); }
+.ls-app .rv-notice.is-staff { color: inherit; }
 .ls-app .rv-score .tsub-status { margin: 0; padding: 3px 10px; font-size: 13px; }
 .ls-app .rv-score .tsub-status.is-failed { flex: 1 0 100%; order: 9; padding: 6px 12px; font-size: 14px; }
 .ls-app .rv-score .tsub-msg { flex: 0 1 auto; }

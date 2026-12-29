@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
-import { rpc, sql } from './gateway.mjs';
+import { rpc, sql, http_ } from './gateway.mjs';
 import { user } from './seed.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 const W = JSON.parse(readFileSync(process.env.WORLD || '/tmp/lms-world.json', 'utf8')), S = W.site, SHOTS = process.env.SHOTS;
@@ -80,6 +80,30 @@ test.describe('Trình duyệt', { concurrency: 5 }, () => {
   });
   test('Audio: chỉ phát được qua đường dẫn ký, tua được', async () => {
     const p = await login('hs3@test.invalid'); await go(p, 'toeic-part.html?part=2#test-03'); await p.waitForTimeout(1500); const r = await p.evaluate(async () => { const a = [...document.querySelectorAll('audio')][0], u = a ? a.currentSrc || a.src : 'data/KHOA_LUYEN_DE_TOEIC/part_2/test_03/x.mp3'; const x = await fetch(u, { headers: { Range: 'bytes=0-99' } }); return [x.status, x.url, a && a.duration]; }); assert.equal(r[0], 206, JSON.stringify(r)); assert.match(r[1], /storage\/v1\/object\/sign/); clean(p);
+  });
+});
+// Bài TOEIC Reading học sinh đã nộp: giáo viên có quyền xem đủ đề, câu đã chọn, đáp án, lời giải; người khác không mở được.
+test.describe('Giáo viên xem từng câu bài nộp TOEIC Reading', { concurrency: 3 }, () => {
+  const answer = async (n) => {
+    const dir = `../../data/KHOA_LUYEN_DE_TOEIC/READING/PART_${n}/test_03/`, read = (f) => JSON.parse(readFileSync(new URL(dir + f, import.meta.url), 'utf8')), qs = read('questions.json'), key = read('answers.json').answers, ids = (qs.questions || qs.passages.flatMap((p) => p.questions)).map((q) => q.id);
+    const other = (c) => 'ABCD'['ABCD'.indexOf(c) ? 0 : 1], picks = {}; ids.forEach((id, i) => { if (i === 1) picks[id] = other(key[id].correctAnswer); else if (i !== 2) picks[id] = key[id].correctAnswer; });
+    const r = await http_('/functions/v1/submit', { token: W.students.s2.token, body: { action: 'submit', exercise_id: `P${n}_T03`, client_id: `xem-tung-cau-p${n}-${Date.now()}`, duration: 754, answers: picks } }); assert.equal(r.status, 200, JSON.stringify(r.data)); return { id: r.data.submission.id, total: ids.length };
+  };
+  for (const n of [5, 6, 7]) test(`Part ${n}`, async () => {
+    const { id, total } = await answer(n), p = await login('gv1@test.invalid'); await go(p, 'quan-ly.html#bai-nop'); await p.locator(`tr:has-text("Part ${n} – Test 03"):has-text("Học Sinh Bình") button:text-is("Xem")`).first().click();
+    const [v] = await Promise.all([p.context().waitForEvent('page'), p.click('dialog a:text-is("Xem từng câu")')]); v.errs = []; v.on('pageerror', (e) => v.errs.push(e.message)); await v.waitForSelector('.rd-sol');
+    assert.match(v.url(), new RegExp(`part=${n}&bai-nop=${id}`)); assert.equal(await v.locator('.p1-score-num').innerText(), `${total - 2}/${total}`); assert.match(await v.locator('.rv-notice').innerText(), /Bài của Học Sinh Bình, lớp TOEIC GEN 1/);
+    assert.equal(await v.locator('.rd-sol').getAttribute('data-status'), 'wrong'); assert.match(await v.locator('.rv-opt.is-wrong').innerText(), /Học sinh chọn/); assert.match(await v.locator('.rv-opt.is-right').innerText(), /Đáp án/); if (n < 7) assert.ok((await v.locator('.rv-expl p').innerText()).length > 10);
+    if (n > 5) assert.ok((await v.locator('.rd-text-body').innerText()).length > 100);
+    await shot(v, `gv-xem-bai-p${n}`); await v.keyboard.press('ArrowRight'); await v.waitForSelector('.rd-sol[data-status="blank"]'); assert.match(await v.locator('.rd-sol-blank').innerText(), /Học sinh bỏ trống/);
+    assert.doesNotMatch(await v.locator('.rd-app').innerText(), /\bEm\b|Làm lại đề|Sổ tay/); assert.equal(await v.locator('.rd-retry').count(), 0); assert.equal(await v.evaluate(() => Object.keys(localStorage).filter((k) => /tb-toeic-(history|draft)/.test(k)).length), 0);
+    await v.setViewportSize({ width: 390, height: 844 }); await v.waitForTimeout(300); assert.ok(await v.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0); await shot(v, `gv-xem-bai-p${n}-390`); clean(v);
+    await v.locator('.ls-back').click(); await v.waitForURL(/quan-ly\.html#bai-nop/); clean(p);
+  });
+  test('Giáo viên lớp khác, học sinh và đường dẫn sai không xem được', async () => {
+    const { id } = await answer(5), u = 'toeic-part.html?part=5&bai-nop=';
+    for (const [who, x, msg] of [['gv2@test.invalid', id, 'chưa được bật quyền'], ['hs1@test.invalid', id, 'chỉ dành cho giáo viên'], ['hs2@test.invalid', id, 'chỉ dành cho giáo viên'], ['gv1@test.invalid', 'abc', 'Đường dẫn không đúng']]) { const p = await login(who); await go(p, u + x); await p.waitForSelector(`.p1-state-error:has-text("${msg}")`); assert.equal(await p.locator('.rd-sol').count(), 0); await p.context().close(); }
+    const p = await login('gv1@test.invalid'); await go(p, 'toeic-part.html?part=6&bai-nop=' + id); await p.waitForSelector('text=không thuộc Part 6'); await p.context().close();
   });
 });
 // gv2 không phụ trách lớp TOEIC hay ngữ pháp: vẫn mở được mọi đề, xem đáp án và lời giải, không để lại bài nộp nào.

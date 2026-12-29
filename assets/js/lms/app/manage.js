@@ -1,10 +1,10 @@
 // Khung trang quản lý cho Admin và giáo viên: kiểm tra phiên, xác thực hai lớp, menu, chuyển trang.
 import { LMS, sb, h, btn, session, logout, account, ROOT, ERR, run } from './ui.js?v=20261229b';
 import { S, loadBase, can, isAdmin } from './core.js?v=20261229b';
-import * as P from './people.js?v=20261229b';
-import * as W from './work.js?v=20261229b';
+import * as P from './people.js?v=20261229c';
+import * as W from './work.js?v=20261229c';
 import * as G from './grade.js?v=20261229b';
-import * as V from './hp10.js?v=20261229b';
+import * as V from './hp10.js?v=20261229c';
 import * as Y from './system.js?v=20261229b';
 const app = document.getElementById('app'), A = isAdmin, any = () => true;
 const MENU = [

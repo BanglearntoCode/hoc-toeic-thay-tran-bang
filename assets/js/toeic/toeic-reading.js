@@ -18,6 +18,7 @@
   const LS = window.ListeningUI;
   if (!App.el || !LS) return;
   const { el } = App;
+  const V = App.ToeicStaffView || null, WHO = V ? "Học sinh" : "Em";   // giáo viên xem bài đã nộp
   const UI_KEY = "tb-toeic-reading-ui-v1";
   const NARROW = "(max-width: 960px)";
 
@@ -36,7 +37,7 @@
     const app = LS.createApp({
       className: "rd-app is-p" + o.part + (popup ? " rd-popup" : " rd-side") + (o.result ? " is-result" : "") + (o.fit ? " rd-fit" : ""),
       header: LS.createHeader({
-        back: { href: "#", text: "Danh sách", label: "Về danh sách đề" },
+        back: V ? { href: V.back, text: "Bài đã nộp", label: "Về Bài đã nộp" } : { href: "#", text: "Danh sách", label: "Về danh sách đề" },
         title: ["TOEIC", "Part " + o.part, o.title], shortTitle: "Part " + o.part + " · " + o.title.replace(/^.*?(Test \d+)$/i, "$1"),
         badge: o.badge ? el("span", { class: "ls-badge" }, o.badge) : null,
         status: o.status, submit: o.submit, settings: o.settings
@@ -134,7 +135,7 @@
       return el("li", { class: "rv-opt" + (isKey ? " is-right" : isMine ? " is-wrong" : ""), "data-l": "ABCD"[i], "data-code": code },
         el("b", { class: "rv-letter" }, "ABCD"[i]),
         el("div", { class: "rv-opt-text" }, el("p", { class: "rv-en", lang: "en" }, o.text(code))),
-        isMine || isKey ? el("span", { class: "rv-tag" }, isMine && isKey ? "✓ Em chọn, " + (o.keyLabel || "đáp án đúng").toLowerCase() : isKey ? "✓ " + (o.keyLabel || "Đáp án đúng") : "✗ Em chọn") : null);
+        isMine || isKey ? el("span", { class: "rv-tag" }, isMine && isKey ? "✓ " + WHO + " chọn, " + (o.keyLabel || "đáp án đúng").toLowerCase() : isKey ? "✓ " + (o.keyLabel || "Đáp án đúng") : "✗ " + WHO + " chọn") : null);
     }));
   }
 
@@ -322,11 +323,11 @@
           x.review ? el("span", { class: "p5-review-tag" }, "⚠ Cần rà soát") : null),
         o.prompt(x.q),
         optionList({ order: orderOf(x.q), text: (c) => x.q.options[c], mine: d.selected, key: d.correctAnswer, keyLabel: o.keyLabel }),
-        d.selected ? null : el("p", { class: "rd-sol-blank" }, "Em bỏ trống câu này."),
+        d.selected ? null : el("p", { class: "rd-sol-blank" }, WHO + " bỏ trống câu này."),
         o.notes(d, x.q));
     };
     const nav = window.ReviewNav.create({
-      items, filters: ["all", "wrong", "blank", "flag", "review"], start: (items.find((x) => x.status === "wrong") || items[0]).id,
+      items, filters: V ? ["all", "wrong", "blank", "review"] : ["all", "wrong", "blank", "flag", "review"], start: (items.find((x) => x.status === "wrong") || items[0]).id,
       onShow(x) {
         if (shell) shell.closeSheet();
         if (!x) return solBox.replaceChildren(nav.emptyBox());

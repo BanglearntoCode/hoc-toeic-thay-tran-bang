@@ -1,7 +1,7 @@
 // Khóa ôn thi vào 10 trên trang quản lý: báo cáo theo từng lớp, duyệt đề theo từng câu.
 import { rpc, h, btn, chip, table, run, toast, dialog, confirmBox, dt, dur, n1, download, empty, slug, ROOT } from './ui.js?v=20261229b';
 import { isAdmin, can } from './core.js?v=20261229b';
-import { newAssignment } from './work.js?v=20261229b';
+import { newAssignment } from './work.js?v=20261229c';
 import { writeXlsx } from '../lib/xlsx.mjs?v=20261222t';
 import { TYPES, typeName, rich } from '../../vao10/kit.js?v=20261225a';
 const pt = (x) => x == null ? '' : n1(x / 10), redraw = () => window.dispatchEvent(new Event('lms-draw')), pct = (c, n) => n ? `${c}/${n} (${Math.round(c / n * 100)}%)` : '';
