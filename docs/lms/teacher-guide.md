@@ -6,6 +6,8 @@ Admin tạo giáo viên, chọn lớp và quyền, rồi gửi mã. Giáo viên 
 
 **Giao bài**: chọn lớp, chọn bài, đặt hạn, số lần làm, cách tính điểm (lần đầu, cao nhất, gần nhất, trung bình) và lúc mở đáp án: ngay sau khi nộp, sau hạn, hoặc khi giáo viên bấm mở.
 
+**Giao chuyên đề Vào 10**: ở Ôn thi vào 10, bấm Giao chuyên đề, tích chuyên đề rồi tích từng bài bên trong. Chi tiết ở [vao10.md](vao10.md#giao-bài-theo-chuyên-đề).
+
 **Chấm bài dịch**: theo từng học sinh, hoặc theo từng câu của cả lớp. Những câu viết giống nhau được gộp thành một nhóm, chấm một lần. Đánh dấu "Đúng hoàn toàn, thêm vào kho đáp án" thì lần sau hệ thống tự chấm đúng câu đó.
 
 **Chữa Writing**: bôi đen đoạn cần sửa trong bài, bấm Thêm mục chữa, điền câu mẫu và giải thích. Đặt cấu trúc cần nhớ trong `**hai dấu sao**` để in đỏ. Trang tự giữ phần đang sửa trên máy.

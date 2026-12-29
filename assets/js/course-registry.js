@@ -147,9 +147,9 @@
         return at(q.get("course") === "tenses" ? "tenses" : "grammar", b ? "Buổi " + b : "Bài tập");
       }
       case "vao10.html": {
-        const m = /^#(chuyen-de|de|lam|ket-qua|thu)(\/.+)?$/.exec(h), k = m && m[1];
+        const m = /^#(chuyen-de|de|lam|ket-qua|thu|bai)(\/.+)?$/.exec(h), k = m && m[1];
         if (k === "thu") return at(/^#thu\/de\//.test(h) ? "vao10-de" : "vao10-cd", "Làm thử");
-        if (k === "lam" || k === "ket-qua") return at("vao10", k === "lam" ? "Làm bài" : "Kết quả");
+        if (k === "lam" || k === "ket-qua" || k === "bai") return at("vao10", { lam: "Làm bài", "ket-qua": "Kết quả", bai: "Bài thầy giao" }[k]);
         return at(k === "de" ? "vao10-de" : "vao10-cd", m && m[2] ? (k === "de" ? "Đề thi" : "Dạng bài") : "", !(m && m[2]));
       }
       case "toeic.html": return at("toeic", "", true);

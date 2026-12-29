@@ -1,6 +1,7 @@
 // Tổng quan, hoạt động trực tiếp, giao bài, bài đã nộp, bảng điểm và báo cáo.
-import { rpc, sb, h, btn, chip, table, run, toast, dialog, formDialog, confirmBox, all, dt, day, dur, today, fromLocal, toLocal, n1, score, subChip, ROW, download, field, empty, slug } from './ui.js?v=20261225b';
-import { S, isAdmin, can, clsName, cls, stu, exo, modOf, membersOf, classOptions, liveClasses, who, exercisePicker } from './core.js?v=20261225b';
+import { rpc, sb, h, btn, chip, table, run, toast, dialog, formDialog, confirmBox, all, dt, day, dur, today, fromLocal, toLocal, n1, score, subChip, ROW, download, field, empty, slug } from './ui.js?v=20261229a';
+import { S, isAdmin, can, clsName, cls, stu, exo, modOf, membersOf, classOptions, liveClasses, who, exercisePicker } from './core.js?v=20261229a';
+import { topicPicker } from './topics.js?v=20261229a';
 import { writeXlsx } from '../lib/xlsx.mjs?v=20261222t';
 const redraw = () => window.dispatchEvent(new Event('lms-draw'));
 const NS = 'http://www.w3.org/2000/svg';
@@ -38,14 +39,19 @@ export async function live() {
 
 // ---------- Giao bài ----------
 const POL = [['best', 'Điểm cao nhất'], ['first', 'Lần đầu'], ['latest', 'Lần gần nhất'], ['average', 'Trung bình các lần']], REL = [['after_submit', 'Ngay sau khi nộp'], ['after_due', 'Sau hạn nộp'], ['manual', 'Khi thầy bấm mở']];
-export async function newAssignment(klass) {
-  const pick = exercisePicker(), who_ = h('div', {}), cl = field({ name: 'cl', label: 'Lớp', type: 'checks', options: liveClasses().map((c) => [c.id, c.name]) }, klass ? [klass] : []); let people = null;
-  const f = formDialog('Giao bài tập', [{ name: 'title', label: 'Tên nhiệm vụ', required: true, max: 200 }, { name: 'opens_at', label: 'Mở từ', type: 'datetime-local', help: 'Để trống là mở ngay.' }, { name: 'due_at', label: 'Hạn nộp', type: 'datetime-local' }, { name: 'max_attempts', label: 'Số lần làm tối đa', type: 'number', min: 1, maxval: 50, help: 'Để trống là không giới hạn.' }, { name: 'time_limit_min', label: 'Giới hạn phút', type: 'number', min: 1, maxval: 300 }, { name: 'score_policy', label: 'Cách lấy điểm', type: 'select', options: POL }, { name: 'answers_release', label: 'Mở đáp án, lời giải, transcript', type: 'select', options: REL }, { name: 'mode', label: 'Chế độ', type: 'select', options: [['practice', 'Luyện tập'], ['mock', 'Thi thử']] }, { name: 'allow_late', label: 'Cho nộp muộn', type: 'check', value: true }, { name: 'note', label: 'Lời nhắn cho học sinh', type: 'textarea' }], {}, async (v) => {
-    const c = cl.get(), ex = pick.get(); if (!c.length) throw new Error('Cần chọn ít nhất một lớp.'); if (!ex.length) throw new Error('Cần chọn ít nhất một bài.'); if (v.answers_release === 'after_due' && !v.due_at) throw new Error('Muốn mở đáp án sau hạn thì cần đặt hạn nộp.');
+/** topics: mở sẵn phần chọn bài theo chuyên đề Vào 10. */
+export async function newAssignment(klass, topics) {
+  const pick = exercisePicker(), who_ = h('div', {}), cl = field({ name: 'cl', label: 'Lớp', type: 'checks', options: liveClasses().map((c) => [c.id, c.name]) }, klass ? [klass] : []); let people = null, auto = '';
+  // Tên nhiệm vụ được gợi ý theo bài đã chọn cho tới khi giáo viên tự gõ tên.
+  const tp = topicPicker({ classes: () => cl.get(), changed: (t) => { const i = f?.fields.title.input; if (i && (!i.value || i.value === auto)) i.value = auto = t.slice(0, 200); } });
+  const tpBox = h('details', { class: 'tp-box', ontoggle: (e) => { if (e.currentTarget.open) tp.load(); } }, h('summary', {}, 'Chuyên đề Vào 10: tích chuyên đề rồi chọn từng bài'), tp.node), other = topics ? h('details', { class: 'tp-box' }, h('summary', {}, 'Giao kèm đề thi hoặc bài khóa khác'), pick.node) : pick.node;
+  const f = formDialog(topics ? 'Giao chuyên đề Vào 10' : 'Giao bài tập', [{ name: 'title', label: 'Tên nhiệm vụ', required: true, max: 200 }, { name: 'opens_at', label: 'Mở từ', type: 'datetime-local', help: 'Để trống là mở ngay.' }, { name: 'due_at', label: 'Hạn nộp', type: 'datetime-local' }, { name: 'max_attempts', label: 'Số lần làm tối đa', type: 'number', min: 1, maxval: 50, help: 'Để trống là không giới hạn.' }, { name: 'time_limit_min', label: 'Giới hạn phút', type: 'number', min: 1, maxval: 300, help: 'Không áp dụng cho bài Vào 10.' }, { name: 'score_policy', label: 'Cách lấy điểm', type: 'select', options: POL }, { name: 'answers_release', label: 'Mở đáp án, lời giải, transcript', type: 'select', options: REL }, { name: 'mode', label: 'Chế độ', type: 'select', options: [['practice', 'Luyện tập'], ['mock', 'Thi thử']] }, { name: 'allow_late', label: 'Cho nộp muộn', type: 'check', value: true }, { name: 'note', label: 'Lời nhắn cho học sinh', type: 'textarea' }], {}, async (v) => {
+    const c = cl.get(), ex = pick.get(); if (!c.length) throw new Error('Cần chọn ít nhất một lớp.'); if (!ex.length && !tp.count()) throw new Error('Cần chọn ít nhất một bài.'); if (ex.length + tp.count() > 60) throw new Error('Mỗi nhiệm vụ tối đa 60 bài. Hãy chia thành nhiều nhiệm vụ.'); if (v.answers_release === 'after_due' && !v.due_at) throw new Error('Muốn mở đáp án sau hạn thì cần đặt hạn nộp.');
     const p = { ...v, opens_at: fromLocal(v.opens_at), due_at: fromLocal(v.due_at), max_attempts: +v.max_attempts || null, time_limit_min: +v.time_limit_min || null, exercise_ids: ex }, sel = people && c.length === 1 ? people.get() : null; if (sel && !sel.length) throw new Error('Cần chọn ít nhất một học sinh.');
-    for (const id of c) await rpc('save_assignment', { p: { ...p, class_id: id, ...(sel ? { student_ids: sel } : {}) } }); toast(`Đã giao cho ${c.length} lớp.`); redraw(); }, { save: 'Giao bài', wide: true, extra: h('div', { class: 'stack' }, cl.node, who_, pick.node) });
+    for (const x of await tp.save()) { S.ex.set(x.id, x); ex.push(x.id); }
+    for (const id of c) await rpc('save_assignment', { p: { ...p, class_id: id, ...(sel ? { student_ids: sel } : {}) } }); toast(`Đã giao cho ${c.length} lớp.`); redraw(); }, { save: 'Giao bài', wide: true, extra: h('div', { class: 'stack' }, cl.node, who_, topics ? [tpBox, other] : [other, tpBox]) }); if (topics) tpBox.open = true;
   const paint = () => { const c = cl.get(); people = null; if (c.length !== 1) return who_.replaceChildren(h('p', { class: 'muted small' }, 'Giao cho toàn bộ học sinh trong các lớp đã chọn. Chọn đúng một lớp nếu muốn giao cho vài học sinh.')); const m = membersOf(c[0]).filter((e) => e.status !== 'suspended'); who_.replaceChildren(btn('Chỉ giao cho một số học sinh', () => { people = field({ name: 'st', label: 'Học sinh nhận bài', type: 'checks', options: m.map((e) => [e.student_id, e.s.full_name + ' ' + e.s.code]) }, []); who_.replaceChildren(people.node); }, 'sm')); };
-  cl.node.addEventListener('change', paint); paint(); return f;
+  cl.node.addEventListener('change', () => { paint(); tp.refresh(); }); paint(); return f;
 }
 export async function assignments(klass) {
   const l = await all('assignments', '*,assignment_items(exercise_id),assignment_recipients(student_id)', (q) => klass ? q.eq('class_id', klass) : q, '-created_at', 2000);

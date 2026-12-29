@@ -66,8 +66,24 @@ Bài đã nộp và bài đang làm luôn chấm theo phiên bản lúc bắt đ
 
 - Thi 60 phút theo giờ máy chủ, 0,25 điểm mỗi câu đúng. Câu trả lời lưu từng câu; mất mạng thì giữ trên máy rồi gửi lại. Hết giờ thì chốt theo bản đã lưu trên máy chủ, có 10 giây dung sai cho đường truyền.
 - Mỗi học sinh chỉ có một bài thi đang mở. Trong lúc thi, không hàm nào trả đáp án: luyện chuyên đề và xem lại bài cũ đều bị khóa tới khi nộp.
-- Điểm luyện chuyên đề lưu riêng, không vào bảng điểm.
+- Điểm tự luyện chuyên đề lưu riêng, không vào bảng điểm. Bài chuyên đề thầy giao thì có điểm trong bảng điểm.
 - Bài giao có lịch mở đáp án thì học sinh chỉ thấy điểm cho tới lịch đó. Ô "Giới hạn phút" của nhiệm vụ không đổi 60 phút của đề thi.
+
+## Giao bài theo chuyên đề
+
+Trang Ôn thi vào 10, Báo cáo có nút **Giao chuyên đề**. Hộp thoại Giao bài tập thường cũng có mục "Chuyên đề Vào 10", nên một nhiệm vụ có thể gồm cả chuyên đề lẫn đề thi.
+
+1. Tích một hoặc nhiều chuyên đề trong 8 dạng. Tích chuyên đề chỉ mở danh sách bài bên trong, không tự chọn hết.
+2. Tích từng bài. Dạng có văn bản thì mỗi bài là một văn bản, dạng khác mỗi bài là một lượt 10 hoặc 20 câu. Bấm "Xem câu hỏi" để xem câu, đáp án, lời giải trước khi giao. Bài đã giao cho lớp đang chọn có nhãn "Đã giao".
+3. Đặt tên, hạn nộp, số lần làm, lúc mở đáp án rồi bấm Giao bài. Tối đa 60 bài mỗi nhiệm vụ.
+
+Theo dõi ở Giao bài tập (bấm tên nhiệm vụ), hoặc báo cáo "Bài đã giao" của khóa. Điểm nằm ở phần "Chuyên đề vào 10" của bảng điểm, tách khỏi đề 40 câu.
+
+- Học sinh thấy bài ở Bài tập và ở đầu trang Vào 10, kể cả khi lớp chưa mở khóa. Bài không giới hạn giờ. Học sinh lớp khác không thấy bài này.
+- Danh sách câu được chốt lúc giao. Admin duyệt thêm đề làm các lượt xếp lại thì bài đã giao không đổi câu; câu được sửa lỗi thì em nào bắt đầu sau sẽ thấy bản đúng.
+- Chọn mở đáp án "Sau hạn nộp" hoặc "Khi thầy bấm mở" thì tự luyện trúng các câu đó cũng chưa xem được đáp án. Riêng đề thi 40 câu có chứa các câu này vẫn mở đáp án theo lịch của đề.
+
+Cần migration `20261229020000_hp10_giao_chuyen_de.sql`, **chưa chạy trên hệ thống thật**. Chạy trước hay sau khi gộp pull request đều được: thiếu migration thì phần tích chuyên đề báo "chưa bật trên máy chủ", phần khác chạy như cũ. Sao lưu rồi `npm run lms:migrate`, hoặc dán cả tệp vào SQL Editor. Tắt: [`rollback-giao-chuyen-de.sql`](../../supabase/rollback-giao-chuyen-de.sql), bài đã nộp và điểm giữ nguyên. Nếu từng chạy `rollback-quyen-theo-lop.sql` rồi chạy lại migration đó, hãy chạy lại cả tệp này.
 
 ## Làm thử cho Admin và giáo viên
 
@@ -101,5 +117,6 @@ Gỡ riêng phần này, chạy trong SQL Editor theo thứ tự: [`rollback-gia
 ## Dành cho người phát triển
 
 - Đề, đáp án, phiên bản: `private.hp10_exams`, `hp10_versions`, `hp10_questions`, `hp10_matches`. Bài làm: `private.hp10_sessions`, `hp10_progress`; bài thi đã nộp ghi vào `public.submissions` như mọi khóa khác.
+- Bài chuyên đề được giao: `private.hp10_sets`, mỗi bộ câu là một dòng `exercises` có mã `HP10T_…` ở phần `vao10_cd`. Lượt làm là `hp10_sessions` có `set_id`.
 - Schema `private` không mở qua API. Trình duyệt chỉ gọi các hàm `hp10_*`, mỗi hàm tự kiểm tra quyền.
 - Kiểm thử dùng đề giả trong `supabase/tests/hp10-fixture.mjs`: `npm run lms:test`, `npm run lms:test:ui`. Không đưa gói đề thật vào repo.

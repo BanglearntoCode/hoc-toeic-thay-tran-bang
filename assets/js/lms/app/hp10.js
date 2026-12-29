@@ -1,7 +1,7 @@
 // Khóa ôn thi vào 10 trên trang quản lý: báo cáo theo từng lớp, duyệt đề theo từng câu.
-import { rpc, h, btn, chip, table, run, toast, dialog, confirmBox, dt, dur, n1, download, empty, slug, ROOT } from './ui.js?v=20261225b';
-import { isAdmin, can } from './core.js?v=20261225b';
-import { newAssignment } from './work.js?v=20261225d';
+import { rpc, h, btn, chip, table, run, toast, dialog, confirmBox, dt, dur, n1, download, empty, slug, ROOT } from './ui.js?v=20261229a';
+import { isAdmin, can } from './core.js?v=20261229a';
+import { newAssignment } from './work.js?v=20261229a';
 import { writeXlsx } from '../lib/xlsx.mjs?v=20261222t';
 import { TYPES, typeName, rich } from '../../vao10/kit.js?v=20261225a';
 const pt = (x) => x == null ? '' : n1(x / 10), redraw = () => window.dispatchEvent(new Event('lms-draw')), pct = (c, n) => n ? `${c}/${n} (${Math.round(c / n * 100)}%)` : '';
@@ -24,7 +24,7 @@ function sheets(R, who, ex) {
     hs: { name: 'Học sinh', head: ['Mã', 'Họ tên', 'Đề đã làm', 'Số lượt thi', 'TB lần đầu', 'TB cao nhất', 'TB gần nhất', 'Nộp gần nhất'], rows: st.map((s) => { const l = subs.filter((x) => x.s === s.id); return [s.code, s.name, `${l.length}/${ready.length}`, l.reduce((n, x) => n + x.n, 0), pt(avg(l.map((x) => x.first))), pt(avg(l.map((x) => x.best))), pt(avg(l.map((x) => x.latest))), dt(last(l))]; }) },
     de: { name: 'Điểm từng đề', head: ['Đề', 'Mã', 'Họ tên', 'Số lượt', 'Lần đầu', 'Cao nhất', 'Gần nhất', 'Thời gian TB', 'Nộp gần nhất'], rows: R.exams.flatMap((e) => subs.filter((x) => x.e === e.id).map((x) => [e.label, ...S(x.s), x.n, pt(x.first), pt(x.best), pt(x.latest), dur(x.sec), dt(x.at)])), links: R.exams.flatMap((e) => subs.filter((x) => x.e === e.id).map((x) => x.last_id)) },
     chuanop: { name: 'Chưa nộp', head: ['Đề', 'Đã nộp', 'Chưa nộp', 'Danh sách chưa nộp'], rows: ready.map((e) => { const did = new Set(subs.filter((x) => x.e === e.id).map((x) => x.s)), miss = st.filter((s) => !did.has(s.id)); return [e.label, st.length - miss.length, miss.length, miss.map((s) => `${s.name} (${s.code})`).join(', ')]; }) },
-    giao: { name: 'Bài đã giao', head: ['Nhiệm vụ', 'Hạn nộp', 'Đề', 'Mã', 'Họ tên', 'Trạng thái'], rows: R.assignments.flatMap((a) => a.rows.filter((r) => ids.has(r.s) && (!ex || r.e === ex)).map((r) => [a.title, dt(a.due_at) || 'Không hạn', lab[r.e] || 'Bài khóa khác', ...S(r.s), (ROWS[r.status] || r.status) + (r.late ? ', muộn' : '')])) },
+    giao: { name: 'Bài đã giao', head: ['Nhiệm vụ', 'Hạn nộp', 'Bài', 'Mã', 'Họ tên', 'Trạng thái', 'Kết quả'], rows: R.assignments.flatMap((a) => a.rows.filter((r) => ids.has(r.s) && (!ex || r.e === ex)).map((r) => [a.title, dt(a.due_at) || 'Không hạn', lab[r.e] || R.sets?.[r.e] || 'Bài khóa khác', ...S(r.s), (ROWS[r.status] || r.status) + (r.late ? ', muộn' : ''), r.c == null ? '' : pct(+r.c, r.n)])) },
     dang: { name: 'Dạng câu (thi)', head: ['Mã', 'Họ tên', ...TYPES.map((t) => t[1])], rows: st.map((s) => [s.code, s.name, ...TYPES.map(([t]) => { const x = R.types.find((y) => y.s === s.id && y.t === t); return x ? pct(x.c, x.n) : ''; })]) },
     luyen: { name: 'Luyện chuyên đề', head: ['Mã', 'Họ tên', 'Dạng', 'Số lượt', 'Đúng', 'Luyện gần nhất'], rows: TYPES.flatMap(([t, n]) => R.practice.filter((x) => x.t === t && ids.has(x.s)).map((x) => [...S(x.s), n, x.runs, pct(x.c, x.n), dt(x.at)])) },
   };
@@ -41,7 +41,7 @@ async function reports(id) {
   }; paint();
   return h('div', { class: 'stack' }, h('div', { class: 'cards' }, [['Học sinh', R.students.length], ['Đề đang mở', R.exams.filter((e) => e.ready).length + '/' + R.exams.length], ['Lượt thi', R.subs.reduce((n, x) => n + x.n, 0)], ['Lượt luyện', R.practice.reduce((n, x) => n + x.runs, 0)]].map(([t, n]) => h('div', { class: 'stat' }, h('b', {}, n), h('span', {}, t)))),
     h('div', { class: 'filters' }, list.length > 1 ? select('Lớp', list.map((c) => [c.id, c.name]), R.class.id, (x) => { location.hash = 'vao10/bao-cao/' + x; }) : null, select('Loại báo cáo', VIEWS, v, (x) => { v = x; paint(); }), select('Học sinh', [['', 'Mọi học sinh'], ...R.students.map((s) => [s.id, `${s.name} (${s.code})`])], who, (x) => { who = x; paint(); }), select('Đề', [['', 'Mọi đề'], ...R.exams.map((e) => [e.id, e.label])], ex, (x) => { ex = x; paint(); }),
-      btn('In hoặc lưu PDF', () => print('BÁO CÁO ÔN THI VÀO 10', scope(), [sheets(R, who, ex)[v]]), 'main'), can('export') ? btn('Xuất Excel', async (e) => run(e.currentTarget, async () => download(`Vao10_${slug(scope())}.xlsx`, await writeXlsx(Object.values(sheets(R, who, ex)).map((x) => ({ name: x.name, rows: [x.head, ...x.rows] })))))) : null, can('assignments') ? btn('Giao đề cho lớp', () => newAssignment(R.class.id)) : null), out);
+      btn('In hoặc lưu PDF', () => print('BÁO CÁO ÔN THI VÀO 10', scope(), [sheets(R, who, ex)[v]]), 'main'), can('export') ? btn('Xuất Excel', async (e) => run(e.currentTarget, async () => download(`Vao10_${slug(scope())}.xlsx`, await writeXlsx(Object.values(sheets(R, who, ex)).map((x) => ({ name: x.name, rows: [x.head, ...x.rows] })))))) : null, can('assignments') ? [btn('Giao chuyên đề', () => newAssignment(R.class.id, true)), btn('Giao đề cho lớp', () => newAssignment(R.class.id))] : null), out);
 }
 function print(title, sub, list) {
   const w = window.open('', '_blank'); if (!w) return toast('Trình duyệt đang chặn cửa sổ in. Hãy cho phép rồi thử lại.', true); const D = w.document, add = (n) => D.body.append(D.importNode(n, true)); D.title = slug(title + ' ' + sub); const wide = Math.max(...list.map((x) => x.head.length)) > 7;

@@ -1,11 +1,11 @@
 // Khung trang quản lý cho Admin và giáo viên: kiểm tra phiên, xác thực hai lớp, menu, chuyển trang.
-import { LMS, sb, h, btn, session, logout, account, ROOT, ERR, run } from './ui.js?v=20261225b';
-import { S, loadBase, can, isAdmin } from './core.js?v=20261225b';
-import * as P from './people.js?v=20261225d';
-import * as W from './work.js?v=20261225d';
-import * as G from './grade.js?v=20261225b';
-import * as V from './hp10.js?v=20261228a';
-import * as Y from './system.js?v=20261225b';
+import { LMS, sb, h, btn, session, logout, account, ROOT, ERR, run } from './ui.js?v=20261229a';
+import { S, loadBase, can, isAdmin } from './core.js?v=20261229a';
+import * as P from './people.js?v=20261229a';
+import * as W from './work.js?v=20261229a';
+import * as G from './grade.js?v=20261229a';
+import * as V from './hp10.js?v=20261229a';
+import * as Y from './system.js?v=20261229a';
 const app = document.getElementById('app'), A = isAdmin, any = () => true;
 const MENU = [
   ['TỔNG QUAN', [['tong-quan', 'Dashboard', any, W.overview], ['truc-tiep', 'Hoạt động trực tiếp', any, W.live], ['thong-bao', 'Thông báo', any, Y.notices]]],
