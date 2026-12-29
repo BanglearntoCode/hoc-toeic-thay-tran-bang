@@ -1,6 +1,6 @@
 // Góc học tập của học sinh. Khóa được cấp lấy từ LMS.access(); phần chưa mở không được đưa vào trang.
-import { LMS, sb, rpc, h, btn, chip, empty, toast, run, dialog, all, dt, day, dur, n1, score as rawScore, subChip as rawChip, table, session, logout, ROOT, ERR } from './ui.js?v=20261229a';
-import { writingView, downloadWriting } from './writing.js?v=20261229a';
+import { LMS, sb, rpc, h, btn, chip, empty, toast, run, dialog, all, dt, day, dur, n1, score as rawScore, subChip as rawChip, table, session, logout, ROOT, ERR } from './ui.js?v=20261229b';
+import { writingView, downloadWriting } from './writing.js?v=20261229b';
 const app = document.getElementById('app'), NAV = window.TTBNav, REG = NAV.registry; let me, D = null;
 if (!window.LMS_CONFIG.ENABLED) location.replace(ROOT + 'dang-nhap.html'); else main().catch(failed);
 function failed(e) { console.error(e); app.replaceChildren(h('main', { class: 'page', id: 'main' }, ERR(e))); }

@@ -1,7 +1,7 @@
 // Trung tâm chấm bài dịch (theo học sinh, theo câu) và chữa IELTS Writing.
-import { rpc, sb, h, btn, chip, table, run, toast, dialog, confirmBox, all, dt, dur, today, n1, download, empty, slug, ERR } from './ui.js?v=20261229a';
-import { S, isAdmin, can, clsName, stu, exo, classOptions, who } from './core.js?v=20261229a';
-import { CRIT, mark, writingFile, writingView, downloadWriting } from './writing.js?v=20261229a';
+import { rpc, sb, h, btn, chip, table, run, toast, dialog, confirmBox, all, dt, dur, today, n1, download, empty, slug, ERR } from './ui.js?v=20261229b';
+import { S, isAdmin, can, clsName, stu, exo, classOptions, who } from './core.js?v=20261229b';
+import { CRIT, mark, writingFile, writingView, downloadWriting } from './writing.js?v=20261229b';
 import { writeXlsx } from '../lib/xlsx.mjs?v=20261222t';
 import { zip } from '../lib/zip.mjs?v=20261222t';
 import { rowsOf } from '../lib/writing-docx.mjs?v=20261222t';
